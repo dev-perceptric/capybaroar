@@ -33,18 +33,20 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 ### Batch 1: Best Tools Listicles
 
+Every list in this batch recommends more than 10 tools (11 or more).
+
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 1 | 10 Best Social Media Tools for Event Promotion in 2027 | `social-media-tools-for-event-promotion` | list | todo | `10-best-crm-solutions-for-event-management` |
+| 1 | 12 Best Social Media Tools for Event Promotion in 2027 | `social-media-tools-for-event-promotion` | list | todo | `10-best-crm-solutions-for-event-management` |
 | 2 | 11 Best LinkedIn Chrome Extensions for Creators in 2027 | `linkedin-chrome-extensions-for-creators` | list | todo | `10-best-linkedin-chrome-extension` |
-| 3 | 8 Best Social Media Tools for Employer Branding | `social-media-tools-for-employer-branding` | list | todo | `8-best-tools-for-recruiting-in-a-modern-world` |
-| 4 | The 5 Best Affordable Social Media Tools for Small Business | `affordable-social-media-tools-small-business` | list | todo | `affordable-crm-small-business` |
+| 3 | 11 Best Social Media Tools for Employer Branding in 2027 | `social-media-tools-for-employer-branding` | list | todo | `8-best-tools-for-recruiting-in-a-modern-world` |
+| 4 | 12 Best Affordable Social Media Tools for Small Business in 2027 | `affordable-social-media-tools-small-business` | list | todo | `affordable-crm-small-business` |
 | 5 | Top 200 AI Creators and Influencers to Follow on LinkedIn and X | `ai-creators-to-follow` | list | todo | `ai-angel-investors-who-they-are-and-what-they-want` |
-| 6 | 10 Best AI Social Media Tools for Agencies in 2027 | `ai-social-media-tools-for-agencies` | list | todo | `ai-crm-for-agencies` |
-| 7 | 7 Best AI Social Media Automation Tools (2027) | `ai-social-media-automation-tools` | list | todo | `ai-crm-for-automation` |
-| 8 | 10 Best AI LinkedIn Post Generators (2027) | `ai-linkedin-post-generators` | list | todo | `ai-crm-for-linkedin` |
+| 6 | 12 Best AI Social Media Tools for Agencies in 2027 | `ai-social-media-tools-for-agencies` | list | todo | `ai-crm-for-agencies` |
+| 7 | 11 Best AI Social Media Automation Tools (2027) | `ai-social-media-automation-tools` | list | todo | `ai-crm-for-automation` |
+| 8 | 12 Best AI LinkedIn Post Generators (2027) | `ai-linkedin-post-generators` | list | todo | `ai-crm-for-linkedin` |
 | 9 | 11 Best AI Content Tools for Startups in 2027 | `ai-content-tools-for-startups` | list | todo | `ai-crm-for-startups` |
-| 10 | 5 Best AI Social Media Schedulers for Solo Founders in 2027 | `ai-social-media-schedulers-solo-founders` | list | todo | `ai-crms-for-solo-founders` |
+| 10 | 11 Best AI Social Media Schedulers for Solo Founders in 2027 | `ai-social-media-schedulers-solo-founders` | list | todo | `ai-crms-for-solo-founders` |
 
 ### Batch 2: Best Tools Listicles
 
