@@ -296,7 +296,7 @@ def steps4(c):
          ('Write your post', 'Add your text and media, then set ' + join_and([f[0].lower() for f in c['fields']]) + ' in the composer.'),
          ('Pick a time', 'Choose a date and time, or add it to your queue and it takes the next free time.'),
          ('It goes out on time', f'Capybaroar posts it to {c["name"]} through the official API. You don\'t need to be online.')]
-    return '<ol class="steps4">' + ''.join(f'<li><span class="g-n">{k + 1}</span><h3>{a}</h3><p>{b}</p></li>' for k, (a, b) in enumerate(s)) + '</ol>'
+    return how_list([(ic, a, b) for ic, (a, b) in zip(['i-link', 'i-pen', 'i-clock', 'i-send'], s)])
 
 
 def others(cur):
@@ -352,14 +352,9 @@ for cid in ORDER:
                          ['Drafts wait for you to check them', 'Uses your queue times', 'Pictures from top AI models', 'Or use your own AI through MCP'], agent_card(c), flip=True, more=('/mcp', 'Use your own AI')))
     body += tour(rows)
     body += section('how', 'i-clock', 'How it works', f'How to schedule {n} posts.', 'In four steps.', '', steps4(c), gray=True)
-    body += f'''<section id="ai" aria-labelledby="ai-title"><div class="wrap">
-<header class="head"><p class="tag">{ico("i-bot")}Your AI</p><h2 id="ai-title">Schedule {n} posts <span>from Claude, ChatGPT or Cursor.</span></h2>
-<p>Connect your AI once through MCP, then ask it to plan your {n} posts. They land on your calendar as drafts.</p></header>
-<div class="ask-ex" data-reveal><div class="ask rv pop"><span class="bub me">Use Capybaroar. Write next week's {n} posts about our sourdough launch and save them as drafts.</span></div></div>
-<div class="nets-foot"><a class="btn ghost" href="/mcp">Set up MCP{ico("i-arrow")}</a></div>
-</div></section>'''
     body += others(cid)
     body += CLOSE.format(a=f'Your next month of {n} posts,', b='planned today.')
+    NET_NAMES[cid] = n
     html = page(c['slug'], cid, c['title'], c['desc'], body, c['faq'])
     open(P + c['slug'][1:] + '.html', 'w').write(html)
 

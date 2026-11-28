@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/home.css?v=8">
+<link rel="stylesheet" href="/landing.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect Capybaroar to Claude?","acceptedAnswer":{"@type":"Answer","text":"Open Settings in Capybaroar, then API and MCP, and press New key. Copy the MCP link and add it to Claude. In Claude, open Settings, then Connectors, and press Add custom connector. Name it Capybaroar and paste your link."}},{"@type":"Question","name":"Is it on the Free plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every plan includes the MCP link, Free too. Plan limits like brands and channels still apply."}},{"@type":"Question","name":"Will Claude post without asking me?","acceptedAnswer":{"@type":"Answer","text":"It saves drafts unless you ask it to schedule or post now. If a brand needs approval, posts wait for an owner, an admin or the client."}},{"@type":"Question","name":"Does it use my Capybaroar AI credits?","acceptedAnswer":{"@type":"Answer","text":"Writing in Claude uses Claude. Capybaroar credits are only spent when you make pictures or videos in Capybaroar, or use its own agent."}},{"@type":"Question","name":"Can it handle hundreds of posts?","acceptedAnswer":{"@type":"Answer","text":"Yes. It creates up to 25 posts per call, so a month of posts takes a few calls. Each post is checked on its own, so one bad post does not stop the rest."}},{"@type":"Question","name":"How do I disconnect it?","acceptedAnswer":{"@type":"Answer","text":"Delete the key in Settings, then API and MCP. The link stops working right away."}}]}</script>
 <link rel="stylesheet" href="/motion.css?v=3">
 </head>
@@ -176,7 +177,18 @@
   </div>
 </section>
 </div>
-<section class="closing" aria-labelledby="closing-title">
+<section id="pricing" class="pr-sec band-gray" aria-labelledby="pricing-title">
+<div class="wrap">
+<header class="head">
+<p class="tag"><svg class="ico"><use href="#i-tag"/></svg>Pricing</p>
+<h2 id="pricing-title">Start free. <span>Upgrade when you&rsquo;re ready.</span></h2>
+<p>Every plan has the calendar, the queue, the inbox and MCP. Paid plans add AI, more channels and teams.</p>
+</header>
+<div class="pr-seg" role="group" aria-label="Billing period"><button type="button" class="on" data-per="m" aria-pressed="true">Monthly</button><button type="button" data-per="y" aria-pressed="false">Yearly<em>2 months free</em></button></div>
+<div class="pr-grid" data-per="m"><article class="pr-card pr-pick"><span class="pr-badge pr-has"><svg class="ico"><use href="#i-check"/></svg>Includes MCP</span><h3>Free</h3><p class="pr-line">Plan and publish in one place</p><p class="pr-price"><span class="pr-m">$0<small>/ month</small></span><span class="pr-y">$0<small>/ year</small></span></p><p class="pr-save">Free forever</p><ul class="checks"><li>3 channels</li><li>30 scheduled posts a month</li><li>Inbox, analytics and link in bio</li><li>MCP and API</li></ul><a class="btn ghost" href="https://app.capybaroar.com/signup">Start free</a></article><article class="pr-card"><h3>Creator</h3><p class="pr-line">Your AI social media manager</p><p class="pr-price"><span class="pr-m">$29<small>/ month</small></span><span class="pr-y">$290<small>/ year</small></span></p><p class="pr-save">2 months free yearly</p><ul class="checks"><li>8 channels, unlimited posts</li><li>1,000 AI credits a month</li><li>Agents, AI Studio and best times</li><li>No badge on your bio page</li></ul><a class="btn ghost" href="https://app.capybaroar.com/signup">Start free</a></article><article class="pr-card pr-hot"><span class="pr-badge">Most popular</span><h3>Pro</h3><p class="pr-line">For teams and growing brands</p><p class="pr-price"><span class="pr-m">$49<small>/ month</small></span><span class="pr-y">$490<small>/ year</small></span></p><p class="pr-save">2 months free yearly</p><ul class="checks"><li>30 channels, 5 brands, 5 seats</li><li>2,500 AI credits a month</li><li>Approvals and client reports</li><li>Everything in Creator</li></ul><a class="btn" href="https://app.capybaroar.com/signup">Start 14-day free trial</a></article><article class="pr-card"><h3>Agency</h3><p class="pr-line">Every client, your brand</p><p class="pr-price"><span class="pr-m">$149<small>/ month</small></span><span class="pr-y">$1,490<small>/ year</small></span></p><p class="pr-save">2 months free yearly</p><ul class="checks"><li>100 channels, unlimited brands</li><li>8,000 AI credits a month</li><li>Reports with your logo</li><li>Editors limited to their brands</li></ul><a class="btn ghost" href="https://app.capybaroar.com/signup">Start free</a></article></div>
+<p class="pr-more"><a href="/pricing">Compare every feature<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+</div>
+</section><section class="closing" aria-labelledby="closing-title">
 <div class="wrap">
 <div class="closing-card cx">
 <div class="cx-fx" aria-hidden="true"><span class="cx-blob b1"></span><span class="cx-blob b2"></span><span class="cx-fl f1"><svg><use href="#n-instagram"/></svg></span><span class="cx-fl f2"><svg><use href="#n-tiktok"/></svg></span><span class="cx-fl f3"><svg><use href="#n-linkedin"/></svg></span><span class="cx-fl f4"><svg><use href="#n-youtube"/></svg></span></div>
@@ -219,6 +231,7 @@
 <script src="/site.js?v=2" defer></script>
 <script src="/nav.js?v=1" defer></script>
 <script src="/consent.js?v=2" defer></script>
+<script src="/landing.js?v=1" defer></script>
 <script src="/motion.js?v=3" defer></script>
 </body>
 </html>

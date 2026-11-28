@@ -13,6 +13,7 @@ That runs `build_tools.py`, which runs the others in order. The output goes stra
 | File | Builds |
 |---|---|
 | `build_pages.py` | The nav and footer on every page, the 5 feature pages (`/social-media-scheduler`, `/social-media-inbox`, `/social-media-analytics`, `/link-in-bio`, `/mcp`) and the sitemap |
+| `landing.py` | Run from `build_pages.py`. The zigzag feature tour, "How it works", the pricing band and the live MCP demo on every feature and network page (pricing only on the agent pages). Look in `public/landing.css`, behavior in `public/landing.js` |
 | `build_channels.py` | The 11 network pages (`/facebook-post-scheduler` and the rest), `/blog` and `/tools` |
 | `build_tools.py` | The free tools under `/tools/` and the `/tools` index |
 | `tools_text.py`, `tools_plan.py`, `tools_media.py`, `tools_more.py` | The content of each tool page: the tool, the guide and the FAQ |
