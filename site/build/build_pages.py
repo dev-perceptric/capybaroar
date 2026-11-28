@@ -250,8 +250,9 @@ def zrow(tag_icon, tag, h2a, h2b, para, items, visual, flip=False, more=None):
 </article>'''
 
 
-def mock(inner, cls=''):
-    return f'<div class="z-vis dots mk-vis {cls}" aria-hidden="true" data-reveal>{inner}</div>'
+def mock(inner, cls='', anim=''):
+    a = f' data-anim="{anim}"' if anim else ''
+    return f'<div class="z-vis dots mk-vis {cls}" aria-hidden="true" data-reveal{a}>{inner}</div>'
 
 
 def faq_html(qs):
@@ -331,6 +332,8 @@ def page(slug, key, title, desc, body, faqs):
     url = 'https://capybaroar.com' + slug
     t = H.escape(title)
     d = H.escape(desc)
+    body = landing_parts(slug, key, body)
+    lcss, ljs = (LANDING_CSS + '\n', LANDING_JS + '\n') if 'class="pr-sec' in body else ('', '')
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -355,7 +358,7 @@ def page(slug, key, title, desc, body, faqs):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/home.css?v=8">
-<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
+{lcss}<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
 <body>
 {sprites}<a class="skip" href="#main">Skip to content</a>
@@ -372,7 +375,7 @@ def page(slug, key, title, desc, body, faqs):
 <script src="/site.js?v=2" defer></script>
 <script src="/nav.js?v=1" defer></script>
 <script src="/consent.js?v=2" defer></script>
-</body>
+{ljs}</body>
 </html>
 '''
 
@@ -405,26 +408,7 @@ def points(items):
     return '<ul class="points2">' + ''.join(f'<li>{ico(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in items) + '</ul>'
 
 
-TABS_JS = ("<script>(function(){var tabs=[].slice.call(document.querySelectorAll('.ft-tab'));function pick(t){tabs.forEach(function(x){var on=x===t;"
-           "x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}"
-           "tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;"
-           "if(n){var x=tabs[(i+n+tabs.length)%tabs.length];pick(x);x.focus();e.preventDefault();}});});})();</script>")
-
-
-def tour(rows):
-    """The feature tour as tabs: one tab per row (its tag), one pane open at a time, so the page stays short."""
-    tabs, panes = [], []
-    for k, row in enumerate(rows):
-        m = re.match(r'<article class="z(?: flip)?" data-tab="([^"]+)" data-ico="([^"]+)">', row)
-        assert m, row[:80]
-        tag, ic = m.group(1), m.group(2)
-        on = k == 0
-        tabs.append(f'<button class="ft-tab" role="tab" id="ft-t{k}" aria-controls="ft-p{k}" aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}">{ico(ic)}{tag}</button>')
-        body = row[m.end():]
-        body = re.sub(r'<p class="tag">.*?</p>\n', '', body, count=1)
-        panes.append(f'<article class="z ft-pane" role="tabpanel" id="ft-p{k}" aria-labelledby="ft-t{k}"{"" if on else " hidden"}>{body}')
-    return (f'<section id="tour" class="ft" aria-label="Feature tour"><div class="wrap">'
-            f'<div class="ft-tabs" role="tablist" aria-label="Features">{"".join(tabs)}</div>{"".join(panes)}</div></section>{TABS_JS}')
+exec(open(os.path.join(os.path.dirname(HOME_BASE), 'landing.py')).read())  # tour(), how(), pricing_band(), mcp_live(), landing()
 
 
 # =====================================================================================================
@@ -512,17 +496,13 @@ sched_body += tour([
          ['Different times for each day', 'Times in your own time zone', 'Bulk uploads and feeds can fill the queue', 'Your AI can find the next free time too'], queue_mock()),
     zrow('i-upload', 'Bulk and repeat', 'Add a month at once.', 'Run your best posts again.', 'Upload a CSV or a stack of photos, turn an RSS feed into posts, and send a good post out again every few weeks.',
          ['Bulk upload from a CSV file', 'A caption for each photo in a batch', 'New articles from a feed become drafts', 'Post again every 1 to 26 weeks'], bulk_mock(), flip=True),
+    zrow('i-bot', 'Agent', 'Ask for a week.', 'Get a full calendar.', 'Tell the agent what is coming up. It reads your channels and recent posts, writes the drafts with pictures and puts them on your calendar for you to check.',
+      ['Drafts wait for you to check them', 'Pictures and videos from top AI models', 'Works with your queue times', 'Or use your own AI through MCP'],
+      '<div class="z-vis dots" aria-hidden="true">' + STAGE["sc-agent"].replace('<div class="stage dots" id="sc-agent" aria-hidden="true">', '<div class="stage" id="sc-agent" data-scene="agent" style="min-height:440px">', 1) + '</div>', more=('/mcp', 'Use Claude, ChatGPT or Cursor instead')),
 ])
 sched_body += section('networks', 'i-send', 'Networks', 'What you can post.', 'Network by network.', 'Capybaroar uses each network\'s official API, so posts go out the way the network expects.',
                       table(['Network', 'Characters', 'Format', 'Needs a picture or video', 'Settings in the composer'],
                             [[net(i) + n, c, w, YES if m else NO, st or NO] for i, n, c, w, m, st in SCHED_NETS], 'What you can post on each network'), gray=True)
-sched_body += f'''<section id="agent" aria-label="Agent">
-<div class="wrap zig">
-{zrow('i-bot', 'Agent', 'Ask for a week.', 'Get a full calendar.', 'Tell the agent what is coming up. It reads your channels and recent posts, writes the drafts with pictures and puts them on your calendar for you to check.',
-      ['Drafts wait for you to check them', 'Pictures and videos from top AI models', 'Works with your queue times', 'Or use your own AI through MCP'],
-      '<div class="z-vis dots" aria-hidden="true">' + STAGE["sc-agent"].replace('<div class="stage dots" id="sc-agent" aria-hidden="true">', '<div class="stage" id="sc-agent" data-scene="agent" style="min-height:440px">', 1) + '</div>', more=('/mcp', 'Use Claude, ChatGPT or Cursor instead'))}
-</div>
-</section>'''
 sched_body += section('teams', 'i-users', 'Teams', 'Many brands.', 'Clients approve with a link.', '', points([
     ('i-check-circle', 'Approvals', 'Turn on approval for a brand and posts wait for a yes before they go out.'),
     ('i-link', 'Review links', 'Clients approve or reject from a link, with no account needed.'),
@@ -656,9 +636,6 @@ ana_body += tour([
     zrow('i-file', 'Reports', 'Share results', 'in one click.', 'Send a link or a PDF, or email a report every week or month. On Agency, reports carry your logo and color.',
          ['Share as a link or a PDF', 'Report emails every week or month', 'Your logo and color on Agency', 'Clients see results without an account'], report_mock(), flip=True),
 ])
-ana_body += section('ask', 'i-bot', 'Ask your AI', 'Ask about your results.', 'Get answers in plain words.', 'Connect Claude, ChatGPT or Cursor through MCP and ask what worked. Your AI reads your numbers and explains them.',
-                    '<div class="ask-ex">' + ''.join(f'<div class="ask rv pop"><span class="bub me">{q}</span></div>' for q in ['Which posts did best last month, and why?', 'What day and format should I post more of?', 'Compare Instagram and LinkedIn for June.']) + f'</div><div class="nets-foot"><a class="btn ghost" href="/mcp">Set up MCP{ico("i-arrow")}</a></div>', gray=True)
-ana_body = ana_body.replace('<div class="ask-ex">', '<div class="ask-ex" data-reveal>', 1)
 ana_body += CLOSE.format(a='Know what works,', b='then do more of it.')
 ana_faq = [
     ('Which numbers do I get?', 'Reach, engagements, engagement rate and new followers for each channel, plus your top posts, best formats and best times to post.'),
@@ -805,11 +782,11 @@ open(P + 'mcp.html', 'w').write(page('/mcp', 'mcp', 'Social media MCP server for
 # 6. More feature pages (one per item in the Features menu). Every claim matches the app: see src/lib/bulk.ts,
 #    queue.ts, media.ts, evergreen.ts, feeds.ts, reportTimes.ts, billing.ts, composer.ts and genRules.ts.
 # =====================================================================================================
-def rows_mock(title, icon, rows, foot='', sub=''):
+def rows_mock(title, icon, rows, foot='', sub='', anim=''):
     tr = ''.join(f'<div class="crow rv pop"><span class="cd">{d}</span><span class="cl">{"".join(net(n) for n in ns)}</span><span class="ct">{t}</span></div>' for d, ns, t in rows)
     f = f'<div class="mk-foot">{foot}</div>' if foot else ''
     sb = f'<span class="sub">{sub}</span>' if sub else ''
-    return mock(f'<div class="win mk-win"><div class="win-h">{ico(icon)}{title}{sb}</div><div class="csv">{tr}</div>{f}</div>')
+    return mock(f'<div class="win mk-win"><div class="win-h">{ico(icon)}{title}{sb}</div><div class="csv">{tr}</div>{f}</div>', anim=anim)
 
 
 def pills_mock(title, icon, items, pick=None, text=None):
@@ -824,6 +801,31 @@ def gallery_mock():
     return mock(f'<div class="win mk-win"><div class="win-h">{ico("i-image")}Media<span class="sub">48 files</span></div><div class="mgal">{cells}</div></div>')
 
 
+def formats_mock():
+    kinds = ''.join(f'<span class="pill{" pick" if k == "Carousel" else ""}">{k}</span>' for k in ['Thread', 'X poll', 'Carousel', 'Slideshow'])
+    slides = [('1 / 6', 'Rye, explained', 'Why our loaf takes 3 days'), ('2 / 6', 'Day 1', 'Feed the starter'), ('3 / 6', 'Day 2', 'Mix, fold, rest'), ('4 / 6', 'Day 3', 'Shape and bake at 4 AM')]
+    sl = ''.join(f'<div class="fx-slide rv pop"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a, b, c in slides)
+    return mock(f'''<div class="win mk-win">
+<div class="win-h">{ico("i-layers")}Formats<span class="sub">LinkedIn carousel</span></div>
+<div class="weeks">{kinds}</div>
+<div class="fx-slides">{sl}</div>
+<div class="mk-foot"><span class="pill">{ico("i-file")}rye-explained.pdf</span><span class="pill dark">Add to post</span></div>
+</div>''')
+
+
+def kit_mock():
+    avoid = ''.join(f'<span class="badge">{w}</span>' for w in ['artisanal', 'best ever', 'game changer'])
+    return mock(f'''<div class="win mk-win">
+<div class="win-h">{ico("i-shield")}Brand kit<span class="sub">Crumb &amp; Co.</span></div>
+<div class="mk-pad">
+<div class="kit-f rv pop"><small>Voice</small><p>Warm and short, a little funny. Talk like the person behind the counter.</p></div>
+<div class="kit-f rv pop"><small>Words to avoid</small><div class="kit-w">{avoid}</div></div>
+<div class="kit-f rv pop"><small>Always add</small><div class="kit-w"><span class="badge y">#crumbandco</span><span class="badge y">#austinbakery</span></div></div>
+<div class="kit-chk rv pop"><p>Our <mark>artisanal</mark> rye is back on Friday.</p><span class="badge y">{ico("i-shield")}Word to avoid</span></div>
+</div>
+</div>''')
+
+
 def feature(slug, key, tag, h1a, h1b, lead, stage, rows, extra, close, faqs, title, desc):
     body = hero(key, tag, h1a, h1b, lead, hero_stage(stage)) + tour(rows) + extra + CLOSE.format(a=close[0], b=close[1])
     open(P + slug.strip('/') + '.html', 'w').write(page(slug, key, title, desc, body, faqs))
@@ -836,7 +838,7 @@ feature('/social-media-calendar', 'cal', 'Content calendar', 'A social media cal
          ['Day and week views with hours', 'Month view for the big picture', 'List view to read posts in order', 'Times in your workspace\'s time zone'], month_mock()),
     zrow('i-pointer', 'Drag and drop', 'Move a post.', 'Keep your plan.', 'Drag a draft, scheduled or failed post to another day or hour. Scheduled posts go out at the new time.',
          ['Drag to change the day or hour', 'Click an open hour to add a post', 'Copy a post to reuse it', 'Delete it on every network from the calendar'], rows_mock('This week', 'i-calendar', [
-             ('Mon 9 AM', ['linkedin'], 'Meet our bakers'), ('Wed 9 AM', ['instagram', 'threads'], 'Rye is back'), ('Thu 12 PM', ['youtube'], 'Oven tour'), ('Fri 5 PM', ['tiktok'], 'Crumb shot')]), flip=True),
+             ('Mon 9 AM', ['linkedin'], 'Meet our bakers'), ('Wed 9 AM', ['instagram', 'threads'], 'Rye is back'), ('Thu 12 PM', ['youtube'], 'Oven tour'), ('Fri 5 PM', ['tiktok'], 'Crumb shot')], anim='drag'), flip=True),
     zrow('i-layers', 'Brands and campaigns', 'One calendar per client,', 'one color per campaign.', 'Filter by brand, channel or campaign to focus. Group a launch or a sale into a campaign and see its posts and engagements together.',
          ['Filter by brand, channel or campaign', 'Campaigns with scheduled, published and failed counts', 'Draft, In review, Scheduled, Published and Failed', 'Best times suggested when you pick a time'], ZVIS['z-prev']),
 ], '', ('Your next month of posts,', 'on one calendar.'), [
@@ -981,9 +983,9 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
     zrow('i-image', 'Pictures and videos', 'Make the picture', 'the post needs.', 'Describe it, pick a model and a shape, and it goes straight into the post when it is ready.',
          [f'Pictures: {", ".join(MODELS_IMG)}', f'Videos: {", ".join(MODELS_VID)}', 'Edit a picture by describing the change', 'A picture can start a video'], gallery_mock(), flip=True),
     zrow('i-layers', 'Formats', 'One idea,', 'every format.', 'Turn your text into a thread, an X poll, a LinkedIn carousel PDF or a TikTok photo slideshow. The slides are drawn in your brand color and land in the post.',
-         ['Threads of 3 to 10 posts', 'X polls with 2 to 4 options', 'LinkedIn carousels of 4 to 12 slides, as a PDF', 'TikTok slideshows of 3 to 10 pictures'], ZVIS['z-prev'], flip=True),
+         ['Threads of 3 to 10 posts', 'X polls with 2 to 4 options', 'LinkedIn carousels of 4 to 12 slides, as a PDF', 'TikTok slideshows of 3 to 10 pictures'], formats_mock(), flip=True),
     zrow('i-shield', 'Brand kit', 'Your voice,', 'every time.', 'Describe how the brand writes, list words it never uses and the hashtags it always adds. Every rewrite, format, agent post and Inbox reply follows it.',
-         ['Voice, words to avoid and hashtags per brand', 'Words to avoid flagged before you post', 'Ask for any change in your own words', 'Saved snippets and short links with click counts'], ZVIS['z-prev']),
+         ['Voice, words to avoid and hashtags per brand', 'Words to avoid flagged before you post', 'Ask for any change in your own words', 'Saved snippets and short links with click counts'], kit_mock()),
 ], '', ('Better posts,', 'in less time.'), [
     ('Which AI writes the rewrites?', 'Claude, from Anthropic.'),
     ('Which models make pictures and videos?', f'Pictures: {", ".join(MODELS_IMG)}. Videos: {", ".join(MODELS_VID)}.'),
