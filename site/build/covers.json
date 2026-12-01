@@ -61,5 +61,11 @@
   {"slug": "ai-social-media-intelligence-platforms", "type": "analytics", "networks": ["x", "instagram", "linkedin"]},
   {"slug": "healthcare-brands-on-social-media", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"},
   {"slug": "ai-personal-branding-tools", "type": "list", "bg": "yolk", "tools": ["taplio.com", "canva.com", "typefully.com", "chatgpt.com"]},
-  {"slug": "ai-powered-content-assistants", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "canva.com", "buffer.com", "descript.com"]}
+  {"slug": "ai-powered-content-assistants", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "canva.com", "buffer.com", "descript.com"]},
+  {"slug": "ai-tools-for-content-creators", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "opus.pro", "typefully.com"]},
+  {"slug": "ai-video-tools-for-startups", "type": "list", "bg": "yolk", "tools": ["capcut.com", "descript.com", "veed.io", "opus.pro"]},
+  {"slug": "b2b-linkedin-content-tools", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["sproutsocial.com", "agorapulse.com", "canva.com", "authoredup.com"]},
+  {"slug": "client-management-tools-social-media-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sendible.com", "agorapulse.com"]},
+  {"slug": "ai-agents-for-content-creation", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "opus.pro", "canva.com"]},
+  {"slug": "ai-engagement-tools-social-media", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "metricool.com"]}
 ]
