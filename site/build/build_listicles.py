@@ -274,7 +274,7 @@ def recap(p):
         tid = it['id']
         href = utm('https://capybaroar.com/') if tid == 'capybaroar' else f['home']
         rel = '' if tid == 'capybaroar' else ' rel="nofollow noopener" target="_blank"'
-        st = rating(p, k, tid).split(' ')[0] if not rating(p, k, tid).startswith('<') else '&ndash;'
+        st = (re.match(r'⭐+', rating(p, k, tid)) or [None])[0] or '&ndash;'
         rows += (f'<tr><th scope="row"><a href="{esc(href)}"{rel}>{logo(tid, 20)}<span>{esc(f["name"])}</span></a></th>'
                  f'<td>{st}</td><td>{esc(it["best"])}</td><td>{esc(start_price(it))}</td></tr>')
     return (f'<h2 id="recap">{esc(p["recapH2"])}</h2>\n'

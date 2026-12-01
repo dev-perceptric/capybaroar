@@ -15,7 +15,7 @@ POST = {
     'quizH3': 'Video Editing Apps for Android: Quick Match',
     'intro': '''<p>Most Reels, TikToks and Shorts are filmed on a phone. If your phone runs Android, you can do the whole edit there too, from the first cut to the captions. The hard part is picking an app, because Google Play has a long list of video editors that look alike.</p>
 <p>A good video editing app for Android lets you trim clips, add captions and music, and export a vertical video that looks sharp in the feed. Creators and small businesses use one to post short videos every week without opening a laptop.</p>
-<p>Capybaroar is our own product. It is not a video editor, so it sits last on this list, with a plain note on how it fits once your clips are ready. Below are 11 apps with their Google Play ratings and prices, checked in November and December 2026. 📱</p>''',
+<p>Capybaroar is our own product. It is not a video editor, so it sits last on this list, with a plain note on how it fits once your clips are ready. Below are 11 apps with real prices, plus Google Play ratings for the 10 editors, checked in November and December 2026. 📱</p>''',
     'whatH2': 'What Is a Video Editing App for Android?',
     'what': {
         'def': 'A video editing app for Android is a phone app that lets you cut, caption and export videos on an Android phone, ready to post as Reels, TikToks or Shorts.',
