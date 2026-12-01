@@ -37,5 +37,14 @@
   {"id": "grammarly", "name": "Grammarly", "domain": "grammarly.com", "home": "https://www.grammarly.com", "pricing": "https://www.grammarly.com/plans"},
   {"id": "easygen", "name": "EasyGen", "domain": "easygen.io", "home": "https://easygen.io", "pricing": "https://easygen.io"},
   {"id": "typegrow", "name": "TypeGrow", "domain": "typegrow.com", "home": "https://typegrow.com", "pricing": "https://typegrow.com/pricing"},
-  {"id": "everyonesocial", "name": "EveryoneSocial", "domain": "everyonesocial.com", "home": "https://everyonesocial.com", "pricing": "https://everyonesocial.com/pricing/"}
+  {"id": "everyonesocial", "name": "EveryoneSocial", "domain": "everyonesocial.com", "home": "https://everyonesocial.com", "pricing": "https://everyonesocial.com/pricing/"},
+  {"id": "submagic", "name": "Submagic", "domain": "submagic.co", "home": "https://www.submagic.co", "pricing": "https://www.submagic.co/pricing"},
+  {"id": "captions", "name": "Captions", "domain": "captions.ai", "home": "https://captions.ai", "pricing": "https://captions.ai/pricing"},
+  {"id": "veed", "name": "VEED", "domain": "veed.io", "home": "https://www.veed.io", "pricing": "https://www.veed.io/pricing"},
+  {"id": "kapwing", "name": "Kapwing", "domain": "kapwing.com", "home": "https://www.kapwing.com", "pricing": "https://www.kapwing.com/pricing"},
+  {"id": "descript", "name": "Descript", "domain": "descript.com", "home": "https://www.descript.com", "pricing": "https://www.descript.com/pricing"},
+  {"id": "zubtitle", "name": "Zubtitle", "domain": "zubtitle.com", "home": "https://zubtitle.com", "pricing": "https://zubtitle.com/pricing"},
+  {"id": "sprinklr", "name": "Sprinklr", "domain": "sprinklr.com", "home": "https://www.sprinklr.com", "pricing": "https://www.sprinklr.com"},
+  {"id": "meltwater", "name": "Meltwater", "domain": "meltwater.com", "home": "https://www.meltwater.com/en", "pricing": "https://www.meltwater.com/en/pricing"},
+  {"id": "youscan", "name": "YouScan", "domain": "youscan.io", "home": "https://youscan.io", "pricing": "https://youscan.io/pricing/"}
 ]

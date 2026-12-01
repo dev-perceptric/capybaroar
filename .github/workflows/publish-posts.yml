@@ -28,6 +28,8 @@ jobs:
           ref: claude/compassionate-bell-kidk43
       - name: Build the site
         run: |
+          # Some build scripts read /home/user/capybaroar/..., the path used on the machines that write posts.
+          sudo mkdir -p /home/user && sudo ln -sfn "$GITHUB_WORKSPACE" /home/user/capybaroar
           python3 site/build/build_tools.py
           python3 site/build/build_home_v2.py
       - name: Commit and deploy if a post came due

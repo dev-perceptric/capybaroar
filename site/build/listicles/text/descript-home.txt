@@ -1,0 +1,320 @@
+https://www.descript.com
+captured 2026-12-01
+
+AI VIDEO EDITOR
+AI-editing for every kind of video
+
+Direct your AI co-editor to do your video editing for you, or do it yourself with intuitive editing tools. With Descript, video editing is as easy as typing.
+
+Get started for free
+Press O for more options
+	
+	
+	
+	
+Press O for more options
+	
+	
+	
+	
+Press O for more options
+	
+	
+	
+	
+Press O for more options
+	
+	
+	
+	
+Press O for more options
+	
+	
+	
+	
+
+Enterprise teams at Amazon, Canva, Salesforce, and tons of others use Descript. Is that good enough for you?
+
+“Descript changed our workflow by turning hours of timeline scrubbing into quick insights and batch social cuts. That's saved our team significant time.”
+
+Content Producer, LinkedIn
+
+“What sold me on Descript was the ease of having a recording solution and an editing solution in the same platform.”
+
+CMO, Revelo
+
+“If your plan is to scale your academy large and globally, and you have a small team that you need to make mighty, Descript is a really powerful companion to have.”
+
+Production Lead, Hubspot
+
+The whole workflow, right here
+Record
+Edit
+Refine
+Share
+Multiply
+
+01
+
+Record
+
+Some footage you shot. A script you wrote. A Zoom call. Whatever you’ve got, drop it in. Descript transcribes it in seconds—then you're off and editing.
+
+Underlord AI editor
+Video templates
+Import media
+Remote recording
+
+02
+
+Edit
+
+Edit your words to edit your video. Copy-paste, drag-and-drop. Cut filler words and retakes in a click. The timeline's there if you need it.
+
+Text-based video editing
+Video transcription
+Remove filler words
+Remove retakes
+
+03
+
+Refine
+
+Clean up your audio, correct your eye contact, fix your lighting, smooth all those jump cuts. One click apiece.
+
+Remove background noise
+Regenerate audio & video
+Add scenes & layouts
+Collaboration
+
+04
+
+Share
+
+Send a link, get comments right on the video. Instantly add captions, generate a thumbnail and YouTube description. Export like *snap*.
+
+Export
+Add captions to video
+Generate YouTube thumbnails
+Get a transcript
+
+05
+
+Multiply
+
+One video, every destination. Translate to dozens of languages. Reformat for all the platforms: YouTube, TikTok, LinkedIn, wherever.
+
+Create video clips
+Translate video
+Highlights
+API MCP (IYKYK)
+AI tools that change what’s possible
+
+Text-based editing
+
+Whether you record in Descript or drag in a recording, you'll get an instant transcript. Then edit your video by editing the text. It's that simple.
+
+Edit video now
+
+Studio Sound. No studio required.
+
+Crisp, clear, pristine audio with AI-powered background-noise removal and voice enhancement. One click.
+
+Clean up your audio
+
+Your all-purpose video agent
+
+Underlord is your AI video editor. It can turn a raw recording into a tight cut in minutes. Tell it what you want or ask it what you need. Either way, it does the heavy lifting.
+
+Start editing with Underlord
+
+Every size, every shape, every platform.
+
+Combine Descript's AI & easy editing with your creativity to turn your long-form video or podcast into clips that (might) go viral (maybe).
+
+Make clips now
+
+Can’t find the perfect B-roll? Generate it.
+
+Fill in the gaps with generated video, voice audio, music, and images that blend seamlessly with your footage. Generated with your choice of models.
+
+Generate some video
+All your video starts (and finishes) here
+
+Your marketing team, your sales engineer, your support reps, your CEO — all making video now. Good thing there's a single tool they can all use.
+
+01
+Video podcasts
+02
+Create clips
+03
+Transcribe video
+04
+Audio cleanup
+05
+Make video with AI
+06
+Screen recording
+Your favorite podcasters use it. So can you.
+
+Record, transcribe, edit, make clips, and publish, all in the same place. Do it yourself, or have Underlord do the hard parts for you.
+
+Start your podcast
+
+DESCRIPT FOR BUSINESS
+
+Enterprise-grade security, brand controls, and collaboration
+
+We work alongside you to review, understand, and meet your security requirements.
+
+Book a demo
+
+SOC 2 Type II certified
+
+Audited annually by a third party, with the report available on request.
+
+SAML SSO and SCIM
+
+Use your ICP for easy and secure employee access to Descript with SSO or SCIM provisioning.
+
+GDPR compliant
+
+Recordings, transcripts, and projects handled to EU data protection standards.
+
+50%
+
+Cloudinary reduced post-production time by up to 50%
+
+116 HRS
+
+Algolia saved 116 hours of video production time
+
++100%
+
+Hubspot increased content production by 100%
+
+Don’t just take our word for it
+
+With a 4.6-out-of-5-star rating and a bunch of distinctions on G2, Descript’s users have declared it an industry standard in the video & podcasting world.
+
+4.6 Average Rating
+
+936 Reviews
+
+"Being able to edit audio or video just by deleting words in a transcript makes the whole process feel like working in a Google Doc rather than wrestling with a complex timeline. It's a total game-changer for speed and sanity."
+
+Ayesha N.
+Customer Success Manager
+
+“I'm a professional editor and a creator on YouTube for years, well versed in a myriad of different editing software, but there is nothing on the market today as fast and intuitive as Descript.”
+
+Nadia A.
+Digital Strategist
+
+“As a team of one, this tool has unlocked exponential content creation and repurposing power for me. The AI features are smooth and fairly easy to use.”
+
+Shreyas M.
+Product Marketing Lead
+Frequently asked questions
+What is Descript?
+
+Descript is an AI video and audio editor that lets you edit by editing text. You record or upload, Descript's AI transcribes it, then you cut, trim, and rearrange the video by changing the transcript.
+
+How does editing by text work?
+
+You edit video the way you edit a doc. Descript's AI transcribes your recording, so deleting a word deletes that moment of video and moving a sentence moves the footage with it.
+
+Is Descript free?
+
+There's a free plan, no credit card required. Record, edit, and publish for free, and upgrade only when you outgrow the limits.
+
+Is Descript good for beginners?
+
+You edit by deleting words in a transcript, so most people make their first cuts within minutes. The timeline is there for fine control when you want it, but you can make a whole video without touching it.
+
+What files can I bring into Descript?
+
+Drag in video, audio, or a recording from a Zoom call; Descript's AI transcribes it so you can start editing right away. There is nothing to convert or migrate first.
+
+Will the AI edits look obviously AI?
+
+They shouldn’t. The goal is footage that looks like you shot it in the room, not something that looks processed. you control how far the AI goes, or turn it off.
+
+Is it secure enough for my team or company?
+
+SOC 2 Type II, SAML SSO and SCIM, and GDPR compliance, plus admin controls for users, permissions, and separate drives. Security reviews welcome — book a demo and we'll walk through it.
+
+From raw footage to finished video, faster
+
+Video can help almost everybody on your team communicate—with customers and prospects, or with each other. Descript makes it possible for all of them to say what they have to say, with video that looks and sounds good. No video team required.
+
+Get started for free
+Book a demo
+
+© Descript 2026
+
+Features
+
+All features
+Underlord
+Video Editing
+Podcasting
+Create Clips
+Transcription
+Rooms
+Screen Recording
+Captions and subtitles
+Translate video
+Eye Contact
+Text-to-Speech
+Studio Sound
+Regenerate
+Green Screen
+
+Product
+
+Pricing
+Download
+Status
+Changelog
+Feature Requests
+Video Editing MCP
+Integrations
+
+Resources
+
+Blog
+Tools
+Community & Events
+Affiliate Program
+Help & Support
+
+Company
+
+About Us
+Careers
+Research
+Ethics
+Privacy
+Terms
+
+Guides
+
+All guides
+How to record a podcast
+How to start a YouTube channel
+How to make a slideshow on TikTok
+YouTube video size guide
+How to create a YouTube video
+How to clip and trim YouTube Videos
+
+Tools
+
+All tools
+Video Editor
+Audio to Text Converter
+Video Background Changer
+Add Music to Audio
+AI Video Describer
+Descript for teams
+Descript for enterprise
