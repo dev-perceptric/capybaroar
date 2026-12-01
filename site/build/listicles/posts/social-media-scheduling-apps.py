@@ -40,7 +40,7 @@ POST = {
             ('An agency', ['capybaroar', 'socialpilot', 'vistasocial']),
             ('A large brand team', ['hootsuite', 'sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'zoho']),
+            ('Free or under $10', ['buffer', 'publer', 'zoho']),
             ('$10 to $50', ['capybaroar', 'later', 'contentstudio', 'socialpilot', 'loomly']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'agorapulse']),
             ('More than $150', ['hootsuite', 'sprout'])]},
@@ -57,7 +57,7 @@ POST = {
                   '<a href="/posting-queue">Posting queues</a> and <a href="/bulk-scheduling">bulk upload</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts the week for review',
                   '<a href="/mcp">MCP server</a> on every plan',
-                  '<a href="/pricing">Free plan</a> with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a phone-first scheduling app']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Unlimited posts, one inbox',
          'overview': '<p>Hootsuite is one of the most popular social media scheduling apps for brand teams that manage many accounts. Hootsuite says it was the first, and that over 25 million users have used it in 18 years. Every plan includes unlimited scheduled posts, best times to post and one inbox for messages and comments. Its Wisdom AI drafts posts, and MCP connectors link it to ChatGPT, Claude, Copilot and Gemini.</p>',

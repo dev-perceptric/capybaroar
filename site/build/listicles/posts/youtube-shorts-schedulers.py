@@ -34,7 +34,7 @@ POST = {
             ('Clips I film for each network', ['capybaroar', 'later', 'buffer', 'publer']),
             ('A library of evergreen clips', ['socialbee', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'zoho']),
+            ('Free or under $10', ['buffer', 'publer', 'zoho']),
             ('$10 to $50', ['capybaroar', 'later', 'metricool', 'contentstudio', 'sendible', 'socialbee', 'opusclip']),
             ('More than $50', ['agorapulse', 'vistasocial', 'capybaroar'])]},
         {'q': 'What do you need most?', 'options': [
@@ -43,7 +43,7 @@ POST = {
             ('Client work for an agency', ['sendible', 'vistasocial', 'capybaroar']),
             ('Captions on every clip', ['opusclip'])]},
         {'q': 'Who will use the tool?', 'options': [
-            ('Just me', ['buffer', 'publer', 'later', 'socialbee', 'opusclip']),
+            ('Just me', ['buffer', 'publer', 'later', 'socialbee', 'opusclip', 'capybaroar']),
             ('A small team', ['capybaroar', 'metricool', 'contentstudio', 'zoho']),
             ('An agency', ['sendible', 'vistasocial', 'capybaroar']),
             ('A larger business team', ['agorapulse', 'capybaroar'])]},
@@ -54,8 +54,8 @@ POST = {
          'pros': ['<a href="/youtube-video-scheduler">YouTube uploads</a> next to TikTok and Reels',
                   '<a href="/social-media-calendar">One calendar</a> for 14 networks',
                   '<a href="/ai-social-media-agent">AI agent</a> that plans the week as drafts',
-                  '<a href="/ai-studio">AI video</a> from credits on paid plans',
-                  '<a href="/pricing">Free plan</a> with <a href="/social-media-inbox">one inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/ai-studio">AI video</a> from credits on every plan',
+                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">one inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a long-video clipping tool']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Names Shorts by name',
          'overview': '<p>Buffer is one of the most widely used YouTube Shorts schedulers for creators and small brands that post short video to a few channels. Its homepage names YouTube Shorts next to TikTok, Instagram, Threads and eight more platforms. Pricing is per channel, at $5 a month on Essentials billed yearly. Its simple setup makes it a popular pick for solo creators who are just starting with Shorts.</p>',
@@ -110,6 +110,6 @@ POST = {
         ('How do YouTube Shorts schedulers publish videos?', 'YouTube Shorts schedulers publish videos through YouTube\'s official API. You upload the clip in a web app or phone app, set the title and other details, and pick a time. YouTube then treats a short vertical upload as a Short. Some tools, like clip makers, also cut long videos into Shorts first.'),
         ('Why use a YouTube Shorts scheduler for your channel?', 'A YouTube Shorts scheduler keeps your channel posting on a steady plan, even in weeks when you are busy filming. You batch a week of clips at once, post at good times and send the same video to TikTok and Reels. That saves hours and keeps your channel active.'),
         ('What features should modern YouTube Shorts schedulers include?', 'Modern YouTube Shorts schedulers should include a calendar, title and upload settings, cross-posting to TikTok and Reels, and analytics for each clip. A shared inbox for comments matters once the channel grows. The newest tools add an AI agent that plans the whole week across every network for you to review.'),
-        ('Which tool is recommended for teams that need more than YouTube Shorts scheduling?', 'For teams that need more than YouTube Shorts scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Creators who cut Shorts from long videos may prefer OpusClip, and solo creators on a budget may prefer Publer.'),
+        ('Which tool is recommended for teams that need more than YouTube Shorts scheduling?', 'For teams that need more than YouTube Shorts scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on every plan. Creators who cut Shorts from long videos may prefer OpusClip, and solo creators on a budget may prefer Publer.'),
     ],
 }

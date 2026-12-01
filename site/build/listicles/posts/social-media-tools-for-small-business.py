@@ -35,7 +35,7 @@ POST = {
             ('One part-time marketer', ['capybaroar', 'metricool', 'contentstudio', 'iconosquare']),
             ('A small team', ['capybaroar', 'socialpilot', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $15', ['capybaroar', 'buffer', 'zoho', 'publer', 'iconosquare']),
+            ('Free or under $15', ['buffer', 'zoho', 'publer', 'iconosquare']),
             ('$15 to $30', ['capybaroar', 'metricool', 'socialbee', 'later', 'contentstudio', 'socialpilot', 'pallyy']),
             ('About $50 or more', ['capybaroar', 'hootsuite'])]},
         {'q': 'What would help most?', 'options': [
@@ -51,12 +51,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media tools for small business owners who want social media done in less time. Instead of only scheduling what you write, it lets an AI agent plan and draft a week of posts that you check and approve. Creator costs $29 a month for 1 member, 8 channels and unlimited posts. That makes it a strong fit for small teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media tools for small business owners who want social media done in less time. Instead of only scheduling what you write, it lets an AI agent plan and draft a week of posts that you check and approve. Creator costs $29 a month for 3 members, 10 channels and unlimited posts. That makes it a strong fit for small teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">Schedules to 14 networks</a> from one calendar',
                   '<a href="/posting-queue">Posting queue</a> and <a href="/bulk-scheduling">bulk upload</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts a week of posts',
-                  '<a href="/social-media-inbox">One inbox</a> on every plan, Free included',
-                  '<a href="/link-in-bio">Link in bio</a> and a <a href="/pricing">free plan</a>'],
+                  '<a href="/social-media-inbox">One inbox</a> on every plan, Solo included',
+                  '<a href="/link-in-bio">Link in bio</a> and a <a href="/pricing">14-day free trial</a>'],
          'cons': ['Not a full enterprise listening suite']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Low price for few channels',
          'overview': '<p>Buffer is one of the most popular social media tools for small businesses that post to two or three networks. You pay $5 a month per channel on Essentials, billed yearly, so a shop on Facebook, Instagram and Google Business Profile pays $15 a month. The AI Assistant and a community inbox come with every plan. This makes it a common choice for owners who want a low, predictable bill.</p>',

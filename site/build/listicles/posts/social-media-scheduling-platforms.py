@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media scheduling platforms for teams that want to plan, review and publish for many brands in one place. Instead of only putting posts on a shared calendar, it adds approvals on Pro and Agency, and clients who only approve never take a paid seat. Pro covers 5 members and 5 brands for $49 a month. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media scheduling platforms for teams that want to plan, review and publish for many brands in one place. Instead of only putting posts on a shared calendar, it adds approvals on Pro and Agency, and clients who only approve never take a paid seat. Pro covers unlimited members and 5 brands for $49 a month. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">One calendar for 14 networks</a>',
                   '<a href="/post-approval">Approvals</a> where client reviewers take no seat',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts the week for team review',

@@ -34,7 +34,7 @@ POST = {
             ('Posts with photos and video', ['capybaroar', 'later', 'vistasocial']),
             ('The same idea on many networks', ['capybaroar', 'buffer', 'typefully'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'typefully', 'hypefury', 'iconosquare']),
+            ('Free or under $10', ['buffer', 'publer', 'typefully', 'hypefury', 'iconosquare']),
             ('$10 to $50', ['capybaroar', 'later', 'metricool', 'sendible']),
             ('More than $50', ['sprout', 'agorapulse', 'vistasocial'])]},
         {'q': 'What do you need most?', 'options': [
@@ -43,7 +43,7 @@ POST = {
             ('Reports for clients', ['sendible', 'metricool', 'iconosquare']),
             ('Finding people to reply to', ['hypefury'])]},
         {'q': 'Who will use the tool?', 'options': [
-            ('Just me', ['typefully', 'hypefury', 'publer', 'buffer']),
+            ('Just me', ['typefully', 'hypefury', 'publer', 'buffer', 'capybaroar']),
             ('A small team', ['capybaroar', 'later', 'metricool']),
             ('An agency', ['sendible', 'vistasocial', 'capybaroar']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
@@ -55,7 +55,7 @@ POST = {
                   '<a href="/posting-queue">Posting queue</a> for daily Threads posts',
                   '<a href="/ai-social-media-agent">AI agent</a> that writes the week for review',
                   '<a href="/social-media-inbox">One inbox</a> for replies on every plan',
-                  '<a href="/mcp">MCP server and REST API</a>, Free included'],
+                  '<a href="/mcp">MCP server and REST API</a>, Solo included'],
          'cons': ['Not a Threads-only writing app']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Threads replies in one inbox',
          'overview': '<p>Buffer is one of the most established Threads scheduling tools for creators and small brands that post across text networks. It can publish full threads to X, Bluesky, Threads and Mastodon, and its inbox handles replies to comments on Threads posts. Pricing is $5 a month per channel on Essentials, billed yearly. Its simple per-channel model makes it a popular pick for solo creators trying Threads for the first time.</p>',
@@ -110,6 +110,6 @@ POST = {
         ('How do Threads scheduling tools publish posts?', 'Threads scheduling tools publish posts through the official Threads API. You write the post in a web app or phone app, choose a time and the tool posts it for you. Many tools also cross-post the same idea to X, Bluesky and LinkedIn, and some bring replies back into one inbox.'),
         ('Why use a Threads scheduling tool for your brand?', 'A Threads scheduling tool keeps your brand posting every day, even in busy weeks. You write a week of posts at once, post at good times and answer replies from one place. That saves time each day and keeps your account active while the conversation is moving.'),
         ('What features should modern Threads scheduling tools include?', 'Modern Threads scheduling tools should include a calendar, text, photo and video posts, cross-posting to other text networks and analytics for each post. An inbox for replies matters once people start talking back. The newest tools add an AI agent that plans and writes the whole week for you to review.'),
-        ('Which tool is recommended for teams that need more than Threads scheduling?', 'For teams that need more than Threads scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Writers who only post text may prefer Typefully, and creators who sell to their audience may prefer Hypefury.'),
+        ('Which tool is recommended for teams that need more than Threads scheduling?', 'For teams that need more than Threads scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on every plan. Writers who only post text may prefer Typefully, and creators who sell to their audience may prefer Hypefury.'),
     ],
 }

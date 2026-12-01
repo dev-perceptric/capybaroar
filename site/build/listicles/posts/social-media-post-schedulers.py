@@ -35,7 +35,7 @@ POST = {
             ('Recycled evergreen posts', ['socialbee', 'publer', 'postiz']),
             ('Let AI write them', ['capybaroar', 'postiz', 'vistasocial'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'metricool']),
+            ('Free or under $10', ['buffer', 'publer', 'metricool']),
             ('$10 to $50', ['capybaroar', 'socialpilot', 'socialbee', 'metricool', 'contentstudio', 'later', 'pallyy', 'postiz']),
             ('More than $50', ['hootsuite', 'vistasocial', 'capybaroar'])]},
         {'q': 'What matters most?', 'options': [
@@ -44,7 +44,7 @@ POST = {
             ('Client sets for an agency', ['pallyy', 'socialpilot', 'vistasocial']),
             ('Posting times by network', ['later', 'hootsuite'])]},
         {'q': 'Who will use the tool?', 'options': [
-            ('Just me', ['buffer', 'publer', 'socialbee', 'later']),
+            ('Just me', ['buffer', 'publer', 'socialbee', 'later', 'capybaroar']),
             ('A small team', ['capybaroar', 'metricool', 'contentstudio']),
             ('An agency', ['socialpilot', 'pallyy', 'vistasocial', 'capybaroar']),
             ('A large brand team', ['hootsuite'])]},
@@ -56,7 +56,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> for weeks of posts',
                   '<a href="/ai-social-media-agent">AI agent</a> that fills the week from one message',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Free plan</a> with 30 scheduled posts a month'],
+                  '<a href="/pricing">Unlimited scheduled posts</a> from $15 a month'],
          'cons': ['Not a social listening suite']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Unlimited posts on every plan',
          'overview': '<p>Hootsuite is one of the most popular social media post schedulers for brand teams that post at high volume. Every plan includes unlimited scheduled posts, and bulk scheduling and best times to post help fill the calendar fast. Its Wisdom AI generates posts and images, and Professional adds automated inbox replies. This makes it a common choice for social media pros who run busy brand calendars.</p>',
@@ -111,6 +111,6 @@ POST = {
         ('How do social media post schedulers publish posts?', 'Social media post schedulers publish posts through each network\'s official API. You add a post to a queue or a calendar slot, and the tool sends it at that time. Many tools also load posts in bulk from a CSV file, recycle evergreen posts or post new blog articles through RSS.'),
         ('Why use a social media post scheduler for your business?', 'A social media post scheduler keeps your business posting on a steady plan without daily effort. You set posting times once, load weeks of posts in one sitting and let evergreen posts go out again. That saves hours each week and keeps your feed from going quiet.'),
         ('What features should modern social media post schedulers include?', 'Modern social media post schedulers should include posting queues, bulk upload from a spreadsheet, previews for each network and analytics on what went out. Recycling and RSS help the queue refill itself. The newest tools add an AI agent that plans and writes the week from one message, with drafts saved for your approval.'),
-        ('Which tool is recommended for teams that need more than post scheduling?', 'For teams that need more than post scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with posting queues and bulk upload, plus an AI agent on paid plans. Solo marketers who mostly recycle evergreen posts may prefer SocialBee, and creators on a tight budget may prefer Publer.'),
+        ('Which tool is recommended for teams that need more than post scheduling?', 'For teams that need more than post scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with posting queues and bulk upload, plus an AI agent on every plan. Solo marketers who mostly recycle evergreen posts may prefer SocialBee, and creators on a tight budget may prefer Publer.'),
     ],
 }

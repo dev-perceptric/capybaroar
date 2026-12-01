@@ -35,7 +35,7 @@ POST = {
             ('An agency', ['capybaroar', 'sendible', 'vistasocial']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'metricool']),
+            ('Free or under $10', ['buffer', 'publer', 'metricool']),
             ('$10 to $50', ['capybaroar', 'later', 'metricool', 'contentstudio', 'postiz', 'opusclip']),
             ('$50 to $150', ['capybaroar', 'sendible', 'vistasocial', 'agorapulse', 'sprout']),
             ('More than $150', ['sprout'])]},
@@ -112,6 +112,6 @@ POST = {
         ('How do TikTok post schedulers publish videos?', 'TikTok post schedulers publish videos through TikTok\'s official API. You upload the clip in a web app or phone app, write the caption and pick a time. Some tools post the video for you, while others send a phone reminder so you can finish it in the TikTok app when it is due.'),
         ('Why use a TikTok post scheduler for your brand?', 'A TikTok post scheduler keeps your brand posting short video on a steady plan. You batch a week of clips in one sitting, post when your viewers are online and reuse each clip on Reels or Shorts. That saves hours every week and keeps your feed from going quiet.'),
         ('What features should modern TikTok post schedulers include?', 'Modern TikTok post schedulers should include bulk video upload, custom cover frames, feed previews and analytics on each video. Teams also need approvals and one place to answer comments. The newest tools add an AI agent that plans and writes the week, and they put TikTok on one calendar with every other network.'),
-        ('Which tool is recommended for teams that need more than TikTok scheduling?', 'For teams that need more than TikTok scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Creators who plan TikTok next to Instagram may prefer Later, and creators who cut long videos into clips may prefer OpusClip.'),
+        ('Which tool is recommended for teams that need more than TikTok scheduling?', 'For teams that need more than TikTok scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on every plan. Creators who plan TikTok next to Instagram may prefer Later, and creators who cut long videos into clips may prefer OpusClip.'),
     ],
 }

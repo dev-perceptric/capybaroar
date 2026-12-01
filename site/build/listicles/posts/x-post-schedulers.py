@@ -36,7 +36,7 @@ POST = {
             ('An agency', ['capybaroar', 'sendible', 'vistasocial']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'typefully', 'publer']),
+            ('Free or under $10', ['buffer', 'typefully', 'publer']),
             ('$10 to $50', ['capybaroar', 'metricool', 'contentstudio', 'postiz', 'planable']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'sendible', 'agorapulse', 'sprout']),
             ('More than $150', ['sprout'])]},
@@ -113,6 +113,6 @@ POST = {
         ('How do X post schedulers publish posts and threads?', 'X post schedulers publish posts and threads through the X API. You write the post in a web app or browser extension, add media and pick a time, and the tool posts it for you. Because the X API costs money to use, some tools charge an add-on for X or leave it off free plans.'),
         ('Why use an X post scheduler for your brand?', 'An X post scheduler keeps your brand posting on X several times a day without someone at the keyboard. You write a week of posts and threads in one sitting, post when your followers are online and keep replies in one place. That saves hours and keeps your account visible.'),
         ('What features should modern X post schedulers include?', 'Modern X post schedulers should include thread scheduling, a posting queue, replies and DMs in one place and analytics on each post. Teams also need approvals once several people write. The newest tools add an AI agent that plans and writes the week, and they put X on one calendar with every other network.'),
-        ('Which tool is recommended for teams that need more than X scheduling?', 'For teams that need more than X scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Writers who post mostly on X may prefer Typefully, and teams that need X comments and DMs handled may prefer Agorapulse.'),
+        ('Which tool is recommended for teams that need more than X scheduling?', 'For teams that need more than X scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on every plan. Writers who post mostly on X may prefer Typefully, and teams that need X comments and DMs handled may prefer Agorapulse.'),
     ],
 }
