@@ -54,5 +54,7 @@
   {"slug": "ai-social-media-schedulers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "hootsuite.com", "later.com", "publer.com"]},
   {"slug": "ai-tools-social-content-library-cleanup", "type": "list", "bg": "yolk", "tools": ["canva.com", "hootsuite.com", "later.com", "sproutsocial.com"]},
   {"slug": "ai-social-media-tools-miami", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "canva.com", "capcut.com"]},
-  {"slug": "ai-tools-for-b2b-marketing-teams", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "claude.com"]}
+  {"slug": "ai-tools-for-b2b-marketing-teams", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "claude.com"]},
+  {"slug": "ai-first-social-media-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "opus.pro", "predis.ai", "captions.ai"]},
+  {"slug": "ai-tools-for-finance-creators", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "canva.com", "descript.com", "typefully.com"]}
 ]
