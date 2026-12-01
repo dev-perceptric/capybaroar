@@ -1,0 +1,667 @@
+[
+ {
+  "name": "Cleveland Clinic",
+  "category": "Hospitals and health systems",
+  "known_for": "Cleveland Clinic is a nonprofit academic medical center based in Ohio that provides hospital care, research and medical education.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "ClevelandClinic",
+  "linkedin": "https://www.linkedin.com/company/cleveland-clinic",
+  "site": "https://my.clevelandclinic.org/"
+ },
+ {
+  "name": "Kaiser Permanente",
+  "category": "Hospitals and health systems",
+  "known_for": "Kaiser Permanente is a U.S. health care organization that combines health plans with its own hospitals, medical offices and doctors.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "aboutKP",
+  "linkedin": "https://www.linkedin.com/company/kaiser-permanente",
+  "site": "https://about.kaiserpermanente.org/"
+ },
+ {
+  "name": "NYU Langone Health",
+  "category": "Hospitals and health systems",
+  "known_for": "NYU Langone Health is an academic health system in New York that combines patient care, medical education and research.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "nyulangone",
+  "linkedin": "https://www.linkedin.com/company/nyulangonehealth",
+  "site": "https://nyulangone.org/"
+ },
+ {
+  "name": "MD Anderson Cancer Center",
+  "category": "Hospitals and health systems",
+  "known_for": "The University of Texas MD Anderson Cancer Center in Houston treats cancer and runs research on cancer treatment and prevention.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "mdandersonnews",
+  "linkedin": "https://www.linkedin.com/company/md-anderson-cancer-center",
+  "site": "https://www.mdanderson.org/"
+ },
+ {
+  "name": "Memorial Sloan Kettering Cancer Center",
+  "category": "Hospitals and health systems",
+  "known_for": "Memorial Sloan Kettering Cancer Center in New York City is a hospital and research center focused on cancer treatment and research.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "MSKCancerCenter",
+  "linkedin": "https://www.linkedin.com/company/memorial-sloan-kettering-cancer-center",
+  "site": "https://www.mskcc.org/"
+ },
+ {
+  "name": "St. Jude Children's Research Hospital",
+  "category": "Hospitals and health systems",
+  "known_for": "St. Jude Children's Research Hospital in Memphis treats childhood cancers and other serious diseases, and families never get a bill for treatment.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "StJude",
+  "linkedin": "https://www.linkedin.com/company/st-jude-childrens-research-hospital",
+  "site": "https://www.stjude.org/"
+ },
+ {
+  "name": "UCLA Health",
+  "category": "Hospitals and health systems",
+  "known_for": "UCLA Health is the academic health system of the University of California, Los Angeles, with hospitals and clinics across Southern California.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "uclahealth",
+  "linkedin": "https://www.linkedin.com/company/ucla-health",
+  "site": "https://www.uclahealth.org/"
+ },
+ {
+  "name": "Charité – Universitätsmedizin Berlin",
+  "category": "Hospitals and health systems",
+  "known_for": "Charité is a university hospital in Berlin, Germany, that provides patient care, medical research and teaching for doctors.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "chariteberlin",
+  "linkedin": null,
+  "site": "https://www.charite.de/en/"
+ },
+ {
+  "name": "Great Ormond Street Hospital",
+  "category": "Hospitals and health systems",
+  "known_for": "Great Ormond Street Hospital in London is an NHS children's hospital that has treated children with rare and complex conditions since 1852.",
+  "platforms": [
+   "linkedin",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/company/great-ormond-street-hospital-for-children-nhs-trust",
+  "site": "https://www.gosh.nhs.uk/"
+ },
+ {
+  "name": "Apollo Hospitals",
+  "category": "Hospitals and health systems",
+  "known_for": "Apollo Hospitals is a private hospital network in India that offers emergency care and treatment across many medical specialties.",
+  "platforms": [
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "HospitalsApollo",
+  "linkedin": null,
+  "site": "https://www.apollohospitals.com/"
+ },
+ {
+  "name": "SickKids (The Hospital for Sick Children)",
+  "category": "Hospitals and health systems",
+  "known_for": "SickKids is a children's hospital and research center in Toronto, Canada, affiliated with the University of Toronto.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "SickKidsNews",
+  "linkedin": "https://www.linkedin.com/company/the-hospital-for-sick-children",
+  "site": "https://www.sickkids.ca/"
+ },
+ {
+  "name": "Pfizer",
+  "category": "Pharma and biotech",
+  "known_for": "Pfizer is a U.S. biopharmaceutical company that discovers, develops and sells medicines and vaccines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "Pfizer",
+  "linkedin": "https://www.linkedin.com/company/pfizer",
+  "site": "https://www.pfizer.com/"
+ },
+ {
+  "name": "Novartis",
+  "category": "Pharma and biotech",
+  "known_for": "Novartis is a Swiss pharmaceutical company that researches, develops and sells prescription medicines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "novartis",
+  "linkedin": "https://www.linkedin.com/company/novartis",
+  "site": "https://www.novartis.com/"
+ },
+ {
+  "name": "Roche",
+  "category": "Pharma and biotech",
+  "known_for": "Roche is a Swiss healthcare company, founded in Basel in 1896, that makes medicines and diagnostic tests.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "roche",
+  "linkedin": "https://www.linkedin.com/company/roche",
+  "site": "https://www.roche.com/"
+ },
+ {
+  "name": "AstraZeneca",
+  "category": "Pharma and biotech",
+  "known_for": "AstraZeneca is a British-Swedish biopharmaceutical company that researches, develops and sells prescription medicines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "AstraZeneca",
+  "linkedin": "https://www.linkedin.com/company/astrazeneca",
+  "site": "https://www.astrazeneca.com/"
+ },
+ {
+  "name": "Merck & Co. (MSD)",
+  "category": "Pharma and biotech",
+  "known_for": "Merck, known as MSD outside the United States and Canada, is a U.S. pharmaceutical company that makes medicines and vaccines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "Merck",
+  "linkedin": "https://www.linkedin.com/company/merck",
+  "site": "https://www.merck.com/"
+ },
+ {
+  "name": "Sanofi",
+  "category": "Pharma and biotech",
+  "known_for": "Sanofi is a French biopharmaceutical company that researches and develops medicines and vaccines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "sanofi",
+  "linkedin": "https://www.linkedin.com/company/sanofi",
+  "site": "https://www.sanofi.com/en"
+ },
+ {
+  "name": "GSK",
+  "category": "Pharma and biotech",
+  "known_for": "GSK is a British biopharmaceutical company that develops vaccines and specialty medicines.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "GSK",
+  "linkedin": "https://www.linkedin.com/company/glaxosmithkline",
+  "site": "https://www.gsk.com/en-gb/"
+ },
+ {
+  "name": "Novo Nordisk",
+  "category": "Pharma and biotech",
+  "known_for": "Novo Nordisk is a Danish healthcare company that makes treatments for diabetes, obesity and other serious chronic diseases.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "novonordisk",
+  "linkedin": "https://www.linkedin.com/company/novo-nordisk",
+  "site": "https://www.novonordisk.com/"
+ },
+ {
+  "name": "Amgen",
+  "category": "Pharma and biotech",
+  "known_for": "Amgen is a U.S. biotechnology company that discovers, develops, makes and delivers medicines for serious diseases.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "amgen",
+  "linkedin": "https://www.linkedin.com/company/amgen",
+  "site": "https://www.amgen.com/"
+ },
+ {
+  "name": "Gilead Sciences",
+  "category": "Pharma and biotech",
+  "known_for": "Gilead Sciences is a U.S. biopharmaceutical company that makes medicines for HIV, liver disease, cancer and inflammation.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "GileadSciences",
+  "linkedin": "https://www.linkedin.com/company/gilead-sciences",
+  "site": "https://www.gilead.com/"
+ },
+ {
+  "name": "Moderna",
+  "category": "Pharma and biotech",
+  "known_for": "Moderna is a U.S. biotechnology company that develops vaccines and medicines based on mRNA technology.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook"
+  ],
+  "x": "moderna_tx",
+  "linkedin": "https://www.linkedin.com/company/modernatx",
+  "site": "https://www.modernatx.com/"
+ },
+ {
+  "name": "Teladoc Health",
+  "category": "Health tech and digital health",
+  "known_for": "Teladoc Health is a virtual care company that gives people 24/7 online access to doctors, mental health support and specialty care.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "teladochealth",
+  "linkedin": "https://www.linkedin.com/company/teladoc-health",
+  "site": "https://www.teladochealth.com/"
+ },
+ {
+  "name": "Hinge Health",
+  "category": "Health tech and digital health",
+  "known_for": "Hinge Health offers virtual physical therapy and care programs for joint and muscle pain, pelvic health and migraine.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "hingehealth",
+  "linkedin": "https://www.linkedin.com/company/hinge-health",
+  "site": "https://www.hingehealth.com/"
+ },
+ {
+  "name": "Omada Health",
+  "category": "Health tech and digital health",
+  "known_for": "Omada Health is a virtual care company with programs that help members manage chronic conditions such as diabetes and high blood pressure.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook"
+  ],
+  "x": "omadahealth",
+  "linkedin": "https://www.linkedin.com/company/omada-health",
+  "site": "https://www.omadahealth.com/"
+ },
+ {
+  "name": "Doximity",
+  "category": "Health tech and digital health",
+  "known_for": "Doximity is an online network for U.S. doctors and other healthcare professionals, with tools for everyday clinical work.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "doximity",
+  "linkedin": "https://www.linkedin.com/company/doximity",
+  "site": "https://www.doximity.com/"
+ },
+ {
+  "name": "One Medical",
+  "category": "Health tech and digital health",
+  "known_for": "One Medical is an Amazon-owned primary care provider that offers in-office and virtual visits and books care through an app.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "onemedical",
+  "linkedin": "https://www.linkedin.com/company/one-medical-group",
+  "site": "https://www.onemedical.com/"
+ },
+ {
+  "name": "Headspace",
+  "category": "Health tech and digital health",
+  "known_for": "Headspace is a mental health app with guided meditation, sleep and mindfulness exercises.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "Headspace",
+  "linkedin": "https://www.linkedin.com/company/headspaceapp",
+  "site": "https://www.headspace.com/"
+ },
+ {
+  "name": "Talkspace",
+  "category": "Health tech and digital health",
+  "known_for": "Talkspace is an online therapy company that matches people with licensed therapists, with or without insurance.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook"
+  ],
+  "x": "talkspace",
+  "linkedin": "https://www.linkedin.com/company/talkspace-online-therapy",
+  "site": "https://www.talkspace.com/"
+ },
+ {
+  "name": "Ada Health",
+  "category": "Health tech and digital health",
+  "known_for": "Ada Health is a company whose symptom assessment app helps people understand their symptoms and decide on next steps in care.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "adahealth",
+  "linkedin": "https://www.linkedin.com/company/ada-health",
+  "site": "https://ada.com/"
+ },
+ {
+  "name": "Kry",
+  "category": "Health tech and digital health",
+  "known_for": "Kry is a digital healthcare provider that offers online doctor appointments and works with NHS services and health insurers.",
+  "platforms": [
+   "linkedin",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/company/kry-uk",
+  "site": "https://www.kry.co.uk/"
+ },
+ {
+  "name": "Dexcom",
+  "category": "Health tech and digital health",
+  "known_for": "Dexcom is a U.S. medical device company that makes continuous glucose monitoring systems for people with diabetes.",
+  "platforms": [
+   "linkedin",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/company/dexcom",
+  "site": "https://www.dexcom.com/"
+ },
+ {
+  "name": "Siemens Healthineers",
+  "category": "Health tech and digital health",
+  "known_for": "Siemens Healthineers is a German medical technology company that makes imaging, diagnostic and other healthcare equipment.",
+  "platforms": [
+   "linkedin",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/company/siemens-healthineers",
+  "site": "https://www.siemens-healthineers.com/"
+ },
+ {
+  "name": "World Health Organization (WHO)",
+  "category": "Public health and nonprofits",
+  "known_for": "The World Health Organization is the United Nations agency that works to promote health and keep the world safe from health threats.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "WHO",
+  "linkedin": "https://www.linkedin.com/company/world-health-organization",
+  "site": "https://www.who.int/"
+ },
+ {
+  "name": "Centers for Disease Control and Prevention (CDC)",
+  "category": "Public health and nonprofits",
+  "known_for": "The CDC is the U.S. national public health agency that works to protect people from disease and other health threats.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "CDCgov",
+  "linkedin": "https://www.linkedin.com/company/centers-for-disease-control-and-prevention",
+  "site": "https://www.cdc.gov/"
+ },
+ {
+  "name": "American Heart Association",
+  "category": "Public health and nonprofits",
+  "known_for": "The American Heart Association is a U.S. nonprofit that works to reduce deaths from heart disease and stroke and teaches CPR.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "American_Heart",
+  "linkedin": "https://www.linkedin.com/company/american-heart-association",
+  "site": "https://www.heart.org/"
+ },
+ {
+  "name": "American Cancer Society",
+  "category": "Public health and nonprofits",
+  "known_for": "The American Cancer Society is a U.S. nonprofit that funds cancer research and offers patient services, education and early detection information.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "americancancer",
+  "linkedin": "https://www.linkedin.com/company/american-cancer-society",
+  "site": "https://www.cancer.org/"
+ },
+ {
+  "name": "Médecins Sans Frontières (Doctors Without Borders)",
+  "category": "Public health and nonprofits",
+  "known_for": "Médecins Sans Frontières is an independent international group that gives medical aid to people hit by conflict, epidemics and disasters.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "msf",
+  "linkedin": "https://www.linkedin.com/company/m-decins-sans-fronti-res-msf-",
+  "site": "https://www.msf.org/"
+ },
+ {
+  "name": "Gavi, the Vaccine Alliance",
+  "category": "Public health and nonprofits",
+  "known_for": "Gavi is a public-private partnership that helps vaccinate children in lower-income countries against some of the deadliest diseases.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "gavi",
+  "linkedin": "https://www.linkedin.com/company/gavi",
+  "site": "https://www.gavi.org/"
+ },
+ {
+  "name": "Pan American Health Organization (PAHO)",
+  "category": "Public health and nonprofits",
+  "known_for": "The Pan American Health Organization, founded in 1902, works with the countries of the Americas to improve their people's health.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "pahowho",
+  "linkedin": "https://www.linkedin.com/company/pan-american-health-organization",
+  "site": "https://www.paho.org/en"
+ },
+ {
+  "name": "British Heart Foundation",
+  "category": "Public health and nonprofits",
+  "known_for": "The British Heart Foundation is a UK charity that funds research into heart and circulatory diseases and supports people living with them.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube"
+  ],
+  "x": "TheBHF",
+  "linkedin": "https://www.linkedin.com/company/british-heart-foundation",
+  "site": "https://www.bhf.org.uk/"
+ },
+ {
+  "name": "Macmillan Cancer Support",
+  "category": "Public health and nonprofits",
+  "known_for": "Macmillan Cancer Support is a UK charity that helps people living with cancer with information, emotional support and money advice.",
+  "platforms": [
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "macmillancancer",
+  "linkedin": null,
+  "site": "https://www.macmillan.org.uk/"
+ },
+ {
+  "name": "National Alliance on Mental Illness (NAMI)",
+  "category": "Public health and nonprofits",
+  "known_for": "NAMI is a U.S. grassroots organization that offers support, education and advocacy for people affected by mental illness.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "NAMICommunicate",
+  "linkedin": "https://www.linkedin.com/company/nami",
+  "site": "https://www.nami.org/"
+ },
+ {
+  "name": "March of Dimes",
+  "category": "Public health and nonprofits",
+  "known_for": "March of Dimes is a U.S. nonprofit working on the health of moms and babies, including preventing premature birth and birth defects.",
+  "platforms": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "youtube",
+   "tiktok"
+  ],
+  "x": "MarchofDimes",
+  "linkedin": "https://www.linkedin.com/company/march-of-dimes",
+  "site": "https://www.marchofdimes.org/"
+ }
+]
