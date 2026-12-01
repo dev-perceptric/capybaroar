@@ -68,5 +68,9 @@
   {"slug": "client-management-tools-social-media-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sendible.com", "agorapulse.com"]},
   {"slug": "ai-agents-for-content-creation", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "opus.pro", "canva.com"]},
   {"slug": "ai-engagement-tools-social-media", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "metricool.com"]},
-  {"slug": "socialpilot-integrations", "type": "calendar", "networks": ["instagram", "linkedin", "facebook", "tiktok", "pinterest"]}
+  {"slug": "socialpilot-integrations", "type": "calendar", "networks": ["instagram", "linkedin", "facebook", "tiktok", "pinterest"]},
+  {"slug": "ai-community-management-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "agorapulse.com", "buffer.com", "brand24.com"]},
+  {"slug": "b2b-social-media-management-software", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sprinklr.com", "agorapulse.com"]},
+  {"slug": "social-media-tools-accounting-firms", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "loomly.com", "canva.com"]},
+  {"slug": "social-media-tool-advertising-agencies", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "vistasocial.com", "metricool.com", "canva.com"]}
 ]
