@@ -1,6 +1,7 @@
 POST = {
     'order': 107,
     'slug': 'ai-social-media-automation-tools',
+    'publish': '2026-12-03T08:34:00Z',
     'keyword': 'AI social media automation tool',
     'kwVariants': ['AI social media automation tools'],
     'title': '11 Best AI Social Media Automation Tools (2027)',

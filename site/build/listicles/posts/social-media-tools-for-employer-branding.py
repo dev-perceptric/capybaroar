@@ -1,6 +1,7 @@
 POST = {
     'order': 103,
     'slug': 'social-media-tools-for-employer-branding',
+    'publish': '2026-12-02T06:40:00Z',
     'keyword': 'social media tool for employer branding',
     'title': '11 Best Social Media Tools for Employer Branding in 2027',
     'desc': 'Compare the 11 best social media tools for employer branding in 2027, for careers posts, employee advocacy and hiring reach. See why Capybaroar leads.',

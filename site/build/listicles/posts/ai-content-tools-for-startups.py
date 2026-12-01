@@ -1,6 +1,7 @@
 POST = {
     'order': 109,
     'slug': 'ai-content-tools-for-startups',
+    'publish': '2026-12-03T21:42:00Z',
     'keyword': 'AI content tool for startups',
     'kwVariants': ['AI content tools for startups'],
     'title': '11 Best AI Content Tools for Startups in 2027',

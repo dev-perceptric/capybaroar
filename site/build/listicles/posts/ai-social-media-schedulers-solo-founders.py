@@ -1,6 +1,7 @@
 POST = {
     'order': 110,
     'slug': 'ai-social-media-schedulers-solo-founders',
+    'publish': '2026-12-02T08:17:00Z',
     'keyword': 'AI social media scheduler for solo founders',
     'kwVariants': ['AI social media schedulers for solo founders'],
     'title': '11 Best AI Social Media Schedulers for Solo Founders in 2027',

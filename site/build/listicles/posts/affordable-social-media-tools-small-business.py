@@ -1,6 +1,7 @@
 POST = {
     'order': 104,
     'slug': 'affordable-social-media-tools-small-business',
+    'publish': '2026-12-03T10:07:00Z',
     'keyword': 'affordable social media tool for small business',
     'kwVariants': ['affordable social media tools for small business', 'cheap social media tools'],
     'title': '12 Best Affordable Social Media Tools for Small Business in 2027',

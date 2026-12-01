@@ -1,6 +1,7 @@
 POST = {
     'order': 102,
     'slug': 'linkedin-chrome-extensions-for-creators',
+    'publish': '2026-12-02T08:47:00Z',
     'keyword': 'LinkedIn Chrome extension',
     'title': '11 Best LinkedIn Chrome Extensions for Creators in 2027',
     'desc': 'Compare the 11 best LinkedIn Chrome extensions for creators in 2027, from AuthoredUp and Taplio to Grammarly, with real prices, pros and cons.',

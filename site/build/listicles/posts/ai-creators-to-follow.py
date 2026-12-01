@@ -1,6 +1,7 @@
 POST = {
     'order': 105,
     'slug': 'ai-creators-to-follow',
+    'publish': '2026-12-03T12:15:00Z',
     'keyword': 'AI creators to follow',
     'title': 'Top 200 AI Creators and Influencers to Follow on LinkedIn and X',
     'desc': '200 AI researchers, founders, teachers and builders worth following on LinkedIn and X, grouped by what they post, with links to each profile.',

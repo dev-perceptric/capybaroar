@@ -1,6 +1,7 @@
 POST = {
     'order': 106,
     'slug': 'ai-social-media-tools-for-agencies',
+    'publish': '2026-12-03T09:13:00Z',
     'keyword': 'AI social media tool for agencies',
     'kwVariants': ['AI social media tools for agencies', 'AI tools for social media agencies'],
     'title': '12 Best AI Social Media Tools for Agencies in 2027',

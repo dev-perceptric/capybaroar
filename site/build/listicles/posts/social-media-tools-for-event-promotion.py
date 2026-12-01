@@ -1,6 +1,7 @@
 POST = {
     'order': 101,
     'slug': 'social-media-tools-for-event-promotion',
+    'publish': '2026-12-02T06:13:00Z',
     'keyword': 'social media tool for event promotion',
     'kwVariants': ['social media tools for event promotion', 'event promotion tools'],
     'title': '12 Best Social Media Tools for Event Promotion in 2027',

@@ -1,6 +1,7 @@
 POST = {
     'order': 108,
     'slug': 'ai-linkedin-post-generators',
+    'publish': '2026-12-02T19:51:00Z',
     'keyword': 'AI LinkedIn post generator',
     'title': '12 Best AI LinkedIn Post Generators (2027)',
     'desc': 'Compare the 12 best AI LinkedIn post generators in 2027, from Taplio and Kleo to ChatGPT, with real prices, pros and cons. See why Capybaroar leads.',
