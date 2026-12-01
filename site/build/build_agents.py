@@ -26,7 +26,7 @@ def agent_faq(A):
     n = A['name']
     qs = [
         (f'How do I connect Capybaroar to {n}?', f'Open Settings in Capybaroar, then API and MCP, and press New key. Copy the MCP link and add it to {n}. {re.sub("<[^>]+>", "", A["body"])}'),
-        ('Is it on the Free plan?', 'Yes. Every plan includes the MCP link, Free too. Plan limits like brands and channels still apply.'),
+        ('Is it on every plan?', 'Yes. Every plan includes the MCP link. Plan limits like brands and channels still apply.'),
         (f'Will {n} post without asking me?', 'It saves drafts unless you ask it to schedule or post now. If a brand needs approval, posts wait for an owner, an admin or the client.'),
         ('Does it use my Capybaroar AI credits?', f'Writing in {n} uses {n}. Capybaroar credits are only spent when you make pictures or videos in Capybaroar, or use its own agent.'),
         ('Can it handle hundreds of posts?', 'Yes. It creates up to 25 posts per call, so a month of posts takes a few calls. Each post is checked on its own, so one bad post does not stop the rest.'),

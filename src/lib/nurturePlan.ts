@@ -22,7 +22,7 @@ export type NurtureStep = (typeof NURTURE_STEPS)[number];
 export type NurtureState = {
   ageHours: number;
   /** The plan whose limits apply: a running trial counts as Pro (billing.ts effectivePlan). */
-  plan: "free" | "creator" | "pro" | "agency";
+  plan: "free" | "solo" | "creator" | "pro" | "agency";
   trial: boolean;
   paid: boolean;
   daysLeft: number;

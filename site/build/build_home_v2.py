@@ -1,6 +1,7 @@
 """Builds the live homepage, site/public/index.html, from site/build/home-base.html: the base page with a "Built for
 you" section, a bento grid in place of the feature tour, and compact pricing and FAQ. The other builders read and
 refresh home-base.html (the icons, header, footer and scenes they copy), so run this one last."""
+import os
 import re
 
 P = "/home/user/capybaroar/site/public/"
@@ -135,24 +136,10 @@ bento = f'''<section id="everything" class="v2-features" aria-labelledby="feat-t
 </div>
 </section>'''
 
-# ---------- Compact pricing ----------
-PLANS = [("Free", "$0", "Plan and publish in one place", ["3 channels", "30 scheduled posts a month", "Inbox, analytics and link in bio"], "Get started free", False),
-         ("Creator", "$29", "Your AI social media manager", ["8 channels, unlimited posts", "1,000 AI credits a month", "Agents, AI Studio and best times"], "Get started", False),
-         ("Pro", "$49", "For teams and growing brands", ["30 channels and 5 seats", "2,500 AI credits a month", "Approvals and client reports"], "Start 14-day free trial", True),
-         ("Agency", "$149", "Every client, your brand", ["100 channels, unlimited brands", "8,000 AI credits a month", "White-label reports and limits per brand"], "Get started", False)]
-cards = "".join(
-    f'<article class="v2-plan card{" v2-hot" if hot else ""}">{"<span class=v2-pop>Most popular</span>" if hot else ""}<h3>{n}</h3><p class="v2-plan-line">{line}</p><p class="v2-price">{price}<small>/ month</small></p><ul class="checks">{"".join(f"<li>{x}</li>" for x in feats)}</ul><a class="btn{"" if hot else " ghost"}" href="https://app.capybaroar.com/signup">{cta}</a></article>'
-    for n, price, line, feats, cta, hot in PLANS)
-pricing = f'''<section id="pricing" class="band-gray" aria-labelledby="pricing-title">
-<div class="wrap">
-<header class="head">
-<p class="tag">{ico("i-tag")}Pricing</p>
-<h2 id="pricing-title">Start free. <span>Upgrade when you&rsquo;re ready.</span></h2>
-</header>
-<div class="v2-plans">{cards}</div>
-<p class="v2-compare"><a href="/pricing">Compare every feature {ico("i-arrow")}</a></p>
-</div>
-</section>'''
+# ---------- Pricing ----------
+# Plan cards with a live scene and stat meters, the channel picker, Enterprise and the add-on total, and the
+# "In every plan" grid. Prices and limits match src/lib/billing.ts. Behavior: site/public/home-pricing.js.
+pricing = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home-pricing.html")).read().strip()
 
 # ---------- Assemble ----------
 def block(start_marker, end_marker="</section>"):
@@ -174,13 +161,13 @@ if len(keep) == 5 and "\n".join(details) not in faq:
 
 out = lines[:t0] + [who, bento] + lines[t1 + 1:p0] + [pricing] + lines[p1 + 1:f0] + [faq] + lines[f1 + 1:]
 html = "\n".join(out)
-html = html.replace('<link rel="stylesheet" href="/home.css?v=8">', '<link rel="stylesheet" href="/home.css?v=8">\n<link rel="stylesheet" href="/home-v2.css?v=1">', 1)
+html = html.replace('<link rel="stylesheet" href="/home.css?v=8">', '<link rel="stylesheet" href="/home.css?v=8">\n<link rel="stylesheet" href="/home-v2.css?v=2">', 1)
 html = html.replace('<a class="btn ghost" href="#tour">', '<a class="btn ghost" href="#features">')
 tabjs = """<script>
 (function(){var tabs=[].slice.call(document.querySelectorAll('.v2-tab'));function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var x=tabs[(i+n+tabs.length)%tabs.length];pick(x);x.focus();e.preventDefault();}});});})();
 </script>"""
-html = html.replace("</body>", tabjs + "\n</body>", 1)
+html = html.replace("</body>", tabjs + '\n<script src="/home-pricing.js?v=1" defer></script>\n</body>', 1)
 open(P + "index.html", "w").write(html)
 print("built", len(html), "bytes; faq kept", len(keep))
 

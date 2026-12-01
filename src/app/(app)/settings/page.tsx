@@ -131,7 +131,7 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     paying: ws.plan !== "free" && !!ws.stripe_subscription_id,
     ready: billingReady(),
     canManage: true,
-    plans: (Object.keys(PLANS) as PlanId[]).map((id) => ({ id, ...PLANS[id] })),
+    plans: (Object.keys(PLANS) as PlanId[]).filter((id) => id !== "free" || ws.plan === "free").map((id) => ({ id, ...PLANS[id] })),
     usage: { channels: channels.count ?? 0, posts, members: seats, brands: brands.length },
     credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, refillAt: credits.refillAt } : null,
     packs: PACKS.map((p) => ({ credits: p.credits, price: p.price })),

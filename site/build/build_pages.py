@@ -137,7 +137,7 @@ def promo(group):
     nets = ''.join(f'<svg class="nl" aria-hidden="true"><use href="#n-{n}"/></svg>' for n in ['instagram', 'tiktok', 'linkedin', 'youtube', 'x', 'facebook'])
     return (f'<aside class="promo" data-promo hidden aria-label="Capybaroar">'
             f'<img class="promo-mark" src="/icon.svg" alt="" width="40" height="40">'
-            f'<div class="promo-tx"><b>{title}</b><p>{line}</p><span class="promo-nets">{nets}<small>Free plan, no card</small></span></div>'
+            f'<div class="promo-tx"><b>{title}</b><p>{line}</p><span class="promo-nets">{nets}<small>14 days free, no card</small></span></div>'
             f'<a class="btn sm promo-go" href="https://app.capybaroar.com/signup">Start free</a>'
             f'<button class="promo-x" type="button" aria-label="Close" data-promo-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></aside>')
 
@@ -158,7 +158,7 @@ def renav(s):
     if 'id="n-instagram"' not in s:
         s = s.replace('<body>\n', '<body>\n' + NAV_SPRITE, 1)
     if '/nav.js' not in s:
-        s = s.replace('</body>', '<script src="/nav.js?v=1" defer></script>\n</body>', 1)
+        s = s.replace('</body>', '<script src="/nav.js?v=2" defer></script>\n</body>', 1)
     if '/consent.js' not in s:
         s = s.replace('</body>', '<script src="/consent.js?v=2" defer></script>\n</body>', 1)
     return s
@@ -356,7 +356,7 @@ def page(slug, key, title, desc, body, faqs):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 <link rel="stylesheet" href="/home.css?v=8">
 {lcss}<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
@@ -373,7 +373,7 @@ def page(slug, key, title, desc, body, faqs):
 {footer}
 
 <script src="/site.js?v=2" defer></script>
-<script src="/nav.js?v=1" defer></script>
+<script src="/nav.js?v=2" defer></script>
 <script src="/consent.js?v=2" defer></script>
 {ljs}</body>
 </html>
@@ -515,13 +515,13 @@ sched_faq = [
     ('Which networks can I schedule to?', 'LinkedIn profiles and Pages, Facebook Pages, Instagram, Threads, TikTok, YouTube, X, Pinterest, Bluesky, Mastodon and Discord.'),
     ('Can I schedule Instagram Reels and Stories?', 'Yes. Pick Post, Reel or Story in the composer. Reels can have their own cover. Facebook Reels work too.'),
     ('Can I schedule YouTube videos and TikToks?', 'Yes. YouTube gets its title, tags, visibility and thumbnail. TikTok gets who can watch and whether comments are on.'),
-    ('How many posts can I schedule?', 'Free has 30 scheduled posts a month on 3 channels. Creator, Pro and Agency have unlimited posts.'),
+    ('How many posts can I schedule?', 'As many as you like. Every plan has unlimited scheduled posts.'),
     ('What is a posting queue?', 'A set of times you want to post each day. When you add a post to the queue, it takes the next free time.'),
     ('Can I upload many posts at once?', 'Yes. Upload a CSV file or a batch of pictures and videos. Each picture can get its own caption.'),
     ('Can my team and clients approve posts?', 'Yes. Turn on approvals for a brand and posts wait for a yes. Clients can approve from a review link without an account.'),
 ]
 open(P + 'social-media-scheduler.html', 'w').write(page('/social-media-scheduler', 'sched', 'Social media scheduler for 14 networks | Capybaroar',
-     'Schedule posts to Instagram, TikTok, LinkedIn, YouTube, X and 7 more networks from one calendar. Queue times, bulk upload and an agent that plans your week. Free plan available.',
+     'Schedule posts to Instagram, TikTok, LinkedIn, YouTube, X and 7 more networks from one calendar. Queue times, bulk upload and an agent that plans your week. 14-day free trial.',
      sched_body, sched_faq))
 
 # =====================================================================================================
@@ -584,10 +584,10 @@ inbox_faq = [
     ('Can I reply from Capybaroar?', 'Yes. Your reply goes out on the network as your account, in the same thread.'),
     ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. Suggested replies come with every paid plan.'),
     ('Can my team share the inbox?', 'Yes. Everyone in the workspace sees the same threads, and each brand sees its own channels.'),
-    ('Is the inbox on the Free plan?', 'Yes. Free includes the inbox for your 3 channels.'),
+    ('Is the inbox on every plan?', 'Yes. Every plan includes the inbox for all your channels.'),
 ]
 open(P + 'social-media-inbox.html', 'w').write(page('/social-media-inbox', 'inbox', 'Social media inbox for comments and messages | Capybaroar',
-     'Answer comments, mentions and messages from Instagram, Facebook, X, YouTube, Threads and more in one inbox. Suggested replies, like and hide, mark done. Free plan available.',
+     'Answer comments, mentions and messages from Instagram, Facebook, X, YouTube, Threads and more in one inbox. Suggested replies, like and hide, mark done. 14-day free trial.',
      inbox_body, inbox_faq))
 
 # =====================================================================================================
@@ -643,10 +643,10 @@ ana_faq = [
     ('How far back can I look?', 'Pick 7, 30 or 90 days. Best times use your last 90 days.'),
     ('How are best times worked out?', 'From the engagement on your own posts in the last 90 days, by day of the week and hour.'),
     ('Can I share reports with clients?', 'Yes. Share a link or a PDF, or email reports every week or month. Reports come with Pro and Agency, and Agency adds your logo and color.'),
-    ('Is analytics on the Free plan?', 'Yes. Free includes analytics for your 3 channels. Reports come with Pro and Agency.'),
+    ('Is analytics on every plan?', 'Yes. Every plan includes analytics for all your channels. Reports come with Pro and Agency.'),
 ]
 open(P + 'social-media-analytics.html', 'w').write(page('/social-media-analytics', 'ana', 'Social media analytics and reports | Capybaroar',
-     'See reach, engagement and followers for every channel side by side. Best times to post, top posts and reports you can share by link, PDF or email. Free plan available.',
+     'See reach, engagement and followers for every channel side by side. Best times to post, top posts and reports you can share by link, PDF or email. 14-day free trial.',
      ana_body, ana_faq))
 
 # =====================================================================================================
@@ -749,7 +749,7 @@ mcp_body = f'''<section class="hero f-hero f-hero-mcp">
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
 <p class="lead">Connect Capybaroar to the AI you already use. Ask it to plan, write and schedule posts, make pictures or check your results.</p>
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my link</a><a class="btn ghost" href="#prompts">See prompts</a></div>
-<p class="note">On every plan, Free too.</p>
+<p class="note">On every plan.</p>
 </div>
 <div class="wrap" id="tour">
 {GUIDE}
@@ -769,7 +769,7 @@ mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI the same actions you have in the app.'),
     ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Apps that take only a link use your MCP link with the key inside it.'),
-    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan, Free too. Making pictures and videos uses AI credits, which come with every paid plan.'),
+    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every paid plan.'),
     ('Will my AI post without asking me?', 'It saves drafts unless you ask it to schedule. If a brand needs approval, posts wait for a yes from an owner, an admin or the client.'),
     ('Is my MCP link safe?', 'Treat it like a password. It acts as you. If it leaks, delete the key in Settings, then API and MCP, and make a new one.'),
     ('Does ChatGPT need a paid plan?', 'Yes. ChatGPT adds custom connectors in Developer mode, which needs a paid ChatGPT plan.'),
@@ -849,7 +849,7 @@ feature('/social-media-calendar', 'cal', 'Content calendar', 'A social media cal
     ('Can I see several brands at once?', 'Yes. See every brand together, or filter by one brand or one channel.'),
     ('Does the calendar show published posts?', 'Yes. Published posts stay on the calendar with a link to the live post.'),
 ], 'Social media content calendar with drag and drop | Capybaroar',
-   'Plan posts for 14 networks on one social media calendar. Week, month and list views, drag and drop, filters by brand and channel, and approvals on the calendar. Free plan.')
+   'Plan posts for 14 networks on one social media calendar. Week, month and list views, drag and drop, filters by brand and channel, and approvals on the calendar. 14-day free trial.')
 
 # ---- Posting queue
 feature('/posting-queue', 'queue', 'Posting queue', 'Set your posting times once.', 'Every new post takes the next one.',
@@ -864,9 +864,9 @@ feature('/posting-queue', 'queue', 'Posting queue', 'Set your posting times once
     ('How far ahead does the queue look?', 'Up to 8 weeks. If every time in that span is taken, Capybaroar tells you, so you can add more times.'),
     ('Which time zone do queue times use?', 'Your workspace\'s time zone, set in Settings.'),
     ('Can bulk uploads use the queue?', 'Yes. A stack of files or a feed can fill your queue times in order.'),
-    ('Is the queue on the free plan?', 'Yes. Every plan has a posting queue.'),
+    ('Is the queue on every plan?', 'Yes. Every plan has a posting queue.'),
 ], 'Posting queue: set your times once | Capybaroar',
-   'Set posting times for each day once, and every new post takes the next free time. Works with bulk uploads, RSS feeds, evergreen posts and MCP. Free plan.')
+   'Set posting times for each day once, and every new post takes the next free time. Works with bulk uploads, RSS feeds, evergreen posts and MCP. 14-day free trial.')
 
 # ---- Bulk scheduling
 BULK_COLS_EXTRA = [('campaign', 'A campaign name. A new name makes a new campaign')]
@@ -902,7 +902,7 @@ feature('/media-library', 'media', 'Media library', 'Every picture and video,', 
     ('Can I crop and trim in Capybaroar?', 'Yes. Crop pictures and trim videos from the composer or the library.'),
     ('Do AI pictures go to the library?', 'Yes. Pictures and videos you make with AI are saved to the library and can be used in any post.'),
 ], 'Social media media library: crop, trim, alt text | Capybaroar',
-   'Keep every picture and video for your social posts in one library. Crop, trim, add alt text and reuse files in any post. Files up to 250 MB. Free plan.')
+   'Keep every picture and video for your social posts in one library. Crop, trim, add alt text and reuse files in any post. Files up to 250 MB. 14-day free trial.')
 
 # ---- Automation
 feature('/social-media-automation', 'auto', 'Automation', 'Posts that keep', 'your calendar full',
@@ -989,7 +989,7 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
 ], '', ('Better posts,', 'in less time.'), [
     ('Which AI writes the rewrites?', 'Claude, from Anthropic.'),
     ('Which models make pictures and videos?', f'Pictures: {", ".join(MODELS_IMG)}. Videos: {", ".join(MODELS_VID)}.'),
-    ('How much does AI cost?', 'AI uses credits. Creator has 1,000 a month, Pro 2,500 and Agency 8,000, and you can buy more. Free has no AI.'),
+    ('How much does AI cost?', 'AI uses credits. Solo has 300 a month, Creator 1,000, Pro 2,500 and Agency 8,000, and you can buy more.'),
     ('Are failed generations charged?', 'No. Credits are only used for what you get.'),
     ('Can AI make a LinkedIn carousel or a TikTok slideshow?', 'Yes. Write what it\'s about, pick the format in the AI menu, and Capybaroar writes the slides and draws them: a PDF for LinkedIn, or pictures for a TikTok photo post. Each uses 10 credits.'),
     ('What is a brand kit?', 'How a brand writes: a short description of its voice, words it never uses and hashtags it always adds. Set it in Settings, Brands. Every AI that writes for the brand follows it.'),

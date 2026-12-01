@@ -10,9 +10,9 @@ import { tell } from "./Dialogs";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
-type PlanId = "free" | "creator" | "pro" | "agency";
+type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
-export type PlanCard = { id: PlanId; name: string; price: number; yearly: number; members: number; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type PlanCard = { id: PlanId; name: string; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
 
 export type BillingInfo = {
   plan: PlanId;
@@ -33,7 +33,7 @@ export type BillingInfo = {
 };
 
 const limit = (n: number | null) => (n == null ? "Unlimited" : fmtNum(n));
-const ORDER: PlanId[] = ["free", "creator", "pro", "agency"];
+const ORDER: PlanId[] = ["free", "solo", "creator", "pro", "agency"];
 
 async function go(path: string, body?: object) {
   const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}) });
@@ -58,7 +58,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     { label: "Brands", used: info.usage.brands, max: cur.brands },
     { label: "Channels", used: info.usage.channels, max: cur.channels as number | null },
     { label: "Posts this month", used: info.usage.posts, max: cur.postsPerMonth },
-    { label: "Members", used: info.usage.members, max: cur.members as number | null },
+    { label: "Members", used: info.usage.members, max: cur.members },
   ];
   const paid = info.effective !== "free" && info.plan !== "free";
   return (
@@ -121,7 +121,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
               </div>
               <ul className="flex flex-col gap-1.5 text-[12.5px] text-muted">
                 <li>
-                  {limit(p.members)} {p.members === 1 ? "member" : "members"}
+                  {p.members == null ? "Unlimited members" : `${fmtNum(p.members)} ${p.members === 1 ? "member" : "members"}`}
                 </li>
                 <li>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</li>
                 <li>{limit(p.channels)} channels</li>

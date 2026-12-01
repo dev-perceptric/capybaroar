@@ -114,14 +114,14 @@ def how(key):
 # 3. Pricing
 # ---------------------------------------------------------------------------------------------------------------
 PLANS = [  # src/lib/billing.ts
-    ('free', 'Free', 0, 0, 'Plan and publish in one place', ['3 channels', '30 scheduled posts a month', 'Inbox, analytics and link in bio', 'MCP and API'], 'Start free'),
-    ('creator', 'Creator', 29, 290, 'Your AI social media manager', ['8 channels, unlimited posts', '1,000 AI credits a month', 'Agents, AI Studio and best times', 'No badge on your bio page'], 'Start free'),
-    ('pro', 'Pro', 49, 490, 'For teams and growing brands', ['30 channels, 5 brands, 5 seats', '2,500 AI credits a month', 'Approvals and client reports', 'Everything in Creator'], 'Start 14-day free trial'),
-    ('agency', 'Agency', 149, 1490, 'Every client, your brand', ['100 channels, unlimited brands', '8,000 AI credits a month', 'Reports with your logo', 'Editors limited to their brands'], 'Start free'),
+    ('solo', 'Solo', 15, 144, 'One person, a few accounts', ['5 channels, unlimited posts', '300 AI credits a month', 'The agent and AI Studio', 'Calendar, inbox, analytics and MCP'], 'Start 14-day free trial'),
+    ('creator', 'Creator', 29, 276, 'Your AI social media manager', ['10 channels and 3 seats', '1,000 AI credits a month', 'Room for a small team', 'Everything in Solo'], 'Start 14-day free trial'),
+    ('pro', 'Pro', 49, 468, 'For teams and growing brands', ['30 channels, 5 brands, unlimited seats', '2,500 AI credits a month', 'Approvals and client reports', 'Everything in Creator'], 'Start 14-day free trial'),
+    ('agency', 'Agency', 99, 948, 'Every client, your brand', ['100 channels, unlimited brands', '8,000 AI credits a month', 'Reports with your logo', 'Editors limited to their brands'], 'Start 14-day free trial'),
 ]
 UNLOCK = {  # the cheapest plan with the page's feature, as the FAQs on each page say
-    'sched': ('free', 'scheduling'), 'inbox': ('free', 'the inbox'), 'ana': ('free', 'analytics'), 'bio': ('free', 'link in bio'),
-    'mcp': ('free', 'MCP'), 'queue': ('free', 'the queue'), 'ai': ('creator', 'AI Studio'), 'agent': ('creator', 'agents'),
+    'sched': ('solo', 'scheduling'), 'inbox': ('solo', 'the inbox'), 'ana': ('solo', 'analytics'), 'bio': ('solo', 'link in bio'),
+    'mcp': ('solo', 'MCP'), 'queue': ('solo', 'the queue'), 'ai': ('solo', 'AI Studio'), 'agent': ('solo', 'agents'),
     'reports': ('pro', 'reports'), 'approve': ('pro', 'approvals'), 'teams': ('pro', '5 brands'),
 }
 
@@ -129,7 +129,7 @@ UNLOCK = {  # the cheapest plan with the page's feature, as the FAQs on each pag
 def pricing_band(key, net_name=None):
     plan, what = UNLOCK.get(key, (None, None))
     if net_name:
-        plan, what = 'free', net_name
+        plan, what = 'solo', net_name
     cards = ''
     for pid, name, m, y, line, feats, cta in PLANS:
         hot = pid == 'pro'
@@ -140,17 +140,17 @@ def pricing_band(key, net_name=None):
             badge = '<span class="pr-badge">Most popular</span>'
         price = (f'<p class="pr-price"><span class="pr-m">${m}<small>/ month</small></span>'
                  f'<span class="pr-y">${y:,}<small>/ year</small></span></p>')
-        save = f'<p class="pr-save">{"Free forever" if not m else f"2 months free yearly"}</p>'
+        save = '<p class="pr-save">14 days free, then 20% off yearly</p>'
         cards += (f'<article class="pr-card{" pr-hot" if hot else ""}{" pr-pick" if pid == plan else ""}">{badge}<h3>{name}</h3><p class="pr-line">{line}</p>{price}{save}'
                   f'{checks(feats)}<a class="btn{"" if hot else " ghost"}" href="https://app.capybaroar.com/signup">{cta}</a></article>')
     seg = ('<div class="pr-seg" role="group" aria-label="Billing period"><button type="button" class="on" data-per="m" aria-pressed="true">Monthly</button>'
-           '<button type="button" data-per="y" aria-pressed="false">Yearly<em>2 months free</em></button></div>')
+           '<button type="button" data-per="y" aria-pressed="false">Yearly<em>Save 20%</em></button></div>')
     return f'''<section id="pricing" class="pr-sec band-gray" aria-labelledby="pricing-title">
 <div class="wrap">
 <header class="head">
 <p class="tag">{ico("i-tag")}Pricing</p>
-<h2 id="pricing-title">Start free. <span>Upgrade when you&rsquo;re ready.</span></h2>
-<p>Every plan has the calendar, the queue, the inbox and MCP. Paid plans add AI, more channels and teams.</p>
+<h2 id="pricing-title">Try any plan free for 14 days. <span>Pick the one that fits.</span></h2>
+<p>Every plan has the calendar, the queue, the inbox, AI credits and MCP. Bigger plans add more channels, teams and clients.</p>
 </header>
 {seg}
 <div class="pr-grid" data-per="m">{cards}</div>
@@ -365,7 +365,7 @@ def mcp_live(spec, name=None):
 <div class="ml-status"><i></i><span class="ml-s0">Waiting for your AI</span><span class="ml-s1">Your AI is working</span><span class="ml-s2">Saved</span></div>
 </div>
 </div>
-<div class="ml-foot"><a class="btn" href="/mcp">Connect your AI{ico("i-arrow")}</a><p>On every plan, Free too. Your AI saves drafts unless you ask it to schedule.</p></div>
+<div class="ml-foot"><a class="btn" href="/mcp">Connect your AI{ico("i-arrow")}</a><p>On every plan. Your AI saves drafts unless you ask it to schedule.</p></div>
 </div>
 </section>'''
 

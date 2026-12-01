@@ -210,9 +210,9 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
       if (!Number.isFinite(c.trialEnd)) return null;
       return (f) => endingMail({ days: trialDaysLeft(w), ends: new Date(c.trialEnd), channels: c.channels, url: `${app}/settings?tab=billing` }, f);
     case "over": {
-      const cols: PlanId[] = ["free", "creator", "pro"];
+      const cols: PlanId[] = ["solo", "creator", "pro"];
       const unlimited = (v: number | null) => (v === null ? "Unlimited" : String(v));
-      const pick = c.channels > PLANS.creator.channels ? 2 : 1;
+      const pick = c.channels > PLANS.creator.channels ? 2 : c.channels > PLANS.solo.channels ? 1 : 0;
       return (f) =>
         overMail(
           {
@@ -221,7 +221,7 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
               { label: "Channels", values: cols.map((p) => String(PLANS[p].channels)) },
               { label: "Posts a month", values: cols.map((p) => unlimited(PLANS[p].postsPerMonth)) },
               { label: "AI credits a month", values: cols.map((p) => (PLANS[p].aiCredits ? PLANS[p].aiCredits.toLocaleString("en-US") : "None")) },
-              { label: "Team", values: cols.map((p) => (PLANS[p].members === 1 ? "Just you" : String(PLANS[p].members))) },
+              { label: "Team", values: cols.map((p) => (PLANS[p].members == null ? "Unlimited" : PLANS[p].members === 1 ? "Just you" : String(PLANS[p].members))) },
               { label: "Price a month", values: cols.map((p) => `$${PLANS[p].price}`) },
             ],
             pick,

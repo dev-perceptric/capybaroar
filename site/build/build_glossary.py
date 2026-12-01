@@ -149,7 +149,7 @@ for t in TERMS:
     rows = heads + ([('tools', 'Tools that help')] if tools_html else []) + [('capybaroar', 'In Capybaroar')] + ([('related', 'Related terms')] if rel else []) + [('faq', 'Questions')]
     toc = ''.join(f'<li><a href="#{a}">{esc(b)}</a></li>' for a, b in rows)
     mini = ('<div class="lx-mini"><img src="/icon.svg" alt="" width="32" height="32"><b>Try Capybaroar free</b>'
-            '<p>An AI agent that plans your week of posts.</p><a class="btn sm" href="https://app.capybaroar.com/signup">Start free</a></div>')
+            '<p>An AI agent that plans your week of posts.</p><a class="btn sm" href="https://app.capybaroar.com/signup">Start free trial</a></div>')
     html_body = f'''<section class="hero f-hero lx-hero gl-hero">
 <div class="hero-bg dots" aria-hidden="true"></div>
 <div class="wrap hero-text">

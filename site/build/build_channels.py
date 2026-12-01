@@ -16,7 +16,7 @@ def ch(id_, **kw):
 
 ch('facebook', slug='/facebook-post-scheduler', name='Facebook', h1='Facebook Post Scheduler', dim='to schedule Facebook posts and Reels',
    title='Facebook Post Scheduler: Schedule Facebook Posts and Reels | Capybaroar',
-   desc='Schedule Facebook Page posts and Reels from one calendar. First comments, pictures or video, and Facebook comments and messages in one inbox. Free plan.',
+   desc='Schedule Facebook Page posts and Reels from one calendar. First comments, pictures or video, and Facebook comments and messages in one inbox. 14-day free trial.',
    lead='Plan Facebook Page posts and Reels on one calendar. Capybaroar publishes them on time and brings comments and messages back to your inbox.',
    account='your Facebook Pages', connect='Sign in with Facebook and pick the Pages you manage.',
    specs=[('Characters', '63,206'), ('Formats', 'Post or Reel'), ('Media', 'Pictures, or one video'), ('Reels', 'One video'), ('First comment', 'Yes'), ('Accounts', 'Facebook Pages')],
@@ -28,11 +28,11 @@ ch('facebook', slug='/facebook-post-scheduler', name='Facebook', h1='Facebook Po
         ('Can I post to a personal Facebook profile?', 'No. Facebook only lets apps post to Pages, so Capybaroar connects to the Pages you manage.'),
         ('Can I add a first comment?', 'Yes. Write it in the composer and Capybaroar posts it as a comment right after the post goes live. It is a good place for links.'),
         ('Can I answer Facebook comments and messages?', 'Yes. Comments and Messenger messages land in the Capybaroar inbox. You can reply, like and hide comments from there.'),
-        ('Is the Facebook scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Facebook scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('instagram', slug='/instagram-post-scheduler', name='Instagram', h1='Instagram Post Scheduler', dim='to schedule posts, Reels and Stories',
    title='Instagram Post Scheduler: Schedule Instagram Posts, Reels and Stories | Capybaroar',
-   desc='Schedule Instagram posts, carousels, Reels and Stories that publish on their own. Reel covers, first comments and Instagram comments in one inbox. Free plan.',
+   desc='Schedule Instagram posts, carousels, Reels and Stories that publish on their own. Reel covers, first comments and Instagram comments in one inbox. 14-day free trial.',
    lead='Schedule feed posts, carousels, Reels and Stories. Capybaroar publishes them for you through Instagram\'s API, so there are no phone reminders to tap.',
    account='your Instagram professional account', connect='Sign in with Facebook and pick the Instagram professional account linked to your Page.',
    specs=[('Characters', '2,200'), ('Formats', 'Post, carousel, Reel or Story'), ('Carousels', 'Up to 10 pictures or videos'), ('Reels', 'One video, with a cover'), ('Stories', 'One picture or video'), ('Accounts', 'Professional accounts')],
@@ -44,11 +44,11 @@ ch('instagram', slug='/instagram-post-scheduler', name='Instagram', h1='Instagra
         ('Can I schedule carousels?', 'Yes. Add up to 10 pictures or videos to one post and they publish as a carousel.'),
         ('Do I need a business account?', 'You need an Instagram professional account (Business or Creator) linked to a Facebook Page. Switching is free in the Instagram app.'),
         ('Can I add a first comment?', 'Yes. Capybaroar posts it right after the post goes live, which keeps hashtags out of your caption.'),
-        ('Is the Instagram scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Instagram scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('linkedin', slug='/linkedin-post-scheduler', name='LinkedIn', h1='LinkedIn Post Scheduler', dim='for profiles and company Pages',
    title='LinkedIn Post Scheduler for Profiles and Company Pages | Capybaroar',
-   desc='Schedule LinkedIn posts and PDF carousels to your profile and company Pages. Up to 20 pictures, video, first comments, Page comments in one inbox and results for every post. Free plan.',
+   desc='Schedule LinkedIn posts and PDF carousels to your profile and company Pages. Up to 20 pictures, video, first comments, Page comments in one inbox and results for every post. 14-day free trial.',
    lead='Schedule posts and PDF carousels to your own profile and to the company Pages you manage. Add a first comment and see how every post does.',
    account='your LinkedIn profile or Pages', connect='Sign in with LinkedIn, then add your profile, your Pages or both.',
    specs=[('Characters', '3,000'), ('Media', 'Up to 20 pictures, one video or one PDF'), ('First comment', 'Yes'), ('Accounts', 'Profiles and company Pages'), ('Page comments', 'In the inbox'), ('Results', 'For every post')],
@@ -62,11 +62,11 @@ ch('linkedin', slug='/linkedin-post-scheduler', name='LinkedIn', h1='LinkedIn Po
         ('What can I attach?', 'Up to 20 pictures, one video, or one PDF. LinkedIn does not mix a video or a PDF with other files in one post.'),
         ('Can I schedule a LinkedIn carousel?', 'Yes. Add a PDF and it goes out as a document post that people swipe through. PDFs are up to 100 MB and 300 pages.'),
         ('Can I choose who sees my post?', 'Yes, on your profile: anyone, connections only or LinkedIn members. You can also turn resharing off.'),
-        ('Is the LinkedIn scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the LinkedIn scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('tiktok', slug='/tiktok-scheduler', name='TikTok', h1='TikTok Scheduler', dim='to schedule TikTok videos',
    title='TikTok Scheduler: Schedule TikTok Videos That Post on Their Own | Capybaroar',
-   desc='Schedule TikTok videos and photo posts that publish directly to your account. Set who can watch and turn comments on or off, then see views and likes. Free plan.',
+   desc='Schedule TikTok videos and photo posts that publish directly to your account. Set who can watch and turn comments on or off, then see views and likes. 14-day free trial.',
    lead='Upload a video or up to 35 pictures, write the caption and pick a time. Capybaroar posts it straight to TikTok and shows you how it did.',
    account='your TikTok account', connect='Sign in with TikTok and allow Capybaroar to post for you.',
    specs=[('Caption', '2,200 characters'), ('Media', 'One video, or 1 to 35 pictures'), ('Who can watch', 'Everyone, friends, followers or only me'), ('Comments', 'On or off'), ('Posting', 'Straight to your profile'), ('Results', 'For every video')],
@@ -79,11 +79,11 @@ ch('tiktok', slug='/tiktok-scheduler', name='TikTok', h1='TikTok Scheduler', dim
         ('Can I turn comments off?', 'Yes. Set comments to on or off for each video.'),
         ('Can I schedule TikTok photo posts?', 'Not yet. Each TikTok post is one video.'),
         ('Can I answer TikTok comments in Capybaroar?', 'Not yet. TikTok is for posting and results for now.'),
-        ('Is the TikTok scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the TikTok scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('youtube', slug='/youtube-video-scheduler', name='YouTube', h1='YouTube Video Scheduler', dim='to schedule YouTube uploads',
    title='YouTube Video Scheduler: Schedule YouTube Uploads | Capybaroar',
-   desc='Schedule YouTube videos with their title, description, tags, visibility and thumbnail. Answer comments in one inbox and see views for every video. Free plan.',
+   desc='Schedule YouTube videos with their title, description, tags, visibility and thumbnail. Answer comments in one inbox and see views for every video. 14-day free trial.',
    lead='Upload once, fill in the details and pick a time. Capybaroar publishes the video with its title, tags, visibility and thumbnail.',
    account='your YouTube channel', connect='Sign in with Google and pick your YouTube channel.',
    specs=[('Title', 'Up to 100 characters'), ('Description', 'Up to 5,000 characters'), ('Video', 'One per post'), ('Visibility', 'Public, unlisted or private'), ('Thumbnail', 'Your own picture'), ('Made for kids', 'Yes or no')],
@@ -95,11 +95,11 @@ ch('youtube', slug='/youtube-video-scheduler', name='YouTube', h1='YouTube Video
         ('Can I upload as unlisted or private?', 'Yes. Pick public, unlisted or private for each video.'),
         ('Can I answer YouTube comments?', 'Yes. Comments land in the inbox, where you can reply and hide them. A hidden YouTube comment cannot be shown again.'),
         ('How long can descriptions be?', 'Up to 5,000 characters. Titles are up to 100.'),
-        ('Is the YouTube scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the YouTube scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('x', slug='/x-post-scheduler', name='X', h1='X (Twitter) Post Scheduler', dim='to schedule posts on X',
    title='X (Twitter) Post Scheduler: Schedule Tweets and Posts on X | Capybaroar',
-   desc='Schedule posts on X (Twitter) with pictures, a video or a GIF. Answer replies and mentions in one inbox and see how every post does. Free plan.',
+   desc='Schedule posts on X (Twitter) with pictures, a video or a GIF. Answer replies and mentions in one inbox and see how every post does. 14-day free trial.',
    lead='Write your post, add pictures or a video and pick a time. Replies and mentions come back to one inbox.',
    account='your X account', connect='Sign in with X and allow Capybaroar to post for you.',
    specs=[('Characters', '280'), ('Pictures', 'Up to 4, each under 5 MB'), ('Video or GIF', 'One per post'), ('Video size', 'Up to 512 MB'), ('Threads and polls', 'Yes'), ('Replies and mentions', 'In the inbox'), ('Results', 'For every post')],
@@ -112,11 +112,11 @@ ch('x', slug='/x-post-scheduler', name='X', h1='X (Twitter) Post Scheduler', dim
         ('Can I post longer than 280 characters?', 'Not yet. Capybaroar keeps X posts to 280 characters.'),
         ('Can I schedule a thread of posts?', 'Not yet. Each scheduled X post is a single post.'),
         ('Can I answer replies and mentions?', 'Yes. They land in the inbox, where you can reply, like and hide them.'),
-        ('Is the X scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the X scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('threads', slug='/threads-scheduler', name='Threads', h1='Threads Scheduler', dim='to schedule Threads posts',
    title='Threads Scheduler: Schedule Posts on Threads | Capybaroar',
-   desc='Schedule Threads posts with text, pictures or videos, up to 20 in one carousel. Answer replies in one inbox and see how every post does. Free plan.',
+   desc='Schedule Threads posts with text, pictures or videos, up to 20 in one carousel. Answer replies in one inbox and see how every post does. 14-day free trial.',
    lead='Schedule text posts and carousels to Threads. Replies come back to your inbox, and every post gets its numbers.',
    account='your Threads account', connect='Sign in with Threads and allow Capybaroar to post for you.',
    specs=[('Characters', '500'), ('Text posts', 'Yes'), ('Carousels', 'Up to 20 pictures or videos'), ('Replies', 'In the inbox'), ('Hide replies', 'Yes'), ('Results', 'For every post')],
@@ -128,11 +128,11 @@ ch('threads', slug='/threads-scheduler', name='Threads', h1='Threads Scheduler',
         ('Do I need an Instagram account?', 'You sign in with your Threads account. Capybaroar connects to it directly.'),
         ('Can I answer Threads replies?', 'Yes. Replies land in the inbox, where you can answer and hide them.'),
         ('Can I post the same thing to Instagram and Threads?', 'Yes. Pick both channels in the composer and give each one its own text if you like.'),
-        ('Is the Threads scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Threads scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('pinterest', slug='/pinterest-pin-scheduler', name='Pinterest', h1='Pinterest Pin Scheduler', dim='to schedule Pins to any board',
    title='Pinterest Pin Scheduler: Schedule Pins to Any Board | Capybaroar',
-   desc='Schedule Pinterest Pins with a picture or video, a title, a link and the board you pick. See saves and clicks for every Pin. Free plan.',
+   desc='Schedule Pinterest Pins with a picture or video, a title, a link and the board you pick. See saves and clicks for every Pin. 14-day free trial.',
    lead='Pick the board, add a title and a link, and set a time. Capybaroar publishes the Pin and tracks how it does.',
    account='your Pinterest account', connect='Sign in with Pinterest and allow Capybaroar to create Pins.',
    specs=[('Description', 'Up to 500 characters'), ('Title', 'Up to 100 characters'), ('Media', 'One picture or one video'), ('Board', 'Any board you own'), ('Link', 'Where the Pin sends people'), ('Results', 'For every Pin')],
@@ -144,11 +144,11 @@ ch('pinterest', slug='/pinterest-pin-scheduler', name='Pinterest', h1='Pinterest
         ('Can I schedule video Pins?', 'Yes. Each Pin takes one picture or one video.'),
         ('How long can titles and descriptions be?', 'Titles are up to 100 characters and descriptions up to 500.'),
         ('Can I see how my Pins do?', 'Yes. Analytics shows the numbers for each Pin next to your other channels.'),
-        ('Is the Pinterest scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Pinterest scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('bluesky', slug='/bluesky-scheduler', name='Bluesky', h1='Bluesky Scheduler', dim='to schedule Bluesky posts',
    title='Bluesky Scheduler: Schedule Posts on Bluesky | Capybaroar',
-   desc='Schedule Bluesky posts with up to 4 pictures. Connect with an app password, answer replies in one inbox and see how every post does. Free plan.',
+   desc='Schedule Bluesky posts with up to 4 pictures. Connect with an app password, answer replies in one inbox and see how every post does. 14-day free trial.',
    lead='Write your post, add up to 4 pictures and pick a time. Replies and mentions come back to one inbox.',
    account='your Bluesky account', connect='Make an app password in Bluesky (Settings, App passwords) and enter it with your handle.',
    specs=[('Characters', '300'), ('Pictures', 'Up to 4'), ('Video', 'Not yet'), ('Connect', 'Handle and app password'), ('Replies and mentions', 'In the inbox'), ('Results', 'For every post')],
@@ -160,11 +160,11 @@ ch('bluesky', slug='/bluesky-scheduler', name='Bluesky', h1='Bluesky Scheduler',
         ('Can I schedule Bluesky videos?', 'Not yet. Bluesky posts take text and pictures for now.'),
         ('Can I answer replies?', 'Yes. Replies and mentions land in the inbox, where you can answer and like them.'),
         ('How long can a post be?', 'Up to 300 characters.'),
-        ('Is the Bluesky scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Bluesky scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('mastodon', slug='/mastodon-scheduler', name='Mastodon', h1='Mastodon Scheduler', dim='to schedule posts on any server',
    title='Mastodon Scheduler: Schedule Posts on Any Mastodon Server | Capybaroar',
-   desc='Schedule Mastodon posts on any server, with up to 4 pictures or videos, visibility and content warnings. Mentions and direct messages in one inbox. Free plan.',
+   desc='Schedule Mastodon posts on any server, with up to 4 pictures or videos, visibility and content warnings. Mentions and direct messages in one inbox. 14-day free trial.',
    lead='Connect your account on any Mastodon server. Set visibility and content warnings, and answer mentions from one inbox.',
    account='your Mastodon account', connect='Type your server name, like mastodon.social, and sign in there.',
    specs=[('Characters', '500'), ('Media', 'Up to 4 pictures or videos'), ('Visibility', 'Public, quiet public or followers'), ('Content warning', 'Yes'), ('Servers', 'Any Mastodon server'), ('Mentions and messages', 'In the inbox')],
@@ -176,11 +176,11 @@ ch('mastodon', slug='/mastodon-scheduler', name='Mastodon', h1='Mastodon Schedul
         ('Can I add a content warning?', 'Yes. Write it in the composer and your post is hidden behind it.'),
         ('Can I answer mentions and direct messages?', 'Yes. Both land in the inbox, where you can reply and favorite.'),
         ('How long can a post be?', 'Up to 500 characters, with up to 4 pictures or videos.'),
-        ('Is the Mastodon scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Mastodon scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ch('discord', slug='/discord-message-scheduler', name='Discord', h1='Discord Message Scheduler', dim='to schedule messages to any channel',
    title='Discord Message Scheduler: Schedule Announcements to Any Channel | Capybaroar',
-   desc='Schedule Discord messages and announcements with up to 10 files. Connect any channel with a webhook, no bot needed. Free plan.',
+   desc='Schedule Discord messages and announcements with up to 10 files. Connect any channel with a webhook, no bot needed. 14-day free trial.',
    lead='Schedule announcements to any Discord channel with a webhook. No bot to install, and no one has to be online.',
    account='a Discord channel', connect='In Discord, open Server settings, then Integrations, then Webhooks. Make one for your channel and paste its link.',
    specs=[('Characters', '2,000'), ('Files', 'Up to 10'), ('Connect', 'A channel webhook'), ('Bot needed', 'No'), ('Channels', 'Any channel you can add a webhook to'), ('Delete', 'Take a message down from Capybaroar')],
@@ -192,7 +192,7 @@ ch('discord', slug='/discord-message-scheduler', name='Discord', h1='Discord Mes
         ('Can I post to several channels?', 'Yes. Add a webhook for each channel and pick them in the composer.'),
         ('Can I attach files?', 'Yes. Add up to 10 pictures or videos to a message.'),
         ('Can I delete a message later?', 'Yes. Delete the post in Capybaroar and it is removed from Discord too.'),
-        ('Is the Discord scheduler free?', 'Yes. The Free plan has 3 channels and 30 scheduled posts a month. Creator, Pro and Agency have unlimited posts.')])
+        ('Is the Discord scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 
 ORDER = ['instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'threads', 'pinterest', 'bluesky', 'mastodon', 'discord']
 LOGO = {'linkedin': 'linkedin'}
@@ -414,7 +414,7 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 <link rel="stylesheet" href="/home.css?v=8">
 </head>
 <body>
@@ -428,7 +428,7 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 
 {footer}
 
-<script src="/nav.js?v=1" defer></script>
+<script src="/nav.js?v=2" defer></script>
 <script src="/consent.js?v=2" defer></script>
 </body>
 </html>

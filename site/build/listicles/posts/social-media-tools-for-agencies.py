@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media tools for agencies that want to run many clients without paying per seat. Instead of only scheduling client posts, it adds client approvals that take no seat, an AI agent that drafts each brand\'s week and reports with your logo. Agency is $149 a month for unlimited client brands, 15 members and 100 channels. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media tools for agencies that want to run many clients without paying per seat. Instead of only scheduling client posts, it adds client approvals that take no seat, an AI agent that drafts each brand\'s week and reports with your logo. Agency is $99 a month for unlimited client brands, unlimited members and 100 channels. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
          'pros': ['<a href="/brands-and-teams">Unlimited client brands</a> on Agency',
                   '<a href="/social-media-calendar">One calendar</a> across 100 channels',
                   '<a href="/post-approval">Client approvals</a> that take no seat',
@@ -106,7 +106,7 @@ POST = {
     ],
     'conclusion': '''<p>A social media tool for agencies keeps each client in its own space. It gathers every approval in one place and turns monthly reporting from a full day into a quick export.</p>
 <p>But the best agency tool does more than hold client calendars. It should let clients approve without a paid seat, send reports with your logo and help draft each brand's week.</p>
-<p>That is why <a href="https://capybaroar.com/client-reports">Capybaroar</a> stands out. Agency covers unlimited client brands for $149 a month, with every social channel in one calendar. For agencies that want to add clients without adding seats, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/client-reports">Capybaroar</a> stands out. Agency covers unlimited client brands for $99 a month, with every social channel in one calendar. For agencies that want to add clients without adding seats, it is the strongest option.</p>''',
     'faqs': [
         ('What is a social media tool for agencies?', 'A social media tool for agencies is an app that lets an agency plan, approve, publish and report on posts for many clients from one account. Each client gets its own workspace or brand, so accounts never mix, and clients approve posts and get reports without needing full access.'),
         ('How do social media tools for agencies keep clients separate?', 'Social media tools for agencies keep clients separate with workspaces, brands or social sets. Each one holds that client\'s accounts, calendar, inbox and reports, and staff only see the clients they work on. Some tools also let a client open just their own brand, so no one sees another client\'s data.'),
