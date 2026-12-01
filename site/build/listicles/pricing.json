@@ -354,13 +354,13 @@
   },
   "predis": {
     "lines": [
-      "Core: $19/month billed annually (Black Friday price) or $32/month billed monthly",
-      "Rise: $40/month billed annually (Black Friday price) or $79/month billed monthly",
-      "Enterprise+: $212/month billed annually (Black Friday price) or $249/month billed monthly"
+      "Core: $32/month billed monthly",
+      "Rise: $79/month billed monthly",
+      "Enterprise+: $249/month billed monthly"
     ],
     "start": "$32/month",
     "free": false,
-    "note": "Captured during a Black Friday offer (ended about 11 days after Nov 20); regular annual prices are not shown. $32/$79/$249 are the struck-through prices on the annual cards; reading them as monthly prices matches the 'You save $X a year' figures but is not stated. Start uses the regular $32. 3-day trial needs a card; no free plan."
+    "note": "Recaptured December 1, 2026, still showing a Black Friday offer that ends that day, so the discounted yearly prices are left out. $32/$79/$249 are the struck-through prices on the cards; they match the 'You save $X a year' figures as monthly prices. 3-day trial needs a card; no free plan."
   },
   "authoredup": {
     "lines": [
