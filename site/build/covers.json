@@ -38,5 +38,10 @@
   {"slug": "social-listening-tools", "type": "inbox", "networks": ["x", "instagram", "facebook", "linkedin"]},
   {"slug": "ai-social-media-post-generators", "type": "agent", "ai": "claude", "networks": ["instagram", "linkedin", "tiktok"]},
   {"slug": "ai-tools-for-social-media-managers", "type": "agent", "ai": "chatgpt", "networks": ["instagram", "tiktok", "linkedin"]},
-  {"slug": "ai-caption-generators", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["contentstudio.io", "loomly.com", "socialbee.com", "pallyy.com"]}
+  {"slug": "ai-caption-generators", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["contentstudio.io", "loomly.com", "socialbee.com", "pallyy.com"]},
+  {"slug": "social-media-tools-for-event-promotion", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "canva.com", "buffer.com", "later.com"]},
+  {"slug": "affordable-social-media-tools-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "publer.com", "metricool.com", "zoho.com"]},
+  {"slug": "ai-social-media-tools-for-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "chatgpt.com", "sendible.com", "canva.com"]},
+  {"slug": "ai-social-media-automation-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "socialbee.com", "publer.com"]},
+  {"slug": "ai-content-tools-for-startups", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "canva.com", "capcut.com"]}
 ]
