@@ -2793,5 +2793,724 @@
   "trialShort": null,
   "vendorBestFor": "Enterprise comms, marketing and compliance teams",
   "kind": "an AI-powered advocacy platform for activating executives and staff on social"
+ },
+ "submagic": {
+  "id": "submagic",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$12/mo",
+    "billing": "yearly",
+    "limits": "45 credits a month (15 captioned videos, 2 videos edited by Iris, 5 long videos clipped), videos up to 2 minutes, 1080p 30 FPS export, no watermark; $144 billed yearly"
+   },
+   {
+    "name": "Pro",
+    "price": "$23/mo",
+    "billing": "yearly",
+    "limits": "120 credits a month (40 captioned videos, 6 edited by Iris, 15 long videos clipped), videos up to 5 minutes, 2K export, bad take and silence removal, clean audio, social publishing and analytics, Brand Kit; $276 billed yearly"
+   },
+   {
+    "name": "Business",
+    "price": "$41/mo",
+    "billing": "yearly",
+    "limits": "300 credits a month (100 captioned videos, 15 edited by Iris, 37 long videos clipped), videos up to 30 minutes, 4K 60 FPS export, 30 custom templates, API (100 min a month), 3 social accounts per platform; $492 billed yearly"
+   },
+   {
+    "name": "Custom Plan",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; custom videos, members and API limits, unlimited custom templates, dedicated customer success, SSO"
+   }
+  ],
+  "priceFrom": "$12/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Try for free with no credit card required; what the free try includes is not stated",
+  "networks": [],
+  "ai": "AI agents edit raw videos in viral styles, adding captions, cuts, B-roll, zooms, motion graphics and music; the Iris agent edits videos with chat revisions",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Social publishing and analytics on Pro and Business",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "creators and teams turning raw footage into captioned shorts",
+  "pros": [
+   "Adds captions, cuts, B-roll, zooms and music to a raw video automatically",
+   "Clips long videos of up to 3 hours into shorts",
+   "Publishes shorts to social accounts and tracks them from Pro up"
+  ],
+  "cons": [
+   "No free plan shown, and Starter caps videos at 2 minutes",
+   "Monthly credits cap Starter at 15 captioned videos a month"
+  ],
+  "quotes": {
+   "plans": "Starter | Pro | Business | Custom Plan",
+   "priceFrom": "$12 | /month | Billed $144 a year.",
+   "monthly": "$19 | save $84 a year",
+   "yearly": "Yearly billing | Save up to 41%",
+   "pro": "$39 | $23 | save $192 a year | Billed $276 a year.",
+   "business": "$69 | $41 | save $336 a year | Billed $492 a year.",
+   "custom": "Build around your usage, your goal and your team",
+   "trial": "No credit card required. Cancel anytime.",
+   "tryFree": "Try For Free",
+   "subtitles": "Captions, cuts, B-roll, zooms, motion graphics and music are added automatically.",
+   "ai": "Drop your files. AI agents edit them in proven viral styles and publish them for you. No editing skills needed.",
+   "iris": "2 videos edited by Iris | Chat revisions per video",
+   "clips": "Max source length | 3 h",
+   "analytics": "Publish & analytics for social",
+   "socialAccounts": "3 social accounts per platform",
+   "starterLimits": "15 captioned videos | 2 min video duration",
+   "api": "API & integrations (100 min/mo)",
+   "bestFor": "Submagic is the best AI tool to create captivating short-form videos in seconds for teams and businesses.",
+   "vendorBestFor": "For your first shorts | For creators who post every week | For teams and agencies",
+   "kind": "Turn your raw videos into viral shorts"
+  },
+  "name": "Submagic",
+  "home": "https://www.submagic.co",
+  "pricing": "https://www.submagic.co/pricing",
+  "domain": "submagic.co",
+  "captured": "December 2026",
+  "priceShort": "$12/mo",
+  "priceLine": "$12 a month billed yearly ($144) for Starter, or $19 billed monthly; Pro $23 and Business $41 a month billed yearly; Custom Plan by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free to try",
+  "vendorBestFor": "Creators making their first shorts, weekly posters, teams and agencies",
+  "kind": "an AI video editor that turns raw videos into viral shorts, with captions, cuts and B-roll added by AI agents"
+ },
+ "captions": {
+  "id": "captions",
+  "plans": [
+   {
+    "name": "Max",
+    "price": "$29.99/mo",
+    "billing": "unclear",
+    "limits": "AI Edit styles, fully produced AI videos, digital twins and AI actors, chat-based editor, clips from long videos, 500 credits a month, 2 seats, generated B-roll, music and sound effects"
+   },
+   {
+    "name": "Frontier",
+    "price": "$69.99/mo",
+    "billing": "unclear",
+    "limits": "Everything in Max, plus 1,400 credits a month, 3 seats, custom usage tiers and the most advanced generative AI models"
+   },
+   {
+    "name": "Tesseract for business",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales, for making videos at scale"
+   }
+  ],
+  "priceFrom": "$29.99/mo",
+  "priceFromBilling": "unclear",
+  "freePlan": "Free to sign up; the best features need a subscription",
+  "trial": null,
+  "networks": [],
+  "ai": "AI Edit cuts scenes and overlays B-roll in a chosen style, plus AI avatars and digital twins, a chat-based editor, translation in 100+ languages and generated music",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "A mobile app; the prices shown are for iOS plans",
+  "bestFor": "creators with no editing experience who want AI to edit their videos",
+  "pros": [
+   "AI Edit turns raw footage into a fully edited video in a chosen style",
+   "Auto captions with 100+ caption styles, and subtitles in 100+ languages",
+   "AI avatars and digital twins, eye contact correction and denoise"
+  ],
+  "cons": [
+   "Paid plans start at $29.99 a month, and the prices shown are for iOS plans only",
+   "No post scheduling shown; you export videos and post them yourself"
+  ],
+  "quotes": {
+   "plans": "Max | Frontier | Talk to our sales team about Tesseract for business.",
+   "priceFrom": "$29.99/mo | Access 500 credits per month | 2 total seats (1 admin + 1 additional seat)",
+   "frontier": "$69.99/mo | 1,400 credits per month | 3 total seats (1 admin + 2 additional seats)",
+   "ios": "Features and prices reflect iOS plans only.",
+   "billingFaq": "What is the difference between a monthly and yearly plan?",
+   "free": "It’s free to sign up for Captions, but you’ll want a subscription to access the best features.",
+   "subtitles": "You can also use Captions to auto-generate captions or translated subtitles.",
+   "autoCaptions": "Create auto-captions with stylized fonts.",
+   "translation": "Translate and subtitle in 100+ languages.",
+   "captionStyles": "100+ | caption styles",
+   "ai": "Pick a style, and Captions automatically cuts scenes, overlays B-roll and more.",
+   "avatars": "Make an AI twin or choose from digital avatars.",
+   "chatEditor": "Make advanced edits with simple prompts using the chat-based editor.",
+   "eyeContact": "Automatically fix inconsistent eye contact or awkward glances.",
+   "denoise": "Remove unwanted background noise in seconds.",
+   "music": "Generate royalty-free music or sound effects that complement your video.",
+   "mobileApp": "Get the app",
+   "bestFor": "Never edited before? No problem.",
+   "vendorBestFor": "BUSINESSES | CREATORS | PROFESSIONAL SERVICES",
+   "kind": "AI that edits like a professional editor would."
+  },
+  "name": "Captions",
+  "home": "https://captions.ai",
+  "pricing": "https://captions.ai/pricing",
+  "domain": "captions.ai",
+  "captured": "December 2026",
+  "priceShort": "$29.99/mo",
+  "priceLine": "Free to sign up; Max $29.99 a month and Frontier $69.99 a month (billing period not shown, iOS prices); Tesseract for business by quote",
+  "freeShort": "Free sign-up",
+  "freeLine": "Free to sign up; the best features need a subscription",
+  "trialShort": null,
+  "vendorBestFor": "Businesses, creators and professional services",
+  "kind": "an AI video editor that edits like a professional editor would, with auto captions, translation and AI avatars"
+ },
+ "veed": {
+  "id": "veed",
+  "plans": [
+   {
+    "name": "Creator",
+    "price": "$12/mo per user",
+    "billing": "yearly",
+    "limits": "6,000 credits (about 1,500 AI videos), no watermark, unlimited auto subtitles, full audio and video catalog, 15+ AI tools, Gen-AI Studio"
+   },
+   {
+    "name": "Pro",
+    "price": "$29/mo per user",
+    "billing": "yearly",
+    "limits": "Everything in Creator, plus 18,000 credits (about 4,500 AI videos), multiple Brand Kits, translation into 50+ languages and up to 144 hours a year of AI voice"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; custom AI credits, central team and data management, review mode for videos, privacy controls, customer success"
+   }
+  ],
+  "priceFrom": "$12/mo per user",
+  "priceFromBilling": "yearly",
+  "freePlan": "Start for free; the free plan limits are not listed",
+  "trial": null,
+  "networks": [],
+  "ai": "A video agent that generates and edits videos, with AI avatars, cloning yourself, dubbing, text to speech, eye contact correction and noise removal",
+  "mcp": null,
+  "approvals": "Review mode for videos on Enterprise",
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "businesses making branded, subtitled videos for social feeds",
+  "pros": [
+   "Unlimited auto subtitles from the Creator plan",
+   "Brand settings apply your colors, fonts, logos and voice to every video",
+   "Generates videos from an idea, with AI avatars and no camera needed"
+  ],
+  "cons": [
+   "The free plan is not described on the pricing page",
+   "Translation and multiple Brand Kits need Pro, $29 per user a month billed yearly"
+  ],
+  "quotes": {
+   "plans": "Creator | Pro | Enterprise",
+   "priceFrom": "$12 | per user / month | billed yearly",
+   "pro": "$29 | 18,000 Credits · ~4,500 AI Videos",
+   "creatorCredits": "6,000 Credits · ~1,500 AI Videos",
+   "yearly": "Pay yearly | Save up to 51%",
+   "blackFriday": "01d 09h 38m left to get 30% off your first plan with code BLACKFRIDAY30",
+   "free": "Start for free, upgrade to get powerful features.",
+   "subtitles": "Unlimited Auto Subtitles",
+   "subtitlesHome": "Keep people watching. The best subtitles on the internet — designed to make your videos unskippable.",
+   "ai": "The video agent, that edits for you",
+   "generate": "Generate videos in minutes. Turn any idea into a video worth posting — no camera needed",
+   "clone": "Clone yourself",
+   "brand": "Make every video look like your brand. Your colours, fonts, logos and voice — applied instantly, every time.",
+   "brandKits": "Multiple Brand Kits",
+   "translate": "Translate to 50+ Languages",
+   "voice": "Up to 144 hr/yr of AI voice",
+   "approvals": "Review mode for videos",
+   "trialFaq": "Do you offer a trial for paid plans?",
+   "bestFor": "Generate feed-ready videos that get your business seen",
+   "vendorBestFor": "Powering millions of teams globally",
+   "kind": "Imagine it. Generate it. Brand it."
+  },
+  "name": "VEED",
+  "home": "https://www.veed.io",
+  "pricing": "https://www.veed.io/pricing",
+  "domain": "veed.io",
+  "captured": "December 2026",
+  "priceShort": "$12/mo per user",
+  "priceLine": "Free to start; Creator $12 and Pro $29 per user a month, billed yearly; Enterprise by quote",
+  "freeShort": "Free to start",
+  "freeLine": "Start for free and upgrade for more features; the free plan limits are not listed",
+  "trialShort": null,
+  "vendorBestFor": "Businesses and teams making videos worth posting",
+  "kind": "an AI video agent that edits for you, generating, subtitling and branding videos"
+ },
+ "kapwing": {
+  "id": "kapwing",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "10 credits, unlimited exports with a watermark, videos up to 4 minutes, 720p, 5 GB storage kept 3 days, auto-subtitling up to 10 minutes"
+   },
+   {
+    "name": "Pro",
+    "price": "$16/mo",
+    "billing": "unclear",
+    "limits": "1,000 credits a month, no watermark, 4K export, projects up to 2 hours, Brand Kit and custom fonts, shared workspace, 200 GB storage, auto-subtitling up to 1,000 minutes a month"
+   },
+   {
+    "name": "Business",
+    "price": "$50/mo",
+    "billing": "unclear",
+    "limits": "Everything in Pro, plus 4,000 credits a month, custom voice clones, lip sync, extra credits to buy, 800 GB storage, auto-subtitling up to 4,000 minutes a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; custom credits and storage, custom billing, dedicated account manager, onboarding, SAML SSO"
+   }
+  ],
+  "priceFrom": "$16/mo",
+  "priceFromBilling": "unclear",
+  "freePlan": "10 credits, unlimited exports with a watermark, 720p, videos up to 4 minutes and auto-subtitling up to 10 minutes",
+  "trial": null,
+  "networks": [],
+  "ai": "Makes videos from a text prompt with voiceover, visuals, subtitles and music, plus a script generator, dubbing into 40+ languages, Smart Cut, Clean Audio and a clip maker",
+  "mcp": "Kapwing MCP connects it to Claude, ChatGPT and other agents",
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "teams making and subtitling videos in the browser",
+  "pros": [
+   "A free plan with auto-subtitling and unlimited watermarked exports",
+   "An MCP server connects Kapwing to Claude, ChatGPT and other agents",
+   "Real-time collaboration and commenting for teams"
+  ],
+  "cons": [
+   "Free exports carry a watermark, top out at 720p and are stored for 3 days",
+   "No free trial for paid plans; custom voice clones start on Business at $50 a month"
+  ],
+  "quotes": {
+   "plans": "Free | Pro | Business | Enterprise",
+   "priceFrom": "16 | 1,000 credits / month",
+   "business": "50 | 4,000 credits / month",
+   "billing": "Monthly | Annual | SAVE 33%",
+   "free": "10 credits | Unlimited exports with a watermark | Export videos up to 4 minutes long | 720p video quality",
+   "freeSubtitles": "Auto-subtitling (up to 10 mins)",
+   "storage": "Storage duration | 3 days",
+   "trial": "We do not currently offer a free trial for Kapwing's paid plans.",
+   "subtitles": "Add captions and subtitles to videos in the browser",
+   "autoSubtitle": "Auto-subtitling (up to 1,000 mins / month)",
+   "ai": "Turn a simple text prompt into original videos complete with voiceover, visuals, subtitles, music, and characters, with a script you can customize for tone and content.",
+   "dubbing": "Translate dialogue into 40+ languages",
+   "mcp": "Connect Kapwing to your AI agents via the Model Context Protocol (MCP) using the URL below.",
+   "mcpAgents": "Connect to ChatGPT, Claude, and other agents",
+   "collaboration": "Real time collaboration | Commenting",
+   "voiceClones": "Create custom voice clones",
+   "bestFor": "Kapwing powers professional quality video content pipelines across marketing, education, and communications.",
+   "vendorBestFor": "For Marketing Teams | For Training Teams | For Schools | Content Creators",
+   "kind": "Create multimedia-rich videos from simple prompts with Kapwing, a platform built for creative teams."
+  },
+  "name": "Kapwing",
+  "home": "https://www.kapwing.com",
+  "pricing": "https://www.kapwing.com/pricing",
+  "domain": "kapwing.com",
+  "captured": "December 2026",
+  "priceShort": "$16/mo",
+  "priceLine": "Free plan; Pro $16 a month and Business $50 a month (billing period not shown; annual billing saves 33%); Enterprise by quote",
+  "freeShort": "10 credits",
+  "freeLine": "10 credits, watermarked exports up to 4 minutes at 720p, and up to 10 minutes of auto-subtitling",
+  "trialShort": null,
+  "vendorBestFor": "Marketing, training and education teams, and content creators",
+  "kind": "a video editing platform built for creative teams, with AI tools for subtitles, dubbing and video generation"
+ },
+ "descript": {
+  "id": "descript",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "60 media minutes a month, 100 AI credits (one-time), 720p export, 5 GB storage, limited AI tools"
+   },
+   {
+    "name": "Hobbyist",
+    "price": "$16/mo per person",
+    "billing": "yearly",
+    "limits": "1 person, 10 media hours and 400 AI credits a month, 1080p watermark-free export, Underlord and AI tools such as Studio Sound and Remove Filler Words; $24 billed monthly"
+   },
+   {
+    "name": "Creator",
+    "price": "$24/mo per person",
+    "billing": "yearly",
+    "limits": "Up to 3 people (billed separately), 30 media hours and 800 AI credits a month, 4K export, full Underlord access, AI video generation, unlimited stock media; $35 billed monthly"
+   },
+   {
+    "name": "Business",
+    "price": "$50/mo per person",
+    "billing": "yearly",
+    "limits": "Up to 5 people (billed separately), 40 media hours and 1,500 AI credits a month, Brand Studio, translation and dubbing in 30+ languages, custom avatars, priority support; $65 billed monthly"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Talk to sales; AI credits and media hours sized to your team, Brand Studio, SSO, SCIM and audit logs, dedicated CSM"
+   }
+  ],
+  "priceFrom": "$16/mo per person",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan with no credit card: 60 media minutes a month, 100 one-time AI credits and 720p export",
+  "trial": null,
+  "networks": [],
+  "ai": "Underlord, an AI video co-editor, plus Studio Sound, filler word and retake removal, eye contact correction, clips, AI speech with voice clones, generated video and translation",
+  "mcp": "Video Editing MCP, plus an API",
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "podcasters and teams who want to edit video by editing text",
+  "pros": [
+   "Edit video by editing the transcript, like a doc",
+   "Underlord, an AI co-editor, turns a raw recording into a tight cut",
+   "A free plan, unlimited captions on every plan, and remote recording"
+  ],
+  "cons": [
+   "The free plan has 60 media minutes a month and 100 one-time AI credits",
+   "Monthly billing costs more: Hobbyist is $24 a month instead of $16"
+  ],
+  "quotes": {
+   "plans": "Hobbyist | Creator | Business | Enterprise | Free",
+   "priceFrom": "$16 | $24 | per person / month | 1 person included",
+   "yearly": "Saving up to 35% over monthly plan",
+   "creator": "$24 | $35 | Scale to a team of 3 (billed separately)",
+   "business": "$50 | $65 | Scale to a team of 5 (billed separately)",
+   "cyberMonday": "Today only (Monday, Nov 30, 12:00am–11:59pm PT), annual Creator plans come with 1,000 bonus AI credits and annual Business plans come with 1,500.",
+   "free": "There's a free plan, no credit card required.",
+   "freeLimits": "60 minutes (1 hr) / month | 100 (one-time)",
+   "subtitles": "Instantly add captions, generate a thumbnail and YouTube description.",
+   "captionsFeature": "Captions and subtitles",
+   "dynamicCaptions": "Dynamic captions",
+   "ai": "Underlord is your AI video editor. It can turn a raw recording into a tight cut in minutes.",
+   "aiTools": "AI tools including Studio Sound, Remove Filler Words, Create Clips, and more",
+   "textEditing": "Edit your words to edit your video.",
+   "remoteRecording": "Remote recording",
+   "mcp": "Video Editing MCP",
+   "api": "API MCP (IYKYK)",
+   "bestFor": "Your favorite podcasters use it. So can you.",
+   "vendorBestFor": "Your marketing team, your sales engineer, your support reps, your CEO — all making video now.",
+   "kind": "Descript is an AI video and audio editor that lets you edit by editing text."
+  },
+  "name": "Descript",
+  "home": "https://www.descript.com",
+  "pricing": "https://www.descript.com/pricing",
+  "domain": "descript.com",
+  "captured": "December 2026",
+  "priceShort": "$16/mo per person",
+  "priceLine": "Free plan; Hobbyist $16 per person a month billed yearly or $24 monthly, Creator $24 or $35, Business $50 or $65; Enterprise by quote",
+  "freeShort": "60 min/mo",
+  "freeLine": "Free plan with no credit card: 60 media minutes a month, 100 one-time AI credits and 720p export",
+  "trialShort": null,
+  "vendorBestFor": "Podcasters, creators and whole teams, from marketing to support",
+  "kind": "an AI video and audio editor that lets you edit by editing text"
+ },
+ "zubtitle": {
+  "id": "zubtitle",
+  "plans": [
+   {
+    "name": "Bootstrapper",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Free forever: all editor features, 2 videos a month, Zubtitle watermark, up to 720p"
+   },
+   {
+    "name": "Guru",
+    "price": "$19/mo",
+    "billing": "monthly",
+    "limits": "10 videos a month, watermark removed, up to 4K, premium support; or $190 a year"
+   },
+   {
+    "name": "Agency",
+    "price": "$49/mo",
+    "billing": "monthly",
+    "limits": "30 videos a month, watermark removed, up to 4K, premium support; or $490 a year"
+   },
+   {
+    "name": "Custom pricing",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Build a plan with the custom pricing calculator"
+   }
+  ],
+  "priceFrom": "$19/mo",
+  "priceFromBilling": "monthly",
+  "freePlan": "Bootstrapper, free forever: 2 videos a month with a Zubtitle watermark, up to 720p",
+  "trial": null,
+  "networks": [],
+  "ai": "Transcribes the speech in your video and turns it into captions automatically, which you can fine-tune",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Mobile friendly on iOS and Android devices",
+  "bestFor": "coaches and creators adding captions to talking videos",
+  "pros": [
+   "A free-forever plan with 2 videos a month",
+   "Automatic captions plus headlines, progress bars and logos for muted viewers",
+   "Resizes one talking video into square, vertical or widescreen clips"
+  ],
+  "cons": [
+   "Paid plans cap you at 10 or 30 videos a month, each up to 20 minutes",
+   "Free videos carry a Zubtitle watermark and top out at 720p"
+  ],
+  "quotes": {
+   "plans": "Bootstrapper | Guru | Agency | Custom pricing",
+   "free": "$0/mo | free forever | 2 videos per month | Zubtitle watermark added | Resolutions up to 720p",
+   "priceFrom": "$19/mo | or $190 yearly | 10 videos per month",
+   "agency": "$49/mo | or $490 yearly | 30 videos per month",
+   "yearly": "Get 2 months FREE with annual billing",
+   "tableGuru": "or $90/yr. | (save $18)",
+   "customPricing": "Try our custom pricing calculator to create a plan based on your needs.",
+   "freeTrialFaq": "Yes. The Free Trial plan lets you upload 1 video and access all the video editing features (including captioning) at no cost.",
+   "freeCredits": "start editing your videos risk free with two video credits on us!",
+   "subtitles": "Generate captions automatically, then fine-tune the words and timing in a simple editor.",
+   "ai": "Zubtitle automatically transcribes the speech in your video and converts it to video captions.",
+   "aiEditing": "With our AI video editing software, Zubtitle optimizes your videos for social media in just minutes.",
+   "headlines": "Use built-in headlines to frame the point of your video before viewers scroll past.",
+   "resize": "Turn one talking video into square, vertical, widescreen, or feed-ready clips with a few clicks.",
+   "brand": "Keep every video recognizable with your logo, colors, fonts, templates, and progress bars.",
+   "uploadLimit": "Upload limit (per video) | 20 min",
+   "mobileApp": "Yes. Zubtitle is mobile friendly on both iOS & Android devices.",
+   "srt": "Yes. For each video that is processed with Zubtitle, a .txt or .srt file can be downloaded.",
+   "bestFor": "For podcasters, experts, and coaches",
+   "vendorBestFor": "For podcasters, experts, and coaches | For teams creating content for clients",
+   "kind": "Turn talking videos into polished social posts"
+  },
+  "name": "Zubtitle",
+  "home": "https://zubtitle.com",
+  "pricing": "https://zubtitle.com/pricing",
+  "domain": "zubtitle.com",
+  "captured": "December 2026",
+  "priceShort": "$19/mo",
+  "priceLine": "Free plan; Guru $19 a month or $190 a year, Agency $49 a month or $490 a year; custom plans from a calculator",
+  "freeShort": "2 videos/mo",
+  "freeLine": "Free forever: 2 videos a month with a Zubtitle watermark, up to 720p",
+  "trialShort": null,
+  "vendorBestFor": "Podcasters, experts, coaches and agencies",
+  "kind": "an online video editor that turns talking videos into captioned social posts"
+ },
+ "sprinklr": {
+  "id": "sprinklr",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI agents for customers and teams, an always-on Copilot, and intelligence pulled from millions of online conversations",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Engage your audience across 30+ digital and social channels, plus omnichannel customer service",
+  "analytics": "Real-time consumer, product and market insights in Sprinklr Insights",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "large enterprises unifying marketing, social and customer service",
+  "pros": [
+   "Marketing, social, listening and customer service on one platform",
+   "Reach, engage and listen across 30+ digital and social channels",
+   "Named a Leader in the 2026 Gartner Magic Quadrant for Social Media Management and Listening"
+  ],
+  "cons": [
+   "No prices shown; you contact sales or book a demo",
+   "Built for enterprises, so it is more than a small team needs"
+  ],
+  "quotes": {
+   "noPrices": "Contact us | Demo | Talk to an expert",
+   "suites": "Four AI-native product suites. One Unified-CXM platform.",
+   "listening": "Reach, engage and listen to your audience across 30+ digital and social channels to maximize engagement, build trust and drive revenue.",
+   "inbox": "Reach, engage and listen to your audience across 30+ digital and social channels",
+   "insights": "Uncover real-time consumer, product and market insights to build great products, drive loyalty, and deliver extraordinary customer experiences.",
+   "marketing": "Orchestrate on-brand global marketing campaigns across social and digital channels, and boost marketing ROI.",
+   "service": "Deliver omnichannel customer support with agentic workflows, always-on AI assistants, and intelligent human-AI collaboration.",
+   "ai": "Automate engagement and boost productivity with AI Agents for customers and customer-facing teams.",
+   "intelligence": "Extract actionable intelligence from unstructured data across millions of conversations online to power informed decisions and meaningful actions.",
+   "copilot": "Simplify work with an always-on AI companion",
+   "gartner": "Sprinklr named a Leader in the 2026 Gartner® Magic Quadrant™ for Social Media Management and Listening",
+   "enterprise": "Built for enterprises, our Unified-CXM platform scales effortlessly as your needs evolve.",
+   "bestFor": "Unify customer journeys and empower customer‑facing teams by breaking down silos and connecting conversations across every touchpoint.",
+   "vendorBestFor": "MARKETING TEAMS | CX TEAMS | CUSTOMER SERVICE TEAMS",
+   "kind": "The definitive AI‑native platform for extraordinary customer experiences"
+  },
+  "name": "Sprinklr",
+  "home": "https://www.sprinklr.com",
+  "pricing": "https://www.sprinklr.com",
+  "domain": "sprinklr.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; contact sales or book a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Marketing, CX and customer service teams at large brands",
+  "kind": "an AI-native unified customer experience (Unified-CXM) platform, with suites for insights, marketing, social and service"
+ },
+ "meltwater": {
+  "id": "meltwater",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Contact sales; pick from media intelligence, social listening, AI visibility tracking and media relations; Mira AI, alerts and reporting, pre-built dashboards"
+   },
+   {
+    "name": "Pro",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Contact sales; Mira AI Advanced, competitive benchmarking, custom dashboards and reporting"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Contact sales; adds influencer marketing, enterprise-grade Mira AI, API and MCP integrations, governance, workflows and permissions"
+   },
+   {
+    "name": "Agency",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Contact sales; for agencies managing multiple brands and clients, with influencer marketing and API and MCP integrations"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Meltwater AI and Mira AI filter and summarize millions of data points, with automated alerts, executive briefings and tracking of how AI platforms portray your brand",
+  "mcp": "API and MCP integrations on Enterprise and Agency",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Media intelligence, social listening and social media analytics, with competitive benchmarking from Pro",
+  "reports": "Automated dashboards, AI summaries and executive-ready reports",
+  "mobileApp": "Mobile apps, linked from the site footer",
+  "bestFor": "PR, communications and marketing teams tracking media and social",
+  "pros": [
+   "Media monitoring, social listening and AI visibility tracking in one platform",
+   "Ingests 1.3+ billion documents a day in 240+ languages",
+   "Media relations and influencer marketing tools alongside listening"
+  ],
+  "cons": [
+   "No public prices or self-serve trial, and most contracts run at least 12 months",
+   "Influencer marketing is only on the Enterprise and Agency plans"
+  ],
+  "quotes": {
+   "plans": "Starter | Pro | Enterprise | Agency",
+   "pricing": "Meltwater uses tailored pricing rather than a one-size-fits-all list.",
+   "contract": "most partnerships are structured on annual agreements, with a minimum contract length of 12 months",
+   "trial": "Meltwater does not offer a self-serve free trial, but you can request a free, human-guided demo with one of our product experts.",
+   "onboardingFee": "there may be a one-time implementation or onboarding charge",
+   "listening": "Capture every conversation and spot shifts in sentiment before they impact your brand.",
+   "mediaMonitoring": "Track global coverage in real time and turn headlines into actionable insight.",
+   "aiVisibility": "Understand how AI platforms portray your organization and influence discovery.",
+   "ai": "Meltwater AI filters and organizes millions of data points automatically, helping teams cut through volume and focus on what truly matters.",
+   "miraAi": "Mira AI - Advanced | Mira AI - Enterprise-grade",
+   "mcp": "API & MCP Integrations",
+   "analytics": "Social Media Analytics",
+   "benchmarking": "Competitive benchmarking",
+   "reports": "Automated dashboards and AI summaries turn complex data into clear, credible stories leaders can trust and act on.",
+   "scale": "1.3+ Billion | Documents Ingested Daily | 240+ | Languages Supported",
+   "mediaRelations": "Find the right journalists, personalize outreach at scale, and prove the impact of your PR.",
+   "influencer": "Identify the creators who matter and build partnerships that amplify results.",
+   "mobileApp": "Mobile Apps",
+   "bestFor": "Built for PR, Communications, and Marketing leaders",
+   "vendorBestFor": "From global enterprises to growing PR, Communications & Marketing teams.",
+   "kind": "one platform that turns media, social, and AI signals into intelligence she can act on"
+  },
+  "name": "Meltwater",
+  "home": "https://www.meltwater.com/en",
+  "pricing": "https://www.meltwater.com/en/pricing",
+  "domain": "meltwater.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Custom quote for Starter, Pro, Enterprise and Agency plans, mostly on 12-month contracts",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "PR, communications and marketing teams, from growing teams to global enterprises",
+  "kind": "an intelligence platform that turns media, social and AI signals into insight for PR, communications and marketing"
+ },
+ "youscan": {
+  "id": "youscan",
+  "plans": [
+   {
+    "name": "Starter 3",
+    "price": "$499/mo",
+    "billing": "yearly",
+    "limits": "3 topics, up to 15,000 mentions a month, Insights Copilot (10 questions a month), 1 custom dashboard, 1 Slack, Teams or WhatsApp integration, unlimited users, searches and alerts"
+   },
+   {
+    "name": "Unlimited plans",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Request a demo; unlimited topics and sampled mentions, Visual Insights, Audience Insights, unlimited Copilot questions, dashboards, data export and API access"
+   }
+  ],
+  "priceFrom": "$499/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Free trial account set up by the team after you get in touch; length not stated",
+  "networks": [],
+  "ai": "Insights Copilot, an AI agent you can ask about your listening data, plus Visual Insights image analysis and AI sentiment analysis",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Aspect sentiment analysis, trend detection, word clouds and custom dashboards",
+  "reports": "Custom dashboards and a Mention Wall for big screens, with data export on Unlimited plans",
+  "mobileApp": null,
+  "bestFor": "brands and agencies doing visual social listening and consumer research",
+  "pros": [
+   "Visual Insights finds logos, objects and scenes in images",
+   "Unlimited users, searches and alerts even on Starter",
+   "Insights Copilot answers questions about your listening data in seconds"
+  ],
+  "cons": [
+   "Starts at $499 a month billed yearly, for 3 topics",
+   "Visual and Audience Insights need an Unlimited plan, priced by demo"
+  ],
+  "quotes": {
+   "plans": "STARTER 3 | UNLIMITED PLANS",
+   "priceFrom": "499 | Per month, billed annually",
+   "starter": "3 topics (text-based search queries) | Up to 15,000 monthly mentions",
+   "copilotLimit": "Insights Copilot AI Agent (10 questions/mo)",
+   "integration": "Slack, Microsoft Teams or WhatsApp integration (1 integration per account)",
+   "unlimited": "Unlimited users | Unlimited Social Searches | Unlimited rules and alerts",
+   "unlimitedPlans": "As many topics as you need | Unlimited sampled mentions | Request a demo",
+   "trial": "We'll set up a fully customized trial account for you",
+   "trialCta": "Get your free trial",
+   "listening": "Use AI-driven social listening to analyze consumer opinions, discover actionable text & visual insights on social media, and manage brand reputation.",
+   "ai": "With Insights Copilot, you can talk to your social listening data. Ask it any questions and get instant consumer insights in seconds.",
+   "visual": "YouScan’s AI-powered Visual Insights capability detects logos, objects, scenes, activities and demographic information on images.",
+   "analytics": "Aspect sentiment analysis, trend detection, word clouds, and more",
+   "dashboard": "1 Custom Dashboard",
+   "mentionWall": "Mention Wall for TVs and big screens",
+   "export": "Unlimited custom dashboards, data export options and API access",
+   "visualUnlimited": "Visual Insights | Audience Insights",
+   "bestFor": "Best for Brands and Agencies",
+   "vendorBestFor": "Ideal for SMBs and Startups | Best for Brands and Agencies",
+   "kind": "AI-powered Social Listening for Deep Consumer Insights"
+  },
+  "name": "YouScan",
+  "home": "https://youscan.io",
+  "pricing": "https://youscan.io/pricing/",
+  "domain": "youscan.io",
+  "captured": "December 2026",
+  "priceShort": "$499/mo",
+  "priceLine": "$499 a month billed yearly for Starter 3 (3 topics, up to 15,000 mentions a month); Unlimited plans by demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "SMBs and startups on Starter; brands and agencies on Unlimited plans",
+  "kind": "an AI-powered social listening platform for deep consumer insights, with image analysis"
  }
 }

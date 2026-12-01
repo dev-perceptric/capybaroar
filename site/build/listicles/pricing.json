@@ -414,5 +414,99 @@
     "start": "Custom pricing",
     "free": false,
     "note": "Quote-based: one plan priced by the number of users; the sample quotes (900 and 2,400 users) show no price. Annual term, multi-year discounts available."
+  },
+  "submagic": {
+    "lines": [
+      "Starter: $12/month billed annually ($144/year); $19/month shown as the monthly price",
+      "Pro: $23/month billed annually ($276/year); $39/month shown as the monthly price",
+      "Business: $41/month billed annually ($492/year); $69/month shown as the monthly price",
+      "Custom Plan: Custom pricing, contact sales",
+      "API credit packs (after buying a plan): $57/month for 250 min up to $1000/month for 10,000 min"
+    ],
+    "start": "$12/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly billing selected. Each card shows a higher price ($19, $39, $69) beside the yearly price with no billing word; read as the monthly-billing price because the stated yearly savings match the gap (Starter: $19 - $12 = $7 a month, \"save $84 a year\"). \"Try for free\" with no credit card, but no free plan is listed and the free try is not described."
+  },
+  "captions": {
+    "lines": [
+      "Max: $29.99/month (billing period not shown)",
+      "Frontier: $69.99/month (billing period not shown)",
+      "Tesseract for business: Custom pricing, contact sales"
+    ],
+    "start": "$29.99/month",
+    "free": true,
+    "note": "The pricing page says features and prices reflect iOS plans only and shows no billing period; an FAQ about monthly and yearly plans is listed but its answer was not captured. There is no free plan card; the homepage says it is free to sign up and the best features need a subscription, so free is read as a free sign-up tier. No trial shown."
+  },
+  "veed": {
+    "lines": [
+      "Creator: $12/user/month billed annually",
+      "Pro: $29/user/month billed annually",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$12/user/month (annual)",
+    "free": true,
+    "note": "Captured with Pay yearly selected, so monthly prices are not shown (yearly saves up to 51%). A Black Friday banner offered 30% off the first plan with code BLACKFRIDAY30; the card prices do not include the code and are used as listed. \"Start for free\", but no free plan card or limits are shown. A trial FAQ is listed but its answer was not captured."
+  },
+  "kapwing": {
+    "lines": [
+      "Free: $0/month (10 credits, watermarked exports)",
+      "Pro: $16/month (1,000 credits/month; billing period not shown)",
+      "Business: $50/month (4,000 credits/month; billing period not shown)",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$16/month",
+    "free": true,
+    "note": "The page has a Monthly/Annual toggle (annual saves 33%) and the captured text does not show which was selected, so $16 and $50 are listed without a billing period. The FAQ says there is no free trial for paid plans; the tools are free to try."
+  },
+  "descript": {
+    "lines": [
+      "Free: $0/month (60 media minutes/month, 100 one-time AI credits)",
+      "Hobbyist: $16/person/month billed annually or $24/person/month billed monthly",
+      "Creator: $24/person/month billed annually or $35/person/month billed monthly",
+      "Business: $50/person/month billed annually or $65/person/month billed monthly",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$16/person/month (annual)",
+    "free": true,
+    "note": "Each card shows two unlabelled prices; the lower is read as annual and the higher as monthly (\"Saving up to 35% over monthly plan\" beside the Annual toggle). The page still showed a Cyber Monday bonus (extra AI credits on annual Creator and Business, \"today only\" on Nov 30, the day before capture); it adds credits rather than cutting the price, and the bonus credits are left out of the plan limits here."
+  },
+  "zubtitle": {
+    "lines": [
+      "Bootstrapper: $0/month, free forever (2 videos/month, watermark)",
+      "Guru: $19/month billed monthly or $190/year billed annually",
+      "Agency: $49/month billed monthly or $490/year billed annually",
+      "Custom pricing: build a plan with the pricing calculator"
+    ],
+    "start": "$19/month",
+    "free": true,
+    "note": "Plan cards show $19/mo or $190 yearly and $49/mo or $490 yearly (\"2 months FREE with annual billing\"). The comparison table lower down gives Guru as \"$90/yr. (save $18)\", which conflicts with the card; the card figure is used. The FAQ calls the free plan a \"Free Trial plan\" with 1 video and the homepage mentions two video credits, while the plan card says 2 videos per month, free forever."
+  },
+  "sprinklr": {
+    "lines": [
+      "No prices shown; contact sales"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "No pricing page; both captured files hold the homepage, which shows no prices, only Contact us, Demo and Talk to an expert buttons. No free plan or trial shown."
+  },
+  "meltwater": {
+    "lines": [
+      "Starter: Custom pricing, contact sales",
+      "Pro: Custom pricing, contact sales",
+      "Enterprise: Custom pricing, contact sales",
+      "Agency: Custom pricing, contact sales"
+    ],
+    "start": "Custom pricing",
+    "free": false,
+    "note": "Tailored pricing quoted by modules, sources, users and contract terms; no prices shown. Most contracts are annual with a 12-month minimum, and complex setups may carry a one-time onboarding fee. No self-serve free trial; a free guided demo instead."
+  },
+  "youscan": {
+    "lines": [
+      "Starter 3: $499/month billed annually (3 topics, up to 15,000 mentions/month)",
+      "Unlimited plans: Custom pricing, request a demo"
+    ],
+    "start": "$499/month (annual)",
+    "free": false,
+    "note": "Only an annual price is shown for Starter 3. Unlimited plans have no price; request a demo. Free trial: the team sets up a customized trial account after you get in touch; length not stated."
   }
 }
