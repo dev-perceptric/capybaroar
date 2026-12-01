@@ -6,7 +6,7 @@ POST = {
     'title': '11 Best LinkedIn Chrome Extensions for Creators in 2027',
     'desc': 'Compare the 11 best LinkedIn Chrome extensions for creators in 2027, from AuthoredUp and Taplio to Grammarly, with real prices, pros and cons.',
     'heroAlt': 'A LinkedIn post being formatted and scheduled in the browser, for the best LinkedIn Chrome extensions for creators in 2027',
-    'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['authoredup.com', 'taplio.com', 'buffer.com', 'claude.com']},
+    'cover': {'type': 'channel', 'network': 'linkedin', 'photo': 'coffee', 'face': 'ana'},
     'leaders': ['grammarly', 'buffer'],
     'intro': '''<p>Most LinkedIn creators write in the browser. They draft in the LinkedIn post box, fix a typo, check how the first line looks and save a great post they found for later. Each of those small jobs can take a tab of its own.</p>
 <p>A LinkedIn Chrome extension brings those tools into the page you already have open. Some format and schedule posts inside LinkedIn, and others save ideas or check your writing as you type. Creators, founders, coaches and ghostwriters use them to post with less back and forth.</p>

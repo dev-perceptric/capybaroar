@@ -364,8 +364,8 @@
   },
   "authoredup": {
     "lines": [
-      "Individual: $16.63/month billed annually (1 profile); Black Friday price $12.47/month, $149.63 billed first year",
-      "Business: $37.38/month billed annually for 3 profiles (minimum 3); Black Friday price $28.03/month, $336.38 billed first year"
+      "Individual: $16.63/month billed annually (1 profile)",
+      "Business: $37.38/month billed annually for 3 profiles (minimum 3)"
     ],
     "start": "$16.63/month (annual)",
     "free": false,

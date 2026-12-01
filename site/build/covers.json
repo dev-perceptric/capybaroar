@@ -45,8 +45,8 @@
   {"slug": "ai-social-media-automation-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "socialbee.com", "publer.com"]},
   {"slug": "ai-content-tools-for-startups", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "canva.com", "capcut.com"]},
   {"slug": "ai-social-media-schedulers-solo-founders", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "taplio.com", "hypefury.com"]},
-  {"slug": "linkedin-chrome-extensions-for-creators", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["authoredup.com", "taplio.com", "buffer.com", "claude.com"]},
   {"slug": "ai-creators-to-follow", "type": "agent", "ai": "claude", "networks": ["linkedin", "x", "youtube"]},
   {"slug": "social-media-tools-for-employer-branding", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "buffer.com"]},
-  {"slug": "ai-linkedin-post-generators", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "taplio.com", "typefully.com"]}
+  {"slug": "ai-linkedin-post-generators", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "taplio.com", "typefully.com"]},
+  {"slug": "linkedin-chrome-extensions-for-creators", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"}
 ]
