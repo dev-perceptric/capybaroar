@@ -1,0 +1,591 @@
+https://zapier.com
+captured 2026-12-01
+
+Skip to content
+Products
+Solutions
+Resources
+Enterprise
+Pricing
+GitHub
+Explore apps
+Contact sales
+Log in
+Sign up
+
+THE NEXT GENERATION OF AUTOMATION
+
+Build automations with your AI agent.
+Run them on Zapier.
+
+Add Zapier to Claude, ChatGPT, or any agent interface you use, and your agent can build workflows across 10,000+ apps. Zapier takes it from there, running them reliably on events and schedules while you decide what AI can touch.
+
+Start free with email
+Start free with Google
+
+BUILD WITH ANY AI TOOL:
+
+Claude
+ChatGPT
+Muse
+Claude Code
+Codex
+New
+Search
+Projects
+Artifacts
+Scheduled
+Design
+Security
+Customize
+Pinned
+Revenue ops
+Recents
+Q3 pipeline review
+Win/Loss sheet cleanup
+Onboarding email drafts
+Board deck outline
+Support ticket triage
+Renewal risk accounts
+Weekly metrics digest
+Hiring plan for Q1
+Competitor pricing notes
+Launch checklist
+Customer interview themes
+Partner newsletter draft
+Churn survey summary
+Pricing page feedback
+Event follow-up emails
+Sales call prep
+Quarterly OKR check-in
+Vendor contract questions
+Team offsite agenda
+Feature request roundup
+A
+Alex
+·
+Acme
+Afternoon, Alex
+How can I help you today?
+Project
+Sonnet 5.5
+ Medium
+Manual
+Make this Zap in Claude
+1
+Install Zapier in Claude
+FIRST TIME
+SETUP PROMPT
+Connect to Zapier MCP for me. If I haven't already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill then run it to set me up in a flash!
+Copy setup prompt
+Open Claude
+Details
+2
+Ask it to make the Zap
+PROMPT
+Make a Zap: when I star an email in Gmail, draft a reply in that thread for me to review. Don't send it.
+Copy Zap prompt
+Open Claude
+What happens next
+
+Using something else? Tell your AI tool: Install Zapier by following https://docs.zapier.com/install.md — it reads the guide and picks the right path for where it runs.
+
+TRUSTED BY THE WORLD’S BEST COMPANIES
+From prompt to workflow
+in three steps
+
+Here’s how to turn a conversation with your agent into an automation that runs on Zapier.
+
+01
+Build with your agent
+Connect Zapier to Claude, Claude Code, ChatGPT, Codex, Cursor, or any supported AI tool.
+Describe the outcome you want in chat, and watch as your agent discovers the right tools to connect—like Gmail, Slack, Salesforce, and HubSpot—and builds a workflow.
+Leave logins and credentials to Zapier. You never have to paste an API key or re-authenticate mid-task.
+Learn more
+02
+Run on Zapier
+Review the draft workflow your agent built. Modify any apps or actions, directly from your chat, until the workflow runs the way you want.
+Choose when it runs: on a trigger (when something happens in your apps) or on a set schedule.
+Publish the workflow as a Zap that runs on Zapier—even after you close your laptop.
+Learn more
+Chat closed · Oct 6, 2:09 PM
+03
+Maintain your workflows
+Check any run, step by step, in Zapier’s Workflow Manager. If a run hits a snag, Zapier diagnoses the cause and prepares a fix. You decide which fixes it can make on its own, and every fix creates a version you can review.
+Automate more reliably and efficiently over time. Zapier can suggest turning an AI step that makes the same decision every time into a fixed step that uses fewer tokens.
+Switch your AI whenever you like. Your workflows and connections stay in Zapier, so nothing starts over—even if you change which AI tool or method you work with.
+Learn more
+
+TRIGGERS AND SCHEDULES
+
+A Zap starts when there’s work to do
+
+Give a Zap a schedule when the job is genuinely time-based. Or start it on an event—a starred email, a new lead, a failed payment—and a run only happens when something actually happened. Either way it runs on Zapier, even after you close your laptop.
+
+STARTS ON AN EVENT
+
+Starred email → draft reply
+New Starred Email
+Gmail
+Create Draft Reply
+Gmail
+
+Runs the moment you star an email. When nothing is starred, nothing runs.
+
+STARTS ON A SCHEDULE
+
+Daily request brief
+Every Day · Weekdays 8:00 AM
+Schedule by Zapier
+Find Email
+Gmail
+Analyze and Return Data
+AI by Zapier
+Send Email
+Gmail
+
+Starts at the same time, every time, whether or not there’s anything new. Perfect for repetitive and expected tasks.
+
+FLUID DETERMINISM
+
+Add AI when workflows need judgment.
+Skip it when they don’t.
+
+Every Zap your agent builds sits on a sliding scale between fixed steps and fully AI-driven.
+
+Fluid determinism means it can shift along that scale over time, as Zapier watches how it runs.
+
+Deterministic
+You choose the steps. Each one follows fixed rules, so it runs the same way every time.
+Deterministic + AI
+Deterministic + agent
+Fully agentic
+New ticket
+Send auto reply
+Create Jira issue
+New ticket
+AI: draft reply
+Send auto reply
+Create Jira issue
+New ticket
+AI: draft reply
+AI: assess priority
+Route to Jira
+High priority
+Create Jira issue
+Low priority
+Create Jira issue
+New ticket
+New email
+AI
+Instructions
+Knowledge
+Tools
+Send reply
+Escalate to Jira
+Already use Zapier?
+
+Here’s how Zaps are evolving.
+
+Import creates a copy
+New HubSpot contacts to #sales
+Classic Zap
+12 runs today
+Draft
+New HubSpot contacts to #sales
+Next Gen Zap
+No runs yet
+Classic Zaps
+
+The Zaps you’ve already built keep running exactly as they do today. You decide if and when to move a Classic Zap to a Next Gen Zap. Importing creates a copy, and the original keeps running until you turn it off.
+
+For each contact
+0
+of 4,812
+Qualify company
+Decides if the company is a fit
+Qualify company
+Fixed step
+if (company.employees < 10) continue;
+HubSpot
+Update Contact
+Version 1
+On
+Suggestion
+
+In the last 40 runs, this AI step skipped every company under 10 people. A fixed step can make that call: same result, fewer tokens.
+
+Swap step
+Not now
+Swapped for a fixed step
+
+Same result, fewer tokens. Version 2 is on.
+
+Next Gen Zaps
+
+Next Gen Zaps (workflows your AI tools build and Zapier runs) handle more complex work, like looping through thousands of records or running your own code. They also improve the longer they run. If a run fails, Zapier finds what went wrong and proposes a fix. If an AI step makes the same decision every time, Zapier can suggest swapping it for a fixed step that uses fewer tokens.
+
+Learn more about Next Gen Zaps
+
+GOVERNANCE CONTROLS
+
+Built for companies where every team builds
+Most platforms assume a small circle of trusted builders. Zapier is designed to govern builders who aren’t security experts. You set the guardrails; teams build within them.
+
+Contain team info. Workspaces keep each team’s work separate and scoped.
+
+Control which apps run, and what they can do. Allow or block any app, then restrict which teams or individuals can do what with it by endpoint.
+
+Lock sensitive apps to company connections. Managed connections: For designated apps, teams build only on connections you own and control.
+
+Nothing ships without signoff. Pause changes to Classic Zaps until designated approvers say yes.
+
+Explore Zapier for Enterprise
+R
+RevOps
+Members
+AO
+JL
+DM
++23
+Usage limit
+1,200,000 tasks
+Managed apps
+Allowed apps
++5
+S
+Sales
+Members
+RC
+TN
+BW
++210
+Usage limit
+600,000 tasks
+Managed apps
+Allowed apps
++9
+M
+Marketing
+Members
+KP
+SV
+HG
++85
+Usage limit
+720,000 tasks
+Managed apps
+Allowed apps
++8
+E
+Engineering
+Members
+FD
+MI
+CA
++298
+Usage limit
+No limit
+Managed apps
+Allowed apps
++15
+P
+Product
+Members
+EV
+NB
+LS
++40
+Usage limit
+360,000 tasks
+Managed apps
+Allowed apps
++13
+Built for everyone, from the Fortune 500 to first-time founders
+
+Teams use Zapier in boardrooms, spare rooms, and anywhere that AI has ROI.
+
+Slide 1 of 3
+Implementing AI in customer service is not about replacing human agents. It’s about giving customers the right answer as quickly as possible [freeing] up our human agents to focus more on our customers with complex cases.
+—
+Eric McNulty, Systems Manager for Customer Experience at Mercari US
+47,000
+tickets resolved entirely by Zapier each month
+3,000+
+support agent hours freed each month
+Read full story
+Zapier improves the quality of life for our teams. Zapier lets us spin up and test automations in hours, not full engineering sprints.
+—
+Korey Marciniak, Customer Support Strategy and Operations at Okta
+2 hours
+for credential rotations, down from a full-day, multi-person process
+13%
+of Okta Workforce Identity escalations handled automatically
+Read full story
+We’re literally saving one FTE for the company. So it’s $150,000 a year, pretax.
+—
+Stas Bilder, Solutions Architect, Prisma Browser at Palo Alto Networks
+$150K
+saved annually, equivalent to one full-time employee
+3,000+
+internal users served
+Read full story
+See more customer stories
+Pick a job.
+Your agent builds the Zap.
+
+Add Zapier to your AI tool, then hand it any job below. Your agent asks a few questions, builds the Zap, and tests it before it goes live.
+
+PROMPT
+
+Build me this Zap, read how here: github.com/zapier/awesome-zaps/tree/main/zaps/send-ai-replies-for-new-gmail-emails
+
+Each tile opens its template. Paste the link into your AI tool with Zapier connected.
+Sales & leads
+
+09 templates
+
+Analyze + log Facebook leads
+Log all leads in HubSpot
+Email new Facebook leads
+AI call prep in Slack
+Share HubSpot quote approvals
+Get AI coaching on Gong calls
+Score new leads
+Capture form leads
+Draft Gong call follow-ups
+Marketing & content
+
+08 templates
+
+Weekly ad report
+AI content ideas
+Offline conversions to ads
+Track brand mentions
+Daily viral content drafts
+AI replies to Google reviews
+Drive videos
+to
+YouTube
+Daily AI news log
+Customer support
+
+07 templates
+
+AI replies to Gmail
+Answer FAQs in Slack
+Warranty confirmation emails
+Summarize form responses
+AI replies on Messenger
+Tag feedback in Notion
+AI support in Slack
+HR & people
+
+09 templates
+
+Sort job titles by team
+Onboarding help requests
+AI HR helpdesk
+AI hiring kit
+Exec coaching from Meet
+Monthly ERG report
+1:1 coaching from Zoom
+AI team ReadMe
+Employee offboarding
+IT & internal ops
+
+04 templates
+
+IT help desk
+to
+Jira
+Slack changelog
+Approval requests
+Slack
+to
+GitHub issues
+Finance & eCommerce
+
+06 templates
+
+Daily sales report
+Expense tracker
+Inventory reorders
+Receipts
+to
+expense sheet
+Shopify orders
+to
+Sheets
+Stripe payments
+to
+Sheets
+Productivity & meetings
+
+12 templates
+
+WhatsApp alerts for Gmail
+Starred emails
+to
+to-do list
+Log Gmail to Sheets
+Form reminder emails
+Project updates in Slack
+Meeting minutes recap
+Gmail attachments
+to
+Drive
+Webhooks
+to
+Sheets
+AI email reply drafts
+Calendar events
+to
+Notion
+Granola notes
+to
+Asana
+Starred emails
+to
+Asana
+
+Don’t see your job? Describe it in your own words and your agent builds it from scratch.
+
+Browse all templates on GitHub
+Add Zapier to your AI tool
+
+SECURITY AT SCALE
+
+Security built into every workflow
+SOC 2 Type II & SOC 3
+
+Enterprise-grade compliance
+
+GDPR & CCPA
+
+Data privacy compliance
+
+SSO + user provisioning
+
+SAML-based SSO and SCIM
+
+AI model opt-out
+
+Automatic on Enterprise plan
+
+Observability
+
+End-to-end logs and analytics
+
+Platform controls
+Action Restrictions
+Managed Connections
+AI Guardrails
+Asset History
+Bring Your Own Model
+Log Streaming
+Explore Zapier Security
+
+FAQs
+
+Why use Zapier with your AI agent?
+
+Your AI tool is great at the first run. Zapier is built for what comes after. Here’s how Zapier fits when you’re comparing connectors, scheduled tasks, and scripts.
+
+My AI tool already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+Should my agent write a cron job instead?
+How is building automations with Zapier different from using my agent?
+Build anywhere. Run it on Zapier.
+
+Add Zapier to your agent interface. Let your agent build workflows that run on Zapier—even after you close the chat.
+
+Start free
+Talk to sales
+
+For agents: this page as Markdown at /index.md, plus /llms.txt, /AGENTS.md, /.well-known/mcp/server-card.json, and docs.zapier.com/install.md.
+
+Copy page as markdown
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

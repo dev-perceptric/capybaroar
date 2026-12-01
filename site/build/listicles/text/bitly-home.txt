@@ -1,0 +1,264 @@
+https://bitly.com
+captured 2026-12-01
+
+Skip Navigation
+New
+
+The Click Expectation Report is here! Explore new research on what consumers want vs. what they get. Read the report →
+
+Understand what clicks with your audience
+
+Bitly makes it easy to create, share, and track short links and QR Codes. Find what’s resonating and scale it into bigger reach, more clicks, and more sales.
+
+Sign up for free. Your free plan includes:
+
+5 short links/month
+3 custom back-halves/month
+Unlimited link clicks
+
+Link your marketing with Bitly
+
+Use our URL shortener and QR Code generator to create branded links and QR Codes in seconds,  then track every click and scan in Bitly.
+
+Get started for free
+Get a Quote
+
+URL SHORTENER
+
+Short links that do more
+
+Customize, share, and track your links — every click tells you more about what your audience wants.
+
+bit.ly
+/4xc5M
+Shorten URL
+?utm_medium=social
+Add
+https://example.com/landing-page
+Redirect
+Dynamic routing
+If
+Country is United States
+and
+Region is California, US
+and
+Device is Mobile
+and
+Platform is iOS
+Then go to
+https://example.com/
+
+QR CODES
+
+Codes you can edit and track
+
+Dynamic QR Codes for print and packaging — update the destination anytime, no reprint needed.
+
+QR Code Destination
+Redirect
+Code expiration
+Total scans
+1,200
+Weekly scan rate
++23%
+
+ANALYTICS
+
+See every click and scan
+
+Real-time performance for every link and code, side by side.
+
+Top channel
+Traffic from Facebook is up 25% this week.
+Whatever you changed recently on this channel is working. Do more of it before the momentum fades.
+Which links drove this?
+Top link
+Summer promo is up 15% in traffic compared to last week.
+Share it again through your top channels while it has momentum—don’t let a good link peak quietly.
+Compare this to other links
+New audience
+Brisbane, Australia showed up, accounting for 10% of your traffic.
+See which channel is attracting this audience and lean in. Double down by sharing similar content.
+See full location breakdown
+TOTAL ENGAGEMENTS • THIS WEEK
+879
+▲ +20%
+vs 654 engagements from May 11-17
+10
+20
+30
+40
+May 18
+May 20
+May 22
+May 24
+This week
+Last week
+Analyze with AI
+Adopted and loved by millions of users for over a decade
+0
+M+
+
+Customers
+
+0
+B+
+
+Links & QR Codes created annually
+
+0
+B+
+
+Clicks & scans annually
+
+0
++
+
+Connected apps & workflows
+
+0
+%
+
+Uptime
+
+What our customers are saying
+
+“It is easy to use, fast and reliable. It is more than a URL shortner. Although there are many URL shortners came to existence in last few years but most popular one among them was and is Bitly.”
+
+ANKIT D.
+
+Digital Marketing Specialist – Quora Google Facebook Ads Expertise | Technical Writer, Freelancer
+
+“Upon implementing Bitly, we were able to know where our audience was coming from instantly. That allowed us to double down on what was working and save time/resources in places that was not working.”
+
+TIM RYAN
+
+President, Arcphor
+
+“It is dead simple to use. We create a lot of links, and need something fast & easy.
+
+KRAIG G.
+
+Small-Business (50 or fewer emp.) Financial Services Company
+
+“It is easy to use, fast and reliable. It is more than a URL shortner. Although there are many URL shortners came to existence in last few years but most popular one among them was and is Bitly.”
+
+ANKIT D.
+
+Digital Marketing Specialist – Quora Google Facebook Ads Expertise | Technical Writer, Freelancer
+
+“Upon implementing Bitly, we were able to know where our audience was coming from instantly. That allowed us to double down on what was working and save time/resources in places that was not working.”
+
+TIM RYAN
+
+President, Arcphor
+
+“It is dead simple to use. We create a lot of links, and need something fast & easy.
+
+KRAIG G.
+
+Small-Business (50 or fewer emp.) Financial Services Company
+
+“It is easy to use, fast and reliable. It is more than a URL shortner. Although there are many URL shortners came to existence in last few years but most popular one among them was and is Bitly.”
+
+ANKIT D.
+
+Digital Marketing Specialist – Quora Google Facebook Ads Expertise | Technical Writer, Freelancer
+
+“Upon implementing Bitly, we were able to know where our audience was coming from instantly. That allowed us to double down on what was working and save time/resources in places that was not working.”
+
+TIM RYAN
+
+President, Arcphor
+
+See how other businesses use Bitly
+Retail
+Attract customers and keep loyal shoppers coming back
+Read more
+Consumer Packaged Goods
+Thriving brands start with raving fans and powerful connections
+Read more
+Hospitality
+Delight your guests and anticipate their every need with easy-to-use digital solutions
+Read more
+Media & Entertainment
+Turn newcomers into diehard fans by capturing their attention at the perfect time
+Read more
+Technology Software & Hardware
+Give customers infinite ways to click, scan, and connect with your business
+Read more
+Healthcare
+More effective patient communication, education, and coordination starts here
+Read more
+Insurance
+Make every customer interaction as seamless and tailored as the insurance products you offer
+Read more
+More than a link shortener
+
+Knowing how your clicks and scans are performing should be as easy as making them. Track, analyze, and optimize all your connections in one place.
+
+Get started for free
+Get a Quote
+Why Bitly?
+Integration Library
+Enterprise Class
+Pricing
+Products
+URL Shortener
+QR Code Generator
+2D Barcodes
+Analytics
+Pages
+Features
+Link-in-bio
+Branded Links
+Mobile Links
+UTM Campaigns
+Digital Business Cards
+Dynamic Routing
+Solutions
+Retail
+Consumer Packaged Goods
+Hospitality
+Media & Entertainment
+Tech Software & Hardware
+Healthcare
+Insurance
+Financial Services
+Professional Services
+Education
+Resources
+Blog
+Guides & eBooks
+Videos & Webinars
+Podcasts
+Customer Stories
+QR Code Inspiration Gallery
+Developers
+Apps and Integrations
+Help Center
+Trust Center
+Browser Extension
+Mobile App
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Service
+Acceptable Use Policy
+Code of Conduct
+Transparency Report
+Patents
+Company
+About Bitly
+Careers
+Inclusion at Bitly
+Partners
+Press
+Contact
+Reviews
+Accessibility Report
+Accessibility Statement
+
+© 2026 Bitly | Handmade in New York City, Berlin, and all over the world.
+
+EN

@@ -1,0 +1,124 @@
+https://feedly.com
+captured 2026-12-01
+
+Five tools, all free: Live demos by the CTI pros who created them Dec 2, 2026 at 12:00 PM
+Register
+The fastest way to track emerging threats with AI
+
+Feedly is the AI platform CTI teams use to track threats, contextualize what matters, and deliver tailored intel in minutes
+
+Get started for free
+Book a Demo
+Collect
+Analyze
+Deliver
+
+Trusted by 380 CTI teams, including half of the Fortune 10
+
+CTI teams struggle to get fast, trusted, contextualized intel
+Speed
+
+"Speed isn't just seeing the threat first. It's having a finished briefing in my CISO's inbox in minutes."
+
+CTI Lead
+Fortune 100 Financial Services
+AI trust
+
+"I need AI grounded in what's happening now. Every answer should cite its sources, and flag when evidence is thin."
+
+Head of Threat Research
+Global Pharma
+Contextualization
+
+"Every stakeholder asks 'why does this matter to us?' Intel needs to answer that question, shaped for their language and actions."
+
+CTI Director
+Global Automotive Manufacturer
+Intel Agents. Continuously collect relevant threat signals from 10,000+ trusted clear and dark web sources.
+Ask AI. Research imminent threats and generate CTI deliverables with confidence.
+Integrations. Deliver STIX-formatted threat intel to your entire security stack and stakeholders.
+Get started for free
+Book a Demo
+Feedly AI. Trusted sources. Threat Graph. Analyst-led.
+10,000+ trusted TI sources
+
+1,000+ AI models continuously extract entities, identify incidents, and tag TTPs
+
+Real-Time Threat Graph
+
+Relationships between 10M+ articles, 979 threat actors, 300K+ CVEs, 12K+ malware families, 800 TTPs, 681M+ IoCs
+
+Task-specific AI tools
+
+Deep citations trace every AI response back to its original source. Your analyst stays in control
+
+See results in action
+"Within 10 minutes of turning on our trial, I had two alerts that I could send directly to member companies that have been impacted."
+
+Lee Clark
+
+CTI Production Manager
+
+"Since we started using Feedly, we often have a head start of up to three days before information is communicated by authorities."
+
+Michael Netzband
+
+Director of Information Security
+
+"You don't need all the CTI in the world if it's actionable specifically to your company. Feedly ensures we can gather all the intel for a hunt so the hunt can be more successful."
+
+Cory Collins
+
+Cyber Threat Senior Lead
+
+Popular use cases
+Operationalize your open source intelligence in 30 days
+
+Evaluate Feedly Threat Intelligence against your specific intelligence requirements, deliverables, and integrations.
+
+Get started for free
+
+Day 1
+
+Kickoff call to tailor your trial to your intelligence requirements. Start collecting relevant threat signals.
+
+Week 2-3
+
+Use Ask AI to research threats. Use Report Builder to produce and deliver tailored briefings.
+
+Week 4
+
+Measure impact across productivity, early discovery, signal-to-noise, and stakeholder satisfaction.
+
+What's new?
+Product blog
+Engineering blog
+Changelog
+Status
+Resources
+TI Essentials
+CTI Sessions podcast
+Documentation
+Developer API
+Case Studies
+Pricing
+Free tools
+Trending CVEs
+iOS
+Android
+Chrome extension
+Firefox extension
+Discover Top Blogs
+Legal
+Terms of Use
+Privacy Policy
+Security
+Other products
+News Reader
+Market Intelligence
+
+© 2026
+
+•
+
+SOC 2 Certified

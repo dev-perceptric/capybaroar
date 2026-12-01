@@ -1,0 +1,668 @@
+https://www.rebrandly.com/pricing
+captured 2026-12-01
+
+Rebrandly and IntelligenceBank merge to form Radiate.
+Platform
+Solutions
+Resources
+Enterprise
+Pricing
+Log in
+Talk to sales
+Start for free
+Start free.
+Upgrade anytime.
+
+From social creators to enterprises managing millions of links, we have a plan for everyone.
+
+Pay annually
+Save up to 31%
+
+Recommended
+
+Essentials
+$11
+/month
+Get started
+Free 14-day trial
+Better branding and analytics for creators and small businesses.
+New Links / month: 250
+New QR codes / Month: 250
+Custom Domains: 2
+Link Destination Edits /month: 10
+1 Workspace
+No Teammates
+No collaboration features
+Analytics
+Core audience insights
+No exports
+No Conversion tracking
+No Webhooks
+Everything in Free, plus:
+AI Scheduling Suggestions
+Advanced Branding Controls
+See more
+Professional
+$32
+/month
+Get started
+Free 14-day trial
+Collaboration and optimization features for businesses and small teams.
+New Links / month: 1,500
+New QR codes / Month: 1,500
+Custom Domains: 3
+Link Destination Edits /month: 50
+2 Workspaces
+2 Teammates
+Collaboration features
+Analytics
+Advanced audience insights
+Build exports: 3
+Conversion tracking
+Webhooks: 1
+Everything in Essentials, plus:
+Traffic Routing
+Link Expiration
+See more
+Growth
+$149
+/month
+Get started
+Free 14-day trial
+Powerful link management, automation, and analytics for scaling teams.
+New Links / month: 3,500
+New QR codes / Month: 3,500
+Custom Domains: 10
+Link Destination Edits /month: 150
+5 Workspaces
+5 Teammates
+Collaboration features
+Analytics
+Advanced audience insights
+Build exports: 10
+Conversion tracking
+Webhooks: 5
+Everything in Professional, plus:
+Mobile Deep Linking
+Advanced role permissions
+See more
+Enterprise
+Custom pricing
+Contact Sales
+
+For Large Teams
+
+Custom plan limits
+Custom volume of links, workspaces, teammates, domains, and webhooks.
+Get annualized links to avoid monthly limits
+Security & compliance
+SSO (SAML), Role-based access, workspace-level controls
+GDPR, SOC II Type 2, CCPA, HIPAA compliant
+Dedicated support
+Dedicated customer success manager, white glove support
+Custom deployment options
+99.99% uptime
+Automation
+High volume API at scale (100K links/second)
+Webhooks, Clickstream
+See more
+Not ready for a subscription yet? Start with the Free plan
+Free
+$0
+/month
+Basic features for individuals who need to manage a few links.
+Start for free
+10 New Links / Mo
+10 New QR codes / Mo
+1 Free Domain (Rebrand.ly)
+1 Custom Domains (yourbrand.bio)
+1 Workspace
+No Teammates
+Custom Back-Halves
+Unlimited Clicks & QR Code Scans
+Link management
+Links/month
+
+The number of links you can create, shorten, and brand per month.
+
+10
+250
+1,500
+3,500
+Custom
+Unlimited clicks
+
+No limit to the number of times people can click your links.
+
+Custom back-halves or slugs
+
+Create custom text for the part of the URL after the slash
+
+Links with emojis
+
+Express emotion by adding emojis to your links
+
+Link tags
+
+Organize links with labels, via browser or API
+
+5
+20
+50
+1,000
+10,000
+Link gallery (link-in-bio)
+
+Create one shareable page with multiple links. Free plan includes watermark.
+
+1
+3
+4
+11
+Custom
+Link destination edits/month
+
+Number of times you can change where a short link points to
+
+-
+10
+50
+150
+Custom
+Password protected links/month
+
+Add a password to your links
+
+-
+-
+50
+150
+Custom
+Link expiration
+
+Set links to automatically deactivate after a certain period of time
+
+-
+-
+Bulk link edit & import
+
+Create and update multiple links at once
+
+-
+-
+Broken link management
+
+Find and fix links that no longer work
+
+-
+-
+-
+-
+High volume links
+
+Generate a large numbers of links with a higher API rate limit
+
+-
+-
+-
+-
+QR codes
+QR codes/month
+
+The number of QR Codes you can generate from your links each month. Free plan QR codes have a watermark.
+
+10
+250
+1,500
+3,500
+Custom
+Unlimited scans
+
+The number of times people can scan your QR codes
+
+Custom color
+
+Change the color of your QR code and background
+
+Custom image or logo
+
+Customize your QR code with a logo or image
+
+-
+Destination edits
+
+Change the destination of the link for your QR codes
+
+-
+10
+50
+150
+Custom
+Messaging & sharing
+Link sharing
+
+Share links through social media and email
+
+SMS messaging
+
+Send short links in text messages directly from Rebrandly
+
+SMS Campaigns with Relay™
+
+Create smarter end-to-end text messaging campaigns with Wondercave
+
+AI scheduling suggestions/month
+
+AI analyzes billions of datapoints to recommend the best time to post your links
+
+-
+5
+35
+100
+Custom
+Social link previews
+
+Ensure links have the look and feel you want on social media with link metadata
+
+-
+-
+Domains
+Use the Rebrand.ly Domain
+
+Create short links with the Rebrand.ly domain
+
+Domain count
+
+Number of domains you can add to Rebrandly and use for branded links.
+
+1
+2
+3
+10
+Custom
+Purchase domains
+
+Search, buy, and connect domains from the largest database on the market
+
+Connect your domains
+
+Connect domains you already own in seconds
+
+404 redirection
+
+Set a custom error page for invalid or expired links.
+
+-
+-
+Main landing page
+
+Set a default page for users who visit your domain directly
+
+-
+-
+Dynamic domain alias
+
+Use your website domain for creating links
+
+-
+-
+Data & analytics
+Track total click count
+
+See how many times your links and QR codes are clicked or scanned
+
+Engagement data on clicks/month
+
+Detailed analytics on clicks and QR code scans per month.
+
+100
+10,000
+25,000
+150,000
+Custom
+Track unique clicks
+
+Identify unique vs non-unique clicks
+
+-
+Country
+
+Country-level engagement data
+
+City, state, region
+
+Precise geographic engagement data
+
+-
+-
+Time of day, week, month
+
+See when your links get the most clicks
+
+-
+Language
+
+See what languages your visitors use
+
+-
+Device type
+
+Mobile, desktop, or tablet
+
+-
+Referral source
+
+See whether clicks came from direct traffic, organic, or other
+
+-
+-
+Browser, social platform, OS
+
+See which browsers, social platform, and OS people use to click links
+
+-
+-
+Build exports
+
+Build and schedule exports of link engagement data
+
+‍
+
+‍
+
+-
+-
+3
+10
+Custom
+Webhooks
+
+Connect click events with your favorite tools like Salesforce, Zapier, and Segment for seamless marketing automation.
+
+-
+-
+1
+5
+Custom
+Clickstream
+
+Get real-time click data sent to your servers
+
+-
+-
+-
+-
+Add-on
+Conversion Tracking
+
+Track actions (like sign ups and purchases) after a click to measure campaign ROI
+
+-
+-
+Conversion Tracking Data Retention
+
+How long your conversion data is visible in your Rebrandly dashboard
+
+-
+-
+6 months
+1 year
+2 years
+Traffic optimization
+UTM builder
+
+Add tracking parameters to links for Google Analytics integration
+
+301 redirects
+
+Create permanent redirects for SEO
+
+Parameter forwarding
+
+Keep URL parameters when redirecting
+
+Traffic routing
+
+Send customers to different URLs based on their location or device
+
+-
+-
+Link retargeting
+
+Add retargeting pixels to track users across ad platforms
+
+-
+-
+URL parameters
+
+Add custom tracking parameters to links
+
+-
+-
+Mobile deep linking
+
+Send users to specific screens in mobile apps
+
+-
+-
+-
+Collaboration
+Workspaces
+
+Create separate link management areas for different teams or projects.
+
+1
+1
+2+
+5+
+Custom
+Teammates
+
+Add users to create and manage links together
+
+-
+-
+2+
+5+
+Custom
+Link notes
+
+Add searchable descriptions to links
+
+-
+-
+Basic role permissions
+
+Set basic permissions for teams
+
+-
+-
+Advanced role permissions
+
+Set granular permissions at the teammate or workspace level
+
+-
+-
+-
+Schedule and share exports
+
+Schedule exports to be emailed to your team or clients
+
+-
+-
+3
+10
+Custom
+Security & reliability
+Uptime 99.99%
+
+Links stay active with 99.99% reliability monitored via public status page
+
+HTTPS (SSL)
+
+Secure links with free SSL certificate
+
+Two Factor Auth (2FA)
+
+Add an extra layer of security to your account access
+
+SOC 2 Type 2 certified
+
+Robust security, privacy, and data handling controls
+
+HIPAA, GDPR, & CCPA compliant
+
+Data handling compliant with HIPAA, GDPR, and California privacy regulations
+
+Public link stats
+
+Control who can see link statistics
+
+SSO (SAML) & provisioning (SCIM)
+
+Log in through your identity provider, and have users created, updated, and deactivated automatically. Supports SAML 2.0 and SCIM 2.0. Tested across all major providers.
+
+-
+-
+-
+-
+Custom SSL certificate
+
+Use your own SSL certificate
+
+-
+-
+-
+-
+Developer tools
+50+ app integrations
+
+Create links from popular apps and tools
+
+API access
+
+Create links programmatically via API
+
+100 calls/min
+300 calls/min
+600 calls/min
+1k calls/min
+Up to 100k calls/sec
+MCP
+
+Use Rebrandly with AI assistants to create and manage your branded links through chat.
+
+Platform access
+Mobile apps
+
+Create links from IOS or Android devices
+
+Browser extension
+
+Create links directly from Chrome, Safari, or Firefox
+
+Mac Desktop & Windows app
+
+Create links from Mac & Windows
+
+Support
+AI chatbot - Brandy
+
+Chat with our advanced chatbot, Brandy to get instant answers, anytime
+
+Help Center
+
+Access knowledge base with help articles on Rebrandly features
+
+Email support
+
+Get help via email at any time with our customer support agents
+
+-
+Dedicated account manager
+
+Get personalized onboarding and dedicated account assistance
+
+-
+-
+-
+-
+Add-ons
+More custom domains
+
+Connect another custom domain to use in your links
+
+-
+More link destination edits
+
+Buy extra link destination edits
+
+-
+-
+More workspaces
+
+Get more Workspaces to manage links from
+
+-
+-
+More teammates
+
+Bring more colleagues into Rebrandly
+
+-
+-
+Data on more clicks/mo
+
+Get engagement data on more clicks
+
+-
+-
+More branded links
+
+Buy bundles of 1000s of links
+
+-
+-
+-
+Company
+About
+Pricing
+Case studies
+Careers
+Help center
+Developer docs
+Trust center
+Status
+Free tools
+Platform features
+Link shortener
+SMS links and tracking
+Custom QR codes
+Short link analytics
+Link in bio tool
+Branded links
+Deep linking
+Bulk URL shortener
+Password-protected links
+Dynamic links
+Use cases
+Social media
+Marketers
+SMS marketers
+Brick & mortar
+Agencies
+Creators & influencers
+Developers
+Enterprise
+Contact us
+Contact sales
+Contact support
+Partner with us
+Report abuse
+Follow us
+Download the app
+Rebrandly © Copyright 2026
+Terms of use
+Privacy policy
+Cookie policy
+Consent preferences

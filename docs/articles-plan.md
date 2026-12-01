@@ -69,7 +69,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 21 | 11 Best AI Tools for Content Creators (2027) | `ai-tools-for-content-creators` | list | todo | `ai-tools-for-sales-reps` |
 | 22 | 12 Best AI Video Tools for Startups in 2027 | `ai-video-tools-for-startups` | list | todo | `ai-tools-for-startups` |
 | 23 | Top Healthcare Brands on Social Media: Comprehensive Guide | `healthcare-brands-on-social-media` | list | todo | `angel-investors-in-digital-health-the-full-list` |
-| 24 | 12 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | todo | `attio-integrations` |
+| 24 | 11 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | todo | `attio-integrations` |
 | 25 | 11 Best B2B LinkedIn Content Tools (2027 List) | `b2b-linkedin-content-tools` | list | todo | `b2b-linkedin-tool` |
 | 26 | Top 12 Best Client Management Tools for Social Media Agencies in 2027 | `client-management-tools-social-media-agencies` | list | todo | `best-account-management-software` |
 | 27 | 11 Best AI Agents for Content Creation in 2027 | `ai-agents-for-content-creation` | list | todo | `best-ai-agents-for-sales` |

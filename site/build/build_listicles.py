@@ -440,7 +440,7 @@ for p in POSTS:
 {what(p)}
 {why(p)}
 <h2 id="list">{esc(p["listH2"])}</h2>
-<p>Here are the {n} tools, {'starting with the one we know best' if p['items'][0]['id'] == 'capybaroar' else 'with our own tool, Capybaroar, at the end'}.</p>
+<p>Here are the {n} {p.get('noun', 'tools')}{'' if 'capybaroar' not in [i['id'] for i in p['items']] else ', starting with the one we know best' if p['items'][0]['id'] == 'capybaroar' else ', with our own tool, Capybaroar, at the end'}.</p>
 {quiz(p)}
 {items_html}
 {recap(p)}

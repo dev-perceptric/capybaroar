@@ -46,5 +46,14 @@
   {"id": "zubtitle", "name": "Zubtitle", "domain": "zubtitle.com", "home": "https://zubtitle.com", "pricing": "https://zubtitle.com/pricing"},
   {"id": "sprinklr", "name": "Sprinklr", "domain": "sprinklr.com", "home": "https://www.sprinklr.com", "pricing": "https://www.sprinklr.com"},
   {"id": "meltwater", "name": "Meltwater", "domain": "meltwater.com", "home": "https://www.meltwater.com/en", "pricing": "https://www.meltwater.com/en/pricing"},
-  {"id": "youscan", "name": "YouScan", "domain": "youscan.io", "home": "https://youscan.io", "pricing": "https://youscan.io/pricing/"}
+  {"id": "youscan", "name": "YouScan", "domain": "youscan.io", "home": "https://youscan.io", "pricing": "https://youscan.io/pricing/"},
+  {"id": "zapier", "name": "Zapier", "domain": "zapier.com", "home": "https://zapier.com", "pricing": "https://zapier.com/pricing"},
+  {"id": "googledrive", "name": "Google Drive", "domain": "drive.google.com", "home": "https://workspace.google.com/products/drive/", "pricing": "https://workspace.google.com/pricing"},
+  {"id": "dropbox", "name": "Dropbox", "domain": "dropbox.com", "home": "https://www.dropbox.com", "pricing": "https://www.dropbox.com/plans"},
+  {"id": "slack", "name": "Slack", "domain": "slack.com", "home": "https://slack.com", "pricing": "https://slack.com/pricing"},
+  {"id": "bitly", "name": "Bitly", "domain": "bitly.com", "home": "https://bitly.com", "pricing": "https://bitly.com/pages/pricing"},
+  {"id": "rebrandly", "name": "Rebrandly", "domain": "rebrandly.com", "home": "https://www.rebrandly.com", "pricing": "https://www.rebrandly.com/pricing"},
+  {"id": "feedly", "name": "Feedly", "domain": "feedly.com", "home": "https://feedly.com", "pricing": "https://feedly.com/i/pro"},
+  {"id": "shopify", "name": "Shopify", "domain": "shopify.com", "home": "https://www.shopify.com", "pricing": "https://www.shopify.com/pricing"},
+  {"id": "giphy", "name": "GIPHY", "domain": "giphy.com", "home": "https://giphy.com", "pricing": "https://giphy.com"}
 ]

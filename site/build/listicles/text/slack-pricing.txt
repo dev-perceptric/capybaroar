@@ -1,0 +1,429 @@
+https://slack.com/pricing
+captured 2026-12-01
+
+Product
+Solutions
+Enterprise
+Resources
+Pricing
+Sign in
+TALK TO SALES
+GET STARTED
+Choose a paid plan built for businesses.
+
+Or start with the basics for free, and upgrade at any time.
+
+The world’s leading businesses rely on Slack
+
+Free
+A simpler way to chat and collaborate
+$0
+USD
+free forever
+GET STARTED
+90 days of message history
+Up to 10 apps
+1:1 meetings
+1:1 external messages
+Basic AI
+AI conversation summaries
+Slackbot
+AI workflow generation
+AI search
+AI daily recaps
+AI file summaries
+Frontline teams (add-on)
+SAML-based single sign-on
+SCIM user management
+EMM integration support
+Native data loss prevention
+Pro
+Drive productivity in one place
+50% OFF FOR 3 MONTHS*
+$8.75$4.38
+USD
+per user / month, when paying monthly
+GET STARTED
+Unlimited message history
+Unlimited app integrations
+Group meetings
+Group external messages
+Basic AI
+AI conversation summaries
+Slackbot
+AI workflow generation
+AI search
+AI daily recaps
+AI file summaries
+Frontline teams (add-on)
+SAML-based single sign-on
+SCIM user management
+EMM integration support
+Native data loss prevention
+BEST VALUE
+Business+
+Scale with AI-powered work
+50% OFF FOR 3 MONTHS*
+$18$9
+USD
+per user / month, when paying monthly
+GET STARTED
+Unlimited message history
+Unlimited app integrations
+Group meetings
+Group external messages
+Advanced AI
+AI conversation summaries
+Slackbot
+AI workflow generation
+AI search
+AI daily recaps
+AI file summaries
+Frontline teams (add-on)
+SAML-based single sign-on
+SCIM user management
+EMM integration support
+Native data loss prevention
+Enterprise+
+Maximize performance on the most comprehensive work OS
+Contact sales for pricing
+CONTACT SALES
+Unlimited message history
+Unlimited app integrations
+Group meetings
+Group external messages
+Enterprise-Grade AI
+AI conversation summaries
+Slackbot with no weekly message limits
+AI workflow generation
+Enterprise search
+AI daily recaps
+AI file summaries
+Frontline teams (add-on)
+NEW
+Multiple SAML configurations
+SCIM user management
+EMM integration support
+Native data loss prevention
+*Terms apply
+Compare all features
+
+Productivity and collaboration
+
+Message and file history
+	90-day limit			
+
+Channels
+				
+
+Search
+				
+
+Audio and video clips
+				
+
+Slack Connect
+	1:1 only			
+
+Huddles
+	1:1 only			
+
+Canvases
+				
+
+Lists
+				
+
+Customizable sections
+				
+
+Templates
+		User-created	User-created	Admin-created
+
+Add your frontline teams
+NEW
+				Add-on
+
+
+AI-powered work
+
+
+Thread and channel summaries
+				
+
+Huddles notes
+				
+
+AI assistant apps
+				
+
+Slackbot
+				
+
+Daily recaps
+				
+
+File summaries
+				
+
+AI language translations
+				
+
+AI workflow generation
+				
+
+AI steps in Workflow Builder
+				
+
+AI message explanations
+				
+
+AI writing assistance in canvas
+				
+
+AI search
+				
+
+Enterprise search
+				
+
+CRM capabilitiesNEW
+
+Bring Salesforce data into Slack channels
+				
+
+Track leads & deals
+				Upon Request
+
+Manage support emails
+				Upon Request
+
+Prepare for meetings
+				Upon Request
+
+Automation tools
+
+Integrations with other apps
+	10			
+
+Deploy apps to Slack infrastructure
+				
+
+Workflow Builder
+				
+
+Conditional branching in Workflow Builder
+				
+
+Custom workflow steps
+				
+
+Security
+
+Data encryption at rest and in transit
+				
+
+Two-factor authentication
+				
+
+Session duration
+				
+
+Native device management
+				
+
+Access logs
+				
+
+Single sign-on (SSO)
+		OAuth with Google	SAML-based	Supports Multi-SAML
+
+Slack Enterprise Key Management
+				Add-on
+
+Integration with Enterprise Mobility Management
+				
+
+Anomaly Event Response
+				
+
+Compliance
+
+Data retention policies
+	Up to 1 year			
+
+Data residency
+				
+
+Data exports for all messages
+				
+
+Data exports for all messages from a single user
+				
+
+Native data loss prevention
+				
+
+Information barriers
+				
+
+Legal holds
+				
+
+Discovery API
+				
+
+Audit logs
+				
+
+Support for HIPAA compliance
+				
+
+Administration
+
+Workspaces
+	1	1	1	Unlimited
+
+Manage channel posting permissions
+	Limited to #general channel only	Limited to #general channel only	Posting permissions in any channel	Posting permissions in any channel
+
+Admin analytics dashboards
+				
+
+SCIM user management
+				Supports guests
+
+Admin analytics API
+				
+
+Message activity analytics
+				
+
+Custom user groups
+				
+
+Domain claiming
+				
+
+Custom terms of service
+				
+
+Granular roles
+				
+
+Manage flagged content
+				
+
+Success Plans
+
+Standard Success Plan
+				
+
+Premier Success Plan
+		Add-on		
+
+Signature Success Plan
+		Add-on	Add-on	Add-on
+Leading the way in enterprise security
+Data encryption in transit and at rest
+Comprehensive compliance and assurance programs
+Audit logs, data loss prevention, single sign-on and much more
+Learn more about security
+GovSlack meets public sector compliance needs
+
+GovSlack has all the features of the Slack Enterprise+ with additional security, so government agencies and their external partners can work together seamlessly.
+
+Learn more about GovSlack
+Frequently Asked Questions
+How does Slack protect the security of my data when using AI features?
+How can I pay for Slack? Can I pay by credit card, or can you invoice me?
+Our team has several accounts which are not being actively used, but which we don’t want to disable. Do we still have to pay for them?
+We want to add new users to our workspace. How will that be billed?
+Which plan do I need to use Slackbot?
+Do you offer discounts for non-profit organizations or educational institutions?
+How can I get more access to Slackbot?
+
+Get more information on billing at Slack and Slackbot Plan limits.
+
+Whatever work you do, you can do it in Slack
+GET STARTEDTALK TO SALES
+Change Region
+PRODUCT
+Watch Demo
+Pricing
+Paid vs. Free
+Accessibility
+Featured Releases
+Changelog
+Status
+WHY SLACK?
+Slack vs. Email
+Slack vs. Teams
+Enterprise
+Small Business
+Productivity
+Task Management
+Scale
+Trust
+FEATURES
+Channels
+Slack Connect
+Workflow Builder
+Messaging
+Huddles
+Canvas
+Lists
+Clips
+Apps & Integrations
+File Sharing
+Slack AI
+Agentforce
+Enterprise Search
+Security
+Enterprise Key Management
+Slack Atlas
+See all features
+SOLUTIONS
+Frontline
+Engineering
+IT
+Customer Service
+Sales
+Project Management
+Marketing
+Security
+Manufacturing, Auto & Energy
+Technology
+Media
+Financial Services
+Retail
+Public Sector
+Education
+Health & Life Sciences
+See all solutions
+RESOURCES
+Help Center
+What’s New
+Resources Library
+Slack Blog
+Community
+Customer Stories
+Events
+Developers
+Partner Program
+Partner Offers
+Slack Marketplace
+Slack Certified
+Run Effective Meetings
+Collaborate Externally
+Manage Projects Efficiently
+COMPANY
+About Us
+News
+Media Kit
+Brand Center
+Careers
+Swag Store
+Engineering Blog
+Design Blog
+Contact Us
