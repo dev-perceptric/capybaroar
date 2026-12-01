@@ -48,5 +48,11 @@
   {"slug": "ai-creators-to-follow", "type": "agent", "ai": "claude", "networks": ["linkedin", "x", "youtube"]},
   {"slug": "social-media-tools-for-employer-branding", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "buffer.com"]},
   {"slug": "ai-linkedin-post-generators", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "taplio.com", "typefully.com"]},
-  {"slug": "linkedin-chrome-extensions-for-creators", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"}
+  {"slug": "linkedin-chrome-extensions-for-creators", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"},
+  {"slug": "ai-social-lead-generation-tools-startups", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "chatgpt.com"]},
+  {"slug": "ai-linkedin-growth-tools", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "authoredup.com", "buffer.com", "metricool.com"]},
+  {"slug": "ai-social-media-schedulers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "hootsuite.com", "later.com", "publer.com"]},
+  {"slug": "ai-tools-social-content-library-cleanup", "type": "list", "bg": "yolk", "tools": ["canva.com", "hootsuite.com", "later.com", "sproutsocial.com"]},
+  {"slug": "ai-social-media-tools-miami", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "canva.com", "capcut.com"]},
+  {"slug": "ai-tools-for-b2b-marketing-teams", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "claude.com"]}
 ]
