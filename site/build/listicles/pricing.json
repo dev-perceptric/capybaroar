@@ -766,5 +766,38 @@
     "start": "$12/month (annual)",
     "free": true,
     "note": "Captured with Yearly billing selected (save 20%). Each card shows a higher price ($15, $30) beside the yearly price; read as the monthly-billing price because the stated savings match the gap (Pro: $15 - $12 = $3 a month, \"Save $36/year\"). Pro and Growth have a 14-day free trial. DM add-on packs never expire."
+  },
+  "filmorago": {
+    "lines": [
+      "Free to install from Google Play; Filmora Pro subscription in-app, price not shown"
+    ],
+    "start": "Price not shown",
+    "free": true,
+    "note": "Captured from the Google Play listing (US, English) on December 1, 2026; both files hold the same page. Play shows Install and \"In-app purchases\" but no subscription prices. Filmora Pro Benefits unlock all features and paid editing materials and remove the watermark and Logo Roll. A free trial is mentioned only \"if offered\"; length not stated, so no trial is recorded. Auto-renewal can be turned off in Account Settings. Developer replies to 2023 reviews call Filmora \"a paid app\" with \"a free trial for the basic version\"; the current listing does not say this, so it is not recorded."
+  },
+  "youcut": {
+    "lines": [
+      "Free: $0 (no watermark; contains ads; in-app purchases, prices not shown)"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "Captured from the Google Play listing (US, English) on December 1, 2026; both files hold the same page. The listing calls YouCut \"a free Video Editor\", says it never adds a watermark and has no banner ads while editing, and Play labels it \"Contains ads\" and \"In-app purchases\". No plans, prices or trial are shown; user reviews mention a paid pro version, but YouCut itself does not name it, so it is not recorded. Made by InShot Video Editor, the developer of InShot."
+  },
+  "edits": {
+    "lines": [
+      "Free: $0 (4K export, no watermark; in-app purchases listed, prices not shown)"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "Captured from the Google Play listing (US, English) on December 1, 2026; both files hold the same page (only the footer locale differs). The listing calls Edits \"a free video editor\" with 4K export and no watermark; Play labels it \"In-app purchases\" but shows no prices, plans or trial. Made by Instagram."
+  },
+  "powerdirector": {
+    "lines": [
+      "Free to install from Google Play (contains ads)",
+      "Premium: price not shown (Getty stock, auto captions, cloud projects, no ads)"
+    ],
+    "start": "Price not shown",
+    "free": true,
+    "note": "Captured from the Google Play listing (US, English) on December 1, 2026; both files hold the same page (only the order of the featured stories and the footer locale differ). Play shows Install, \"Contains ads\" and \"In-app purchases\" but no prices. The listing names Premium Benefits (Getty-powered stock, auto captions, cloud projects, exclusive effects, ad-free), so the free version has ads and no auto captions. No trial shown."
   }
 }
