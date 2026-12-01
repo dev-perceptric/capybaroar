@@ -36,7 +36,7 @@ POST = {
             ('A marketing team', ['capybaroar', 'contentstudio', 'buffer', 'hootsuite']),
             ('Anyone who writes by chat', ['chatgpt', 'claude', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free to start', ['capybaroar', 'chatgpt', 'claude', 'typegrow', 'typefully', 'buffer']),
+            ('Free to start', ['chatgpt', 'claude', 'typegrow', 'typefully', 'buffer']),
             ('Under $40', ['capybaroar', 'authoredup', 'typegrow', 'hypefury', 'contentstudio', 'taplio']),
             ('$40 to $100', ['capybaroar', 'taplio', 'kleo', 'hootsuite'])]},
         {'q': 'What matters most in the AI?', 'options': [
@@ -52,13 +52,13 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, and its AI agent makes it one of the most relevant AI LinkedIn post generators. Tell the agent what is coming up, and it reads your channels and recent posts, writes a week of LinkedIn posts and saves them as drafts for you to review. Each post is checked against what LinkedIn allows before it goes out, with a first comment and PDF carousels for your profile or company Pages. If you already write with Claude or ChatGPT, the MCP server on every plan lets them save LinkedIn drafts straight to your calendar. Creator costs $29 a month for 8 channels, the agent and 1,000 AI credits.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, and its AI agent makes it one of the most relevant AI LinkedIn post generators. Tell the agent what is coming up, and it reads your channels and recent posts, writes a week of LinkedIn posts and saves them as drafts for you to review. Each post is checked against what LinkedIn allows before it goes out, with a first comment and PDF carousels for your profile or company Pages. If you already write with Claude or ChatGPT, the MCP server on every plan lets them save LinkedIn drafts straight to your calendar. Solo costs $15 a month for 5 channels, the agent and 300 AI credits.</p>",
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> writes a week of LinkedIn posts',
                   '<a href="/linkedin-post-scheduler">LinkedIn profiles and Pages</a> on one calendar',
                   '<a href="/mcp">MCP server</a> for Claude and ChatGPT on every plan',
                   '<a href="/ai-studio">AI Studio</a> for pictures and video',
-                  '<a href="/pricing">Free plan</a> with <a href="/social-media-analytics">analytics</a>'],
-         'cons': ['Not a LinkedIn-only growth tool', 'AI features need a paid plan']},
+                  '<a href="/social-media-analytics">Analytics</a> on every plan, from <a href="/pricing">$15</a>'],
+         'cons': ['Not a LinkedIn-only growth tool', 'No free plan after the 14-day trial']},
         {'id': 'taplio', 'shot': 'home', 'best': 'LinkedIn posts in your voice',
          'overview': '<p>Taplio is an AI tool for growing your brand on LinkedIn. Its AI, trained on 3 million+ posts, helps turn an idea into a post in your voice, ready to schedule. You can also search 5M+ viral posts by topic and likes, and use the carousel generator, AI images and AI smart replies. AI writing starts on Growth at $69 a month, while Starter at $39 a month covers scheduling and analytics. Taplio is also an official Claude connector, so founders can write and schedule posts by chat.</p>',
          'pros': ['AI trained on 3 million+ posts', '5M+ viral posts to learn from', 'Carousel generator and AI images', 'Automatic first comment on every plan', 'Official Claude connector'],

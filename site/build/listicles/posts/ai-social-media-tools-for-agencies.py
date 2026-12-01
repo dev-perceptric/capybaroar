@@ -43,7 +43,7 @@ POST = {
         {'q': 'What can you spend each month?', 'options': [
             ('Under $50', ['capybaroar', 'socialpilot', 'sendible', 'canva', 'opusclip', 'claude', 'chatgpt']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'sendible', 'contentstudio', 'predis', 'socialpilot']),
-            ('$150 or more', ['hootsuite', 'agorapulse', 'vistasocial', 'capybaroar'])]},
+            ('$150 or more', ['hootsuite', 'agorapulse', 'vistasocial'])]},
         {'q': 'How do you want to use AI?', 'options': [
             ('Inside my scheduler', ['capybaroar', 'vistasocial', 'socialpilot', 'sendible']),
             ('From Claude or ChatGPT', ['capybaroar', 'claude', 'chatgpt', 'hootsuite', 'agorapulse']),
@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, built so an agency can run many client brands with AI. Its AI agent reads each client's channels and recent posts, then writes a week of posts with pictures as drafts that wait for approval. Agency costs $149 a month for unlimited client brands, 15 team seats and 8,000 AI credits, with an AI budget for each client and AI use by client for your invoices. Through its MCP server, your team can also plan every client's week from Claude or ChatGPT. That makes it a strong fit for agencies that want every social channel in one calendar.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, built so an agency can run many client brands with AI. Its AI agent reads each client's channels and recent posts, then writes a week of posts with pictures as drafts that wait for approval. Agency costs $99 a month for unlimited client brands, unlimited team seats and 8,000 AI credits, with an AI budget for each client and AI use by client for your invoices. Through its MCP server, your team can also plan every client's week from Claude or ChatGPT. That makes it a strong fit for agencies that want every social channel in one calendar.</p>",
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> drafts a week per client',
                   '<a href="/brands-and-teams">Unlimited client brands</a> on Agency',
                   '<a href="/post-approval">Client approval</a> from a link, no seat',
@@ -112,6 +112,6 @@ POST = {
         ('How do AI social media tools save agencies time?', 'AI social media tools save agencies time by drafting posts, captions and replies, so your team edits instead of writing from scratch. Some also summarize reports in plain language or turn a long video into short clips. The time saved grows with each client you add.'),
         ('Can AI write posts in each client\'s brand voice?', 'Several AI social media tools can learn a brand voice. ContentStudio has AI brand knowledge and voice, Vista Social has AI training and knowledge, and Capybaroar\'s agent reads each client\'s channels and recent posts before it writes. A person should still check every draft before it goes live.'),
         ('What features should an AI social media tool for agencies include?', 'An AI social media tool for agencies should include AI drafts for each client, a separate workspace or brand per client, client approvals and reports you can send. MCP helps if your team works from Claude or ChatGPT. Clear AI credit limits per client also help you keep costs and invoices in check.'),
-        ('Which AI tool is recommended for social media agencies?', 'For social media agencies, we recommend Capybaroar. Its AI agent drafts posts for every client brand, clients approve from a link, and Agency covers unlimited client brands for $149 a month. Agencies that add people often may prefer Sendible, and agencies that live in the inbox may prefer Agorapulse.'),
+        ('Which AI tool is recommended for social media agencies?', 'For social media agencies, we recommend Capybaroar. Its AI agent drafts posts for every client brand, clients approve from a link, and Agency covers unlimited client brands for $99 a month. Agencies that add people often may prefer Sendible, and agencies that live in the inbox may prefer Agorapulse.'),
     ],
 }

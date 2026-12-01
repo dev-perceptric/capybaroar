@@ -42,7 +42,7 @@ POST = {
             ('TikTok, Reels and Shorts', ['opusclip', 'capcut', 'capybaroar']),
             ('Every network', ['capybaroar', 'buffer', 'contentstudio'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Nothing yet', ['capybaroar', 'chatgpt', 'claude', 'canva', 'capcut', 'buffer', 'typefully', 'opusclip']),
+            ('Nothing yet', ['chatgpt', 'claude', 'canva', 'capcut', 'buffer', 'typefully', 'opusclip']),
             ('Under $30', ['capybaroar', 'claude', 'canva', 'capcut', 'opusclip', 'contentstudio']),
             ('$30 to $80', ['predis', 'taplio', 'capybaroar'])]},
         {'q': 'Should your AI assistant post for you?', 'options': [
@@ -52,13 +52,13 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a startup, it covers writing, media and posting in one tool. The agent turns one message about a launch into a week of drafts, and AI Studio makes pictures and short videos for each post. Creator costs $29 a month with 1,000 AI credits, and the free plan covers 3 channels. That makes it a strong fit for small teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a startup, it covers writing, media and posting in one tool. The agent turns one message about a launch into a week of drafts, and AI Studio makes pictures and short videos for each post. Solo costs $15 a month with 300 AI credits, and the 14-day free trial needs no card. That makes it a strong fit for small teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> writes a week of launch posts',
                   '<a href="/ai-studio">AI images and videos</a> from top models',
                   '<a href="/social-media-scheduler">One calendar for 14 networks</a>',
                   '<a href="/mcp">MCP server</a> for Claude and ChatGPT',
-                  '<a href="/pricing">Free plan</a> for 3 channels'],
-         'cons': ['Not a full design or video editor', 'AI features need a paid plan']},
+                  '<a href="/pricing">14-day free trial</a>, no card needed'],
+         'cons': ['Not a full design or video editor', 'No free plan after the 14-day trial']},
         {'id': 'chatgpt', 'shot': 'home', 'best': 'Drafts and ideas by chat',
          'overview': '<p>ChatGPT is OpenAI\'s AI assistant for writing, research, images and voice. Startups use it to brainstorm launch posts, rewrite product updates and test hooks in plain words. The free plan includes unlimited text chats, with limited image creation and deep research. Plus adds projects, scheduled tasks and custom GPTs, which help with repeat formats like a weekly product update. It writes the posts, but you still need another tool to schedule them.</p>',
          'pros': ['Unlimited text chats on Free', 'Image creation in the same chat', 'Deep research for topic ideas', 'Custom GPTs and scheduled tasks on Plus', 'Free plan to start'],
@@ -102,12 +102,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI content tool for startups lets a small team post like a bigger one. It writes the drafts, makes the visuals and cuts the clips, so the team can get back to the product.</p>
 <p>But the best setup does more than make content. It should also put each post on a calendar, fit it to every network and let your AI assistant work in the same place.</p>
-<p>That is why <a href="https://capybaroar.com/ai-studio">Capybaroar</a> stands out. We build it, so it is the tool we know best. It joins an AI agent, AI images and videos and MCP with every social channel in one calendar, and the free plan covers 3 channels. For startups that want content and posting in one place, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/ai-studio">Capybaroar</a> stands out. We build it, so it is the tool we know best. It joins an AI agent, AI images and videos and MCP with every social channel in one calendar, and plans start at $15 a month. For startups that want content and posting in one place, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI content tool for startups?', 'An AI content tool for startups is an app that uses AI to write, design, edit or schedule social posts. Some are chat assistants like ChatGPT and Claude, and others are built into a design editor, a video editor or a scheduler. Most have a free plan or a low first plan.'),
         ('How do AI content tools help a small startup team?', 'AI content tools help a small team by making the first version of each piece. They draft posts, make graphics, cut long videos into clips and suggest hooks. A scheduler then puts the finished posts on a calendar, so one person can keep several channels active.'),
-        ('How much should a startup spend on AI content tools?', 'Many startups can begin for $0. ChatGPT, Claude, Canva, CapCut, OpusClip, Buffer, Typefully and Capybaroar all have free plans. Most paid plans on this list start between $15 and $40 a month, so a lean set of tools can stay under $100 a month.'),
+        ('How much should a startup spend on AI content tools?', 'Many startups can begin for $0. ChatGPT, Claude, Canva, CapCut, OpusClip, Buffer and Typefully all have free plans, and Capybaroar has a 14-day free trial. Most paid plans on this list start between $15 and $40 a month, so a lean set of tools can stay under $100 a month.'),
         ('What features should modern AI content tools for startups include?', 'Modern AI content tools for startups should include AI drafts for each network, AI images or video, a brand kit or voice setting, and a way to schedule posts. MCP or API access lets your AI assistant join in. The newest tools add an agent that plans a week of posts on one calendar.'),
-        ('Which tool is recommended for startups that want content and posting in one place?', 'For startups that want content and posting in one place, we recommend Capybaroar. Its agent writes the week, AI Studio makes the pictures and videos, and every social channel sits in one calendar, with a free plan for 3 channels. Startups that mostly design may prefer Canva, and video-heavy teams may prefer OpusClip.'),
+        ('Which tool is recommended for startups that want content and posting in one place?', 'For startups that want content and posting in one place, we recommend Capybaroar. Its agent writes the week, AI Studio makes the pictures and videos, and every social channel sits in one calendar, with plans from $15 a month. Startups that mostly design may prefer Canva, and video-heavy teams may prefer OpusClip.'),
     ],
 }

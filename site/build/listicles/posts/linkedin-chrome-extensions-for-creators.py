@@ -41,7 +41,7 @@ POST = {
             ('Many networks for clients', ['sendible', 'socialpilot', 'contentstudio', 'capybaroar']),
             ('Anywhere I write online', ['grammarly', 'claude'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free to start', ['grammarly', 'buffer', 'publer', 'claude', 'capybaroar']),
+            ('Free to start', ['grammarly', 'buffer', 'publer', 'claude']),
             ('Under $30', ['authoredup', 'contentstudio', 'socialpilot', 'capybaroar']),
             ('$30 to $100', ['taplio', 'kleo', 'sendible', 'capybaroar'])]},
         {'q': 'What else do you need?', 'options': [
@@ -92,13 +92,13 @@ POST = {
          'pros': ['Browser extension on every plan', 'LinkedIn document publishing', 'AI Pilot with AI credits', 'Client approvals on Premium', 'MCP server integration'],
          'cons': ['Extra accounts can raise the bill', 'Inbox and analytics may need Standard', 'AI credits may run low on lower plans']},
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It has no Chrome extension, so it sits last here, and you use it as a web app instead. For LinkedIn creators, it schedules posts and PDF carousels to your profile and the company Pages you manage, with a first comment. On paid plans, the agent drafts a week of LinkedIn posts for you to review, and the MCP server on every plan, Free included, lets Claude or ChatGPT write and schedule LinkedIn posts from a chat. That makes it a good partner for the extensions above when you want LinkedIn and every other channel planned in one place.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It has no Chrome extension, so it sits last here, and you use it as a web app instead. For LinkedIn creators, it schedules posts and PDF carousels to your profile and the company Pages you manage, with a first comment. On every plan, the agent drafts a week of LinkedIn posts for you to review, and the MCP server lets Claude or ChatGPT write and schedule LinkedIn posts from a chat. Solo costs $15 a month after a 14-day free trial. That makes it a good partner for the extensions above when you want LinkedIn and every other channel planned in one place.</p>',
          'pros': ['<a href="/linkedin-post-scheduler">LinkedIn profiles and Pages</a> on one calendar',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
                   '<a href="/claude">Post from Claude</a> through the <a href="/mcp">MCP server</a>',
                   '<a href="/social-media-analytics">Analytics</a> for every LinkedIn post',
-                  '<a href="/pricing">Free plan</a> with MCP and API'],
-         'cons': ['No Chrome extension, so you work in the web app', 'AI features need a paid plan']},
+                  '<a href="/pricing">Solo at $15</a> with MCP and API'],
+         'cons': ['No Chrome extension, so you work in the web app', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>A LinkedIn Chrome extension puts the tools you need right where you write. It can format a post, save a good idea or catch a typo before your network sees it.</p>
 <p>But an extension mostly helps in the moment. Creators who post every week also need a plan: a calendar for the month, drafts ready ahead of time and numbers that show what worked.</p>

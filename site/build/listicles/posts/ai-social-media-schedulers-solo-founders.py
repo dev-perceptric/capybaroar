@@ -42,23 +42,23 @@ POST = {
             ('Make images and video', ['capybaroar', 'predis', 'postiz']),
             ('Just polish my drafts', ['buffer', 'publer', 'metricool', 'later'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Nothing yet', ['capybaroar', 'buffer', 'typefully', 'publer', 'metricool']),
+            ('Nothing yet', ['buffer', 'typefully', 'publer', 'metricool']),
             ('Under $30', ['capybaroar', 'hypefury', 'later', 'socialbee', 'postiz']),
             ('$30 to $70', ['taplio', 'predis', 'capybaroar'])]},
         {'q': 'Do you want to post from Claude or ChatGPT?', 'options': [
-            ('Yes, even on a free plan', ['capybaroar', 'typefully', 'buffer']),
-            ('Yes, a paid plan is fine', ['postiz', 'hypefury', 'taplio', 'metricool', 'publer', 'predis']),
+            ('Yes, even on a free plan', ['typefully', 'buffer']),
+            ('Yes, a paid plan is fine', ['capybaroar', 'postiz', 'hypefury', 'taplio', 'metricool', 'publer', 'predis']),
             ('No, the app is enough', ['socialbee', 'later'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo founder, one message can become a week of LinkedIn and X posts, each written to fit that network. AI Studio turns your text into a LinkedIn carousel PDF, an X poll or a thread, and a brand kit keeps every post in your voice. The free plan covers 3 channels with the queue and MCP, and Creator costs $29 a month for 8 channels and the agent. That makes it a strong fit for founders who want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo founder, one message can become a week of LinkedIn and X posts, each written to fit that network. AI Studio turns your text into a LinkedIn carousel PDF, an X poll or a thread, and a brand kit keeps every post in your voice. Solo costs $15 a month for 5 channels with the agent, the queue and MCP, and Creator costs $29 a month for 10 channels. That makes it a strong fit for founders who want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> writes a week of posts',
                   '<a href="/linkedin-post-scheduler">LinkedIn</a> and <a href="/x-post-scheduler">X</a> posts fit to each network',
                   '<a href="/ai-studio">Carousels, threads and polls</a> from your text',
-                  '<a href="/mcp">MCP server</a> for Claude and ChatGPT, Free included',
+                  '<a href="/mcp">MCP server</a> for Claude and ChatGPT on every plan',
                   '<a href="/posting-queue">Posting queue</a> on every plan'],
-         'cons': ['AI features need a paid plan', 'Newer, with fewer integrations so far']},
+         'cons': ['No free plan after the 14-day trial', 'Newer, with fewer integrations so far']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Free plan for 3 channels',
          'overview': '<p>Buffer is a social media scheduler that charges per channel, with a free plan for up to 3 channels. A solo founder can connect LinkedIn, X and one more network and pay nothing at first. The AI Assistant refines and repurposes posts with unlimited credits, and the queue can be rearranged or shuffled. You can also ask Claude or ChatGPT for your top posts and send new ones to the queue. When you grow, Essentials costs $5 a month per channel billed yearly.</p>',
          'pros': ['Free plan for 3 channels', 'AI Assistant with unlimited credits', 'Queue you can shuffle', 'Claude and ChatGPT connections', 'LinkedIn, X and 10 more networks'],
@@ -102,12 +102,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI social media scheduler for solo founders keeps you visible while you build. It turns quick notes into posts and sends them at good times, so LinkedIn and X stay active on busy weeks.</p>
 <p>But the best scheduler does more than write one post at a time. It should plan the whole week in your voice, cover every network you use and let Claude or ChatGPT work in the same calendar.</p>
-<p>That is why <a href="https://capybaroar.com/ai-social-media-agent">Capybaroar</a> stands out. We build it, so it is the tool we know best. Its AI agent writes a week of posts for LinkedIn, X and 12 more networks, with MCP on every plan and a free plan for 3 channels. For founders who want social media off their plate, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/ai-social-media-agent">Capybaroar</a> stands out. We build it, so it is the tool we know best. Its AI agent writes a week of posts for LinkedIn, X and 12 more networks, with MCP on every plan and Solo at $15 a month. For founders who want social media off their plate, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI social media scheduler for solo founders?', 'An AI social media scheduler for solo founders is an app that writes and schedules social posts with AI, so one person can post often. You give it a note, a link or a topic, and it drafts posts for LinkedIn, X and other networks for you to check and schedule.'),
         ('How does an AI scheduler save a founder time?', 'An AI scheduler saves time by writing the first draft and picking the time. You spend a few minutes editing instead of an hour writing. Many tools also learn your voice from past posts, keep a queue full and let you plan from Claude or ChatGPT through MCP.'),
         ('Which networks should a solo founder post on?', 'Many B2B founders start with LinkedIn and X. Founders who sell to consumers often add Instagram, TikTok or Threads. Pick two networks you can keep up with, then add more once posting is a habit.'),
         ('What features should a modern AI scheduler for solo founders include?', 'A modern AI scheduler for solo founders should write drafts in your voice, post to LinkedIn and X, and pick good times or fill a queue. A free or low-cost plan matters for one person. The newest tools add an agent that plans the week and MCP, so Claude or ChatGPT can schedule for you.'),
-        ('Which tool is recommended for solo founders who want AI to handle posting?', 'For solo founders who want AI to handle posting, we recommend Capybaroar. Its agent writes a week of posts for LinkedIn, X and 12 more networks, the queue picks the times, and MCP works on every plan, Free included. Founders who post only on LinkedIn may prefer Taplio, and writers who live on X may prefer Typefully.'),
+        ('Which tool is recommended for solo founders who want AI to handle posting?', 'For solo founders who want AI to handle posting, we recommend Capybaroar. Its agent writes a week of posts for LinkedIn, X and 12 more networks, the queue picks the times, and MCP works on every plan, from Solo at $15 a month. Founders who post only on LinkedIn may prefer Taplio, and writers who live on X may prefer Typefully.'),
     ],
 }
