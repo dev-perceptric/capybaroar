@@ -1,0 +1,1994 @@
+[
+ {
+  "name": "Andrew Ng",
+  "category": "Researchers and scientists",
+  "known_for": "AI educator behind DeepLearning.AI courses and The Batch newsletter who posts about building AI products and AI careers.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "AndrewYNg",
+  "linkedin": null,
+  "site": "https://www.andrewng.org/about"
+ },
+ {
+  "name": "Fei-Fei Li",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford computer science professor and HAI founding director who co-founded World Labs and posts on spatial intelligence, world models and robotics.",
+  "platforms": [
+   "x"
+  ],
+  "x": "drfeifei",
+  "linkedin": null,
+  "site": "https://hai.stanford.edu/people/fei-fei-li"
+ },
+ {
+  "name": "Yann LeCun",
+  "category": "Researchers and scientists",
+  "known_for": "Former Meta chief AI scientist and executive chairman of AMI Labs who posts about world models and the limits of LLMs.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://jp.weforum.org/people/yann-lecun/"
+ },
+ {
+  "name": "Andrej Karpathy",
+  "category": "Researchers and scientists",
+  "known_for": "Former Tesla AI director and OpenAI founding member, now at Anthropic, who posts about LLMs, coding with AI agents and AI education.",
+  "platforms": [
+   "x"
+  ],
+  "x": "karpathy",
+  "linkedin": null,
+  "site": "https://eurekalabs.ai"
+ },
+ {
+  "name": "Timnit Gebru",
+  "category": "Researchers and scientists",
+  "known_for": "Founder of the Distributed AI Research Institute (DAIR) and author of Deep Unlearning, writing about AI harms and who benefits from AI.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "timnitGebru",
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Timnit_Gebru"
+ },
+ {
+  "name": "Kate Crawford",
+  "category": "Researchers and scientists",
+  "known_for": "USC Annenberg professor and Microsoft Research scholar, author of Atlas of AI, posting on AI's labor, energy and environmental costs.",
+  "platforms": [
+   "x"
+  ],
+  "x": "katecrawford",
+  "linkedin": null,
+  "site": "https://katecrawford.net/atlas"
+ },
+ {
+  "name": "Margaret Mitchell",
+  "category": "Researchers and scientists",
+  "known_for": "Chief Ethics Scientist at Hugging Face, known for Model Cards, who posts about AI ethics, openness and responsible AI work.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mmitchell_ai",
+  "linkedin": null,
+  "site": "https://x.com/mmitchell_ai"
+ },
+ {
+  "name": "Joy Buolamwini",
+  "category": "Researchers and scientists",
+  "known_for": "Founder of the Algorithmic Justice League and author of Unmasking AI, known for research on bias in facial recognition.",
+  "platforms": [
+   "x"
+  ],
+  "x": "jovialjoy",
+  "linkedin": null,
+  "site": "https://x.com/jovialjoy"
+ },
+ {
+  "name": "Pedro Domingos",
+  "category": "Researchers and scientists",
+  "known_for": "University of Washington computer science professor and author of The Master Algorithm, posting short takes on machine learning and AI hype.",
+  "platforms": [
+   "x"
+  ],
+  "x": "pmddomingos",
+  "linkedin": null,
+  "site": "https://x.com/pmddomingos"
+ },
+ {
+  "name": "François Chollet",
+  "category": "Researchers and scientists",
+  "known_for": "Creator of Keras and the ARC-AGI benchmark, co-founder of Ndea and ARC Prize, posting about measuring intelligence and reasoning.",
+  "platforms": [
+   "x"
+  ],
+  "x": "fchollet",
+  "linkedin": null,
+  "site": "https://x.com/fchollet"
+ },
+ {
+  "name": "Sebastian Raschka",
+  "category": "Researchers and scientists",
+  "known_for": "ML research engineer and author of Build a Large Language Model (From Scratch), sharing code walkthroughs of new open-weight LLMs.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rasbt",
+  "linkedin": null,
+  "site": "https://x.com/rasbt"
+ },
+ {
+  "name": "Jeremy Howard",
+  "category": "Researchers and scientists",
+  "known_for": "Co-founder of fast.ai and Answer.AI who teaches practical deep learning and posts about SolveIt, FastHTML and coding with AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "jeremyphoward",
+  "linkedin": null,
+  "site": "https://x.com/jeremyphoward"
+ },
+ {
+  "name": "Jim Fan",
+  "category": "Researchers and scientists",
+  "known_for": "NVIDIA director of robotics and co-lead of the GEAR lab, posting about humanoid robots, GR00T models and physical AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "DrJimFan",
+  "linkedin": null,
+  "site": "https://x.com/DrJimFan"
+ },
+ {
+  "name": "Jeff Dean",
+  "category": "Researchers and scientists",
+  "known_for": "Former Google chief scientist and Gemini co-lead who left in 2026 to co-found Discovery Loop, using AI to speed up science.",
+  "platforms": [
+   "x"
+  ],
+  "x": "JeffDean",
+  "linkedin": null,
+  "site": "https://x.com/JeffDean"
+ },
+ {
+  "name": "Oriol Vinyals",
+  "category": "Researchers and scientists",
+  "known_for": "Former Google DeepMind VP of research and Gemini co-lead behind seq2seq and AlphaStar, now co-founder of Discovery Loop.",
+  "platforms": [
+   "x"
+  ],
+  "x": "OriolVinyalsML",
+  "linkedin": null,
+  "site": "https://x.com/OriolVinyalsML"
+ },
+ {
+  "name": "Percy Liang",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford computer science professor at the Center for Research on Foundation Models who posts about the HELM benchmark and open models.",
+  "platforms": [
+   "x"
+  ],
+  "x": "percyliang",
+  "linkedin": null,
+  "site": "https://x.com/percyliang"
+ },
+ {
+  "name": "Christopher Manning",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford professor of linguistics and computer science, founder of the Stanford NLP Group, posting about NLP research and AI evaluation.",
+  "platforms": [
+   "x"
+  ],
+  "x": "chrmanning",
+  "linkedin": null,
+  "site": "https://nlp.stanford.edu/~manning/"
+ },
+ {
+  "name": "Ethan Mollick",
+  "category": "Researchers and scientists",
+  "known_for": "Wharton professor who co-directs the Generative AI Labs and writes One Useful Thing about using AI at work and school.",
+  "platforms": [
+   "x"
+  ],
+  "x": "emollick",
+  "linkedin": null,
+  "site": "https://www.oneusefulthing.org/about"
+ },
+ {
+  "name": "Sara Hooker",
+  "category": "Researchers and scientists",
+  "known_for": "Former head of Cohere Labs and co-founder of Adaption Labs, posting about adaptive learning, multilingual AI and research culture.",
+  "platforms": [
+   "x"
+  ],
+  "x": "sarahookr",
+  "linkedin": null,
+  "site": "https://x.com/sarahookr"
+ },
+ {
+  "name": "Chelsea Finn",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford professor of computer science and electrical engineering and Physical Intelligence co-founder, posting about robot learning research.",
+  "platforms": [
+   "x"
+  ],
+  "x": "chelseabfinn",
+  "linkedin": null,
+  "site": "https://x.com/chelseabfinn"
+ },
+ {
+  "name": "Sergey Levine",
+  "category": "Researchers and scientists",
+  "known_for": "UC Berkeley professor and Physical Intelligence co-founder who shares deep reinforcement learning lectures and robot foundation model research.",
+  "platforms": [
+   "x"
+  ],
+  "x": "svlevine",
+  "linkedin": null,
+  "site": "https://x.com/svlevine"
+ },
+ {
+  "name": "Pieter Abbeel",
+  "category": "Researchers and scientists",
+  "known_for": "UC Berkeley robotics professor and host of The Robot Brains podcast, posting about robot learning and free course lectures.",
+  "platforms": [
+   "x"
+  ],
+  "x": "pabbeel",
+  "linkedin": null,
+  "site": "https://x.com/pabbeel"
+ },
+ {
+  "name": "Anima Anandkumar",
+  "category": "Researchers and scientists",
+  "known_for": "Bren Professor of Computing at Caltech and former NVIDIA AI research director, posting about AI for science and weather models.",
+  "platforms": [
+   "x"
+  ],
+  "x": "AnimaAnandkumar",
+  "linkedin": null,
+  "site": "https://x.com/AnimaAnandkumar"
+ },
+ {
+  "name": "Rumman Chowdhury",
+  "category": "Researchers and scientists",
+  "known_for": "Data and social scientist, co-founder of Humane Intelligence and former U.S. Science Envoy for AI, posting about AI evaluation and red-teaming.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "ruchowdh",
+  "linkedin": "https://www.linkedin.com/in/rumman/",
+  "site": "https://www.linkedin.com/in/rumman/"
+ },
+ {
+  "name": "Abeba Birhane",
+  "category": "Researchers and scientists",
+  "known_for": "Cognitive scientist who leads the AI Accountability Lab at Trinity College Dublin, posting research on datasets and AI accountability.",
+  "platforms": [
+   "x"
+  ],
+  "x": "Abebab",
+  "linkedin": null,
+  "site": "https://x.com/Abebab"
+ },
+ {
+  "name": "Arvind Narayanan",
+  "category": "Researchers and scientists",
+  "known_for": "Princeton computer science professor and CITP director, co-author of AI Snake Oil and AI as Normal Technology.",
+  "platforms": [
+   "x"
+  ],
+  "x": "random_walker",
+  "linkedin": null,
+  "site": "https://x.com/random_walker"
+ },
+ {
+  "name": "Sayash Kapoor",
+  "category": "Researchers and scientists",
+  "known_for": "Princeton researcher and co-author of AI Snake Oil and AI as Normal Technology, posting about AI agents, evaluation and policy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "sayashk",
+  "linkedin": null,
+  "site": "https://x.com/sayashk"
+ },
+ {
+  "name": "Nathan Lambert",
+  "category": "Researchers and scientists",
+  "known_for": "Open-model researcher who co-led Olmo at Ai2, writes the Interconnects AI newsletter and the RLHF post-training book.",
+  "platforms": [
+   "x"
+  ],
+  "x": "natolambert",
+  "linkedin": null,
+  "site": "https://x.com/natolambert"
+ },
+ {
+  "name": "Lilian Weng",
+  "category": "Researchers and scientists",
+  "known_for": "Former OpenAI VP of AI safety and Thinking Machines Lab co-founder who writes the Lil'Log blog on machine learning topics.",
+  "platforms": [
+   "x"
+  ],
+  "x": "lilianweng",
+  "linkedin": null,
+  "site": "https://x.com/lilianweng"
+ },
+ {
+  "name": "Jason Wei",
+  "category": "Researchers and scientists",
+  "known_for": "AI researcher and first author of the chain-of-thought prompting paper who worked on OpenAI's o1 and posts about reasoning models.",
+  "platforms": [
+   "x"
+  ],
+  "x": "_jasonwei",
+  "linkedin": null,
+  "site": "https://x.com/_jasonwei"
+ },
+ {
+  "name": "Noam Brown",
+  "category": "Researchers and scientists",
+  "known_for": "OpenAI researcher on reasoning models like o1, known for earlier poker and Diplomacy AI, posting about scaling test-time thinking.",
+  "platforms": [
+   "x"
+  ],
+  "x": "polynoamial",
+  "linkedin": null,
+  "site": "https://x.com/polynoamial"
+ },
+ {
+  "name": "Yi Tay",
+  "category": "Researchers and scientists",
+  "known_for": "Google DeepMind researcher who helped lead Gemini Deep Think training and the Singapore Gemini team, posting about model training.",
+  "platforms": [
+   "x"
+  ],
+  "x": "YiTayML",
+  "linkedin": null,
+  "site": "https://x.com/YiTayML"
+ },
+ {
+  "name": "Denny Zhou",
+  "category": "Researchers and scientists",
+  "known_for": "Founded and led the reasoning team at Google Brain and DeepMind, co-founded COLM, now at Meta, posting about LLM reasoning.",
+  "platforms": [
+   "x"
+  ],
+  "x": "denny_zhou",
+  "linkedin": null,
+  "site": "https://x.com/denny_zhou"
+ },
+ {
+  "name": "Kyunghyun Cho",
+  "category": "Researchers and scientists",
+  "known_for": "NYU professor and co-head of the Global AI Frontier Lab who posts about machine learning research, students and academia.",
+  "platforms": [
+   "x"
+  ],
+  "x": "kchonyc",
+  "linkedin": null,
+  "site": "https://x.com/kchonyc"
+ },
+ {
+  "name": "Max Tegmark",
+  "category": "Researchers and scientists",
+  "known_for": "MIT physicist and co-founder of the Future of Life Institute, posting about AI safety, regulation and risks from superintelligence.",
+  "platforms": [
+   "x"
+  ],
+  "x": "tegmark",
+  "linkedin": null,
+  "site": "https://twitter.com/tegmark"
+ },
+ {
+  "name": "Erik Brynjolfsson",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford economist who directs the Digital Economy Lab and shares research on how AI changes jobs and productivity.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "erikbryn",
+  "linkedin": null,
+  "site": "https://x.com/erikbryn"
+ },
+ {
+  "name": "Soumith Chintala",
+  "category": "Researchers and scientists",
+  "known_for": "Co-creator of PyTorch who led the project at Meta for years and now works at Thinking Machines Lab.",
+  "platforms": [
+   "x"
+  ],
+  "x": "soumithchintala",
+  "linkedin": null,
+  "site": "https://x.com/soumithchintala"
+ },
+ {
+  "name": "Tim Dettmers",
+  "category": "Researchers and scientists",
+  "known_for": "Carnegie Mellon professor and Ai2 research scientist who created QLoRA and bitsandbytes, posting about efficient training and GPUs.",
+  "platforms": [
+   "x"
+  ],
+  "x": "Tim_Dettmers",
+  "linkedin": null,
+  "site": "https://x.com/Tim_Dettmers"
+ },
+ {
+  "name": "Jürgen Schmidhuber",
+  "category": "Researchers and scientists",
+  "known_for": "AI researcher who co-invented the LSTM network, now Chief Scientific Advisor at Sakana AI, posting about deep learning history.",
+  "platforms": [
+   "x"
+  ],
+  "x": "SchmidhuberAI",
+  "linkedin": null,
+  "site": "https://x.com/SchmidhuberAI"
+ },
+ {
+  "name": "Chris Olah",
+  "category": "Researchers and scientists",
+  "known_for": "Anthropic researcher on the interpretability team who posts about how neural networks work inside and what that means for safety.",
+  "platforms": [
+   "x"
+  ],
+  "x": "ch402",
+  "linkedin": null,
+  "site": "https://x.com/ch402"
+ },
+ {
+  "name": "Neel Nanda",
+  "category": "Researchers and scientists",
+  "known_for": "Leads the mechanistic interpretability team at Google DeepMind and shares research and advice on understanding model internals.",
+  "platforms": [
+   "x"
+  ],
+  "x": "NeelNanda5",
+  "linkedin": null,
+  "site": "https://x.com/NeelNanda5"
+ },
+ {
+  "name": "Sasha Luccioni",
+  "category": "Researchers and scientists",
+  "known_for": "Climate and AI lead at Hugging Face and TED speaker who researches and posts about the energy use of AI models.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "SashaMTL",
+  "linkedin": null,
+  "site": "https://x.com/SashaMTL"
+ },
+ {
+  "name": "Graham Neubig",
+  "category": "Researchers and scientists",
+  "known_for": "Carnegie Mellon associate professor and OpenHands co-founder who teaches a course on AI agents and posts about coding agents.",
+  "platforms": [
+   "x"
+  ],
+  "x": "gneubig",
+  "linkedin": null,
+  "site": "https://x.com/gneubig"
+ },
+ {
+  "name": "Yejin Choi",
+  "category": "Researchers and scientists",
+  "known_for": "Stanford computer science professor and NVIDIA researcher known for work on commonsense reasoning in language models.",
+  "platforms": [
+   "x"
+  ],
+  "x": "YejinChoinka",
+  "linkedin": null,
+  "site": "https://x.com/YejinChoinka"
+ },
+ {
+  "name": "Dan Hendrycks",
+  "category": "Researchers and scientists",
+  "known_for": "Director of the Center for AI Safety who created benchmarks like Humanity's Last Exam and posts about AI risk and policy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "hendrycks",
+  "linkedin": null,
+  "site": "https://x.com/hendrycks"
+ },
+ {
+  "name": "Yoshua Bengio",
+  "category": "Researchers and scientists",
+  "known_for": "Université de Montréal professor, Mila founder and LawZero co-president who posts about safe-by-design AI and chairs the International AI Safety Report.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "Yoshua_Bengio",
+  "linkedin": null,
+  "site": "https://x.com/Yoshua_Bengio"
+ },
+ {
+  "name": "Hugo Larochelle",
+  "category": "Researchers and scientists",
+  "known_for": "Mila scientific director and co-founder of the TMLR journal who posts about machine learning research and peer review.",
+  "platforms": [
+   "x"
+  ],
+  "x": "hugo_larochelle",
+  "linkedin": null,
+  "site": "https://x.com/hugo_larochelle"
+ },
+ {
+  "name": "Shakir Mohamed",
+  "category": "Researchers and scientists",
+  "known_for": "Google DeepMind research director and co-founder of the Deep Learning Indaba, posting about African machine learning and AI with social purpose.",
+  "platforms": [
+   "x"
+  ],
+  "x": "shakir_za",
+  "linkedin": null,
+  "site": "https://x.com/shakir_za"
+ },
+ {
+  "name": "Russ Salakhutdinov",
+  "category": "Researchers and scientists",
+  "known_for": "Carnegie Mellon professor and Apple's first director of AI research who posts about generative models, agents and robotics.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rsalakhu",
+  "linkedin": null,
+  "site": "https://x.com/rsalakhu"
+ },
+ {
+  "name": "Tom Goldstein",
+  "category": "Researchers and scientists",
+  "known_for": "University of Maryland computer science professor who directs its Center for Machine Learning and posts about AI security and reasoning.",
+  "platforms": [
+   "x"
+  ],
+  "x": "tomgoldsteincs",
+  "linkedin": null,
+  "site": "https://x.com/tomgoldsteincs"
+ },
+ {
+  "name": "Jan Leike",
+  "category": "Researchers and scientists",
+  "known_for": "Anthropic alignment researcher who formerly co-led OpenAI's superalignment team and posts about alignment research results.",
+  "platforms": [
+   "x"
+  ],
+  "x": "janleike",
+  "linkedin": null,
+  "site": "https://x.com/janleike"
+ },
+ {
+  "name": "Ethan Perez",
+  "category": "Researchers and scientists",
+  "known_for": "Anthropic researcher who co-leads its alignment team and posts about alignment research and model safety work.",
+  "platforms": [
+   "x"
+  ],
+  "x": "EthanJPerez",
+  "linkedin": null,
+  "site": "https://x.com/EthanJPerez"
+ },
+ {
+  "name": "Sam Altman",
+  "category": "Founders, leaders and investors",
+  "known_for": "CEO of OpenAI, the company behind ChatGPT; posts about OpenAI products, AI progress and AGI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "sama",
+  "linkedin": null,
+  "site": "https://www.britannica.com/biography/Sam-Altman"
+ },
+ {
+  "name": "Demis Hassabis",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Google DeepMind and a 2024 Nobel laureate; posts about Gemini, AI for science and AGI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "demishassabis",
+  "linkedin": null,
+  "site": "https://www.wikiwand.com/en/articles/Demis_Hassabis"
+ },
+ {
+  "name": "Mustafa Suleyman",
+  "category": "Founders, leaders and investors",
+  "known_for": "CEO of Microsoft AI, which leads Copilot; earlier co-founded DeepMind and Inflection AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mustafasuleyman",
+  "linkedin": null,
+  "site": "https://blogs.microsoft.com/blog/2024/03/19/mustafa-suleyman-deepmind-and-inflection-co-founder-joins-microsoft-to-lead-copilot/"
+ },
+ {
+  "name": "Satya Nadella",
+  "category": "Founders, leaders and investors",
+  "known_for": "Chairman and CEO of Microsoft; writes LinkedIn posts on how AI is changing work and on Microsoft's AI plans.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "satyanadella",
+  "linkedin": "https://www.linkedin.com/in/satya-nadella-3145136/",
+  "site": "https://news.microsoft.com/exec/satya-nadella/"
+ },
+ {
+  "name": "Arthur Mensch",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Paris-based Mistral AI; shares the company's model releases and views on European AI.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "arthurmensch",
+  "linkedin": "https://fr.linkedin.com/in/arthur-mensch",
+  "site": "https://en.wikipedia.org/wiki/Arthur_Mensch"
+ },
+ {
+  "name": "Clem Delangue",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Hugging Face, the open platform for AI models; posts about open-source AI and new models.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "ClementDelangue",
+  "linkedin": "https://www.linkedin.com/in/clementdelangue",
+  "site": "https://huggingface.co/clem"
+ },
+ {
+  "name": "Aidan Gomez",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Cohere, an enterprise AI company in Toronto; co-author of the original Transformer paper.",
+  "platforms": [
+   "x"
+  ],
+  "x": "aidangomez",
+  "linkedin": null,
+  "site": "https://time.com/collection/time100-ai/6310653/aidan-gomez"
+ },
+ {
+  "name": "Aravind Srinivas",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Perplexity, the AI answer engine; posts product news and thoughts on AI search.",
+  "platforms": [
+   "x"
+  ],
+  "x": "AravSrinivas",
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Aravind_Srinivas"
+ },
+ {
+  "name": "Mira Murati",
+  "category": "Founders, leaders and investors",
+  "known_for": "Former OpenAI CTO who co-founded and leads Thinking Machines Lab; shares the lab's research and product news.",
+  "platforms": [
+   "x"
+  ],
+  "x": "miramurati",
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Mira_Murati"
+ },
+ {
+  "name": "Reid Hoffman",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder of LinkedIn, Inflection and Manas AI, Greylock partner and author of Superagency; posts about AI and human agency.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/reidhoffman",
+  "site": "https://reidhoffman.org/"
+ },
+ {
+  "name": "Marc Andreessen",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and general partner of Andreessen Horowitz (a16z); posts about AI, startups, open markets and tech policy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "pmarca",
+  "linkedin": null,
+  "site": "https://a16z.com/tag/marc-andreessen"
+ },
+ {
+  "name": "Vinod Khosla",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder of Khosla Ventures, an early OpenAI backer; posts about how AI will change jobs, health and the economy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "vkhosla",
+  "linkedin": null,
+  "site": "https://www.khoslaventures.com/team/vinod-khosla/"
+ },
+ {
+  "name": "Elad Gil",
+  "category": "Founders, leaders and investors",
+  "known_for": "Investor at Gil&Co, co-host of the No Priors AI podcast and author of High Growth Handbook; writes essays on AI markets.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "eladgil",
+  "linkedin": "https://linkedin.com/in/eladgil",
+  "site": "https://www.eladgil.com"
+ },
+ {
+  "name": "Sarah Guo",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder of Conviction, a venture firm that invests in AI software, and co-host of the No Priors podcast.",
+  "platforms": [
+   "x"
+  ],
+  "x": "saranormous",
+  "linkedin": null,
+  "site": "https://sarahguo.com/"
+ },
+ {
+  "name": "Nathan Benaich",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder of Air Street Capital, an AI-first venture firm, and author of the yearly State of AI Report.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/nathanbenaich/",
+  "site": "https://www.stateof.ai/"
+ },
+ {
+  "name": "Martin Casado",
+  "category": "Founders, leaders and investors",
+  "known_for": "General partner at a16z who leads its infrastructure practice; co-founded Nicira and talks about AI economics and models.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "martin_casado",
+  "linkedin": "https://www.linkedin.com/in/martincasado",
+  "site": "https://a16z.com/author/martin-casado/"
+ },
+ {
+  "name": "Garry Tan",
+  "category": "Founders, leaders and investors",
+  "known_for": "President and CEO of Y Combinator; posts about AI startups, AI coding tools and founders.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "garrytan",
+  "linkedin": "https://www.linkedin.com/in/garrytan",
+  "site": "https://www.ycombinator.com/people/garry-tan"
+ },
+ {
+  "name": "Greg Brockman",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and president of OpenAI and former CTO of Stripe; posts about OpenAI models, coding and compute.",
+  "platforms": [
+   "x"
+  ],
+  "x": "gdb",
+  "linkedin": null,
+  "site": "https://gregbrockman.com/"
+ },
+ {
+  "name": "Kevin Weil",
+  "category": "Founders, leaders and investors",
+  "known_for": "Former chief product officer of OpenAI who later led OpenAI for Science; earlier a product leader at Twitter and Instagram.",
+  "platforms": [
+   "x"
+  ],
+  "x": "kevinweil",
+  "linkedin": null,
+  "site": "https://www.lennysnewsletter.com/p/kevin-weil-open-ai"
+ },
+ {
+  "name": "Logan Kilpatrick",
+  "category": "Founders, leaders and investors",
+  "known_for": "Product lead for Google AI Studio and the Gemini API at Google DeepMind; posts Gemini launches and developer news on X.",
+  "platforms": [
+   "x"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://blog.google/authors/logan-kilpatrick/"
+ },
+ {
+  "name": "Amjad Masad",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Replit, the online coding platform with an AI agent that builds apps; posts about AI coding.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "amasad",
+  "linkedin": "https://linkedin.com/in/amjadmasad",
+  "site": "https://www.lennysnewsletter.com/p/behind-the-product-replit-amjad-masad"
+ },
+ {
+  "name": "Guillermo Rauch",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder and CEO of Vercel and creator of Next.js; leads v0, an AI tool that builds apps from plain English.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rauchg",
+  "linkedin": null,
+  "site": "https://rauchg.com"
+ },
+ {
+  "name": "Harrison Chase",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of LangChain, the open-source framework for building AI agents; posts about agents and LLM apps.",
+  "platforms": [
+   "x"
+  ],
+  "x": "hwchase17",
+  "linkedin": null,
+  "site": "https://blog.langchain.com/three-years-langchain"
+ },
+ {
+  "name": "Jerry Liu",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of LlamaIndex; posts about AI agents, document parsing and connecting LLMs to company data.",
+  "platforms": [
+   "x"
+  ],
+  "x": "jerryjliu0",
+  "linkedin": null,
+  "site": "https://www.crunchbase.com/person/jerry-liu-acfb"
+ },
+ {
+  "name": "Richard Socher",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder and CEO of You.com, managing partner at AIX Ventures and CEO of Recursive; former Salesforce chief scientist.",
+  "platforms": [
+   "x"
+  ],
+  "x": "RichardSocher",
+  "linkedin": null,
+  "site": "https://www.socher.org"
+ },
+ {
+  "name": "Daphne Koller",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder and CEO of insitro, a company using machine learning to find new medicines; posts about AI in biology.",
+  "platforms": [
+   "x"
+  ],
+  "x": "DaphneKoller",
+  "linkedin": null,
+  "site": "https://www.insitro.com/leadership/daphne-koller/"
+ },
+ {
+  "name": "May Habib",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Writer, an enterprise AI platform; posts about AI agents at work and building an AI company.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "may_habib",
+  "linkedin": "https://www.linkedin.com/in/may-habib",
+  "site": "https://mastersofscale.com/people/may-habib"
+ },
+ {
+  "name": "Rana el Kaliouby",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder of Affectiva and managing partner at Blue Tulip Ventures, an AI-focused fund; hosts the Pioneers of AI podcast.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://innovationlabs.harvard.edu/expert-resources/rana-el-kaliouby-ph-d"
+ },
+ {
+  "name": "Mati Staniszewski",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of ElevenLabs, the AI voice and audio company; shares company news on LinkedIn and X.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "matistanis",
+  "linkedin": "https://uk.linkedin.com/in/matiii",
+  "site": "https://elevenlabs.io/blog/authors/mati-staniszewski"
+ },
+ {
+  "name": "Cristóbal Valenzuela",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Runway, which makes AI video tools; posts about AI filmmaking and creative tools.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "c_valenzuelab",
+  "linkedin": "https://www.linkedin.com/in/cvalenzuelab",
+  "site": "https://en.wikipedia.org/wiki/Crist%C3%B3bal_Valenzuela"
+ },
+ {
+  "name": "Ali Ghodsi",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Databricks, the data and AI company; shares views on enterprise AI and data.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "alighodsi",
+  "linkedin": "https://www.linkedin.com/in/alighodsi/",
+  "site": "https://www.databricks.com/blog/author/ali-ghodsi"
+ },
+ {
+  "name": "Bret Taylor",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Sierra, which builds AI customer service agents, and chair of OpenAI's board; former Salesforce co-CEO.",
+  "platforms": [
+   "x"
+  ],
+  "x": "btaylor",
+  "linkedin": null,
+  "site": "https://www.weforum.org/people/bret-taylor/"
+ },
+ {
+  "name": "Clara Shih",
+  "category": "Founders, leaders and investors",
+  "known_for": "Head of Business AI at Meta, building AI tools for businesses; former CEO of Salesforce AI and founder of Hearsay Social.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Clara_Shih"
+ },
+ {
+  "name": "Tomasz Tunguz",
+  "category": "Founders, leaders and investors",
+  "known_for": "General partner at Theory Ventures; writes a daily blog with data on AI, SaaS and venture capital.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "ttunguz",
+  "linkedin": "https://www.linkedin.com/in/tomasztunguz",
+  "site": "https://tomtunguz.com/about/"
+ },
+ {
+  "name": "Matt Turck",
+  "category": "Founders, leaders and investors",
+  "known_for": "Partner at FirstMark Capital; makes the yearly MAD (Machine Learning, AI and Data) Landscape and hosts The MAD Podcast.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mattturck",
+  "linkedin": null,
+  "site": "https://mattturck.com"
+ },
+ {
+  "name": "Bindu Reddy",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Abacus.AI; posts often about new AI models, benchmarks and AGI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "bindureddy",
+  "linkedin": null,
+  "site": "https://www.abacus.ai/about"
+ },
+ {
+  "name": "Emad Mostaque",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and former CEO of Stability AI, now founder of Intelligent Internet; author of the book The Last Economy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "EMostaque",
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Emad_Mostaque"
+ },
+ {
+  "name": "Fidji Simo",
+  "category": "Founders, leaders and investors",
+  "known_for": "OpenAI executive who leads its applications, including ChatGPT; former Instacart CEO and co-founder of the Metrodora Institute.",
+  "platforms": [
+   "x"
+  ],
+  "x": "fidjissimo",
+  "linkedin": null,
+  "site": "https://openai.com/index/leadership-expansion-with-fidji-simo"
+ },
+ {
+  "name": "Jack Clark",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder of Anthropic who writes Import AI, a weekly newsletter on AI research and policy.",
+  "platforms": [
+   "x"
+  ],
+  "x": "jackclarkSF",
+  "linkedin": null,
+  "site": "https://importai.substack.com/about"
+ },
+ {
+  "name": "Thomas Wolf",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and chief science officer of Hugging Face; helped build the Transformers library and leads its robotics work.",
+  "platforms": [
+   "x"
+  ],
+  "x": "Thom_Wolf",
+  "linkedin": null,
+  "site": "https://weforum.org/people/thomas-wolf"
+ },
+ {
+  "name": "Jonathan Ross",
+  "category": "Founders, leaders and investors",
+  "known_for": "Founder and CEO of Groq, which builds chips for fast AI inference; began Google's TPU chip project.",
+  "platforms": [
+   "x"
+  ],
+  "x": "JonathanRoss321",
+  "linkedin": null,
+  "site": "https://weforum.org/people/jonathan-ross"
+ },
+ {
+  "name": "Olivia Moore",
+  "category": "Founders, leaders and investors",
+  "known_for": "Partner at a16z focused on consumer AI; makes the Top 100 Gen AI Consumer Apps report.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "omooretweets",
+  "linkedin": "https://www.linkedin.com/in/oliviamoore94/",
+  "site": "https://a16z.com/author/olivia-moore/"
+ },
+ {
+  "name": "Justine Moore",
+  "category": "Founders, leaders and investors",
+  "known_for": "Partner at a16z investing in AI, with a focus on generative media; co-writes the Accelerated newsletter with her twin Olivia.",
+  "platforms": [
+   "x"
+  ],
+  "x": "venturetwins",
+  "linkedin": null,
+  "site": "https://www.a16z.com/author/justine-moore/"
+ },
+ {
+  "name": "Deedy Das",
+  "category": "Founders, leaders and investors",
+  "known_for": "Partner at Menlo Ventures investing in AI and infrastructure; co-leads the Anthology Fund with Anthropic and was early at Glean.",
+  "platforms": [
+   "x"
+  ],
+  "x": "deedydas",
+  "linkedin": null,
+  "site": "https://menlovc.com/team/deedy-das"
+ },
+ {
+  "name": "Yohei Nakajima",
+  "category": "Founders, leaders and investors",
+  "known_for": "General partner at Untapped Capital and creator of BabyAGI, an open-source AI agent project.",
+  "platforms": [
+   "x"
+  ],
+  "x": "yoheinakajima",
+  "linkedin": null,
+  "site": "https://yoheinakajima.com"
+ },
+ {
+  "name": "Hilary Mason",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CEO of Hidden Door, which uses AI to tell stories; speaks and advises on building AI products.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/hilarymason/",
+  "site": "https://www.hilarymason.com"
+ },
+ {
+  "name": "Sundar Pichai",
+  "category": "Founders, leaders and investors",
+  "known_for": "CEO of Google and its parent company Alphabet; posts about Gemini and Google's AI launches.",
+  "platforms": [
+   "x"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://en.wikipedia.org/wiki/Sundar_Pichai"
+ },
+ {
+  "name": "Dharmesh Shah",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder and CTO of HubSpot, the marketing and sales software company; shares ideas on using AI in business.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "dharmesh",
+  "linkedin": "https://www.linkedin.com/in/dharmesh/",
+  "site": "https://dharmesh.com"
+ },
+ {
+  "name": "Nat Friedman",
+  "category": "Founders, leaders and investors",
+  "known_for": "Head of product at Meta Superintelligence Labs, former GitHub CEO and AI investor with Daniel Gross.",
+  "platforms": [
+   "x"
+  ],
+  "x": "natfriedman",
+  "linkedin": null,
+  "site": "https://nat.org"
+ },
+ {
+  "name": "Julien Chaumond",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder of Hugging Face; posts about open-source AI models and tools for the machine learning community.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "julien_c",
+  "linkedin": "https://www.linkedin.com/in/julienchaumond",
+  "site": "https://huggingface.co/julien-c"
+ },
+ {
+  "name": "Mike Knoop",
+  "category": "Founders, leaders and investors",
+  "known_for": "Co-founder of Zapier and the ARC Prize Foundation, and co-founder and CEO of Ndea, an AI research lab.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mikeknoop",
+  "linkedin": null,
+  "site": "https://mikeknoop.com"
+ },
+ {
+  "name": "Kevin Scott",
+  "category": "Founders, leaders and investors",
+  "known_for": "Chief technology officer of Microsoft; hosts the Behind the Tech podcast and co-wrote Reprogramming the American Dream, a book on AI.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "kevin_scott",
+  "linkedin": "https://www.linkedin.com/in/jkevinscott/",
+  "site": "https://news.microsoft.com/exec/kevin-scott/"
+ },
+ {
+  "name": "Anjney Midha",
+  "category": "Founders, leaders and investors",
+  "known_for": "Venture partner at a16z on AI infrastructure; sits on the boards of Mistral AI, Black Forest Labs and Luma AI.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "AnjneyMidha",
+  "linkedin": "https://www.linkedin.com/in/anjney/",
+  "site": "https://a16z.com/author/anjney-midha/"
+ },
+ {
+  "name": "Sarah Wang",
+  "category": "Founders, leaders and investors",
+  "known_for": "General partner at a16z leading growth investments in AI companies such as Cursor and Thinking Machines Lab.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "SarahDingWang",
+  "linkedin": "https://www.linkedin.com/in/sarah-wang-59b96a7/",
+  "site": "https://a16z.com/author/sarah-wang/"
+ },
+ {
+  "name": "Allie K. Miller",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former AI leader at IBM Watson and AWS who advises companies, writes the AI with Allie newsletter and teaches AI courses.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "alliekmiller",
+  "linkedin": "https://www.linkedin.com/in/alliekmiller",
+  "site": "https://www.alliekmiller.com/"
+ },
+ {
+  "name": "Rowan Cheung",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of The Rundown, a daily AI newsletter, who also hosts a podcast with people building AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rowancheung",
+  "linkedin": null,
+  "site": "https://therundown.ai/authors"
+ },
+ {
+  "name": "Zain Kahn",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Writes Superhuman AI, a daily newsletter on AI news and tools for work, which he started with his brother Awais.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "heykahn",
+  "linkedin": "https://www.linkedin.com/in/zainkahn/",
+  "site": "https://www.superhuman.ai/"
+ },
+ {
+  "name": "Ben Tossell",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of Ben's Bites, a daily AI newsletter started in 2022, who writes about new AI tools and building with them.",
+  "platforms": [
+   "x"
+  ],
+  "x": "bentossell",
+  "linkedin": null,
+  "site": "https://bensbites.com/about"
+ },
+ {
+  "name": "Pete Huang",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Co-founder, with Noah Edelman, of The Neuron, a daily AI newsletter and podcast that explains AI news in plain words.",
+  "platforms": [
+   "x"
+  ],
+  "x": "nonmayorpete",
+  "linkedin": null,
+  "site": "https://www.theneuron.ai/author/pete-huang"
+ },
+ {
+  "name": "Matt Wolfe",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Runs the Future Tools website and YouTube channel on AI tools and co-hosts HubSpot's The Next Wave podcast.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mreflow",
+  "linkedin": null,
+  "site": "https://futuretools.beehiiv.com"
+ },
+ {
+  "name": "Cassie Kozyrkov",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former chief decision scientist at Google who teaches decision intelligence and AI through talks, courses and her Substack newsletter.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "decisionleader",
+  "linkedin": "https://www.linkedin.com/in/kozyrkov/",
+  "site": "https://kozyr.com/"
+ },
+ {
+  "name": "Lex Fridman",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Computer scientist who hosts the Lex Fridman Podcast, first called The Artificial Intelligence Podcast, with long interviews on AI, science and technology.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "lexfridman",
+  "linkedin": "https://www.linkedin.com/in/lexfridman/",
+  "site": "https://lexfridman.com/"
+ },
+ {
+  "name": "Nathaniel Whittemore",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Hosts The AI Daily Brief podcast on AI news and founded Superintelligent, which helps companies plan how to adopt AI.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://www.ai.engineer/speakers/nathaniel-whittemore-nlw"
+ },
+ {
+  "name": "Gary Marcus",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Cognitive scientist and author of Rebooting AI who writes the Marcus on AI Substack, often on the limits of large language models.",
+  "platforms": [
+   "x"
+  ],
+  "x": "GaryMarcus",
+  "linkedin": null,
+  "site": "https://garymarcus.substack.com/"
+ },
+ {
+  "name": "Alex Banks",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Writes The Signal, a weekly newsletter with AI news, analysis and practical AI workflows for busy professionals.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://thesignal.substack.com/"
+ },
+ {
+  "name": "Linus Ekenstam",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Product designer, formerly at Typeform and Flodesk, who writes the Inside My Head newsletter about AI, design and building products.",
+  "platforms": [
+   "x"
+  ],
+  "x": "LinusEkenstam",
+  "linkedin": null,
+  "site": "https://insidemyhead.ai/about"
+ },
+ {
+  "name": "Ruben Hassid",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Paris-born writer in Tel Aviv who writes How to AI, a weekly newsletter teaching people who cannot code to use AI tools.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://ruben.substack.com/about"
+ },
+ {
+  "name": "Christopher Penn",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Co-founder and chief data scientist of Trust Insights who writes the weekly Almost Timely newsletter on generative AI, data and marketing.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/cspenn",
+  "site": "https://almosttimely.substack.com/about"
+ },
+ {
+  "name": "Conor Grennan",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Chief AI Architect at NYU Stern and founder of AI Mindset, who trains professionals to use generative AI and co-hosts AI Applied.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://shrm.org/about/bio/conor-grennan"
+ },
+ {
+  "name": "Kevin Roose",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Contributing writer on AI at The Atlantic, co-host of the Machine Gods show and author of The AGI Chronicles.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "kevinroose",
+  "linkedin": "https://www.linkedin.com/in/kevin-roose/",
+  "site": "https://www.kevinroose.com/"
+ },
+ {
+  "name": "Casey Newton",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of Platformer, a newsletter on AI and tech platforms, and co-host of the AI show Machine Gods with Kevin Roose.",
+  "platforms": [
+   "x"
+  ],
+  "x": "CaseyNewton",
+  "linkedin": null,
+  "site": "https://cnewton.org/"
+ },
+ {
+  "name": "Karen Hao",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Journalist and author of Empire of AI about OpenAI, formerly AI senior editor at MIT Technology Review, who co-hosts BBC's The Interface.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "_KarenHao",
+  "linkedin": "https://www.linkedin.com/in/karendhao/",
+  "site": "https://karendhao.com/"
+ },
+ {
+  "name": "Azeem Azhar",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of the Exponential View newsletter and podcast on AI, technology and society; author of The Exponential Age.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "azeem",
+  "linkedin": "https://www.linkedin.com/in/azhar/",
+  "site": "https://www.exponentialview.co/"
+ },
+ {
+  "name": "Nate B. Jones",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Product leader turned AI strategist who writes a daily Substack and hosts the AI News & Strategy Daily podcast and YouTube show.",
+  "platforms": [
+   "x"
+  ],
+  "x": "natebjones",
+  "linkedin": null,
+  "site": "https://natesnewsletter.substack.com/about"
+ },
+ {
+  "name": "Aakash Gupta",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Writes the Product Growth newsletter and hosts The Growth Podcast on AI product management; formerly VP of Product at Apollo.io.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "aakashg0",
+  "linkedin": "https://www.linkedin.com/in/aagupta/",
+  "site": "https://aakashg.com/"
+ },
+ {
+  "name": "Matthew Berman",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of Forward Future, an AI media company with a YouTube channel, daily newsletter and live show on AI news and tutorials.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "matthewberman",
+  "linkedin": "https://www.linkedin.com/in/matthewberman/",
+  "site": "https://forwardfuture.com/about"
+ },
+ {
+  "name": "Dwarkesh Patel",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Hosts the Dwarkesh Podcast, long interviews with AI researchers and tech leaders, and wrote The Scaling Era, an AI oral history.",
+  "platforms": [
+   "x"
+  ],
+  "x": "dwarkesh_sp",
+  "linkedin": null,
+  "site": "https://www.dwarkesh.com/about"
+ },
+ {
+  "name": "Bilawal Sidhu",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former Google product manager who hosted The TED AI Show and shares weekly experiments with AI, 3D and spatial media.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "bilawalsidhu",
+  "linkedin": "https://www.linkedin.com/in/bilawalsidhu/",
+  "site": "https://www.bilawal.ai/"
+ },
+ {
+  "name": "Luiza Jarovsky",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Lawyer and AI governance expert who writes Luiza's Newsletter on AI policy, ethics and safety and runs AI governance training.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://www.luizasnewsletter.com/about"
+ },
+ {
+  "name": "Rachel Woods",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former Meta data scientist who founded The AI Exchange, which teaches teams to turn routine work into reusable AI playbooks.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rachel_l_woods",
+  "linkedin": null,
+  "site": "https://www.theaiexchange.com/"
+ },
+ {
+  "name": "Elvis Saravia",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Co-founder of DAIR.AI and creator of the Prompt Engineering Guide, who teaches AI courses and writes the AI Agents Weekly newsletter.",
+  "platforms": [
+   "x"
+  ],
+  "x": "omarsar0",
+  "linkedin": null,
+  "site": "https://elvissaravia.substack.com/p/the-prompt-engineering-guide"
+ },
+ {
+  "name": "Santiago Valdarrama",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Computer scientist and machine learning engineer who posts practical lessons on machine learning and building AI systems.",
+  "platforms": [
+   "x"
+  ],
+  "x": "svpino",
+  "linkedin": null,
+  "site": "https://datatalks.club/people/svpino.html"
+ },
+ {
+  "name": "Bernard Marr",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Futurist, Forbes columnist and author of 23 books, including Generative AI in Practice, who writes about AI and the future of business.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "BernardMarr",
+  "linkedin": "https://www.linkedin.com/in/bernardmarr/",
+  "site": "https://bernardmarr.com/about/"
+ },
+ {
+  "name": "Kirk Borne",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Astrophysicist and data scientist, formerly at Booz Allen Hamilton, who posts about data science and AI and advises AI startups.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/kirkdborne",
+  "site": "https://mdc.edu/entec/advisory-committee/artificial-intelligence/kirk-borne.aspx"
+ },
+ {
+  "name": "Andriy Burkov",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Author of The Hundred-Page Machine Learning Book and The Hundred-Page Language Models Book, with a PhD in artificial intelligence.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "burkov",
+  "linkedin": "https://www.linkedin.com/in/andriyburkov/",
+  "site": "https://www.thelmbook.com/"
+ },
+ {
+  "name": "Josh Starmer",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Creator of StatQuest, a YouTube channel and illustrated books that explain statistics, machine learning, neural networks and AI step by step.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "joshuastarmer",
+  "linkedin": "https://www.linkedin.com/in/joshua-starmer-phd/",
+  "site": "https://statquest.org/"
+ },
+ {
+  "name": "Jay Alammar",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Writer of The Illustrated Transformer and co-author of Hands-On Large Language Models; Director and Engineering Fellow at Cohere.",
+  "platforms": [
+   "x"
+  ],
+  "x": "JayAlammar",
+  "linkedin": null,
+  "site": "https://deeplearning.ai/short-courses/how-transformer-llms-work"
+ },
+ {
+  "name": "Marily Nika",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of AI Product Academy, teaching AI product management on Maven and at Harvard Business School; formerly at Google and Meta.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://maven.com/marily-nika/ai-product-management"
+ },
+ {
+  "name": "Sam Charrington",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Industry analyst who created and hosts the TWIML AI Podcast, interviewing machine learning and AI experts since 2016.",
+  "platforms": [
+   "x"
+  ],
+  "x": "samcharrington",
+  "linkedin": null,
+  "site": "https://twimlai.com/network/sam-charrington"
+ },
+ {
+  "name": "Krish Naik",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Indian educator who teaches machine learning, deep learning and generative AI through his YouTube channel and online courses; co-founded iNeuron.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/naikkrish",
+  "site": "https://krishnaik.in/"
+ },
+ {
+  "name": "Aishwarya Srinivasan",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Leads AI developer relations at Fireworks AI, writes the AI with Aish Substack and posts AI learning and career content.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/aishvs",
+  "site": "https://aishwaryasrinivasan.substack.com/about"
+ },
+ {
+  "name": "Ole Lehmann",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of The AI Solopreneur newsletter and community, teaching non-technical people to use AI and AI agents to grow online businesses.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "itsolelehmann",
+  "linkedin": null,
+  "site": "https://aisolo.beehiiv.com/"
+ },
+ {
+  "name": "Alex Kantrowitz",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Independent journalist who writes the Big Technology newsletter and hosts Big Technology Podcast, with frequent interviews on AI and big tech.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://www.bigtechnology.com/about"
+ },
+ {
+  "name": "Mo Gawdat",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former chief business officer at Google X and author of Scary Smart, a book on AI; hosts the Slo Mo podcast.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/mogawdat/",
+  "site": "https://www.mogawdat.com/"
+ },
+ {
+  "name": "Nina Schick",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Author of Deepfakes and founder of Industrial Intelligence, advising leaders and companies on generative AI, AGI and the AI build-out.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "NinaDSchick",
+  "linkedin": "https://www.linkedin.com/in/ninaschick",
+  "site": "https://www.ninaschick.org/"
+ },
+ {
+  "name": "Zvi Mowshowitz",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Writes Don't Worry About the Vase, a blog with weekly AI updates on new models, uses, harms and AI risk.",
+  "platforms": [
+   "x"
+  ],
+  "x": "TheZvi",
+  "linkedin": null,
+  "site": "https://thezvi.substack.com/about"
+ },
+ {
+  "name": "Chip Huyen",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Author of AI Engineering and Designing Machine Learning Systems, who taught ML systems at Stanford and worked at NVIDIA and Netflix.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "chipro",
+  "linkedin": "https://www.linkedin.com/in/chiphuyen",
+  "site": "https://huyenchip.com/"
+ },
+ {
+  "name": "Daniel Miessler",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Security and AI engineer who runs Unsupervised Learning, writes about using AI in work and life, and created the Fabric tool.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "danielmiessler",
+  "linkedin": "https://www.linkedin.com/in/danielmiessler/",
+  "site": "https://danielmiessler.com/about"
+ },
+ {
+  "name": "Pascal Bornet",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former McKinsey and EY automation leader and author of Intelligent Automation, Irreplaceable and Agentic Artificial Intelligence, who writes about AI agents.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "pascal_bornet",
+  "linkedin": "https://www.linkedin.com/in/pascalbornet",
+  "site": "https://pascalbornet.com/"
+ },
+ {
+  "name": "Jeff Su",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former management consultant who worked at Google and now teaches AI and productivity through YouTube, courses and a weekly newsletter.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/jsu05/",
+  "site": "https://www.jeffsu.org/"
+ },
+ {
+  "name": "Károly Zsolnai-Fehér",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Computer graphics researcher who runs Two Minute Papers, a science channel with short videos on new AI and graphics research.",
+  "platforms": [
+   "x"
+  ],
+  "x": "twominutepapers",
+  "linkedin": null,
+  "site": "https://users.cg.tuwien.ac.at/zsolnai/"
+ },
+ {
+  "name": "Ben Thompson",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Author of Stratechery, a newsletter and podcast on the strategy and business of technology and media, including AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "benthompson",
+  "linkedin": null,
+  "site": "https://stratechery.com/about/"
+ },
+ {
+  "name": "Benedict Evans",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Tech analyst who writes a weekly newsletter and essays on technology, with recent work on AI tools, token pricing and jobs.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "benedictevans",
+  "linkedin": "https://www.linkedin.com/in/benedictevans/",
+  "site": "https://www.ben-evans.com/"
+ },
+ {
+  "name": "Andrew Mayne",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Former OpenAI science communicator and early prompt engineer who hosts The OpenAI Podcast and writes about using AI.",
+  "platforms": [
+   "x"
+  ],
+  "x": "andrewmayne",
+  "linkedin": null,
+  "site": "https://andrewmayne.com/"
+ },
+ {
+  "name": "Sabrina Ramonov",
+  "category": "Educators, writers and newsletter creators",
+  "known_for": "Founder of Blotato who sold AI startup Qurious to Pegasystems and posts tutorials on using AI to grow a business.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "sabrina_ramonov",
+  "linkedin": "https://www.linkedin.com/in/sabrinaramonov/",
+  "site": "https://www.blotato.com/about"
+ },
+ {
+  "name": "Simon Willison",
+  "category": "Builders and AI for marketing",
+  "known_for": "Independent open source developer who created Datasette and the LLM tool and blogs daily about LLMs, coding agents and AI security.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "simonw",
+  "linkedin": "https://www.linkedin.com/in/simonwillison",
+  "site": "https://simonwillison.net/"
+ },
+ {
+  "name": "Shawn Wang (swyx)",
+  "category": "Builders and AI for marketing",
+  "known_for": "Developer and writer who co-hosts the Latent Space podcast and newsletter and runs the AI Engineer conferences; also works with Cognition.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "swyx",
+  "linkedin": "https://www.linkedin.com/in/shawnswyxwang",
+  "site": "https://swyx.io/about"
+ },
+ {
+  "name": "Eugene Yan",
+  "category": "Builders and AI for marketing",
+  "known_for": "Member of technical staff at Anthropic, formerly at Amazon, who writes eugeneyan.com on LLMs, evals, recommender systems and applied ML.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "eugeneyan",
+  "linkedin": "https://www.linkedin.com/in/eugeneyan",
+  "site": "https://eugeneyan.com/start-here"
+ },
+ {
+  "name": "Hamel Husain",
+  "category": "Builders and AI for marketing",
+  "known_for": "AI engineer and consultant who writes about LLM evals and co-teaches a popular AI evals course with Shreya Shankar.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "HamelHusain",
+  "linkedin": "https://www.linkedin.com/in/hamelhusain",
+  "site": "https://hamel.dev/"
+ },
+ {
+  "name": "Merve Noyan",
+  "category": "Builders and AI for marketing",
+  "known_for": "Machine learning engineer on Hugging Face's advocacy team who shares open source vision and multimodal models and how to use them.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "mervenoyann",
+  "linkedin": "https://www.linkedin.com/in/merve-noyan-28b1a113a",
+  "site": "https://www.ai.engineer/speakers/merve-noyan"
+ },
+ {
+  "name": "Philipp Schmid",
+  "category": "Builders and AI for marketing",
+  "known_for": "AI developer, formerly technical lead at Hugging Face, who posts hands-on guides on LLMs, fine-tuning and agents at philschmid.de.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "_philschmid",
+  "linkedin": "https://www.linkedin.com/in/philipp-schmid-a6a2bb196",
+  "site": "https://www.philschmid.de/philipp-schmid"
+ },
+ {
+  "name": "Jason Liu",
+  "category": "Builders and AI for marketing",
+  "known_for": "Machine learning engineer and consultant, formerly at Stitch Fix, who created Instructor, a Python library for structured LLM outputs.",
+  "platforms": [
+   "x"
+  ],
+  "x": "jxnlco",
+  "linkedin": null,
+  "site": "https://jxnl.co/resume/"
+ },
+ {
+  "name": "Riley Goodside",
+  "category": "Builders and AI for marketing",
+  "known_for": "Prompt engineer, formerly staff prompt engineer at Scale AI, known for posts that test and explain how LLMs behave.",
+  "platforms": [
+   "x"
+  ],
+  "x": "goodside",
+  "linkedin": null,
+  "site": "https://twimlai.com/network/riley-goodside"
+ },
+ {
+  "name": "Paul Roetzer",
+  "category": "Builders and AI for marketing",
+  "known_for": "Founder and CEO of Marketing AI Institute and author of the book Marketing Artificial Intelligence; teaches marketers how to adopt AI.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "paulroetzer",
+  "linkedin": null,
+  "site": "https://www.marketingaiinstitute.com/about/paul-roetzer"
+ },
+ {
+  "name": "Christopher S. Penn",
+  "category": "Builders and AI for marketing",
+  "known_for": "Co-founder and chief data scientist of Trust Insights and author of AI for Marketers; writes about generative AI for marketing.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "cspenn",
+  "linkedin": null,
+  "site": "https://christopherspenn.com/"
+ },
+ {
+  "name": "Aishwarya Naresh Reganti",
+  "category": "Builders and AI for marketing",
+  "known_for": "Founder of LevelUp Labs and former AWS generative AI lead who teaches agentic AI courses and shares free AI engineering resources.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://aishwaryanareshreganti.substack.com/"
+ },
+ {
+  "name": "Paul Iusztin",
+  "category": "Builders and AI for marketing",
+  "known_for": "Founder of Decoding AI (formerly Decoding ML) and co-author of the LLM Engineer's Handbook; teaches production AI engineering.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/pauliusztin",
+  "site": "https://www.ai.engineer/speakers/paul-iusztin"
+ },
+ {
+  "name": "Maxime Labonne",
+  "category": "Builders and AI for marketing",
+  "known_for": "Head of post-training at Liquid AI who created the free open source LLM Course and co-wrote the LLM Engineer's Handbook.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "maximelabonne",
+  "linkedin": "https://www.linkedin.com/in/maxime-labonne/",
+  "site": "https://huggingface.co/blog/mlabonne/llm-course"
+ },
+ {
+  "name": "Daniel Bourke",
+  "category": "Builders and AI for marketing",
+  "known_for": "Machine learning instructor at Zero to Mastery who teaches AI and deep learning courses and builds the Nutrify food app.",
+  "platforms": [
+   "x"
+  ],
+  "x": null,
+  "linkedin": null,
+  "site": "https://www.mrdbourke.com/about/"
+ },
+ {
+  "name": "Alex Albert",
+  "category": "Builders and AI for marketing",
+  "known_for": "Leads Claude Relations at Anthropic, where he joined as its first prompt engineer; posts Claude updates for developers.",
+  "platforms": [
+   "x"
+  ],
+  "x": "alexalbert__",
+  "linkedin": null,
+  "site": "https://www.ai.engineer/speakers/alex-albert"
+ },
+ {
+  "name": "McKay Wrigley",
+  "category": "Builders and AI for marketing",
+  "known_for": "AI builder and teacher who shares AI coding tools, workflows and context engineering tips for coding agents.",
+  "platforms": [
+   "x"
+  ],
+  "x": "mckaywrigley",
+  "linkedin": null,
+  "site": "https://mckaywrigley.substack.com/"
+ },
+ {
+  "name": "Riley Brown",
+  "category": "Builders and AI for marketing",
+  "known_for": "Co-founder of the VibeCode app and host of the A New Vibe podcast, teaching people to build apps with AI tools.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rileybrown_ai",
+  "linkedin": null,
+  "site": "https://podcasts.apple.com/podcast/id1826127218"
+ },
+ {
+  "name": "Peter Steinberger",
+  "category": "Builders and AI for marketing",
+  "known_for": "Austrian developer who founded PSPDFKit and created OpenClaw, an open source personal AI agent; joined OpenAI in 2026.",
+  "platforms": [
+   "x"
+  ],
+  "x": "steipete",
+  "linkedin": null,
+  "site": "https://www.ai.engineer/speakers/peter-steinberger"
+ },
+ {
+  "name": "Addy Osmani",
+  "category": "Builders and AI for marketing",
+  "known_for": "Engineer who works on Claude Code at Anthropic after 14 years at Google; writes about AI-assisted engineering and wrote Beyond Vibe Coding.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/addyosmani",
+  "site": "https://addyosmani.com/"
+ }
+]

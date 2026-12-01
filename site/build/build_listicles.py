@@ -370,7 +370,10 @@ def people_list(p):
             rows += f'<tr><td>{k}</td><th scope="row">{esc(x["name"])}</th><td>{esc(x["known_for"])}</td><td>{" · ".join(links)}</td></tr>'
         out.append(f'<h3 id="{slugify(label)}">{esc(label)}</h3>\n<p>{lead}</p>\n<div class="scroll"><table class="cmp lx-cmp lx-people"><caption class="sr">{esc(label)}</caption>'
                    f'<thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Known for</th><th scope="col">Follow</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    return '\n'.join(out)
+    css = ('<style>@media(max-width:700px){.lx-people{min-width:0!important;width:100%}.lx-people tbody{display:block}.lx-people thead{display:none}.lx-people tr{display:grid;grid-template-columns:2.2em minmax(0,1fr);'
+           'column-gap:4px;padding:12px 8px}.lx-people td,.lx-people th{display:block;padding:2px 0;border:0;white-space:normal;min-width:0}'
+           '.lx-people td:first-child{grid-row:span 3}.lx-people th{font-weight:600}}</style>')
+    return css + '\n'.join(out)
 
 
 def toc_people(p):
@@ -406,7 +409,7 @@ for p in POSTS:
 {what(p)}
 {why(p)}
 <h2 id="list">{esc(p["listH2"])}</h2>
-<p>Here are all {n}, grouped by what they do. Each one was checked against a public source in {MONTH}.</p>
+<p>Here are all {n}, grouped by what they do. Each one was checked against a public source in {p.get("checked", MONTH)}.</p>
 {people_list(p)}
 <h2 id="how">{esc(p["howH2"])}</h2>
 {brand_links(p["how"])}
