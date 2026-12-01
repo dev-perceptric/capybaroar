@@ -56,5 +56,7 @@
   {"slug": "ai-social-media-tools-miami", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "canva.com", "capcut.com"]},
   {"slug": "ai-tools-for-b2b-marketing-teams", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "claude.com"]},
   {"slug": "ai-first-social-media-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "opus.pro", "predis.ai", "captions.ai"]},
-  {"slug": "ai-tools-for-finance-creators", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "canva.com", "descript.com", "typefully.com"]}
+  {"slug": "ai-tools-for-finance-creators", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "canva.com", "descript.com", "typefully.com"]},
+  {"slug": "ai-subtitle-generators-short-videos", "type": "channel", "network": "tiktok", "photo": "croissant", "face": "maya"},
+  {"slug": "ai-social-media-intelligence-platforms", "type": "analytics", "networks": ["x", "instagram", "linkedin"]}
 ]

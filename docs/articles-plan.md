@@ -51,16 +51,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 11 | 11 Best AI-First Social Media Tools in 2027 | `ai-first-social-media-tools` | list | todo | `ai-first-crm` |
-| 12 | 12 Best AI Social Media Lead Generation Tools for Startups | `ai-social-lead-generation-tools-startups` | list | todo | `ai-lead-generation-startup` |
-| 13 | 12 Best AI LinkedIn Growth Tools (2027) | `ai-linkedin-growth-tools` | list | todo | `ai-linkedin-lead-generation` |
-| 14 | 12 Best AI Subtitle Generators for Short Videos (2027) | `ai-subtitle-generators-short-videos` | list | todo | `ai-phone-call-transcription` |
-| 15 | 11 Best AI Social Media Schedulers in 2027 | `ai-social-media-schedulers` | list | todo | `ai-sales-crm` |
-| 16 | 14 Best AI Social Media Intelligence Platforms (2027 List) | `ai-social-media-intelligence-platforms` | list | todo | `ai-sales-intelligence-platform` |
-| 17 | Top 11 AI Tools for Cleaning Up Your Social Media Content Library | `ai-tools-social-content-library-cleanup` | list | todo | `ai-tools-crm-data-cleaning-enrichment` |
-| 18 | 12 Best AI Tools for Finance Content Creators in 2027 | `ai-tools-for-finance-creators` | list | todo | `ai-tools-for-investment` |
-| 19 | AI Tools for Social Media Marketing in Miami: 11 Picks for Local Brands | `ai-social-media-tools-miami` | list | todo | `ai-tools-for-lead-generation-miami` |
-| 20 | 12 Best AI Tools for B2B Marketing Teams in 2027 | `ai-tools-for-b2b-marketing-teams` | list | todo | `ai-tools-for-private-equity` |
+| 11 | 11 Best AI-First Social Media Tools in 2027 | `ai-first-social-media-tools` | list | scheduled 12-04 10:23 UTC | `ai-first-crm` |
+| 12 | 12 Best AI Social Media Lead Generation Tools for Startups | `ai-social-lead-generation-tools-startups` | list | scheduled 12-05 20:35 UTC | `ai-lead-generation-startup` |
+| 13 | 12 Best AI LinkedIn Growth Tools (2027) | `ai-linkedin-growth-tools` | list | scheduled 12-04 22:01 UTC | `ai-linkedin-lead-generation` |
+| 14 | 11 Best AI Subtitle Generators for Short Videos (2027) | `ai-subtitle-generators-short-videos` | list | scheduled 12-05 21:26 UTC | `ai-phone-call-transcription` |
+| 15 | 11 Best AI Social Media Schedulers in 2027 | `ai-social-media-schedulers` | list | scheduled 12-05 10:28 UTC | `ai-sales-crm` |
+| 16 | 14 Best AI Social Media Intelligence Platforms (2027 List) | `ai-social-media-intelligence-platforms` | list | scheduled 12-05 11:49 UTC | `ai-sales-intelligence-platform` |
+| 17 | Top 11 AI Tools for Cleaning Up Your Social Media Content Library | `ai-tools-social-content-library-cleanup` | list | scheduled 12-04 13:29 UTC | `ai-tools-crm-data-cleaning-enrichment` |
+| 18 | 12 Best AI Tools for Finance Content Creators in 2027 | `ai-tools-for-finance-creators` | list | scheduled 12-05 06:21 UTC | `ai-tools-for-investment` |
+| 19 | AI Tools for Social Media Marketing in Miami: 11 Picks for Local Brands | `ai-social-media-tools-miami` | list | scheduled 12-04 17:35 UTC | `ai-tools-for-lead-generation-miami` |
+| 20 | 12 Best AI Tools for B2B Marketing Teams in 2027 | `ai-tools-for-b2b-marketing-teams` | list | scheduled 12-04 13:15 UTC | `ai-tools-for-private-equity` |
 
 ### Batch 3: Best Tools Listicles
 
