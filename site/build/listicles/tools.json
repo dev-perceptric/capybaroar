@@ -71,5 +71,9 @@
   {"id": "vn", "name": "VN Video Editor", "domain": "vlognow.me", "home": "https://www.vlognow.me", "pricing": "https://www.vlognow.me"},
   {"id": "chatfuel", "name": "Chatfuel", "domain": "chatfuel.com", "home": "https://chatfuel.com", "pricing": "https://chatfuel.com/pricing"},
   {"id": "inro", "name": "inro", "domain": "inro.social", "home": "https://www.inro.social", "pricing": "https://www.inro.social/pricing"},
-  {"id": "creatorflow", "name": "CreatorFlow", "domain": "creatorflow.so", "home": "https://creatorflow.so", "pricing": "https://creatorflow.so/pricing"}
+  {"id": "creatorflow", "name": "CreatorFlow", "domain": "creatorflow.so", "home": "https://creatorflow.so", "pricing": "https://creatorflow.so/pricing"},
+  {"id": "filmorago", "name": "Filmora", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.wondershare.filmorago", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.wondershare.filmorago"},
+  {"id": "youcut", "name": "YouCut", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.camerasideas.trimmer", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.camerasideas.trimmer"},
+  {"id": "edits", "name": "Edits", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.instagram.basel", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.instagram.basel"},
+  {"id": "powerdirector", "name": "PowerDirector", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01"}
 ]

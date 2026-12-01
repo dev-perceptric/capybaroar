@@ -76,7 +76,7 @@ def shot(tid, kind):
         addr, cap = 'app.capybaroar.com', alt + '.'
     else:
         src, w, h = f'/img/blog/shots/{tid}-{kind}.webp', 1440, 900
-        page_name = 'pricing page' if kind == 'pricing' else 'homepage'
+        page_name = 'pricing page' if kind == 'pricing' else 'Google Play page' if 'play.google.com' in f.get('home', '') else 'homepage'
         alt = f"{f['name']}'s {page_name}"
         addr = f['pricing' if kind == 'pricing' else 'home'].replace('https://', '').replace('www.', '').rstrip('/')
         cap = f"{f['name']}'s {page_name}, {f.get('captured', MONTH)}."
