@@ -2389,5 +2389,409 @@
    "cons": "1 Brand | No Auto Posting",
    "mcp": "Predis.ai MCP"
   }
+ },
+ "authoredup": {
+  "id": "authoredup",
+  "plans": [
+   {
+    "name": "Individual",
+    "price": "$16.63/mo",
+    "billing": "yearly",
+    "limits": "1 profile, 50 Coauthor AI credits, unlimited drafts, snippets and company pages, API and MCP"
+   },
+   {
+    "name": "Business",
+    "price": "$37.38/mo for 3 profiles",
+    "billing": "yearly",
+    "limits": "Minimum 3 profiles; adds organization management, draft collaboration, a shared calendar and team analytics; members are free, you pay per profile"
+   }
+  ],
+  "priceFrom": "$16.63/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Free trial with no credit card; length not stated",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "Coauthor writes in your voice and suggests hooks and endings from your draft (50 credits included, 200 more for $15), plus AI reuse suggestions",
+  "mcp": "AuthoredUp MCP and API access on the Individual plan",
+  "approvals": "Share a draft for review; draft collaboration on Business",
+  "inbox": null,
+  "analytics": "Advanced post metrics (saves, sends, profile views, followers gained), best times to post, CSV export, and team analytics on Business",
+  "reports": null,
+  "mobileApp": "Every platform feature is available on mobile",
+  "bestFor": "LinkedIn creators who want deep post analytics",
+  "pros": [
+   "A Chrome extension that formats, previews and schedules posts inside LinkedIn",
+   "Detailed analytics, including saves, sends, profile views and followers gained",
+   "Unlimited company pages on every plan, with MCP and API access"
+  ],
+  "cons": [
+   "LinkedIn only",
+   "No free plan shown, and AI writing stops at 50 credits until you buy more"
+  ],
+  "quotes": {
+   "plans": "Individual plan | 1 profile",
+   "priceFrom": "$ | 16.63 | $ | 12.47 | / month | $149.63 billed first year",
+   "yearly": "GET 2 MONTHS + 25% OFF",
+   "blackFriday": "For the first year. Until November 30.",
+   "business": "37.38 | $ | 28.03 | / month | $336.38 billed first year",
+   "businessMin": "Minimum 3 profiles",
+   "trial": "Try AuthoredUp for free. Cancel anytime. No credit card required.",
+   "trialCard": "Do I have to provide my credit card for the free trial?",
+   "networks": "A complete LinkedIn™ content creation studio",
+   "ai": "Coauthor: AI writing in your voice (50 credits included, 200 more for $15)",
+   "aiWriting": "Coauthor is the AI writing assistant in the editor.",
+   "aiHooks": "Stuck on the first or last line? Coauthor suggests three of each, written from your draft.",
+   "chromeExtension": "Chrome Extension | Format, preview, publish, or schedule posts natively anywhere on LinkedIn™.",
+   "mcp": "AuthoredUp MCP",
+   "api": "API access",
+   "approvals": "Share a draft for review",
+   "analytics": "Advanced metrics: saves, sends, reach, profile views & followers gained",
+   "mobileApp": "All features that are available on the AuthoredUp platform are available on mobile.",
+   "prosPages": "Unlimited company pages, free on every plan",
+   "bestFor": "If you buy an individual plan, this will probably be your own LinkedIn account. A company or an agency will want to subscribe to our business plan, and pay per LinkedIn profile connected (minimum 3)."
+  },
+  "name": "AuthoredUp",
+  "home": "https://authoredup.com",
+  "pricing": "https://authoredup.com/pricing",
+  "domain": "authoredup.com",
+  "captured": "December 2026",
+  "priceShort": "$16.63/mo",
+  "priceLine": "$16.63 a month billed yearly for 1 profile ($12.47 a month for the first year with a Black Friday deal when we checked); Business from $37.38 a month for 3 profiles, billed yearly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "Individuals, companies and agencies on LinkedIn",
+  "kind": "a content creation and analytics tool for LinkedIn, as a web app and a Chrome extension"
+ },
+ "kleo": {
+  "id": "kleo",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$99/mo",
+    "billing": "monthly",
+    "limits": "Strategy, unlimited chats and post creation, 20 visuals a month, scheduling, analytics, weekly live calls and community; +$49/mo per additional profile"
+   },
+   {
+    "name": "Annual",
+    "price": "$999/yr",
+    "billing": "yearly",
+    "limits": "Everything in Standard, plus a 1:1 onboarding call, priority support, early access, a 14-day refund guarantee and a lifetime price lock"
+   }
+  ],
+  "priceFrom": "$99/mo",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "Writes posts in your voice and style, with a content strategy, post ideas, feedback at every step and 20 visuals a month",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Performance insights with analytics",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "consultants and coaches building a LinkedIn brand",
+  "pros": [
+   "Strategy, writing, scheduling and analytics in one LinkedIn workflow",
+   "Unlimited post writing that learns your voice",
+   "Weekly live calls, 400+ templates and a private community"
+  ],
+  "cons": [
+   "No free plan or trial; only Annual has a 14-day refund guarantee",
+   "Each extra profile adds $49 a month"
+  ],
+  "quotes": {
+   "priceFrom": "$99 | /mo",
+   "extraProfile": "+$49/mo per additional profile for your team or clients.",
+   "yearly": "SAVE $189 / YR | $999 | /yr",
+   "guarantee": "Try Annual with confidence and get a full refund within 14 days.",
+   "networks": "Kleo is purpose-built for growing on LinkedIn.",
+   "ai": "Create winning posts in your voice and style, backed by what works",
+   "aiWriting": "Unlimited post writing and editing",
+   "visuals": "20 visuals every month",
+   "aiFeedback": "Expert feedback from your  AI partner at every step",
+   "scheduling": "LinkedIn scheduling",
+   "chromeExtension": "Chrome extension for saving content",
+   "analytics": "Performance insights with analytics, plus live weekly calls with the Kleo team",
+   "prosTemplates": "400+ proven templates",
+   "prosCommunity": "Group onboarding calls and private Kleo HQ community",
+   "bestFor": "use Kleo to grow their LinkedIn"
+  },
+  "name": "Kleo",
+  "home": "https://kleo.so",
+  "pricing": "https://kleo.so/#pricing",
+  "domain": "kleo.so",
+  "captured": "December 2026",
+  "priceShort": "$99/mo",
+  "priceLine": "$99 a month, or $999 a year on the Annual plan",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Consultants, advisors, coaches, creators and founders growing on LinkedIn",
+  "kind": "an AI content partner for growing on LinkedIn, from strategy and writing to scheduling and analytics"
+ },
+ "grammarly": {
+  "id": "grammarly",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Spelling and grammar fixes, writing tone, 100 AI prompts a month"
+   },
+   {
+    "name": "Pro",
+    "price": "$12/mo per member",
+    "billing": "yearly",
+    "limits": "Full-sentence rewrites, tone adjustment, plagiarism and AI text detection, 2,000 AI prompts per member a month; $30 when billed monthly"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; unlimited AI prompts, dedicated support, data loss prevention"
+   }
+  ],
+  "priceFrom": "$12/mo per member",
+  "priceFromBilling": "yearly",
+  "freePlan": "Spelling and grammar fixes, writing tone and 100 AI prompts a month",
+  "trial": "Free trial of Pro with $0 payment today and an email reminder 2 days before it ends; length not stated",
+  "networks": [],
+  "ai": "Paragraph rewrites, tone suggestions, proofreading, Humanizer and AI Detector agents, and AI prompts to generate text",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Grammarly for iPhone, iPad and Android",
+  "bestFor": "making any writing clear and mistake-free",
+  "pros": [
+   "A free plan that fixes spelling and grammar mistakes",
+   "Works in Chrome, Safari, Firefox, Edge, Google Docs, MS Office and on mobile",
+   "Pro rewrites full sentences and keeps your tone on-brand"
+  ],
+  "cons": [
+   "It edits your writing but does not schedule or publish posts",
+   "Pro is $30 a month unless you pay yearly"
+  ],
+  "quotes": {
+   "freePlan": "Write without mistakes | See your writing tone | Generate text with 100 AI prompts",
+   "priceFrom": "$12 | USD | / member / month, billed annually | $30 when billed monthly",
+   "yearly": "Save up to 60%",
+   "trial": "Email reminder 2 days before trial ends. | $0 payment today",
+   "ai": "Paragraph rewrites | Tone suggestions | Proofreading | Humanizer agent | AI Detector agent",
+   "aiPrompts": "Generate text with 2,000 AI prompts",
+   "chromeExtension": "Grammarly browser extension | Grammarly for Chrome",
+   "apps": "Grammarly for Safari | Grammarly for Firefox | Grammarly for Edge | Grammarly for MS Office | Grammarly for Google Docs",
+   "mobileApp": "Grammarly for iPhone | Grammarly for iPad | Grammarly for Android",
+   "pro": "Rewrite full sentences | Adjust your writing tone | Stay on-brand",
+   "enterprise": "Drive results across your organization with Grammarly, available through Superhuman Go.",
+   "bestFor": "Work with an AI partner that helps turn your thoughts into writing that’s clear, credible, and impossible to ignore.",
+   "vendorBestFor": "For individuals | For individuals or teams | For larger organizations"
+  },
+  "name": "Grammarly",
+  "home": "https://www.grammarly.com",
+  "pricing": "https://www.grammarly.com/plans",
+  "domain": "grammarly.com",
+  "captured": "December 2026",
+  "priceShort": "$12/mo per member",
+  "priceLine": "Free plan; Pro $12 per member a month billed yearly, or $30 billed monthly; Enterprise by quote",
+  "freeShort": "Yes",
+  "freeLine": "Spelling and grammar fixes, writing tone and 100 AI prompts a month",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Individuals, teams and larger organizations",
+  "kind": "an AI writing partner for proofreading, tone suggestions and rewrites, now part of Superhuman"
+ },
+ "easygen": {
+  "id": "easygen",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "Writes LinkedIn posts in your voice from top creators' performance data, with trending topics from EasyTrend, topic ideas and voice-note dictation",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Drafts, published posts and performance metrics in one view, plus creator search and content analysis",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "existing users writing data-backed LinkedIn posts",
+  "pros": [
+   "Writes from real data on top LinkedIn creators' posts",
+   "Finds trending topics across Reddit, X, Google and more",
+   "Voice notes turn ideas on the go into posts"
+  ],
+  "cons": [
+   "Acquired and not taking new signups",
+   "No prices shown, and it does not post automatically for you"
+  ],
+  "quotes": {
+   "status": "EasyGen has been acquired and isn't taking new signups.",
+   "existing": "Existing customers can log in and keep publishing high-performance posts on LinkedIn.",
+   "networks": "Write LinkedIn posts like creators with 100M+ views",
+   "ai": "EasyGen uses real data from top 1% creators plus trending topic intelligence to write posts that get engagement.",
+   "aiWriting": "Write LinkedIn posts like creators with 100M+ views",
+   "trends": "EasyTrend scrapes Reddit, X, Google, Bing, Perplexity and more to find trending topics, summaries, and data on any subject in seconds.",
+   "voice": "Dictate notes or context for post ideas using voice notes. Capture ideas on the go and turn them into polished LinkedIn posts.",
+   "scheduling": "Create, schedule, and publish posts directly from your content calendar.",
+   "noAutoPost": "When building EasyGen, we made a deliberate decision to not have it automatically post on your behalf because this crushes your reach and posting directly has been proven to help.",
+   "analytics": "See your entire content pipeline and performance metrics in one place.",
+   "bestFor": "Creators using EasyGen to scale their LinkedIn presence"
+  },
+  "name": "EasyGen",
+  "home": "https://easygen.io",
+  "pricing": "https://easygen.io",
+  "domain": "easygen.io",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; EasyGen has been acquired and isn't taking new signups",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Creators scaling their LinkedIn presence",
+  "kind": "an AI tool that writes LinkedIn posts from real data on top creators and trending topics"
+ },
+ "typegrow": {
+  "id": "typegrow",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Limits not stated; no credit card required"
+   },
+   {
+    "name": "Paid",
+    "price": "$20/mo per seat",
+    "billing": "yearly",
+    "limits": "$240 a year per seat, or $29 a seat billed monthly; plan name and features not listed"
+   }
+  ],
+  "priceFrom": "$20/mo per seat",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan with no credit card required; limits not stated",
+  "trial": null,
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "A LinkedIn AI assistant that writes your posts, plus a carousel maker and hook generator",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "creators and agencies growing on LinkedIn",
+  "pros": [
+   "A free plan with no credit card required",
+   "Schedules posts and carousels from your profile and company pages",
+   "A library of 1+ million viral LinkedIn posts"
+  ],
+  "cons": [
+   "LinkedIn only",
+   "The pricing page does not say what the paid plan adds"
+  ],
+  "quotes": {
+   "priceFrom": "$20 seat / month | Billed annually - $240",
+   "monthly": "$29 seat / month | Billed monthly",
+   "yearly": "Save 30%",
+   "freePlan": "Free plan | No credit card required",
+   "freeFaq": "Typegrow is at the moment completely free to use. However, we are working on a paid plan to bring you more features and functionality.",
+   "networks": "Typegrow is a all-in-one LinkedIn growth tool trusted by over 1,000 creators and companies.",
+   "ai": "Use our carousel maker, hook generator, post preview to maximize your growth.",
+   "aiWriting": "Stop wasting time writing your posts and let AI be your writer. With our LinkedIn AI assistant, you create more and better content with less effort.",
+   "scheduler": "Schedule posts and carousels in 1 click at the best time with our scheduler.",
+   "companyPages": "You can add all your company pages your LinkedIn account has access to and post from them.",
+   "prosViral": "Browse our collection of over 1+ million viral posts from LinkedIn creators and discover what already performs well.",
+   "noExtension": "The software runs 100% in the cloud and there is no need to install any browser extensions.",
+   "bestFor": "Typegrow is for individuals or companies who want to grow personal brands on LinkedIn."
+  },
+  "name": "TypeGrow",
+  "home": "https://typegrow.com",
+  "pricing": "https://typegrow.com/pricing",
+  "domain": "typegrow.com",
+  "captured": "December 2026",
+  "priceShort": "$20/mo per seat",
+  "priceLine": "Free plan; paid plan $20 a seat a month billed yearly ($240), or $29 billed monthly",
+  "freeShort": "Yes",
+  "freeLine": "A free plan with no credit card required; its limits are not listed",
+  "trialShort": null,
+  "vendorBestFor": "Individuals or companies who want to grow personal brands on LinkedIn",
+  "kind": "an all-in-one AI tool for growing your LinkedIn audience, with a post scheduler"
+ },
+ "everyonesocial": {
+  "id": "everyonesocial",
+  "plans": [
+   {
+    "name": "One plan",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Custom quote priced by registered users, annual term; includes all integrations, API, SSO, SCIM, implementation and a dedicated CSM"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "linkedin",
+   "x",
+   "threads",
+   "facebook"
+  ],
+  "ai": "Brand and personal voice AI drafts posts and share copy, recommends content per person and answers questions about program data",
+  "mcp": "MCP connectors for Claude, ChatGPT, Copilot, Gemini and Perplexity",
+  "approvals": "Review and approve content, with AI voice rules and guardrails",
+  "inbox": null,
+  "analytics": "Outcome analytics and earned media value, tied to pipeline and reach",
+  "reports": "AI analysis and reporting: ask questions of program data in plain language",
+  "mobileApp": null,
+  "bestFor": "large companies running employee advocacy",
+  "pros": [
+   "Built for programs from 500-person pilots to 50,000+ users",
+   "MCP connectors for Claude, ChatGPT, Copilot and Gemini",
+   "Compliance capture and archiving for FINRA, SEC and FCA"
+  ],
+  "cons": [
+   "No public prices; every plan is a custom quote",
+   "Made for large companies, with pilots starting at 500 people"
+  ],
+  "quotes": {
+   "plans": "QUOTE-BASED · ONE PLAN · PRICED BY USERS",
+   "size": "From 500-person pilots to global rollouts of 50,000+.",
+   "term": "Annual term · multi-year discounts available",
+   "networks": "Multi-channel social distribution | Publish and share across the social networks your teams already use.",
+   "networksList": "LinkedIn | X | Threads | Facebook",
+   "ai": "From defining your brand voice to drafting posts and personalizing share copy, every field starts with AI.",
+   "mcp": "Deep MCP integration: anything you can do in EveryoneSocial, your team can do from Gemini, Copilot, Claude, or ChatGPT — invite users, review and approve content, pull analytics, dig into the data.",
+   "mcpPerplexity": "Perplexity | MCP connector",
+   "approvals": "Voice rules, review, and guardrails on every AI-assisted action.",
+   "analytics": "Outcome analytics + earned media value | Tie activity to pipeline and reach, not vanity metrics.",
+   "reports": "Ask questions of your program data in plain language and get answers back.",
+   "prosCompliance": "Capture, review, remediate, and archive social activity for regulated staff — built for FINRA, SEC, FCA, and other global requirements.",
+   "bestFor": "The AI-powered advocacy platform for activating execs and staff.",
+   "vendorBestFor": "The advocacy platform trusted by enterprise comms, marketing, and compliance teams — since 2012."
+  },
+  "name": "EveryoneSocial",
+  "home": "https://everyonesocial.com",
+  "pricing": "https://everyonesocial.com/pricing/",
+  "domain": "everyonesocial.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Custom quote for one plan, priced by number of users on an annual term",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Enterprise comms, marketing and compliance teams",
+  "kind": "an AI-powered advocacy platform for activating executives and staff on social"
  }
 }

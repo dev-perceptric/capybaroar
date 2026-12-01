@@ -361,5 +361,58 @@
     "start": "$32/month",
     "free": false,
     "note": "Captured during a Black Friday offer (ended about 11 days after Nov 20); regular annual prices are not shown. $32/$79/$249 are the struck-through prices on the annual cards; reading them as monthly prices matches the 'You save $X a year' figures but is not stated. Start uses the regular $32. 3-day trial needs a card; no free plan."
+  },
+  "authoredup": {
+    "lines": [
+      "Individual: $16.63/month billed annually (1 profile); Black Friday price $12.47/month, $149.63 billed first year",
+      "Business: $37.38/month billed annually for 3 profiles (minimum 3); Black Friday price $28.03/month, $336.38 billed first year"
+    ],
+    "start": "$16.63/month (annual)",
+    "free": false,
+    "note": "Captured with the Yearly toggle on, so monthly prices are not shown. $16.63 and $37.38 are the struck-through prices beside the Black Friday prices, read as the regular yearly rates; the deal says it ran until November 30, the day before capture. Free trial with no card, length not stated; no free plan."
+  },
+  "kleo": {
+    "lines": [
+      "Standard: $99/month billed monthly (+$49/month per additional profile)",
+      "Annual: $999/year billed annually"
+    ],
+    "start": "$99/month",
+    "free": false,
+    "note": "Taken from the homepage pricing section (no separate pricing page). The Standard card shows $99/mo with no billing word; it is read as monthly against the $999/yr Annual card (save $189 a year). No free plan or trial; Annual has a 14-day refund guarantee."
+  },
+  "grammarly": {
+    "lines": [
+      "Free: $0/month (100 AI prompts a month)",
+      "Pro: $12/member/month billed annually or $30/month billed monthly",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$12/member/month (annual)",
+    "free": true,
+    "note": "Both Pro prices come from the plan table on the homepage; the pricing page shows $12 with a free trial button and no billing period. The $30 monthly price is not labelled per member. Pro trial length is not stated."
+  },
+  "easygen": {
+    "lines": [
+      "No prices shown; not taking new signups"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "No separate pricing page; the homepage shows no prices and says EasyGen has been acquired and isn't taking new signups. Existing customers can still log in."
+  },
+  "typegrow": {
+    "lines": [
+      "Free: $0/month (limits not listed)",
+      "Paid plan: $20/seat/month billed annually ($240/year) or $29/seat/month billed monthly"
+    ],
+    "start": "$20/seat/month (annual)",
+    "free": true,
+    "note": "The paid plan has no name or feature list on the pricing page. The FAQ on both pages still says Typegrow is completely free to use and a paid plan is in the works, which conflicts with the prices shown."
+  },
+  "everyonesocial": {
+    "lines": [
+      "Custom pricing, contact sales (one plan, priced by registered users, annual term)"
+    ],
+    "start": "Custom pricing",
+    "free": false,
+    "note": "Quote-based: one plan priced by the number of users; the sample quotes (900 and 2,400 users) show no price. Annual term, multi-year discounts available."
   }
 }
