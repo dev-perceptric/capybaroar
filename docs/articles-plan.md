@@ -7,6 +7,7 @@
 - Take the next batch, write its posts, then set each row's status to `live`.
 - Lists, alternatives and versus posts use the listicle build (`docs/blog-listicles.md`): every price and feature comes from captured vendor text in `site/build/listicles/text/`. Tools not yet in `site/build/listicles/tools.json` need a capture first (`node site/build/shots.mjs`).
 - Guides, tutorials, templates, definitions and stats need the long-form post format.
+- Every list and alternatives post recommends more than 10 tools (11 or more), and its title says so. The only exceptions are the brand, creator, trend and agency roundups.
 - Years in titles follow the publish year. Planned titles say 2027.
 - Head-to-head comparisons mirror folk's CRM-vs-CRM matrix. folk's angles were moved to social ones: social selling to Instagram, WhatsApp to TikTok, email to analytics, contact management to client approvals; startups, agencies, automation, AI and LinkedIn stay as they are.
 
@@ -33,8 +34,6 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 ### Batch 1: Best Tools Listicles
 
-Every list in this batch recommends more than 10 tools (11 or more).
-
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 1 | 12 Best Social Media Tools for Event Promotion in 2027 | `social-media-tools-for-event-promotion` | list | todo | `10-best-crm-solutions-for-event-management` |
@@ -52,286 +51,286 @@ Every list in this batch recommends more than 10 tools (11 or more).
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 11 | 8 Best AI-First Social Media Tools in 2027 | `ai-first-social-media-tools` | list | todo | `ai-first-crm` |
-| 12 | Best AI Social Media Lead Generation Tools for Startups | `ai-social-lead-generation-tools-startups` | list | todo | `ai-lead-generation-startup` |
+| 11 | 11 Best AI-First Social Media Tools in 2027 | `ai-first-social-media-tools` | list | todo | `ai-first-crm` |
+| 12 | 12 Best AI Social Media Lead Generation Tools for Startups | `ai-social-lead-generation-tools-startups` | list | todo | `ai-lead-generation-startup` |
 | 13 | 12 Best AI LinkedIn Growth Tools (2027) | `ai-linkedin-growth-tools` | list | todo | `ai-linkedin-lead-generation` |
-| 14 | 8 Best AI Subtitle Generators for Short Videos (2027) | `ai-subtitle-generators-short-videos` | list | todo | `ai-phone-call-transcription` |
-| 15 | 9 Best AI Social Media Schedulers in 2027 | `ai-social-media-schedulers` | list | todo | `ai-sales-crm` |
+| 14 | 12 Best AI Subtitle Generators for Short Videos (2027) | `ai-subtitle-generators-short-videos` | list | todo | `ai-phone-call-transcription` |
+| 15 | 11 Best AI Social Media Schedulers in 2027 | `ai-social-media-schedulers` | list | todo | `ai-sales-crm` |
 | 16 | 14 Best AI Social Media Intelligence Platforms (2027 List) | `ai-social-media-intelligence-platforms` | list | todo | `ai-sales-intelligence-platform` |
-| 17 | Top 7 AI Tools for Cleaning Up Your Social Media Content Library | `ai-tools-social-content-library-cleanup` | list | todo | `ai-tools-crm-data-cleaning-enrichment` |
-| 18 | 7 Best AI Tools for Finance Content Creators in 2027 | `ai-tools-for-finance-creators` | list | todo | `ai-tools-for-investment` |
-| 19 | AI Tools for Social Media Marketing in Miami: 10 Picks for Local Brands | `ai-social-media-tools-miami` | list | todo | `ai-tools-for-lead-generation-miami` |
-| 20 | 9 Best AI Tools for B2B Marketing Teams in 2027 | `ai-tools-for-b2b-marketing-teams` | list | todo | `ai-tools-for-private-equity` |
+| 17 | Top 11 AI Tools for Cleaning Up Your Social Media Content Library | `ai-tools-social-content-library-cleanup` | list | todo | `ai-tools-crm-data-cleaning-enrichment` |
+| 18 | 12 Best AI Tools for Finance Content Creators in 2027 | `ai-tools-for-finance-creators` | list | todo | `ai-tools-for-investment` |
+| 19 | AI Tools for Social Media Marketing in Miami: 11 Picks for Local Brands | `ai-social-media-tools-miami` | list | todo | `ai-tools-for-lead-generation-miami` |
+| 20 | 12 Best AI Tools for B2B Marketing Teams in 2027 | `ai-tools-for-b2b-marketing-teams` | list | todo | `ai-tools-for-private-equity` |
 
 ### Batch 3: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 21 | 10 Best AI Tools for Content Creators (2027) | `ai-tools-for-content-creators` | list | todo | `ai-tools-for-sales-reps` |
-| 22 | 10 Best AI Video Tools for Startups in 2027 | `ai-video-tools-for-startups` | list | todo | `ai-tools-for-startups` |
+| 21 | 11 Best AI Tools for Content Creators (2027) | `ai-tools-for-content-creators` | list | todo | `ai-tools-for-sales-reps` |
+| 22 | 12 Best AI Video Tools for Startups in 2027 | `ai-video-tools-for-startups` | list | todo | `ai-tools-for-startups` |
 | 23 | Top Healthcare Brands on Social Media: Comprehensive Guide | `healthcare-brands-on-social-media` | list | todo | `angel-investors-in-digital-health-the-full-list` |
-| 24 | 7 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | todo | `attio-integrations` |
-| 25 | 10 Best B2B LinkedIn Content Tools (2027 List) | `b2b-linkedin-content-tools` | list | todo | `b2b-linkedin-tool` |
-| 26 | Top 7 Best Client Management Tools for Social Media Agencies in 2027 | `client-management-tools-social-media-agencies` | list | todo | `best-account-management-software` |
-| 27 | 10 Best AI Agents for Content Creation in 2027 | `ai-agents-for-content-creation` | list | todo | `best-ai-agents-for-sales` |
+| 24 | 12 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | todo | `attio-integrations` |
+| 25 | 11 Best B2B LinkedIn Content Tools (2027 List) | `b2b-linkedin-content-tools` | list | todo | `b2b-linkedin-tool` |
+| 26 | Top 12 Best Client Management Tools for Social Media Agencies in 2027 | `client-management-tools-social-media-agencies` | list | todo | `best-account-management-software` |
+| 27 | 11 Best AI Agents for Content Creation in 2027 | `ai-agents-for-content-creation` | list | todo | `best-ai-agents-for-sales` |
 | 28 | 12 Best AI Engagement Tools for Social Media in 2027 | `ai-engagement-tools-social-media` | list | todo | `best-ai-outreach-tools` |
-| 29 | 7 Best AI Personal Branding Tools in 2027 | `ai-personal-branding-tools` | list | todo | `best-ai-personal-crm` |
-| 30 | 10 Best AI-Powered Content Assistants in 2027 | `ai-powered-content-assistants` | list | todo | `best-ai-powered-sales-assistants` |
+| 29 | 11 Best AI Personal Branding Tools in 2027 | `ai-personal-branding-tools` | list | todo | `best-ai-personal-crm` |
+| 30 | 12 Best AI-Powered Content Assistants in 2027 | `ai-powered-content-assistants` | list | todo | `best-ai-powered-sales-assistants` |
 
 ### Batch 4: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 31 | Best AI Carousel Makers for Turning Blog Posts Into Slides | `ai-carousel-makers` | list | todo | `best-ai-presentation-tools` |
+| 31 | 11 Best AI Carousel Makers for Turning Blog Posts Into Slides | `ai-carousel-makers` | list | todo | `best-ai-presentation-tools` |
 | 32 | 11 Best AI Marketing Automation Tools 2027 | `ai-marketing-automation-tools` | list | todo | `best-ai-sales-automation-tools` |
 | 33 | 15 Best AI Community Management Tools in 2027 | `ai-community-management-tools` | list | todo | `best-ai-sdr-tools` |
 | 34 | 18 Best AI Design Tools for Small Business in 2027 | `ai-design-tools-small-business` | list | todo | `best-ai-tools-for-small-business` |
-| 35 | 8 Best Digital Asset Management Tools for Social Teams of 2027 | `digital-asset-management-tools-social-teams` | list | todo | `best-asset-management-crm` |
-| 36 | The Best B2B Social Media Management Software for 2027 | `b2b-social-media-management-software` | list | todo | `best-b2b-crm-software` |
-| 37 | 7 Best Video Editing Apps for Android Phones | `video-editing-apps-android` | list | todo | `best-call-recording-software-android-phones` |
+| 35 | 11 Best Digital Asset Management Tools for Social Teams of 2027 | `digital-asset-management-tools-social-teams` | list | todo | `best-asset-management-crm` |
+| 36 | The 12 Best B2B Social Media Management Software for 2027 | `b2b-social-media-management-software` | list | todo | `best-b2b-crm-software` |
+| 37 | 11 Best Video Editing Apps for Android Phones | `video-editing-apps-android` | list | todo | `best-call-recording-software-android-phones` |
 | 38 | 12 Best Instagram DM Automation Tools in 2027 | `instagram-dm-automation-tools` | list | todo | `best-cold-email-outreach-tools` |
-| 39 | The 5 Best Social Media Tools for Accounting Firms | `social-media-tools-accounting-firms` | list | todo | `best-crm-accounting-firms` |
-| 40 | Best Social Media Tool for Advertising Agencies | `social-media-tool-advertising-agencies` | list | todo | `best-crm-ad-agencies` |
+| 39 | The 11 Best Social Media Tools for Accounting Firms | `social-media-tools-accounting-firms` | list | todo | `best-crm-accounting-firms` |
+| 40 | 12 Best Social Media Tools for Advertising Agencies | `social-media-tool-advertising-agencies` | list | todo | `best-crm-ad-agencies` |
 
 ### Batch 5: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 41 | 5 Best Social Media Management Tools for Agencies | `social-media-management-tools-agencies` | list | todo | `best-crm-agency-needs` |
-| 42 | Best Social Media Scheduling App for Android | `social-media-scheduling-app-android` | list | todo | `best-crm-android-users` |
-| 43 | 8 Best Social Media Schedulers for Squarespace Users (2027) | `social-media-schedulers-squarespace-users` | list | todo | `best-crm-apollo-users` |
-| 44 | 5 Best LinkedIn Tools for B2B SaaS in 2027 | `linkedin-tools-b2b-saas` | list | todo | `best-crm-b2b-saas` |
-| 45 | 6 Best Social Media Tools for B2B Marketing (2027) | `social-media-tools-b2b-marketing` | list | todo | `best-crm-b2b-sales` |
-| 46 | Best Social Media Tool for B2B Startups in 2027 | `social-media-tool-b2b-startups` | list | todo | `best-crm-b2b-startups` |
-| 47 | The 5 Best Social Media Tools for Bookkeepers | `social-media-tools-bookkeepers` | list | todo | `best-crm-bookkeepers` |
-| 48 | 5 Best Social Media Tools for Investors and VCs (2027) | `social-media-tools-investors-vcs` | list | todo | `best-crm-business-angels` |
-| 49 | 8 Best Social Media Schedulers for Lightroom Users (2027) | `social-media-schedulers-lightroom-users` | list | todo | `best-crm-clay-users` |
-| 50 | The 5 Best Tools for LinkedIn Cold Outreach for Your Business | `linkedin-cold-outreach-tools` | list | todo | `best-crm-cold-calling` |
+| 41 | 11 Best Social Media Management Tools for Agencies | `social-media-management-tools-agencies` | list | todo | `best-crm-agency-needs` |
+| 42 | 12 Best Social Media Scheduling Apps for Android | `social-media-scheduling-app-android` | list | todo | `best-crm-android-users` |
+| 43 | 11 Best Social Media Schedulers for Squarespace Users (2027) | `social-media-schedulers-squarespace-users` | list | todo | `best-crm-apollo-users` |
+| 44 | 12 Best LinkedIn Tools for B2B SaaS in 2027 | `linkedin-tools-b2b-saas` | list | todo | `best-crm-b2b-saas` |
+| 45 | 11 Best Social Media Tools for B2B Marketing (2027) | `social-media-tools-b2b-marketing` | list | todo | `best-crm-b2b-sales` |
+| 46 | 12 Best Social Media Tools for B2B Startups in 2027 | `social-media-tool-b2b-startups` | list | todo | `best-crm-b2b-startups` |
+| 47 | The 11 Best Social Media Tools for Bookkeepers | `social-media-tools-bookkeepers` | list | todo | `best-crm-bookkeepers` |
+| 48 | 12 Best Social Media Tools for Investors and VCs (2027) | `social-media-tools-investors-vcs` | list | todo | `best-crm-business-angels` |
+| 49 | 11 Best Social Media Schedulers for Lightroom Users (2027) | `social-media-schedulers-lightroom-users` | list | todo | `best-crm-clay-users` |
+| 50 | The 12 Best Tools for LinkedIn Cold Outreach for Your Business | `linkedin-cold-outreach-tools` | list | todo | `best-crm-cold-calling` |
 
 ### Batch 6: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 51 | Best Social Media Tool for Independent Consultants in 2027 | `social-media-tool-independent-consultants` | list | todo | `best-crm-consultants` |
-| 52 | Best LinkedIn Company Page Tool for Consulting Agencies | `linkedin-page-tool-consulting-agencies` | list | todo | `best-crm-consulting-agencies` |
-| 53 | Best Social Inbox for Managing Followers and DMs in 2027 | `social-inbox-managing-followers-dms` | list | todo | `best-crm-contact-management` |
-| 54 | Best Social Media Tool for Customer Service | `social-media-tool-customer-service` | list | todo | `best-crm-customer-service` |
-| 55 | Best Social Media Tool for Design Agencies | `social-media-tool-design-agencies` | list | todo | `best-crm-design-agencies` |
-| 56 | The 5 Best Tools for Evergreen Social Media Queues | `evergreen-social-media-queue-tools` | list | todo | `best-crm-drip-campaigns` |
-| 57 | Best Social Media Tool for Engineering Firms | `social-media-tool-engineering-firms` | list | todo | `best-crm-engineering-firms` |
-| 58 | Best Social Media Tool for Conferences and Trade Shows | `social-media-tool-conferences-trade-shows` | list | todo | `best-crm-events-management` |
-| 59 | Best LinkedIn Tool for Executive Coaches | `linkedin-tool-executive-coaches` | list | todo | `best-crm-executive-coaches` |
-| 60 | Best LinkedIn Tool for Wealth Advisors | `linkedin-tool-wealth-advisors` | list | todo | `best-crm-financial-advisors-366fc` |
+| 51 | 11 Best Social Media Tools for Independent Consultants in 2027 | `social-media-tool-independent-consultants` | list | todo | `best-crm-consultants` |
+| 52 | 12 Best LinkedIn Company Page Tools for Consulting Agencies | `linkedin-page-tool-consulting-agencies` | list | todo | `best-crm-consulting-agencies` |
+| 53 | 11 Best Social Inboxes for Managing Followers and DMs in 2027 | `social-inbox-managing-followers-dms` | list | todo | `best-crm-contact-management` |
+| 54 | 12 Best Social Media Tools for Customer Service | `social-media-tool-customer-service` | list | todo | `best-crm-customer-service` |
+| 55 | 11 Best Social Media Tools for Design Agencies | `social-media-tool-design-agencies` | list | todo | `best-crm-design-agencies` |
+| 56 | The 12 Best Tools for Evergreen Social Media Queues | `evergreen-social-media-queue-tools` | list | todo | `best-crm-drip-campaigns` |
+| 57 | 11 Best Social Media Tools for Engineering Firms | `social-media-tool-engineering-firms` | list | todo | `best-crm-engineering-firms` |
+| 58 | 12 Best Social Media Tools for Conferences and Trade Shows | `social-media-tool-conferences-trade-shows` | list | todo | `best-crm-events-management` |
+| 59 | 11 Best LinkedIn Tools for Executive Coaches | `linkedin-tool-executive-coaches` | list | todo | `best-crm-executive-coaches` |
+| 60 | 12 Best LinkedIn Tools for Wealth Advisors | `linkedin-tool-wealth-advisors` | list | todo | `best-crm-financial-advisors-366fc` |
 
 ### Batch 7: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 61 | Best Compliant Social Media Scheduler for Financial Advisors | `compliant-social-media-scheduler-financial-advisors` | list | todo | `best-crm-financial-advisors` |
-| 62 | Best Social Media Tool for Financial Planners | `social-media-tool-financial-planners` | list | todo | `best-crm-financial-planners` |
-| 63 | Best Social Media Tool for Fintech | `social-media-tool-fintech` | list | todo | `best-crm-fintech-solutions` |
-| 64 | Best Social Media Tool for Running Organic and Paid Campaigns | `social-media-tool-organic-and-paid-campaigns` | list | todo | `best-crm-for-advertising` |
-| 65 | Best Social Media Tool for Mortgage Brokers | `social-media-tool-mortgage-brokers` | list | todo | `best-crm-for-brokers` |
-| 66 | 8 Best ChatGPT Apps for Social Media in 2027 | `chatgpt-apps-for-social-media` | list | todo | `best-crm-for-chat-gpt` |
-| 67 | Best Social Media Scheduler for Life Coaches | `social-media-scheduler-life-coaches` | list | todo | `best-crm-for-coaches` |
-| 68 | Best Social Media Tool for Creatives | `social-media-tool-creatives` | list | todo | `best-crm-for-creatives` |
-| 69 | Best Social Media Tool for Audience Insights | `social-media-tool-audience-insights` | list | todo | `best-crm-for-data-enrichment` |
-| 70 | 5 Best Social Media Tools for Entrepreneurs | `social-media-tools-entrepreneurs` | list | todo | `best-crm-for-entrepreneurs` |
+| 61 | 11 Best Compliant Social Media Schedulers for Financial Advisors | `compliant-social-media-scheduler-financial-advisors` | list | todo | `best-crm-financial-advisors` |
+| 62 | 12 Best Social Media Tools for Financial Planners | `social-media-tool-financial-planners` | list | todo | `best-crm-financial-planners` |
+| 63 | 11 Best Social Media Tools for Fintech | `social-media-tool-fintech` | list | todo | `best-crm-fintech-solutions` |
+| 64 | 12 Best Social Media Tools for Running Organic and Paid Campaigns | `social-media-tool-organic-and-paid-campaigns` | list | todo | `best-crm-for-advertising` |
+| 65 | 11 Best Social Media Tools for Mortgage Brokers | `social-media-tool-mortgage-brokers` | list | todo | `best-crm-for-brokers` |
+| 66 | 12 Best ChatGPT Apps for Social Media in 2027 | `chatgpt-apps-for-social-media` | list | todo | `best-crm-for-chat-gpt` |
+| 67 | 11 Best Social Media Schedulers for Life Coaches | `social-media-scheduler-life-coaches` | list | todo | `best-crm-for-coaches` |
+| 68 | 12 Best Social Media Tools for Creatives | `social-media-tool-creatives` | list | todo | `best-crm-for-creatives` |
+| 69 | 11 Best Social Media Tools for Audience Insights | `social-media-tool-audience-insights` | list | todo | `best-crm-for-data-enrichment` |
+| 70 | 12 Best Social Media Tools for Entrepreneurs | `social-media-tools-entrepreneurs` | list | todo | `best-crm-for-entrepreneurs` |
 
 ### Batch 8: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 71 | 6 Best LinkedIn Tools for Executive Search Firms in 2027 | `linkedin-tools-executive-search-firms` | list | todo | `best-crm-for-executive-search-firms` |
-| 72 | 4 Best Facebook Page Management Tools in 2027 | `facebook-page-management-tools` | list | todo | `best-crm-for-facebook-leads` |
-| 73 | 8 Best Social Media Tools for Finance Brands (2027 List) | `social-media-tools-finance-brands` | list | todo | `best-crm-for-finance` |
-| 74 | 8 Best Social Media Archiving Tools for Financial Services (2027) | `social-media-archiving-tools-financial-services` | list | todo | `best-crm-for-financial-services` |
-| 75 | 5 Best Social Media Tools for Insurance Agents in 2027 | `social-media-tools-insurance-agents` | list | todo | `best-crm-for-insurers` |
+| 71 | 11 Best LinkedIn Tools for Executive Search Firms in 2027 | `linkedin-tools-executive-search-firms` | list | todo | `best-crm-for-executive-search-firms` |
+| 72 | 12 Best Facebook Page Management Tools in 2027 | `facebook-page-management-tools` | list | todo | `best-crm-for-facebook-leads` |
+| 73 | 11 Best Social Media Tools for Finance Brands (2027 List) | `social-media-tools-finance-brands` | list | todo | `best-crm-for-finance` |
+| 74 | 12 Best Social Media Archiving Tools for Financial Services (2027) | `social-media-archiving-tools-financial-services` | list | todo | `best-crm-for-financial-services` |
+| 75 | 11 Best Social Media Tools for Insurance Agents in 2027 | `social-media-tools-insurance-agents` | list | todo | `best-crm-for-insurers` |
 | 76 | Top 13 Social Media Tools With LinkedIn Page Integration for 2027 | `social-media-tools-linkedin-page-integration` | list | todo | `best-crm-for-linkedin` |
-| 77 | Best Content Planning App for Mac Users | `content-planning-app-mac-users` | list | todo | `best-crm-for-mac-users` |
-| 78 | 7 Best Social Networks for Professional Networking in 2027 | `social-networks-professional-networking` | list | todo | `best-crm-for-networking` |
-| 79 | Best Social Media Scheduler for SharePoint and OneDrive | `social-media-scheduler-sharepoint-onedrive` | list | todo | `best-crm-for-office-365` |
-| 80 | Best Instagram Scheduler for Photographers | `instagram-scheduler-photographers` | list | todo | `best-crm-for-photographers` |
+| 77 | 11 Best Content Planning Apps for Mac Users | `content-planning-app-mac-users` | list | todo | `best-crm-for-mac-users` |
+| 78 | 12 Best Social Networks for Professional Networking in 2027 | `social-networks-professional-networking` | list | todo | `best-crm-for-networking` |
+| 79 | 11 Best Social Media Schedulers for SharePoint and OneDrive | `social-media-scheduler-sharepoint-onedrive` | list | todo | `best-crm-for-office-365` |
+| 80 | 12 Best Instagram Schedulers for Photographers | `instagram-scheduler-photographers` | list | todo | `best-crm-for-photographers` |
 
 ### Batch 9: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 81 | 6 Best LinkedIn Tools for Recruitment Marketing | `linkedin-tools-recruitment-marketing` | list | todo | `best-crm-for-recruitment-on-linkedin` |
-| 82 | The 5 Best Social Media Tools for Recruitment Agencies in 2027 | `social-media-tools-recruitment-agencies` | list | todo | `best-crm-for-recruitment` |
-| 83 | 5 Best Social Media Tools for Local Service Businesses | `social-media-tools-local-service-businesses` | list | todo | `best-crm-for-service-industry` |
-| 84 | Best Social CRM for Tracking Followers and Leads | `social-crm-tracking-followers-leads` | list | todo | `best-crm-for-social-media` |
-| 85 | Best Social Media Tool for Staffing Agencies | `social-media-tool-staffing-agencies` | list | todo | `best-crm-for-staffing-agencies` |
-| 86 | 10 Best Discord Community Management Tools in 2027 | `discord-community-management-tools` | list | todo | `best-crm-for-whatsapp-business` |
-| 87 | Best Social Media Scheduler for Freelance Social Media Managers | `social-media-scheduler-freelance-managers` | list | todo | `best-crm-freelancers` |
-| 88 | 6 Best Social Media Tools for Crowdfunding Campaigns | `social-media-tools-crowdfunding-campaigns` | list | todo | `best-crm-fundraising-investor-relations` |
-| 89 | 8 Best Social Media Schedulers for Google Workspace Users in 2027 | `social-media-schedulers-google-workspace-users` | list | todo | `best-crm-gmail-users` |
-| 90 | Best Social Media Tool for Government Agencies in 2027 | `social-media-tool-government-agencies` | list | todo | `best-crm-gov-contractors` |
+| 81 | 11 Best LinkedIn Tools for Recruitment Marketing | `linkedin-tools-recruitment-marketing` | list | todo | `best-crm-for-recruitment-on-linkedin` |
+| 82 | The 12 Best Social Media Tools for Recruitment Agencies in 2027 | `social-media-tools-recruitment-agencies` | list | todo | `best-crm-for-recruitment` |
+| 83 | 11 Best Social Media Tools for Local Service Businesses | `social-media-tools-local-service-businesses` | list | todo | `best-crm-for-service-industry` |
+| 84 | 12 Best Social CRMs for Tracking Followers and Leads | `social-crm-tracking-followers-leads` | list | todo | `best-crm-for-social-media` |
+| 85 | 11 Best Social Media Tools for Staffing Agencies | `social-media-tool-staffing-agencies` | list | todo | `best-crm-for-staffing-agencies` |
+| 86 | 12 Best Discord Community Management Tools in 2027 | `discord-community-management-tools` | list | todo | `best-crm-for-whatsapp-business` |
+| 87 | 11 Best Social Media Schedulers for Freelance Social Media Managers | `social-media-scheduler-freelance-managers` | list | todo | `best-crm-freelancers` |
+| 88 | 12 Best Social Media Tools for Crowdfunding Campaigns | `social-media-tools-crowdfunding-campaigns` | list | todo | `best-crm-fundraising-investor-relations` |
+| 89 | 11 Best Social Media Schedulers for Google Workspace Users in 2027 | `social-media-schedulers-google-workspace-users` | list | todo | `best-crm-gmail-users` |
+| 90 | 12 Best Social Media Tools for Government Agencies in 2027 | `social-media-tool-government-agencies` | list | todo | `best-crm-gov-contractors` |
 
 ### Batch 10: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 91 | Best Social Media Tool for Graphic Designers | `social-media-tool-graphic-designers` | list | todo | `best-crm-graphic-designers` |
-| 92 | Best Social Media Tool for Hospitals and Health Systems | `social-media-tool-hospitals-health-systems` | list | todo | `best-crm-healthcare-solutions` |
-| 93 | Best Social Media Tool for Asset Managers | `social-media-tool-asset-managers` | list | todo | `best-crm-hedge-funds` |
-| 94 | 5 Best Instagram Tools for Influencers | `instagram-tools-for-influencers` | list | todo | `best-crm-instagram-influencers` |
-| 95 | The 5 Best Mastodon Scheduling Tools | `mastodon-scheduling-tools` | list | todo | `best-crm-integrations-with-whatsapp-features-and-benefits-explained` |
-| 96 | Best LinkedIn Content Tool for Investment Advisors in 2027 | `linkedin-content-tool-investment-advisors` | list | todo | `best-crm-investment-advisors` |
-| 97 | 5 Best Social Media Tools for Investment Banks (2027) | `social-media-tools-investment-banks` | list | todo | `best-crm-investment-banking` |
-| 98 | Top Social Media Tools for Investor Relations Teams in 2027 | `social-media-tools-investor-relations` | list | todo | `best-crm-investor-relations` |
-| 99 | Best Social Media Schedulers for iPad in 2027 | `social-media-schedulers-ipad` | list | todo | `best-crm-ipad-users` |
-| 100 | Top 5 Best Social Media Scheduling Apps for iPhone in 2027 | `social-media-scheduling-apps-iphone` | list | todo | `best-crm-iphone-users` |
+| 91 | 11 Best Social Media Tools for Graphic Designers | `social-media-tool-graphic-designers` | list | todo | `best-crm-graphic-designers` |
+| 92 | 12 Best Social Media Tools for Hospitals and Health Systems | `social-media-tool-hospitals-health-systems` | list | todo | `best-crm-healthcare-solutions` |
+| 93 | 11 Best Social Media Tools for Asset Managers | `social-media-tool-asset-managers` | list | todo | `best-crm-hedge-funds` |
+| 94 | 12 Best Instagram Tools for Influencers | `instagram-tools-for-influencers` | list | todo | `best-crm-instagram-influencers` |
+| 95 | The 11 Best Mastodon Scheduling Tools | `mastodon-scheduling-tools` | list | todo | `best-crm-integrations-with-whatsapp-features-and-benefits-explained` |
+| 96 | 12 Best LinkedIn Content Tools for Investment Advisors in 2027 | `linkedin-content-tool-investment-advisors` | list | todo | `best-crm-investment-advisors` |
+| 97 | 11 Best Social Media Tools for Investment Banks (2027) | `social-media-tools-investment-banks` | list | todo | `best-crm-investment-banking` |
+| 98 | Top 12 Social Media Tools for Investor Relations Teams in 2027 | `social-media-tools-investor-relations` | list | todo | `best-crm-investor-relations` |
+| 99 | 11 Best Social Media Schedulers for iPad in 2027 | `social-media-schedulers-ipad` | list | todo | `best-crm-ipad-users` |
+| 100 | Top 12 Best Social Media Scheduling Apps for iPhone in 2027 | `social-media-scheduling-apps-iphone` | list | todo | `best-crm-iphone-users` |
 
 ### Batch 11: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 101 | Best Social Media Scheduler for Linktree Users | `social-media-scheduler-linktree-users` | list | todo | `best-crm-la-growth` |
-| 102 | Best Social Media Tool for Lead Capture | `social-media-tool-lead-capture` | list | todo | `best-crm-lead-management` |
-| 103 | 7 Best Social Media Schedulers for Kit Users in 2027 | `social-media-schedulers-kit-users` | list | todo | `best-crm-lemlist-users` |
-| 104 | 9 Best LinkedIn Analytics Tools in 2027 | `linkedin-analytics-tools` | list | todo | `best-crm-linkedin-sales-navigator` |
-| 105 | 9 Best LinkedIn Schedulers in 2027 | `linkedin-schedulers` | list | todo | `best-crm-linkedin-users` |
-| 106 | Best Lightweight Social Media Scheduler | `lightweight-social-media-scheduler` | list | todo | `best-crm-lite-options` |
-| 107 | 7 Best Social Media Schedulers for Lovable Users (2027) | `social-media-schedulers-lovable-users` | list | todo | `best-crm-lovable-users` |
-| 108 | Best Low Cost Social Media Scheduler for Small Business | `low-cost-social-media-scheduler-small-business` | list | todo | `best-crm-low-cost` |
-| 109 | 8 Best Social Media Tools for Email Marketers in 2027 | `social-media-tools-email-marketers` | list | todo | `best-crm-mailchimp-users` |
-| 110 | Best Social Media Tool for Membership Organizations | `social-media-tool-membership-organizations` | list | todo | `best-crm-membership-organizations` |
+| 101 | 11 Best Social Media Schedulers for Linktree Users | `social-media-scheduler-linktree-users` | list | todo | `best-crm-la-growth` |
+| 102 | 12 Best Social Media Tools for Lead Capture | `social-media-tool-lead-capture` | list | todo | `best-crm-lead-management` |
+| 103 | 11 Best Social Media Schedulers for Kit Users in 2027 | `social-media-schedulers-kit-users` | list | todo | `best-crm-lemlist-users` |
+| 104 | 12 Best LinkedIn Analytics Tools in 2027 | `linkedin-analytics-tools` | list | todo | `best-crm-linkedin-sales-navigator` |
+| 105 | 11 Best LinkedIn Schedulers in 2027 | `linkedin-schedulers` | list | todo | `best-crm-linkedin-users` |
+| 106 | 12 Best Lightweight Social Media Schedulers | `lightweight-social-media-scheduler` | list | todo | `best-crm-lite-options` |
+| 107 | 11 Best Social Media Schedulers for Lovable Users (2027) | `social-media-schedulers-lovable-users` | list | todo | `best-crm-lovable-users` |
+| 108 | 12 Best Low Cost Social Media Schedulers for Small Business | `low-cost-social-media-scheduler-small-business` | list | todo | `best-crm-low-cost` |
+| 109 | 11 Best Social Media Tools for Email Marketers in 2027 | `social-media-tools-email-marketers` | list | todo | `best-crm-mailchimp-users` |
+| 110 | 12 Best Social Media Tools for Membership Organizations | `social-media-tool-membership-organizations` | list | todo | `best-crm-membership-organizations` |
 
 ### Batch 12: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 111 | Top 5 Social Media Tools for Holding Companies | `social-media-tools-holding-companies` | list | todo | `best-crm-mergers-acquisitions` |
-| 112 | Best Social Media Tool for Midsize Companies | `social-media-tool-midsize-companies` | list | todo | `best-crm-midsize-companies` |
-| 113 | Best LinkedIn Engagement Tool for Networking | `linkedin-engagement-tool-networking` | list | todo | `best-crm-networking-professionals` |
-| 114 | 7 Best Free Social Media Tools for Nonprofits in 2027 | `free-social-media-tools-nonprofits` | list | todo | `best-crm-nonprofits` |
-| 115 | Best Social Media Tool for Outbound Social Selling | `social-media-tool-outbound-social-selling` | list | todo | `best-crm-outbound-sales` |
-| 116 | Best Social Media Tool for Microsoft 365 Users | `social-media-tool-for-microsoft-365-users` | list | todo | `best-crm-outlook-users` |
-| 117 | Best Social Media Tool for Personal Trainers | `social-media-tool-for-personal-trainers` | list | todo | `best-crm-personal-trainers` |
-| 118 | 10 Best Social Media Tools With AI Voiceovers (2027) | `social-media-tools-with-ai-voiceovers` | list | todo | `best-crm-phone-call-recording` |
-| 119 | The 5 Best Social Media Tools for Private Equity Firms in 2027 | `social-media-tools-for-private-equity-firms` | list | todo | `best-crm-private-equity` |
-| 120 | Best Social Media Tool for Professional Services Firms | `social-media-tool-for-professional-services-firms` | list | todo | `best-crm-pro-services` |
+| 111 | Top 11 Social Media Tools for Holding Companies | `social-media-tools-holding-companies` | list | todo | `best-crm-mergers-acquisitions` |
+| 112 | 12 Best Social Media Tools for Midsize Companies | `social-media-tool-midsize-companies` | list | todo | `best-crm-midsize-companies` |
+| 113 | 11 Best LinkedIn Engagement Tools for Networking | `linkedin-engagement-tool-networking` | list | todo | `best-crm-networking-professionals` |
+| 114 | 12 Best Free Social Media Tools for Nonprofits in 2027 | `free-social-media-tools-nonprofits` | list | todo | `best-crm-nonprofits` |
+| 115 | 11 Best Social Media Tools for Outbound Social Selling | `social-media-tool-outbound-social-selling` | list | todo | `best-crm-outbound-sales` |
+| 116 | 12 Best Social Media Tools for Microsoft 365 Users | `social-media-tool-for-microsoft-365-users` | list | todo | `best-crm-outlook-users` |
+| 117 | 11 Best Social Media Tools for Personal Trainers | `social-media-tool-for-personal-trainers` | list | todo | `best-crm-personal-trainers` |
+| 118 | 12 Best Social Media Tools With AI Voiceovers (2027) | `social-media-tools-with-ai-voiceovers` | list | todo | `best-crm-phone-call-recording` |
+| 119 | The 11 Best Social Media Tools for Private Equity Firms in 2027 | `social-media-tools-for-private-equity-firms` | list | todo | `best-crm-private-equity` |
+| 120 | 12 Best Social Media Tools for Professional Services Firms | `social-media-tool-for-professional-services-firms` | list | todo | `best-crm-pro-services` |
 
 ### Batch 13: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 121 | Best Social Media Tool for Audience Growth | `social-media-tool-for-audience-growth` | list | todo | `best-crm-prospecting-tools` |
-| 122 | Best Instagram Scheduler for Real Estate Agents | `instagram-scheduler-for-real-estate-agents` | list | todo | `best-crm-real-estate-8538b` |
-| 123 | 5 Best Social Media Tools for Real Estate Investors (2027) | `social-media-tools-for-real-estate-investors` | list | todo | `best-crm-real-estate` |
-| 124 | The 5 Best LinkedIn Scheduling Tools for Recruiters in 2027 | `linkedin-scheduling-tools-for-recruiters` | list | todo | `best-crm-recruitment-agencies-9d5df` |
-| 125 | Best Social Media Tool for Recruitment Agencies | `social-media-tool-for-recruitment-agencies` | list | todo | `best-crm-recruitment-agencies` |
-| 126 | 8 Best Social Media Tools for Discord Communities (2027) | `social-media-tools-for-discord-communities` | list | todo | `best-crm-ringcentral` |
-| 127 | 8 Best Social Media Tools for Loom Users (2027) | `social-media-tools-for-loom-users` | list | todo | `best-crm-ringover-users` |
-| 128 | Best LinkedIn Tool for SaaS Companies | `linkedin-tool-for-saas-companies` | list | todo | `best-crm-saas-companies` |
-| 129 | 5 Best Social Media Tools for SaaS Product Launches in 2027 | `social-media-tools-for-saas-product-launches` | list | todo | `best-crm-saas-startups` |
-| 130 | Best Social Media Tool for Marketing Automation | `social-media-tool-for-marketing-automation` | list | todo | `best-crm-sales-automation` |
+| 121 | 11 Best Social Media Tools for Audience Growth | `social-media-tool-for-audience-growth` | list | todo | `best-crm-prospecting-tools` |
+| 122 | 12 Best Instagram Schedulers for Real Estate Agents | `instagram-scheduler-for-real-estate-agents` | list | todo | `best-crm-real-estate-8538b` |
+| 123 | 11 Best Social Media Tools for Real Estate Investors (2027) | `social-media-tools-for-real-estate-investors` | list | todo | `best-crm-real-estate` |
+| 124 | The 12 Best LinkedIn Scheduling Tools for Recruiters in 2027 | `linkedin-scheduling-tools-for-recruiters` | list | todo | `best-crm-recruitment-agencies-9d5df` |
+| 125 | 11 Best Social Media Tools for Recruitment Agencies | `social-media-tool-for-recruitment-agencies` | list | todo | `best-crm-recruitment-agencies` |
+| 126 | 12 Best Social Media Tools for Discord Communities (2027) | `social-media-tools-for-discord-communities` | list | todo | `best-crm-ringcentral` |
+| 127 | 11 Best Social Media Tools for Loom Users (2027) | `social-media-tools-for-loom-users` | list | todo | `best-crm-ringover-users` |
+| 128 | 12 Best LinkedIn Tools for SaaS Companies | `linkedin-tool-for-saas-companies` | list | todo | `best-crm-saas-companies` |
+| 129 | 11 Best Social Media Tools for SaaS Product Launches in 2027 | `social-media-tools-for-saas-product-launches` | list | todo | `best-crm-saas-startups` |
+| 130 | 12 Best Social Media Tools for Marketing Automation | `social-media-tool-for-marketing-automation` | list | todo | `best-crm-sales-automation` |
 
 ### Batch 14: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 131 | 6 Best Social Media Tools for Sales Reps in 2027 | `social-media-tools-for-sales-reps` | list | todo | `best-crm-sales-reps` |
-| 132 | 5 Best Employee Advocacy Tools for Sales Teams | `employee-advocacy-tools-for-sales-teams` | list | todo | `best-crm-sales-teams` |
-| 133 | 5 Best Social Media Schedulers for Small Businesses | `social-media-schedulers-for-small-businesses` | list | todo | `best-crm-small-biz` |
-| 134 | Best Social Media Tool for Small Businesses in Australia | `social-media-tool-for-small-businesses-in-australia` | list | todo | `best-crm-small-business-australia` |
-| 135 | The 5 Best Social Media Tools for Consulting Firms in 2027 | `social-media-tools-for-consulting-firms` | list | todo | `best-crm-small-consultants` |
-| 136 | Best Social Media Scheduler for Kit Users in 2027 | `social-media-scheduler-for-kit-users` | list | todo | `best-crm-smartlead-review` |
-| 137 | Best Social CRM for Managing Followers and DMs | `social-crm-for-managing-followers-and-dms` | list | todo | `best-crm-social-media` |
-| 138 | Best Personal Branding Software for Sales Reps | `personal-branding-software-for-sales-reps` | list | todo | `best-crm-software-sales-reps` |
-| 139 | Best AI Social Media Tools for Solopreneurs | `ai-social-media-tools-for-solopreneurs` | list | todo | `best-crm-solo-entrepreneurs` |
-| 140 | Best Free Social Media Tools for Solopreneurs | `free-social-media-tools-for-solopreneurs` | list | todo | `best-crm-solopreneurs` |
+| 131 | 11 Best Social Media Tools for Sales Reps in 2027 | `social-media-tools-for-sales-reps` | list | todo | `best-crm-sales-reps` |
+| 132 | 12 Best Employee Advocacy Tools for Sales Teams | `employee-advocacy-tools-for-sales-teams` | list | todo | `best-crm-sales-teams` |
+| 133 | 11 Best Social Media Schedulers for Small Businesses | `social-media-schedulers-for-small-businesses` | list | todo | `best-crm-small-biz` |
+| 134 | 12 Best Social Media Tools for Small Businesses in Australia | `social-media-tool-for-small-businesses-in-australia` | list | todo | `best-crm-small-business-australia` |
+| 135 | The 11 Best Social Media Tools for Consulting Firms in 2027 | `social-media-tools-for-consulting-firms` | list | todo | `best-crm-small-consultants` |
+| 136 | 12 Best Social Media Schedulers for Kit Users in 2027 | `social-media-scheduler-for-kit-users` | list | todo | `best-crm-smartlead-review` |
+| 137 | 11 Best Social CRMs for Managing Followers and DMs | `social-crm-for-managing-followers-and-dms` | list | todo | `best-crm-social-media` |
+| 138 | 12 Best Personal Branding Software for Sales Reps | `personal-branding-software-for-sales-reps` | list | todo | `best-crm-software-sales-reps` |
+| 139 | 11 Best AI Social Media Tools for Solopreneurs | `ai-social-media-tools-for-solopreneurs` | list | todo | `best-crm-solo-entrepreneurs` |
+| 140 | 12 Best Free Social Media Tools for Solopreneurs | `free-social-media-tools-for-solopreneurs` | list | todo | `best-crm-solopreneurs` |
 
 ### Batch 15: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 141 | 5 Best Social Media Schedulers for Squarespace in 2027 | `social-media-schedulers-for-squarespace-users` | list | todo | `best-crm-squarespace-users` |
-| 142 | Best Job Post Scheduler for Small Staffing Agencies | `job-post-scheduler-for-staffing-agencies` | list | todo | `best-crm-staffing-agencies` |
-| 143 | Best Social Media Tools for Startup Studios | `social-media-tools-for-startup-studios` | list | todo | `best-crm-startup-studios` |
-| 144 | Best Instagram and TikTok Tools for Travel Agencies | `instagram-and-tiktok-tools-for-travel-agencies` | list | todo | `best-crm-travel-agencies` |
-| 145 | Best X (Twitter) Scheduler for Influencers | `x-twitter-scheduler-for-influencers` | list | todo | `best-crm-twitter-influencers` |
-| 146 | 6 Best Social Media Tools for Small Businesses in the UK | `social-media-tools-for-small-businesses-uk` | list | todo | `best-crm-uk-business` |
-| 147 | 5 Best Social Media Tools for Video Production Companies | `social-media-tools-for-video-production-companies` | list | todo | `best-crm-video-production` |
-| 148 | 10 Best Social Media Tools for Videographers: 2027 Full Comparison | `social-media-tools-for-videographers` | list | todo | `best-crm-videographers` |
-| 149 | Best Social Media Tool for Web Designers | `social-media-tool-for-web-designers` | list | todo | `best-crm-web-designers` |
-| 150 | 7 Best Social Media Tools for Ghost Users (2027) | `social-media-tools-for-ghost-users` | list | todo | `best-crm-webflow-users` |
+| 141 | 11 Best Social Media Schedulers for Squarespace in 2027 | `social-media-schedulers-for-squarespace-users` | list | todo | `best-crm-squarespace-users` |
+| 142 | 12 Best Job Post Schedulers for Small Staffing Agencies | `job-post-scheduler-for-staffing-agencies` | list | todo | `best-crm-staffing-agencies` |
+| 143 | 11 Best Social Media Tools for Startup Studios | `social-media-tools-for-startup-studios` | list | todo | `best-crm-startup-studios` |
+| 144 | 12 Best Instagram and TikTok Tools for Travel Agencies | `instagram-and-tiktok-tools-for-travel-agencies` | list | todo | `best-crm-travel-agencies` |
+| 145 | 11 Best X (Twitter) Schedulers for Influencers | `x-twitter-scheduler-for-influencers` | list | todo | `best-crm-twitter-influencers` |
+| 146 | 12 Best Social Media Tools for Small Businesses in the UK | `social-media-tools-for-small-businesses-uk` | list | todo | `best-crm-uk-business` |
+| 147 | 11 Best Social Media Tools for Video Production Companies | `social-media-tools-for-video-production-companies` | list | todo | `best-crm-video-production` |
+| 148 | 12 Best Social Media Tools for Videographers: 2027 Full Comparison | `social-media-tools-for-videographers` | list | todo | `best-crm-videographers` |
+| 149 | 11 Best Social Media Tools for Web Designers | `social-media-tool-for-web-designers` | list | todo | `best-crm-web-designers` |
+| 150 | 12 Best Social Media Tools for Ghost Users (2027) | `social-media-tools-for-ghost-users` | list | todo | `best-crm-webflow-users` |
 
 ### Batch 16: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 151 | 5 Best Social Media Apps for Posting From Events in 2027 | `social-media-apps-for-posting-from-events` | list | todo | `best-crm-with-mobile-app-for-field-sales` |
-| 152 | Best Social Media Tool for Accountants | `social-media-tool-for-accountants` | list | todo | `best-crm-xero-users` |
-| 153 | 7 Best Social Media Tools for Zoom Users (2027) | `social-media-tools-for-zoom-users` | list | todo | `best-crms-aircall-users` |
-| 154 | 8 Best Social Media Tools for Basecamp Users (2027) | `social-media-tools-for-basecamp-users` | list | todo | `best-crms-asana-users` |
-| 155 | 7 Best Social Media Tools for Medium Writers (2027) | `social-media-tools-for-medium-writers` | list | todo | `best-crms-beehiiv-users` |
-| 156 | 7 Best Social Media Tools for Eventbrite in 2027 | `social-media-tools-for-eventbrite-users` | list | todo | `best-crms-cal-com` |
-| 157 | 8 Best Social Media Tools for Calendly Users (2027) | `social-media-tools-for-calendly-users` | list | todo | `best-crms-calendly` |
-| 158 | 8 Best Social Media Tools for Frame.io Users (2027) | `social-media-tools-for-frame-io-users` | list | todo | `best-crms-docusign` |
-| 159 | 7 Best Social Media Tools for Riverside Users (2027) | `social-media-tools-for-riverside-users` | list | todo | `best-crms-fathom` |
-| 160 | 7 Best Social Media Tools for Podcasters in 2027 | `social-media-tools-for-podcasters` | list | todo | `best-crms-fireflies-ai` |
+| 151 | 11 Best Social Media Apps for Posting From Events in 2027 | `social-media-apps-for-posting-from-events` | list | todo | `best-crm-with-mobile-app-for-field-sales` |
+| 152 | 12 Best Social Media Tools for Accountants | `social-media-tool-for-accountants` | list | todo | `best-crm-xero-users` |
+| 153 | 11 Best Social Media Tools for Zoom Users (2027) | `social-media-tools-for-zoom-users` | list | todo | `best-crms-aircall-users` |
+| 154 | 12 Best Social Media Tools for Basecamp Users (2027) | `social-media-tools-for-basecamp-users` | list | todo | `best-crms-asana-users` |
+| 155 | 11 Best Social Media Tools for Medium Writers (2027) | `social-media-tools-for-medium-writers` | list | todo | `best-crms-beehiiv-users` |
+| 156 | 12 Best Social Media Tools for Eventbrite in 2027 | `social-media-tools-for-eventbrite-users` | list | todo | `best-crms-cal-com` |
+| 157 | 11 Best Social Media Tools for Calendly Users (2027) | `social-media-tools-for-calendly-users` | list | todo | `best-crms-calendly` |
+| 158 | 12 Best Social Media Tools for Frame.io Users (2027) | `social-media-tools-for-frame-io-users` | list | todo | `best-crms-docusign` |
+| 159 | 11 Best Social Media Tools for Riverside Users (2027) | `social-media-tools-for-riverside-users` | list | todo | `best-crms-fathom` |
+| 160 | 12 Best Social Media Tools for Podcasters in 2027 | `social-media-tools-for-podcasters` | list | todo | `best-crms-fireflies-ai` |
 
 ### Batch 17: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 161 | 8 Best Social Media Tools for ActiveCampaign Users (2027) | `social-media-tools-for-activecampaign-users` | list | todo | `best-crms-for-activecampaign` |
-| 162 | 10 Best Social Media APIs for AI Agents | `social-media-apis-for-ai-agents` | list | todo | `best-crms-for-ai-agents` |
-| 163 | 7 Best Social Media Tools for Coda Users (2027) | `social-media-tools-for-coda-users` | list | todo | `best-crms-for-airtable-users` |
-| 164 | 7 Best Social Media Tools for Brevo Users in 2027 | `social-media-tools-for-brevo-users` | list | todo | `best-crms-for-brevo` |
-| 165 | 7 Best Social Media Tools for Google Analytics Users (2027) | `social-media-tools-for-google-analytics-users` | list | todo | `best-crms-for-google-calendar` |
-| 166 | Top 7 Social Media Tools for Google Workspace | `social-media-tools-for-google-workspace` | list | todo | `best-crms-for-google-workspace` |
-| 167 | 8 Best Social Media Tools for LinkedIn Engagement in 2027 | `social-media-tools-for-linkedin-engagement` | list | todo | `best-crms-for-linkedin-outreach` |
-| 168 | 8 Best Social Media Tools for Wrike Users (2027) | `social-media-tools-for-wrike-users` | list | todo | `best-crms-for-monday-users` |
-| 169 | 10 Best Social Media Tools for Pre-Seed Startups (2027) | `social-media-tools-for-pre-seed-startups` | list | todo | `best-crms-for-pre-seed-startups` |
+| 161 | 11 Best Social Media Tools for ActiveCampaign Users (2027) | `social-media-tools-for-activecampaign-users` | list | todo | `best-crms-for-activecampaign` |
+| 162 | 12 Best Social Media APIs for AI Agents | `social-media-apis-for-ai-agents` | list | todo | `best-crms-for-ai-agents` |
+| 163 | 11 Best Social Media Tools for Coda Users (2027) | `social-media-tools-for-coda-users` | list | todo | `best-crms-for-airtable-users` |
+| 164 | 12 Best Social Media Tools for Brevo Users in 2027 | `social-media-tools-for-brevo-users` | list | todo | `best-crms-for-brevo` |
+| 165 | 11 Best Social Media Tools for Google Analytics Users (2027) | `social-media-tools-for-google-analytics-users` | list | todo | `best-crms-for-google-calendar` |
+| 166 | Top 12 Social Media Tools for Google Workspace | `social-media-tools-for-google-workspace` | list | todo | `best-crms-for-google-workspace` |
+| 167 | 11 Best Social Media Tools for LinkedIn Engagement in 2027 | `social-media-tools-for-linkedin-engagement` | list | todo | `best-crms-for-linkedin-outreach` |
+| 168 | 12 Best Social Media Tools for Wrike Users (2027) | `social-media-tools-for-wrike-users` | list | todo | `best-crms-for-monday-users` |
+| 169 | 11 Best Social Media Tools for Pre-Seed Startups (2027) | `social-media-tools-for-pre-seed-startups` | list | todo | `best-crms-for-pre-seed-startups` |
 | 170 | 11 Best Social Media Tools for Seed-Stage Startups in 2027 | `social-media-tools-for-seed-stage-startups` | list | todo | `best-crms-for-seed-startups` |
 
 ### Batch 18: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 171 | 8 Best Social Media Tools for WooCommerce Stores (2027) | `social-media-tools-for-woocommerce-stores` | list | todo | `best-crms-for-shopify` |
-| 172 | 7 Best Social Media Tools for Etsy Sellers (2027) | `social-media-tools-for-etsy-sellers` | list | todo | `best-crms-for-wix-users` |
-| 173 | 8 Best Social Media Tools for Kajabi Creators (2027 Edition) | `social-media-tools-for-kajabi-creators` | list | todo | `best-crms-framer` |
-| 174 | 7 Best Social Media Tools for Obsidian Users (2027) | `social-media-tools-for-obsidian-users` | list | todo | `best-crms-ganola-ai` |
-| 175 | 7 Best Social Media Tools for Opus Clip Users (2027) | `social-media-tools-for-opus-clip-users` | list | todo | `best-crms-grain-users` |
-| 176 | 8 Best Social Media Tools for LinkedIn Creators (2027) | `social-media-tools-for-linkedin-creators` | list | todo | `best-crms-heyreach` |
-| 177 | Best Social Media Tools for Gumroad Sellers (2027) | `social-media-tools-for-gumroad-sellers` | list | todo | `best-crms-instantly-ai-users` |
-| 178 | 7 Best Social Media Tools for Semrush Users (2027) | `social-media-tools-for-semrush-users` | list | todo | `best-crms-lusha` |
-| 179 | 7 Best Social Media Tools for Gmail Users in 2027 | `social-media-tools-for-gmail-users` | list | todo | `best-crms-mixmax` |
-| 180 | 7 Best Social Media Tools for Miro Users (2027) | `social-media-tools-for-miro-users` | list | todo | `best-crms-pandadoc` |
+| 171 | 11 Best Social Media Tools for WooCommerce Stores (2027) | `social-media-tools-for-woocommerce-stores` | list | todo | `best-crms-for-shopify` |
+| 172 | 12 Best Social Media Tools for Etsy Sellers (2027) | `social-media-tools-for-etsy-sellers` | list | todo | `best-crms-for-wix-users` |
+| 173 | 11 Best Social Media Tools for Kajabi Creators (2027 Edition) | `social-media-tools-for-kajabi-creators` | list | todo | `best-crms-framer` |
+| 174 | 12 Best Social Media Tools for Obsidian Users (2027) | `social-media-tools-for-obsidian-users` | list | todo | `best-crms-ganola-ai` |
+| 175 | 11 Best Social Media Tools for Opus Clip Users (2027) | `social-media-tools-for-opus-clip-users` | list | todo | `best-crms-grain-users` |
+| 176 | 12 Best Social Media Tools for LinkedIn Creators (2027) | `social-media-tools-for-linkedin-creators` | list | todo | `best-crms-heyreach` |
+| 177 | 11 Best Social Media Tools for Gumroad Sellers (2027) | `social-media-tools-for-gumroad-sellers` | list | todo | `best-crms-instantly-ai-users` |
+| 178 | 12 Best Social Media Tools for Semrush Users (2027) | `social-media-tools-for-semrush-users` | list | todo | `best-crms-lusha` |
+| 179 | 11 Best Social Media Tools for Gmail Users in 2027 | `social-media-tools-for-gmail-users` | list | todo | `best-crms-mixmax` |
+| 180 | 12 Best Social Media Tools for Miro Users (2027) | `social-media-tools-for-miro-users` | list | todo | `best-crms-pandadoc` |
 
 ### Batch 19: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 181 | 7 Best Social Media Tools for Telegram Channels in 2027 | `social-media-tools-for-telegram-channels` | list | todo | `best-crms-quo` |
-| 182 | 7 Best Social Media Tools for Indie Hackers (2027 Edition) | `social-media-tools-for-indie-hackers` | list | todo | `best-crms-replit` |
-| 183 | 7 Best Social Media Tools for Perplexity Users in 2027 | `social-media-tools-for-perplexity-users` | list | todo | `best-crms-salesforge` |
+| 181 | 11 Best Social Media Tools for Telegram Channels in 2027 | `social-media-tools-for-telegram-channels` | list | todo | `best-crms-quo` |
+| 182 | 12 Best Social Media Tools for Indie Hackers (2027 Edition) | `social-media-tools-for-indie-hackers` | list | todo | `best-crms-replit` |
+| 183 | 11 Best Social Media Tools for Perplexity Users in 2027 | `social-media-tools-for-perplexity-users` | list | todo | `best-crms-salesforge` |
 | 184 | 18 Best Free and Cheap Social Media Software for Startups in 2027 | `cheap-social-media-software-for-startups` | list | todo | `best-crms-software-for-startups` |
-| 185 | 7 Best Social Media Tools for Typeform in 2027 | `social-media-tools-for-typeform-users` | list | todo | `best-crms-tally` |
-| 186 | 5 Best Social Media Tools That Sync LinkedIn Comments and DMs (2027) | `social-media-tools-that-sync-linkedin-comments-and-dms` | list | todo | `best-crms-that-sync-linkedin-conversations` |
-| 187 | 8 Best Social Media Tools for Veed Users (2027) | `social-media-tools-for-veed-users` | list | todo | `best-crms-tldv` |
-| 188 | 10 Best Social Media Tools With Video Editing in 2027 | `social-media-tools-with-video-editing` | list | todo | `best-crms-with-call-recording` |
-| 189 | 9 Best Social Media Tools for Zendesk Users (2027) | `social-media-tools-for-zendesk-users` | list | todo | `best-crms-zendesk-users` |
-| 190 | 7 Best Social Media Tools for Google Business Profile (2027) | `social-media-tools-for-google-business-profile` | list | todo | `best-crms-zoominfo` |
+| 185 | 11 Best Social Media Tools for Typeform in 2027 | `social-media-tools-for-typeform-users` | list | todo | `best-crms-tally` |
+| 186 | 12 Best Social Media Tools That Sync LinkedIn Comments and DMs (2027) | `social-media-tools-that-sync-linkedin-comments-and-dms` | list | todo | `best-crms-that-sync-linkedin-conversations` |
+| 187 | 11 Best Social Media Tools for Veed Users (2027) | `social-media-tools-for-veed-users` | list | todo | `best-crms-tldv` |
+| 188 | 12 Best Social Media Tools With Video Editing in 2027 | `social-media-tools-with-video-editing` | list | todo | `best-crms-with-call-recording` |
+| 189 | 11 Best Social Media Tools for Zendesk Users (2027) | `social-media-tools-for-zendesk-users` | list | todo | `best-crms-zendesk-users` |
+| 190 | 12 Best Social Media Tools for Google Business Profile (2027) | `social-media-tools-for-google-business-profile` | list | todo | `best-crms-zoominfo` |
 
 ### Batch 20: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 191 | The 8 Best Social Media Competitor Analysis Tools of 2027 | `social-media-competitor-analysis-tools` | list | todo | `best-data-enrichment-tools` |
-| 192 | 7 Best Social Media Data Export Tools in 2027 | `social-media-data-export-tools` | list | todo | `best-data-extractors` |
-| 193 | Best Social Media Tool for Field Marketing Teams | `social-media-tool-for-field-marketing-teams` | list | todo | `best-field-sales-crm` |
-| 194 | 5 Best Free AI Social Media Tools in 2027 | `free-ai-social-media-tools` | list | todo | `best-free-ai-crm` |
-| 195 | 10 Best Free AI Tools for Social Media Content | `free-ai-tools-for-social-media-content` | list | todo | `best-free-ai-tools-for-lead-generation` |
-| 196 | 5 Best Free Social Media Schedulers in 2027 | `free-social-media-schedulers` | list | todo | `best-free-crm-options` |
-| 197 | Best Free Social Media Tool for Startups in 2027 | `free-social-media-tool-for-startups` | list | todo | `best-free-crm-startups` |
-| 198 | Top 9 Best Social Media Marketing Agencies in 2027 | `social-media-marketing-agencies` | list | todo | `best-lead-generation-agencies` |
+| 191 | The 11 Best Social Media Competitor Analysis Tools of 2027 | `social-media-competitor-analysis-tools` | list | todo | `best-data-enrichment-tools` |
+| 192 | 12 Best Social Media Data Export Tools in 2027 | `social-media-data-export-tools` | list | todo | `best-data-extractors` |
+| 193 | 11 Best Social Media Tools for Field Marketing Teams | `social-media-tool-for-field-marketing-teams` | list | todo | `best-field-sales-crm` |
+| 194 | 12 Best Free AI Social Media Tools in 2027 | `free-ai-social-media-tools` | list | todo | `best-free-ai-crm` |
+| 195 | 11 Best Free AI Tools for Social Media Content | `free-ai-tools-for-social-media-content` | list | todo | `best-free-ai-tools-for-lead-generation` |
+| 196 | 12 Best Free Social Media Schedulers in 2027 | `free-social-media-schedulers` | list | todo | `best-free-crm-options` |
+| 197 | 11 Best Free Social Media Tools for Startups in 2027 | `free-social-media-tool-for-startups` | list | todo | `best-free-crm-startups` |
+| 198 | Top 12 Best Social Media Marketing Agencies in 2027 | `social-media-marketing-agencies` | list | todo | `best-lead-generation-agencies` |
 | 199 | 12 Best LinkedIn Automation Tools in 2027 | `linkedin-automation-tools` | list | todo | `best-linkedin-automation-tools` |
-| 200 | The 5 Best LinkedIn Scheduling Tools in 2027 | `linkedin-scheduling-tools` | list | todo | `best-linkedin-crm` |
+| 200 | The 12 Best LinkedIn Scheduling Tools in 2027 | `linkedin-scheduling-tools` | list | todo | `best-linkedin-crm` |
 
 ### Batch 21: Best Tools Listicles
 
@@ -339,114 +338,114 @@ Every list in this batch recommends more than 10 tools (11 or more).
 |---|---|---|---|---|---|
 | 201 | 11 Best LinkedIn Carousel Makers (2027) | `linkedin-carousel-makers` | list | todo | `best-linkedin-email-extractors` |
 | 202 | 20 Best LinkedIn Tools for Personal Branding | `linkedin-tools-for-personal-branding` | list | todo | `best-linkedin-lead-generation-tools` |
-| 203 | 8 Best LinkedIn Company Page Tools (2027) | `linkedin-company-page-tools` | list | todo | `best-linkedin-outreach-tool` |
+| 203 | 11 Best LinkedIn Company Page Tools (2027) | `linkedin-company-page-tools` | list | todo | `best-linkedin-outreach-tool` |
 | 204 | 12 Best LinkedIn Ghostwriting Tools of 2027 | `linkedin-ghostwriting-tools` | list | todo | `best-linkedin-prospecting-tool` |
-| 205 | 10 Best Social Media Template Tools (2027 Review) | `social-media-template-tools` | list | todo | `best-mail-merge-software` |
-| 206 | Best MCP Servers for Content Creators and Designers (2027) | `mcp-servers-for-content-creators-and-designers` | list | todo | `best-mcp-servers-for-business-sales-marketing` |
-| 207 | 10 Best MCP Servers for ChatGPT in 2027 | `mcp-servers-for-chatgpt` | list | todo | `best-mcp-servers-for-claude-code` |
+| 205 | 11 Best Social Media Template Tools (2027 Review) | `social-media-template-tools` | list | todo | `best-mail-merge-software` |
+| 206 | 12 Best MCP Servers for Content Creators and Designers (2027) | `mcp-servers-for-content-creators-and-designers` | list | todo | `best-mcp-servers-for-business-sales-marketing` |
+| 207 | 11 Best MCP Servers for ChatGPT in 2027 | `mcp-servers-for-chatgpt` | list | todo | `best-mcp-servers-for-claude-code` |
 | 208 | 12 Best MCP Servers for Claude Desktop (2027) | `mcp-servers-for-claude-desktop` | list | todo | `best-mcp-servers` |
-| 209 | 7 Best Influencer Management Software Tools | `influencer-management-software` | list | todo | `best-opportunity-management-software` |
-| 210 | 7 Best Screen Recording Software for Social Video in 2027 | `screen-recording-software-for-social-video` | list | todo | `best-phone-call-recording-software` |
+| 209 | 11 Best Influencer Management Software Tools | `influencer-management-software` | list | todo | `best-opportunity-management-software` |
+| 210 | 12 Best Screen Recording Software for Social Video in 2027 | `screen-recording-software-for-social-video` | list | todo | `best-phone-call-recording-software` |
 
 ### Batch 22: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 211 | 8 Best Video Captioning Software Tools in 2027 | `video-captioning-software` | list | todo | `best-phone-call-transcription-software` |
-| 212 | 10 Best Content Pipeline Management Software (2027) | `content-pipeline-management-software` | list | todo | `best-pipeline-management-software` |
-| 213 | 9 Best Digital Asset Management Software for Social Teams (2027) | `digital-asset-management-software-for-social-teams` | list | todo | `best-private-equity-management-software` |
-| 214 | Best Creator Relationship Management Software | `creator-relationship-management-software` | list | todo | `best-prm-software-review` |
-| 215 | 7 Best Ambassador Program Software of 2027 | `ambassador-program-software` | list | todo | `best-prm-software` |
+| 211 | 11 Best Video Captioning Software Tools in 2027 | `video-captioning-software` | list | todo | `best-phone-call-transcription-software` |
+| 212 | 12 Best Content Pipeline Management Software (2027) | `content-pipeline-management-software` | list | todo | `best-pipeline-management-software` |
+| 213 | 11 Best Digital Asset Management Software for Social Teams (2027) | `digital-asset-management-software-for-social-teams` | list | todo | `best-private-equity-management-software` |
+| 214 | 12 Best Creator Relationship Management Software | `creator-relationship-management-software` | list | todo | `best-prm-software-review` |
+| 215 | 11 Best Ambassador Program Software of 2027 | `ambassador-program-software` | list | todo | `best-prm-software` |
 | 216 | 19 Best Design Tools for Social Media Agencies in 2027 | `design-tools-for-social-media-agencies` | list | todo | `best-productivity-tools-agencies` |
 | 217 | 12 Best Short-Form Video Analytics Tools (2027) | `short-form-video-analytics-tools` | list | todo | `best-sales-call-recording-and-analysis-tools` |
-| 218 | 9 Best LinkedIn Tools for Startup Founders in 2027 | `linkedin-tools-for-startup-founders` | list | todo | `best-sales-crm-for-startups` |
-| 219 | 10 Best Social Media Engagement Tools for Small Business (2027) | `social-media-engagement-tools-for-small-business` | list | todo | `best-sales-engagement-tools-for-small-business` |
-| 220 | Best Comment Management Software: 10 Top Tools (2027) | `comment-management-software` | list | todo | `best-sales-follow-up-software` |
+| 218 | 12 Best LinkedIn Tools for Startup Founders in 2027 | `linkedin-tools-for-startup-founders` | list | todo | `best-sales-crm-for-startups` |
+| 219 | 11 Best Social Media Engagement Tools for Small Business (2027) | `social-media-engagement-tools-for-small-business` | list | todo | `best-sales-engagement-tools-for-small-business` |
+| 220 | Best Comment Management Software: 12 Top Tools (2027) | `comment-management-software` | list | todo | `best-sales-follow-up-software` |
 
 ### Batch 23: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 221 | Best Social Media Management Tools in 2027: 10 Platforms Compared | `social-media-management-tools` | list | todo | `best-social-media-management-tools` |
-| 222 | Best Social Media Software for B2B Marketing in 2027 | `social-media-software-for-b2b-marketing` | list | todo | `best-software-for-social-selling` |
-| 223 | Best X (Twitter) Growth Tools for 2027 | `x-twitter-growth-tools` | list | todo | `best-twitter-lead-generation-tools` |
-| 224 | 6 Best Social Media Tools for Venture Capital Firms (2027 Reviews) | `social-media-tools-for-venture-capital-firms` | list | todo | `best-venture-capital-crm` |
-| 225 | 7 Best Instagram DM Management Tools of 2027 | `instagram-dm-management-tools` | list | todo | `best-whatsapp-crm` |
-| 226 | 4 Best Instagram Chrome Extensions and Integrations in 2027 | `instagram-chrome-extensions-and-integrations` | list | todo | `best-whatsapp-extension-for-seamless-communication` |
+| 221 | Best Social Media Management Tools in 2027: 11 Platforms Compared | `social-media-management-tools` | list | todo | `best-social-media-management-tools` |
+| 222 | 12 Best Social Media Software for B2B Marketing in 2027 | `social-media-software-for-b2b-marketing` | list | todo | `best-software-for-social-selling` |
+| 223 | 11 Best X (Twitter) Growth Tools for 2027 | `x-twitter-growth-tools` | list | todo | `best-twitter-lead-generation-tools` |
+| 224 | 12 Best Social Media Tools for Venture Capital Firms (2027 Reviews) | `social-media-tools-for-venture-capital-firms` | list | todo | `best-venture-capital-crm` |
+| 225 | 11 Best Instagram DM Management Tools of 2027 | `instagram-dm-management-tools` | list | todo | `best-whatsapp-crm` |
+| 226 | 12 Best Instagram Chrome Extensions and Integrations in 2027 | `instagram-chrome-extensions-and-integrations` | list | todo | `best-whatsapp-extension-for-seamless-communication` |
 | 227 | 11 Best Instagram Marketing Tools in 2027 | `instagram-marketing-tools` | list | todo | `best-whatsapp-marketing-tools` |
-| 228 | 8 Best ChatGPT Social Media Integrations (Guide 2027) | `chatgpt-social-media-integrations` | list | todo | `chatgpt-crm-integrations` |
-| 229 | 6 Collaborative Social Media Tools in 2027 | `collaborative-social-media-tools` | list | todo | `collaborative-crm` |
-| 230 | The 6 Best Community Management Software and Expert Strategies of 2027 | `community-management-software` | list | todo | `contact-management-software` |
+| 228 | 12 Best ChatGPT Social Media Integrations (Guide 2027) | `chatgpt-social-media-integrations` | list | todo | `chatgpt-crm-integrations` |
+| 229 | 11 Collaborative Social Media Tools in 2027 | `collaborative-social-media-tools` | list | todo | `collaborative-crm` |
+| 230 | The 12 Best Community Management Software and Expert Strategies of 2027 | `community-management-software` | list | todo | `contact-management-software` |
 
 ### Batch 24: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 231 | 8 Best Social Media Tools for Audience Insights in 2027 | `social-media-tools-for-audience-insights` | list | todo | `crm-data-enrichment` |
-| 232 | The Best Client Approval Tool for Digital Marketing Agencies | `client-approval-tool-for-digital-marketing-agencies` | list | todo | `crm-digital-marketing-agencies` |
-| 233 | Top 5 Social Media Tools for Product Hunt Launches in 2027 | `social-media-tools-for-product-hunt-launches` | list | todo | `crm-for-dealflow` |
-| 234 | 7 Best Social Media Tools for Klaviyo Users (2027) | `social-media-tools-for-klaviyo-users` | list | todo | `crm-for-klaviyo-users` |
-| 235 | 5 Best Social Media Tools for Multi-Location Businesses in 2027 | `social-media-tools-for-multi-location-businesses` | list | todo | `crm-for-multiple-businesses` |
-| 236 | 10 Best Social Media Schedulers for Microsoft Teams Users (2027) | `social-media-schedulers-for-microsoft-teams-users` | list | todo | `crm-for-outlook-users` |
-| 237 | 5 Best Social Media Tools for Sustainability Brands in 2027 | `social-media-tools-for-sustainability-brands` | list | todo | `crm-for-sustainability-consulting-firms` |
-| 238 | 9 Best Social Media Tools for Bloggers (2027) | `social-media-tools-for-bloggers` | list | todo | `crm-for-wordpress-users` |
-| 239 | Best Social Media Tool for Independent Artists | `social-media-tool-for-independent-artists` | list | todo | `crm-independent-sales-reps` |
-| 240 | 4 Best Social Media Integrations for Your Business (2027) | `social-media-integrations-for-your-business` | list | todo | `crm-integrations` |
+| 231 | 11 Best Social Media Tools for Audience Insights in 2027 | `social-media-tools-for-audience-insights` | list | todo | `crm-data-enrichment` |
+| 232 | The 12 Best Client Approval Tools for Digital Marketing Agencies | `client-approval-tool-for-digital-marketing-agencies` | list | todo | `crm-digital-marketing-agencies` |
+| 233 | Top 11 Social Media Tools for Product Hunt Launches in 2027 | `social-media-tools-for-product-hunt-launches` | list | todo | `crm-for-dealflow` |
+| 234 | 12 Best Social Media Tools for Klaviyo Users (2027) | `social-media-tools-for-klaviyo-users` | list | todo | `crm-for-klaviyo-users` |
+| 235 | 11 Best Social Media Tools for Multi-Location Businesses in 2027 | `social-media-tools-for-multi-location-businesses` | list | todo | `crm-for-multiple-businesses` |
+| 236 | 12 Best Social Media Schedulers for Microsoft Teams Users (2027) | `social-media-schedulers-for-microsoft-teams-users` | list | todo | `crm-for-outlook-users` |
+| 237 | 11 Best Social Media Tools for Sustainability Brands in 2027 | `social-media-tools-for-sustainability-brands` | list | todo | `crm-for-sustainability-consulting-firms` |
+| 238 | 12 Best Social Media Tools for Bloggers (2027) | `social-media-tools-for-bloggers` | list | todo | `crm-for-wordpress-users` |
+| 239 | 11 Best Social Media Tools for Independent Artists | `social-media-tool-for-independent-artists` | list | todo | `crm-independent-sales-reps` |
+| 240 | 12 Best Social Media Integrations for Your Business (2027) | `social-media-integrations-for-your-business` | list | todo | `crm-integrations` |
 
 ### Batch 25: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 241 | Best Social Media and Email Marketing Tools for Small Business | `social-media-and-email-marketing-tools-for-small-business` | list | todo | `crm-marketing-automation-smb` |
-| 242 | Best Social Media Integrations for Claude AI (2027) | `social-media-integrations-for-claude-ai` | list | todo | `crm-software-integrations-for-claude-ai` |
-| 243 | 5 Best Social Media Tools With an AI Reply Assistant in 2027 | `social-media-tools-with-ai-reply-assistant` | list | todo | `crm-with-ai-follow-up-assistant` |
-| 244 | 5 Best Social Media Tools With AI Performance Summaries | `social-media-tools-with-ai-performance-summaries` | list | todo | `crm-with-ai-meeting-recap-and-notes` |
-| 245 | 5 Best Social Media Tools With Scheduled Client Reports in 2027 | `social-media-tools-with-scheduled-client-reports` | list | todo | `crm-with-custom-kpi-dashboards` |
-| 246 | 5 Best Social Media Tools With SSO and Audit Logs in 2027 | `social-media-tools-with-sso-and-audit-logs` | list | todo | `crm-with-eu-data-residency` |
-| 247 | 5 Best Social Media Tools With Team Performance Reporting | `social-media-tools-with-team-performance-reporting` | list | todo | `crm-with-per-rep-performance-reporting` |
-| 248 | 5 Best Social Media Tools With Campaigns and Evergreen Queues in 2027 | `social-media-tools-with-campaigns-and-evergreen-queues` | list | todo | `crm-with-sequences-and-email-campaigns` |
-| 249 | Best LinkedIn Tools for Professional Services Firms | `linkedin-tools-for-professional-services-firms` | list | todo | `crms-professional-services` |
-| 250 | 4 Best LinkedIn Scheduling Chrome Extensions (2027) | `linkedin-scheduling-chrome-extensions` | list | todo | `crms-with-a-linkedin-chrome-extension` |
+| 241 | 11 Best Social Media and Email Marketing Tools for Small Business | `social-media-and-email-marketing-tools-for-small-business` | list | todo | `crm-marketing-automation-smb` |
+| 242 | 12 Best Social Media Integrations for Claude AI (2027) | `social-media-integrations-for-claude-ai` | list | todo | `crm-software-integrations-for-claude-ai` |
+| 243 | 11 Best Social Media Tools With an AI Reply Assistant in 2027 | `social-media-tools-with-ai-reply-assistant` | list | todo | `crm-with-ai-follow-up-assistant` |
+| 244 | 12 Best Social Media Tools With AI Performance Summaries | `social-media-tools-with-ai-performance-summaries` | list | todo | `crm-with-ai-meeting-recap-and-notes` |
+| 245 | 11 Best Social Media Tools With Scheduled Client Reports in 2027 | `social-media-tools-with-scheduled-client-reports` | list | todo | `crm-with-custom-kpi-dashboards` |
+| 246 | 12 Best Social Media Tools With SSO and Audit Logs in 2027 | `social-media-tools-with-sso-and-audit-logs` | list | todo | `crm-with-eu-data-residency` |
+| 247 | 11 Best Social Media Tools With Team Performance Reporting | `social-media-tools-with-team-performance-reporting` | list | todo | `crm-with-per-rep-performance-reporting` |
+| 248 | 12 Best Social Media Tools With Campaigns and Evergreen Queues in 2027 | `social-media-tools-with-campaigns-and-evergreen-queues` | list | todo | `crm-with-sequences-and-email-campaigns` |
+| 249 | 11 Best LinkedIn Tools for Professional Services Firms | `linkedin-tools-for-professional-services-firms` | list | todo | `crms-professional-services` |
+| 250 | 12 Best LinkedIn Scheduling Chrome Extensions (2027) | `linkedin-scheduling-chrome-extensions` | list | todo | `crms-with-a-linkedin-chrome-extension` |
 
 ### Batch 26: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 251 | The 5 Best Campaign Management Software of 2027 | `campaign-management-software` | list | todo | `deal-management-software` |
+| 251 | The 11 Best Campaign Management Software of 2027 | `campaign-management-software` | list | todo | `deal-management-software` |
 | 252 | 12 Examples of AI-Generated Social Campaigns in 2027 | `examples-of-ai-generated-social-campaigns` | list | todo | `examples-of-ai-agents` |
 | 253 | Female Content Creators in France: Profiles and Insights | `female-content-creators-in-france` | list | todo | `female-angel-investors-in-france-profiles-and-insights` |
-| 254 | Essential Social Media Tools for Founder-Led Startups | `social-media-tool-stack-for-founder-led-startups` | list | todo | `founder-led-sales-the-tool-stack` |
-| 255 | 5 Best GDPR-Compliant Link in Bio Tools (2027 Comparison) | `gdpr-compliant-link-in-bio-tools` | list | todo | `gdpr-compliant-crm-hosted-in-europe` |
-| 256 | The 6 Best Generative AI Social Media Tools of 2027 | `generative-ai-social-media-tools` | list | todo | `generative-ai-crm` |
+| 254 | 12 Essential Social Media Tools for Founder-Led Startups | `social-media-tool-stack-for-founder-led-startups` | list | todo | `founder-led-sales-the-tool-stack` |
+| 255 | 11 Best GDPR-Compliant Link in Bio Tools (2027 Comparison) | `gdpr-compliant-link-in-bio-tools` | list | todo | `gdpr-compliant-crm-hosted-in-europe` |
+| 256 | The 12 Best Generative AI Social Media Tools of 2027 | `generative-ai-social-media-tools` | list | todo | `generative-ai-crm` |
 | 257 | 21 Inspiring Social Media Manager Profiles From High-Growth B2B Brands | `social-media-manager-profiles-from-b2b-brands` | list | todo | `get-inspired-by-these-vp-of-sales-profiles-from-21-high-growth-b2b-companies` |
-| 258 | A Brief Guide to the Top Chrome Extensions for Social Media Managers: Hootlet Alternatives | `chrome-extensions-for-social-media-managers` | list | todo | `guide-top-chrome-extension` |
+| 258 | 12 Best Chrome Extensions for Social Media Managers: Hootlet Alternatives | `chrome-extensions-for-social-media-managers` | list | todo | `guide-top-chrome-extension` |
 | 259 | Top 8 Social Media Agency Trends for 2027 | `social-media-agency-trends` | list | todo | `high-ticket-sales-trends-to-watch-out` |
-| 260 | Top 10 Instagram Chrome Extensions (2027) | `instagram-chrome-extensions` | list | todo | `instagram-chrome-extension` |
+| 260 | Top 12 Instagram Chrome Extensions (2027) | `instagram-chrome-extensions` | list | todo | `instagram-chrome-extension` |
 
 ### Batch 27: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 261 | Leveraging Creators to Sell Your Product: 11 Examples Analyzed | `creator-partnerships-examples` | list | todo | `leveraging-partners-to-sell-your-product-11-examples-analyzed` |
-| 262 | 5 Best LinkedIn Management Tools (2027) | `linkedin-management-tools` | list | todo | `linkedin-management-tool` |
-| 263 | 10 Best LinkedIn Automation Tools for Personal Brands (2027) | `linkedin-automation-tools-for-personal-brands` | list | todo | `linkedin-sales-navigator-automation-tools` |
-| 264 | Best MCP Platforms for Social Media Agencies in 2027 | `mcp-platforms-for-social-media-agencies` | list | todo | `mcp-crm` |
-| 265 | 5 Best MCP Servers for Content Creation Agents (2027) | `mcp-servers-for-content-creation-agents` | list | todo | `mcp-for-sales-ai-agents` |
+| 262 | 12 Best LinkedIn Management Tools (2027) | `linkedin-management-tools` | list | todo | `linkedin-management-tool` |
+| 263 | 11 Best LinkedIn Automation Tools for Personal Brands (2027) | `linkedin-automation-tools-for-personal-brands` | list | todo | `linkedin-sales-navigator-automation-tools` |
+| 264 | 12 Best MCP Platforms for Social Media Agencies in 2027 | `mcp-platforms-for-social-media-agencies` | list | todo | `mcp-crm` |
+| 265 | 11 Best MCP Servers for Content Creation Agents (2027) | `mcp-servers-for-content-creation-agents` | list | todo | `mcp-for-sales-ai-agents` |
 | 266 | Meet the Top Real Estate Influencers on Instagram | `real-estate-influencers-on-instagram` | list | todo | `meet-the-top-angel-investors-in-real-estate` |
-| 267 | 9 Best Design MCP Servers for Social Content in 2027 | `design-mcp-servers-for-social-content` | list | todo | `outreach-mcp` |
-| 268 | Top 5 Personal Branding Tools to Grow Your Audience | `personal-branding-tools` | list | todo | `personal-crm` |
+| 267 | 11 Best Design MCP Servers for Social Content in 2027 | `design-mcp-servers-for-social-content` | list | todo | `outreach-mcp` |
+| 268 | Top 12 Personal Branding Tools to Grow Your Audience | `personal-branding-tools` | list | todo | `personal-crm` |
 | 269 | 38 Free Tools Every Social Media Manager Should Use in 2027 | `free-tools-for-social-media-managers` | list | todo | `saas-tools-startup` |
-| 270 | Social Media Stack for Agencies: Tools and Strategy (2027) | `social-media-stack-for-agencies` | list | todo | `sales-stack-for-agencies-tools-and-strategy` |
+| 270 | Social Media Stack for Agencies: 12 Tools and Strategy (2027) | `social-media-stack-for-agencies` | list | todo | `sales-stack-for-agencies-tools-and-strategy` |
 
 ### Batch 28: Best Tools Listicles
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 271 | Top 5 Content Creation Tools for Solopreneurs in 2027 | `content-creation-tools-for-solopreneurs` | list | todo | `sales-stack-for-solopreneurs` |
-| 272 | Social Media Stack for Marketing Teams: Top Tools and Smart Strategy | `social-media-stack-for-marketing-teams` | list | todo | `sales-stack-sales-teams` |
-| 273 | 10 Best Competitor Tracking Tools for Social Media (2027) | `social-media-competitor-tracking-tools` | list | todo | `sales-tracking-software` |
-| 274 | 5 Best Social Media Tools With SSO for SMBs | `social-media-tools-with-sso` | list | todo | `soc-2-compliant-crm-for-smbs` |
-| 275 | Best Influencer Campaign Tracker: Top 10 Tools to Streamline Your Collaborations | `influencer-campaign-trackers` | list | todo | `the-10-best-outreach-tracker` |
+| 271 | Top 11 Content Creation Tools for Solopreneurs in 2027 | `content-creation-tools-for-solopreneurs` | list | todo | `sales-stack-for-solopreneurs` |
+| 272 | Social Media Stack for Marketing Teams: 12 Top Tools and Smart Strategy | `social-media-stack-for-marketing-teams` | list | todo | `sales-stack-sales-teams` |
+| 273 | 11 Best Competitor Tracking Tools for Social Media (2027) | `social-media-competitor-tracking-tools` | list | todo | `sales-tracking-software` |
+| 274 | 12 Best Social Media Tools With SSO for SMBs | `social-media-tools-with-sso` | list | todo | `soc-2-compliant-crm-for-smbs` |
+| 275 | Best Influencer Campaign Tracker: Top 11 Tools to Streamline Your Collaborations | `influencer-campaign-trackers` | list | todo | `the-10-best-outreach-tracker` |
 | 276 | The Best Link in Bio Page Examples | `link-in-bio-page-examples` | list | todo | `the-best-sales-contact-pages` |
 | 277 | Top 27 Marketing Tools for Local Businesses in 2027 | `marketing-tools-for-local-businesses` | list | todo | `the-modern-sales-stack-for-smbs` |
 | 278 | The Most Followed Brands on TikTok | `most-followed-brands-on-tiktok` | list | todo | `the-most-active-angel-investors-in-california` |
@@ -461,56 +460,56 @@ Every list in this batch recommends more than 10 tools (11 or more).
 | 282 | The Top Social Media Agencies in Los Angeles | `social-media-agencies-los-angeles` | list | todo | `the-top-angel-investors-in-los-angeles` |
 | 283 | The Top Social Media Agencies in Singapore: Who to Watch For | `social-media-agencies-singapore` | list | todo | `the-top-angel-investors-in-singapore-who-to-watch-for` |
 | 284 | The Top Social Media Agencies in the Middle East | `social-media-agencies-middle-east` | list | todo | `the-top-angel-investors-in-the-middle-east` |
-| 285 | The Top Chrome Extensions to Streamline Your Content Workflow | `chrome-extensions-for-content-workflow` | list | todo | `the-top-chrome-extensions-to-streamline-your-productivity` |
+| 285 | The 11 Top Chrome Extensions to Streamline Your Content Workflow | `chrome-extensions-for-content-workflow` | list | todo | `the-top-chrome-extensions-to-streamline-your-productivity` |
 | 286 | The Top Social Media Agencies in France: Who to Watch For | `social-media-agencies-france` | list | todo | `the-top-pre-seed-angel-investors-in-france-who-to-watch-for` |
 | 287 | Top 15 Free Social Media Schedulers for Small Businesses in 2027 | `free-social-media-schedulers-for-small-businesses` | list | todo | `the-ultimate-guide-to-crms-for-smbs` |
-| 288 | Top 10 Social Media Management Software (2027 Edition) | `social-media-management-software` | list | todo | `top-10-crm-software` |
-| 289 | Top 6 Community Management Tools You Need to Build Strong Brand Relationships | `community-management-tools` | list | todo | `top-5-crm-relationships` |
-| 290 | Top 5 Social Media Team Management Tools in 2027 | `social-media-team-management-tools` | list | todo | `top-5-sales-management-tools` |
+| 288 | Top 12 Social Media Management Software (2027 Edition) | `social-media-management-software` | list | todo | `top-10-crm-software` |
+| 289 | Top 11 Community Management Tools You Need to Build Strong Brand Relationships | `community-management-tools` | list | todo | `top-5-crm-relationships` |
+| 290 | Top 12 Social Media Team Management Tools in 2027 | `social-media-team-management-tools` | list | todo | `top-5-sales-management-tools` |
 
 ### Batch 30: Best Tools Listicles / Alternatives
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 291 | Top AI Writing Extensions to Boost Your Social Media Output | `ai-writing-extensions-for-social-media` | list | todo | `top-chrome-extensions-to-boost-your-productivity-at-work` |
-| 292 | The Top Social Media Tool for Investor Relations (2027) | `social-media-tool-for-investor-relations` | list | todo | `top-crm-investor` |
-| 293 | Top 7 X Chrome Extensions in 2027 | `x-chrome-extensions` | list | todo | `twitter-chrome-extension` |
-| 294 | Best Video Editing App for Small Business Social Media in 2027 | `video-editing-apps-for-small-business` | list | todo | `voip-phone-system-for-smb` |
-| 295 | What Are the Best Simple Social Media Schedulers in 2027 | `simple-social-media-schedulers` | list | todo | `what-are-best-basic-crm` |
+| 291 | Top 11 AI Writing Extensions to Boost Your Social Media Output | `ai-writing-extensions-for-social-media` | list | todo | `top-chrome-extensions-to-boost-your-productivity-at-work` |
+| 292 | The 12 Top Social Media Tools for Investor Relations (2027) | `social-media-tool-for-investor-relations` | list | todo | `top-crm-investor` |
+| 293 | Top 11 X Chrome Extensions in 2027 | `x-chrome-extensions` | list | todo | `twitter-chrome-extension` |
+| 294 | 12 Best Video Editing Apps for Small Business Social Media in 2027 | `video-editing-apps-for-small-business` | list | todo | `voip-phone-system-for-smb` |
+| 295 | What Are the 11 Best Simple Social Media Schedulers in 2027? | `simple-social-media-schedulers` | list | todo | `what-are-best-basic-crm` |
 | 296 | 11 Best Instagram DM Automation Software in 2027 | `instagram-dm-automation-software` | list | todo | `whatsapp-bulk-message-software` |
-| 297 | Who Makes the Best AI Video Agent for Social? 2027 List | `ai-video-agents-for-social` | list | todo | `who-makes-the-best-crm-ai-agents` |
-| 298 | 8 Project Management Tools for Social Media Teams in 2027 | `project-management-tools-for-social-media-teams` | list | todo | `workflow-management-tools` |
-| 299 | 5 Best Alternatives to Buffer | `buffer-alternatives` | alternatives | todo | `5-best-alternatives-to-hubspot` |
+| 297 | Who Makes the Best AI Video Agent for Social? 11 Picks for 2027 | `ai-video-agents-for-social` | list | todo | `who-makes-the-best-crm-ai-agents` |
+| 298 | 12 Project Management Tools for Social Media Teams in 2027 | `project-management-tools-for-social-media-teams` | list | todo | `workflow-management-tools` |
+| 299 | 11 Best Alternatives to Buffer | `buffer-alternatives` | alternatives | todo | `5-best-alternatives-to-hubspot` |
 | 300 | 12 Best Alternatives to Hootsuite (2027) | `hootsuite-alternatives` | alternatives | todo | `5-best-alternatives-to-salesforce` |
 
 ### Batch 31: Alternatives
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 301 | 5 Best Alternatives to Sprout Social | `sprout-social-alternatives` | alternatives | todo | `5-best-alternatives-to-zoho` |
+| 301 | 11 Best Alternatives to Sprout Social | `sprout-social-alternatives` | alternatives | todo | `5-best-alternatives-to-zoho` |
 | 302 | 13 Best X Alternatives for Creators and Brands in 2027 | `x-alternatives` | alternatives | todo | `8-linkedin-alternatives` |
-| 303 | 8 Best Hootsuite Alternatives for Nonprofits | `hootsuite-alternatives-for-nonprofits` | alternatives | todo | `affinity-alternatives-for-vcs` |
-| 304 | Best Alternatives to Google Sheets as a Content Calendar | `google-sheets-content-calendar-alternatives` | alternatives | todo | `airtable-crm-alternatives` |
-| 305 | 7 Best Alternatives to Opus Clip | `opus-clip-alternatives` | alternatives | todo | `alternatives-day-ai` |
-| 306 | 8 Best Alternatives to Linktree (2027) | `linktree-alternatives` | alternatives | todo | `alternatives-to-capsule-crm` |
-| 307 | 8 Best Alternatives to Canva Content Planner (2027) | `canva-content-planner-alternatives` | alternatives | todo | `alternatives-to-monday-crm` |
-| 308 | 8 Best Alternatives to X Pro (TweetDeck) in 2027 | `x-pro-tweetdeck-alternatives` | alternatives | todo | `alternatives-to-nethunt` |
-| 309 | SocialPilot Alternatives: 7 Best Options (2027) | `socialpilot-alternatives` | alternatives | todo | `attio-alternatives` |
-| 310 | SocialPilot's 8 Competitors in 2027 | `socialpilot-competitors` | alternatives | todo | `attio-crm-competitors` |
+| 303 | 11 Best Hootsuite Alternatives for Nonprofits | `hootsuite-alternatives-for-nonprofits` | alternatives | todo | `affinity-alternatives-for-vcs` |
+| 304 | 12 Best Alternatives to Google Sheets as a Content Calendar | `google-sheets-content-calendar-alternatives` | alternatives | todo | `airtable-crm-alternatives` |
+| 305 | 11 Best Alternatives to Opus Clip | `opus-clip-alternatives` | alternatives | todo | `alternatives-day-ai` |
+| 306 | 12 Best Alternatives to Linktree (2027) | `linktree-alternatives` | alternatives | todo | `alternatives-to-capsule-crm` |
+| 307 | 11 Best Alternatives to Canva Content Planner (2027) | `canva-content-planner-alternatives` | alternatives | todo | `alternatives-to-monday-crm` |
+| 308 | 12 Best Alternatives to X Pro (TweetDeck) in 2027 | `x-pro-tweetdeck-alternatives` | alternatives | todo | `alternatives-to-nethunt` |
+| 309 | SocialPilot Alternatives: 11 Best Options (2027) | `socialpilot-alternatives` | alternatives | todo | `attio-alternatives` |
+| 310 | SocialPilot's 12 Competitors in 2027 | `socialpilot-competitors` | alternatives | todo | `attio-crm-competitors` |
 
 ### Batch 32: Alternatives / Reviews and Pricing
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 311 | 5 Best Alternatives to CapCut | `capcut-alternatives` | alternatives | todo | `best-alternative-to-pipedrive` |
-| 312 | 7 Best Alternatives to Brandwatch | `brandwatch-alternatives` | alternatives | todo | `best-alternatives-clarify-crm` |
-| 313 | 5 Best Alternatives to Frame.io for Social Video Approvals | `frameio-alternatives-social-video-approvals` | alternatives | todo | `best-alternatives-docusign` |
-| 314 | 9 Best Buffer Alternatives for Small Teams in 2027 | `buffer-alternatives-for-small-teams` | alternatives | todo | `best-lemlist-alternatives` |
-| 315 | 8 Best Hootsuite Alternatives for Small Teams in 2027 | `hootsuite-alternatives-for-small-teams` | alternatives | todo | `best-mailshake-alternatives` |
-| 316 | 7 Best OwlyWriter AI Alternatives for Social Media | `owlywriter-ai-alternatives` | alternatives | todo | `best-salesforce-agentforce-alternatives` |
-| 317 | 5 EU-Based Alternatives to Hootsuite | `eu-based-hootsuite-alternatives` | alternatives | todo | `eu-based-crm-alternative-to-hubspot` |
-| 318 | Top 5 Capybaroar Alternatives for 2027 | `capybaroar-alternatives` | alternatives | todo | `folk-crm-alternatives` |
-| 319 | Buffer Chrome Extension: How It Works and the Best Alternatives | `buffer-chrome-extension` | alternatives | todo | `hubspot-chrome-extension-how-it-works-and-the-best-alternatives` |
+| 311 | 11 Best Alternatives to CapCut | `capcut-alternatives` | alternatives | todo | `best-alternative-to-pipedrive` |
+| 312 | 12 Best Alternatives to Brandwatch | `brandwatch-alternatives` | alternatives | todo | `best-alternatives-clarify-crm` |
+| 313 | 11 Best Alternatives to Frame.io for Social Video Approvals | `frameio-alternatives-social-video-approvals` | alternatives | todo | `best-alternatives-docusign` |
+| 314 | 12 Best Buffer Alternatives for Small Teams in 2027 | `buffer-alternatives-for-small-teams` | alternatives | todo | `best-lemlist-alternatives` |
+| 315 | 11 Best Hootsuite Alternatives for Small Teams in 2027 | `hootsuite-alternatives-for-small-teams` | alternatives | todo | `best-mailshake-alternatives` |
+| 316 | 12 Best OwlyWriter AI Alternatives for Social Media | `owlywriter-ai-alternatives` | alternatives | todo | `best-salesforce-agentforce-alternatives` |
+| 317 | 11 EU-Based Alternatives to Hootsuite | `eu-based-hootsuite-alternatives` | alternatives | todo | `eu-based-crm-alternative-to-hubspot` |
+| 318 | Top 12 Capybaroar Alternatives for 2027 | `capybaroar-alternatives` | alternatives | todo | `folk-crm-alternatives` |
+| 319 | Buffer Chrome Extension: How It Works and the 11 Best Alternatives | `buffer-chrome-extension` | alternatives | todo | `hubspot-chrome-extension-how-it-works-and-the-best-alternatives` |
 | 320 | Opus Clip Review: Everything You Should Know | `opus-clip-review` | review | todo | `11x-ai-review` |
 
 ### Batch 33: Reviews and Pricing
