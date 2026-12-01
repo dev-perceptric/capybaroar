@@ -14,6 +14,7 @@ POSTS = []
 for f in sorted(glob.glob(os.path.join(LX, 'posts', '*.py'))):
     ns = {}
     exec(open(f).read(), ns)
+    ns['POST'].setdefault('items', [])
     POSTS.append(ns['POST'])
 POSTS.sort(key=lambda p: p.get('order', 99))
 
@@ -326,7 +327,7 @@ def closing_card(p):
 
 def related_posts(p):
     mine = {i['id'] for i in p['items']}
-    scored = sorted((len(mine & {i['id'] for i in q['items']}) / len(mine | {i['id'] for i in q['items']}), q['order'], q) for q in POSTS if q is not p)
+    scored = sorted((len(mine & {i['id'] for i in q['items']}) / max(1, len(mine | {i['id'] for i in q['items']})), q['order'], q) for q in POSTS if q is not p)
     picked = [q for _, _, q in sorted(scored, key=lambda x: (-x[0], x[1]))[:6]]
     li = ''.join(f'<li><a href="/{sec(q)}/{q["slug"]}"><img src="/img/blog/{q["slug"]}.webp" width="2400" height="1260" alt="{esc(q["title"])} cover image" loading="lazy"><span>{esc(q["title"])}</span></a></li>' for q in picked)
     return f'<section class="lx-related" aria-labelledby="related"><div class="wrap"><h2 id="related">Related Posts</h2><ul class="lx-more">{li}</ul></div></section>'
@@ -340,6 +341,47 @@ def toc(p):
     return f'<aside class="lx-toc"><details open><summary>Jump to</summary><nav aria-label="Jump links"><ol>{li}</ol></nav></details></aside>'
 
 
+# ---------- people lists (a roundup of people to follow, not tools) ----------
+# A post with 'people': '<file>.json' reads site/build/listicles/people/<file>.json: [{name, category, known_for,
+# platforms, x, linkedin, site}], every entry checked against a public source. 'groups' sets the order of the
+# categories and a short intro for each. No quiz, ratings or prices.
+def slugify(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def people_of(p):
+    if '_people' not in p:
+        p['_people'] = json.load(open(os.path.join(LX, 'people', p['people'])))
+    return p['_people']
+
+
+def people_list(p):
+    ppl, out, k = people_of(p), [], 0
+    for label, lead in p['groups']:
+        rows = ''
+        for x in [x for x in ppl if x['category'] == label]:
+            k += 1
+            links = []
+            if x.get('linkedin'):
+                links.append(f'<a href="{esc(x["linkedin"])}" rel="nofollow noopener" target="_blank">LinkedIn</a>')
+            if x.get('x'):
+                links.append(f'<a href="https://x.com/{esc(x["x"])}" rel="nofollow noopener" target="_blank">@{esc(x["x"])}</a>')
+            links.append(f'<a href="{esc(x["site"])}" rel="nofollow noopener" target="_blank">Website</a>')
+            rows += f'<tr><td>{k}</td><th scope="row">{esc(x["name"])}</th><td>{esc(x["known_for"])}</td><td>{" · ".join(links)}</td></tr>'
+        out.append(f'<h3 id="{slugify(label)}">{esc(label)}</h3>\n<p>{lead}</p>\n<div class="scroll"><table class="cmp lx-cmp lx-people"><caption class="sr">{esc(label)}</caption>'
+                   f'<thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Known for</th><th scope="col">Follow</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return '\n'.join(out)
+
+
+def toc_people(p):
+    rows = [('what', p['whatH2']), ('why', p['whyH2']), ('list', p['listH2'])]
+    rows += [(slugify(g), g) for g, _ in p['groups']]
+    rows += [('how', p['howH2']), ('conclusion', 'Conclusion'), ('faq', 'Frequently Asked Questions'), ('closing-title', VALUE), ('related', 'Related Posts')]
+    subs = {slugify(g) for g, _ in p['groups']}
+    li = ''.join(f'<li{" class=\"sub\"" if a in subs else ""}><a href="#{a}">{esc(b)}</a></li>' for a, b in rows)
+    return f'<aside class="lx-toc"><details open><summary>Jump to</summary><nav aria-label="Jump links"><ol>{li}</ol></nav></details></aside>'
+
+
 def wordcount(html):
     return len(re.sub(r'<[^>]+>', ' ', html).split())
 
@@ -348,7 +390,8 @@ cards = {k: [] for k in SECTIONS}
 for p in POSTS:
     slug = f'/{sec(p)}/' + p['slug']
     crumb = SECTIONS[sec(p)]
-    n = len(p['items'])
+    p.setdefault('items', [])
+    n = len(people_of(p)) if p.get('people') else len(p['items'])
     p.setdefault('listH2', p['title'] + '!')
     p.setdefault('recapH2', p['title'] + ': Recap Table')
     p.setdefault('quizH3', p['keyword'].title() + ': Quick Match')
@@ -358,7 +401,21 @@ for p in POSTS:
     intro = autolink(p['intro'], NET_LINKS + post_links, used, skip_href=here)
     items_html = ''.join(item(p, k, it) for k, it in enumerate(p['items'], 1))
     conclusion = brand_links(p['conclusion'])
-    article = f'''{intro}
+    if p.get('people'):
+        article = f'''{intro}
+{what(p)}
+{why(p)}
+<h2 id="list">{esc(p["listH2"])}</h2>
+<p>Here are all {n}, grouped by what they do. Each one was checked against a public source in {MONTH}.</p>
+{people_list(p)}
+<h2 id="how">{esc(p["howH2"])}</h2>
+{brand_links(p["how"])}
+<h2 id="conclusion">Conclusion</h2>
+{conclusion}
+{faq(p)}
+{ready(p)}'''
+    else:
+        article = f'''{intro}
 {what(p)}
 {why(p)}
 <h2 id="list">{esc(p["listH2"])}</h2>
@@ -381,7 +438,7 @@ for p in POSTS:
 </div>
 <div class="wrap"><img class="lx-cover" src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="{esc(p["heroAlt"])}"></div>
 </section>
-<section id="article" aria-label="Article"><div class="wrap lx-layout">{toc(p)}<article class="t-read lx">
+<section id="article" aria-label="Article"><div class="wrap lx-layout">{toc_people(p) if p.get("people") else toc(p)}<article class="t-read lx">
 {article}
 </article></div></section>
 {closing_card(p)}
@@ -398,6 +455,8 @@ for p in POSTS:
            "mainEntityOfPage": "https://capybaroar.com" + slug}
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": k, "name": FACTS[it['id']]['name'], "url": f"https://capybaroar.com{slug}#{it['id']}"} for k, it in enumerate(p['items'], 1)]}
+    if p.get('people'):
+        lst['itemListElement'] = [{"@type": "ListItem", "position": k, "name": x['name'], "url": x['site']} for k, x in enumerate(people_of(p), 1)]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": crumb, "item": f"https://capybaroar.com/{sec(p)}"},
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"https://capybaroar.com/{sec(p)}"},
