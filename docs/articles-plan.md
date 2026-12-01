@@ -81,16 +81,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 31 | 11 Best AI Carousel Makers for Turning Blog Posts Into Slides | `ai-carousel-makers` | list | todo | `best-ai-presentation-tools` |
-| 32 | 11 Best AI Marketing Automation Tools 2027 | `ai-marketing-automation-tools` | list | todo | `best-ai-sales-automation-tools` |
-| 33 | 15 Best AI Community Management Tools in 2027 | `ai-community-management-tools` | list | todo | `best-ai-sdr-tools` |
-| 34 | 18 Best AI Design Tools for Small Business in 2027 | `ai-design-tools-small-business` | list | todo | `best-ai-tools-for-small-business` |
-| 35 | 11 Best Digital Asset Management Tools for Social Teams of 2027 | `digital-asset-management-tools-social-teams` | list | todo | `best-asset-management-crm` |
-| 36 | The 12 Best B2B Social Media Management Software for 2027 | `b2b-social-media-management-software` | list | todo | `best-b2b-crm-software` |
-| 37 | 11 Best Video Editing Apps for Android Phones | `video-editing-apps-android` | list | todo | `best-call-recording-software-android-phones` |
-| 38 | 12 Best Instagram DM Automation Tools in 2027 | `instagram-dm-automation-tools` | list | todo | `best-cold-email-outreach-tools` |
-| 39 | The 11 Best Social Media Tools for Accounting Firms | `social-media-tools-accounting-firms` | list | todo | `best-crm-accounting-firms` |
-| 40 | 12 Best Social Media Tools for Advertising Agencies | `social-media-tool-advertising-agencies` | list | todo | `best-crm-ad-agencies` |
+| 31 | 11 Best AI Carousel Makers for Turning Blog Posts Into Slides | `ai-carousel-makers` | list | scheduled 12-09 10:44 UTC | `best-ai-presentation-tools` |
+| 32 | 11 Best AI Marketing Automation Tools 2027 | `ai-marketing-automation-tools` | list | scheduled 12-09 16:54 UTC | `best-ai-sales-automation-tools` |
+| 33 | 15 Best AI Community Management Tools in 2027 | `ai-community-management-tools` | list | scheduled 12-08 15:40 UTC | `best-ai-sdr-tools` |
+| 34 | 18 Best AI Design Tools for Small Business in 2027 | `ai-design-tools-small-business` | list | scheduled 12-08 18:25 UTC | `best-ai-tools-for-small-business` |
+| 35 | 11 Best Digital Asset Management Tools for Social Teams of 2027 | `digital-asset-management-tools-social-teams` | list | scheduled 12-08 11:08 UTC | `best-asset-management-crm` |
+| 36 | The 12 Best B2B Social Media Management Software for 2027 | `b2b-social-media-management-software` | list | scheduled 12-08 19:53 UTC | `best-b2b-crm-software` |
+| 37 | 11 Best Video Editing Apps for Android Phones | `video-editing-apps-android` | list | scheduled 12-09 20:44 UTC | `best-call-recording-software-android-phones` |
+| 38 | 12 Best Instagram DM Automation Tools in 2027 | `instagram-dm-automation-tools` | list | scheduled 12-09 10:30 UTC | `best-cold-email-outreach-tools` |
+| 39 | The 11 Best Social Media Tools for Accounting Firms | `social-media-tools-accounting-firms` | list | scheduled 12-09 21:00 UTC | `best-crm-accounting-firms` |
+| 40 | 12 Best Social Media Tools for Advertising Agencies | `social-media-tool-advertising-agencies` | list | scheduled 12-08 11:38 UTC | `best-crm-ad-agencies` |
 
 ### Batch 5: Best Tools Listicles
 
