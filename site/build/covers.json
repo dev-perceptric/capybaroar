@@ -43,5 +43,6 @@
   {"slug": "affordable-social-media-tools-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "publer.com", "metricool.com", "zoho.com"]},
   {"slug": "ai-social-media-tools-for-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "chatgpt.com", "sendible.com", "canva.com"]},
   {"slug": "ai-social-media-automation-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "socialbee.com", "publer.com"]},
-  {"slug": "ai-content-tools-for-startups", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "canva.com", "capcut.com"]}
+  {"slug": "ai-content-tools-for-startups", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "claude.com", "canva.com", "capcut.com"]},
+  {"slug": "ai-social-media-schedulers-solo-founders", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "taplio.com", "hypefury.com"]}
 ]
