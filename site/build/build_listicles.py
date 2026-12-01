@@ -311,7 +311,7 @@ def ready(p):
 <div class="lx-r-fx" aria-hidden="true"><span class="cx-blob b1"></span><span class="cx-blob b2"></span></div>
 <div class="lx-r-main">
 <span class="lx-r-logo"><img src="/icon.svg" alt="" width="56" height="56"><i aria-hidden="true"></i></span>
-<div class="lx-r-text"><h2 id="ready-h">Ready to use Capybaroar?</h2><p>{VALUE}. Plan, write and schedule posts to 14 networks, free forever for 3 channels.</p></div>
+<div class="lx-r-text"><h2 id="ready-h">Ready to use Capybaroar?</h2><p>{VALUE}. Plan, write and schedule posts to 14 networks. Try it free for 14 days, no card needed.</p></div>
 <a class="btn lx-shine" href="{SIGNUP_URL}">👉 Start free<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 <div class="lx-r-tick" aria-hidden="true"><div class="lx-r-track">{chips}{chips}</div></div>

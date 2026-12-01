@@ -1,14 +1,14 @@
 {
   "capybaroar": {
     "lines": [
-      "Free: $0/month (3 channels, 30 scheduled posts a month)",
-      "Creator: $29/month billed monthly",
-      "Pro: $49/month billed monthly",
-      "Agency: $149/month billed monthly"
+      "Solo: $15/month, or $144 billed yearly (5 channels, 1 seat)",
+      "Creator: $29/month, or $276 billed yearly (10 channels, 3 seats)",
+      "Pro: $49/month, or $468 billed yearly (30 channels, unlimited seats, 5 brands)",
+      "Agency: $99/month, or $948 billed yearly (100 channels, unlimited client brands)"
     ],
-    "start": "$29/month",
-    "free": true,
-    "note": "From facts entry (no text file). Yearly plans get 2 months free, but no yearly price is given, so only monthly prices are listed. Pro includes 5 members, Agency 15."
+    "start": "$15/month",
+    "free": false,
+    "note": "From site/public/pricing.html (December 2026 plans). Every plan starts with a 14-day trial of Pro with 200 AI credits, no card. No free plan is sold."
   },
   "agorapulse": {
     "lines": [

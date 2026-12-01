@@ -5,22 +5,22 @@
   "home": "https://capybaroar.com",
   "pricing": "https://capybaroar.com/pricing",
   "captured": "November 2026",
-  "priceShort": "$29/mo",
-  "priceLine": "Creator $29, Pro $49 and Agency $149 a month; yearly plans get 2 months free",
-  "freeShort": "3 channels",
-  "freeLine": "3 channels, 30 scheduled posts a month, 1 member, free forever",
+  "priceShort": "$15/mo",
+  "priceLine": "Solo $15, Creator $29, Pro $49 and Agency $99 a month; yearly plans save 20%",
+  "freeShort": null,
+  "freeLine": null,
   "trialShort": "14 days",
   "bestFor": "teams that want an AI agent to run social",
   "pros": [
    "An agent plans and writes a week of posts from one message, then saves them for your review",
-   "MCP server and REST API on every plan, Free included, so you can post from Claude, ChatGPT or Cursor",
+   "MCP server and REST API on every plan, so you can post from Claude, ChatGPT or Cursor",
    "One inbox, analytics and link in bio come with every plan"
   ],
   "cons": [
    "Newer than the big names, with fewer integrations so far",
-   "AI features need a paid plan; Free covers scheduling only"
+   "No free plan after the 14-day trial"
   ],
-  "mcp": "MCP server and REST API on every plan, Free included",
+  "mcp": "MCP server and REST API on every plan",
   "networks": [
    "instagram",
    "facebook",
@@ -41,7 +41,7 @@
   "approvals": "Approvals on Pro and Agency; clients who only approve take no seat",
   "analytics": "Reach, engagement, followers and best times to post on every plan",
   "reports": "Reports by link, PDF or email on Pro and Agency, with your logo on Agency",
-  "freePlan": "3 channels, 30 scheduled posts a month, 1 member",
+  "freePlan": null,
   "trial": "14 days of Pro with 200 AI credits, no card",
   "mobileApp": null
  },
