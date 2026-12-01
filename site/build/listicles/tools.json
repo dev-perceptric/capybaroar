@@ -31,5 +31,11 @@
   {"id": "canva", "name": "Canva", "domain": "canva.com", "home": "https://www.canva.com", "pricing": "https://www.canva.com/pricing/"},
   {"id": "capcut", "name": "CapCut", "domain": "capcut.com", "home": "https://www.capcut.com", "pricing": "https://www.capcut.com/pricing"},
   {"id": "opusclip", "name": "OpusClip", "domain": "opus.pro", "home": "https://www.opus.pro", "pricing": "https://www.opus.pro/pricing"},
-  {"id": "predis", "name": "Predis.ai", "domain": "predis.ai", "home": "https://predis.ai", "pricing": "https://predis.ai/pricing/"}
+  {"id": "predis", "name": "Predis.ai", "domain": "predis.ai", "home": "https://predis.ai", "pricing": "https://predis.ai/pricing/"},
+  {"id": "authoredup", "name": "AuthoredUp", "domain": "authoredup.com", "home": "https://authoredup.com", "pricing": "https://authoredup.com/pricing"},
+  {"id": "kleo", "name": "Kleo", "domain": "kleo.so", "home": "https://kleo.so", "pricing": "https://kleo.so/#pricing"},
+  {"id": "grammarly", "name": "Grammarly", "domain": "grammarly.com", "home": "https://www.grammarly.com", "pricing": "https://www.grammarly.com/plans"},
+  {"id": "easygen", "name": "EasyGen", "domain": "easygen.io", "home": "https://easygen.io", "pricing": "https://easygen.io"},
+  {"id": "typegrow", "name": "TypeGrow", "domain": "typegrow.com", "home": "https://typegrow.com", "pricing": "https://typegrow.com/pricing"},
+  {"id": "everyonesocial", "name": "EveryoneSocial", "domain": "everyonesocial.com", "home": "https://everyonesocial.com", "pricing": "https://everyonesocial.com/pricing/"}
 ]

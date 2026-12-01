@@ -433,7 +433,7 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 </body>
 </html>
 '''
-    if slug == '/blog':
+    if slug in ('/blog', '/articles'):
         html = with_promo(html, 'index')
     open(P + slug[1:] + '.html', 'w').write(html)
 
@@ -441,11 +441,14 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 simple('/blog', 'Blog | Capybaroar', 'Guides on social media, AI agents and growing an audience, from the Capybaroar team.', 'i-file', 'Blog',
        'The Capybaroar blog.', 'Guides for busy teams.', 'How to plan, post and grow on every network, with AI that does the busy work.',
        'The first posts are on the way.', 'Until then, see what Capybaroar can do for your posts.')
+simple('/articles', 'Articles | Capybaroar', 'Tool lists, comparisons and how-tos for social media teams, from the Capybaroar team.', 'i-file', 'Articles',
+       'Capybaroar articles.', 'Lists, comparisons and how-tos.', 'Which tools to use, how they compare and how to get more from every network.',
+       'The first articles are on the way.', 'Until then, see what Capybaroar can do for your posts.')
 simple('/tools', 'Free social media tools | Capybaroar', 'Free tools for social media from Capybaroar. No account needed.', 'i-grid', 'Utilities',
        'Free social media tools.', 'No account needed.', 'Small tools that help you write, plan and check your posts.',
        'The first tools are on the way.', 'Until then, see what Capybaroar can do for your posts.')
 
 # Sitemap
-urls = ['/'] + [u for u, _ in PAGES] + [C[o]['slug'] for o in ORDER] + ['/blog', '/tools', '/api', '/terms', '/privacy', '/data-deletion']
+urls = ['/'] + [u for u, _ in PAGES] + [C[o]['slug'] for o in ORDER] + ['/blog', '/articles', '/tools', '/api', '/terms', '/privacy', '/data-deletion']
 open(P + 'sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://capybaroar.com{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('channels built:', len(ORDER))

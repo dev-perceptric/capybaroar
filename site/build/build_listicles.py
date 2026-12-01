@@ -28,6 +28,16 @@ APP_SHOTS = {
     'week': ('/img/calendar-week.webp', 1600, 1240, 'A week of scheduled posts in Capybaroar'),
 }
 MONTH = 'November 2026'
+SECTIONS = {'blog': 'Blog', 'articles': 'Articles'}  # a post's 'section' picks its folder: /blog/<slug> (default) or /articles/<slug>
+
+
+def sec(p):
+    return p.get('section', 'blog')
+
+
+def cover_of(p):
+    """The covers.json spec for a post: its slug plus the scene in its 'cover' field."""
+    return {'slug': p['slug'], **p['cover']}
 
 
 def esc(s):
@@ -123,7 +133,7 @@ PRICING = json.load(open(os.path.join(LX, 'pricing.json')))
 
 def utm(href):
     """Adds the article UTM to links that point at Capybaroar itself."""
-    if href.startswith('/') and not href.startswith('/blog') or href.startswith('https://capybaroar.com') or href.startswith('https://app.capybaroar.com'):
+    if href.startswith('/') and not href.startswith(('/blog', '/articles')) or href.startswith('https://capybaroar.com') or href.startswith('https://app.capybaroar.com'):
         base, _, frag = href.partition('#')
         if 'utm_source=' not in base:
             base += ('&' if '?' in base else '?') + 'utm_source=article'
@@ -146,6 +156,8 @@ def rating(p, k, tid):
     top = tid == 'capybaroar' or tid in p.get('leaders', [])
     if tid == 'capybaroar':
         return f'{stars(5)} <span class="lx-g2">New on G2</span>'
+    if tid not in G2:  # G2 not checked for this tool yet: claim nothing
+        return f'{stars(5) if top else ""}<span class="lx-g2">G2 score not checked</span>'
     if score is None:
         return f'{stars(5) if top else ""}<span class="lx-g2">Not yet rated on G2</span>'
     n = 5 if top else max(1, min(5, int(score + 0.5)))
@@ -316,7 +328,7 @@ def related_posts(p):
     mine = {i['id'] for i in p['items']}
     scored = sorted((len(mine & {i['id'] for i in q['items']}) / len(mine | {i['id'] for i in q['items']}), q['order'], q) for q in POSTS if q is not p)
     picked = [q for _, _, q in sorted(scored, key=lambda x: (-x[0], x[1]))[:6]]
-    li = ''.join(f'<li><a href="/blog/{q["slug"]}"><img src="/img/blog/{q["slug"]}.webp" width="2400" height="1260" alt="{esc(q["title"])} cover image" loading="lazy"><span>{esc(q["title"])}</span></a></li>' for q in picked)
+    li = ''.join(f'<li><a href="/{sec(q)}/{q["slug"]}"><img src="/img/blog/{q["slug"]}.webp" width="2400" height="1260" alt="{esc(q["title"])} cover image" loading="lazy"><span>{esc(q["title"])}</span></a></li>' for q in picked)
     return f'<section class="lx-related" aria-labelledby="related"><div class="wrap"><h2 id="related">Related Posts</h2><ul class="lx-more">{li}</ul></div></section>'
 
 
@@ -332,9 +344,10 @@ def wordcount(html):
     return len(re.sub(r'<[^>]+>', ' ', html).split())
 
 
-cards = []
+cards = {k: [] for k in SECTIONS}
 for p in POSTS:
-    slug = '/blog/' + p['slug']
+    slug = f'/{sec(p)}/' + p['slug']
+    crumb = SECTIONS[sec(p)]
     n = len(p['items'])
     p.setdefault('listH2', p['title'] + '!')
     p.setdefault('recapH2', p['title'] + ': Recap Table')
@@ -360,7 +373,7 @@ for p in POSTS:
     body = f'''<section class="hero f-hero lx-hero">
 <div class="hero-bg dots" aria-hidden="true"></div>
 <div class="wrap hero-text">
-<nav class="lx-crumb" aria-label="Breadcrumb"><a href="/blog">Blog</a> / <span>Guides</span></nav>
+<nav class="lx-crumb" aria-label="Breadcrumb"><a href="/{sec(p)}">{crumb}</a> / <span>Guides</span></nav>
 <p class="lx-updated">Last updated {UPDATED_TEXT}</p>
 <h1>{esc(p["title"])}</h1>
 <p class="lx-by">By Capybaroar Team</p>
@@ -386,24 +399,26 @@ for p in POSTS:
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": k, "name": FACTS[it['id']]['name'], "url": f"https://capybaroar.com{slug}#{it['id']}"} for k, it in enumerate(p['items'], 1)]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Blog", "item": "https://capybaroar.com/blog"},
-        {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://capybaroar.com/blog"},
+        {"@type": "ListItem", "position": 1, "name": crumb, "item": f"https://capybaroar.com/{sec(p)}"},
+        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"https://capybaroar.com/{sec(p)}"},
         {"@type": "ListItem", "position": 3, "name": p['title'], "item": "https://capybaroar.com" + slug}]}
     ld = ''.join('<script type="application/ld+json">' + json.dumps(x, separators=(',', ':')) + '</script>\n' for x in (art, lst, crumbs))
     html = html.replace('</head>', ld + '</head>', 1)
     html = MO.add_assets(html.replace('/home.css?v=8', '/home.css?v=11'))
     html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + QUIZ_JS + '\n</body>', 1)
-    os.makedirs(P + 'blog', exist_ok=True)
-    open(P + 'blog/' + p['slug'] + '.html', 'w').write(html)
-    cards.append(f'<li><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy"><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></a></li>')
+    os.makedirs(P + sec(p), exist_ok=True)
+    open(P + sec(p) + '/' + p['slug'] + '.html', 'w').write(html)
+    cards[sec(p)].append(f'<li><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy"><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></a></li>')
 
-# ---------- the blog index ----------
-if POSTS:
-    bp = open(P + 'blog.html').read()
-    grid = f'<div class="wrap"><ul class="lx-cards">{"".join(cards)}</ul></div>'
+# ---------- the blog and articles indexes ----------
+for k, cs in cards.items():
+    if not cs:
+        continue
+    bp = open(P + k + '.html').read()
+    grid = f'<div class="wrap"><ul class="lx-cards">{"".join(cs)}</ul></div>'
     bp = re.sub(r'<div class="wrap"><div class="soon">.*?</div></div>|<div class="wrap"><ul class="lx-cards">.*?</ul></div>', lambda m: grid, bp, count=1, flags=re.S)
     assert 'lx-cards' in bp
-    open(P + 'blog.html', 'w').write(bp)
+    open(P + k + '.html', 'w').write(bp)
 
 # ---------- covers and sitemap ----------
 cv_path = os.path.join(HERE, 'covers.json')
@@ -414,10 +429,11 @@ if new:
     open(cv_path, 'w').write('[\n' + ',\n'.join('  ' + json.dumps(c) for c in cv + new) + '\n]\n')
     print('covers to render:', ', '.join(c['slug'] for c in new), '(npm run site:covers)')
 sm = open(P + 'sitemap.xml').read()
-add = ''.join(f'  <url><loc>https://capybaroar.com/blog/{p["slug"]}</loc></url>\n' for p in POSTS if f'/blog/{p["slug"]}<' not in sm)
-if add:
-    sm = sm.replace('  <url><loc>https://capybaroar.com/blog</loc></url>\n', '  <url><loc>https://capybaroar.com/blog</loc></url>\n' + add)
-    open(P + 'sitemap.xml', 'w').write(sm)
+for k in SECTIONS:
+    add = ''.join(f'  <url><loc>https://capybaroar.com/{k}/{p["slug"]}</loc></url>\n' for p in POSTS if sec(p) == k and f'/{k}/{p["slug"]}<' not in sm)
+    if add:
+        sm = sm.replace(f'  <url><loc>https://capybaroar.com/{k}</loc></url>\n', f'  <url><loc>https://capybaroar.com/{k}</loc></url>\n' + add)
+open(P + 'sitemap.xml', 'w').write(sm)
 print('listicles built:', len(POSTS))
 
 # ---------- links from product pages to the matching list ----------
