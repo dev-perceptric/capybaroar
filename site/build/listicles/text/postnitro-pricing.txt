@@ -1,0 +1,252 @@
+https://postnitro.ai/pricing
+captured 2026-12-01
+
+New: make videos in the new video editor, or turn any carousel or image into one. Try it →
+
+Pricing that follows your workflow.
+
+Start free in the editor. Add scheduling when you are ready to publish, and API access when your agents take over.
+
+Monthly
+Yearly (2 Months Free)
+
+STARTER
+
+Perfect for getting started.
+
+$15/month
+
+Start 3 Day Trial
+
+* All prices are subject to applicable taxes.
+
+GET STARTED WITH
+
+Watermark-free exports
+Basic AI models (GPT-6.1 Sol, Claude Haiku 5.5)
+8 AI slides per carousel
+5 AI images per month
+400K AI content tokens per month
+30 downloads per month
+No social scheduling or API access
+RECOMMENDED FOR YOU
+
+CREATOR+
+
+Perfect for creators looking to automate their workflows.
+
+$30/month
+
+Start 3 Day Trial
+
+* All prices are subject to applicable taxes.
+
+EVERYTHING IN STARTER, PLUS
+
+All advanced AI models (GPT-6 Astra, Claude Opus 5.5)
+15 AI slides per carousel
+50 AI images per month
+1.2M AI content tokens per month
+Unlimited downloads
+Schedule to 10 social accounts
+200 API credits per month via API, MCP or CLI
+
+TEAM+
+
+Perfect for teams looking to automate their workflows.
+
+$60/month
+
+Start 3 Day Trial
+
+* All prices are subject to applicable taxes.
+
+EVERYTHING IN CREATOR+, PLUS
+
+5 workspaces & 5 team members
+20 AI slides per carousel
+100 AI images per month
+2.4M AI content tokens per month
+Schedule to 30 social accounts
+500 API credits per month
+15 brands · 15 custom templates · 15 palettes
+
+If you require additional limits, you can add them as Add-Ons to your subscription.
+
+FULL COMPARISON
+
+Every plan, side by side
+
+Templates, brand kits, AI models, connected accounts and scheduling — every limit in one table.
+
+	Starter Plan	Creator+ Plan	Team+ Plan
+
+
+Overview
+
+
+Plan Name	Starter	Creator+	Team+
+Price	$15/month	$30/month	$60/month
+Type	Recurring	Recurring	Recurring
+
+
+Plan Limits
+
+
+Workspaces	1	1	5
+Team Members (Users)	1	1	5
+Custom Templates	1	5	15
+Branding	2	5	15
+Custom Color Presets	2	5	15
+AI Configuration Presets	2	5	15
+AI Generated Slides per Carousel	8	15	20
+AI Content Tokens	400K/month	1.2M/month	2.4M/month
+AI Generated Images	5	50/month	100/month
+Social Accounts	0	10	30
+Downloads	30/month	Unlimited	Unlimited
+API Credits	Add-on ($10/month)	200/month	500/month
+
+
+Features
+
+
+Watermark	❌	❌	❌
+Content Scheduling & Social Publishing	❌	✅	✅
+Custom Template	✅	✅	✅
+Upload Custom Fonts	✅	✅	✅
+Custom Font Sizing	✅	✅	✅
+Custom Watermarks	✅	✅	✅
+CTA QR Code	✅	✅	✅
+Integrations	✅	✅	✅
+
+
+AI Models-Content
+
+
+GPT-6 Luna	✅	✅	✅
+GPT-6.1 Sol	✅	✅	✅
+GPT-6 Astra	❌	✅	✅
+Claude Haiku 5.5	✅	✅	✅
+Claude Sonnet 5.5	❌	✅	✅
+Claude Opus 5.5	❌	✅	✅
+
+
+AI Models - Images
+
+
+Nano Banana	✅	✅	✅
+Imagen 4 Preview Fast	✅	✅	✅
+Flux 2 Flash	✅	✅	✅
+Flux 2	✅	✅	✅
+Flux Dev	✅	✅	✅
+Flux Schnell	✅	✅	✅
+GPT Image 1 Mini	✅	✅	✅
+Imagen 4 Preview	❌	✅	✅
+Grok Imagine	❌	✅	✅
+Flux 2 Turbo	❌	✅	✅
+Flux 2 Pro	❌	✅	✅
+GPT Image 1	❌	✅	✅
+Imagen 4 Preview Ultra	❌	❌	✅
+GPT-Image 1.5	❌	❌	✅
+Nano Banana Pro	❌	❌	✅
+Start with the free plan
+
+FOR AGENTS AND DEVELOPERS
+
+Programmatic access: an add-on, or built into Plus
+The MCP server, CLI and REST API are a $10/month add-on that includes 250 credits, on top of any paid plan — or bundled into a Plus plan. One key works across all three. Claude needs no key at all: connect once from its directory and sign in.
+
+An imported slide costs 1 credit. An AI-generated slide costs 2. Credit volume can be increased at any time.
+
+See what agents can do
+
+PRICING FAQ
+
+Questions about pricing
+What each plan costs, what scheduling and API access need, and how credits work.
+What is PostNitro?
+PostNitro is a design engine for social content. It writes and designs carousel posts, single-image posts and short animated video on your brand kit, then schedules and publishes them natively to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest. You can drive it from the editor, from Claude or ChatGPT, from your terminal, or from your own code.
+How much does PostNitro cost?
+What is the cheapest plan that can schedule posts?
+Is there a free API plan?
+Should I buy the API add-on or a Plus plan?
+What does the Free plan include?
+How do API credits work?
+What is your cancellation and refund policy?
+
+The design engine for social content. Design it, schedule it, publish it — by hand or by agent.
+
+PRODUCTS
+
+Carousel Templates
+Carousel Makers by Platform
+LinkedIn Carousel Maker
+Instagram Carousel Maker
+TikTok Carousel Maker
+X (Twitter) Carousel Maker
+Threads Carousel Maker
+Facebook Carousel Maker
+Pinterest Carousel Maker
+Chrome Extension
+Embed for Platforms
+Embed SDK
+Embed API
+NEW
+OpenClaw
+NEW
+PostNitro for Claude
+NEW
+PostNitro for ChatGPT
+NEW
+For AI Agents
+NEW
+MCP Server
+NEW
+PostNitro CLI
+NEW
+
+SCHEDULING
+
+Social Media Scheduler
+LinkedIn Scheduling
+Instagram Scheduling
+TikTok Scheduling
+Threads Scheduling
+Facebook Scheduling
+Pinterest Scheduling
+
+COMPARE
+
+PostNitro vs aiCarousels
+PostNitro vs Contentdrips
+PostNitro vs Taplio
+PostNitro vs Supergrow
+PostNitro vs Canva
+FREE TOOLS
+Twitter Banner Maker
+LinkedIn Banner Maker
+Instagram Grid Maker
+LinkedIn Text Formatter
+LinkedIn Post Generator
+Instagram Safe Zone Checker
+TikTok Safe Zone Checker
+YouTube Safe Zone Checker
+Character Counter
+Add Background to Image
+Image Resizer
+AI Summarizer
+
+RESOURCES
+
+Docs
+Blog
+Changelog
+Pricing & Plans
+Affiliates
+Facts
+
+2026 PostNitro Inc. All rights reserved.
+
+Contact Support
+Terms
+Privacy

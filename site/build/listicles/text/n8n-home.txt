@@ -1,0 +1,228 @@
+https://n8n.io
+captured 2026-12-01
+
+AI Workflow Automation Platform - n8n
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+212K
+SIGN IN
+GET STARTED
+
+See llms.txt for all machine-readable content.
+
+Build the agent. Understand its workflow.
+Build the agent.
+Understand its workflow.
+
+n8n is the platform for agents and workflows you can follow. 
+Open any step, see what it does, and explain to anyone who runs it.
+
+GET STARTED
+TALK TO SALES
+
+Every morning at 8:00
+Every morning at 8:00
+
+Fetch NYT headlines
+Fetch NYT headlines
+
+Fetch CNN headlines
+Fetch CNN headlines
+
+Merge sources
+Merge sources
+
+Summarize with GPT-5
+Summarize with GPT-5
+
+Email the briefing
+Email the briefing
+
+Send to Telegram
+Send to Telegram
+
+Archive to reading log
+Archive to reading log
+
+Rate news
+Rate news
+
+Is it worth posting?
+Is it worth posting?
+
+Draft social post
+Draft social post
+
+Park on Google Drive
+Park on Google Drive
+
+Share on socials
+Share on socials
+
+Post to X
+Post to X
+
+Log to content calendar
+Log to content calendar
+
+Notify team
+Notify team
+
+CLICK HERE
+
+Trusted by Fortune 500 companies to build smarter workflows. 
+
+TOM, IT
+CÉCILE, SECURITY
+KONSTI, DEVOPS
+ALICIA, SALES
+How Tom automated new user onboarding
+
+New hires get instant access to Slack, Jira, Notion, and more, all in one workflow.
+
+See how Tom did it
+
+Top 50 Github project with 212.6k stars
+
+Rated 4.7/5 from users on G2
+
+Join 250k+ developers in our community
+
+The USB-C for your AI stack
+
+Connect n8n to just about any tool you can think of. 500+ native integrations. 
+Any API via HTTP. Any agent or coding assistant via MCP.
+
+Move fast + 
+break nothing
+
+Shipped months ago. Still in control. 
+Feels good, doesn't it?  
+
+Move fast. Replay a past run or mock the data. Skip waiting on external systems.  
+Break nothing. See exactly what happened in the logs. No digging required. 
+
+Now imagine that across your whole company. 
+
+Enterprise-ready for teams 
+of any size
+
+Scale AI without losing control. Security, governance, and handoff built in.
+
+EXPLORE ENTERPRISE
+TALK TO SALES
+Security + control
+
+Fully on-prem option, SSO SAML, and LDAP, encrypted secret stores, version control, RBAC permissions.
+
+Observability + transparency
+
+Audit logs and log streaming to your SIEM, workflow history, real-time alerts, usage dashboards.
+
+Developer experience
+
+Git-based control, isolated environments, multi-user workflows, workflow diffs.
+
+AI governance
+
+Human-in-the-loop, guardrails, evaluations.
+
+CASE STUDY
+HUEL
+Huel saved 1,000 hours with an AI-first culture
+
+"n8n was the big unlock. Tools like ChatGPT and Claude are great, but n8n is the thing that allows you to integrate AI into your work and your processes in a safe and controlled way."
+
+Ollie Scheers
+
+Chief Technology Officer
+
+READ CASE STUDY
+CASE STUDY
+VODAFONE
+Vodafone delivers £2.2M  security operations win
+
+"n8n provides SOAR capability and workflows in a low-code model, as well as the ability to code for more complex workflows and integrations. It did everything that we wanted, all in one tool."
+
+Claire Van Hinsbergh
+
+Cyber Operations Engineering Manager
+
+READ CASE STUDY
+
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+
+DANNY MELAMED
+
+I have found the holy grail of automation.
+
+LUISA VIDAL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+FELIX LEBER
+
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+
+RIC NEVES
+
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+
+ROBYN TINDALL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+NANBING
+
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+
+CHARLEY MANN
+
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+
+RAY FOURIE
+
+n8n is the glue that holds many of our systems together.
+
+PAUL COOK
+
+I can move fast, go deep when things get complex, and never feel boxed in.
+
+ALI MAZLOUM
+Build workflows the way 
+you actually think
+START BUILDING
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+STATUS
+DOCS
+CHANGELOG
+AI AGENT REPORT
+N8N ALTERNATIVES
+EDUCATION
+EVENTS
+PARTNERS
+N8N ON SAP
+JOIN USER TESTS
+MERCH
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+;

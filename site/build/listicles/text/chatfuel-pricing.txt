@@ -1,0 +1,153 @@
+https://chatfuel.com/pricing
+captured 2026-12-01
+
+Chatfuel Skills: copy a prompt into ChatGPT or Claude, and your DMs start selling
+Explore Skills
+→
+Pricing
+Yearly −10%
+Monthly
+Business S
+
+For teams ready to sell and support with AI.
+
+US$18
+per month
+
+Billed yearly, US$216/year
+
+Business plan size
+US$20 AI credits / mo
+Auto-reply to Reels and post comments
+Sell products and services right in the chat
+Qualify and score leads from ads
+Send bulk WhatsApp campaigns
+Book meetings straight in WhatsApp
+Start free trial
+Agency S
+
+For agencies running client businesses.
+
+US$90
+per month
+
+Billed yearly, US$1,080/year
+
+Agency tier
+US$100 AI credits / mo
+
+All of the above plus
+
+3 companies
+Bulk pricing
+Agency management dashboard
+Dedicated Account manager
+Start free trial
+What will your bot cost a month?
+1
+What will the bot do?
+Reply to comments and DMs
+Instagram, Facebook and TikTok. Short answers, a link, a contact.
+Answer customer questions
+Hours, prices, delivery, order status, on WhatsApp or Instagram.
+Qualify leads from ads
+Click-to-WhatsApp, Instagram and Messenger ads: asks what they want, takes a contact, hands over to sales.
+Qualify and book
+Receptionist or sales assistant: asks, picks a service, books a slot.
+Which channels will customers write on?
+WhatsApp
+Instagram & Facebook
+TikTok
+Website
+2
+How many customers write to you?
+I'm an agency
+I run ad campaigns
+Customer chats a month
+Customer chats a month
+20
+100
+1K
+5K
+20K
+3
+Anything else?
+I'll set the bot up by chatting with Coworker
+US$10 once
+Customers send photos
+Customers send voice messages
+I send WhatsApp broadcasts or appointment reminders
+Send lead events to Meta ads (CAPI)
+What each plan buys you
+What things cost
+
+Estimates in US dollars, not quotes. AI rates from the panel model list and the SDK price list.
+
+Trusted by 150,000+ businesses
+Official Meta Partner
+WhatsApp Business Solution Provider
+Frequently asked questions
+How many contacts can I store?
+
+You can keep your customer base in Chatfuel and manage contacts from one workspace.
+
+Can my team use the inbox?
+
+Yes. Your team can handle live conversations and follow up when automation needs a human.
+
+Can I cancel anytime?
+
+Yes. You can cancel a paid plan at any time from your billing settings.
+
+Are Meta’s WhatsApp fees included?
+
+Meta charges for WhatsApp messages separately from your plan. Chatfuel pays Meta for you, and the fees come out of the same wallet as your plan’s credits, so you get one bill. See WhatsApp pricing for what Meta charges in 2026.
+
+What uses credits?
+
+Three things are metered: AI replies, WhatsApp templates and lead events reported to Meta. Inbox, contacts, bookings, flows and every channel are part of every plan.
+
+Do unused credits roll over?
+
+No. Your plan tops the balance up on each renewal, and what you didn't spend doesn't carry over. Pick the plan by what you'll actually use.
+
+Can I connect integrations?
+
+You can connect tools like Google Sheets, Zapier, Stripe and Chatfuel API.
+
+Do I need technical skills?
+
+No. You can launch with templates and build flows visually.
+
+How fast can I launch?
+
+Most teams can publish a first automation in minutes and improve it over time.
+
+How does annual billing work?
+
+Annual billing lowers the monthly equivalent price and is paid for the year.
+
+What happens when my trial ends?
+
+Your trial comes with a starting balance to test the bot. When it ends, pick a plan here. Your bot and its settings stay.
+
+What if I run out of credits?
+
+Buy a credit pack or turn on auto-reload, and the bot keeps running. Bigger packs cost less per credit, up to 30% off. Need more every month? Move up a plan or contact us and we will help you choose the right setup.
+
+Every Chatfuel plan includes AI-powered chatbots, a shared team inbox, CRM, integrations with tools like Google Sheets and Zapier, and official WhatsApp API access. Start with a free trial and launch your first automation in minutes.
+
+Your AI Co-pilot is ready. Are you?
+
+Join 150,000+ businesses that let AI handle the work.
+
+Get Started Free
+Set up in minutes
+Official Meta & WhatsApp Partner
+Pricing
+Affiliate Program
+Terms of use
+Privacy Policy
+GDPR
+
+© 2026 Chatfuel

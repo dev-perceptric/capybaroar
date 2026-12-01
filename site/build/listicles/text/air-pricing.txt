@@ -1,0 +1,462 @@
+https://air.inc/pricing
+captured 2026-12-01
+
+Features
+Creative Intelligence
+Understand everything about your library
+Conversational Search
+Search that works the way you think
+AI Design & Editing
+Make more of what works with Canvas
+Reviews & Approvals
+Review, comment, and approve in one place
+Storing & Sharing
+Upload, organize, and share creative work
+Solutions
+Use Case
+Digital Asset Management (DAM)
+Store, organize, and find creative assets
+AI Design & Editing
+Make more of what works with Canvas
+Creative Operations
+Enable teams to deliver great work, faster
+Creative Workflows
+From creative intake to delivery, in one flow
+Brand Management
+Keep your brand consistent with every asset
+Industries
+Sports, Media, & Entertainment
+Power high-volume content and campaigns
+Retail & E-Commerce
+Streamline creative production to launch faster
+Education & Nonprofits
+Empower your team to scale creative work
+Tech & SaaS
+Scale content to support rapid product growth
+Agencies
+Deliver exceptional client work at scale
+Air for Enterprise
+
+Scale creative output with enterprise-grade security, SSO, and custom permissions.
+
+Learn More
+Pricing
+Resources
+Skills Lab
+Ready-to-use skills for Air’s Agent and Canvas
+Customer Stories
+How creative teams organize and ship with Air
+Integrations
+Connect Air to the tools your team already uses
+Blog
+Insights, product updates, and company news
+Help Center ↗
+Documentation, guides, and support
+Release Notes ↗
+Updates, improvements, and new features
+About
+Login
+Start for free
+Book a demo
+Login
+Start for free
+Book a demo
+Login
+Start for free
+A plan for every stage
+of creative scale
+
+Growing Teams + Large Orgs
+Individuals + Small Teams
+
+Most Popular
+
+Business
+
+Run your creative operation with confidence.
+
+Best for growing teams
+
+$900
+
+per month billed annually
+
+Book a demo
+
+2 TB Storage
+
+2,000 credits / month
+
+Organize, review, and scale creative work. 
+
+Includes 
+
+Unlimited users 
+
+Advanced sharing permissions  
+
+Comment-only collaborators  
+
+Fast CDN asset delivery  
+
+Public API access 
+
+Integrations with n8n and Zapier 
+
+MCP server access 
+
+Enterprise
+
+Control, security, and support for all creative needs.
+
+For teams operating at scale
+
+Custom
+
+Book a demo
+
+5+ TB Storage
+
+4,000+ credits / month
+
+Everything in Business, plus  
+
+Advanced admin controls and security  
+
+SSO (SAML 2.0)  
+
+Libraries and custom roles for granular access control  
+
+Proxy video workflows  
+
+Ad performance analytics  
+
+Create custom integrations  
+
+Dedicated onboarding manager  
+
+Customer success manager  
+
+Private support Slack channel  
+
+Custom content migration 
+
+Startup and non-profit pricing
+
+We offer reduced pricing for early-stage startups and non-profit organizations. Book a demo with our sales team to see if you qualify.
+
+Book a demo
+Growing Teams + Large Orgs
+Individuals + Small Teams
+Compare plan details
+Business
+
+$900 / Month
+
+Book a demo
+Enterprise
+
+Let's talk
+
+Book a demo
+Usage
+
+Storage
+
+2 TB
+
+5+ TB
+
+Additional storage
+
+1 TB
+
+for $500/yr
+
+1 TB
+
+for $500/yr
+
+Monthly AI credits
+
+2,000
+
+4,000+
+
+Additional AI credits
+
+1,000/month
+
+for $1,000/year
+
+1,000/month
+
+for $1,000/year
+
+Max image or video generations
+
+500 images or 30 videos
+
+1,000 images or 60 videos
+
+Users + Permissions
+
+Total number of users
+
+Unlimited
+
+Unlimited
+
+Comment-only roles
+
+View-only roles
+
+Custom roles
+
+Access-controlled libraries
+
+Multi-workspace configuration
+
+Find + Organize
+
+Conversational search
+
+Version stacking
+
+Advanced sorting and filtering
+
+Duplicate detection
+
+Custom fields
+
+Store + Deliver
+
+Air Flow desktop sync
+
+Chrome Extension
+
+CDN links
+
+Deletion recovery
+
+90 days
+
+180 days
+
+Custom Sharing + Showcases
+
+Create showcases
+
+Add cover image
+
+Add boards
+
+Hide metadata
+
+Custom logo
+
+Custom colors
+
+Set Light/Dark Mode
+
+Custom font
+
+Remove Air logo
+
+Add text blocks
+
+Add image/video blocks
+
+Add link blocks
+
+Add sub-pages
+
+Review + Collaborate
+
+Commenting and annotation
+
+Timestamp commenting on video
+
+Content collection forms
+
+Share links
+
+Share link passcode protection
+
+Share link expiration dates
+
+Share link name and email gating
+
+Proxy videos
+
+Edit + Create
+
+Mobile App
+
+Context Layer
+
+Canvas
+
+Agentic chat
+
+Image editing + creation
+
+Image-to-video
+
+Video trimming
+
+Access to all models
+
+AI + Intelligence
+
+Image intelligence
+
+Video intelligence
+
+Document Intelligence
+
+Facial recognition
+
+Color recognition
+
+Optical Character Recognition
+
+IPTC
+
+Automate + Integrate
+
+Figma, Canva
+
+Dropbox, Drive, Box, Sharepoint
+
+Adobe Premiere
+
+Slack
+
+Zapier, N8N, and make.com
+
+Public API
+
+MCP Server
+
+Sanity and Wordpress CMS
+
+Shopify
+
+Ad Performance Analytics
+
+Security + Admin
+
+SOC 2 Type II
+
+Reporting & analytics
+
+Automated content expiration
+
+SSO via SAML 2.0
+
+Session duration / inactivity logout
+
+Custom data backups
+
+Workspace configuration
+
+Let’s clear the Air. Frequently asked questions.
+
+What do I get on the Free plan?
+
+The Free plan includes 100 credits per month—enough for around 20 AI-generated images or 2 AI-generated videos. No time limit, no credit card required. It's a real workspace, not a trial.
+
+Which plan makes the most sense for me?
+
+Free: Perfect for exploring Air
+
+Starter: Best for individual creators and small teams
+
+Business: Best for growing teams
+
+Enterprise: For teams operating at scale
+
+How many users are included?
+
+Free includes up to 3 users and Starter includes up to 5. Need more? Business and Enterprise include unlimited users, so you can invite your whole team, your clients, and your stakeholders without paying per seat.
+
+How much storage do I get on my plan?
+
+Free includes 10 GB, Starter includes 200 GB, Business includes 2 TB, and Enterprise includes 5+ TB. Need more? You can add storage in 1 TB increments: $50/month or $500/year on Business, and $500/year on Enterprise.
+
+How do credits work on Air?
+
+Credits are Air’s currency for creating and editing with AI, including image editing and video creation. Every action draws from your monthly balance. How many credits an action uses depends on the type of activity and the model, since different models cost different amounts. Your plan determines how many credits you start with each month. Storage is separate and doesn’t use credits. Learn more about credits.
+
+Can I buy more credits if I need them?
+
+Yes, on Starter, Business and Enterprise. A credit pack adds 1,000 credits to your balance every month for $1,000/yr. Extra credits refresh each month along with your plan’s own credits and don’t roll over.
+
+The Free plan can’t add credits. If you’re running out, upgrade to Starter or above, or talk to our team about what makes sense for your workload.
+
+Do credits roll over month to month?
+
+They don't. Credits reset at the start of each monthly billing cycle. If you're regularly running close to your limit, it's a good sign you're ready for a higher plan or you can purchase additional credits as needed.
+
+What models do I get access to?
+
+Air gives you access to over 50 premium models in one place. Every plan — Free through Enterprise — gets the same suite of AI models for image editing, video creation, and generation in Canvas. You're never on a slower tier of AI based on what you pay. We continuously add new models as they're released.
+
+How does Air handle my data?
+
+Your content is yours. Air claims no ownership over anything you upload, and all data is encrypted at rest and in transit. We never use your files or assets to train AI models. Air is SOC 2 Type II certified, meaning our security practices have been independently audited. Need to permanently delete your data? Our support team can process that request. For full details, see our Privacy Policy.
+
+We already use Google Drive or Dropbox and Frame.io? Why would we switch to Air?
+
+Google Drive and Dropbox store files. They weren't built for teams whose work is the files. Air gives your library a visual, searchable home find an asset by what's in it, not what it's named. Review and approve without switching tools. Every version in one place, no naming conventions required.
+
+If you're using Frame.io for video review, Air covers the same ground—timestamp comments, frame-accurate feedback, external review links—but your video lives alongside images, design files, and documents in one searchable workspace.
+
+Where Air pulls furthest ahead is Canvas. None of those tools can take approved assets and scale them across formats and channels using AI — resizing, generating variations, removing backgrounds — without switching tools. If your team is spending time on production work that should be automated, that's the gap Air closes.
+
+We're already using a DAM. Why would we switch to Air?
+
+Most DAMs were designed when content volume was lower, the bar for UX was lower, and AI didn't exist. They're built for storage and retrieval—not for the full arc of creative work.
+
+Air does everything a DAM does and adds real-time collaboration, structured approval workflows, and Canvas: an AI editing workspace that scales the assets already in your library without starting from scratch. If your team is paying for a DAM and a separate layer of creative tools, Air is likely doing the work of both—and keeping it all connected.
+
+Features
+Creative Intelligence
+Conversational Search
+AI Design & Editing
+Reviews & Approvals
+Storing & Sharing
+Use Cases
+Enterprise
+Digital Asset Management
+Creative Workflows
+Creative Operations
+Brand Management
+Industries
+Sports, Media & Entertainment
+Retail & E-Commerce
+Education & Nonprofits
+Agencies
+Tech & SaaS
+Resources
+Blog
+DAM Guide
+Best DAM Solutions
+Customer Stories
+Help Center
+Integrations
+What’s New
+Company
+About
+Pricing
+Careers
+Security
+Status
+Book a demo
+
+©2026 Air Inc. All rights reserved.
+
+Terms
+Privacy
+Manage Cookies

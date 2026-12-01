@@ -1,0 +1,392 @@
+https://postnitro.ai
+captured 2026-12-01
+
+New: make videos in the new video editor, or turn any carousel or image into one. Try it →
+
+THE DESIGN ENGINE FOR SOCIAL POSTS
+The AI carousel maker that designs and schedules your posts.
+
+Carousels, image posts and animated video — designed with AI or by hand in a freeform drag-and-drop editor, on your brand kit, then scheduled straight to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest.
+
+Design Your First Post
+
+Free to start · No credit card required
+
+PUBLISHES TO
+Schedule to LinkedIn
+Schedule to Instagram
+Schedule to TikTok
+Schedule to Threads
+Schedule to Facebook
+Schedule to Pinterest
+Templates · 4:5
+BRAND KIT
+100+ TEMPLATES AND YOU CAN CREATE YOUR OWN
+FOR AGENTS
+Give your agent access to PostNitro
+
+Install from Claude's or ChatGPT's directory in one click — OAuth sign-in, no API key to fetch. Or drive the same engine from your terminal.
+
+Connect Claude
+Connect ChatGPT
+npm install -g @postnitro/cli
+5.0
+86,000+ creators
+200+ platforms embed our editor including...
+Circleboom
+ContentStudio
+Publer
+RADAAR
+
+TRY IT, NOT A VIDEO
+
+Drag anything anywhere.
+No signup, no trial, no card. Pick a template, then drag, resize and layer anything on it — freeform will even run a single image across two slides. The same editor 200+ other platforms embed.
+Try it, not a video
+Open the editor
+Open the editor
+
+Opens full screen. Nothing is saved unless you create an account.
+
+TEMPLATES
+
+100+ templates, all editable
+
+Built for a 4:5 feed and sized for LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest. Apply a brand kit and every one of them redraws in your colours.
+
+Customise any template and save it as your own.
+
+Browse all templates
+From idea to scheduled post in three steps
+01
+Bring the idea
+
+A topic, an article URL, text you already wrote, or a post from X. Pick how many slides and PostNitro writes and designs them.
+
+02
+Make it yours
+
+Your brand kit is already applied. Swap the template, edit any slide, change a headline — or leave it and move on.
+
+03
+Publish or export
+
+Schedule it and PostNitro publishes natively to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest. Or export PNG, PDF or MP4 and post it yourself.
+
+Start designing — free
+01
+DESIGN
+Every part of the post is yours to shape
+
+Ask for it in chat, or open the canvas and set it yourself. Either way it comes out in your fonts, your colours, your logo — which is the part a publishing API cannot do for you.
+
+Carousels, image posts and video
+
+Three formats out of one engine. Same templates, same brand kit, same publishing — pick the shape the platform rewards.
+
+Carousels
+Multi-slide decks in 4:5, 1:1 or 16:9. Exported per slide as PNG, or as a single document.
+Single-image posts
+One frame, same templates and brand kit, for the days a carousel is more than the idea needs.
+Animated video posts
+Your slides become scenes in an MP4 — five to sixty seconds, animated text, and a track over the top.
+Editable designs
+Skip the render and keep the design open, so you or a teammate can finish it in the editor.
+Formats
+Nitro Chat designs it with you
+
+An AI agent that sits beside the canvas. Describe the post, or paste the script you already wrote — then keep talking to change any slide, any colour, any layout.
+
+Start from anything
+A topic, an article URL, an X post, or your own text mapped onto slides with your wording kept.
+Approve the outline first
+It drafts the structure and waits. You say yes, and only then does it write the deck.
+Edit by asking
+Rewrite a slide, set exact wording, add, remove or reorder — including turning a slide into an infographic.
+Restyle by asking
+Colours, gradients, font pairs, canvas size, brand. Every palette is contrast-checked before it lands.
+Nitro Chat
+Your brand kit does the design work
+
+Upload your fonts, colours, logo and headshots once. Every template redraws in your identity the moment you apply it.
+
+Colours you saved
+Keep your exact palette as a preset — flat or gradient — and reuse it on every post.
+Fonts, including your own
+Pair from 100+ typefaces, or upload the licensed faces the rest of your brand already uses.
+Logo, name and handle
+Held per brand, so moving from one client to the next is a single switch.
+Team headshots
+Put a real face on the post. Several per kit, so whoever wrote it can sign it.
+Brand kit
+Then open the canvas and put it exactly where you want it
+
+Chat gets you most of the way. The canvas is where freeform takes over — drag a headline off the grid, let an image run past the edge onto the next slide, and save the result so you never rebuild it.
+
+Any canvas size
+4:5, 1:1, 9:16 and 16:9, so one idea fits the feed, the grid and the story.
+Layouts, including infographics
+Columns, counters and cycles for the slides where a paragraph will not carry it.
+Backgrounds and elements
+Images, gradients and design elements, on one slide or across the whole deck.
+Save it as a template
+Turn your best deck into a template. Yours and your team's from then on.
+Canvas
+AI images per slide
+Generated from the slide's own content, as a background or inline — every slide, or only the ones that gain from it.
+Choose your AI model
+Fast for volume, frontier for the posts that matter. Switch it per generation.
+It learns your voice
+Point it at your knowledge base and the copy it writes reads like you wrote it.
+Write in their language
+Generate in the language your audience reads, not only the one you prompted in.
+100+ templates
+Every one of them recoloured by your brand kit the moment you apply it.
+Paste your own content
+Paste your content as plain text or import it from a CSV file and we will map it to your template
+02
+SCHEDULE
+Designed, then actually posted
+
+PostNitro publishes to the account itself — not a reminder, not a link waiting in your notifications. Plan the month in one view and let it run.
+
+One view for the whole month
+
+Scheduled posts and drafts side by side. Open any one straight from the planner, change the caption or the design, and put it back.
+
+Drafts and scheduled together
+Park an idea as a draft, then give it a slot once you are happy with it.
+Edit without leaving
+Change a caption, swap the design or move the slot from inside the planner.
+It posts on its own
+Set the time and close the tab. PostNitro publishes natively to the account.
+One design, four captions
+Send it to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest — each with its own caption.
+Planner
+Connect in a click
+Sign in to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest. Ten accounts on Creator+, thirty on Team+.
+A caption per network
+Write one for all six, or a different one for each. Hashtags are pulled out for you.
+Written to the limit
+Each network's character count as you type, and AI on hand to tighten one that runs long.
+Instagram stories too
+Post the design to the feed as a carousel, image or reel — and to your story at the same time.
+TikTok, slides or video
+Publish a slideshow post or a rendered reel, with music added automatically.
+LinkedIn as a document
+Goes out as a native PDF carousel with its own title — the format LinkedIn actually rewards.
+Audio for your reels
+Search the Audius library from inside PostNitro, or upload your own track, and lay it over the video.
+TikTok's rules, handled
+Privacy, comments, duet and stitch, branded content and AI disclosure — all set before it goes out.
+Built for agencies
+A workspace per client, members with their own access, and approval before anything publishes.
+03
+AUTOMATE
+The same engine, however you drive it
+
+Design by hand in the editor, or let a prompt, a terminal or your own code do it. Same templates, same brand kits, same publishing — and one credit pool across all of them.
+
+Claude
+One-click connect
+
+Listed in Claude's Connector Directory. OAuth, so there is no API key to fetch.
+
+ChatGPT
+One-click install
+
+Listed in ChatGPT's plugin directory. Same OAuth sign-in, same engine.
+
+MCP server
+40 tools
+
+Point any MCP client at mcp.postnitro.ai and the whole engine is callable.
+
+CLI
+npm i -g @postnitro/cli
+
+JSON in, designed post out. Script-safe, built for CI and automations.
+
+Design and schedule in one call
+One request writes the deck, renders it and books the slot. Nothing to poll, nothing to stitch together.
+Set your defaults once
+Template, brand, AI preset and output format persist between sessions, so the next request is one line.
+Every format, headless
+Carousels, image posts and video, from a topic, an article or an X post. No browser in the loop.
+Run the calendar from code
+List, create, update and delete scheduled posts and drafts across all six networks.
+Brand kits over the API
+Create and update kits programmatically, so onboarding a client is a script rather than an afternoon.
+One click from Claude or ChatGPT
+Listed in Claude's Connector Directory and ChatGPT's plugin directory — sign in, no API key to fetch. Plus an OpenClaw skill and a Claude Code plugin.
+n8n, Zapier and Make
+A verified n8n node and both major automation platforms, for the flows you would rather not write.
+AI images inside the design
+Pass a visual brief and generated images are composed into the slides — as backgrounds or in-line — before anything renders.
+Drafts a human can finish
+Ask for a design instead of a file and the deck opens in the editor, ready for someone to approve.
+
+CREATORS
+
+Trusted by 86,000+ creators and marketers
+
+Agencies, solo creators and in-house teams use PostNitro to keep posting without a designer in the loop.
+
+I haven’t used PostNitro daily yet since I’ve been busy planning and building multiple brands, not actively publishing content. Still, I’ve kept my subscription because it’s genuinely one of the best carousel tools I’ve come across. I’ve built several custom templates myself, and the customization options are really solid. It’s easy to create carousels that feel clean and on-brand, not generic. I also like being able to add AI-generated images directly into carousel posts, which is great for text-heavy content. Direct publishing to LinkedIn, TikTok, and Instagram is a big win, and the developer kit with n8n support is perfect if you like automations. Support has been great whenever I’ve reached out. Muneeb has been especially helpful, and overall the product feels thoughtfully built. If you’re doing carousel content for LinkedIn (crazy good reach), X, Threads, or Instagram, it’s definitely worth using.
+AB
+Agentic Breeze
+Founder (Muneeb) has been a pleasure to communicate with. I actually was introduced to postnitro when it first launched privately in FB groups. I kept them in my sight and now I finally make full use of the platform + API to automate caroussel creation. It works perfect with N8N. The only thing that could improve is to add more design customizations. Other than that, no issues! I'm looking forward to scale my social accounts with carousels.
+VH
+Vuong Hoang
+Awesome tool and team - I was an early user of PostNitro and I absolutely love the tool. I also run an agency and have just started using the API connectivity for my clients as well.
+DD
+Don Davis
+The team at Postnitro are great, I have used the platform for a year now and it has simplified my workflow and made the quality of my carousels much better. The team are also very responsive
+C
+Craig
+Post Nitro has proven to be an exceptional tool for making social media carousels. Its simplicity and speed are noteworthy, and the wide range of customization features it offers is impressive. I've been so satisfied with its performance that I've reached out to the creator on several occasions, eagerly inquiring about a paid version. I want to support their remarkable work. It's a pleasure to see such talented creators making tools like this. A big thank you from a satisfied user!
+Peter Hrnčiar
+I created my first ever LinkedIn carousel slides with PostNitro after exploring the crop of available AI enabled carousel makers on the market now. The fit was immediate for me because the interface logic felt native and inherent, and I was able to output a highly professional and credible slide from my first attempt. Unlike most tools today which typically promise XYZ on bold homepage copy but then ultimately fails on the first real user experience, usually through some stunningly obvious flaw in user design, I was able to complete my round trip to PostNitro through the established user logic during the first experience, and that alone feels sane to me, in an increasingly overwhelming world with overpromised and under delivered value. This is a tool that has real tangible value for the LinkedIn ecosystem. Well done.
+GY
+Gary Yong
+I found these guys doing a search using AI tools. They popped up. I looked at the website and I looked at the templates and I said I think I can even navigate this myself. And sure enough the product is easy to use. But most importantly the support was the on five stars. I reached out with a couple questions and I got an immediate response it wasn't just a little chat bot. It was a real human. It was amazing and they actually fixed a template for me. And they keep in touch periodically. Highly recommend them.
+BH
+Bill Heilmann
+Amazing and really helpful tool for content creators! I use PostNitro every day to create content, and it’s been a real time-saver. The AI features and ready-made templates help me create posts in just a few minutes. It’s easy to use and saves me both time and money. Highly recommend it.
+S
+Sergey
+The tool is as straightforward as it can get. Super simple to use and there is almost no learning curve, so the experience is awesome. Support is also really responsive and resolutive. Keep doing this amazing job, guys!
+Victor Rhea
+I'm impressed with how PostNitro streamlines the process of creating carousel posts. It's a real time-saver, allowing users to focus more on their content strategy rather than spending excessive time on design.
+Nazish Dogar
+Got a recommendation from @iamshackelford on using http://postnitro.ai for AI carousel creation, and I'm super impressed. Saves a crazy amount of time. If you create content for LinkedIn, check it out!
+Nicholas Kirchner
+The user interface is a breeze to navigate, making even the most complex design concepts feel like child's play :D Few clicks. And you can mix & match templates, and sprinkle in some eye-popping graphics.
+Arz
+@Awan_Sahab @postnitroai @seeratawan01 incredible tool. It also works great in Italian. Time saved + two hours!
+Luca Troso
+It is really very useful, and the UI design is very beautiful, the interaction is particularly smooth, and it is very good for AI scenarios
+Stone Lee
+@pxue @Awan_Sahab @Reddit @postnitroai PostNitro UX is the best that I saw so far, try it out!
+Igor ✊ Momentum
+Awesome application. Super impressed with the simplicity of the tool.
+Venkatesh Balasubramanian
+Just love PostNitro, very convenient tool (and easy to use, which is a must for me)
+Darya Antonyuk
+Fantastic job with PostNitro! Your AI-driven approach is a game-changer for marketers and creators alike. Wishing the team all the best in this exciting new journey. 🚀
+Artem Konovalov 💎
+Postnitro makes it incredibly easy for even a 5-year-old kid to create a beautifully amazing carousel.
+Abhishek S Chauhan
+PostNitro is the superhero for content creators. The UI is your sidekick, simplifying complex design tasks.
+AG
+Aurora Guerra
+Incredible product! I utilize it consistently, and I enthusiastically recommend it for its outstanding effectiveness.
+QA
+Qaisar Ansar Kasana
+Been using for some inspiration and quick content generation... Just amazing ❤️💪🏻 #postnitro #socialmediamarketing
+Antonio Bologna ⚡️
+Postnitro is ❤️‍🔥
+Waqar Azeem
+One of the best products. I rank them the best
+A
+Aitana
+I am always on the lookout for tools that save me time, and I wanted to share this resource. If you like to create carousels for social, check out https://postnitro.ai/ They have a pretty cool UI that's easy to use, and you can try it out for free during their public beta.
+KH
+Kathryn H. Brown
+Read their stories
+Start designing — free
+
+QUESTIONS
+
+What PostNitro actually does
+Everything below matches the capability sheet at /facts. If something here contradicts another page, this and /facts are the ones that are right.
+What is PostNitro?
+PostNitro is a design engine for social content. It writes and designs carousel posts, single-image posts and short animated video on your brand kit, then schedules and publishes them natively to LinkedIn, Instagram, TikTok, Threads, Facebook and Pinterest. You can drive it from the editor, from Claude or ChatGPT, from your terminal, or from your own code.
+Which platforms can I create for, and which can PostNitro publish to?
+Does PostNitro actually publish, or just remind me to?
+What can I export?
+Is the video AI-generated?
+What can I feed it?
+Can I use my own branding?
+Can an AI agent use PostNitro?
+How many templates are there?
+What does it cost?
+What support is available?
+What is your cancellation and refund policy?
+
+The design engine for social content. Design it, schedule it, publish it — by hand or by agent.
+
+PRODUCTS
+
+Carousel Templates
+Carousel Makers by Platform
+LinkedIn Carousel Maker
+Instagram Carousel Maker
+TikTok Carousel Maker
+X (Twitter) Carousel Maker
+Threads Carousel Maker
+Facebook Carousel Maker
+Pinterest Carousel Maker
+Chrome Extension
+Embed for Platforms
+Embed SDK
+Embed API
+NEW
+OpenClaw
+NEW
+PostNitro for Claude
+NEW
+PostNitro for ChatGPT
+NEW
+For AI Agents
+NEW
+MCP Server
+NEW
+PostNitro CLI
+NEW
+
+SCHEDULING
+
+Social Media Scheduler
+LinkedIn Scheduling
+Instagram Scheduling
+TikTok Scheduling
+Threads Scheduling
+Facebook Scheduling
+Pinterest Scheduling
+
+COMPARE
+
+PostNitro vs aiCarousels
+PostNitro vs Contentdrips
+PostNitro vs Taplio
+PostNitro vs Supergrow
+PostNitro vs Canva
+FREE TOOLS
+Twitter Banner Maker
+LinkedIn Banner Maker
+Instagram Grid Maker
+LinkedIn Text Formatter
+LinkedIn Post Generator
+Instagram Safe Zone Checker
+TikTok Safe Zone Checker
+YouTube Safe Zone Checker
+Character Counter
+Add Background to Image
+Image Resizer
+AI Summarizer
+
+RESOURCES
+
+Docs
+Blog
+Changelog
+Pricing & Plans
+Affiliates
+Facts
+
+2026 PostNitro Inc. All rights reserved.
+
+Contact Support
+Terms
+Privacy

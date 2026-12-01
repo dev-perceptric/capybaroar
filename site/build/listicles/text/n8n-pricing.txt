@@ -1,0 +1,954 @@
+https://n8n.io/pricing/
+captured 2026-12-01
+
+n8n Plans and Pricing - n8n.io
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+212K
+SIGN IN
+GET STARTED
+
+See llms.txt for all machine-readable content.
+
+Pricing
+
+All plans include unlimited users and workflows and every integration. Pricing is 
+based on monthly workflow executions, regardless of complexity.
+
+Monthly
+Annually
+(Save 17%)
+Starter
+
+Build and run your first workflows and agents.
+
+$20
+/mo, billed annually
+2.5k
+workflow executions
+with unlimited steps
+START FREE TRIAL
+
+No credit card required
+
+Hosted by n8n
+
+This plan includes:
+
+1 shared project
+5 concurrent executions
+Agents, MCP and AI nodes
+1,600 Assistant credits/month
+AI models without API keys
+Forum support
+Pro
+
+For solo builders and small teams running automations in production.
+
+$50
+/mo, billed annually
+10k
+workflow executions
+with unlimited steps
+START FREE TRIAL
+
+No credit card required
+
+Hosted by n8n
+
+Everything in Starter plan, plus:
+
+3 shared projects
+Up to 50 concurrent executions
+7 days of insights
+Up to 9,600 Assistant credits/month
+Admin roles
+Metric-based evaluations
+Workflow history
+Business
+
+For companies with < 100 employees needing collaboration and scale.
+
+$800
+/mo, billed annually
+40k
+workflow executions
+with unlimited steps
+START FREE TRIAL
+
+Self-hosted only
+
+Self-hosted
+Hosted by n8n?
+
+Everything in Pro plan, plus:
+
+6 shared projects
+SSO and LDAP
+30 days of insights
+Assistant (preview)
+Multiple environments
+Queue mode for scaling
+Version control using Git
+Forum support
+Enterprise
+
+For organizations with strict compliance and governance needs.
+
+Contact Sales
+Custom workflow executions
+CONTACT SALES
+Hosted by n8n
+or
+Self-hosted
+
+Everything in Business plan, plus:
+
+Unlimited shared projects
+200+ concurrent executions
+365 days of insights
+External secret store integration
+End-user credentials (preview)
+Log streaming
+Extended data retention
+Dedicated support with SLA
+Assistant preview on request
+If it doesn’t run, 
+you don’t pay
+
+Unlike other tools that charge per step or user, n8n lets you build freely and only pay when a workflow runs from start to finish.
+
+GET STARTED
+TALK TO SALES
+Need something a bit different?
+Startup plan
+
+Under 20 employees? Check if you qualify for our Startup plan and get 50% off Business.
+
+LEARN MORE
+Community Edition
+
+A standard, self-hosted version of n8n is available on GitHub.
+
+212,672
+LEARN MORE
+
+Trusted by teams building smarter workflows.
+
+What’s included?
+Cloud
+Self-hosted
+CORE FEATURES
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Leading editor UI
+	
+Included
+	
+Included
+	
+Included
+
+
+Assistant (preview)
+	
+Included
+	
+Included
+	
+ON REQUEST
+
+
+Assistant credits (preview)
+	
+1,600/MONTH
+	
+UP TO 9,600/MONTH
+	
+N/A
+
+
+All integrations (nodes)
+	
+Included
+	
+Included
+	
+Included
+
+
+Workflow templates
+	
+Included
+	
+Included
+	
+Included
+
+
+Data tables
+	
+Included
+	
+Included
+	
+Included
+
+
+Workflow history - max days
+	
+1
+	
+5
+	
+365+
+AGENTS
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Agents (preview)
+	
+Included
+	
+Included
+	
+Included
+
+
+AI Agent node and AI steps
+	
+Included
+	
+Included
+	
+Included
+
+
+MCP Server Trigger
+	
+Included
+	
+Included
+	
+Included
+
+
+MCP Client
+	
+Included
+	
+Included
+	
+Included
+
+
+Instance-level MCP
+	
+Included
+	
+Included
+	
+Included
+
+
+Human approval for tool calls
+	
+Included
+	
+Included
+	
+Included
+
+
+Hosted and embedded chat
+	
+Included
+	
+Included
+	
+Included
+
+
+Gateway credits
+	
+Included
+	
+Included
+	
+Not included
+TEST AND MONITOR AI
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Light evaluations
+	
+Included
+	
+Included
+	
+Included
+
+
+Metric-based evaluations
+	
+1 WORKFLOW
+	
+UNLIMITED
+	
+UNLIMITED
+
+
+LangSmith tracing
+	
+AVAILABLE IN SELF-HOSTED
+
+
+OpenTelemetry tracing (preview)
+	
+AVAILABLE IN SELF-HOSTED
+DEVELOPER TOOLS
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Code steps in workflows (JS/Python)
+	
+Included
+	
+Included
+	
+Included
+
+
+Custom API requests (HTTP, GraphQL, etc.)
+	
+Included
+	
+Included
+	
+Included
+
+
+Import cURL commands
+	
+Included
+	
+Included
+	
+Included
+
+
+Trigger from webhooks, queues
+	
+Included
+	
+Included
+	
+Included
+
+
+Control n8n via API
+	
+Included
+	
+Included
+	
+Included
+
+
+Control n8n via CLI
+	
+Included
+	
+Included
+	
+Included
+
+
+Run bash scripts
+	
+AVAILABLE IN SELF-HOSTED
+
+
+Custom nodes
+	
+AVAILABLE IN SELF-HOSTED
+
+
+Global Variables
+	
+Not included
+	
+Included
+	
+Included
+
+
+Control n8n via API - additional scope control
+	
+Not included
+	
+Not included
+	
+Included
+ENVIRONMENTS AND VERSION CONTROL
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Environments
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Version control using Git
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Instances included
+	
+Not included
+	
+Not included
+	
+2 (DEV, PROD)
+
+
+Workflow Diff
+	
+Not included
+	
+Not included
+	
+Included
+EXECUTIONS AND LIMITS
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Max active workflows
+	
+UNLIMITED
+	
+UNLIMITED
+	
+UNLIMITED
+
+
+Automatic retries
+	
+Included
+	
+Included
+	
+Included
+
+
+Max saved executions
+	
+2.5K
+	
+25K
+	
+50K
+
+
+Saved-execution storage
+	
+2.5 GB
+	
+25 GB
+	
+50 GB
+
+
+Max execution log retention
+	
+7 DAYS
+	
+30 DAYS
+	
+UNLIMITED
+
+
+Concurrent executions
+	
+5
+	
+20 / 50
+	
+200+
+
+
+Max execution duration
+	
+5 MIN
+	
+40 MIN
+	
+40 MIN
+
+
+Overage fees
+	
+CAPPED
+	
+CAPPED
+	
+CUSTOM
+SECURITY AND CREDENTIALS
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+AI usage controls
+	
+Included
+	
+Included
+	
+Included
+
+
+Encrypted credential store
+	
+Included
+	
+Included
+	
+Included
+
+
+Credential sharing
+	
+Included
+	
+Included
+	
+Included
+
+
+SSO and LDAP
+	
+Not included
+	
+Not included
+	
+Included
+
+
+End-user credentials (preview)
+	
+Not included
+	
+Not included
+	
+Included
+
+
+External secret store integration
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Execution data redaction
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Enforce 2FA across the instance
+	
+Not included
+	
+Not included
+	
+Included
+DEBUGGING
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Execution logging
+	
+Included
+	
+Included
+	
+Included
+
+
+Error workflows
+	
+Included
+	
+Included
+	
+Included
+
+
+Debug in editor
+	
+Included
+	
+Included
+	
+Included
+
+
+Search executions by the data they contain
+	
+Not included
+	
+Included
+	
+Included
+
+
+Audit logging
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Stream logs to external services (e.g. Datadog)
+	
+Not included
+	
+Not included
+	
+Included
+COLLABORATION
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Users
+	
+UNLIMITED
+	
+UNLIMITED
+	
+UNLIMITED
+
+
+Shared projects
+	
+1
+	
+3
+	
+UNLIMITED
+
+
+Project admins
+	
+Included
+	
+Included
+	
+Included
+
+
+Project editors
+	
+Not included
+	
+Included
+	
+Included
+
+
+Instance admins
+	
+Not included
+	
+Included
+	
+Included
+
+
+Project viewers
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Custom roles
+	
+Not included
+	
+Not included
+	
+Included
+ENTERPRISE SCALING
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Queue mode (Multiple instances)
+	
+Not included
+	
+Not included
+	
+Included
+
+
+External storage in S3
+	
+N/A
+	
+N/A
+	
+N/A
+
+
+Worker view
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Multi-main
+	
+Not included
+	
+Not included
+	
+COMING SOON
+INSIGHTS
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Overview banner
+	
+Included
+	
+Included
+	
+Included
+
+
+Table with workflow metrics and sorting feature
+	
+Not included
+	
+Included
+	
+Included
+
+
+Dashboard with evolution over time
+	
+Not included
+	
+Included
+	
+Included
+
+
+Filtering: date range
+	
+Not included
+	
+7-14 DAYS
+	
+24H TO 365 DAYS
+
+
+Granularity
+	
+Not included
+	
+DAYS
+	
+HOURLY, DAILY, WEEKLY
+SUPPORT
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Access to our friendly forum
+	
+Included
+	
+Included
+	
+Included
+
+
+Email support
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Dedicated support with SLA
+	
+Not included
+	
+Not included
+	
+Included
+BILLING AND CONTRACT
+	
+STARTER
+	
+PRO
+	
+ENTERPRISE
+
+
+Pay by invoice
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Sales assisted procurement
+	
+Not included
+	
+Not included
+	
+Included
+See your work working
+What’s included in the n8n free trial?
+What are executions (and why are they more powerful than on other products)?
+How do Assistant credits work?
+How can I assess how many production executions I need?
+How will I see how many production executions I've used?
+How many executions does n8n keep, and for how long?
+How does n8n monitor my usage on a self-hosted instance?
+Is the Business plan available on n8n Cloud?
+Does the Business plan include support?
+What is the difference between forum and dedicated support?
+What does 'collaborate on workflows' mean?
+What happens after I subscribe? How does the upgrade from Community to Business work?
+On how many instances can I apply my Business or Enterprise plan license key?
+I subscribed to the Business or Enterprise plan. What happens when I hit my quota?
+Can I cancel my Business plan subscription?
+Can I pay by invoice?
+Is n8n secure? Where is my data stored?
+Do you have an affiliate program?
+Do you offer a discount for startups?
+If I’m self-hosting, why would I pay based on execution usage?
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+STATUS
+DOCS
+CHANGELOG
+AI AGENT REPORT
+N8N ALTERNATIVES
+EDUCATION
+EVENTS
+PARTNERS
+N8N ON SAP
+JOIN USER TESTS
+MERCH
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+;

@@ -55,5 +55,21 @@
   {"id": "rebrandly", "name": "Rebrandly", "domain": "rebrandly.com", "home": "https://www.rebrandly.com", "pricing": "https://www.rebrandly.com/pricing"},
   {"id": "feedly", "name": "Feedly", "domain": "feedly.com", "home": "https://feedly.com", "pricing": "https://feedly.com/i/pro"},
   {"id": "shopify", "name": "Shopify", "domain": "shopify.com", "home": "https://www.shopify.com", "pricing": "https://www.shopify.com/pricing"},
-  {"id": "giphy", "name": "GIPHY", "domain": "giphy.com", "home": "https://giphy.com", "pricing": "https://giphy.com"}
+  {"id": "giphy", "name": "GIPHY", "domain": "giphy.com", "home": "https://giphy.com", "pricing": "https://giphy.com"},
+  {"id": "aicarousels", "name": "aiCarousels", "domain": "aicarousels.com", "home": "https://www.aicarousels.com", "pricing": "https://www.aicarousels.com/pricing"},
+  {"id": "postnitro", "name": "PostNitro", "domain": "postnitro.ai", "home": "https://postnitro.ai", "pricing": "https://postnitro.ai/pricing"},
+  {"id": "n8n", "name": "n8n", "domain": "n8n.io", "home": "https://n8n.io", "pricing": "https://n8n.io/pricing/"},
+  {"id": "msdesigner", "name": "Microsoft Designer", "domain": "designer.microsoft.com", "home": "https://designer.microsoft.com", "pricing": "https://designer.microsoft.com"},
+  {"id": "figma", "name": "Figma", "domain": "figma.com", "home": "https://www.figma.com", "pricing": "https://www.figma.com/pricing/"},
+  {"id": "kittl", "name": "Kittl", "domain": "kittl.com", "home": "https://www.kittl.com", "pricing": "https://www.kittl.com/pricing"},
+  {"id": "picsart", "name": "Picsart", "domain": "picsart.com", "home": "https://picsart.com", "pricing": "https://picsart.com/pricing"},
+  {"id": "brandfolder", "name": "Brandfolder", "domain": "brandfolder.com", "home": "https://brandfolder.com", "pricing": "https://brandfolder.com/pricing/"},
+  {"id": "air", "name": "Air", "domain": "air.inc", "home": "https://air.inc", "pricing": "https://air.inc/pricing"},
+  {"id": "frontify", "name": "Frontify", "domain": "frontify.com", "home": "https://www.frontify.com/en", "pricing": "https://www.frontify.com/en/pricing"},
+  {"id": "inshot", "name": "InShot", "domain": "inshot.com", "home": "https://inshot.com", "pricing": "https://inshot.com"},
+  {"id": "kinemaster", "name": "KineMaster", "domain": "kinemaster.com", "home": "https://www.kinemaster.com", "pricing": "https://www.kinemaster.com"},
+  {"id": "vn", "name": "VN Video Editor", "domain": "vlognow.me", "home": "https://www.vlognow.me", "pricing": "https://www.vlognow.me"},
+  {"id": "chatfuel", "name": "Chatfuel", "domain": "chatfuel.com", "home": "https://chatfuel.com", "pricing": "https://chatfuel.com/pricing"},
+  {"id": "inro", "name": "inro", "domain": "inro.social", "home": "https://www.inro.social", "pricing": "https://www.inro.social/pricing"},
+  {"id": "creatorflow", "name": "CreatorFlow", "domain": "creatorflow.so", "home": "https://creatorflow.so", "pricing": "https://creatorflow.so/pricing"}
 ]
