@@ -51,8 +51,8 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant AI caption generator tools for teams that want to caption, schedule and answer comments in one place. Instead of only writing one caption on request, its AI agent plans a week of posts, captions included, and saves them as drafts for review. Paid plans also make AI images and video, so the caption and the visual arrive together. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
-         'pros': ['<a href="/ai-studio">AI writing</a> for captions on paid plans',
+         'overview': '<p>Capybaroar is one of the most relevant AI caption generator tools for teams that want to caption, schedule and answer comments in one place. Instead of only writing one caption on request, its AI agent plans a week of posts, captions included, and saves them as drafts for review. Every plan also makes AI images and video, so the caption and the visual arrive together. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'pros': ['<a href="/ai-studio">AI writing</a> for captions on every plan',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts a week of posts',
                   '<a href="/social-media-scheduler">Schedules each post to 14 networks</a>',
                   '<a href="/social-media-inbox">Suggested replies</a> in one inbox',

@@ -35,7 +35,7 @@ POST = {
             ('An agency', ['capybaroar', 'socialpilot', 'vistasocial']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'typefully']),
+            ('Free or under $10', ['buffer', 'publer', 'typefully']),
             ('$10 to $50', ['capybaroar', 'metricool', 'contentstudio', 'socialpilot', 'postiz', 'taplio']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'agorapulse', 'sprout', 'taplio']),
             ('More than $150', ['sprout', 'taplio'])]},
@@ -112,6 +112,6 @@ POST = {
         ('How do LinkedIn post schedulers publish posts?', 'LinkedIn post schedulers publish posts through LinkedIn\'s official API. You write the post in a web app or browser extension, add images, video or a PDF and pick a time. The tool sends it for you, and many can add a first comment right after the post goes live.'),
         ('Why use a LinkedIn post scheduler for your brand?', 'A LinkedIn post scheduler keeps your profile and company page posting on a steady rhythm. You write a week of posts in one sitting, post when your network is online and keep a founder and a company page on one plan. That saves time and keeps you visible in the feed.'),
         ('What features should modern LinkedIn post schedulers include?', 'Modern LinkedIn post schedulers should support profiles and company pages, PDF carousels, first comment scheduling and analytics on each post. Teams also need approvals once several people write. The newest tools add an AI agent that plans and writes the week, and they put LinkedIn on one calendar with every other network.'),
-        ('Which tool is recommended for teams that need more than LinkedIn scheduling?', 'For teams that need more than LinkedIn scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Founders who only care about LinkedIn growth may prefer Taplio, and writers who post on LinkedIn and X may prefer Typefully.'),
+        ('Which tool is recommended for teams that need more than LinkedIn scheduling?', 'For teams that need more than LinkedIn scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox, analytics and an AI agent on every plan. Founders who only care about LinkedIn growth may prefer Taplio, and writers who post on LinkedIn and X may prefer Typefully.'),
     ],
 }

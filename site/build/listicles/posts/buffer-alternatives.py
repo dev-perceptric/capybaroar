@@ -35,7 +35,7 @@ POST = {
             ('I want deeper reports', ['sprout', 'metricool', 'vistasocial']),
             ('I want more AI help', ['capybaroar', 'contentstudio', 'socialbee'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'publer', 'zoho', 'typefully']),
+            ('Free or under $10', ['publer', 'zoho', 'typefully']),
             ('$10 to $50', ['capybaroar', 'metricool', 'socialpilot', 'socialbee', 'contentstudio', 'later']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'hootsuite']),
             ('More than $150', ['sprout', 'hootsuite'])]},
@@ -52,12 +52,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant Buffer alternatives for teams that want to grow past a few channels without a per-channel bill. Instead of only queuing posts, it plans and writes a week of drafts with an AI agent on paid plans. Pro costs $49 a month for 30 channels and 5 members, and Free covers 3 channels with an inbox and analytics. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant Buffer alternatives for teams that want to grow past a few channels without a per-channel bill. Instead of only queuing posts, it plans and writes a week of drafts with an AI agent on every plan. Pro costs $49 a month for 30 channels and unlimited seats, and Solo covers 5 channels for $15 with an inbox and analytics. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/posting-queue">Posting queues</a> and <a href="/bulk-scheduling">bulk upload</a>',
                   '<a href="/social-media-calendar">One calendar</a> for up to 30 channels on Pro',
                   '<a href="/ai-social-media-agent">AI agent</a> that plans and writes drafts',
                   '<a href="/social-media-inbox">Inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
-                  '<a href="/pricing">Free plan</a> with <a href="/mcp">MCP and REST API</a>'],
+                  '<a href="/pricing">Plans from $15</a> with <a href="/mcp">MCP and REST API</a>'],
          'cons': ['Not a bare-bones posting queue']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Inbox plus brand monitoring',
          'overview': '<p>Hootsuite is one of the most established Buffer alternatives for brand teams that have outgrown a simple queue. It charges per user instead of per channel, and Standard covers up to 10 social accounts with unlimited scheduled posts. Every plan adds one inbox for messages and comments, brand and competitor monitoring, and Wisdom AI for posts and images. This makes it a common choice for social media pros who run busy brand accounts.</p>',

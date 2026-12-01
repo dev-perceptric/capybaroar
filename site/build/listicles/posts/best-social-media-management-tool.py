@@ -52,12 +52,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media management tools for teams that want to grow from one person to a full agency on one account. Instead of only scheduling posts, it adds an AI agent, one inbox and approvals, and clients who only approve posts never take a seat. Creator covers 1 person, Pro covers 5 members and Agency covers 15 members with unlimited brands. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media management tools for teams that want to grow from one person to a full agency on one account. Instead of only scheduling posts, it adds an AI agent, one inbox and approvals, and clients who only approve posts never take a seat. Solo covers 1 person and Creator covers 3 seats, while Pro and Agency have unlimited seats, with unlimited client brands on Agency. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">Scheduling to 14 networks</a> on every plan',
                   '<a href="/bulk-scheduling">Bulk upload</a> and <a href="/posting-queue">queues</a> for busy weeks',
-                  '<a href="/brands-and-teams">Brands and teams</a> from 1 to 15 members',
+                  '<a href="/brands-and-teams">Brands and teams</a> from 1 seat to unlimited',
                   '<a href="/post-approval">Approvals</a> where clients take no seat',
-                  '<a href="/ai-social-media-agent">AI agent</a> plus a <a href="/pricing">free plan</a>'],
+                  '<a href="/ai-social-media-agent">AI agent</a> on every plan, from <a href="/pricing">$15 a month</a>'],
          'cons': ['Not an enterprise listening suite']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'In-house brand teams',
          'overview': '<p>Hootsuite is one of the most widely used social media management tools for brand teams with a heavy flow of messages. Every plan has one inbox, unlimited scheduled posts and brand and competitor monitoring. Professional adds unlimited social accounts and inbox automation, while Advanced adds team approvals and message routing. This makes it a common choice for in-house brand teams that answer customers all day.</p>',
@@ -112,6 +112,6 @@ POST = {
         ('How do social media management tools fit different teams?', 'Social media management tools fit different teams through their plans and price models. Solo creators often pay per channel, agencies per client or workspace, and large brands per seat. Each plan unlocks the parts a team needs, such as an inbox, approvals or white label reports, so one core tool can serve very different users.'),
         ('Why use a social media management tool for a growing team?', 'A social media management tool keeps a growing team on one plan. Roles decide who writes and who approves, one inbox stops replies from slipping, and shared reports show what worked. Without one, each new person adds more handoffs, more logins and more missed posts.'),
         ('What features should modern social media management tools include?', 'Modern social media management tools should include a calendar for every network, one inbox, reports you can share and roles with approvals. Pricing matters too, since per-seat plans get costly as a team grows. The newest tools let reviewers approve without a paid seat and use an AI agent to draft the week.'),
-        ('Which tool is recommended for teams that need more than a solo scheduler?', 'For teams that need more than a solo scheduler, we recommend Capybaroar. It puts every social channel in one calendar, with an AI agent, one inbox and approvals that grow from 1 to 15 members. Solo creators on a few channels may prefer Buffer, and large enterprises with big budgets may prefer Sprout Social.'),
+        ('Which tool is recommended for teams that need more than a solo scheduler?', 'For teams that need more than a solo scheduler, we recommend Capybaroar. It puts every social channel in one calendar, with an AI agent, one inbox and approvals, on plans that grow from 1 seat to unlimited seats. Solo creators on a few channels may prefer Buffer, and large enterprises with big budgets may prefer Sprout Social.'),
     ],
 }

@@ -55,9 +55,9 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media schedulers for teams that want to plan, approve and reply without paying per channel or per user. Instead of only scheduling posts, it charges per workspace, so Pro covers 30 channels, 5 members, approvals and one inbox for $49 a month. Paid plans add an AI agent that plans and writes the week as drafts for review. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media schedulers for teams that want to plan, approve and reply without paying per channel or per user. Instead of only scheduling posts, it charges per workspace, so Pro covers 30 channels, unlimited seats, approvals and one inbox for $49 a month. Every plan includes an AI agent that plans and writes the week as drafts for review. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">One calendar for 14 networks</a>',
-                  '<a href="/social-media-inbox">One inbox</a> on every plan, Free included',
+                  '<a href="/social-media-inbox">One inbox</a> on every plan',
                   '<a href="/pricing">Per-workspace pricing</a>, not per seat',
                   '<a href="/post-approval">Approvals</a> with no seat for clients',
                   '<a href="/ai-social-media-agent">AI agent</a> and <a href="/mcp">MCP server</a>'],

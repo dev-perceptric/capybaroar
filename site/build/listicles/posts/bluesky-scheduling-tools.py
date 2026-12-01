@@ -34,7 +34,7 @@ POST = {
             ('I work from Claude or a terminal', ['postiz', 'capybaroar']),
             ('I plan posts for many networks', ['capybaroar', 'metricool', 'zoho', 'contentstudio'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'typefully', 'hypefury', 'zoho']),
+            ('Free or under $10', ['buffer', 'publer', 'typefully', 'hypefury', 'zoho']),
             ('$10 to $50', ['capybaroar', 'metricool', 'contentstudio', 'sendible', 'pallyy', 'postiz']),
             ('More than $50', ['agorapulse', 'capybaroar'])]},
         {'q': 'What do you need most?', 'options': [
@@ -43,7 +43,7 @@ POST = {
             ('Finding people to reply to', ['hypefury']),
             ('Client approvals', ['pallyy', 'sendible', 'capybaroar'])]},
         {'q': 'Who will use the tool?', 'options': [
-            ('Just me', ['typefully', 'hypefury', 'publer', 'buffer']),
+            ('Just me', ['typefully', 'hypefury', 'publer', 'buffer', 'capybaroar']),
             ('A small team', ['capybaroar', 'metricool', 'contentstudio', 'zoho']),
             ('An agency', ['sendible', 'pallyy', 'capybaroar']),
             ('A larger business team', ['agorapulse', 'capybaroar'])]},
@@ -55,7 +55,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> and a <a href="/posting-queue">posting queue</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
-                  '<a href="/mcp">MCP server</a> on the Free plan too'],
+                  '<a href="/mcp">MCP server</a> on every plan'],
          'cons': ['Not a dedicated thread-writing app']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Low cost per channel',
          'overview': '<p>Buffer is one of the most widely used Bluesky scheduling tools for creators and small brands that post to a few networks. It can publish full threads to Bluesky, X, Threads and Mastodon, and its inbox answers comments on Bluesky posts. Each channel costs $5 a month on Essentials, billed yearly, and Free covers 3 channels. Its low entry cost makes it a popular first step for people testing Bluesky.</p>',
@@ -110,6 +110,6 @@ POST = {
         ('How do Bluesky scheduling tools publish posts?', 'Bluesky scheduling tools publish posts through Bluesky\'s API. You usually connect with your handle and an app password made in Bluesky\'s settings, so you never share your main password. Then you write the post in a web app, pick a time, and the tool sends it for you.'),
         ('Why use a Bluesky scheduling tool for your brand?', 'A Bluesky scheduling tool keeps your brand posting on a steady rhythm, even in busy weeks. You write a week of posts at once, adapt them for X and Threads and answer replies from one place. That saves time every day and keeps your account active as the network grows.'),
         ('What features should modern Bluesky scheduling tools include?', 'Modern Bluesky scheduling tools should include a calendar, text and picture posts, cross-posting to X, Threads and Mastodon, and analytics for each post. An inbox for replies and mentions matters once people engage. The newest tools add an AI agent that plans and writes the week across every network for you to review.'),
-        ('Which tool is recommended for teams that need more than Bluesky scheduling?', 'For teams that need more than Bluesky scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Writers who mainly cross-post text may prefer Typefully, and developers who post from a terminal may prefer Postiz.'),
+        ('Which tool is recommended for teams that need more than Bluesky scheduling?', 'For teams that need more than Bluesky scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox, analytics and an AI agent on every plan. Writers who mainly cross-post text may prefer Typefully, and developers who post from a terminal may prefer Postiz.'),
     ],
 }

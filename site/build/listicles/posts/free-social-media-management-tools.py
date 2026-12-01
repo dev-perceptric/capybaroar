@@ -4,13 +4,13 @@ POST = {
     'keyword': 'free social media management tool',
     'kwVariants': ['social media management tool with a free plan'],
     'title': '12 Best Free Social Media Management Tools in 2027',
-    'desc': 'Compare the 12 best free social media management tools in 2027, with the real limits of each free plan. See why Capybaroar gives you the most for free.',
-    'heroAlt': 'A social calendar with a free plan tag, for the best free social media management tools in 2027',
-    'cover': {'type': 'list', 'tools': ['buffer.com', 'metricool.com', 'zoho.com', 'publer.com']},
+    'desc': 'Compare the 12 best free social media management tools in 2027, with the real limits of each free plan. See which free plan fits your channels and team.',
+    'heroAlt': 'A social calendar with a week of posts, for the best free social media management tools in 2027',
+    'cover': {'type': 'calendar', 'networks': ['instagram', 'facebook', 'linkedin', 'tiktok', 'x']},
     'leaders': ['buffer', 'metricool'],
     'intro': '''<p>Lots of tools say free when they mean a 7 or 14 day trial. When the trial ends, your scheduled posts stop until you pay. For a side project, a new shop or a small nonprofit, that is a real problem.</p>
 <p>A free social media management tool gives you a plan that never runs out. You can schedule posts, reply to comments and check results at no cost, within limits on channels and posts. Creators, small businesses and clubs all start this way.</p>
-<p>We list each free plan's limits plainly and flag the one tool that only has a trial. Prices and G2 ratings were checked in November 2026. 🎁</p>''',
+<p>We list each free plan's limits plainly and flag the two tools that only have a trial, our own Capybaroar included. Prices and G2 ratings were checked in November 2026. 🎁</p>''',
     'whatH2': 'What Is a Free Social Media Management Tool?',
     'what': {
         'def': 'A free social media management tool is an app with a plan you can keep using at no cost to schedule, publish and track posts on your social networks.',
@@ -31,9 +31,9 @@ POST = {
     'quizH3': 'Free Social Media Management Tools: Quick Match',
     'quiz': [
         {'q': 'What do you need from a free plan?', 'options': [
-            ('An inbox for replies', ['capybaroar', 'metricool', 'buffer']),
-            ('The most channels', ['zoho', 'capybaroar', 'publer', 'buffer']),
-            ('Strong analytics', ['metricool', 'iconosquare', 'capybaroar']),
+            ('An inbox for replies', ['metricool', 'buffer']),
+            ('The most channels', ['zoho', 'publer', 'buffer']),
+            ('Strong analytics', ['metricool', 'iconosquare']),
             ('Client review', ['planable', 'pallyy'])]},
         {'q': 'Where do you post most?', 'options': [
             ('Instagram, TikTok and Facebook', ['capybaroar', 'buffer', 'iconosquare', 'pallyy']),
@@ -42,23 +42,15 @@ POST = {
             ('WhatsApp or Telegram', ['zoho', 'publer'])]},
         {'q': 'How many posts do you plan each month?', 'options': [
             ('Fewer than 15', ['pallyy', 'typefully', 'metricool', 'iconosquare']),
-            ('About 30', ['capybaroar', 'buffer', 'publer']),
+            ('About 30', ['buffer', 'publer']),
             ('More than a free plan allows', ['capybaroar', 'sprout', 'agorapulse'])]},
         {'q': 'Will you pay later?', 'options': [
-            ('Never, free only', ['capybaroar', 'buffer', 'zoho', 'metricool']),
+            ('Never, free only', ['buffer', 'zoho', 'metricool']),
             ('Maybe, for a small team', ['capybaroar', 'publer', 'planable', 'iconosquare']),
             ('Yes, for a large team', ['sprout', 'agorapulse']),
             ('Only for Pinterest tools', ['tailwind'])]},
     ],
     'items': [
-        {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant free social media management tools for teams that want to run every network from one place. Instead of only giving you a short trial, it keeps a forever free plan with 3 channels, 30 posts a month, one inbox and analytics. The MCP server and REST API are on Free too, and paid plans add an AI agent that drafts the week. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
-         'pros': ['<a href="/pricing">Free plan</a> with 3 channels and 30 posts',
-                  '<a href="/social-media-inbox">Inbox</a> and <a href="/social-media-analytics">analytics</a> on Free',
-                  '<a href="/mcp">MCP server and REST API</a> on Free',
-                  '<a href="/ai-social-media-agent">AI agent</a> to try free for 14 days',
-                  '<a href="/link-in-bio">Link in bio</a> page on every plan'],
-         'cons': ['Not a social listening suite']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Refilling free queue',
          'overview': '<p>Buffer is one of the most popular free social media management tools for solo creators who post to a few channels. Its free plan covers 3 channels with 10 scheduled posts each, and the queue refills as posts go out. Free also includes the AI Assistant, a community inbox, insights with 30 days of history and API access with 1 key. This makes it a common choice for creators who want to test a full workflow at no cost.</p>',
          'pros': ['Queue refills as posts go out', 'AI Assistant on the free plan', 'Community inbox on the free plan', 'API access with 1 key', 'Free plan for 3 channels'],
@@ -103,15 +95,23 @@ POST = {
          'overview': '<p>Tailwind is a free social media management tool for creators and businesses that grow traffic on Pinterest. You can start free with no card, then buy only the Pinterest tools you need. Its SmartPin feature makes new Pins with titles and descriptions each week. It is the right pick when Pinterest drives your traffic, since it covers no other network.</p>',
          'pros': ['Makes and schedules new Pins weekly', 'SmartPin writes titles and descriptions', 'Pinterest SEO and engagement tools', 'Pinterest developer partner since 2012', 'Free plan to start, no card'],
          'cons': ['Paid tools can cost per Pinterest account', 'Other networks may need a second tool', 'Free plan limits may be unclear']},
+        {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
+         'overview': '<p>Capybaroar is our own agentic social media platform, and it has no free plan. Every plan starts with a 14-day trial of Pro with 200 AI credits, and no card is needed. After the trial, Solo costs $15 a month for 5 channels, unlimited scheduled posts, one inbox, analytics, the MCP server and the AI agent that drafts the week. It suits teams that have outgrown a free plan and want a full tool for a small monthly price.</p>',
+         'pros': ['<a href="/pricing">14-day trial</a> of Pro with no card',
+                  '<a href="/pricing">Solo at $15</a> a month for 5 channels',
+                  '<a href="/social-media-inbox">Inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
+                  '<a href="/mcp">MCP server and REST API</a> on every plan',
+                  '<a href="/ai-social-media-agent">AI agent</a> on every plan'],
+         'cons': ['No free plan once the trial ends']},
     ],
     'conclusion': '''<p>A free social media management tool lets you post on a steady plan without a monthly bill. It is also the safest way to test a tool on your real week.</p>
 <p>But a good free plan does more than queue a few posts. It should include an inbox, analytics and API access, and leave a clear path to AI help when you are ready.</p>
-<p>That is why <a href="https://capybaroar.com/pricing">Capybaroar</a> stands out. Its free plan brings one inbox, analytics and an MCP server, with every social channel in one calendar. For anyone who wants a free plan that can grow into a team tool, it is the strongest option.</p>''',
+<p>Start with the free plan that fits your networks and post count, such as Buffer or Metricool. When you are ready to pay a little for more, look at <a href="https://capybaroar.com/pricing">Capybaroar</a>, our own tool. It has no free plan. It has a 14-day trial with no card, and then Solo costs $15 a month for 5 channels, with one inbox, analytics, an AI agent and an MCP server.</p>''',
     'faqs': [
         ('What is a free social media management tool?', 'A free social media management tool is an app with a plan you can keep using at no cost. It lets you schedule posts, publish them to your networks and track results, within limits on channels, posts or analytics history. Unlike a free trial, the plan does not end after a set number of days.'),
         ('How do free social media management tools limit their free plans?', 'Free social media management tools limit their free plans by capping channels, scheduled posts or history. Buffer caps queued posts per channel, Metricool caps posts per month and Pallyy allows image posts only. Some free plans also leave out networks, such as X or LinkedIn, so check the list before you sign up.'),
         ('Why use a free social media management tool for a new brand?', 'A free social media management tool lets a new brand post on a steady plan before it has a budget. You can batch a week of posts, reply to comments and learn which networks work. When the free limits start to pinch, you know exactly which paid features are worth buying.'),
         ('What features should modern free social media management tools include?', 'Modern free social media management tools should include scheduling for at least 3 channels, a monthly post allowance, basic analytics and an inbox for replies. API or MCP access helps if you work with AI assistants. The best free plans also leave a clear path to an AI agent that drafts your week when you upgrade.'),
-        ('Which tool is recommended for teams that need more than a basic free scheduler?', 'For teams that need more than a basic free scheduler, we recommend Capybaroar. Its free plan includes one inbox, analytics and an MCP server, with every social channel in one calendar, and paid plans add an AI agent. Creators who only want a refilling queue may prefer Buffer, and analytics fans may prefer Metricool.'),
+        ('Which tool is recommended for teams that need more than a basic free scheduler?', 'For teams that need more than a basic free scheduler, we recommend Capybaroar, our own tool. It has no free plan, so you start with a 14-day trial of Pro with no card. After that, Solo costs $15 a month for 5 channels, with one inbox, analytics, an AI agent and an MCP server. Creators who only want a refilling queue may prefer Buffer, and analytics fans may prefer Metricool.'),
     ],
 }

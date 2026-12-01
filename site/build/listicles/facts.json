@@ -36,8 +36,8 @@
    "discord"
   ],
   "kind": "an <a href=\"/\">agentic social media platform</a>: an <a href=\"/#agents\">AI agent</a> plans and writes your posts, and you <a href=\"/social-media-scheduler\">schedule</a> them to 14 networks from one calendar",
-  "ai": "An AI agent plans and writes posts as drafts; AI writing, images and video from credits on paid plans",
-  "inbox": "One inbox for comments and mentions on every plan, with suggested replies on paid plans",
+  "ai": "An AI agent plans and writes posts as drafts; AI writing, images and video from credits on every plan",
+  "inbox": "One inbox for comments and mentions on every plan, with suggested replies",
   "approvals": "Approvals on Pro and Agency; clients who only approve take no seat",
   "analytics": "Reach, engagement, followers and best times to post on every plan",
   "reports": "Reports by link, PDF or email on Pro and Agency, with your logo on Agency",

@@ -34,7 +34,7 @@ POST = {
             ('One channel of several', ['capybaroar', 'later', 'buffer', 'metricool']),
             ('Client work for an agency', ['pallyy', 'capybaroar', 'iconosquare'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'iconosquare']),
+            ('Free or under $10', ['buffer', 'publer', 'iconosquare']),
             ('$10 to $50', ['capybaroar', 'tailwind', 'later', 'metricool', 'contentstudio', 'loomly', 'pallyy']),
             ('More than $50', ['sprout', 'agorapulse', 'capybaroar'])]},
         {'q': 'What do you need most?', 'options': [
@@ -43,7 +43,7 @@ POST = {
             ('Approvals before posting', ['loomly', 'pallyy', 'capybaroar']),
             ('Reports on results', ['metricool', 'iconosquare', 'sprout', 'agorapulse'])]},
         {'q': 'Who will use the tool?', 'options': [
-            ('Just me', ['buffer', 'publer', 'tailwind', 'later']),
+            ('Just me', ['buffer', 'publer', 'tailwind', 'later', 'capybaroar']),
             ('A small team', ['capybaroar', 'loomly', 'metricool', 'contentstudio']),
             ('A large brand team', ['sprout', 'agorapulse']),
             ('An agency', ['pallyy', 'capybaroar', 'iconosquare'])]},
@@ -55,7 +55,7 @@ POST = {
                   '<a href="/posting-queue">Posting queues</a> and <a href="/bulk-scheduling">bulk upload</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Free plan</a> with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Plans from $15</a> with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a Pinterest-only keyword tool']},
         {'id': 'tailwind', 'shot': 'home', 'best': 'Pinterest keyword research',
          'overview': '<p>Tailwind is one of the most established Pinterest schedulers for creators and businesses that want more Pinterest traffic. It has been a Pinterest developer partner since 2012, and its SmartPin feature makes new Pins with titles and descriptions every week. Pin Scheduling and Creation costs $17.99 a month per Pinterest account, billed yearly. Tailwind focuses heavily on keyword research, so it suits brands where Pinterest drives most of their visits.</p>',
@@ -110,6 +110,6 @@ POST = {
         ('How do Pinterest schedulers publish Pins?', 'Pinterest schedulers publish Pins through Pinterest\'s official API. You build the Pin in a web app, choose a board and a time, and the tool posts it for you. Many tools add a queue of time slots, and Pinterest-only tools may also suggest keywords or make new Pin designs.'),
         ('Why use a Pinterest scheduler for your brand?', 'A Pinterest scheduler keeps your brand pinning at a steady pace, even in busy weeks. You batch a month of Pins at once, post at good times and track which Pins send visits to your site. That saves hours every week and keeps your boards from going quiet.'),
         ('What features should modern Pinterest schedulers include?', 'Modern Pinterest schedulers should include a calendar, board and link settings, a queue of time slots and analytics for each Pin. Keyword help matters for Pinterest-first brands. The newest tools add an AI agent that plans the week across Pinterest and every other network, with drafts saved for your review.'),
-        ('Which tool is recommended for teams that need more than Pinterest scheduling?', 'For teams that need more than Pinterest scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Brands where Pinterest is the main traffic source may prefer Tailwind, and creators on a tight budget may prefer Publer.'),
+        ('Which tool is recommended for teams that need more than Pinterest scheduling?', 'For teams that need more than Pinterest scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox, analytics and an AI agent on every plan. Brands where Pinterest is the main traffic source may prefer Tailwind, and creators on a tight budget may prefer Publer.'),
     ],
 }

@@ -35,7 +35,7 @@ POST = {
             ('An agency or franchise', ['capybaroar', 'sendible', 'vistasocial']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'zoho', 'iconosquare']),
+            ('Free or under $10', ['buffer', 'publer', 'zoho', 'iconosquare']),
             ('$10 to $50', ['capybaroar', 'metricool', 'contentstudio', 'loomly', 'iconosquare']),
             ('$50 to $150', ['capybaroar', 'sendible', 'vistasocial', 'agorapulse', 'sprout']),
             ('More than $150', ['sprout', 'agorapulse'])]},
@@ -112,6 +112,6 @@ POST = {
         ('How do Facebook post schedulers publish posts?', 'Facebook post schedulers publish posts through Facebook\'s official API. You write the post in a web app or phone app, add media and pick a time, and the tool sends it for you. Posts the API cannot handle, like certain Group posts, may get a phone reminder so you can post them by hand.'),
         ('Why use a Facebook post scheduler for your business?', 'A Facebook post scheduler keeps your business Page posting on a steady plan, even in busy weeks. You batch a month of posts in one sitting, post at the times your customers are online and answer comments from one inbox. That saves hours and keeps your Page from going quiet.'),
         ('What features should modern Facebook post schedulers include?', 'Modern Facebook post schedulers should include a calendar for every Page, Reels and Stories support, an inbox for comments and analytics on each post. Teams also need approvals once more people write posts. The newest tools add an AI agent that plans and writes the week, and they put Facebook on one calendar with every other network.'),
-        ('Which tool is recommended for teams that need more than Facebook scheduling?', 'For teams that need more than Facebook scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Teams that run Facebook ads next to their posts may prefer Metricool, and owners with a single Page may prefer Buffer.'),
+        ('Which tool is recommended for teams that need more than Facebook scheduling?', 'For teams that need more than Facebook scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox, analytics and an AI agent on every plan. Teams that run Facebook ads next to their posts may prefer Metricool, and owners with a single Page may prefer Buffer.'),
     ],
 }

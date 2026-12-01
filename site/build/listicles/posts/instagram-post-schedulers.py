@@ -35,7 +35,7 @@ POST = {
             ('An agency', ['capybaroar', 'vistasocial', 'socialpilot', 'pallyy']),
             ('A large brand team', ['hootsuite', 'sprout'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $10', ['capybaroar', 'buffer', 'publer', 'iconosquare']),
+            ('Free or under $10', ['buffer', 'publer', 'iconosquare']),
             ('$10 to $50', ['capybaroar', 'later', 'metricool', 'socialpilot', 'pallyy', 'hypefury']),
             ('$50 to $150', ['capybaroar', 'vistasocial', 'sprout', 'hootsuite']),
             ('More than $150', ['hootsuite', 'sprout'])]},
@@ -57,7 +57,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> into <a href="/posting-queue">posting queues</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/link-in-bio">link in bio</a> on every plan',
-                  '<a href="/pricing">Free plan</a> with the <a href="/mcp">MCP server and REST API</a>'],
+                  '<a href="/pricing">Plans from $15</a> with the <a href="/mcp">MCP server and REST API</a>'],
          'cons': ['Not a standalone Instagram grid planner']},
         {'id': 'later', 'shot': 'home', 'best': 'Visual Instagram planner',
          'overview': '<p>Later is one of the most popular Instagram post schedulers for creators and brands that lead with Instagram. Every plan includes Link in Bio, Instagram Reels Audio and suggested times to post for Instagram, Facebook and TikTok. Each social set covers 8 profiles, one on each network, and the iOS and Android app comes with every plan. This makes it a common choice for Instagram-first social media managers who want a visual planner.</p>',
@@ -112,6 +112,6 @@ POST = {
         ('How do Instagram post schedulers publish posts?', 'Instagram post schedulers publish posts through Instagram\'s official API. You upload the media, write the caption and pick a time in a web app or phone app. For some formats, like certain Stories, a tool may send a phone reminder instead, so you finish the post in the Instagram app when it is due.'),
         ('Why use an Instagram post scheduler for your brand?', 'An Instagram post scheduler keeps your brand posting on a steady plan, even in busy weeks. You batch a month of posts in one sitting, check the grid before anything goes live and post when your followers are online. That saves hours every week and keeps your reach from slipping.'),
         ('What features should modern Instagram post schedulers include?', 'Modern Instagram post schedulers should include Reels and carousel support, a grid preview, first comment scheduling and analytics on each post. Teams also need approvals and one inbox for comments and DMs. The newest tools add an AI agent that plans and writes the week, and they put Instagram on one calendar with every other network.'),
-        ('Which tool is recommended for teams that need more than Instagram scheduling?', 'For teams that need more than Instagram scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox and analytics on every plan and an AI agent on paid plans. Instagram-first creators who want a visual planner may prefer Later, and freelancers who want the most Instagram post types may prefer Pallyy.'),
+        ('Which tool is recommended for teams that need more than Instagram scheduling?', 'For teams that need more than Instagram scheduling, we recommend Capybaroar. It puts every social channel in one calendar, with one inbox, analytics and an AI agent on every plan. Instagram-first creators who want a visual planner may prefer Later, and freelancers who want the most Instagram post types may prefer Pallyy.'),
     ],
 }

@@ -50,7 +50,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant AI tools for social media managers and teams that want to run planning, posting and replies from one place. Instead of only writing a draft in a chat window, it plans and writes a week of posts and schedules them to 14 networks. Its MCP server lets Claude, ChatGPT or Cursor work with the calendar on every plan, Free included. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant AI tools for social media managers and teams that want to run planning, posting and replies from one place. Instead of only writing a draft in a chat window, it plans and writes a week of posts and schedules them to 14 networks. Its MCP server lets Claude, ChatGPT or Cursor work with the calendar on every plan. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> plans and writes the week',
                   '<a href="/social-media-inbox">Suggested replies</a> in one inbox',
                   '<a href="/mcp">MCP server</a> for Claude, ChatGPT and Cursor',
