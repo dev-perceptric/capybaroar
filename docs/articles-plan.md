@@ -66,16 +66,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 21 | 11 Best AI Tools for Content Creators (2027) | `ai-tools-for-content-creators` | list | todo | `ai-tools-for-sales-reps` |
-| 22 | 12 Best AI Video Tools for Startups in 2027 | `ai-video-tools-for-startups` | list | todo | `ai-tools-for-startups` |
-| 23 | Top Healthcare Brands on Social Media: Comprehensive Guide | `healthcare-brands-on-social-media` | list | todo | `angel-investors-in-digital-health-the-full-list` |
-| 24 | 11 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | todo | `attio-integrations` |
-| 25 | 11 Best B2B LinkedIn Content Tools (2027 List) | `b2b-linkedin-content-tools` | list | todo | `b2b-linkedin-tool` |
-| 26 | Top 12 Best Client Management Tools for Social Media Agencies in 2027 | `client-management-tools-social-media-agencies` | list | todo | `best-account-management-software` |
-| 27 | 11 Best AI Agents for Content Creation in 2027 | `ai-agents-for-content-creation` | list | todo | `best-ai-agents-for-sales` |
-| 28 | 12 Best AI Engagement Tools for Social Media in 2027 | `ai-engagement-tools-social-media` | list | todo | `best-ai-outreach-tools` |
-| 29 | 11 Best AI Personal Branding Tools in 2027 | `ai-personal-branding-tools` | list | todo | `best-ai-personal-crm` |
-| 30 | 12 Best AI-Powered Content Assistants in 2027 | `ai-powered-content-assistants` | list | todo | `best-ai-powered-sales-assistants` |
+| 21 | 11 Best AI Tools for Content Creators (2027) | `ai-tools-for-content-creators` | list | scheduled 12-06 17:07 UTC | `ai-tools-for-sales-reps` |
+| 22 | 12 Best AI Video Tools for Startups in 2027 | `ai-video-tools-for-startups` | list | scheduled 12-07 06:32 UTC | `ai-tools-for-startups` |
+| 23 | Top Healthcare Brands on Social Media: Comprehensive Guide | `healthcare-brands-on-social-media` | list | scheduled 12-06 19:51 UTC | `angel-investors-in-digital-health-the-full-list` |
+| 24 | 11 Best SocialPilot Integrations in 2027 | `socialpilot-integrations` | list | scheduled 12-07 14:04 UTC | `attio-integrations` |
+| 25 | 11 Best B2B LinkedIn Content Tools (2027 List) | `b2b-linkedin-content-tools` | list | scheduled 12-06 15:26 UTC | `b2b-linkedin-tool` |
+| 26 | Top 12 Best Client Management Tools for Social Media Agencies in 2027 | `client-management-tools-social-media-agencies` | list | scheduled 12-06 11:16 UTC | `best-account-management-software` |
+| 27 | 11 Best AI Agents for Content Creation in 2027 | `ai-agents-for-content-creation` | list | scheduled 12-07 22:49 UTC | `best-ai-agents-for-sales` |
+| 28 | 12 Best AI Engagement Tools for Social Media in 2027 | `ai-engagement-tools-social-media` | list | scheduled 12-07 15:42 UTC | `best-ai-outreach-tools` |
+| 29 | 11 Best AI Personal Branding Tools in 2027 | `ai-personal-branding-tools` | list | scheduled 12-06 21:25 UTC | `best-ai-personal-crm` |
+| 30 | 12 Best AI-Powered Content Assistants in 2027 | `ai-powered-content-assistants` | list | scheduled 12-07 22:39 UTC | `best-ai-powered-sales-assistants` |
 
 ### Batch 4: Best Tools Listicles
 
