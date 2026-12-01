@@ -47,7 +47,7 @@
  {
   "name": "Timnit Gebru",
   "category": "Researchers and scientists",
-  "known_for": "Founder of the Distributed AI Research Institute (DAIR) and author of Deep Unlearning, writing about AI harms and who benefits from AI.",
+  "known_for": "Founder of the DAIR Institute who writes about AI harms; her memoir Deep Unlearning comes out in February 2027.",
   "platforms": [
    "linkedin",
    "x"
@@ -76,7 +76,7 @@
   ],
   "x": "mmitchell_ai",
   "linkedin": null,
-  "site": "https://x.com/mmitchell_ai"
+  "site": "https://en.wikipedia.org/wiki/Margaret_Mitchell_(scientist)"
  },
  {
   "name": "Joy Buolamwini",
@@ -87,18 +87,18 @@
   ],
   "x": "jovialjoy",
   "linkedin": null,
-  "site": "https://x.com/jovialjoy"
+  "site": "https://en.wikipedia.org/wiki/Joy_Buolamwini"
  },
  {
   "name": "Pedro Domingos",
   "category": "Researchers and scientists",
-  "known_for": "University of Washington computer science professor and author of The Master Algorithm, posting short takes on machine learning and AI hype.",
+  "known_for": "University of Washington professor emeritus and author of The Master Algorithm, posting short takes on machine learning and AI hype.",
   "platforms": [
    "x"
   ],
   "x": "pmddomingos",
   "linkedin": null,
-  "site": "https://x.com/pmddomingos"
+  "site": "https://homes.cs.washington.edu/~pedrod/"
  },
  {
   "name": "François Chollet",
@@ -109,7 +109,7 @@
   ],
   "x": "fchollet",
   "linkedin": null,
-  "site": "https://x.com/fchollet"
+  "site": "https://fchollet.com/"
  },
  {
   "name": "Sebastian Raschka",
@@ -120,7 +120,7 @@
   ],
   "x": "rasbt",
   "linkedin": null,
-  "site": "https://x.com/rasbt"
+  "site": "https://sebastianraschka.com/"
  },
  {
   "name": "Jeremy Howard",
@@ -131,7 +131,7 @@
   ],
   "x": "jeremyphoward",
   "linkedin": null,
-  "site": "https://x.com/jeremyphoward"
+  "site": "https://en.wikipedia.org/wiki/Jeremy_Howard_(entrepreneur)"
  },
  {
   "name": "Jim Fan",
@@ -142,7 +142,7 @@
   ],
   "x": "DrJimFan",
   "linkedin": null,
-  "site": "https://x.com/DrJimFan"
+  "site": "https://jimfan.me/"
  },
  {
   "name": "Jeff Dean",
@@ -153,7 +153,7 @@
   ],
   "x": "JeffDean",
   "linkedin": null,
-  "site": "https://x.com/JeffDean"
+  "site": "https://en.wikipedia.org/wiki/Jeff_Dean"
  },
  {
   "name": "Oriol Vinyals",
@@ -164,7 +164,7 @@
   ],
   "x": "OriolVinyalsML",
   "linkedin": null,
-  "site": "https://x.com/OriolVinyalsML"
+  "site": "https://en.wikipedia.org/wiki/Oriol_Vinyals"
  },
  {
   "name": "Percy Liang",
@@ -175,7 +175,7 @@
   ],
   "x": "percyliang",
   "linkedin": null,
-  "site": "https://x.com/percyliang"
+  "site": "https://cs.stanford.edu/~pliang/"
  },
  {
   "name": "Christopher Manning",
@@ -208,7 +208,7 @@
   ],
   "x": "sarahookr",
   "linkedin": null,
-  "site": "https://x.com/sarahookr"
+  "site": "https://www.sarahooker.me/"
  },
  {
   "name": "Chelsea Finn",
@@ -219,7 +219,7 @@
   ],
   "x": "chelseabfinn",
   "linkedin": null,
-  "site": "https://x.com/chelseabfinn"
+  "site": "https://ai.stanford.edu/~cbfinn/"
  },
  {
   "name": "Sergey Levine",
@@ -230,7 +230,7 @@
   ],
   "x": "svlevine",
   "linkedin": null,
-  "site": "https://x.com/svlevine"
+  "site": "https://people.eecs.berkeley.edu/~svlevine/"
  },
  {
   "name": "Pieter Abbeel",
@@ -241,7 +241,7 @@
   ],
   "x": "pabbeel",
   "linkedin": null,
-  "site": "https://x.com/pabbeel"
+  "site": "https://people.eecs.berkeley.edu/~pabbeel/"
  },
  {
   "name": "Anima Anandkumar",
@@ -252,7 +252,7 @@
   ],
   "x": "AnimaAnandkumar",
   "linkedin": null,
-  "site": "https://x.com/AnimaAnandkumar"
+  "site": "https://en.wikipedia.org/wiki/Anima_Anandkumar"
  },
  {
   "name": "Rumman Chowdhury",
@@ -275,7 +275,7 @@
   ],
   "x": "Abebab",
   "linkedin": null,
-  "site": "https://x.com/Abebab"
+  "site": "https://en.wikipedia.org/wiki/Abeba_Birhane"
  },
  {
   "name": "Arvind Narayanan",
@@ -286,51 +286,51 @@
   ],
   "x": "random_walker",
   "linkedin": null,
-  "site": "https://x.com/random_walker"
+  "site": "https://www.cs.princeton.edu/~arvindn/"
  },
  {
   "name": "Sayash Kapoor",
   "category": "Researchers and scientists",
-  "known_for": "Princeton researcher and co-author of AI Snake Oil and AI as Normal Technology, posting about AI agents, evaluation and policy.",
+  "known_for": "Co-author of AI Snake Oil and AI as Normal Technology, with a 2026 Princeton PhD, posting about AI agents, evaluation and policy.",
   "platforms": [
    "x"
   ],
   "x": "sayashk",
   "linkedin": null,
-  "site": "https://x.com/sayashk"
+  "site": "https://www.cs.princeton.edu/~sayashk/"
  },
  {
   "name": "Nathan Lambert",
   "category": "Researchers and scientists",
-  "known_for": "Open-model researcher who co-led Olmo at Ai2, writes the Interconnects AI newsletter and the RLHF post-training book.",
+  "known_for": "Trillium Labs co-founder who co-led Olmo at Ai2 and writes the Interconnects AI newsletter and the RLHF post-training book.",
   "platforms": [
    "x"
   ],
   "x": "natolambert",
   "linkedin": null,
-  "site": "https://x.com/natolambert"
+  "site": "https://natolambert.com/"
  },
  {
   "name": "Lilian Weng",
   "category": "Researchers and scientists",
-  "known_for": "Former OpenAI VP of AI safety and Thinking Machines Lab co-founder who writes the Lil'Log blog on machine learning topics.",
+  "known_for": "Led safety research at OpenAI and co-founded Thinking Machines Lab; writes the Lil'Log blog on machine learning topics.",
   "platforms": [
    "x"
   ],
   "x": "lilianweng",
   "linkedin": null,
-  "site": "https://x.com/lilianweng"
+  "site": "https://lilianweng.github.io/"
  },
  {
   "name": "Jason Wei",
   "category": "Researchers and scientists",
-  "known_for": "AI researcher and first author of the chain-of-thought prompting paper who worked on OpenAI's o1 and posts about reasoning models.",
+  "known_for": "Chief scientist at Mercor and first author of the chain-of-thought prompting paper, who earlier worked on reasoning models at OpenAI.",
   "platforms": [
    "x"
   ],
   "x": "_jasonwei",
   "linkedin": null,
-  "site": "https://x.com/_jasonwei"
+  "site": "https://www.jasonwei.net/"
  },
  {
   "name": "Noam Brown",
@@ -341,7 +341,7 @@
   ],
   "x": "polynoamial",
   "linkedin": null,
-  "site": "https://x.com/polynoamial"
+  "site": "https://noambrown.com/"
  },
  {
   "name": "Yi Tay",
@@ -352,18 +352,18 @@
   ],
   "x": "YiTayML",
   "linkedin": null,
-  "site": "https://x.com/YiTayML"
+  "site": "https://www.yitay.net/"
  },
  {
   "name": "Denny Zhou",
   "category": "Researchers and scientists",
-  "known_for": "Founded and led the reasoning team at Google Brain and DeepMind, co-founded COLM, now at Meta, posting about LLM reasoning.",
+  "known_for": "Founded the reasoning team at Google Brain and DeepMind and chaired the first COLM conference; posts about LLM reasoning research.",
   "platforms": [
    "x"
   ],
   "x": "denny_zhou",
   "linkedin": null,
-  "site": "https://x.com/denny_zhou"
+  "site": "https://dennyzhou.github.io/"
  },
  {
   "name": "Kyunghyun Cho",
@@ -374,7 +374,7 @@
   ],
   "x": "kchonyc",
   "linkedin": null,
-  "site": "https://x.com/kchonyc"
+  "site": "https://kyunghyuncho.me/"
  },
  {
   "name": "Max Tegmark",
@@ -385,7 +385,7 @@
   ],
   "x": "tegmark",
   "linkedin": null,
-  "site": "https://twitter.com/tegmark"
+  "site": "https://en.wikipedia.org/wiki/Max_Tegmark"
  },
  {
   "name": "Erik Brynjolfsson",
@@ -397,7 +397,7 @@
   ],
   "x": "erikbryn",
   "linkedin": null,
-  "site": "https://x.com/erikbryn"
+  "site": "https://en.wikipedia.org/wiki/Erik_Brynjolfsson"
  },
  {
   "name": "Soumith Chintala",
@@ -408,7 +408,7 @@
   ],
   "x": "soumithchintala",
   "linkedin": null,
-  "site": "https://x.com/soumithchintala"
+  "site": "https://soumith.ch/"
  },
  {
   "name": "Tim Dettmers",
@@ -419,7 +419,7 @@
   ],
   "x": "Tim_Dettmers",
   "linkedin": null,
-  "site": "https://x.com/Tim_Dettmers"
+  "site": "https://timdettmers.com/"
  },
  {
   "name": "Jürgen Schmidhuber",
@@ -430,7 +430,7 @@
   ],
   "x": "SchmidhuberAI",
   "linkedin": null,
-  "site": "https://x.com/SchmidhuberAI"
+  "site": "https://people.idsia.ch/~juergen/"
  },
  {
   "name": "Chris Olah",
@@ -441,7 +441,7 @@
   ],
   "x": "ch402",
   "linkedin": null,
-  "site": "https://x.com/ch402"
+  "site": "https://colah.github.io/"
  },
  {
   "name": "Neel Nanda",
@@ -452,19 +452,19 @@
   ],
   "x": "NeelNanda5",
   "linkedin": null,
-  "site": "https://x.com/NeelNanda5"
+  "site": "https://www.neelnanda.io/"
  },
  {
   "name": "Sasha Luccioni",
   "category": "Researchers and scientists",
-  "known_for": "Climate and AI lead at Hugging Face and TED speaker who researches and posts about the energy use of AI models.",
+  "known_for": "Co-founder of the Sustainable AI Group and former climate lead at Hugging Face who researches the energy use of AI models.",
   "platforms": [
    "linkedin",
    "x"
   ],
   "x": "SashaMTL",
   "linkedin": null,
-  "site": "https://x.com/SashaMTL"
+  "site": "https://www.sashaluccioni.com/about/"
  },
  {
   "name": "Graham Neubig",
@@ -475,7 +475,7 @@
   ],
   "x": "gneubig",
   "linkedin": null,
-  "site": "https://x.com/gneubig"
+  "site": "https://www.phontron.com/"
  },
  {
   "name": "Yejin Choi",
@@ -486,7 +486,7 @@
   ],
   "x": "YejinChoinka",
   "linkedin": null,
-  "site": "https://x.com/YejinChoinka"
+  "site": "https://en.wikipedia.org/wiki/Yejin_Choi"
  },
  {
   "name": "Dan Hendrycks",
@@ -497,7 +497,7 @@
   ],
   "x": "hendrycks",
   "linkedin": null,
-  "site": "https://x.com/hendrycks"
+  "site": "https://people.eecs.berkeley.edu/~hendrycks/"
  },
  {
   "name": "Yoshua Bengio",
@@ -509,7 +509,7 @@
   ],
   "x": "Yoshua_Bengio",
   "linkedin": null,
-  "site": "https://x.com/Yoshua_Bengio"
+  "site": "https://yoshuabengio.org/"
  },
  {
   "name": "Hugo Larochelle",
@@ -520,7 +520,7 @@
   ],
   "x": "hugo_larochelle",
   "linkedin": null,
-  "site": "https://x.com/hugo_larochelle"
+  "site": "https://mila.quebec/en/directory/hugo-larochelle"
  },
  {
   "name": "Shakir Mohamed",
@@ -531,7 +531,7 @@
   ],
   "x": "shakir_za",
   "linkedin": null,
-  "site": "https://x.com/shakir_za"
+  "site": "https://www.shakirm.com/"
  },
  {
   "name": "Russ Salakhutdinov",
@@ -542,7 +542,7 @@
   ],
   "x": "rsalakhu",
   "linkedin": null,
-  "site": "https://x.com/rsalakhu"
+  "site": "https://www.cs.cmu.edu/~rsalakhu/"
  },
  {
   "name": "Tom Goldstein",
@@ -553,7 +553,7 @@
   ],
   "x": "tomgoldsteincs",
   "linkedin": null,
-  "site": "https://x.com/tomgoldsteincs"
+  "site": "https://www.cs.umd.edu/~tomg/"
  },
  {
   "name": "Jan Leike",
@@ -564,18 +564,18 @@
   ],
   "x": "janleike",
   "linkedin": null,
-  "site": "https://x.com/janleike"
+  "site": "https://jan.leike.name/"
  },
  {
   "name": "Ethan Perez",
   "category": "Researchers and scientists",
-  "known_for": "Anthropic researcher who co-leads its alignment team and posts about alignment research and model safety work.",
+  "known_for": "Anthropic researcher who leads its alignment team and posts about alignment research and model safety work.",
   "platforms": [
    "x"
   ],
   "x": "EthanJPerez",
   "linkedin": null,
-  "site": "https://x.com/EthanJPerez"
+  "site": "https://ethanperez.net/"
  },
  {
   "name": "Sam Altman",
@@ -602,13 +602,13 @@
  {
   "name": "Mustafa Suleyman",
   "category": "Founders, leaders and investors",
-  "known_for": "CEO of Microsoft AI, which leads Copilot; earlier co-founded DeepMind and Inflection AI.",
+  "known_for": "CEO of Microsoft AI, where he leads work on Microsoft's own frontier AI models; earlier co-founded DeepMind and Inflection AI.",
   "platforms": [
    "x"
   ],
   "x": "mustafasuleyman",
   "linkedin": null,
-  "site": "https://blogs.microsoft.com/blog/2024/03/19/mustafa-suleyman-deepmind-and-inflection-co-founder-joins-microsoft-to-lead-copilot/"
+  "site": "https://en.wikipedia.org/wiki/Mustafa_Suleyman"
  },
  {
   "name": "Satya Nadella",
@@ -999,7 +999,7 @@
  {
   "name": "Fidji Simo",
   "category": "Founders, leaders and investors",
-  "known_for": "OpenAI executive who leads its applications, including ChatGPT; former Instacart CEO and co-founder of the Metrodora Institute.",
+  "known_for": "Former Instacart CEO who led OpenAI's applications business, including ChatGPT, and now advises OpenAI part time.",
   "platforms": [
    "x"
   ],
@@ -1032,7 +1032,7 @@
  {
   "name": "Jonathan Ross",
   "category": "Founders, leaders and investors",
-  "known_for": "Founder and CEO of Groq, which builds chips for fast AI inference; began Google's TPU chip project.",
+  "known_for": "Founded Groq, which builds chips for fast AI inference, after starting Google's TPU chip project; joined Nvidia in a December 2025 deal.",
   "platforms": [
    "x"
   ],
@@ -1055,7 +1055,7 @@
  {
   "name": "Justine Moore",
   "category": "Founders, leaders and investors",
-  "known_for": "Partner at a16z investing in AI, with a focus on generative media; co-writes the Accelerated newsletter with her twin Olivia.",
+  "known_for": "Partner at a16z investing in AI, with a focus on generative media; often writes about AI tools with her twin sister Olivia.",
   "platforms": [
    "x"
   ],
@@ -1168,7 +1168,7 @@
  {
   "name": "Anjney Midha",
   "category": "Founders, leaders and investors",
-  "known_for": "Venture partner at a16z on AI infrastructure; sits on the boards of Mistral AI, Black Forest Labs and Luma AI.",
+  "known_for": "Founded AMP, which pools AI computing power; a16z venture partner on the boards of Mistral AI and Black Forest Labs.",
   "platforms": [
    "x",
    "linkedin"
@@ -1338,17 +1338,6 @@
   "site": "https://ruben.substack.com/about"
  },
  {
-  "name": "Christopher Penn",
-  "category": "Educators, writers and newsletter creators",
-  "known_for": "Co-founder and chief data scientist of Trust Insights who writes the weekly Almost Timely newsletter on generative AI, data and marketing.",
-  "platforms": [
-   "linkedin"
-  ],
-  "x": null,
-  "linkedin": "https://www.linkedin.com/in/cspenn",
-  "site": "https://almosttimely.substack.com/about"
- },
- {
   "name": "Conor Grennan",
   "category": "Educators, writers and newsletter creators",
   "known_for": "Chief AI Architect at NYU Stern and founder of AI Mindset, who trains professionals to use generative AI and co-hosts AI Applied.",
@@ -1467,7 +1456,7 @@
  {
   "name": "Luiza Jarovsky",
   "category": "Educators, writers and newsletter creators",
-  "known_for": "Lawyer and AI governance expert who writes Luiza's Newsletter on AI policy, ethics and safety and runs AI governance training.",
+  "known_for": "Lawyer who writes Luiza's Newsletter on AI policy, ethics and safety and runs AI governance training.",
   "platforms": [
    "linkedin"
   ],
@@ -1810,7 +1799,7 @@
  {
   "name": "Hamel Husain",
   "category": "Builders and AI for marketing",
-  "known_for": "AI engineer and consultant who writes about LLM evals and co-teaches a popular AI evals course with Shreya Shankar.",
+  "known_for": "AI engineer who works on applied evals at OpenAI, writes about LLM evals and co-teaches an AI evals course with Shreya Shankar.",
   "platforms": [
    "x",
    "linkedin"
@@ -1834,7 +1823,7 @@
  {
   "name": "Philipp Schmid",
   "category": "Builders and AI for marketing",
-  "known_for": "AI developer, formerly technical lead at Hugging Face, who posts hands-on guides on LLMs, fine-tuning and agents at philschmid.de.",
+  "known_for": "Staff engineer for developer relations at Google DeepMind, formerly a technical lead at Hugging Face; posts hands-on LLM and agent guides.",
   "platforms": [
    "x",
    "linkedin"
@@ -1880,19 +1869,19 @@
  {
   "name": "Christopher S. Penn",
   "category": "Builders and AI for marketing",
-  "known_for": "Co-founder and chief data scientist of Trust Insights and author of AI for Marketers; writes about generative AI for marketing.",
+  "known_for": "Co-founder and chief data scientist of Trust Insights who writes the weekly Almost Timely newsletter on generative AI, data and marketing.",
   "platforms": [
    "x",
    "linkedin"
   ],
   "x": "cspenn",
-  "linkedin": null,
+  "linkedin": "https://www.linkedin.com/in/cspenn",
   "site": "https://christopherspenn.com/"
  },
  {
   "name": "Aishwarya Naresh Reganti",
   "category": "Builders and AI for marketing",
-  "known_for": "Founder of LevelUp Labs and former AWS generative AI lead who teaches agentic AI courses and shares free AI engineering resources.",
+  "known_for": "AI engineer who led generative AI projects at AWS and teaches agentic AI courses, sharing free AI engineering resources.",
   "platforms": [
    "linkedin"
   ],
@@ -1990,5 +1979,297 @@
   "x": null,
   "linkedin": "https://www.linkedin.com/in/addyosmani",
   "site": "https://addyosmani.com/"
+ },
+ {
+  "name": "Akshay Pachaar",
+  "category": "Builders and AI for marketing",
+  "known_for": "AI engineer and co-founder of Daily Dose of Data Science who posts visual guides on LLMs, RAG and AI agents.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "akshay_pachaar",
+  "linkedin": "https://www.linkedin.com/in/akshay-pachaar",
+  "site": "https://github.com/patchy631"
+ },
+ {
+  "name": "Avi Chawla",
+  "category": "Builders and AI for marketing",
+  "known_for": "Founder of the Daily Dose of Data Science newsletter who posts short, visual lessons on machine learning, LLMs and AI agents.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "_avichawla",
+  "linkedin": "https://www.linkedin.com/in/avi-chawla",
+  "site": "https://www.dailydoseofds.com/about"
+ },
+ {
+  "name": "Greg Isenberg",
+  "category": "Builders and AI for marketing",
+  "known_for": "CEO of Late Checkout and host of The Startup Ideas Podcast who shares AI startup ideas and guides to AI tools.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "gregisenberg",
+  "linkedin": null,
+  "site": "https://www.gregisenberg.com"
+ },
+ {
+  "name": "Paige Bailey",
+  "category": "Builders and AI for marketing",
+  "known_for": "Developer experience lead at Google DeepMind, formerly at GitHub, who posts Gemini demos, code samples and tips for developers.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "dynamicwebpaige",
+  "linkedin": "https://www.linkedin.com/in/dynamicwebpaige",
+  "site": "https://webpaige.dev"
+ },
+ {
+  "name": "Shubham Saboo",
+  "category": "Builders and AI for marketing",
+  "known_for": "Senior AI product manager at Google Cloud who runs the open-source awesome-llm-apps repo and Unwind AI, sharing AI agent and RAG tutorials.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "Saboo_Shubham_",
+  "linkedin": "https://www.linkedin.com/in/shubhamsaboo",
+  "site": "https://github.com/Shubhamsaboo"
+ },
+ {
+  "name": "Vaibhav Srivastav",
+  "category": "Builders and AI for marketing",
+  "known_for": "Works on Codex developer experience at OpenAI, formerly led developer experience at Hugging Face, and posts about open models and coding agents.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "reach_vb",
+  "linkedin": "https://www.linkedin.com/in/vaibhavs10",
+  "site": "https://www.ai.engineer/speakers/vaibhav-srivastav"
+ },
+ {
+  "name": "Lee Robinson",
+  "category": "Builders and AI for marketing",
+  "known_for": "Engineer and writer, formerly at Vercel and Cursor, who writes about AI coding agents, developer tools and product engineering.",
+  "platforms": [
+   "x"
+  ],
+  "x": "leerob",
+  "linkedin": null,
+  "site": "https://leerob.com"
+ },
+ {
+  "name": "Greg Kamradt",
+  "category": "Builders and AI for marketing",
+  "known_for": "President of the ARC Prize Foundation and creator of the Needle In A Haystack test who posts about AI benchmarks.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "GregKamradt",
+  "linkedin": "https://www.linkedin.com/in/gregkamradt",
+  "site": "https://www.ai.engineer/speakers/greg-kamradt"
+ },
+ {
+  "name": "Shreya Rajpal",
+  "category": "Builders and AI for marketing",
+  "known_for": "Co-founder and CEO of Guardrails AI, maker of open-source tools for checking LLM outputs, who posts about AI reliability and agent testing.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "shreyar",
+  "linkedin": "https://www.linkedin.com/in/shreya-rajpal",
+  "site": "https://www.ai.engineer/speakers/shreya-rajpal"
+ },
+ {
+  "name": "Liza Adams",
+  "category": "Builders and AI for marketing",
+  "known_for": "AI advisor and fractional CMO at GrowthPath Partners who posts about using AI in B2B marketing and go-to-market teams.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/lizaadams/",
+  "site": "https://www.marketingaiinstitute.com/blog/marketing-ai-conference-liza-adams"
+ },
+ {
+  "name": "Kieran Flanagan",
+  "category": "Builders and AI for marketing",
+  "known_for": "HubSpot marketing leader, former Zapier CMO and co-host of Marketing Against the Grain who writes about using AI in go-to-market teams.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "searchbrat",
+  "linkedin": "https://www.linkedin.com/in/kieranjflanagan/",
+  "site": "https://www.kieranflanagan.io/"
+ },
+ {
+  "name": "Nicolas Boucher",
+  "category": "Builders and AI for marketing",
+  "known_for": "Finance trainer and founder of the AI Finance Club who teaches finance professionals to use AI and automation in their daily work.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/bouchernicolas/",
+  "site": "https://nicolasboucher.online/"
+ },
+ {
+  "name": "Pieter Levels",
+  "category": "Builders and AI for marketing",
+  "known_for": "Solo founder who codes and runs Photo AI, Interior AI, Nomads.com and Remote OK, and posts openly about building AI products.",
+  "platforms": [
+   "x"
+  ],
+  "x": "levelsio",
+  "linkedin": null,
+  "site": "https://levels.io"
+ },
+ {
+  "name": "Elena Verna",
+  "category": "Builders and AI for marketing",
+  "known_for": "Head of Growth at Lovable, the AI app builder, who writes Elena's Growth Scoop on product-led growth and AI-native growth.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "ElenaVerna",
+  "linkedin": "https://www.linkedin.com/in/elenaverna/",
+  "site": "https://www.elenaverna.com"
+ },
+ {
+  "name": "Kipp Bodnar",
+  "category": "Builders and AI for marketing",
+  "known_for": "Chief marketing officer of HubSpot and co-host of Marketing Against the Grain, a podcast on marketing, AI and business growth.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "KippBodnar",
+  "linkedin": "https://www.linkedin.com/in/kippbodnar/",
+  "site": "https://blog.hubspot.com/marketing/author/kipp-bodnar-kieran-flanagan"
+ },
+ {
+  "name": "Leonie Monigatti",
+  "category": "Builders and AI for marketing",
+  "known_for": "Senior developer advocate at Elastic, formerly at Weaviate, who writes hands-on guides to agentic search, RAG and context engineering.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "helloiamleonie",
+  "linkedin": "https://www.linkedin.com/in/804250ab",
+  "site": "https://medium.com/@iamleonie"
+ },
+ {
+  "name": "Sophia Yang",
+  "category": "Builders and AI for marketing",
+  "known_for": "Leads developer relations at Fireworks AI, formerly head of developer relations at Mistral AI, and shares open-model tutorials and demos.",
+  "platforms": [
+   "linkedin",
+   "x"
+  ],
+  "x": "sophiamyang",
+  "linkedin": "https://www.linkedin.com/in/sophiamyang",
+  "site": "https://github.com/sophiamyang"
+ },
+ {
+  "name": "Ines Montani",
+  "category": "Builders and AI for marketing",
+  "known_for": "Co-founder and CEO of Explosion, maker of the spaCy and Prodigy NLP tools, who posts about practical NLP and AI development.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "_inesmontani",
+  "linkedin": "https://www.linkedin.com/in/inesmontani",
+  "site": "https://ines.io"
+ },
+ {
+  "name": "Pietro Schirano",
+  "category": "Builders and AI for marketing",
+  "known_for": "Founder and CEO of MagicPath, an AI design-to-code tool, and creator of Claude Engineer, who posts AI coding and design experiments.",
+  "platforms": [
+   "x"
+  ],
+  "x": "skirano",
+  "linkedin": null,
+  "site": "https://thursdai.news/guests/skirano"
+ },
+ {
+  "name": "Damien Benveniste",
+  "category": "Builders and AI for marketing",
+  "known_for": "Former machine learning tech lead at Meta with a physics PhD who writes The AiEdge newsletter on LLMs and machine learning systems.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/damienbenveniste/",
+  "site": "https://newsletter.theaiedge.io/about"
+ },
+ {
+  "name": "Lily Ray",
+  "category": "Builders and AI for marketing",
+  "known_for": "VP of SEO and AI Search at Amsive and founder of Algorythmic who posts about how AI search changes SEO.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "lilyraynyc",
+  "linkedin": "https://www.linkedin.com/in/lily-ray-44755615",
+  "site": "https://lilyray.nyc"
+ },
+ {
+  "name": "Rohan Paul",
+  "category": "Builders and AI for marketing",
+  "known_for": "Machine learning engineer in Bengaluru who posts daily AI research and news on X and writes the Rohan's Bytes newsletter.",
+  "platforms": [
+   "x"
+  ],
+  "x": "rohanpaul_ai",
+  "linkedin": null,
+  "site": "https://www.rohan-paul.com"
+ },
+ {
+  "name": "Charlie Hills",
+  "category": "Builders and AI for marketing",
+  "known_for": "London-based creator and founder of MarTech AI who teaches marketers and creators to use AI tools like Claude to grow on LinkedIn.",
+  "platforms": [
+   "linkedin"
+  ],
+  "x": null,
+  "linkedin": "https://www.linkedin.com/in/charlie-hills/",
+  "site": "https://charliehills.substack.com/"
+ },
+ {
+  "name": "Katia Gil Guzman",
+  "category": "Builders and AI for marketing",
+  "known_for": "Developer experience engineer at OpenAI, formerly at Stripe, who shares workflows for building with Codex and AI coding agents.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "kagigz",
+  "linkedin": "https://www.linkedin.com/in/katiagilguzman/",
+  "site": "https://www.ai.engineer/speakers/katia-gil-guzman"
+ },
+ {
+  "name": "Jeremiah Owyang",
+  "category": "Builders and AI for marketing",
+  "known_for": "Venture capitalist at Blitzscaling Ventures who invests in early-stage AI startups and runs the Llama Lounge AI startup events.",
+  "platforms": [
+   "x",
+   "linkedin"
+  ],
+  "x": "jowyang",
+  "linkedin": "https://www.linkedin.com/in/jowyang/",
+  "site": "https://web-strategist.com/blog/about/"
  }
 ]
