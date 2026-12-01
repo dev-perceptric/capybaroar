@@ -18,6 +18,24 @@ for f in sorted(glob.glob(os.path.join(LX, 'posts', '*.py'))):
     POSTS.append(ns['POST'])
 POSTS.sort(key=lambda p: p.get('order', 99))
 
+# Scheduled posts: a post with 'publish': '2026-12-02T14:37:00Z' stays off the site (page, blog index, sitemap,
+# related posts) until that time. .github/workflows/publish-posts.yml rebuilds every 15 minutes and deploys when a
+# post comes due. CAPY_NOW (an ISO time) overrides the clock for checking a schedule.
+from datetime import datetime, timezone
+NOW = datetime.fromisoformat(os.environ['CAPY_NOW'].replace('Z', '+00:00')) if os.environ.get('CAPY_NOW') else datetime.now(timezone.utc)
+
+
+def publish_at(p):
+    return datetime.fromisoformat(p['publish'].replace('Z', '+00:00')) if p.get('publish') else None
+
+
+ALL_POSTS = POSTS
+POSTS = [p for p in ALL_POSTS if not publish_at(p) or publish_at(p) <= NOW]
+for _p in ALL_POSTS:
+    if _p not in POSTS and os.path.exists(P + 'blog/' + _p['slug'] + '.html'):
+        os.remove(P + 'blog/' + _p['slug'] + '.html')
+print('scheduled:', ', '.join(f"{q['slug']} at {q['publish']}" for q in ALL_POSTS if q not in POSTS) or 'none')
+
 # Capybaroar's own screens, from the app, for its entry in each list.
 APP_SHOTS = {
     'calendar': ('/img/calendar.webp', 2304, 1440, 'The Capybaroar calendar with a month of posts across channels'),
@@ -434,7 +452,7 @@ for p in POSTS:
 <div class="hero-bg dots" aria-hidden="true"></div>
 <div class="wrap hero-text">
 <nav class="lx-crumb" aria-label="Breadcrumb"><a href="/{sec(p)}">{crumb}</a> / <span>Guides</span></nav>
-<p class="lx-updated">Last updated {UPDATED_TEXT}</p>
+<p class="lx-updated">{'Published' if publish_at(p) else 'Last updated'} {publish_at(p).strftime('%B %-d, %Y') if publish_at(p) else UPDATED_TEXT}</p>
 <h1>{esc(p["title"])}</h1>
 <p class="lx-by">By Capybaroar Team</p>
 <p class="lx-tagline"><span>{VALUE}.</span> <a class="btn sm" href="{SIGNUP_URL}">Start free</a></p>
@@ -454,7 +472,7 @@ for p in POSTS:
     html = html.replace('content="https://capybaroar.com/img/og.jpg"', f'content="https://capybaroar.com/img/blog/{p["slug"]}.jpg"')
     html = html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
     art = {"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'], "image": f"https://capybaroar.com/img/blog/{p['slug']}.jpg",
-           "dateModified": UPDATED, "author": {"@type": "Organization", "name": "Capybaroar Team", "url": "https://capybaroar.com"}, "publisher": {"@type": "Organization", "name": "Capybaroar", "url": "https://capybaroar.com"},
+           "dateModified": publish_at(p).strftime('%Y-%m-%d') if publish_at(p) else UPDATED, "author": {"@type": "Organization", "name": "Capybaroar Team", "url": "https://capybaroar.com"}, "publisher": {"@type": "Organization", "name": "Capybaroar", "url": "https://capybaroar.com"},
            "mainEntityOfPage": "https://capybaroar.com" + slug}
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": k, "name": FACTS[it['id']]['name'], "url": f"https://capybaroar.com{slug}#{it['id']}"} for k, it in enumerate(p['items'], 1)]}
@@ -486,7 +504,7 @@ for k, cs in cards.items():
 cv_path = os.path.join(HERE, 'covers.json')
 cv = json.load(open(cv_path))
 have = {c['slug'] for c in cv}
-new = [cover_of(p) for p in POSTS if p['slug'] not in have]
+new = [cover_of(p) for p in ALL_POSTS if p['slug'] not in have]
 if new:
     open(cv_path, 'w').write('[\n' + ',\n'.join('  ' + json.dumps(c) for c in cv + new) + '\n]\n')
     print('covers to render:', ', '.join(c['slug'] for c in new), '(npm run site:covers)')

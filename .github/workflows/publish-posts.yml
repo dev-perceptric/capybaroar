@@ -1,0 +1,43 @@
+# Publishes scheduled blog posts. A post file with 'publish': '<ISO time>' (site/build/listicles/posts/) stays off the
+# site until that time. Every 15 minutes this rebuilds the site; when a post has come due the build output changes, so
+# it commits the new pages and starts "Build images", which deploys them (a push made with GITHUB_TOKEN does not start
+# other workflows on its own, but a workflow_dispatch does). When nothing is due the build changes nothing and the job
+# ends. Costs $0: the repository is public, so Actions minutes are free.
+# Actions are pinned to full commit SHAs (the tag each one was at is in the comment).
+name: Publish scheduled posts
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: claude/compassionate-bell-kidk43
+      - name: Build the site
+        run: |
+          python3 site/build/build_tools.py
+          python3 site/build/build_home_v2.py
+      - name: Commit and deploy if a post came due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain site/public)" ]; then echo "Nothing due."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/public
+          git commit -m "Publish scheduled posts"
+          git push origin HEAD:claude/compassionate-bell-kidk43
+          gh workflow run build-images.yml --ref claude/compassionate-bell-kidk43
