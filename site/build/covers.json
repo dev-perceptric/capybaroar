@@ -72,5 +72,6 @@
   {"slug": "ai-community-management-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "agorapulse.com", "buffer.com", "brand24.com"]},
   {"slug": "b2b-social-media-management-software", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sprinklr.com", "agorapulse.com"]},
   {"slug": "social-media-tools-accounting-firms", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "loomly.com", "canva.com"]},
-  {"slug": "social-media-tool-advertising-agencies", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "vistasocial.com", "metricool.com", "canva.com"]}
+  {"slug": "social-media-tool-advertising-agencies", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "vistasocial.com", "metricool.com", "canva.com"]},
+  {"slug": "instagram-dm-automation-tools", "type": "channel", "network": "instagram", "photo": "croissant", "face": "maya"}
 ]
