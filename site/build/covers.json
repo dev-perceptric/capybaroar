@@ -73,5 +73,9 @@
   {"slug": "b2b-social-media-management-software", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sprinklr.com", "agorapulse.com"]},
   {"slug": "social-media-tools-accounting-firms", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "loomly.com", "canva.com"]},
   {"slug": "social-media-tool-advertising-agencies", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "vistasocial.com", "metricool.com", "canva.com"]},
-  {"slug": "instagram-dm-automation-tools", "type": "channel", "network": "instagram", "photo": "croissant", "face": "maya"}
+  {"slug": "instagram-dm-automation-tools", "type": "channel", "network": "instagram", "photo": "croissant", "face": "maya"},
+  {"slug": "ai-marketing-automation-tools", "type": "list", "bg": "yolk", "tools": ["zapier.com", "n8n.io", "hootsuite.com", "sproutsocial.com"]},
+  {"slug": "digital-asset-management-tools-social-teams", "type": "calendar", "networks": ["instagram", "linkedin", "facebook", "tiktok", "pinterest"]},
+  {"slug": "video-editing-apps-android", "type": "channel", "network": "tiktok", "photo": "croissant", "face": "ana"},
+  {"slug": "ai-carousel-makers", "type": "list", "bg": "yolk", "tools": ["aicarousels.com", "canva.com", "taplio.com", "claude.com"]}
 ]
