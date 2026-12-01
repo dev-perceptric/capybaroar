@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 103,
     'slug': 'social-media-tools-for-employer-branding',
     'keyword': 'social media tool for employer branding',

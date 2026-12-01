@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 107,
     'slug': 'ai-social-media-automation-tools',
     'keyword': 'AI social media automation tool',

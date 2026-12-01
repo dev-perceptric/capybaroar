@@ -106,7 +106,7 @@ def sheet_group(title, items, logo=False, cols=1, img=False):
 SHEET = (sheet_group('Features', PLATFORM, cols=2) + sheet_group('Platforms', CHANNELS_NAV, logo=True, cols=2) + sheet_group('AI agents', AGENTS_NAV, img=True, cols=2)
          + sheet_group('Resources', RESOURCES) + sheet_group('Utilities', UTILITIES, cols=2)
          + '<div class="sh-g sh-end"><a href="/pricing">Pricing</a><a href="https://app.capybaroar.com/login">Log in</a></div>')
-FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM) + '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/articles">Articles</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
+FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM) + '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
 NAV_IDS = ['i-calendar', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
 
 

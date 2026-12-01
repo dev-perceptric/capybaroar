@@ -1,6 +1,6 @@
 # Articles plan
 
-1000 planned posts for `/articles/<slug>`, modeled on folk.app's `/articles` section. folk had 1411 live article pages in its sitemap on November 28, 2026 (full list in `docs/articles-plan-folk-reference.md`). Each row here is the Capybaroar version of one folk article; the last column names the folk slug it mirrors. These are separate from the 500 `/blog` posts in `docs/blog-plan.md`, and no slug or title repeats one there.
+1000 planned posts for `/blog/<slug>`, modeled on folk.app's `/articles` section. folk had 1411 live article pages in its sitemap on November 28, 2026 (full list in `docs/articles-plan-folk-reference.md`). Each row here is the Capybaroar version of one folk article; the last column names the folk slug it mirrors. They sit next to the 500 posts planned in `docs/blog-plan.md`, and no slug or title repeats one there.
 
 ## How to work it
 

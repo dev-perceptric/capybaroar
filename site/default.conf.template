@@ -64,6 +64,11 @@ server {
     return 301 https://docs.capybaroar.com$new_docs_path;
   }
 
+  # The first list articles were planned under /articles; they live on the blog.
+  location ~ ^/articles(/.*)?$ {
+    return 301 /blog$1;
+  }
+
   location / {
     try_files $uri $uri.html $uri/ @bio;
   }

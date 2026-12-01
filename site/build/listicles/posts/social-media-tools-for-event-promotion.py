@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 101,
     'slug': 'social-media-tools-for-event-promotion',
     'keyword': 'social media tool for event promotion',

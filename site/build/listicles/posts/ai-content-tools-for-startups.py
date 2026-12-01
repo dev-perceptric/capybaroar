@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 109,
     'slug': 'ai-content-tools-for-startups',
     'keyword': 'AI content tool for startups',

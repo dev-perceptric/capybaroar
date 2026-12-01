@@ -1,6 +1,5 @@
 POST = {
     'order': 105,
-    'section': 'articles',
     'slug': 'ai-creators-to-follow',
     'keyword': 'AI creators to follow',
     'title': 'Top 200 AI Creators and Influencers to Follow on LinkedIn and X',

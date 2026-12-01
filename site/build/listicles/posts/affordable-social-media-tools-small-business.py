@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 104,
     'slug': 'affordable-social-media-tools-small-business',
     'keyword': 'affordable social media tool for small business',

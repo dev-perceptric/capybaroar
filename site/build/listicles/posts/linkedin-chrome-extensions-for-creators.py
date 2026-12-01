@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 102,
     'slug': 'linkedin-chrome-extensions-for-creators',
     'keyword': 'LinkedIn Chrome extension',

@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 110,
     'slug': 'ai-social-media-schedulers-solo-founders',
     'keyword': 'AI social media scheduler for solo founders',

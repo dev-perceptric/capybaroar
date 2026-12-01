@@ -1,5 +1,4 @@
 POST = {
-    'section': 'articles',
     'order': 108,
     'slug': 'ai-linkedin-post-generators',
     'keyword': 'AI LinkedIn post generator',
