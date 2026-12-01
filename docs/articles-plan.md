@@ -4,7 +4,7 @@
 
 ## How to work it
 
-- Take the next batch, write its posts, then set each row's status to `live`.
+- Take the next batch, write its posts, give each a random `publish` time (about 5 a day), then set each row's status to `scheduled <date time> UTC`. The publish workflow (`.github/workflows/publish-posts.yml`) puts each post live at its time.
 - Lists, alternatives and versus posts use the listicle build (`docs/blog-listicles.md`): every price and feature comes from captured vendor text in `site/build/listicles/text/`. Tools not yet in `site/build/listicles/tools.json` need a capture first (`node site/build/shots.mjs`).
 - Guides, tutorials, templates, definitions and stats need the long-form post format.
 - Every list and alternatives post recommends more than 10 tools (11 or more), and its title says so. The only exceptions are the brand, creator, trend and agency roundups.
@@ -36,16 +36,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 1 | 12 Best Social Media Tools for Event Promotion in 2027 | `social-media-tools-for-event-promotion` | list | live | `10-best-crm-solutions-for-event-management` |
-| 2 | 11 Best LinkedIn Chrome Extensions for Creators in 2027 | `linkedin-chrome-extensions-for-creators` | list | live | `10-best-linkedin-chrome-extension` |
-| 3 | 11 Best Social Media Tools for Employer Branding in 2027 | `social-media-tools-for-employer-branding` | list | live | `8-best-tools-for-recruiting-in-a-modern-world` |
-| 4 | 12 Best Affordable Social Media Tools for Small Business in 2027 | `affordable-social-media-tools-small-business` | list | live | `affordable-crm-small-business` |
-| 5 | Top 200 AI Creators and Influencers to Follow on LinkedIn and X | `ai-creators-to-follow` | list | live | `ai-angel-investors-who-they-are-and-what-they-want` |
-| 6 | 12 Best AI Social Media Tools for Agencies in 2027 | `ai-social-media-tools-for-agencies` | list | live | `ai-crm-for-agencies` |
-| 7 | 11 Best AI Social Media Automation Tools (2027) | `ai-social-media-automation-tools` | list | live | `ai-crm-for-automation` |
-| 8 | 12 Best AI LinkedIn Post Generators (2027) | `ai-linkedin-post-generators` | list | live | `ai-crm-for-linkedin` |
-| 9 | 11 Best AI Content Tools for Startups in 2027 | `ai-content-tools-for-startups` | list | live | `ai-crm-for-startups` |
-| 10 | 11 Best AI Social Media Schedulers for Solo Founders in 2027 | `ai-social-media-schedulers-solo-founders` | list | live | `ai-crms-for-solo-founders` |
+| 1 | 12 Best Social Media Tools for Event Promotion in 2027 | `social-media-tools-for-event-promotion` | list | scheduled 12-02 06:13 UTC | `10-best-crm-solutions-for-event-management` |
+| 2 | 11 Best LinkedIn Chrome Extensions for Creators in 2027 | `linkedin-chrome-extensions-for-creators` | list | scheduled 12-02 08:47 UTC | `10-best-linkedin-chrome-extension` |
+| 3 | 11 Best Social Media Tools for Employer Branding in 2027 | `social-media-tools-for-employer-branding` | list | scheduled 12-02 06:40 UTC | `8-best-tools-for-recruiting-in-a-modern-world` |
+| 4 | 12 Best Affordable Social Media Tools for Small Business in 2027 | `affordable-social-media-tools-small-business` | list | scheduled 12-03 10:07 UTC | `affordable-crm-small-business` |
+| 5 | Top 200 AI Creators and Influencers to Follow on LinkedIn and X | `ai-creators-to-follow` | list | scheduled 12-03 12:15 UTC | `ai-angel-investors-who-they-are-and-what-they-want` |
+| 6 | 12 Best AI Social Media Tools for Agencies in 2027 | `ai-social-media-tools-for-agencies` | list | scheduled 12-03 09:13 UTC | `ai-crm-for-agencies` |
+| 7 | 11 Best AI Social Media Automation Tools (2027) | `ai-social-media-automation-tools` | list | scheduled 12-03 08:34 UTC | `ai-crm-for-automation` |
+| 8 | 12 Best AI LinkedIn Post Generators (2027) | `ai-linkedin-post-generators` | list | scheduled 12-02 19:51 UTC | `ai-crm-for-linkedin` |
+| 9 | 11 Best AI Content Tools for Startups in 2027 | `ai-content-tools-for-startups` | list | scheduled 12-03 21:42 UTC | `ai-crm-for-startups` |
+| 10 | 11 Best AI Social Media Schedulers for Solo Founders in 2027 | `ai-social-media-schedulers-solo-founders` | list | scheduled 12-02 08:17 UTC | `ai-crms-for-solo-founders` |
 
 ### Batch 2: Best Tools Listicles
 
