@@ -609,5 +609,162 @@
     "start": "Price not shown",
     "free": false,
     "note": "No pricing page; both captured files hold the homepage, which is thin: navigation (Reactions, Categories, Create, Advertise), trending searches and GIFs. No plans, prices, free plan or trial shown."
+  },
+  "aicarousels": {
+    "lines": [
+      "Free try: $0, one AI carousel to edit with no download (no sign-up or card)",
+      "Pro: $10/month billed annually ($120/year); $15/month billed monthly",
+      "Team: $39/month billed annually ($468/year for 5 people); $59/month billed monthly",
+      "Pro Lifetime: $99 once (AI runs on your own OpenAI key, billed by OpenAI)"
+    ],
+    "start": "$10/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly selected (save 33%). The monthly prices ($15 for Pro, $59 for Team) come from the pricing FAQ. The free try makes one carousel to edit, works once and has no download, so it is not counted as a free plan; the free tools (text formatters, feed planner and more) work with no account. Pro Lifetime is a one-time payment that does not include AI: you bring your own OpenAI key."
+  },
+  "postnitro": {
+    "lines": [
+      "Free: $0/month (editor; limits not stated)",
+      "Starter: $15/month (no scheduling or API access; billing period not shown)",
+      "Creator+: $30/month (10 social accounts; billing period not shown)",
+      "Team+: $60/month (5 members, 30 social accounts; billing period not shown)",
+      "API add-on: $10/month for 250 credits on any paid plan (MCP server, CLI and REST API)"
+    ],
+    "start": "$15/month",
+    "free": true,
+    "note": "The page has Monthly and Yearly (2 Months Free) options and the captured text does not show which was selected, so prices are listed without a billing period. Each paid plan has a 3-day trial. The FAQ \"What does the Free plan include?\" was captured without its answer, so the free plan's limits are not stated."
+  },
+  "n8n": {
+    "lines": [
+      "Starter: $20/month billed annually (2.5k workflow executions/month)",
+      "Pro: $50/month billed annually (10k workflow executions/month)",
+      "Business: $800/month billed annually (40k workflow executions/month; self-hosted only)",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$20/month (annual)",
+    "free": false,
+    "note": "Captured with Annually selected (save 17%); monthly prices are not shown. Starter, Pro and Business offer a free trial (no credit card required on Starter and Pro); its length is not stated. A self-hosted Community Edition is listed on GitHub, but the page does not state its price, so it is not counted as a free plan. A Startup plan gives 50% off Business to companies under 20 employees that qualify."
+  },
+  "msdesigner": {
+    "lines": [
+      "No prices shown"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "No pricing page; both captured files hold the homepage, which shows Create with AI, Edit with AI and Design from scratch, design types (images, social posts, invitations, cards, stickers and more) and sample prompts. No plans, prices, free plan or trial shown; only a Sign in button."
+  },
+  "figma": {
+    "lines": [
+      "Starter: $0/month (unlimited drafts, up to 500 AI credits/month)",
+      "Professional: $16/Full seat/month, $12/Dev seat, $3/Collab seat (billing period not shown)",
+      "Organization: $55/Full seat/month billed annually ($25 Dev seat, $5 Collab seat)",
+      "Enterprise: $90/Full seat/month billed annually ($35 Dev seat, $5 Collab seat); contact sales"
+    ],
+    "start": "$16/full seat/month",
+    "free": true,
+    "note": "Professional has Monthly and Annual options and the captured text does not show which was selected, so its prices are listed without a billing period; Organization and Enterprise are billed annually. The starting price is the Full seat, the one that includes Figma Design; Dev ($12) and Collab ($3) seats on Professional cost less but give only view and comment access in Figma Design. No trial shown."
+  },
+  "kittl": {
+    "lines": [
+      "Free: $0/month, free forever (100 one-time AI tokens)",
+      "Pro: $14/month billed annually; $19/month billed monthly",
+      "Expert: $39/month billed annually; $49/month billed monthly",
+      "Max: $65/month billed annually; $85/month billed monthly"
+    ],
+    "start": "$14/month (annual)",
+    "free": true,
+    "note": "Captured with Annual selected during Kittl's Black Friday sale (50% off the first billing period, shown on Max: $42.50/month instead of $85, \"Save $510 during Black Friday\"). The sale price is left out; Max is listed at the price it renews at ($65/month billed annually) and the monthly price from the homepage ($85, \"Renews at $85/mo\"). Pro and Expert showed no sale tag; their yearly prices save $60 and $120 \"compared to monthly\". AI tokens are per editor; viewers are free. The Free plan card lists a full commercial license, but the FAQ says the Free plan is for personal use only."
+  },
+  "picsart": {
+    "lines": [
+      "Pro: $10.50/month billed annually; $15/month billed monthly",
+      "Ultra: regular price not clear (Cyber Monday sale; see note)"
+    ],
+    "start": "$10.50/month (annual)",
+    "free": false,
+    "note": "Captured during Picsart's Cyber Monday sale (50% off Ultra annual, plus unlimited Seedance 2.5 for 7 days). Pro showed no sale tag, and its yearly price saves $54 against monthly. Ultra showed different prices on the two pages: $45 crossed out to $24.50/month billed yearly on the homepage, and $75 crossed out to $30/month billed yearly (\"Intro price: 50% off\") on the pricing page, which also has a credit tier picker, so no regular Ultra price is given. No free plan or trial is shown among the plans; the pages link to a free app."
+  },
+  "brandfolder": {
+    "lines": [
+      "Premium: Custom pricing, book a demo",
+      "Enterprise: Custom pricing, book a demo"
+    ],
+    "start": "Custom pricing",
+    "free": false,
+    "note": "No prices shown: both plans (Premium and Enterprise) are sold after a demo, and the homepage asks for a quote. No free plan or trial shown. Resource Management and Collaborative work management are listed as add-ons without prices."
+  },
+  "air": {
+    "lines": [
+      "Free: $0/month (100 AI credits a month, up to 3 users, 10 GB)",
+      "Starter: price not shown (up to 5 users, 200 GB)",
+      "Business: $900/month billed annually (unlimited users, 2 TB, 2,000 AI credits a month)",
+      "Enterprise: Custom pricing, book a demo"
+    ],
+    "start": "Price not shown",
+    "free": true,
+    "note": "Captured with the Growing Teams + Large Orgs tab selected, so only Business ($900 a month billed annually) and Enterprise (custom) show prices; the Individuals + Small Teams tab was not captured. Free and Starter come from the FAQ, which gives their users and storage but no Starter price, so the starting price is left as not shown rather than $900. Extras: 1 TB of storage for $50/month or $500/year on Business ($500/year on Enterprise), and 1,000 more AI credits a month for $1,000/year. Reduced pricing for early-stage startups and non-profits on request."
+  },
+  "frontify": {
+    "lines": [
+      "Custom pricing by monthly active users (MAU), book a demo"
+    ],
+    "start": "Custom pricing",
+    "free": false,
+    "note": "No fixed prices shown; the FAQ says Frontify proposes a tailored package instead. Billing follows monthly active users (anyone who logs in at least once a month, external partners included), averaged over six months and reviewed yearly. No free plan or trial; Book a demo and Talk to sales only."
+  },
+  "inshot": {
+    "lines": [
+      "No prices shown"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "No pricing page; both captured files hold the homepage, which shows no plans, prices, free plan or trial. User reviews on the page mention a free version and a paid Pro subscription, but InShot itself states neither, so neither is recorded. The page does not name the App Store or Google Play."
+  },
+  "kinemaster": {
+    "lines": [
+      "Free to download; no prices shown"
+    ],
+    "start": "Price not shown",
+    "free": true,
+    "note": "No pricing page captured; both files hold the homepage, which has a Pricing link in its menu but shows no plans or prices. \"Download KineMaster free today\" is read as a free version; what it includes is not stated. A user review on the page mentions a premium subscription; its price is not shown."
+  },
+  "vn": {
+    "lines": [
+      "Free: $0 (pro-level editing, templates, no watermarks)"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "No pricing page; both captured files hold the homepage, which says editing is \"all for free\" with no watermarks and shows no paid plans, prices or trial. Several user reviews on the page also call it free."
+  },
+  "chatfuel": {
+    "lines": [
+      "Business S: US$18/month billed annually (US$216/year; US$20 AI credits a month)",
+      "Agency S: US$90/month billed annually (US$1,080/year; US$100 AI credits a month, 3 companies)"
+    ],
+    "start": "$18/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly (-10%) selected; monthly prices are not shown. S is the size shown; the page has a Business plan size and an Agency tier picker, but other sizes were not captured. AI replies, WhatsApp templates and lead events sent to Meta use credits, unused credits do not roll over, and Meta WhatsApp fees come out of the same wallet. Free trial with a starting balance; length not stated. The cost calculator lists a one-time US$10 to set the bot up by chatting with Coworker."
+  },
+  "inro": {
+    "lines": [
+      "Free: EUR 0/month (100 active contacts a month, 3 active automations, 3 campaigns a month)",
+      "Pro: from EUR 12.99/month (500+ active contacts; the price rises with the contacts you message)",
+      "Annual Pro: EUR 1,249 paid annually (10k+ active contacts a month; shown against EUR 1,800)",
+      "Managed account: from EUR 249/month (usage included in the quote)"
+    ],
+    "start": "EUR 12.99/month",
+    "free": true,
+    "note": "Prices are in euros. Pro is billed each month by the contacts you message, from EUR 12.99; a calculator offers bands up to more than 100,000 contacts a month, but only the starting Pro price was captured. Annual Pro is a separate fixed-price plan for 10k+ contacts, shown as EUR 1,249 against a struck EUR 1,800 (\"save 30%\" for paying annually); the text says \"Pay annual fixed price\" but does not print \"/year\". The homepage shows a lifetime deal on AppSumo with a countdown (17 days left); it is a time-limited third-party deal, not a regular plan, so it is left out. 14-day free trial on Pro."
+  },
+  "creatorflow": {
+    "lines": [
+      "Free: $0/month, free forever (1 Instagram account, 500 DMs per month)",
+      "Pro: $12/month billed annually ($144/year); $15/month shown as the monthly price",
+      "Growth: $24/month billed annually ($288/year); $30/month shown as the monthly price",
+      "Agency plan: Custom pricing, email for a price (more than 5 Instagram accounts)",
+      "DM add-ons (Pro and Growth, one-time): $5 for 1,000 DMs up to $19 for 5,000 DMs"
+    ],
+    "start": "$12/month (annual)",
+    "free": true,
+    "note": "Captured with Yearly billing selected (save 20%). Each card shows a higher price ($15, $30) beside the yearly price; read as the monthly-billing price because the stated savings match the gap (Pro: $15 - $12 = $3 a month, \"Save $36/year\"). Pro and Growth have a 14-day free trial. DM add-on packs never expire."
   }
 }
