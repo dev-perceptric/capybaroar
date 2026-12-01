@@ -2187,7 +2187,8 @@
   "quotes": {
    "freePlan": "Unlimited text chats with GPT-6 | Limited image creation",
    "ai": "Projects, scheduled tasks, and custom GPTs",
-   "cons": "This plan may include ads."
+   "cons": "This plan may include ads.",
+   "socialpilot": "Schedule posts and save drafts of your content directly from ChatGPT."
   }
  },
  "claude": {
@@ -2265,7 +2266,8 @@
   "quotes": {
    "priceFrom": "Pro | US$18 | US$ 9 | 50% off | /month for one person",
    "pro": "Social content scheduling | 5 Brand Kits",
-   "trial": "You can start a free trial of Canva Pro or Canva Business."
+   "trial": "You can start a free trial of Canva Pro or Canva Business.",
+   "socialpilot": "Create beautiful designs to share on your social media accounts with Canva"
   }
  },
  "capcut": {
@@ -3512,5 +3514,760 @@
   "trialShort": "Free trial",
   "vendorBestFor": "SMBs and startups on Starter; brands and agencies on Unlimited plans",
   "kind": "an AI-powered social listening platform for deep consumer insights, with image analysis"
+ },
+ "zapier": {
+  "id": "zapier",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Free forever: Zapier automation platform, unlimited Zaps, Tables and Forms, two-step Zaps, Zapier Copilot"
+   },
+   {
+    "name": "Professional",
+    "price": "From $19.99/mo",
+    "billing": "unclear",
+    "limits": "For solo builders: multi-step Zaps, unlimited premium apps, webhooks, email and live chat support, AI fields, conditional form logic; price rises with the task tier"
+   },
+   {
+    "name": "Team",
+    "price": "From $69/mo",
+    "billing": "unclear",
+    "limits": "For small teams: 25 users, shared Zaps and folders, shared app connections, SAML SSO, priority support; price rises with the task tier"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; unlimited users, advanced admin permissions and app controls, annual task limits, observability, Technical Account Manager"
+   }
+  ],
+  "priceFrom": "From $19.99/mo",
+  "priceFromBilling": "unclear",
+  "freePlan": "Free forever: unlimited Zaps, Tables and Forms, two-step Zaps and Zapier Copilot",
+  "trial": null,
+  "networks": [],
+  "ai": "Add Zapier to Claude, ChatGPT or another AI agent and it builds workflows across 10,000+ apps that Zapier runs; AI steps, AI fields and Zapier Copilot",
+  "mcp": "Zapier MCP lets AI assistants take action across your apps",
+  "approvals": "Governance controls: changes to Classic Zaps can wait until designated approvers say yes",
+  "inbox": null,
+  "analytics": "End-to-end logs and analytics (Observability), listed on Enterprise",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "teams that want their AI agent to build automations across their apps",
+  "pros": [
+   "Your AI agent builds workflows across 10,000+ apps, and Zapier runs them",
+   "A free-forever plan with unlimited Zaps, Tables and Forms",
+   "Zaps run on events or on a schedule, even after you close your laptop"
+  ],
+  "cons": [
+   "The free plan is limited to two-step Zaps; multi-step Zaps and webhooks start on Professional",
+   "Every step and connector call uses tasks, and the price rises with the task tier"
+  ],
+  "quotes": {
+   "plans": "Free | Professional | Team | Enterprise",
+   "priceFrom": "Starting from | $19.99 | /month",
+   "team": "$69 | 25 users | Shared Zaps and folders | SAML SSO",
+   "enterprise": "Contact for pricing",
+   "billing": "Pay monthly | Pay yearly (Save 33%)",
+   "tiers": "How many tasks do you need?",
+   "free": "Free forever | Unlimited Zaps, Tables, and Forms | Two-step Zaps | Zapier Copilot",
+   "professional": "Multi-step Zaps | Unlimited premium apps | Webhooks | AI fields",
+   "trialFaq": "Do you have a free trial of your premium features?",
+   "mcpPromo": "Tool calls are free through Jan. 5, 2027.",
+   "ai": "Add Zapier to Claude, ChatGPT, or any agent interface you use, and your agent can build workflows across 10,000+ apps.",
+   "mcp": "Let AI assistants take action across your apps",
+   "runs": "Publish the workflow as a Zap that runs on Zapier—even after you close your laptop.",
+   "triggers": "Choose when it runs: on a trigger (when something happens in your apps) or on a set schedule.",
+   "approvals": "Nothing ships without signoff. Pause changes to Classic Zaps until designated approvers say yes.",
+   "analytics": "Observability | End-to-end logs and analytics",
+   "tasks": "Every step in a Zap and every external connector call uses tasks",
+   "payAsYouGo": "Pick any task tier, and if you reach your limit, you'll be switched to pay-as-you-go unless you turn it off or move up to a higher tier.",
+   "bestFor": "Built for everyone, from the Fortune 500 to first-time founders",
+   "vendorBestFor": "For anyone starting out with small projects and first automations. | For solo builders speeding up their work with their own AI agents. | For small teams who build and automate together.",
+   "kind": "Build automations with your AI agent. | AI orchestration platform",
+   "socialpilot": "Connect with Zapier to automate all your tasks between web pages"
+  },
+  "name": "Zapier",
+  "home": "https://zapier.com",
+  "pricing": "https://zapier.com/pricing",
+  "domain": "zapier.com",
+  "captured": "December 2026",
+  "priceShort": "$19.99/mo",
+  "priceLine": "Free plan; Professional from $19.99 and Team from $69 a month (billing period not shown; paying yearly saves 33%); Enterprise by quote",
+  "freeShort": "Two-step Zaps",
+  "freeLine": "Free forever: unlimited Zaps, Tables and Forms, two-step Zaps and Zapier Copilot",
+  "trialShort": null,
+  "vendorBestFor": "Solo builders, small teams and organizations scaling automation",
+  "kind": "an AI orchestration platform: your AI agent builds automations across 10,000+ apps and Zapier runs them"
+ },
+ "googledrive": {
+  "id": "googledrive",
+  "plans": [
+   {
+    "name": "Business Starter",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Google Workspace plan; 30 GB pooled storage per user; up to 300 users; price not shown"
+   },
+   {
+    "name": "Business Standard",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Google Workspace plan; 2 TB pooled storage per user; up to 300 users; price not shown"
+   },
+   {
+    "name": "Business Plus",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Google Workspace plan; 5 TB pooled storage per user; up to 300 users; price not shown"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Let's talk; 5 TB pooled storage per user or more, data loss prevention, context-aware access, AI Classification for Google Drive, no user limit"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": "Try Google Workspace for 14 days",
+  "networks": [],
+  "ai": "Gemini in Drive: AI Overviews give cited answers, and Ask Gemini answers from your content across Drive, Gmail, Calendar and Chat; AI classification labels sensitive files",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Drive on mobile devices, plus Drive for desktop on Windows and macOS",
+  "bestFor": "teams storing and sharing files inside Google Workspace",
+  "pros": [
+   "Share files with edit, comment or view permissions and expiration dates",
+   "Gemini in Drive answers questions from your files with cited sources",
+   "Edit Google Docs, Sheets, Slides, Office files and PDFs in one place"
+  ],
+  "cons": [
+   "No prices showed on the Google Workspace pricing page we captured, only Enterprise by contact",
+   "Business Starter includes 30 GB of pooled storage per user; 2 TB starts on Business Standard"
+  ],
+  "quotes": {
+   "plans": "Business Starter, Business Standard, and Business Plus plans can be purchased for a maximum of 300 users.",
+   "enterprise": "Enterprise | Let's talk | Contact sales",
+   "enterpriseFeatures": "Data loss prevention (DLP) | Context-aware access | AI Classification for Google Drive",
+   "storage": "Business Starter includes 30 GB pooled storage per user, Business Standard includes 2 TB, Business Plus and Enterprise Plus include 5 TB.",
+   "storageHome": "Scale your storage effortlessly from 15GB to 5TB per user",
+   "billing": "Annual (Save 16% with 1 year commitment) | All plans billed monthly",
+   "trial": "Try Google Workspace for 14 days",
+   "ai": "AI Overviews in Drive delivers instant, cited answers so you can stop digging and start finding.",
+   "askGemini": "Ask Gemini in Drive provides grounded, detailed responses based on your content across Drive, Gmail, Calendar, and Chat",
+   "classification": "AI classification intelligently labels sensitive content",
+   "sharing": "Easily share files with customizable permissions (edit, comment, view). Control access further by preventing unwanted actions and setting expiration dates.",
+   "fileTypes": "Edit and organize Google Docs, Sheets, Slides, Microsoft Office files, and PDFs in real-time.",
+   "desktop": "Available for Windows and macOS.",
+   "mobileApp": "Experience Drive on your mobile devices",
+   "workspace": "Included applications | Drive",
+   "bestFor": "Simple and scalable cloud storage for people and teams of all sizes.",
+   "vendorBestFor": "New Business | Small Business | Enterprise",
+   "kind": "AI-powered, secure cloud storage for seamless file sharing and enhanced collaboration.",
+   "socialpilot": "Seamlessly upload multiple media files directly from your Drive storage"
+  },
+  "name": "Google Drive",
+  "home": "https://workspace.google.com/products/drive/",
+  "pricing": "https://workspace.google.com/pricing",
+  "domain": "drive.google.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Comes with Google Workspace plans (Business Starter, Standard and Plus); their prices did not show on the pricing page we captured; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "People and teams of all sizes, from new and small businesses to enterprises",
+  "kind": "AI-powered, secure cloud storage for file sharing and collaboration, sold for work as part of Google Workspace"
+ },
+ "dropbox": {
+  "id": "dropbox",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "2 GB to store and share your files"
+   },
+   {
+    "name": "Plus",
+    "price": "$9.99/mo",
+    "billing": "unclear",
+    "limits": "For personal use: 1 person, 2 TB of storage, 30 days to restore deleted files, transfers up to 50 GB, work with your files in AI tools"
+   },
+   {
+    "name": "Standard",
+    "price": "$15/mo per user",
+    "billing": "unclear",
+    "limits": "For teams and professionals: 1 person or more, starts at 3 TB for the team, AI in Dropbox with 250 AI credits per person a month, 180 days to restore, transfers up to 100 GB, team folders and admin control"
+   },
+   {
+    "name": "Advanced",
+    "price": "$24/mo per user",
+    "billing": "unclear",
+    "limits": "For companies: 3 people or more, starts at 15 TB for the team, AI in Dropbox, 1 year to restore, end-to-end encryption, tiered admins, single sign-on"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact us for pricing; enterprise-grade security, integrations with security solutions, live support from dedicated experts"
+   }
+  ],
+  "priceFrom": "$9.99/mo",
+  "priceFromBilling": "unclear",
+  "freePlan": "Basic: 2 GB to store and share your files",
+  "trial": "Try for free on Standard and Advanced; length not stated",
+  "networks": [],
+  "ai": "AI in Dropbox organizes and renames files in bulk and answers questions grounded in your files (Standard and Advanced, for select teams); connects to ChatGPT, Claude, Gemini and Copilot",
+  "mcp": null,
+  "approvals": "Creative review and approvals with Dropbox Replay (4 file uploads)",
+  "inbox": null,
+  "analytics": "Transfer analytics",
+  "reports": null,
+  "mobileApp": "A mobile app",
+  "bestFor": "people and teams storing, syncing and sharing large files",
+  "pros": [
+   "A free Basic plan with 2 GB of storage",
+   "Send large files: transfers up to 100 GB on Standard and Advanced",
+   "Previews for 175+ file types, synced team folders and AI summaries"
+  ],
+  "cons": [
+   "The free plan has only 2 GB of storage",
+   "AI in Dropbox needs Standard or Advanced, and is for select teams"
+  ],
+  "quotes": {
+   "plans": "Plus | Standard | Advanced | Basic | Enterprise",
+   "priceFrom": "$9.99 / month | For 1 person | 2 TB of storage",
+   "standard": "$15 / user / month | Starts at 3 TB for the team | 250 AI credits per person, per month",
+   "advanced": "$24 / user / month | For 3 people or more | Starts at 15 TB for the team",
+   "billing": "Choose your billing cycle | Billed monthly | Billed yearly",
+   "free": "Basic | 2 GB to store and share your files",
+   "trial": "Try for free",
+   "enterprise": "Contact us for pricing",
+   "ai": "With AI in Dropbox, you stay in control. Find the answers you need, rename files to match what's inside, or organize messy folders in seconds.",
+   "aiPlans": "AI in Dropbox | For select teams | Organize and rename files in bulk | Get answers grounded in your files",
+   "aiTools": "Search, edit and organize your Dropbox files from ChatGPT, Claude and other AI tools.",
+   "transfer": "Transfer files up to 100 GB | Transfer files up to 50 GB",
+   "previews": "With synced team folders, previews for 175+ file types, and built-in AI summaries",
+   "approvals": "Creative review and approvals with Dropbox Replay | 4 file uploads, live review, versions, and video collaboration",
+   "analytics": "Transfer analytics",
+   "mobileApp": "Mobile app",
+   "bestFor": "Store, share, and get more done with a smarter Dropbox",
+   "vendorBestFor": "For personal use | For teams and professionals | For companies",
+   "kind": "Cloud storage that keeps everyone in sync",
+   "socialpilot": "Securely store your content assets for easy access and sharing"
+  },
+  "name": "Dropbox",
+  "home": "https://www.dropbox.com",
+  "pricing": "https://www.dropbox.com/plans",
+  "domain": "dropbox.com",
+  "captured": "December 2026",
+  "priceShort": "$9.99/mo",
+  "priceLine": "Free Basic plan (2 GB); Plus $9.99 a month, Standard $15 and Advanced $24 per user a month (billing period not shown); Enterprise by quote",
+  "freeShort": "2 GB",
+  "freeLine": "Basic: 2 GB to store and share your files",
+  "trialShort": "Free to try",
+  "vendorBestFor": "Personal use, teams and professionals, and companies",
+  "kind": "cloud storage that keeps everyone in sync, with AI that organizes files and finds answers"
+ },
+ "slack": {
+  "id": "slack",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Free forever: 90 days of message history, up to 10 apps, 1:1 meetings, 1:1 external messages, 1 workspace"
+   },
+   {
+    "name": "Pro",
+    "price": "$8.75/mo per user",
+    "billing": "monthly",
+    "limits": "Unlimited message history, unlimited app integrations, group meetings, group external messages, basic AI, sign-in with Google"
+   },
+   {
+    "name": "Business+",
+    "price": "$18/mo per user",
+    "billing": "monthly",
+    "limits": "Everything in Pro, plus advanced AI, SAML-based single sign-on and posting permissions in any channel"
+   },
+   {
+    "name": "Enterprise+",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; enterprise-grade AI, Slackbot with no weekly message limits, enterprise search, unlimited workspaces, multiple SAML configurations"
+   }
+  ],
+  "priceFrom": "$8.75/mo per user",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free forever: 90 days of message history, up to 10 apps, 1:1 meetings and 1:1 external messages",
+  "trial": null,
+  "networks": [],
+  "ai": "Slackbot, an AI teammate that coordinates work across connected apps and agents, plus AI summaries, search, daily recaps, huddle notes and workflow generation",
+  "mcp": null,
+  "approvals": "Automate approvals in workflows, with a human review step for AI-generated content in Workflow Builder",
+  "inbox": null,
+  "analytics": "Admin analytics dashboards and an admin analytics API",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "teams that want people, apps and AI agents working in one place",
+  "pros": [
+   "A free-forever plan with 90 days of message history",
+   "Slackbot works across every connected app and agent",
+   "Slack Connect lets you chat with clients and vendors in real time"
+  ],
+  "cons": [
+   "The free plan keeps 90 days of history and allows up to 10 apps",
+   "Paid plans are priced per user: Pro is $8.75 a month when paying monthly"
+  ],
+  "quotes": {
+   "plans": "Free | Pro | Business+ | Enterprise+",
+   "free": "$0 | free forever | 90 days of message history | Up to 10 apps | 1:1 meetings | 1:1 external messages",
+   "priceFrom": "$8.75$4.38 | per user / month, when paying monthly",
+   "businessPlus": "$18$9 | Scale with AI-powered work",
+   "promo": "50% OFF FOR 3 MONTHS* | *Terms apply",
+   "enterprise": "Contact sales for pricing | Slackbot with no weekly message limits",
+   "pro": "Unlimited message history | Unlimited app integrations | Group meetings",
+   "sso": "OAuth with Google | SAML-based | Supports Multi-SAML",
+   "ai": "Slackbot knows your whole business and coordinates work across every connected app and agent.",
+   "aiFeatures": "AI conversation summaries | AI search | AI daily recaps | AI file summaries | AI workflow generation",
+   "huddles": "With AI in Slack, your meeting notes write themselves.",
+   "connect": "Slack Connect lets you chat with clients and vendors in real-time, right from Slack.",
+   "approvals": "Automate daily stand-ups, project updates, and approvals",
+   "review": "Human review for AI-generated content in Workflow Builder",
+   "analytics": "Admin analytics dashboards | Admin analytics API",
+   "integrations": "Google Drive. ChatGPT. Vercel. Box. Asana. Workday. You name it, it works in Slack.",
+   "bestFor": "All your people and AI agents working together",
+   "vendorBestFor": "A simpler way to chat and collaborate | Drive productivity in one place | Scale with AI-powered work",
+   "kind": "Slack connects your team. Slackbot multiplies what they can do.",
+   "socialpilot": "Get your SocialPilot workflow notifications delivered to your Slack account"
+  },
+  "name": "Slack",
+  "home": "https://slack.com",
+  "pricing": "https://slack.com/pricing",
+  "domain": "slack.com",
+  "captured": "December 2026",
+  "priceShort": "$8.75/mo per user",
+  "priceLine": "Free plan; Pro $8.75 and Business+ $18 per user a month when paying monthly; Enterprise+ by quote",
+  "freeShort": "90-day history",
+  "freeLine": "Free forever: 90 days of message history, up to 10 apps, 1:1 meetings and 1:1 external messages",
+  "trialShort": null,
+  "vendorBestFor": "Teams from small businesses to enterprises",
+  "kind": "a work platform where your people and AI agents work together, in channels, huddles and Slackbot"
+ },
+ "bitly": {
+  "id": "bitly",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "With ads: 5 links and 2 QR Codes a month, 2 custom landing pages, 3 custom back-halves a month, unlimited clicks and scans"
+   },
+   {
+    "name": "Core",
+    "price": "$10/mo",
+    "billing": "yearly",
+    "limits": "100 links and 5 QR Codes a month, 5 custom landing pages, 30 days of click and scan data, UTM Builder, link and QR Code redirects, Bitly Assist; $120 billed yearly"
+   },
+   {
+    "name": "Growth",
+    "price": "$29/mo",
+    "billing": "yearly",
+    "limits": "Everything in Core, plus 500 links and 10 QR Codes a month, 10 landing pages, a complimentary custom domain, branded links, 4 months of data, bulk creation; $348 billed yearly"
+   },
+   {
+    "name": "Premium",
+    "price": "$199/mo",
+    "billing": "yearly",
+    "limits": "Everything in Growth, plus 3,000 links and 200 QR Codes a month, 20 landing pages, 1 year of data, campaign-level tracking, city and device data, mobile deep linking; $2,388 billed yearly"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get a quote; custom number of links, QR Codes and landing pages, multiple users and permissions, high-volume API and webhooks, SSO"
+   }
+  ],
+  "priceFrom": "$10/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free with ads: 5 links and 2 QR Codes a month, unlimited clicks and scans",
+  "trial": null,
+  "networks": [],
+  "ai": "Bitly Assist creates links and analyzes performance with AI, on Core and above",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Real-time click and scan data for every link and code; kept 30 days on Core, 4 months on Growth and 1 year on Premium",
+  "reports": null,
+  "mobileApp": "A mobile app",
+  "bestFor": "brands that share short links and QR Codes and want to track every click",
+  "pros": [
+   "Short links and dynamic QR Codes you can edit and track",
+   "Bitly Assist creates links and analyzes performance with AI on Core and above",
+   "Unlimited clicks and QR Code scans, even on the free plan"
+  ],
+  "cons": [
+   "The free plan shows ads and allows 5 links a month",
+   "Branded links and a custom domain start on Growth at $29 a month billed yearly"
+  ],
+  "quotes": {
+   "plans": "FREE | CORE | GROWTH | PREMIUM | ENTERPRISE",
+   "priceFrom": "Annual charge of $120",
+   "growth": "Annual charge of $348",
+   "premium": "Annual charge of $2,388",
+   "yearly": "Pay annually | Save up to 34% with our annual plans",
+   "enterprise": "Custom Pricing | Get Quote",
+   "free": "With Ads | Try it out for free | QR Codes/month | links/month",
+   "freeHome": "5 short links/month | 3 custom back-halves/month | Unlimited link clicks",
+   "unlimited": "Unlimited clicks & QR Code scans",
+   "ai": "Bitly Assist: Create links and analyze performance with AI",
+   "aiPlans": "New: Bitly Assist is here—create links and analyze performance with AI, included on Core plans and above.",
+   "qr": "Dynamic QR Codes for print and packaging — update the destination anytime, no reprint needed.",
+   "analytics": "Real-time performance for every link and code, side by side.",
+   "dataRetention": "30 days of click & scan data | 4 months of click & scan data | 1 year of click & scan data",
+   "branded": "Complimentary custom domain* | Branded links",
+   "mobileApp": "Mobile App",
+   "bestFor": "Bitly makes it easy to create, share, and track short links and QR Codes.",
+   "vendorBestFor": "Pricing for brands and businesses of all sizes",
+   "kind": "Use our URL shortener and QR Code generator to create branded links and QR Codes in seconds",
+   "socialpilot": "Shorten unnecessarily long URLs and track your clicks with Bitly"
+  },
+  "name": "Bitly",
+  "home": "https://bitly.com",
+  "pricing": "https://bitly.com/pages/pricing",
+  "domain": "bitly.com",
+  "captured": "December 2026",
+  "priceShort": "$10/mo",
+  "priceLine": "Free plan with ads; Core $10, Growth $29 and Premium $199 a month, billed yearly ($120, $348 and $2,388); Enterprise by quote",
+  "freeShort": "5 links/mo",
+  "freeLine": "Free with ads: 5 links and 2 QR Codes a month, unlimited clicks and scans",
+  "trialShort": null,
+  "vendorBestFor": "Brands and businesses of all sizes",
+  "kind": "a URL shortener and QR Code generator for creating branded links and QR Codes and tracking every click and scan"
+ },
+ "rebrandly": {
+  "id": "rebrandly",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "10 new links and 10 QR codes a month, 1 free Rebrand.ly domain, 1 custom domain, 1 workspace, no teammates, unlimited clicks and scans"
+   },
+   {
+    "name": "Essentials",
+    "price": "$11/mo",
+    "billing": "yearly",
+    "limits": "250 new links and 250 QR codes a month, 2 custom domains, 10 destination edits a month, 1 workspace, no teammates, AI scheduling suggestions"
+   },
+   {
+    "name": "Professional",
+    "price": "$32/mo",
+    "billing": "yearly",
+    "limits": "1,500 new links and QR codes a month, 3 custom domains, 50 destination edits, 2 workspaces, 2 teammates, conversion tracking, 1 webhook, traffic routing, link expiration"
+   },
+   {
+    "name": "Growth",
+    "price": "$149/mo",
+    "billing": "yearly",
+    "limits": "3,500 new links and QR codes a month, 10 custom domains, 150 destination edits, 5 workspaces, 5 teammates, 5 webhooks, mobile deep linking, advanced role permissions"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; custom limits, SSO (SAML), dedicated customer success manager, high-volume API"
+   }
+  ],
+  "priceFrom": "$11/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free: 10 new links and 10 QR codes a month, 1 custom domain, unlimited clicks and scans",
+  "trial": "Free 14-day trial on Essentials, Professional and Growth",
+  "networks": [],
+  "ai": "AI scheduling suggestions recommend the best time to post your links (5 a month on Essentials up to 100 on Growth), plus an AI support chatbot, Brandy",
+  "mcp": "Use Rebrandly with AI assistants to create and manage your branded links through chat",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Click analytics by country, city, device, language, referral source and time; conversion tracking from Professional",
+  "reports": "Build and schedule exports of link engagement data: 3 on Professional, 10 on Growth",
+  "mobileApp": "Mobile apps for iOS and Android",
+  "bestFor": "marketing teams branding and tracking links across social, email, SMS and ads",
+  "pros": [
+   "A free plan with a custom domain, plus a 14-day free trial on paid plans",
+   "An MCP server lets AI assistants create and manage branded links through chat",
+   "AI scheduling suggestions recommend the best time to post your links"
+  ],
+  "cons": [
+   "The free plan allows 10 new links and 10 QR codes a month, and its QR codes carry a watermark",
+   "No teammates on Essentials; 2 teammates start on Professional at $32 a month billed yearly"
+  ],
+  "quotes": {
+   "plans": "Essentials | Professional | Growth | Enterprise | Free",
+   "yearly": "Pay annually | Save up to 31%",
+   "priceFrom": "$11 | /month | Free 14-day trial",
+   "essentials": "New Links / month: 250 | New QR codes / Month: 250 | Custom Domains: 2 | No Teammates",
+   "professional": "$32 | New Links / month: 1,500 | 2 Teammates | Conversion tracking",
+   "growth": "$149 | New Links / month: 3,500 | 5 Teammates | Mobile Deep Linking",
+   "enterprise": "Custom pricing | Contact Sales",
+   "free": "Not ready for a subscription yet? Start with the Free plan | 10 New Links / Mo | 10 New QR codes / Mo | 1 Custom Domains (yourbrand.bio) | Unlimited Clicks & QR Code Scans",
+   "freeWatermark": "Free plan QR codes have a watermark.",
+   "trial": "Free 14-day trial",
+   "ai": "AI analyzes billions of datapoints to recommend the best time to post your links",
+   "chatbot": "AI chatbot - Brandy",
+   "mcp": "Use Rebrandly with AI assistants to create and manage your branded links through chat.",
+   "analytics": "Country-level engagement data | Precise geographic engagement data | Mobile, desktop, or tablet | See what languages your visitors use",
+   "conversion": "Track actions (like sign ups and purchases) after a click to measure campaign ROI",
+   "reports": "Build and schedule exports of link engagement data",
+   "mobileApp": "Create links from IOS or Android devices",
+   "merger": "Rebrandly and IntelligenceBank merge to form Radiate.",
+   "bestFor": "Brand and track campaign URLs across social, email, ads, and more.",
+   "vendorBestFor": "Marketing teams | SMS marketers | Developer teams",
+   "kind": "Rebrandly is more than a link shortener--it's a smart link platform that boosts click-through rates by 39% while helping you prove campaign ROI.",
+   "socialpilot": "Create, brand, and share custom short links with your domain name"
+  },
+  "name": "Rebrandly",
+  "home": "https://www.rebrandly.com",
+  "pricing": "https://www.rebrandly.com/pricing",
+  "domain": "rebrandly.com",
+  "captured": "December 2026",
+  "priceShort": "$11/mo",
+  "priceLine": "Free plan; Essentials $11, Professional $32 and Growth $149 a month, billed yearly, each with a 14-day free trial; Enterprise by quote",
+  "freeShort": "10 links/mo",
+  "freeLine": "Free: 10 new links and 10 QR codes a month, 1 custom domain, unlimited clicks and scans",
+  "trialShort": "14 days",
+  "vendorBestFor": "Marketing teams, SMS marketers and developers",
+  "kind": "a smart link platform for branded short links, QR codes and click tracking"
+ },
+ "feedly": {
+  "id": "feedly",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "A plain reader on the web and mobile: follow up to 100 feeds in 3 folders"
+   },
+   {
+    "name": "Pro",
+    "price": "$6/mo",
+    "billing": "yearly",
+    "limits": "1,000 feeds, notes and highlights, search, save to Evernote and OneNote, share to LinkedIn, Buffer, IFTTT and Zapier, new articles up to 10x faster, no sponsored ads"
+   },
+   {
+    "name": "Pro+",
+    "price": "$12/mo",
+    "billing": "yearly",
+    "limits": "Everything in Pro, plus up to 2,500 feeds, Feedly AI to mute noise, AI Feeds, newsletters, Google News feeds and RSS Builder; shown with 30% off the first year"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales; up to 7,500 feeds, team feeds and boards, newsletters, Slack and Microsoft Teams, API access, SSO, Feedly AI market and threat intelligence; free trial on request"
+   }
+  ],
+  "priceFrom": "$6/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free reader on the web and mobile: follow up to 100 feeds in 3 folders",
+  "trial": "Free trial of Enterprise on request; length not stated",
+  "networks": [],
+  "ai": "Feedly AI mutes noise, removes duplicates and builds AI feeds on Pro+; for CTI teams, Intel Agents collect threat signals and Ask AI researches threats with cited answers",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": "Report Builder produces and delivers tailored threat briefings (threat intelligence product)",
+  "mobileApp": "iOS and Android apps",
+  "bestFor": "people following news and blogs by feed, and CTI teams tracking threats",
+  "pros": [
+   "A free reader for up to 100 feeds on the web and mobile",
+   "Pro shares to LinkedIn, Buffer, IFTTT and Zapier for $6 a month billed yearly",
+   "Feedly AI mutes noise and removes duplicate stories on Pro+"
+  ],
+  "cons": [
+   "The homepage now sells threat intelligence for CTI teams; the news reader plans are on a separate page",
+   "The free plan caps you at 100 feeds in 3 folders"
+  ],
+  "quotes": {
+   "plans": "Pro | Pro+ | Enterprise",
+   "priceFrom": "$6 | per month billed annually",
+   "proPlus": "$825$12 | per month billed annually | SAVE 30%",
+   "proPlusFirstYear": "You’re saving $45 on your first year!",
+   "enterprise": "To get a price estimate please contact our sales team | Request free trial",
+   "enterpriseFeatures": "Up to 7,500 feeds | Team feeds and boards | Slack & Microsoft Teams | API access",
+   "free": "Feedly offers a free plan on the web and on mobile that allows you to follow up to 100 feeds and organize them into 3 folders.",
+   "pro": "1,000 feeds | Notes and highlights | Share to LinkedIn, Buffer, IFTTT, and Zapier | Hide sponsored ads",
+   "ai": "Mute the noise with Feedly AI | Feedly AI Feeds | Deduplication",
+   "cti": "Feedly is the AI platform CTI teams use to track threats, contextualize what matters, and deliver tailored intel in minutes",
+   "intelAgents": "Intel Agents. Continuously collect relevant threat signals from 10,000+ trusted clear and dark web sources.",
+   "askAi": "Ask AI. Research imminent threats and generate CTI deliverables with confidence.",
+   "citations": "Deep citations trace every AI response back to its original source.",
+   "reports": "Use Report Builder to produce and deliver tailored briefings.",
+   "otherProducts": "News Reader | Market Intelligence",
+   "mobileApp": "iOS | Android",
+   "reader": "Keep up with the topics, feeds, and trends that matter to you. All in one place",
+   "bestFor": "Trusted by 380 CTI teams, including half of the Fortune 10 | Personalize your Feedly",
+   "vendorBestFor": "Take your reading and sharing to the next level | Improve the relevance of your feeds with Feedly AI | The ultimate industry and threat intelligence engine",
+   "kind": "The fastest way to track emerging threats with AI | Personalize your Feedly",
+   "socialpilot": "Schedule and share any stories from the mass feeds provider, Feedly"
+  },
+  "name": "Feedly",
+  "home": "https://feedly.com",
+  "pricing": "https://feedly.com/i/pro",
+  "domain": "feedly.com",
+  "captured": "December 2026",
+  "priceShort": "$6/mo",
+  "priceLine": "Free reader plan; Pro $6 a month and Pro+ $12 a month (30% off the first year), billed yearly; Enterprise by quote",
+  "freeShort": "100 feeds",
+  "freeLine": "Free reader on the web and mobile: follow up to 100 feeds in 3 folders",
+  "trialShort": "Enterprise only",
+  "vendorBestFor": "Readers keeping up with topics and feeds; CTI teams on Enterprise",
+  "kind": "an AI platform CTI teams use to track threats, and a news reader (Feedly Pro) for following topics and feeds"
+ },
+ "shopify": {
+  "id": "shopify",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$29/mo",
+    "billing": "yearly",
+    "limits": "For solo entrepreneurs: sell online, in person and in AI chats, built-in commerce AI, card rates from 2.9% + 30c; $39 a month paying monthly"
+   },
+   {
+    "name": "Grow",
+    "price": "$79/mo",
+    "billing": "yearly",
+    "limits": "For small teams: everything in Basic, card rates from 2.7% + 30c, up to 5 staff accounts, up to 87% off shipping; $105 a month paying monthly"
+   },
+   {
+    "name": "Advanced",
+    "price": "$299/mo",
+    "billing": "yearly",
+    "limits": "For global reach: everything in Grow, card rates from 2.5% + 30c, up to 15 staff accounts, live third-party shipping rates; $399 a month paying monthly"
+   },
+   {
+    "name": "Plus",
+    "price": "From $2,300/mo",
+    "billing": "monthly",
+    "limits": "For complex businesses: unlimited staff accounts, fully customizable checkout, up to 200 POS Pro locations, unlimited B2B catalogs, priority 24/7 phone support"
+   },
+   {
+    "name": "Agentic",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "$0 a month for selling in AI channels: add products to Shopify Catalog, choose AI channels, pay card rates from 2.9% + 30c only when you make a sale"
+   }
+  ],
+  "priceFrom": "$29/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": "Agentic: $0 a month for selling in AI channels; you pay card rates when you make a sale",
+  "trial": "Try 3 days free, then $1 a month for 3 months",
+  "networks": [],
+  "ai": "Sidekick, a built-in commerce AI, plus an AI store builder that designs your store by chat; products show up in AI chats for shoppers to buy",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Chat with customers, and email campaigns",
+  "analytics": "200+ real-time reports, plus custom analytics",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "brands selling online, in person, on social and in AI chats",
+  "pros": [
+   "Sell online, in person, on social and marketplaces, and in AI chats from one admin",
+   "Sidekick, a built-in commerce AI, and an AI store builder on every plan",
+   "Try 3 days free, then $1 a month for 3 months"
+  ],
+  "cons": [
+   "Card rates come on top of the plan: from 2.9% + 30 cents online on Basic",
+   "Monthly billing costs more: Basic is $39 a month instead of $29 billed yearly"
+  ],
+  "quotes": {
+   "plans": "Basic | Grow | Advanced | Plus | Agentic",
+   "priceFrom": "Pay yearly | $29/mo | For solo entrepreneurs",
+   "monthlyTable": "Pay monthly | $39 USD/mo | $105 USD/mo | $399 USD/mo | Starts at $2,300 USD/mo",
+   "yearlyTable": "Pay yearly | $29 USD/mo | $79 USD/mo | $299 USD/mo",
+   "grow": "$79/mo | For small teams | Up to 5 staff accounts",
+   "advanced": "$299/mo | For global reach | Up to 15 staff accounts",
+   "plus": "from $2,300/mo | For complex businesses | Try for $399",
+   "agentic": "Agentic | $0/mo | For selling in AI channels | Only pay when you make a sale",
+   "trial": "Try 3 days free, then $1/month for 3 months.",
+   "cardRates": "Card rates from 2.9% + 30¢ USD",
+   "ai": "Sidekick, your built-in commerce AI | AI that knows your business and helps you get work done.",
+   "storeBuilder": "Say the word and AI makes it yours, from first idea to final touches.",
+   "aiChats": "Your products show up in AI chats, ready for shoppers to discover and buy.",
+   "sellEverywhere": "Sell everywhere people shop. Online and in person. Across AI and on social. Locally and globally.",
+   "inbox": "Chat with customers | Create email campaigns",
+   "analytics": "200+ real-time reports, plus custom analytics",
+   "posPro": "POS Pro | +$89/mo | For physical storefronts",
+   "bestFor": "For anyone from entrepreneurs to enterprise",
+   "vendorBestFor": "For solo entrepreneurs | For small teams | For global reach | For complex businesses",
+   "kind": "Dream big and build fast on Shopify. The world’s best commerce platform.",
+   "socialpilot": "Share your products across all social media platforms directly from Shopify."
+  },
+  "name": "Shopify",
+  "home": "https://www.shopify.com",
+  "pricing": "https://www.shopify.com/pricing",
+  "domain": "shopify.com",
+  "captured": "December 2026",
+  "priceShort": "$29/mo",
+  "priceLine": "Basic $29, Grow $79 and Advanced $299 a month billed yearly, or $39, $105 and $399 paying monthly; Plus from $2,300 a month; Agentic $0 a month for selling in AI channels",
+  "freeShort": "AI channels only",
+  "freeLine": "Agentic: $0 a month for selling in AI channels; you pay card rates when you make a sale",
+  "trialShort": "3 days",
+  "vendorBestFor": "Solo entrepreneurs, small teams, global brands and complex businesses",
+  "kind": "a commerce platform for selling online, in person, on social and in AI chats"
+ },
+ "giphy": {
+  "id": "giphy",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "finding trending GIFs, stickers and clips to add to posts",
+  "pros": [
+   "Trending GIFs, stickers and clips on the homepage",
+   "Browse by reactions and categories, or pick a trending search",
+   "A Create section for making your own"
+  ],
+  "cons": [
+   "No pricing page; the homepage shows no plans or prices",
+   "The homepage describes no features beyond trending GIFs, stickers and clips"
+  ],
+  "quotes": {
+   "noPrices": "Reactions | Categories | Create | Advertise | Log In",
+   "trending": "Trending Now | GIFs | Stickers | Clips",
+   "create": "Create",
+   "bestFor": "Trending Now",
+   "kind": "GIFs | Stickers | Clips",
+   "socialpilot": "Add trending GIFs and stickers to create engaging social media content"
+  },
+  "name": "GIPHY",
+  "home": "https://giphy.com",
+  "pricing": "https://giphy.com",
+  "domain": "giphy.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; the homepage has no plans or pricing",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": null,
+  "kind": "a library of trending GIFs, stickers and clips"
  }
 }
