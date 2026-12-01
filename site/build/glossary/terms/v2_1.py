@@ -198,7 +198,7 @@ TERMS += [
    ('Writes a caption when asked', True, True)]},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts for your channels and saves them as drafts for you to review, on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts for your channels and saves them as drafts for you to review, on every plan.'},
   {'id': 'capybaroar', 'name': 'Capybaroar MCP', 'url': '/mcp', 'line': 'Connect Claude, ChatGPT or Cursor to your Capybaroar account, on every plan.'},
   {'name': 'Claude', 'url': 'https://claude.ai', 'domain': 'claude.ai', 'line': "Anthropic's AI assistant for writing, research and working with connected tools."},
   {'name': 'ChatGPT', 'url': 'https://chatgpt.com', 'domain': 'chatgpt.com', 'line': "OpenAI's AI assistant for writing, questions and working with connected apps."},
@@ -264,7 +264,7 @@ TERMS += [
    ('Ready to publish', False, True)]},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts as drafts, so a person reviews each one before it goes out. On paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts as drafts, so a person reviews each one before it goes out. On every plan.'},
   {'name': 'Claude', 'url': 'https://claude.ai', 'domain': 'claude.ai', 'line': "Anthropic's AI assistant for drafting and editing text."},
   {'name': 'ChatGPT', 'url': 'https://chatgpt.com', 'domain': 'chatgpt.com', 'line': "OpenAI's AI assistant for drafting text and images."},
   {'name': 'Canva', 'url': 'https://www.canva.com', 'domain': 'canva.com', 'line': 'A design tool for making and resizing social graphics.'},
@@ -1660,7 +1660,7 @@ TERMS += [
    ('Share it', 'With your team, agencies and AI tools.')]},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts as drafts that your team edits and approves, on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'Plans and writes posts as drafts that your team edits and approves, on every plan.'},
   {'name': 'Notion', 'url': 'https://www.notion.so', 'domain': 'notion.so', 'line': 'A workspace for keeping your voice guide and examples where every writer can find them.'},
   {'name': 'Claude', 'url': 'https://claude.ai', 'domain': 'claude.ai', 'line': "Anthropic's AI assistant, useful for drafting in your voice when you give it your guide and examples."},
  ],

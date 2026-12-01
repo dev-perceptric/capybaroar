@@ -337,7 +337,7 @@ for cid in ORDER:
             items.append('Like comments from the inbox')
         elif ib.get('Hide'):
             items.append('Hide comments from the inbox')
-        items.append('Suggested replies on every paid plan')
+        items.append('Suggested replies on every plan')
         if c.get('inbox_note'):
             items.append(c['inbox_note'])
         rows.append(zrow('i-inbox', 'Inbox', f'Answer {n}', 'without opening the app.', f'People\'s comments on your {n} posts land in the Capybaroar inbox, next to every other channel.', items, inbox_card(c), more=('/social-media-inbox', 'More about the inbox')))

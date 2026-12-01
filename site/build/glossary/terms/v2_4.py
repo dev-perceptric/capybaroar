@@ -493,7 +493,7 @@ TERMS += [
    'note': 'numbers to show how a hook test reads.'},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'An AI agent that plans and writes posts as drafts for you to review, on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'An AI agent that plans and writes posts as drafts for you to review, on every plan.'},
   {'name': 'Character counter', 'url': '/tools/character-counter', 'line': 'Check how long your opening line is before the post gets cut.'},
   {'name': 'CapCut', 'url': 'https://www.capcut.com/', 'domain': 'capcut.com', 'line': 'A video editor for trimming slow starts and adding on-screen text.'},
   {'name': 'Claude', 'url': 'https://claude.ai/', 'domain': 'claude.ai', 'line': 'An AI assistant you can ask for several versions of an opening line.'},

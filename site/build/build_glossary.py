@@ -34,7 +34,7 @@ CAP = {
     'sched': ('Schedule it with Capybaroar', 'Plan posts for 14 networks in one calendar, set queue times and let Capybaroar publish them on time.', '/social-media-scheduler', 'See the scheduler'),
     'agent': ('Let the agent write it', 'Tell the Capybaroar agent what you need, and it plans and writes a week of posts as drafts for you to review.', '/#agents', 'See the agent'),
     'ana': ('Track it in Capybaroar', 'See reach, engagement and followers for every channel side by side, with your best times to post.', '/social-media-analytics', 'See analytics'),
-    'inbox': ('Answer it in one inbox', 'Comments and mentions from your channels land in one Capybaroar inbox, with suggested replies on paid plans.', '/social-media-inbox', 'See the inbox'),
+    'inbox': ('Answer it in one inbox', 'Comments and mentions from your channels land in one Capybaroar inbox, with suggested replies on every plan.', '/social-media-inbox', 'See the inbox'),
     'bio': ('Build your link in bio page', 'Make one page for every link you share, right next to your posts in Capybaroar.', '/link-in-bio', 'See link in bio'),
     'mcp': ('Use Capybaroar from your AI', 'Connect Claude, ChatGPT or Cursor to Capybaroar through MCP, on every plan, Free included.', '/mcp', 'Set up MCP'),
     'api': ('Build on Capybaroar', 'The REST API and the MCP server run the same actions as the app, on every plan.', '/api', 'Read the API docs'),
@@ -54,7 +54,7 @@ def cap_block(key):
     else:
         title, line, url, go = CAP.get(key or 'sched', CAP['sched'])
     return (f'<aside class="lx-signup gl-cap" id="capybaroar" aria-label="Capybaroar"><img src="/icon.svg" alt="" width="48" height="48">'
-            f'<div><h2>{esc(title)}</h2><p>{esc(line)}</p><p class="lx-note">Free forever plan. 14 days of Pro free. No card needed.</p></div>'
+            f'<div><h2>{esc(title)}</h2><p>{esc(line)}</p><p class="lx-note">14 days of Pro free. No card needed. Plans from $15 a month.</p></div>'
             f'<div class="lx-cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="{url}">{esc(go)}</a></div></aside>')
 
 

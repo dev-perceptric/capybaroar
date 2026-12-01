@@ -26,7 +26,7 @@
 - [Plan a week of posts with the agent](https://docs.capybaroar.com/ai/plan-a-week/): One message, five days of drafts. Here is how to ask so the first try is close to right.
 - [AI credits](https://docs.capybaroar.com/ai/ai-credits/): Everything AI in Capybaroar draws from one credit balance: the agent, writing help, pictures, videos and voiceovers.
 - [Rewrite and fit posts with AI](https://docs.capybaroar.com/ai/rewrite-with-ai/): In the post editor, AI can rewrite your text, fit it to each network and suggest replies in the Inbox.
-- [Use Capybaroar from Claude, ChatGPT or Cursor](https://docs.capybaroar.com/ai/mcp/): Capybaroar has an MCP server, so the AI you already use can plan, write and schedule posts in your account. It is on every plan, Free too.
+- [Use Capybaroar from Claude, ChatGPT or Cursor](https://docs.capybaroar.com/ai/mcp/): Capybaroar has an MCP server, so the AI you already use can plan, write and schedule posts in your account. It is on every plan.
 
 ## More
 - [All docs](https://docs.capybaroar.com/)

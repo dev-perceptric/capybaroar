@@ -1456,7 +1456,7 @@ TERMS += [
    'unit': 'Negative share', 'note': 'numbers for one brand.'},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Bring comments and mentions from every channel into one place, with suggested replies on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Bring comments and mentions from every channel into one place, with suggested replies on every plan.'},
   {'name': 'Claude', 'url': 'https://claude.ai/', 'domain': 'claude.ai', 'line': 'An AI assistant that can sort a batch of comments by mood and sum up the main themes.'},
   {'name': 'Google Sheets', 'url': 'https://www.google.com/sheets/about/', 'domain': 'google.com', 'line': 'A free spreadsheet for tracking your weekly sentiment split.'},
  ],

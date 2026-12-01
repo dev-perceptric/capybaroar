@@ -568,7 +568,7 @@ inbox_body += tour([
     zrow('i-inbox', 'One list', 'Every comment.', 'One list.', 'See what people say on every channel without opening each app. Filter by network or brand to focus.',
          ['Comments, replies and mentions together', 'Messages from Instagram, Facebook and Mastodon', 'Filter by network, channel or brand', 'Search every thread'], ZVIS['z-inbox']),
     zrow('i-spark', 'Suggested replies', 'Start from a draft.', 'Send it in your words.', 'Ask for a reply and get a draft that fits the thread. Change a word or two and send it.',
-         ['Replies that read the whole thread', 'Edit before anything goes out', 'Works on every inbox network', 'Comes with every paid plan'], reply_mock(), flip=True),
+         ['Replies that read the whole thread', 'Edit before anything goes out', 'Works on every inbox network', 'Comes with every plan'], reply_mock(), flip=True),
     zrow('i-shield', 'Moderation', 'Keep threads clean.', 'Show some love.', 'Like good comments and hide spam where the network allows it, right from the inbox.',
          ['Like on Facebook, X, LinkedIn Pages, Bluesky and Mastodon', 'Hide on Facebook, Instagram, Threads, YouTube and X', 'Hidden comments stay out of the list', 'Every action goes through the network\'s API'], mod_mock()),
     zrow('i-check-circle', 'Stay on top', 'Mark it done.', 'Keep the list short.', 'Done threads leave your open list. A count in the sidebar shows when something new comes in.',
@@ -582,7 +582,7 @@ inbox_faq = [
     ('Which networks does the inbox cover?', 'Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon. LinkedIn profiles, TikTok, Pinterest and Discord are for posting only.'),
     ('Does it include direct messages?', 'Yes, for Instagram, Facebook and Mastodon. The other networks bring comments, replies and mentions.'),
     ('Can I reply from Capybaroar?', 'Yes. Your reply goes out on the network as your account, in the same thread.'),
-    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. Suggested replies come with every paid plan.'),
+    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. Suggested replies come with every plan.'),
     ('Can my team share the inbox?', 'Yes. Everyone in the workspace sees the same threads, and each brand sees its own channels.'),
     ('Is the inbox on every plan?', 'Yes. Every plan includes the inbox for all your channels.'),
 ]
@@ -691,13 +691,13 @@ bio_body += tour([
     zrow('i-clock', 'Scheduled links', 'Links that start', 'and stop on their own.', 'Give a link a start and end time. It goes live for your launch and leaves when the sale ends.',
          ['Start and end dates for any link', 'Scheduled, Live and Ended at a glance', 'Plan a launch weeks ahead', 'No late-night page edits'], sched_links_mock(), flip=True),
     zrow('i-spark', 'Look', 'Make it yours.', 'Start from a template.', 'Pick a theme and a template, then set the title, description and picture people see when the link is shared.',
-         ['Themes and templates to start from', 'Your own share title and picture', 'Search settings for your page', 'On paid plans, the agent builds a first page from your website'], themes_mock()),
+         ['Themes and templates to start from', 'Your own share title and picture', 'Search settings for your page', 'On every plan, the agent builds a first page from your website'], themes_mock()),
     zrow('i-chart', 'Numbers', 'See what people tap.', 'And where they come from.', 'Views and clicks for every block, and the sites and apps that send visitors to your page.',
          ['Views and clicks by day', 'Top links and videos', 'Where your visitors come from', 'Counted privately, without tracking cookies'], sources_mock(), flip=True),
 ])
 bio_body += CLOSE.format(a='One link for everything', b='you share.')
 bio_faq = [
-    ('Is link in bio free?', 'Yes. Every plan includes link in bio pages. On Free, pages show a small "Made with Capybaroar" badge. Paid plans turn it off.'),
+    ('Is link in bio in every plan?', 'Yes. Every plan includes link in bio pages with no "Made with Capybaroar" badge, from Solo at $15 a month. You can try it free for 14 days, with no card.'),
     ('What can I put on my page?', 'Links, text, social icons, videos, your latest posts and an email button. Drag blocks into any order.'),
     ('Does it work with Instagram and TikTok?', 'Yes. Put your page link in your Instagram, TikTok or any other bio. You can see how many visitors each one sends.'),
     ('Can I schedule a link?', 'Yes. Give any link a start and end time, and it shows only between them.'),
@@ -769,7 +769,7 @@ mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI the same actions you have in the app.'),
     ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Apps that take only a link use your MCP link with the key inside it.'),
-    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every paid plan.'),
+    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every plan.'),
     ('Will my AI post without asking me?', 'It saves drafts unless you ask it to schedule. If a brand needs approval, posts wait for a yes from an owner, an admin or the client.'),
     ('Is my MCP link safe?', 'Treat it like a password. It acts as you. If it leaks, delete the key in Settings, then API and MCP, and make a new one.'),
     ('Does ChatGPT need a paid plan?', 'Yes. ChatGPT adds custom connectors in Developer mode, which needs a paid ChatGPT plan.'),
@@ -943,13 +943,13 @@ feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'eve
          ['Own channels, calendar and results', 'Saved channel groups, like All socials', 'Switch brands in one click', 'Pro has 5 brands, Agency has no limit'], rows_mock('Brands', 'i-layers', [
              ('Crumb &amp; Co.', ['instagram', 'facebook', 'tiktok'], '12 posts this week'), ('Northside Gym', ['instagram', 'youtube'], '8 posts this week'), ('Bloom Florist', ['pinterest', 'instagram'], '5 posts, 2 in review'), ('Lakeview Dental', ['facebook', 'linkedin'], '3 posts this week')])),
     zrow('i-users', 'Team', 'The right access', 'for each person.', 'Owners and admins run the workspace. Editors write posts. On Agency, editors can be limited to the brands they work on.',
-         ['Owners, admins, editors and clients', 'Editors limited to their brands on Agency', 'Clients approve without taking a seat', 'Pro has 5 seats, Agency has 15'], rows_mock('Team', 'i-users', [
+         ['Owners, admins, editors and clients', 'Editors limited to their brands on Agency', 'Clients approve without taking a seat', 'Unlimited seats on Pro and Agency'], rows_mock('Team', 'i-users', [
              ('Owner', ['instagram', 'linkedin'], 'Maya, every brand'), ('Editor', ['tiktok'], 'Leo, Crumb &amp; Co.'), ('Client', ['facebook'], 'Sam, approves Crumb &amp; Co.')]), flip=True),
 ], section('roles', 'i-shield', 'Roles', 'Who can do what.', 'At a glance.', '',
            table(['Role', 'Write and schedule', 'Approve posts', 'Connect channels and invite'], ROLES, 'What each role can do'), gray=True),
    ('Every client,', 'one workspace.'), [
     ('What is a brand?', 'A client or business in your workspace, with its own channels, calendar, inbox and reports.'),
-    ('How many brands and seats do I get?', 'Free and Creator have 1 brand and 1 seat. Pro has 5 brands and 5 seats. Agency has no brand limit and 15 seats.'),
+    ('How many brands and seats do I get?', 'Solo has 1 brand and 1 seat. Creator has 1 brand and 3 seats. Pro has 5 brands and unlimited seats. Agency has no brand limit and unlimited seats.'),
     ('Do clients take a seat?', 'Clients who only approve posts don\'t need a seat. They can also approve from a review link without an account.'),
     ('Can I limit an editor to some brands?', 'Yes, on Agency.'),
 ], 'Social media management for teams and agencies | Capybaroar',

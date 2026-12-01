@@ -833,7 +833,7 @@ TERMS += [
    'note': 'numbers. Sort your own inbox for a month to find your mix.'},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Answer comments and mentions from every channel in one inbox, with suggested replies on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Answer comments and mentions from every channel in one inbox, with suggested replies on every plan.'},
   {'name': 'Notion', 'url': 'https://www.notion.com/', 'domain': 'notion.com', 'line': 'A shared workspace for saved replies and notes on the questions people ask most.'},
   {'name': 'Google Sheets', 'url': 'https://www.google.com/sheets/about/', 'domain': 'google.com', 'line': 'A free spreadsheet for logging response times and sorting messages by type each month.'},
  ],
@@ -1053,7 +1053,7 @@ TERMS += [
    'highlight': 'Tutorials', 'labels': 'all', 'unit': 'Engagement rate', 'note': 'numbers for one account. Your pillars will rank differently.'},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'An AI agent that plans and writes posts as drafts for you to review, on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar AI agent', 'url': '/#agents', 'line': 'An AI agent that plans and writes posts as drafts for you to review, on every plan.'},
   {'name': 'Notion', 'url': 'https://www.notion.com/', 'domain': 'notion.com', 'line': 'A workspace for writing down your pillars and the post ideas under each one.'},
   {'name': 'Google Sheets', 'url': 'https://www.google.com/sheets/about/', 'domain': 'google.com', 'line': 'A free spreadsheet for tagging posts by pillar and comparing their results.'},
  ],

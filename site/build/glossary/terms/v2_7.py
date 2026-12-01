@@ -136,7 +136,7 @@ TERMS += [
    ('Close it in public', 'A short follow-up reply shows others it was solved.')]},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Read and answer comments and mentions from every channel in one place, with suggested replies on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Read and answer comments and mentions from every channel in one place, with suggested replies on every plan.'},
   {'name': 'Google Sheets', 'url': 'https://www.google.com/sheets/about/', 'domain': 'google.com', 'line': 'A free spreadsheet for logging support topics and reply times each week.'},
   {'name': 'Notion', 'url': 'https://www.notion.com', 'domain': 'notion.com', 'line': 'A shared workspace for keeping your team\'s answers, policies and hand-off notes.'},
  ],
@@ -983,7 +983,7 @@ TERMS += [
    ('Send or hand off', 'Send it, or pass hard cases to the right person.')]},
  ],
  'tools': [
-  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Answer comments and mentions from every channel in one place, with suggested replies on paid plans.'},
+  {'id': 'capybaroar', 'name': 'Capybaroar Inbox', 'url': '/social-media-inbox', 'line': 'Answer comments and mentions from every channel in one place, with suggested replies on every plan.'},
   {'name': 'Notion', 'url': 'https://www.notion.com', 'domain': 'notion.com', 'line': 'A shared workspace for keeping your team\'s approved answers and policies up to date.'},
   {'name': 'Google Docs', 'url': 'https://www.google.com/docs/about/', 'domain': 'google.com', 'line': 'A shared document for drafting and reviewing reply wording with your team.'},
  ],
