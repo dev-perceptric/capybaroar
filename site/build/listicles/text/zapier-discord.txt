@@ -1,0 +1,333 @@
+https://zapier.com/apps/discord/integrations
+captured 2026-12-02
+
+Skip to content
+Platform
+Connect
+Resources
+Pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+Discord Integrations
+Team Chat
+Integrations
+Help
+Put Discord to work with AI and enterprise-grade automation
+
+Automate smarter with Discord and scale with confidence. Zapier is built for enterprise-grade security, compliance, and performance.
+
+Start free with email
+ Continue with Google
+No-code AI automation
+Full audit trails and controls
+SOC 2 and GDPR compliant
+Easy visual workflow builder
+10,000+ apps, 450+ AI tools
+Free tier available
+Or pick an app to pair with
+Google Forms
+Forms & Surveys, Google
+YouTube
+Google, Video & Audio
+Google Calendar
+Calendar, Google
+Gmail
+Email, Google
+Trello
+Project Management
+Google Sheets
+Google, Spreadsheets
+Airtable
+Databases
+Typeform
+Forms & Surveys
+LeadConnector
+Marketing Automation
+Loading
+Loading
+TOP COMPANIES TRUST ZAPIER TO AUTOMATE WORK AND FREE UP TIME
+Join millions worldwide who automate their work using Zapier
+Integrate for free
+ Sign up with Google
+Launch your first automated workflow
+Send new YouTube videos in Discord channel messages
+Details
+Try it
+YouTube + Discord
+Send daily messages to Discord channels
+Details
+Try it
+Schedule by Zapier + Discord
+Post new RSS items to Discord channels
+Details
+Try it
+RSS by Zapier + Discord
+Post Discord messages before events in Google Calendar
+Details
+Try it
+Google Calendar + Discord
+What Day Is It? By Zapier (Discord Edition)
+Details
+Try it
+Schedule by Zapier + Discord
+Send Discord channel messages once a week
+Details
+Try it
+Schedule by Zapier + Discord
+Load more
+Supported triggers and actions
+
+Zapier helps you create workflows that connect your apps to automate repetitive tasks. A trigger is an event that starts a workflow, and an action is an event a Zap performs.
+
+Triggers
+Actions
+Triggers & Actions
+New Message Posted to Channel
+
+Triggers when a new message is posted to a specific text channel.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+New Reaction on Message
+
+Triggers when a new Reaction is added to a Message.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+New Forum Post
+
+Triggers when a new Post is created on a Forum.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+Role Assigned to User
+
+Triggers when a role is assigned to a user.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+New User Added
+
+Triggers when a new user joins the Discord Server.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+New Forum Message
+
+Triggers when a new Message is created on a Forum Post.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+New Mention
+
+Triggers when a User or Role is mentioned.
+
+Trigger
+This is the start of your Zap
+Polling
+Zapier checks for new data every 15 min on the Free plan
+Try It
+Add Role
+
+assign a role to a user
+
+Action
+This is an event a Zap performs.
+Write
+Create a new record or update an existing record in your app.
+Load more
+
+FOR BUILDERS
+
+Let your AI safely access Discord
+
+Go beyond Zap workflows. Install Zapier in your AI to call Discord actions directly from your agents—with governance built in. Authenticate once. Revoke access anytime.
+
+No code
+Call actions in natural language with Zapier MCP
+
+Act in Discord from your AI—no exposed credentials, and you control which actions your AI can touch. One install covers 10,000+ other apps.
+
+Example actions on this page
+
+Add Role
+Create new Forum Post
+
+Works with
+
+Claude · ChatGPT · Cursor · Any MCP-compatible AI
+
+Install Zapier MCP
+Code
+Work in code with the Zapier SDK
+
+Expose Discord actions from backend services, scripts, or agent code. Zapier handles the OAuth and scoped permissions. Access 10,000+ apps, plus thousands more with .fetch().
+
+Install
+
+npm install @zapier/zapier-sdk
+npm install -D @zapier/zapier-sdk-cli
+zapier-sdk login
+# create a Discord connection @ https://zapier.com/app/assets/connections
+
+Run an action
+
+// Typescript
+import { createZapierSdk } from "@zapier/zapier-sdk";
+
+const zapier = createZapierSdk();
+
+const { data: connection } = await zapier.findFirstConnection({ app: "discord", owner: "me" });
+
+await zapier.runAction({
+  app: 'discord',
+  action: 'add_role',
+  connection: connection.id,
+  input: {
+    {inputKeyValuePairs}
+  },
+});
+Open the SDK docs
+
+Direct API calls to raw endpoints through fetch are not yet subject to org-level app and action restrictions.
+
+Frequently asked questions about automating with Discord
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+Apps
+Discord
+Integrations
+About Discord
+Discord is an all-in-one voice and text chat for gamers.
+Learn more
+Help
+Related categories
+Team Chat
+Similar apps
+Slack
+Team Chat
+Microsoft Teams
+Microsoft, Team Chat
+Twitch
+Gaming
+Popular Discord Integrations
+Webhooks by Zapier
+RSS by Zapier
+Gmail
+Filter by Zapier
+Typeform
+ 
+Google Forms
+YouTube
+Trello
+Paths by Zapier
+LeadConnector
+ 
+Schedule by Zapier
+Google Calendar
+Google Sheets
+Airtable
+Notion
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

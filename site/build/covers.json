@@ -119,5 +119,11 @@
   {"slug": "social-media-archiving-tools-financial-services", "type": "inbox", "networks": ["linkedin", "facebook", "instagram", "youtube"]},
   {"slug": "content-planning-app-mac-users", "type": "calendar", "networks": ["instagram", "linkedin", "youtube", "tiktok", "pinterest"]},
   {"slug": "social-networks-professional-networking", "type": "calendar", "networks": ["linkedin", "bluesky", "mastodon", "discord"]},
-  {"slug": "social-media-schedulers-google-workspace-users", "type": "calendar", "networks": ["youtube", "instagram", "linkedin", "facebook", "tiktok"]}
+  {"slug": "social-media-schedulers-google-workspace-users", "type": "calendar", "networks": ["youtube", "instagram", "linkedin", "facebook", "tiktok"]},
+  {"slug": "linkedin-tools-recruitment-marketing", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "opus.pro"]},
+  {"slug": "social-media-tools-recruitment-agencies", "type": "list", "bg": "yolk", "tools": ["buffer.com", "sproutsocial.com", "agorapulse.com", "vistasocial.com"]},
+  {"slug": "social-media-tools-local-service-businesses", "type": "list", "bg": "yolk", "tools": ["canva.com", "buffer.com", "hootsuite.com", "metricool.com"]},
+  {"slug": "social-media-tool-staffing-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "canva.com", "chatgpt.com"]},
+  {"slug": "social-media-scheduler-freelance-managers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "later.com", "planable.io", "metricool.com"]},
+  {"slug": "social-media-tools-crowdfunding-campaigns", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "chatgpt.com", "bitly.com"]}
 ]

@@ -1,0 +1,252 @@
+https://n8n.io/integrations/discord/
+captured 2026-12-02
+
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+212K
+SIGN IN
+GET STARTED
+
+See llms.txt for all machine-readable content.
+
+Discord integrations | Workflow automation with n8n
+Back to integrations
+Integrate Discord with 2,000+ apps and services
+
+Unlock Discord’s full potential with n8n, connecting it to similar Communication apps and over 2,000 other services. Automate communication workflows by sending, scheduling, and tracking messages across platforms. Create adaptable and scalable workflows between Discord and your stack. All within a building experience you will love.
+
+GET STARTED
+SEE N8N IN ACTION
+Create workflows with Discord integrations
+
+771 integrations
+
+Popularity
+Google Sheets
+MySQL
+Airtable
+Postgres
+Telegram
+Notion
+Gmail
+X (Formerly Twitter)
+OpenAI
+Google Drive
+HTTP Request
+Slack
+Microsoft Excel 365
+Supabase
+GitHub
+Google Calendar
+LOAD MORE
+Documentation
+READ DISCORD NODE DOCS + EXAMPLES
+UNLOCK DISCORD CREDENTIAL DOCS
+Popular ways to use the Discord integration
+Fully automated AI video generation & multi-platform publishing
+AI-powered short-form video generator with OpenAI, Flux, Kling, and ElevenLabs
+Discord AI-powered bot
+Generate & publish SEO-optimized WordPress blog posts with AI
+Comprehensive SSL certificate monitoring with Discord alerts and Notion integration
+Share YouTube videos with AI summaries on Discord
+Answer multi-channel support queries with OpenAI RAG and Supabase
+Send a message with a Discord bot
+Automatically promote your YouTube video on X
+LOAD MORE
+Supported actions
+Channel
+Message
+Member
+Create	
+
+Create a new channel
+
+
+Delete	
+
+Delete a channel
+
+
+Get	
+
+Get a channel
+
+
+Get Many	
+
+Retrieve the channels of a server
+
+
+Update	
+
+Update a channel
+
+About Discord
+
+Discord helps a group of people communicate online and share activities together. It is used by study groups, gamers, and even professional teams. It allows you to organize calls, have conversations, stream live events, spark fresh ideas, and advertise your projects.
+
+RELATED CATEGORIES
+COMMUNICATION
+HITL
+SIMILAR INTEGRATIONS
+Gmail
+Slack
+Telegram
+Discord
+Telegram Trigger
+Mautic
+Pushover
+SendGrid
+ClickUp
+Twilio
+See all integrations
+
+Trusted by teams building smarter workflows.
+
+Discord integration tutorials
+How to make a Discord bot: JavaScript vs no-code guide
+BOT
+TUTORIAL
+How to create a ChatGPT Discord bot
+Connect Discord with your company’s tech stack and create automation workflows
+CONTACT SALES
+FAQ about Discord integrations
+How can I set up Discord integration in n8n?
+Do I need any special permissions or API keys to integrate Discord with n8n?
+Can I combine Discord with other apps in n8n workflows?
+What are some common use cases for Discord integrations with n8n?
+How does n8n’s pricing model benefit me when integrating Discord?
+Need help setting up your Discord integration?
+
+Discover our latest community's recommendations and join the discussions about Discord integration.
+
+How to get Discord messages in n8n
+
+February 7, 2026
+·
+Muhammad Qasim
+
+Hey Everyone! I have a problem, which is I want to listen to the Discord messages but in n8n i sreach a lot, but i won’t find something that I want. I have used the Discord trigger but it came with a webhook, which &hellip;
+
+OPEN TOPIC
+Need help with Raw JSON in discord embeds
+
+August 22, 2025
+·
+Mauricio Bachega
+
+I’m trying to do product monitoring, where it may return 1 or more products, and for that I need to return the list in the embed, but I’ve tried every way and I can’t configure the Raw JSON of the embeds. Error: Cannot&hellip;
+
+OPEN TOPIC
+Course level 2 discord error || can not read properties of undefined (reading 'error')
+
+September 7, 2025
+·
+Rajat Jaiswal
+
+Hello Everyone, I was trying the Course level 2 work flow exercise. I did setup correctly the discord parameter and give correct message format. but unfortunately, I am getting following error “ Cannot read properties &hellip;
+
+OPEN TOPIC
+Course 2 Workflow 2 Discord Error - Cannot read properties of undefined (reading 'error')
+
+October 8, 2025
+·
+Nika
+
+Please, help :folded_hands: Following instructions in the Course 2 Workflow 2: Use the Discord node to send a message in the n8n Discord channel #course-level-two. In the node, configure the following parameters: &hellip;
+
+OPEN TOPIC
+Unable to Send to #course-level-1 on Discord & Can't Pass Quiz
+
+February 20, 2026
+·
+Cease70
+
+Describe the problem/error/question I am taking the level 1 course and joined the Discord server as directed and started going through the steps on the server checklist to be able to send to the #course-level-1 section, &hellip;
+
+OPEN TOPIC
+
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+
+DANNY MELAMED
+
+I have found the holy grail of automation.
+
+LUISA VIDAL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+FELIX LEBER
+
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+
+RIC NEVES
+
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+
+ROBYN TINDALL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+NANBING
+
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+
+CHARLEY MANN
+
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+
+RAY FOURIE
+
+n8n is the glue that holds many of our systems together.
+
+PAUL COOK
+
+I can move fast, go deep when things get complex, and never feel boxed in.
+
+ALI MAZLOUM
+Simple enough to 
+understand + sophisticated 
+enough to ship
+START BUILDING
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+STATUS
+DOCS
+CHANGELOG
+AI AGENT REPORT
+N8N ALTERNATIVES
+EDUCATION
+EVENTS
+PARTNERS
+N8N ON SAP
+JOIN USER TESTS
+MERCH
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+This website uses cookies
+We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Read more
+Essential
+Functional
+Marketing
+Accept all
+Decline all
+Show details

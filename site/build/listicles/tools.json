@@ -131,6 +131,5 @@
   {"id": "wick", "name": "Wick", "domain": "wickbot.com", "home": "https://wickbot.com", "pricing": "https://wickbot.com/premium"},
   {"id": "arcane", "name": "Arcane", "domain": "arcane.bot", "home": "https://arcane.bot", "pricing": "https://arcane.bot/premium"},
   {"id": "apollo", "name": "Apollo", "domain": "apollo.fyi", "home": "https://apollo.fyi", "pricing": "https://apollo.fyi/premium"},
-  {"id": "salesforce", "name": "Salesforce", "domain": "salesforce.com", "home": "https://www.salesforce.com/crm/", "pricing": "https://www.salesforce.com/small-business/pricing/"},
   {"id": "keap", "name": "Keap", "domain": "keap.com", "home": "https://keap.com", "pricing": "https://keap.com/pricing"}
 ]
