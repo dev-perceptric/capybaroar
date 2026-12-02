@@ -6828,5 +6828,242 @@
   "trialShort": null,
   "vendorBestFor": "Sales teams, recruiters and founders",
   "kind": "a European B2B contact data tool whose LinkedIn Chrome extension finds phone numbers and email addresses on prospects' profiles"
+ },
+ "smarsh": {
+  "id": "smarsh",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "linkedin",
+   "instagram",
+   "tiktok",
+   "facebook",
+   "x",
+   "youtube"
+  ],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "regulated firms that must capture, keep and supervise their social media records",
+  "pros": [
+   "Captures posts, comments, direct messages, reactions, images and videos from LinkedIn, Instagram, TikTok, Facebook, X and more",
+   "Built for SEC 17a-4, FINRA 3110/4511, FCA and FOIA recordkeeping, per its page",
+   "Supervision policies and review workflows, with social kept next to email and 100+ other channels"
+  ],
+  "cons": [
+   "No prices on its page; you request a demo",
+   "It archives and supervises what was posted; it does not schedule or publish posts"
+  ],
+  "quotes": {
+   "kind": "Social Media Compliance Starts with Complete Capture",
+   "capture": "Smarsh automatically captures, preserves, and archives business communications across supported social media platforms, including LinkedIn, Instagram, TikTok, Facebook, and X.",
+   "networks": "LINKEDIN | LINKEDIN SALES NAVIGATOR | BOMBBOMB | FACEBOOK | TIKTOK | VIDYARD | VIMEO | X | YOUTUBE | INSTAGRAM",
+   "archiving": "Smarsh captures posts, comments, direct messages, reactions, images, videos, metadata, conversation history, and emerging AI-assisted interactions as supported by social platforms to create complete records for compliance, investigations, records management, and public records requests.",
+   "archivingKind": "Social media archiving capabilities",
+   "ephemeral": "Stories and supported ephemeral content",
+   "compliance": "Automated supervision | Apply supervision policies and review workflows to identify potential compliance risks, policy violations, and other communications requiring further review.",
+   "supervise": "Deliver captured communications to the Smarsh Platform or your existing archive, where compliance, legal, records, and IT teams can quickly retain, search, supervise, export, and produce social media records.",
+   "finra": "Built for SEC17a-4, FINRA 3110/4511, FCA &FOIA recordkeeping",
+   "sec": "Capture posts, comments, direct messages, and other social media interactions to help meet SEC Rule 17a-4, FINRA Rules 3110 and 4511, CFTC, FCA, and other global regulatory requirements.",
+   "regulators": "Meet SEC, FINRA, CFTC, FCA, Federal Records Act, FOIA, and public records retention requirements by automatically preserving complete, searchable social media records for audits, investigations, litigation holds, eDiscovery, and open records requests.",
+   "existingArchive": "Capture social media communications once and securely deliver them to the Smarsh Platform, your existing archive, records management solution, or enterprise data lake without replacing your current infrastructure.",
+   "channels": "Manage social media alongside email, collaboration, mobile, voice, and more than 100 supported communication channels from a single platform.",
+   "identity": "Communications identity management | Manage social media accounts across individuals, departments, or your entire organization while automatically associating communications with the correct user profiles.",
+   "noPrices": "REQUEST A DEMO | TALK TO AN EXPERT",
+   "scale": "40+ million messages processed per day",
+   "gartner": "Smarsh Named Leader in 2026 Gartner® Magic Quadrant™ for DCGA",
+   "bestFor": "Purpose-built to meet the mobile communications, recordkeeping, and compliance requirements of regulated industries.",
+   "vendorBestFor": "Financial Services | Government & public sector | Healthcare & life sciences | Enterprise, corporate & regulated organizations"
+  },
+  "name": "Smarsh",
+  "home": "https://www.smarsh.com/channels/social/",
+  "pricing": "https://www.smarsh.com/channels/social/",
+  "domain": "smarsh.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request a demo or talk to an expert",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Financial services, government, healthcare and other regulated organizations",
+  "kind": "a communications compliance platform that automatically captures, preserves and archives business communications on social media, with supervision and review"
+ },
+ "snappykraken": {
+  "id": "snappykraken",
+  "plans": [
+   {
+    "name": "Foundations",
+    "price": "$199/month",
+    "billing": "yearly",
+    "limits": "Monthly price on an annual term, $199 setup fee; up to 10k contacts, 20k emails a month, basic content library, AI email builder, email + phone support, built-in compliance (profile review, campaign review, broker dealer configuration)"
+   },
+   {
+    "name": "Grow",
+    "price": "$299/month",
+    "billing": "yearly",
+    "limits": "Monthly price on an annual term, $499 setup fee; additional advisor workspaces and admin seats $99 each; up to 50k contacts, 80k emails a month, premium content library, lead capture + auto-subscribe, text messaging (Convos), premium support"
+   },
+   {
+    "name": "Freedom360",
+    "price": "$899/month",
+    "billing": "yearly",
+    "limits": "Monthly price on an annual term, $499 setup fee; additional advisor workspaces $699, admin seats $99; done-for-you marketing strategy and implementation, quarterly business review, up to 100k contacts, unlimited email volume, dedicated 1-1 success manager"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Multi-advisor features and enterprise solutions; contact us, price not shown"
+   }
+  ],
+  "priceFrom": "$199/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Snappy AI answers questions about your marketing, finds gaps and suggests next steps from your account data; AI Email Builder on every plan",
+  "mcp": null,
+  "approvals": "Compliance dashboard to review and approve marketing, or work within your firm's existing approval process; profile review, campaign review and broker dealer configuration on every plan",
+  "inbox": null,
+  "analytics": "Opportunities Feed shows who is engaging; adoption and performance visibility for teams",
+  "reports": "Network-wide reporting for large firms and enterprises",
+  "mobileApp": null,
+  "bestFor": "financial advisors and firms that want campaigns, a website and automated follow-up with a compliance review step",
+  "pros": [
+   "Compliance dashboard to review and approve marketing, or use your firm's own approval process",
+   "Profile review, campaign review and broker dealer configuration on every plan",
+   "Connects to Redtail, Wealthbox, Salesforce and other supported CRMs"
+  ],
+  "cons": [
+   "From $199 a month on an annual term, plus a $199 to $499 setup fee",
+   "Built around email, websites and texting; its pages name no social networks"
+  ],
+  "quotes": {
+   "plans": "Foundations | Grow | Freedom360",
+   "priceFrom": "Monthly Price (Annual Term) | $199 | Setup Fee",
+   "grow": "$299 | $499 | Additional Advisor Workspaces | $99 | Admin Seats",
+   "freedom360": "$899 | $699 | Done-for-you Marketing Strategy | Done-for-you Marketing Implementation | Dedicated 1-1 Success Manager",
+   "contacts": "Up to 10k Contacts | Up to 50k Contacts | Up to 100k Contacts",
+   "emailVolume": "Email Volume\t20k monthly\t80k monthly\tUnlimited",
+   "enterprise": "Interested In Multi-Advisor Features & Enterprise Solutions? | Contact Us To Learn More",
+   "compliance": "Use Snappy Kraken's compliance dashboard to review and approve marketing, or work within your firm's existing approval process. Supported integrations help keep approved content and compliance records connected.",
+   "complianceTable": "Built-In Compliance | Profile Review | Campaign Review | Broker Dealer Configuration",
+   "complianceFaq": "Do we have to use Snappy Kraken's compliance dashboard?",
+   "governance": "Set a shared direction while giving advisors flexibility within your firm's standards. Keep oversight of content, compliance, and performance as your network grows. | Firm-wide governance and permissions",
+   "social": "plus provides a disciplined mechanism for distribution across multiple social media platforms",
+   "ai": "Meet Snappy AI. | Snappy AI uses information from your account to help you decide what to do and how to do it. | AI Email Builder",
+   "crm": "Connect Redtail, Wealthbox, Salesforce, and other supported CRMs to keep contacts and audiences in sync and bring marketing engagement back into your CRM.",
+   "security": "Snappy Kraken maintains SOC 2 Type 2 security standards",
+   "managed": "Work with a dedicated marketer who builds your marketing plan around your goals. You help shape the strategy and approve the content.",
+   "texting": "Text Messaging (Convos)",
+   "analytics": "See who's engaging in the Opportunities Feed | Adoption and performance visibility",
+   "reports": "Network-wide reporting and support",
+   "workspaces": "Firm and advisor workspaces | Shared campaigns with local flexibility",
+   "users": "More than 7,000 financial advisors across 200 leading financial networks trust Snappy Kraken",
+   "bestFor": "Built for independent advisors, marketing teams and enterprise firms.",
+   "vendorBestFor": "THE MARKETING PLATFORM FOR FINANCIAL ADVISORS AND FIRMS",
+   "kind": "Snappy Kraken is a marketing platform built for financial advisors and firms. It connects your website, content, and follow-up"
+  },
+  "name": "Snappy Kraken",
+  "home": "https://snappykraken.com",
+  "pricing": "https://snappykraken.com/pricing",
+  "domain": "snappykraken.com",
+  "captured": "December 2026",
+  "priceShort": "$199/mo",
+  "priceLine": "Foundations $199, Grow $299 and Freedom360 $899 a month on an annual term, plus a setup fee of $199 to $499",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Independent advisors, marketing teams and enterprise firms",
+  "kind": "a marketing platform built for financial advisors and firms that connects your website, content and automated follow-up"
+ },
+ "advisorstream": {
+  "id": "advisorstream",
+  "plans": [
+   {
+    "name": "Essentials",
+    "price": "$158/month",
+    "billing": "yearly",
+    "limits": "Onboarding included; thought-leadership content, market updates and insights, social and email marketing, flexible marketing automation, eCards"
+   },
+   {
+    "name": "Growth",
+    "price": "$212/month",
+    "billing": "yearly",
+    "limits": "Onboarding included; everything in Essentials plus licensed publisher content, weekly newsletters done for you, AI-powered marketing (newsletter builder, social media posts, content recommendations), automated email nurturing, CE courses and credits, Video Studio"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact us; flexible compliance workflows, legally licensed content, enterprise-level reporting, advanced integrations and APIs, named account manager"
+   }
+  ],
+  "priceFrom": "$158/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI-powered insights find what investors care about; AI newsletter builder, AI social media posts and AI content recommendations on Growth",
+  "mcp": null,
+  "approvals": "Flexible compliance workflows on Enterprise",
+  "inbox": null,
+  "analytics": "Real-time reporting identifies engaged prospects; enterprise analytic dashboards on Enterprise",
+  "reports": "Individual or firm-level reporting and enterprise-level reporting on Enterprise",
+  "mobileApp": null,
+  "bestFor": "advisors who want ready-made investor content sent by social, email and newsletter",
+  "pros": [
+   "Daily updated content from world-class publishers, with fresh content added hourly every weekday",
+   "Social media marketing, email and branded landing pages on every plan",
+   "Flexible compliance workflows on Enterprise"
+  ],
+  "cons": [
+   "From $158 a month billed yearly, with AI tools on Growth at $212",
+   "Compliance workflows are listed on Enterprise, which has no public price"
+  ],
+  "quotes": {
+   "plans": "Essentials | Growth | Enterprise",
+   "priceFrom": "$158/month | BILLED ANNUALLY",
+   "growth": "$212/month | Everything in essentials | Licensed publisher content | Weekly newsletters done for you | AI-powered marketing",
+   "yearly": "Monthly | Yearly | 10% OFF YEARLY PLANS",
+   "onboarding": "(ONBOARDING INCLUDED)",
+   "enterprise": "Contact Us | Help your Advisors compliantly drive growth.",
+   "compliance": "Flexible compliance workflows | Robust Compliance | Stay compliant without sacrificing engagement",
+   "social": "Social media marketing | Social and email marketing | Create curiosity and clicks with timely content",
+   "aiSocial": "AI-powered social media posts",
+   "ai": "AI-powered insights uncovers investor interests | AI-powered newsletter builder | AI-driven content recommendations",
+   "content": "Fresh content added hourly every weekday | Create curiosity with daily updated content from world-class publishers",
+   "automation": "Flexible automation and scheduling",
+   "landingPages": "Branded advisor landing pages | Lead capture forms",
+   "integrations": "AdvisorStream works with +5,000 integrations powered natively and by Zapier. | Advanced integrations and APIs",
+   "analytics": "Real-time reporting identifies engaged prospects | Enterprise analytic dashboards",
+   "reports": "Individual or firm-level reporting | Enterprise-level reporting",
+   "usOnly": "* Available in the US only.",
+   "usd": "All prices are reflected in USD.",
+   "owner": "© 2026 Broadridge Financial Solutions, Inc. All Rights Reserved.",
+   "users": "Advisors and Wealth Firms Love AdvisorStream",
+   "bestFor": "Advisor marketing made easy | with content investors enjoy",
+   "vendorBestFor": "THE HIGHEST RATED ADVISOR MARKETING PLATFORM",
+   "kind": "WORLD-CLASS CONTENT + EASY AUTOMATION + AI CLIENT INSIGHTS | A COMPLETE MARKETING SYSTEM"
+  },
+  "name": "AdvisorStream",
+  "home": "https://www.advisorstream.com",
+  "pricing": "https://www.advisorstream.com/pricing",
+  "domain": "advisorstream.com",
+  "captured": "December 2026",
+  "priceShort": "$158/mo",
+  "priceLine": "Essentials $158 and Growth $212 a month billed yearly, onboarding included; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Financial advisors and wealth firms",
+  "kind": "an advisor marketing platform that sends ready-made investor content through social media, email, newsletters and landing pages, with AI insights"
  }
 }

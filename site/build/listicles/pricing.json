@@ -931,5 +931,34 @@
     "start": "EUR 59/user/month",
     "free": true,
     "note": "Captured with Euro selected; prices are in euros and the FAQ says subscriptions renew monthly; no yearly price is shown. The comparison table gives Starter and Business phone and direct email credits per year (1,200 and 60 on Starter, 2,400 each on Business). Kaspr finds contact data: the pages list a LinkedIn Chrome extension, lead management, enrichment automations and integrations, but no LinkedIn invitations, messages or sequences. No sale was showing."
+  },
+  "smarsh": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Both captured files hold the social media compliance page (smarsh.com/channels/social/), which shows no plans or prices, only Request a demo, Watch it work and Talk to an expert. No free plan or trial shown. Smarsh captures, archives and supervises social media communications; it does not schedule or publish posts."
+  },
+  "snappykraken": {
+    "lines": [
+      "Foundations: $199/month on an annual term, plus a $199 setup fee (up to 10k contacts)",
+      "Grow: $299/month on an annual term, plus a $499 setup fee (up to 50k contacts; extra advisor workspaces and admin seats $99 each)",
+      "Freedom360: $899/month on an annual term, plus a $499 setup fee (done-for-you marketing, up to 100k contacts)",
+      "Enterprise and multi-advisor: contact us, price not shown"
+    ],
+    "start": "$199/month (annual term)",
+    "free": false,
+    "note": "Captured on the Campaigns tab of the pricing page; the Websites and Bundles tabs were not captured. Prices are labeled \"Monthly Price (Annual Term)\" and each plan lists a setup fee. Extra advisor workspaces and admin seats are priced without a stated period. No free plan or trial shown; demo only. The site showed a holiday \"MonYay\" banner; no offer or discount is used here. Social media appears only in a customer quote (\"distribution across multiple social media platforms\"); the pages name no networks."
+  },
+  "advisorstream": {
+    "lines": [
+      "Essentials: $158/month billed annually (onboarding included)",
+      "Growth: $212/month billed annually (onboarding included)",
+      "Enterprise: Custom pricing, contact us"
+    ],
+    "start": "$158/month (annual)",
+    "free": false,
+    "note": "Captured with yearly billing shown (\"Billed annually\", 10% off yearly plans) on what appears to be the AdvisorStream tab; monthly prices were not captured, nor were the Website and Bundled (15% off) tabs. Prices in USD. Some content (weekly market videos, educational content, CE courses) is US only. No free plan or trial shown. Social media marketing is on every plan, but the pages name no social networks."
   }
 }
