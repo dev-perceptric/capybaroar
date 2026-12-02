@@ -111,16 +111,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 51 | 11 Best Social Media Tools for Independent Consultants in 2027 | `social-media-tool-independent-consultants` | list | todo | `best-crm-consultants` |
-| 52 | 12 Best LinkedIn Company Page Tools for Consulting Agencies | `linkedin-page-tool-consulting-agencies` | list | todo | `best-crm-consulting-agencies` |
-| 53 | 11 Best Social Inboxes for Managing Followers and DMs in 2027 | `social-inbox-managing-followers-dms` | list | todo | `best-crm-contact-management` |
-| 54 | 12 Best Social Media Tools for Customer Service | `social-media-tool-customer-service` | list | todo | `best-crm-customer-service` |
-| 55 | 11 Best Social Media Tools for Design Agencies | `social-media-tool-design-agencies` | list | todo | `best-crm-design-agencies` |
-| 56 | The 12 Best Tools for Evergreen Social Media Queues | `evergreen-social-media-queue-tools` | list | todo | `best-crm-drip-campaigns` |
-| 57 | 11 Best Social Media Tools for Engineering Firms | `social-media-tool-engineering-firms` | list | todo | `best-crm-engineering-firms` |
-| 58 | 12 Best Social Media Tools for Conferences and Trade Shows | `social-media-tool-conferences-trade-shows` | list | todo | `best-crm-events-management` |
-| 59 | 11 Best LinkedIn Tools for Executive Coaches | `linkedin-tool-executive-coaches` | list | todo | `best-crm-executive-coaches` |
-| 60 | 12 Best LinkedIn Tools for Wealth Advisors | `linkedin-tool-wealth-advisors` | list | todo | `best-crm-financial-advisors-366fc` |
+| 51 | 11 Best Social Media Tools for Independent Consultants in 2027 | `social-media-tool-independent-consultants` | list | scheduled 12-12 06:50 UTC | `best-crm-consultants` |
+| 52 | 12 Best LinkedIn Company Page Tools for Consulting Agencies | `linkedin-page-tool-consulting-agencies` | list | scheduled 12-12 08:37 UTC | `best-crm-consulting-agencies` |
+| 53 | 11 Best Social Inboxes for Managing Followers and DMs in 2027 | `social-inbox-managing-followers-dms` | list | scheduled 12-12 17:31 UTC | `best-crm-contact-management` |
+| 54 | 12 Best Social Media Tools for Customer Service | `social-media-tool-customer-service` | list | scheduled 12-13 17:33 UTC | `best-crm-customer-service` |
+| 55 | 11 Best Social Media Tools for Design Agencies | `social-media-tool-design-agencies` | list | scheduled 12-13 14:56 UTC | `best-crm-design-agencies` |
+| 56 | The 12 Best Tools for Evergreen Social Media Queues | `evergreen-social-media-queue-tools` | list | scheduled 12-13 19:01 UTC | `best-crm-drip-campaigns` |
+| 57 | 11 Best Social Media Tools for Engineering Firms | `social-media-tool-engineering-firms` | list | scheduled 12-13 10:34 UTC | `best-crm-engineering-firms` |
+| 58 | 12 Best Social Media Tools for Conferences and Trade Shows | `social-media-tool-conferences-trade-shows` | list | scheduled 12-13 17:53 UTC | `best-crm-events-management` |
+| 59 | 11 Best LinkedIn Tools for Executive Coaches | `linkedin-tool-executive-coaches` | list | scheduled 12-12 17:22 UTC | `best-crm-executive-coaches` |
+| 60 | 12 Best LinkedIn Tools for Wealth Advisors | `linkedin-tool-wealth-advisors` | list | scheduled 12-12 13:51 UTC | `best-crm-financial-advisors-366fc` |
 
 ### Batch 7: Best Tools Listicles
 
