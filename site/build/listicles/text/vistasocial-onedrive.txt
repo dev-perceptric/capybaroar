@@ -1,0 +1,259 @@
+https://support.vistasocial.com/hc/en-us/articles/17286894494619-Getting-started-with-the-Media-Library
+captured 2026-12-02
+
+Skip to main content
+Submit a request Sign in
+Vista Social  Getting Started  Getting Started
+Articles in this section
+Getting started with Vista Social
+Getting started with Reports
+Getting started with the Social Inbox
+Getting started with the Media Library
+Getting started with the Media Library
+ Vie
+Follow
+Not yet followed by anyone
+Plan	✓ Professional   ✓ Advanced   ✓ Scale   ✓ Enterprise
+
+ 
+
+In this article, we'll walk you through the simple steps to access and organize your photos, videos, audio, and documents within the Vista Social Media Library. We will talk about Media filters, Tags, Starred Media, and other useful features that can help streamline your media management for an effortless experience. Let's get started!
+
+
+ 
+
+ 
+
+What is the Media Library?
+
+Vista Social's media library is a centralized storage designed to keep various types of media assets, such as images, videos, audio files, and documents, all in one place.
+
+But that's not all - it's seamlessly integrated with royalty-free media sites like Unsplash and Pexels, giving you access to a huge collection of stunning visuals, and also syncs effortlessly with Google Drive, OneDrive, and Dropbox for easy cloud storage access.
+
+Wait, there's more! With a fantastic content finder that scouts Instagram users and hashtags, finding fresh and engaging content is a breeze. Plus, you can create awesome designs using our Canva integration and import them straight to your media library.
+
+ 
+
+Navigating your Media Library
+Accessing the Media Library
+
+On your Vista Social account, hover over the sidebar menu and click on the Media icon.
+
+Show interactive guide
+
+Changing your view
+
+Use the view toggle next to Filters to switch between three layouts: Card, Compact cards, and Table. Card view gives you a big preview with the details underneath, Compact cards fit more items on screen, and Table lists everything in rows.
+
+Under each title, cards show the item's original file name and file size, for example IMG_2041.jpg · 1.27 MB, so you can still tell files apart after Semantic Analysis gives them a new title. If an item doesn't have a separate file name, you'll see its format and size instead, like JPEG · 1.27 MB. Long file names are shortened in the middle so the extension stays visible, and you can hover over the line to see the full text. Cards also show the item's tags (or a + Add tag button if it doesn't have one yet), whether it has alt text, and how many posts use it. Compact cards and the media picker, such as when you choose a video thumbnail, show only the file name (or the format if there isn't one). The top of the library shows your totals: how many items and folders you have and how much storage they're using.
+
+Search bar and filters
+
+Use the search bar to find a specific media you're looking for. Results load right away and show directly in your library. Press / on your keyboard to jump straight to the search bar.
+
+You can also use filters to have a more focused view of your media library.
+
+Click Filters, pick your options, then click Apply. Here are the filter options:
+
+Tags: show media with one or more of your tags. Use Find a tag to search your list.
+Favorites: select My favorites to see only your starred media.
+Type: choose images, videos, sounds, documents, polls, or dynamic media.
+Usage: show all media (Any), only media Used in posts, or only Unused media.
+Uploaded by: show media added by specific team members.
+Profile groups: select No profile group to see only media that isn't in any profile group, including media inside folders. This option only shows when no profile groups are selected in the profile selector. If you select a profile group there, the filter is hidden and cleared.
+Adding new media
+
+To add new media, just drag it and drop it! You can also click Add media. Everything lives under this one button: upload from your computer, add an image, video, sound, or document, create a poll, or start a new folder.
+
+Upload options
+
+Click Upload files to upload straight from your computer, or hover over Add image, Add video, Add sound, or Add document to see where you can add that type of media from:
+
+Upload from your computer
+Lets you upload straight from your device's local drive
+Upload from URL
+Lets you upload from a public media URL link
+Content finder
+Lets you find and import media from Instagram hashtags, and Instagram users, or browse from royalty-free media sites
+Unsplash
+Pexels
+Giphy
+Import from cloud storage
+Lets you import media from your online cloud storage
+Google Drive
+OneDrive
+Dropbox
+Bynder
+	
+
+Note: You can upload up to 25 media items at once, as long as each file is under 2 GB. If you're on an LTD plan, please refer to our Fair Use Policy for specific upload limits.
+
+
+ 
+
+Recent folders
+
+Your most recently used folders show at the top of the Media Library under Recent folders. Each folder card shows a preview of what's inside, plus how many items and subfolders it holds, so you can spot the right one and jump straight in. Learn more in Organizing your media with folders.
+
+ 
+
+Starred media
+
+When you're using Vista Social in your browser, another handy method to organize your Media Library is through Starred Media. By starring items, you can easily filter and locate them at the top of your media library, just like when bookmarking a page!
+
+In your media library, select the media item you want, hover over it, and click on the Star icon.
+
+	
+
+Note: Starred Media is only available on the desktop version and is not accessible on the Vista Social mobile app. You may use tags to filter out your media in the mobile app instead.
+
+
+ 
+
+Deleting media
+
+You can remove any media items you no longer wish to keep in your Media Library. Just hover over an item you want to delete, click on the action button, then click Remove.
+
+ 
+
+Bulk deleting media
+
+You can also bulk-delete your media. Just hover over your selected media items, click on the checkmark, then click Delete in the bulk action bar. The same bar lets you add tags, add profile groups, move files to a folder, export a CSV, create an idea or post, or share the selected files with one link.
+
+ 
+
+Getting media links
+
+If you want to use your media library images or videos in our bulk publishing via CSV, click the three-dot menu on the item and select Share → Copy direct link to use it in the link field:
+
+To send media to someone outside your team, click Share → Share link in the item's menu. You'll get a link they can open in any browser without a Vista Social account, and they can comment on it if you allow it.
+
+
+To share several files at once, select them, then click Share in the bulk action bar at the bottom of the page. You'll get one link that shows every file you picked, up to 100 files.
+
+To share a whole folder, open the folder's menu and click Share link. Learn more in Share anything with a link and get feedback.
+
+ 
+
+Generate Images with AI
+
+You can also generate images directly from the Media Library by navigating to Add media → Add image → Generate with AI.
+
+Once generated, the images will automatically appear in your Media Library and can be identified by the purple AI tag displayed on the bottom-left corner of the image preview.
+
+Brand safety checks on your media
+
+If your profile group has an active Brand Safety and Compliance policy, the images and videos you add here are checked against it as they upload. Anything that misses your guidelines is flagged in the media's preview, so you can catch it before the asset ever reaches a post. The check uses the same policy that covers your captions, so there's nothing extra to set up in the library.
+
+	
+
+Note: Media checks are part of the Brand Safety and Compliance feature, available on Enterprise or with the add-on. Learn more in Brand Safety and Compliance Policy.
+
+ 
+
+Additional features
+
+Click the three-dot menu on any media item to see more options. The options you see depend on the media type.
+
+Settings: depending on the media type, add a title, description, audio name, tags, or alt text, and pick which profile groups the item belongs to.
+Edit image (images only): edit the image in the built-in editor.
+Tags: add or remove tags on the item.
+Duplicate: make a copy of the media item.
+Pick cover (sounds only): pick a cover image for your sound.
+Edit (videos only): Pick thumbnail to choose a thumbnail from the video's frames or upload your own, or Pick sound to add a trending sound or one of your own audio files to the video.
+Create: choose Post or Idea to start a post or an idea with this media item.
+Clip maker (videos only): turn a longer video into short clips.
+View posts: see the posts that use this media item.
+Comments: open the item's comment thread, including comments from people you've shared it with.
+Share: choose Share link to create a link anyone can open with no login needed, Copy direct link to copy a link to the file (for example, for the "link" field when bulk publishing via CSV), or Download to download the item.
+Move to folder: move the item into one of your folders.
+Remove: delete the item from your Media Library.
+Frequently Asked Questions
+
+Q: I'm trying to preview my video, but it's not playing. Why?
+
+A: If your file is in .MOV format, it won't play in the browser due to format limitations. Try converting it to a different video format, like .MP4, for smoother playback.
+
+If you're using another file type and still can't preview it, please contact support for assistance.
+
+ 
+
+Q: Where can I see the media links I've shared?
+
+A: Click the ⋯ menu next to Media library at the top of the page and choose Shared links. Each link shows its views and expiry date, and you can extend or remove it there.
+
+ 
+
+Q: Can I share more than one file in a single link?
+
+A: Yes. Select the files, then click Share in the bulk action bar. One link covers all of them, up to 100 files. To share everything in a folder, use Share link in the folder's menu instead.
+
+ 
+
+Q: How do I find media that isn't in any profile group?
+
+A: Make sure no profile groups are selected in the profile selector. Then click Filters, choose No profile group under Profile groups, and click Apply. To add the results to a group in one go, select them and click Profile groups in the bulk action bar. Learn more in How to upload media to a specific profile group.
+
+ 
+
+Q: Why isn't a file someone attached to a comment showing up in my Media Library?
+
+A: Files attached to post comments stay with the comment and aren't added to your Media Library automatically. To save one to your library, open the attachment and click Add to media library. Only signed-in Vista Social users can do this. Learn more in How to use post comments for team collaboration.
+
+ 
+
+Need further help?
+
+If you have any questions or need additional help, feel free to contact our awesome support team. We are here to assist you! 💙
+
+ 
+
+Related Reading:
+
+How to bulk upload media
+
+How to add tags to your media
+
+Organizing Your Media Library with Media Folders
+
+Attaching images, videos, and other media to your posts
+
+Brand Safety and Compliance Policy
+
+How to use post comments for team collaboration
+
+ 
+
+----
+
+Sign up now and enjoy Vista Social's fully featured free plan as you get started, or try our full toolkit priced to make social media management affordable!
+
+ 
+
+ 
+ 
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Related articles
+CSV format guidelines for Bulk Scheduling
+Make Integration Overview
+Instagram Publishing with Vista Social
+Browser, internet, and device requirements for using Vista Social
+Optimal Time Suggestions: Find the best times to publish on your socials
+
+Table of contents
+
+What is the Media Library?
+Navigating your Media Library
+Adding new media
+Recent folders
+Starred media
+Deleting media
+Getting media links
+Generate Images with AI
+Brand safety checks on your media
+Additional features
+Vista Social
+English (United States) 

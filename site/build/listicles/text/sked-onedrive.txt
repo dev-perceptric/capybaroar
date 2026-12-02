@@ -1,0 +1,283 @@
+https://skedsocial.com/integrations/onedrive-social-media-integration
+captured 2026-12-02
+
+Skip to content
+Product
+Solutions
+Why Sked Social
+Resources
+Pricing
+Sign in
+Book a demo
+Start 14-day free trial
+Home
+Integrations
+OneDrive integration
+
+ONEDRIVE
+
+OneDrive folders, straight to your schedule.
+
+Works with personal and work or school Microsoft accounts. Media in the folders you pick syncs to your library, and the documents beside it arrive as ideas.
+
+Book a demo
+Sked Social · OneDrive
+OneDrive
+4 items
+Hero shot 01
+Flat-lay set
+Q3 campaign brief
+Doc
+Launch messaging notes
+Doc
+Ideas
+INBOX
+via OneDrive
+OneDrive
+Q3 campaign brief
+NEW
+OneDrive
+Launch messaging notes
+Library
+via OneDrive
+NEW
+NEW
+Synced hourly
+Personal or work account. Same connection.
+Hourly
+
+FOLDER SYNC
+
+Selected OneDrive folders, read-only.
+
+Read-only
+
+SCOPED ACCESS
+
+Sked Social never changes a file in OneDrive.
+
+Media + docs
+
+SORTED ON ARRIVAL
+
+Media lands in your library, documents become ideas.
+
+Work or personal, the folder splits the same way.
+
+Brand folders, campaign shoots, the deck someone exported. Sked Social reads the OneDrive folders you select and files what it finds: media into your library, documents onto your ideas board.
+
+Media lands in your library
+
+Images, video and audio in your selected folders sync into Sked Social, ready to use in Create post.
+
+Documents become ideas
+
+Word files, PDFs, text and markdown in the same folders arrive as ideas rather than assets.
+
+Both account types
+
+OneDrive Personal and OneDrive for Business both connect, and behave identically once linked.
+
+Read-only, folder by folder.
+
+You choose exactly which folders Sked Social can see. It copies what it needs into your library on the hour, and changes nothing in OneDrive.
+
+Library
+24 posts
+All
+24
+Scheduled
+3
+Published
+18
+Needs review
+2
+New post
+Draft
+Tue 15
+in trial: plant-dyed pieces.
+Needs review
+Sat 12
+five years of salt theory this month.
+Scheduled
+Thu 10
+slow mornings: linen, salt water, coffee gone cold because the…
+Scheduled
+1/4
+Mon 7
+the kelp story.
+Scheduled
+Fri 4
+pre-orders open thursday 10am: the winter capsule.
+Needs review
+Fri 4
+spring launch: the tide pool edit lands thursday 10am.
+Published
+1/4
+143
+Sun 29
+new on the site: a fit guide that actually helps.
+Published
+Thu 26
+you in salt theory, august edition.
+Published
+Tue 24
+evening swims are back on the calendar.
+Showing 9 of 24 posts · @salttheory
+Work account or personal. Same page, same flow.
+
+OneDrive for Business and personal OneDrive are separate connections under the hood, and Sked Social supports both. Point each at the folders that matter and the split is identical: media into the library, documents onto the ideas board.
+
+·
+Business and personal OneDrive both supported
+·
+Media to the library, documents to ideas
+·
+Read-only, folder by folder
+Sked Ideas
+7 ideas · 3 pillars
+SCRATCHPAD
+We're hiring: weekend counter person, Saturdays and…
+Saved post
+Holiday gift boxes are open for pre-order: seeded r…
+Trend
+How the babka gets its swirl.
+Saved post
+WORKSPACE
+Product
+1
+This weekend's specials: cardamom knots, pear and f…
+Saved post
+Community
+2
+Some news: from next month, our counter coffee come…
+Note
+Create post
+Saturday: Riverside Market, stall 14, 8am until sol…
+Note
+Drafted with AI
+Education
+1
+Winter menu lands Wednesday.
+Trend
+Signed off
+The brief lands on the board by itself.
+
+Documents directly inside a connected folder arrive as ideas with a link back to the file, one level deep so nothing syncs by surprise. The campaign doc your team saved to OneDrive is on the board before the kickoff call ends.
+
+·
+Documents arrive as ideas with a link back
+·
+One level deep: you control exactly what syncs
+·
+Tracked by file ID, so nothing duplicates
+Storage is one source of many.
+
+OneDrive sits beside Google Drive, Dropbox and Canva in the same library, and the ideas board reads Notion, Asana and RSS too.
+
+See all
+→
+
+IN SHORT
+
+Does Sked Social integrate with OneDrive?
+
+Yes, and OneDrive Personal and OneDrive for Business both connect and behave identically once linked. Sked Social syncs media from the folders you select into your library, while Word files, PDFs, text and markdown in the same folders arrive as ideas. It reads one folder level deep so nothing syncs by surprise, copies what it needs hourly, and changes nothing in OneDrive.
+
+Personal and Business accounts, same connection
+Media to the library; Word, PDF, text and markdown to ideas
+Reads one level deep; you pick exactly which folders Sked sees
+Read-only hourly copy; files in OneDrive never change
+The proof behind the workflow.
+94%
+customer satisfaction (CSAT)
+Measured across 10,000+ marketers who run their social on Sked Social.
+90s
+average first response
+Average time to a real human reply from the support team.
+4.6/5
+on G2 from verified reviews
+80+ verified customer reviews on G2.
+SOC 2
+Type 2 certified
+Your content and your audience data, handled to enterprise standard.
+“Sked Social changed the game and became the operational backbone of the agency almost overnight.”
+Salomé Thériault · CEO & Founder, Ampersand Social Co.
+
+COMMON QUESTIONS
+
+Questions about OneDrive integration.
+Does this work with personal and work Microsoft accounts?
+What syncs from OneDrive?
+Can Sked Social change files in OneDrive?
+What goes where from my OneDrive folders?
+Does Sked Social read subfolders too?
+Do synced files publish automatically?
+
+Updated November 7, 2026
+
+See OneDrive integration in action.
+Start your 14-day trial.
+
+Schedule, publish, listen and report in one place, with login-free approvals for every stakeholder and client. Try Sked Social free for 14 days, no credit card required.
+
+Start 14-day free trial
+Book a demo →
+
+The connected social media workspace for growing teams, from first idea to final report.
+
+Email
+
+STAY IN THE LOOP
+
+Subscribe
+PRODUCT
+Ideas & Planning
+Scheduling & Publishing
+Approvals & Collaboration
+Inbox & Community
+Analytics & Reporting
+Social Listening
+AI tools
+Sked Social MCP
+Media Library
+Content Collector
+Video Editor
+Link-In-Bio
+Integrations
+SOLUTIONS
+For Agencies
+For Enterprise
+For Multi-location Brands
+For Restaurant Groups
+For Healthcare
+COMPARE
+Why Sked Social?
+vs Hootsuite
+vs Sprout Social
+vs Later
+vs Agorapulse
+vs Buffer
+COMPANY
+Pricing
+Blog
+Free tools
+Social Media Calendar
+About Us
+Contact Us
+Book a Demo
+Request a Quote
+Quick Tour
+Newsletter
+Affiliate Program
+Customer Referral Program
+Security
+Help Centre
+
+© 2026 Sked Social. Australian Made & Owned · Melbourne, since 2014 · SOC 2 Type 2.
+
+Terms of Service
+Privacy Policy
+Affiliate Terms
+For AI agents → llms.txt
+Español

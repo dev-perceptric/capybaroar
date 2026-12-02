@@ -1,0 +1,109 @@
+https://www.airtable.com
+captured 2026-12-02
+
+Bring your Airtable data into Claude.
+Try it now
+Airtable home or view your bases
+Platform
+Solutions
+Resources
+Enterprise
+Pricing
+What’s new
+Book Demo
+Sign up for free
+Log in
+All your teams, all their workflows—connected in one workspace
+
+Build AI-powered workflows that unify data, maximize collaboration, and set your teams up for long-term success. No code required.
+
+Get started for free
+Book demo
+Trusted by 500,000 leading teams
+Sophisticated workflows in minutes, not months
+Production apps at prototype speed
+
+Streamline your team’s critical data through conversational building. Generate apps with Airtable’s best-in-class no-code components—no technical expertise required.
+
+Learn more
+Don’t just ask AI. Deploy it.
+
+Embed intelligence into every workflow—Airtable agents think dynamically across thousands of records and orchestrate actions across your entire operation.
+
+Learn more
+Say hello to Omni
+
+Use it to build any enterprise-grade applications with your data. The possibilities are endless.
+
+Learn more
+The power of AI with the industrial-grade platform your business demands
+
+Scalable infrastructure
+
+HyperDB with record limits in the hundreds of millions
+Scale workflows to tens of thousands of users
+Use AI models from leading providers  (OpenAI, Gemini, Llama, Anthropic, and more)
+
+Flexible administration
+
+Admin roles, robust permissions, fine-grained RBAC
+Fine-grained controls to enable AI
+Programmatic provisioning and de-provisioning
+IDP synced groups
+
+Security and compliance
+
+ISO, HIPAA, SOC 2
+No customer data retained or used to train AI models
+Models run fully in Airtable’s AWS environment
+EKM, data loss prevention, audit logs, e-discovery
+European and Australian data residency support
+
+The path to 10x every person in your organization
+
+Use cases and templates to activate AI in your workflows
+
+See AI plays
+
+Read this brief and generate 10 campaign ideas for our summer launch.
+
+Explore AI Plays
+
+Gather intel on all event invitees to help me personalize outreach.
+
+Explore AI Plays
+
+What are customers saying about our competitors and where are our biggest opportunities?
+
+Explore AI Plays
+
+Run language translation on 500 assets and check for local regulation requirements.
+
+Explore AI Plays
+
+Resources to inspire
+
+Builders & Breakthroughs
+
+Hear from top product leaders as they share the pivotal insights and decisions behind building great products—hosted by Airtable CEO Howie Liu.
+
+The 2026 AI guide for marketers
+
+Learn how to prep your marketing organization for AI integration and layer Airtable across your most critical marketing workflows.
+
+In action: Airtable ProductCentral
+
+See how Airtable ProductCentral delivers a complete view of product investments at every altitude, infusing AI at each step of the product development process.
+
+“Airtable makes it easy to deliver AI insights to every team quickly and without complex builds.”
+
+Angela Yanes
+
+Director of Product Operations
+
+Explore all customer stories
+Start building with Airtable
+
+Teams at over 500,000 forward-thinking organizations use Airtable every day. Join them.
+
+Get started for free

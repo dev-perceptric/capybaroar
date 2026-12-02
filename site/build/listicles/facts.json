@@ -7065,5 +7065,103 @@
   "trialShort": null,
   "vendorBestFor": "Financial advisors and wealth firms",
   "kind": "an advisor marketing platform that sends ready-made investor content through social media, email, newsletters and landing pages, with AI insights"
+ },
+ "sked": {
+  "id": "sked",
+  "plans": [
+   {
+    "name": "Grow",
+    "price": "$58/month",
+    "billing": "yearly",
+    "limits": "Billed as US$690/yr; 3 users, 6 profiles, additional profiles +US$80/yr each; visual planner and content calendar, bulk scheduling and posting queue, analytics dashboard with AI summaries, 5 competitors, Sked Link, limited MCP access"
+   },
+   {
+    "name": "Accelerate",
+    "price": "$208/month",
+    "billing": "yearly",
+    "limits": "Billed as US$2,490/yr; 6 users, 10 profiles, additional profiles +US$100/yr and users +US$150/yr each; full internal and external approvals, no-login review portal, branded reports on a schedule, full analytics and social listening, account manager"
+   },
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom users and profiles; volume pricing from 50 accounts or 10 brands, SSO, white-labelled Sked Link, Salesforce, HubSpot, Zendesk and Frontify integrations, 1 full agent seat for Sked Social MCP; book a demo or request a quote"
+   }
+  ],
+  "priceFrom": "$58/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no card needed; the trial starts on Accelerate",
+  "networks": [
+   "instagram",
+   "facebook",
+   "tiktok",
+   "linkedin",
+   "x",
+   "threads",
+   "pinterest",
+   "youtube",
+   "google business"
+  ],
+  "ai": "AI captions and brand voice kit, AI ideas on the ideas board and an analytics dashboard with AI summaries",
+  "mcp": "Sked Social MCP connects to Claude, ChatGPT or any MCP-compatible tool; limited MCP access on Grow, 1 full agent seat on Custom",
+  "approvals": "Internal and external approvals on Accelerate; clients review and sign off from a link without a paid seat",
+  "inbox": "All-in-one social inbox on every plan",
+  "analytics": "Analytics dashboard with AI summaries on every plan; competitor tracking for 5 competitors on Grow and 20 on Accelerate",
+  "reports": "Emailed weekly or monthly reports on every plan; PDF and Excel exports and a custom report builder on Accelerate",
+  "mobileApp": null,
+  "bestFor": "agencies and multi-location teams that need clients and stakeholders to approve posts before they go live",
+  "pros": [
+   "Clients review and sign off from a link, without a paid seat",
+   "Six users and 10 profiles on Accelerate, with extra seats at a flat rate",
+   "All-in-one social inbox and media library on every plan"
+  ],
+  "cons": [
+   "From $58 a month billed yearly, with only 3 users on Grow",
+   "Approvals and PDF reports need Accelerate at $208 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "The social media management platform where nothing goes live until the right person signs off.",
+   "kindLong": "One place to schedule, publish, listen, and report, with login-free approvals so stakeholders and clients sign off before anything goes live.",
+   "plans": "Grow | Accelerate | Custom",
+   "priceFrom": "billed as US$690/yr | 3 users, 6 profiles | Additional profiles +US$80/yr each",
+   "accelerate": "billed as US$2,490/yr | 6 users, 10 profiles | Additional profiles +US$100/yr each | Additional users +US$150/yr each",
+   "custom": "Custom users and profiles | Volume pricing from 50 accounts or 10 brands",
+   "annual": "Save 17%",
+   "trial": "Start your 14-day free trial. No card needed. Your trial starts on Accelerate.",
+   "networks": "IG, FB, TikTok, LinkedIn, X, Threads, Pinterest, YouTube, Google Business",
+   "ai": "AI captions & brand voice kit | AI analyses your site & past posts to capture your voice | Analytics dashboard with AI summaries",
+   "ideas": "Capture inspiration & generate on-brand AI ideas",
+   "mcp": "Connect Sked Social to Claude, ChatGPT, or any MCP-compatible tool",
+   "mcpPlans": "Limited MCP access | 1 full agent seat for Sked Social MCP included",
+   "approvals": "Full approvals suite: internal and external | Clients review and sign off from a link, without a paid seat",
+   "noLogin": "Clients approve content without ever logging in.",
+   "inbox": "All-in-one social inbox | Every platform. One inbox. Nothing missed.",
+   "mediaLibrary": "Media library | Store & reuse assets across all posts",
+   "publishing": "Unlimited posts with advanced auto-publishing | Bulk scheduling and an automatic posting queue",
+   "autoPublish": "Stories, IG product tags, LinkedIn docs, TikTok carousels",
+   "analytics": "Track and summarise up to 5 competitors | Full analytics and social listening suite",
+   "reports": "Branded reports, sent automatically on a schedule | Emailed weekly/monthly reports",
+   "exports": "Share polished, branded reports with stakeholders. | Take the underlying numbers into Excel for downstream analysis.",
+   "linkInBio": "Sked Link, your link-in-bio",
+   "seats": "Six seats included on Accelerate.",
+   "support": "24/7 human support and pricing that scales with your business, not against it.",
+   "users": "Measured across 10,000+ marketers using Sked Social.",
+   "since": "An independent Australian company building for social teams worldwide since 2014.",
+   "bestFor": "For agencies and multi-location teams who approve before they publish.",
+   "vendorBestFor": "For a single brand that wants more than a scheduler."
+  },
+  "name": "Sked Social",
+  "home": "https://skedsocial.com",
+  "pricing": "https://skedsocial.com/pricing",
+  "domain": "skedsocial.com",
+  "captured": "December 2026",
+  "priceShort": "$58/mo",
+  "priceLine": "Grow $58 and Accelerate $208 a month billed yearly; Custom on request",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days, no card",
+  "vendorBestFor": "A single brand on Grow; agencies and multi-location teams who approve before they publish on Accelerate",
+  "kind": "a social media management platform for scheduling, publishing, listening and reporting, with login-free approvals so clients sign off before anything goes live"
  }
 }

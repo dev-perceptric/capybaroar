@@ -90,5 +90,16 @@
   {"id": "kaspr", "name": "Kaspr", "domain": "kaspr.io", "home": "https://www.kaspr.io", "pricing": "https://www.kaspr.io/pricing"},
   {"id": "smarsh", "name": "Smarsh", "domain": "smarsh.com", "home": "https://www.smarsh.com/channels/social/", "pricing": "https://www.smarsh.com/channels/social/"},
   {"id": "snappykraken", "name": "Snappy Kraken", "domain": "snappykraken.com", "home": "https://snappykraken.com", "pricing": "https://snappykraken.com/pricing"},
-  {"id": "advisorstream", "name": "AdvisorStream", "domain": "advisorstream.com", "home": "https://www.advisorstream.com", "pricing": "https://www.advisorstream.com/pricing"}
+  {"id": "advisorstream", "name": "AdvisorStream", "domain": "advisorstream.com", "home": "https://www.advisorstream.com", "pricing": "https://www.advisorstream.com/pricing"},
+  {"id": "sked", "name": "Sked Social", "domain": "skedsocial.com", "home": "https://skedsocial.com", "pricing": "https://skedsocial.com/pricing"},
+  {"id": "pagefreezer", "name": "Pagefreezer", "domain": "pagefreezer.com", "home": "https://www.pagefreezer.com/social-media-archiving/", "pricing": "https://www.pagefreezer.com/pricing"},
+  {"id": "proofpoint", "name": "Proofpoint", "domain": "proofpoint.com", "home": "https://www.proofpoint.com/us/products/digital-communications-governance/patrol", "pricing": "https://www.proofpoint.com/us/products/digital-communications-governance/archive"},
+  {"id": "jatheon", "name": "Jatheon", "domain": "jatheon.com", "home": "https://jatheon.com/products/social-media-archiving-solutions/", "pricing": "https://jatheon.com/get-a-demo/"},
+  {"id": "intradyn", "name": "Intradyn", "domain": "intradyn.com", "home": "https://www.intradyn.com/social-media-archiving/", "pricing": "https://www.intradyn.com/request-custom-quote/"},
+  {"id": "thetalake", "name": "Theta Lake", "domain": "thetalake.com", "home": "https://thetalake.com/solutions/social-video/", "pricing": "https://thetalake.com/request-a-demo/"},
+  {"id": "redoak", "name": "Red Oak", "domain": "redoak.com", "home": "https://www.redoak.com/archiving", "pricing": "https://www.redoak.com/demo"},
+  {"id": "messagewatcher", "name": "MessageWatcher", "domain": "messagewatcher.com", "home": "https://messagewatcher.com/product/social-media-archiving-for-compliance/", "pricing": "https://messagewatcher.com/pricing/"},
+  {"id": "archive360", "name": "Archive360", "domain": "archive360.com", "home": "https://www.archive360.com/digital-communications-governance-and-archiving", "pricing": "https://www.archive360.com/request-a-demo"},
+  {"id": "archiveintel", "name": "Archive Intel", "domain": "archiveintel.com", "home": "https://archiveintel.com/linkedin-archiving-software", "pricing": "https://archiveintel.com/pricing"},
+  {"id": "opentext", "name": "OpenText Core Business Communication Archive", "domain": "opentext.com", "home": "https://cybersecurity.opentext.com/products/archiving-compliance/business-communication-archive/", "pricing": "https://cybersecurity.opentext.com/contact-us/"}
 ]

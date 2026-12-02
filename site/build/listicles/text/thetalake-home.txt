@@ -1,0 +1,113 @@
+https://thetalake.com/solutions/social-video/
+captured 2026-12-02
+
+WHAT IS DCGA?
+WHAT IS DCGA?
+AI GOVERNANCE
+AI GOVERNANCE
+SOLUTIONS
+SOLUTIONS
+PRODUCT
+PRODUCT
+INTEGRATIONS
+INTEGRATIONS
+RESOURCES
+RESOURCES
+ABOUT
+ABOUT
+SEE A DEMO
+
+Theta Lake and CrowdStrike Expand AI Safety Partnership. Read the Press Release.
+
+WHAT IS DCGA?
+WHAT IS DCGA?
+AI GOVERNANCE
+AI GOVERNANCE
+SOLUTIONS
+SOLUTIONS
+PRODUCT
+PRODUCT
+INTEGRATIONS
+INTEGRATIONS
+RESOURCES
+RESOURCES
+ABOUT
+ABOUT
+SEE A DEMO
+
+Theta Lake and CrowdStrike Expand AI Safety Partnership. Read the Press Release.
+
+Social Video Compliance
+
+Easily expand your social media compliance program to include video.
+
+GET A DEMO
+SEE A PRODUCT TOUR
+Overview
+
+Given that social video generates 1200% more engagement from users than text and image combined, social media is rapidly transforming into a video-first platform, leaving text-only social content behind. Social media compliance programs need to expand to cover social video and a purpose-built solution makes that easy.
+
+A
+u
+t
+o
+m
+a
+t
+e
+d
+ 
+C
+a
+p
+t
+u
+r
+e
+
+Organizations should institute corporate procedures that either require individuals to submit external videos to compliance teams in advance of external distribution or define policies that govern content creation and the social channels available for distribution.
+
+Your social video compliance solution must integrate with your social channels to capture video content that’s posted, this ensures that compliance teams have visibility into all company-associated videos. Integration should support social platforms like YouTube, Facebook, Vimeo, and others. 
+
+R
+i
+s
+k
+ 
+D
+e
+t
+e
+c
+t
+i
+o
+n
+
+Your compliance program should incorporate technology that automates the detection of compliance risks in audio, visual, and text that are spoken, shown, or shared in your social videos. Look for a solution is trained to detect acceptable use, conduct, regulatory, corporate compliance, PII, and data leakage risks plus have the ability to create company-specific rules.
+
+S
+u
+p
+e
+r
+v
+i
+s
+i
+o
+n
+
+Archiving is an essential part of your compliance program. Your social video compliance solution should integrate with your archive infrastructure and provide rule-based retention along with video analysis summaries, video transcripts for search, as well as the actual video recording if your legacy archive supports ingesting the video file.
+
+Pre- and Post- Review
+
+Your technology vendor should support both pre- and post-review processes for your videos. Allowing your firm to define the compliance review process based on the type of video content, the platform being used, and the creator as some videos will inherently have more regulatory scrutiny. 
+ 
+As social programs gain scale pre-review no-longer is a viable option and a risk-based post-supervision is more fitting. Having a vendor that can support multiple workflows, integrate with content management systems where videos are created, identify risky video content that requires manual review, and even automate approval/rejection dispositions creates needed efficiencies for compliance review. 
+
+
+
+Supervision
+
+The world of personalized videos must be fast, allowing users to quickly distribute videos to stay current. This means compliance supervision must be just as agile to quickly review and approve the content, so it can be distributed. Having a solution that automates approval of your low-risk videos while flagging high-risk videos for manual review along with routing the video to appropriate compliance reviewer creates a fast and fluid approval process. This also makes your compliance team more effective in identifying and focusing on the high-risk content.

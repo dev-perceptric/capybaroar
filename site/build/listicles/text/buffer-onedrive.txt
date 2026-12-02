@@ -1,0 +1,158 @@
+https://buffer.com/integrations/onedrive
+captured 2026-12-02
+
+Privacy Notice
+
+We use cookies to enhance your experience and analyze our traffic. By continuing to use our site, you agree to our use of cookies.
+
+Do not sell my personal information
+
+Top navigation
+
+Buffer
+Features
+Integrations
+Made for
+Resources
+Pricing
+Log in
+Get started for free
+
+Breadcrumbs
+
+Integrations
+OneDrive
+OneDrive
+
+Attach files and images from Microsoft OneDrive to your posts
+
+Media & Storage
+Get started for free
+Built by
+Buffer
+Status
+Active
+Type
+First-party
+Website
+https://onedrive.live.com
+OneDrive integration for Buffer
+
+Connect OneDrive to Buffer and access your Microsoft cloud storage directly from the composer. Pull in images, graphics, and files for your social media posts without switching between apps.
+
+Getting started
+
+You'll need a Microsoft account with OneDrive. The first time you use this integration, you'll authorize the connection through Uploadcare (Buffer's file-picker provider).
+
+If your OneDrive is managed by an organization, a OneDrive admin will need to approve Buffer as an authorized app before you can connect. Follow Microsoft's instructions here.
+
+In Buffer, click + New and select Post
+Select your channel(s) in the composer
+Click the integrations button and choose OneDrive from the menu
+Log in to your Microsoft account if prompted
+Authorize Uploadcare to access your OneDrive files
+Browse your files, select an image or video, and it'll be added to your post
+Grow your social presence with confidence
+
+No credit card needed. Free forever.
+
+Get started for free
+Buffer
+Product
+Create
+Publish
+Insights
+Community
+Collaborate
+AI Assistant
+Content Planner
+Social Media Calendar
+Social Media MCP
+Pricing
+Channels
+Bluesky
+Facebook
+Google Business Profile
+Instagram
+LinkedIn
+Mastodon
+Pinterest
+Substack
+New
+Threads
+TikTok
+X
+YouTube
+Apps & integrations
+Integrations
+Browser Extension
+iOS App
+Android App
+Buffer API
+Developer Docs
+Made for
+Agencies
+Creators
+Developers
+Higher Education
+Nonprofits
+Publishers
+Small Business
+Startups
+Resources & support
+Blog
+Case Studies
+Template Library
+Resource Library
+Our Community
+Social Media Terms Glossary
+Help Center
+Changelog
+Request a Feature
+Status
+Company
+About
+Careers
+Press
+Partner Program
+Open Hub
+Transparent Metrics
+Transparent Pricing
+Transparent Salaries
+Product Roadmap
+Free tools and social media data
+
+Benchmarks, best times to post, and tools you can use right now.
+
+Buffer
+English
+Social media
+Instagram
+Facebook
+Bluesky
+X
+LinkedIn
+Threads
+Policies
+
+Copyright ©2026 Buffer
+
+|
+
+Privacy
+
+|
+
+Terms
+
+|
+
+Security
+
+|
+
+Legal
+
+|
+
+Sitemap

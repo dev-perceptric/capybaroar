@@ -1,0 +1,1271 @@
+https://trello.com/pricing
+captured 2026-12-02
+
+Features
+Solutions
+Plans
+Pricing
+Resources
+Log in
+Get Trello for free
+
+Keep the boards, lists, and cards you love, and let AI do the busywork. Upgrade to unlock our new AI features, starting at $5 a month. Upgrade now
+
+Trello your way.
+
+Trusted by millions.
+
+Explore which option is right for you.
+
+FREE
+$0USD
+
+Free for up to 10 collaborators per Workspace
+
+Capture your to-dos, get organized, and get sh*t done.
+
+Get started
+INCLUDED IN FREE:
+Unlimited cards
+Up to 10 boards per Workspace
+Quickly capture to-dos from email and Slack
+Inbox
+Unlimited Power-Ups per board
+Unlimited storage (10MB/file)
+250 Workspace command runs per month
+Custom backgrounds & stickers
+Unlimited activity log
+Assignee and due dates
+iOS and Android mobile apps
+2-factor authentication
+STANDARD
+$5USD
+
+Per user/month if billed annually ($6 billed monthly)
+
+Get more stuff done with AI features, unlimited boards, card mirroring, and more automation.
+
+Sign up now
+EVERYTHING IN FREE, PLUS:
+AI
+Unlimited boards
+Quickly capture to-dos from email, and Slack — powered by AI
+Planner
+Advanced checklists
+Card mirroring
+Custom Fields
+List colors
+Collapsible lists
+Unlimited storage (250MB/file)
+1,000 Workspace command runs per month
+Single board guests
+Saved searches
+Learn more about Standard
+PREMIUM
+$10USD
+
+Per user/month if billed annually ($12.50 billed monthly)
+
+Add AI to your boards and admin controls to your toolkit. Plus, get more perspective with views.
+
+Try for free
+EVERYTHING IN STANDARD, PLUS:
+AI
+Views: Calendar, Timeline, Table, Dashboard, and Map
+Workspace views: Table and Calendar
+Unlimited Workspace command runs
+Admin and security features
+Workspace-level templates
+Collections
+Observers
+Simple data export
+Learn more about Premium
+ENTERPRISE
+$17.50USD
+
+Per user/month - billed annually ($210.00 annual price per user)
+
+Add enterprise-grade security and controls. This plan includes Atlassian Guard Standard and 24/7 Enterprise Admin support.
+
+Est. cost forusers
+Contact sales
+EVERYTHING IN PREMIUM, PLUS:
+Unlimited Workspaces
+Organization-wide permissions
+Organization-visible boards
+Public board management
+Multi-board guests
+Attachment permissions
+Power-Up administration
+Free SSO and user provisioning with Atlassian Guard
+Learn more about Enterprise
+Compare our plans
+
+UNLIMITED CARDS
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+QUICK CAPTURE
+
+Instantly capture to-dos, notes, and messages, from email and Slack.
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+QUICK CAPTURE POWERED BY AI
+
+Instantly capture to-dos, notes, and messages from email and Slack using AI.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+INBOX
+
+Gather messages and to-dos in this personal space before organizing them into your boards.
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+PLANNER (VIEW-ONLY)
+
+View your scheduled cards on a calendar and synchronize events from your favorite tools.
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+PLANNER (FULL ACCESS)
+
+Drag and drop cards on a calendar to block any available time. Sync with more events in your favorite tools.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+AI SUMMARIZATION
+
+Enhance Trello card descriptions and comments effortlessly with AI-driven content generation, grammar correction, and brainstorming.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+AI ORGANIZATION
+
+Spend less time organizing your board and more time doing. AI features in Trello generate checklists and images, add due dates, merge cards.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+AI-GENERATED BOARDS
+
+Describe your goal and instantly get a personalized, ready-to-use board to help you get started, complete with lists and cards.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+CARD MIRRORING
+
+Keep your to-dos aligned across boards. Mirror a single card to multiple boards to view and edit it from anywhere.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+BUILT-IN AUTOMATION
+
+Powerful no-code automation is built into every Trello board.
+
+Start automating
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+ASSIGNEE AND DUE DATES
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+IOS AND ANDROID MOBILE APPS
+
+Download mobile apps
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+DESKTOP APP
+
+Download desktop app
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED ACTIVITY LOGS
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+TRELLO TEMPLATES
+
+Give your team a blueprint for success with tried-and-true templates from the Trello community.
+
+Try a template
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+2-FACTOR AUTHENTICATION
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+MOBILE DEVICE MANAGEMENT
+
+Enforce security controls on mobile app usage through built-in mobile device management (MDM) support for iOS and Android.
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED POWER-UPS
+
+Integrate with more than 200+ apps and tools your team depends on like Slack, Google Drive, Salesforce, and more directly into your Trello boards. (Note: Some Power-Ups by our partners require an additional subscription fee.)
+
+Learn more
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED WORKSPACE COLLABORATORS
+
+	
+
+UP TO 10 COLLABORATORS
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED BOARDS
+
+Create as many Trello boards as your team sees fit; from onboarding new hires, to sprint planning, and every team meeting agenda in between.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+ADVANCED CHECKLISTS
+
+Break down projects into byte-sized tasks and get granular by assigning members and due dates to individual tasks.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+CUSTOM FIELDS
+
+Bring process and formality to your workflow by structuring information on Trello cards to the task at hand with Custom Fields.
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+COLLAPSIBLE LISTS
+
+Keep your Trello boards tidy and focus on what matters by easily hiding and revealing list details.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+LIST COLORS
+
+Brighten up your boards by using list colors to easily spot priorities and keep your to-dos organized and on track.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+DASHBOARD VIEW
+
+Trello’s reporting tool lets you access real-time insights and communicate your team’s progress in a visual and meaningful way.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+MAP VIEW
+
+Plan an offsite, scout new office locations, or manage product distribution points by adding locations to your cards and visualizing them geographically on a map.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+TIMELINE VIEW
+
+Plan your project, stay on top of every sprint, and see how all of the moving parts fit together over time with Timeline.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+TABLE VIEW
+
+Bring a clearer perspective to all the work happening across a single board in a list format where you can create and edit cards in just a few clicks.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+CALENDAR VIEW
+
+Calendar displays start dates, due dates, and advanced checklist items so you can see what lies ahead for your project and stay on top of today’s to-dos.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+WORKSPACE TABLE VIEW
+
+See your projects and tasks across Workspaces and boards in a spreadsheet-style list that can be sorted and filtered to drill down to exactly the cards you need to see.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+WORKSPACE CALENDAR VIEW
+
+Workspace calendar displays items with start dates and due dates across your projects and boards, so you can see what lies ahead for all your teamwork.
+
+Learn more
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+WORKSPACE-LEVEL TEMPLATES
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+COMMAND RUN ADMINISTRATION
+
+Premium or Enterprise administrators can disable commands on behalf of other users, and perform other command maintenance.
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+BOARD COLLECTIONS
+
+Premium and Enterprise teams can use Board Collections to easily group boards together whether by Workspace, department, or major project.
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+OBSERVERS
+
+Observers are a Premium security setting that limit a user’s actions within a board.
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+DOMAIN-RESTRICTED INVITES
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+DEACTIVATE MEMBERS
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+SIMPLE DATA EXPORT
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED COMMAND RUNS
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+	
+
+TRUE
+
+
+
+
+SAML SSO VIA ATLASSIAN GUARD
+
+Atlassian Guard is a separate subscription that your company can enable across all your Atlassian products and starts at $4/month/user.
+
+Learn more
+
+	
+
+AVAILABLE
+
+	
+
+AVAILABLE
+
+	
+
+AVAILABLE
+
+	
+
+TRUE
+
+
+
+
+UNLIMITED WORKSPACES
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+POWER-UP ADMINISTRATION
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+ATTACHMENT RESTRICTIONS
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+ORGANIZATION WIDE PERMISSIONS
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+ORGANIZATION VISIBLE BOARDS
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+PUBLIC BOARD MANAGEMENT
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+FALSE
+
+	
+
+TRUE
+
+
+
+
+SUPPORT
+
+Learn more
+
+	
+
+COMMUNITY SUPPORT
+
+	
+
+LOCAL BUSINESS HOURS
+
+	
+
+24/5 PREMIUM SUPPORT
+
+	
+
+24/7 ENTERPRISE ADMIN SUPPORT
+
+Didn’t find what you were looking for?
+Make a suggestion
+Frequently asked questions
++
+Does Trello offer a Premium free trial?
++
+Do you offer any discounted plans?
++
+What payment methods do you accept?
++
+How do I cancel my Trello Standard or Premium subscription?
++
+How are users counted towards billing?
++
+Is there an on-premises version of Trello?
++
+Can I have Trello Standard or Premium just for my own account?
++
+How secure is Trello?
+Best-in-class security and centralized administration with Atlassian Guard
+SAML single sign-on
+Enforced 2FA
+
+Atlassian Guard is a separate subscription that your company can enable across all your Atlassian products and starts at $4/month/user. Trello is an Atlassian product.
+
+Learn more
+Log In
+
+About Trello
+
+What’s behind the boards.
+
+Jobs
+
+Learn about open roles on the Trello team.
+
+Apps
+
+Download the Trello App for your Desktop or Mobile devices.
+
+Contact us
+
+Need anything? Get in touch and we can help.
+
+Čeština
+Deutsch
+English
+Español
+Français
+Italiano
+Magyar
+Nederlands
+Norsk (bokmål)
+Polski
+Português (Brasil)
+Suomi
+Svenska
+Tiếng Việt
+Türkçe
+Русский
+Українська
+ภาษาไทย
+中文 (简体)
+中文 (繁體)
+日本語
+Your Privacy Choices
+Privacy Policy
+Terms
+Copyright © 2026 Atlassian

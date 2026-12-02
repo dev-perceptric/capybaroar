@@ -960,5 +960,15 @@
     "start": "$158/month (annual)",
     "free": false,
     "note": "Captured with yearly billing shown (\"Billed annually\", 10% off yearly plans) on what appears to be the AdvisorStream tab; monthly prices were not captured, nor were the Website and Bundled (15% off) tabs. Prices in USD. Some content (weekly market videos, educational content, CE courses) is US only. No free plan or trial shown. Social media marketing is on every plan, but the pages name no social networks."
+  },
+  "sked": {
+    "lines": [
+      "Grow: $58/month billed yearly (US$690/yr; 3 users, 6 profiles)",
+      "Accelerate: $208/month billed yearly (US$2,490/yr; 6 users, 10 profiles, full approvals)",
+      "Custom: custom users and profiles, book a demo or request a quote"
+    ],
+    "start": "$58/month (billed yearly)",
+    "free": false,
+    "note": "Only the annual view in USD was captured (Annual, Save 17%); monthly prices are not in the capture, so they are left out. Extra profiles +US$80/yr each on Grow, +US$100/yr on Accelerate; extra users +US$150/yr on Accelerate. Every plan includes a 14-day free trial, no credit card required; the trial starts on Accelerate. No free plan. OneDrive folder sync is described on skedsocial.com/integrations/onedrive-social-media-integration (saved as text/sked-onedrive.txt)."
   }
 }

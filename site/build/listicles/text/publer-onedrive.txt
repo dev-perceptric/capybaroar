@@ -1,0 +1,129 @@
+https://publer.com/help/en/article/how-to-import-media-from-onedrive-1fnkvhd/
+captured 2026-12-02
+
+Use of Cookies
+
+We use cookies to deliver our services, analyze traffic, and improve your experience. View our privacy policy.
+
+Customize
+Reject All
+Accept All
+Go to website
+Media Library
+
+Related articles
+
+How to add captions to media files
+What is the Media Library?
+Where do I host the media for the CSV file?
+How to download files from the Media Library
+How to import media from Google Drive
+How to organize media with labels
+How to import media from Unsplash
+How to quickly schedule from the Media Library
+Articles on: Media LibraryThis article is also available in:
+How to import media from OneDrive
+
+You can import all types of media (photos, videos, and Gifs) from your OneDrive account.
+
+
+
+
+To import media from OneDrive:
+
+
+
+
+Open the Create button.
+Select Click or Drag & Drop media.
+Choose the third option, OneDrive.
+
+
+
+
+
+
+
+Sign in to your Microsoft OneDrive Account.
+
+
+
+
+
+
+
+On OneDrive, select the media you want to import.
+
+
+
+
+You can select multiple items or just one, but not folders—only individual media.
+
+
+
+
+
+
+
+Finally, click on Open.
+The OneDrive tab will be closed, and on your Publer tab you will see the imported photos.
+
+
+
+
+To import OneDrive media directly to Media Library:
+
+
+
+
+Go to the Media Library and click on Add New File.
+
+
+
+
+
+
+
+Choose OneDrive and sign in to your Microsoft OneDrive Account.
+
+
+
+
+
+
+
+Select the media you want to import and click on Open.
+The OneDrive tab will be closed, and on your Media Library you will see the imported photos.
+
+
+
+
+Tip: Now that you have uploaded the photo you can favorite it, share it, delete it, or organize it through labels.
+
+
+
+
+
+
+
+*Updated by: Brikena Cani
+
+Don't have a Publer account?
+
+Publer makes it easy to create, schedule, and manage content that generates results.
+Join 500K+ social media managers, marketing agencies, and global brands.
+Join Publer today!
+
+Updated on: 30/06/2026
+
+Was this article helpful?
+
+YesNo
+
+Not finding what you are looking for?
+
+Chat with us or send us an email.
+
+Chat with us
+Send us an email
+© 2026

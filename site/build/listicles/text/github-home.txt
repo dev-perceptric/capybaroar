@@ -1,0 +1,216 @@
+https://github.com
+captured 2026-12-02
+
+Skip to content
+Navigation Menu
+Products
+Developers
+Businesses
+Resources
+Pricing
+Search
+/
+Sign in
+Sign up
+ 
+ 
+GitHub Universe ‘26 Recap
+ 
+Software still starts
+with you
+Enter your email
+Sign up for GitHub
+Download GitHub Copilot app
+Product walkthrough
+GitHub activity
+push from oniwakaa
+oniwakaa/inkling-qat-live
+· 
+225M+
+0M+
+developers building on GitHub
+pull request from dependabot[bot]
+djr747/external-dns-technitium-webhook
+· 
+repo starred by Hikne2
+Granze/awesome-polymer
+· 
+branch merged from dandypandjukang
+KAR0218/KAR0218.github.io
+· 
+repo forked from santhosh1011kumar
+Aswini-J/Exp-5----Bubble-Sort-and-Merge-sort-in-CUDA
+· 
+230+
+0+
+repositories created every minute
+push from Chetan-Tiwari-2430
+Chetan-Tiwari-2430/Leet-Code
+· 
+pull request from metalboyrick
+NAW-org/naw-landing-page
+· 
+repo starred by p-self
+Koromix/koffi
+· 
+branch merged from TrungNguyen150195
+fundamentalOf-DatabaseTechnology/Running-for-Earning
+· 
+43M+
+0M+
+pull requests merged each month
+repo forked from EdouardSence
+lobomfz/VIctory-xmem
+· 
+push from 0thernes
+0thernes/erdos-142-atlas
+· 
+pull request from julia-script
+silk-lang/silk
+· 
+push from oniwakaa
+oniwakaa/inkling-qat-live
+· 
+Let Copilot handle the models
+
+Copilot Fusion selects or combines models to balance quality, speed, and cost for the task.
+
+Get started for free
+Learn more
+GitHub Platform
+GitHub
+
+Repository hosting, code review, and collaboration
+
+Learn more
+See plans and pricing
+Copilot
+
+AI coding agent for tasks, projects, and automated work
+
+Learn more
+See plans and pricing
+More ways to use GitHub
+Actions
+
+CI/CD and automation
+
+Explore Actions
+Code Quality
+
+Quality analysis, fixes, and enforcement
+
+Explore Code Quality
+Code Security
+
+Vulnerability detection and response
+
+Explore Code Security
+Secret Protection
+
+Secret scanning and leak prevention
+
+Explore Secret Protection
+Codespaces
+
+Cloud development environments
+
+Explore Codespaces
+Whatever you're building, you can build it on GitHub
+Start Enterprise free trial
+What our customers say
+“
+GitHub is one of the de facto tools that engineers want to use, and because of that, we don't have long, expensive onboarding periods or productivity gaps.
+Rob Witoff
+CTO, Coinbase
+
+800M
+0M
+
+public and open source repositories
+
+90%
+0%
+
+of the Fortune 100 uses GitHub
+
+COMPANIES USING GITHUB
+Customer stories
+Figma streamlines development and strengthens security
+Read customer story
+Mercedes-Benz standardizes source code and automates onboarding
+Read customer story
+Mercado Libre cuts coding time by 50%with GitHub Copilot
+Read customer story
+Featured repositories
+BUILT WITH GITHUB
+BUILT WITH GITHUB
+Join the world's
+largest developer community
+
+Every project adds something new to the community. Explore what developers are building across GitHub, then create an account and contribute your own.
+
+Enter your email
+Sign up for GitHub
+Site-wide Links
+THE DEVELOPER NEWSLETTER
+
+Get tips, technical guides, and best practices. Twice a month. Right in your inbox.
+
+Subscribe
+PRODUCTS
+GitHub
+Actions
+Code Quality
+Copilot
+Codespaces
+Code Security
+Secret Protection
+Pricing
+Team
+Resources
+Roadmap
+Compare GitHub
+All Features
+DEVELOPERS
+Developer API
+Education
+GitHub CLI
+GitHub Desktop
+GitHub Mobile
+Integrations
+MCP Registry
+Training
+Build with Copilot
+SUPPORT
+Docs
+Community Forum
+Professional Services
+Premium Support
+GitHub Status
+Contact GitHub
+Sitemap
+COMPANY
+About
+Why GitHub
+Customer Stories
+Blog
+Careers
+Inclusion
+Partners
+Social Impact
+Shop
+What is Git?
+© 2026 GITHUB, INC.
+TERMS
+PRIVACY
+MANAGE COOKIES
+DO NOT SHARE MY PERSONAL INFORMATION
+GitHub on LinkedIn
+GitHub on Instagram
+GitHub on YouTube
+GitHub on X
+GitHub on TikTok
+GitHub on Twitch
+GitHub’s organization on GitHub
+English

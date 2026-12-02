@@ -1,0 +1,502 @@
+https://clickup.com
+captured 2026-12-02
+
+The perfect tool for your team, built for you by AI: Explore Personal Software
+
+Try Personal Software
+One Workspace built to think and work
+
+ClickUp connects your work, knowledge, and conversations to
+AI that can find answers, take action, and build alongside you.
+
+Get Started. It's FREE
+Free forever. No credit card.
+Get a Demo
+Mango Inc.
+Search
+⌘K
+Home
+Spaces
+Chat
+Brain
+Apps
+Invite
+Atlas 2.0
+List
+Board
+View
+Open
+2
+
+Send the launch update
+
+Dec 11
+
+Finish screens before launch
+
+Dec 6
+Add task
+In Progress
+2
+
+Confirm the launch date
+
+Dec 12
+
+Fix the last two bugs
+
+Dec 5
+Add task
+Done
+4
+
+Lock the pricing page
+
+Dec 1
+
+Approve launch scope
+
+Nov 30
+
+Write the launch announcement
+
+Dec 8
+
+Brief the support team
+
+Approved
+Dec 10
+Add task
+atlas-launch
+Jake
+9:02 am
+
+Engineering is close. Two bugs left, both fixed this week.
+
+Sarah
+9:08 am
+
+Marketing is ready. We just need the final date.
+
+Priya
+9:14 am
+
+@Brain, when does Atlas 2.0 launch?
+
+Brain
+9:14 am
+
+Dec 12, per the planning notes.
+Engineering finishes Dec 5 and marketing is ready Dec 8.
+
+Priya
+9:15 am
+
+Let's line up the remaining work for Dec 12. @Brain, add Jake's two bugs to the list.
+
+Brain
+9:15 am
+
+Created "Fix the last two bugs" for Jake, due Dec 5.
+
+PM Agent
+9:16 am
+
+Board is current. Three tasks moved forward.
+
+Write to atlas-launch
+TRUSTED BY THE BEST
+60% of work is lost in context
+– and AI is lost without it
+
+Work Sprawl is killing context and destroying productivity.
+
+All apps, AI Agents,
+and humans in ClickUp
+
+100+ products to replace fragmented software & maximize human productivity.
+
+Dependencies
+
+Connected
+Search
+
+Tasks
+
+Mind Maps
+
+Wikis
+
+AI Notetaker
+
+Calendar
+
+Proofing
+
+Portfolios
+
+Templates
+
+Reminders
+
+Reporting
+
+Goals
+
+Projects
+Docs
+
+Sprints
+
+Custom Status
+
+AI Writer
+
+API Calls
+
+Milestones
+
+Forms
+
+Automations
+
+Custom Fields
+
+Timesheets
+
+AI Q&A
+
+Priorities
+
+Time Estimates
+
+Brain
+Chat
+
+Clips
+
+Everything view
+
+Single Sign-on
+
+Emails
+
+Dashboards
+
+Time Tracking
+
+Kanban Boards
+
+Integrations
+
+Guests
+
+Tags
+
+24/7 Support
+
+Checklists
+
+Scheduling
+
+Sheets
+
+Whiteboards
+
+Gantt Charts
+
+Roadmaps
+
+Inbox
+
+Teams
+
+A new era of humans, with Super Agents
+Build your own agent
+Learn More
+Build your own agent
+The best AI is your AI
+
+Already plugged into your team, your tools, and your tasks.
+
+AVAILABLE EVERYWHERE
+MACOS
+IOS
+WINDOWS
+ANDROID
+
+CONTEXT
+
+Brain² sees your tasks, docs, and conversations. It doesn't need a brief because it knows what's happening in real-time.
+
+INTELLIGENCE
+
+Brain² picks the best AI model for each job. One subscription. Every frontier model running with full context.
+
+Best models
+
+Brain
+GPT
+Claude Opus
+Gemini
+
+PERSONALITY
+
+Brain² learns how you and your team talk: your tone, your shorthand, your preferences.
+
+tone
+"direct, no fluff, like a sharp coworker"
+sprint_methods
+"story points, fibonacci"
+reports_to
+"VP Engineering, weekly on Mondays"
+prefers
+"tables over bullet points"
+projects
+"Brain 2.0, Platform Migration, Q2"
+timezone
+"PST, don't schedule before 10am"
+tools
+"GitHub, Figma, Linear, Notion"
+Nothing comes close to Brain2
+
+We rebuilt Brain from the ground up.
+
+MEMORY & PREFERENCES
+
+Brain² keeps track of how you like to work, and gets smarter every time you use ClickUp.
+
+Memory Updated
+USER PREFERENCE:
+Values clarity
+
+EVERY AI, UNLIMITED
+
+GPT, Claude Opus, Gemini, and more. Every model runs with full knowledge of your work.
+
+Gemini
+Claude
+ChatGPT
+
+MULTIPLAYER AI
+
+The more your team uses Brain², the more it knows, the more useful it gets for everyone.
+
+Strategist
+Developer
+Visual Designer
+
+CONNECTED APPS & ANY MCP
+
+Brain² taps Google Drive, GitHub, Salesforce, and more to get you answers and insights.
+
+MCP ONLINE
+
+AMBIENT INTELLIGENCE
+
+Brain² surfaces relevant context, related tasks, and smart suggestions before you even ask.
+
+Gathering Data
+Improve Billing Error Handling
+Optimize Dashboard Load Time
+Improve Billing Error Handling
+Improve Billing Error Handling
+
+DEEP SEARCH
+
+Ask something complex. Brain² checks your workspace, apps, and the web for answers.
+
+Growth & Acquisition, Week of Apr 21
+Paid ROAS holding at 4.2x across search, up from 3.8x last week. Activation rate hit 38%, up 4pts month-over-month — best since December.
+
+Growth & Acquisition Update for the Week of April 21
+This week, we are excited to report that our Paid Return on Ad Spend (ROAS) has shown remarkable strength, now standing at an impressive 4.2x in search. This marks a significant increase from last week's figure of 3.8x, indicating that our advertising strategies are effectively resonating with our target audience. Additionally, our activation rate has reached 38%, which is a notable rise of 4 points compared to last month. This is particularly encouraging as it represents the highest activation rate we have seen since December, showcasing our ongoing efforts to enhance user engagement and conversion.
+
+The only AI that actually knows your work
+Get Started with Brain
+Learn more
+AI solutions for every team
+
+Your key workflows, powered by ClickUp Agents.
+
+Projects
+Marketing
+Product & Eng
+IT
+HR
+Leadership
+See all teams
+Deliver projects on time,
+every time
+
+Get your team, department, and company running smoothly with the industry's best project management solution.
+
+REPLACES
+Manage complex projects at scale
+Bring strategic initiatives to life
+Detect and mitigate project risks
+Intake Agent standardizes project kickoff
+Assign Agent determines task owners
+PM Agent tracks deliverables + timelines
+Live Answers Agent keeps everyone informed
+Explore solution →
+It's like adding 15 full-time employees
+
+According to third party research ClickUp saves the average company over 30k hours per year,
+and delivers industry-leading ROI.
+
+Get started
+
+ROI
+
+384%
+
+ClickUp delivered 384% ROI over three years, helping organizations unlock significant efficiency gains.
+
+REVENUE INCREASE
+
+$3.9M
+
+ClickUp projects drove $3.9M in revenue gains by streamlining work, consolidating tools, and scaling faster.
+
+HOURS SAVED
+
+92,400
+
+Organizations saved 92,400 hours with ClickUp, reducing manual work and recapturing productivity at scale.
+
+PAYBACK
+
+<6 mo
+
+Customers reached payback in under six months, making ClickUp a proven investment with rapid returns.
+
+*from 2025 The Total Economic Impact™ of ClickUp report from Forrester Group. Get the report
+
+Loved by 6+ million teams, backed by 100+ awards
+
+"ClickUp is serving us so we can serve our pet guardians."
+
+Samantha Dengate
+Sr. Project Manager
+
+"It's a low-code platform that helps us automate processes."
+
+Joerg Klueckmann
+VP of Marketing
+
+"ClickUp is the best thing I've rolled out in the past two years."
+
+Lauren Makielski
+Chief of Staff
+
+RATED 4.7/5 BY 10,000+ USERS ON G2
+#1 most referenced company on G2 reports
+Read customer stories
+CONVERGENCE POWERHOUSE
+Powering businesses of all sizes
+85%
+of Fortune 500 companies
+3M+
+tasks automated by Agents
+FORTUNE 500 COMPANIES
+THAT USE CLICKUP
+Enterprise-grade
+everything
+
+Out of the box security & AI that's even more private than ChatGPT1
+
+24/7 SUPPORT
+SOC 2 TYPE II
+ISO 27001
+GDPR
+HIPAA
+All your work, all your people,
+all powered by AI
+Get started
+1. Our agreements ensure zero data training & retention on all third-party model providers
+Brain²
+Brain MAX
+AI Notetaker
+Talk to Brain
+Brain in Slack
+Artifacts²
+Skills
+AI ProjectsSOON
+Context Engine
+Enterprise Search
+Creative Studio
+Agents
+Super Agents
+Ambient Agents
+Cloud Agents
+Subagents
+Agent Workflows
+Browser Automation
+Process Miner
+Custom Apps
+Certified Agents
+Product
+Projects
+Chat
+Docs & Wikis
+Sheets
+Notepad
+Whiteboards
+Mind Maps
+Views
+Calendar
+Dashboards
+Gantt Charts
+Time Tracking
+Automations
+Integrations
+Compare
+vs Atlassian
+vs Microsoft Teams
+vs Asana
+vs ServiceNow
+vs Monday
+vs Slack
+vs Smartsheet
+vs Wrike
+vs Salesforce
+vs Notion
+vs Airtable
+Brain² vs ChatGPT
+Company
+About Us
+Careers
+Customers
+Partners
+Affiliates
+Events
+Reviews
+Press
+Brand
+Research
+Download
+iOS & Android
+Mac & Windows
+Brain MAX
+Help
+Help Center
+Contact Sales
+Get a Demo
+Import
+Templates
+Community
+ClickUp University
+Webinars
+Blog
+What's New
+Developer API
+ClickUp MCP
+SOC 2
+CERTIFIED
+ISO 27001
+CERTIFIED
+GDPR
+COMPLIANT
+HIPAA
+COMPLIANT

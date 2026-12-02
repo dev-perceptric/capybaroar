@@ -1,0 +1,493 @@
+https://www.redoak.com/archiving
+captured 2026-12-02
+
+Skip to content
+
+Red Oak named to the 2026 Deloitte Technology Fast 500™.
+
+Read more →
+
+ARCHIVING
+
+Every record kept as it was, ready when it's requested
+
+Red Oak keeps your firm's communications and websites in their original form, searchable and producible on request, for as long as your policies require.
+
+See a demo
+
+Preserving websites for an institution?
+Explore website preservation
+
+A search for Cole across the archive returns an email, a Microsoft Teams message, a text, a website page, and a LinkedIn post. The Teams result opens as the original thread between Dana Reed, Branch 114, and a colleague about the Cole account. The record shows its retention date, a legal hold placed by Paula Nash for the Cole account review, and an Export button.
+
+The record shows the retention date and a legal hold placed by Paula Nash for the Cole account review.
+
+Cole
+Kelderwick Partners archive
+Dana Reed
+Email
+Attaching the Cole account notes from Tuesday.
+Oct 21
+Dana Reed
+Microsoft Teams
+Cole account review is Thursday. Can you pull the statements?
+Oct 20
+Dana Reed
+Text
+Ellen Cole confirmed the 2pm call.
+Oct 19
+Branch 114 page
+Website
+Planning resources for the Cole family.
+Oct 14
+Dana Reed
+LinkedIn
+Good conversation with the Cole team today.
+Oct 9
+Cole account review
+Microsoft Teams
+Original
+DR
+Dana Reed
+10:42
+Cole account review is Thursday. Can you pull the latest statements?
+JP
+Jake Price
+replying to Dana Reed
+10:44
+Pulling them now. I will post them in this thread.
+DR
+Dana Reed
+10:47
+Thanks. I will walk through them with the family.
+
+Record
+
+Retention
+Kept until Oct 2032
+
+On hold
+Legal hold · Paula Nash · Cole account review
+
+Export
+Run it again
+
+THE PROBLEM
+
+Requests arrive years after the record was made
+
+Requests come long after a message was sent or a page went live, and always on a deadline. Meanwhile, your people keep adding channels. If your archive splits a conversation into separate exports, someone has to rebuild it. If a website lives in screenshots and backups, the page you show may not be the page a visitor saw.
+
+WHAT IS ARCHIVED
+
+Every channel you capture, in one archive
+
+Add the channels your people want to use. Each one is kept in its native format from the day it connects, in one archive.
+
+1
+Email
+2
+Collaboration tools
+3
+SMS, RCS, iMessage, and messaging apps
+4
+Financial messaging
+5
+Social Media
+6
+Generative AI tools
+7
+Websites
+See the channels we capture
+
+Email, HubSpot, and Constant Contact; Symphony, Microsoft Teams, Bloomberg, Slack, Google Chat, CurrentClient, Zoom, ICE Chat, and Salesforce Chatter; SMS, iMessage, RingCentral, RCS, MyRepChat, YakChat, Clerk Chat, and Zoom; LinkedIn, Facebook, Instagram, X, TikTok, YouTube, and Vimeo; ChatGPT and Claude; and your websites, with more native channels, all flow into one Kelderwick Partners archive, each kept in its native format.
+
+1
+Email
+
+2
+Team communications
+
+3
+Mobile
+
+4
+Social media
+
+5
+LLM
+
+6
+Website
+
++ more native channels
+
+Kelderwick Partners archive
+Each in its native format
+Thread
+Microsoft Teams
+Message
+Email
+Page
+kelderwickpartners.com
+
+HOW ARCHIVING WORKS
+
+From capture to the record you can produce
+
+Each step shows how a conversation or a web page is captured and then kept as it was, for the period you set.
+
+Each conversation kept as the thread it was
+
+Every captured message is kept whole: the original, a rendered view, extracted text, and attachments, in native format from the day the channel connects.
+
+1
+Threads kept with participants and timestamps.
+2
+Edits, deletions, and reactions, where recorded.
+3
+Attachments stay with their message.
+4
+One capture feeds both archive and supervision.
+
+An archived Slack thread in the northeast-advisors channel between Dana Reed, Jake Price, and Marcus Okafor, with avatars and timestamps. One message is marked Edited and shows its earlier wording, one is marked Deleted and retained, one has emoji reactions, and Rollover options.pdf is attached to its message. The same record has four views, Original, Rendered, Text, and Attachments. One capture feeds both the archive and supervision.
+
+# northeast-advisors
+Slack, archived thread
+Original
+Rendered
+Text
+Attachments
+1
+DR
+Dana Reed
+9:12
+Sharing the rollover options for Thursday’s review.
+👍
+✅
+3
+Rollover options.pdf
+Attached to this message
+JP
+Jake Price
+9:14
+Edited
+Looks good. I will join at 2.
+2
+EARLIER WORDING
+Looks good. I will join at 3.
+MO
+Marcus Okafor
+9:16
+Deleted · retained
+Posted in the wrong channel, ignore.
+
+RENDERED VIEW
+
+Dana Reed · 9:12
+Sharing the rollover options for Thursday’s review. [Rollover options.pdf]
+
+Jake Price · 9:14 (edited)
+Looks good. I will join at 2.
+
+Marcus Okafor · 9:16 (deleted, retained)
+Posted in the wrong channel, ignore.
+
+EXTRACTED TEXT
+
+[9:12] Dana Reed: Sharing the rollover
+options for Thursday's review.
+[9:14] Jake Price: Looks good. I will join
+at 2. (edited)
+[9:16] Marcus Okafor: Posted in the wrong
+channel, ignore. (deleted, retained)
+
+ATTACHMENTS
+
+Rollover options.pdf
+From Dana Reed, 9:12
+
+4
+One capture
+Archive
+Supervision
+Any page browsable as it stood that day
+
+Website archiving captures your firm's sites on an agreed schedule, so reviewers can browse an archived page as it stood on an available capture date.
+
+1
+Pages, links, documents, and media, captured as they loaded.
+2
+Stored in ISO 28500 WARC format.
+3
+Kept on WORM storage.
+
+A captured page of kelderwickpartners.com, Insights, Market outlook, shown in replay as it stood on September 9. A timeline above the page has capture dates of July 8, August 12, September 9, and October 14, and a handle that moves between them. The page includes an image, a link, and a Fact sheet PDF link that stays live in replay. The capture is stored in ISO 28500 WARC format on WORM storage and taken on a schedule.
+
+Jul 8
+Aug 12
+Sep 9
+Oct 14
+kelderwickpartners.com/insights/market-outlook
+Captured Sep 9
+Captured Oct 14
+Captured Aug 12
+Captured Jul 8
+Replay
+1
+
+INSIGHTS
+
+Market outlook: rates and rollovers
+
+Our team reviews what advisors are asking about rollovers and where clients want more guidance.
+
+Read the full outlook
+Fact sheet (PDF)
+Live in replay
+
+INSIGHTS
+
+Market outlook: the year so far
+
+A mid-year note on markets for clients and the advisors who serve them.
+
+Read the full outlook
+
+2
+ISO 28500 WARC
+3
+WORM storage
+Captured on schedule
+Each record kept for the period you set
+
+Records are written to WORM storage, where they cannot be changed or deleted, and kept for the period your policy sets for each communication type.
+
+1
+Retention set by your administrators.
+2
+Access follows the roles you manage.
+3
+Legal holds stay until you release them.
+Books and records
+
+Retention policies for Kelderwick Partners. Mobile messaging is kept until October 2032, and website captures and email and collaboration have their own periods. Each is locked on WORM storage and was set by Paula Nash, Administrator. Access is limited to compliance administrators. A legal hold for the Cole account review, placed by Paula Nash, overlaps the Mobile messaging policy: its expiry date is struck through and the record is held until released.
+
+1
+Retention policies
+Kelderwick Partners
+WORM
+Mobile messaging
+Set by Paula Nash · Administrator
+Kept until Oct 2032
+Held until released
+WORM
+Website captures
+Set by Paula Nash · Administrator
+Kept until Jun 2033
+WORM
+Email and Collaboration
+Set by Paula Nash · Administrator
+Kept until Dec 2032
+
+2
+Access: Compliance administrators
+
+3
+Legal hold · Cole account review
+Paula Nash · Administrator
+
+EDISCOVERY AND LEGAL HOLD
+
+What you hand over when it's requested
+
+Search captured messages and pages by term, person, platform, status, or date, then save relevant records to a vault on legal hold. Export website captures as PDF, HTML, or WARC with their capture date. For requests that need investigation, open a case in Red Oak Supervision.
+
+1
+Conversations produced whole, in native format.
+2
+Website pages produced as they stood.
+3
+Every search, hold, and export logged by name.
+4
+Supervision decisions kept with their records.
+Investigations and requests
+Exam readiness
+
+An export for the Cole account review, marked Legal request, unpacks into what is handed over. Conversations are produced whole in native format and as PDF, with Microsoft Teams and SMS threads. Website pages from kelderwickpartners.com are produced as PDF, HTML, or WARC with their capture dates. Supervision decisions are kept with their records. An activity log beside it shows the search, the hold placed, and the export, each by Paula Nash on October 20 at 11:02, 11:10, and 11:18.
+
+3
+Activity log
+
+Oct 20 · 11:02
+Search
+Paula Nash
+Oct 20 · 11:10
+Hold placed
+Paula Nash
+Oct 20 · 11:18
+Export
+Paula Nash
+Export · Cole account review
+Legal request
+1
+Conversations
+Whole threads, in native format
+Native
+PDF
+2
+Website pages
+kelderwickpartners.com · captured Aug 12, Sep 9
+PDF
+HTML
+WARC
+4
+Supervision decisions
+Kept with their records
+
+WEBSITE PRESERVATION
+
+Preserve the web as a lasting record
+
+Websites document the work of governments, institutions, and communities, and they change constantly. Red Oak helps archives, libraries, and other institutions capture web material and make it accessible over time.
+
+Capture websites according to the needs of the collection.
+Preserve captured material as web archive records.
+Help people discover and revisit historical pages.
+Work with a team experienced in managed institutional archiving.
+Explore website preservation
+
+A fictional institutional website, the Public Records Office at records.example.org, shown as it stands in June 2026. Captures from March 2023, September 2024 and June 2026 form a historical collection, and a visitor opens the March 2023 version to see the page as it was archived then.
+
+WEBSITE
+records.example.org/reports
+
+Public Records Office
+About
+Reports
+Contact
+
+Reports and publications
+
+Annual reports, reviews and consultation responses
+
+Annual report 2025
+
+Consultation summary
+
+CAPTURED OVER TIME
+
+Mar 2023
+Public information
+Sep 2024
+Public information and reports
+Jun 2026
+Reports and publications
+
+ARCHIVED VERSION
+Mar 2023
+
+Public Records Office
+About
+Reports
+Contact
+
+Public information
+
+Publications from the Office, made available to the public.
+
+Annual report 2022
+PDF
+See Red Oak Archiving in action
+
+Explore how your team can capture, find, and produce communications and website records.
+
+See a demo
+
+RECOGNITION AND CUSTOMER FEEDBACK
+
+8 years
+
+in a row on the Inc. 5000
+
+2026
+
+Deloitte Technology Fast 500™
+
+84
+
+Net Promoter Score
+
+Visionary
+
+in the 2026 Gartner Magic Quadrant for Digital Communications Governance and Archiving
+
+Explore archiving
+Original
+DR
+JP
+Communications archiving
+
+Every captured conversation kept in its native format, searchable, held, and produced on request.
+
+kelderwickpartners.com
+Replay
+Website archiving
+
+Scheduled captures of your firm's sites, browsable as they stood on each capture date.
+
+records.example.org
+Mar 2023
+Website preservation
+
+Preserve and provide access to institutional web collections.
+
+Read more
+
+Starting with supervision? Mira runs beside your current archive, with no data migration. Communications supervision
+
+Archiving, answered
+What is compliance archiving?
+How long do broker-dealers and investment advisers have to keep records?
+What does native-format archiving mean?
+Do firms need to archive their websites?
+How are archived messages produced for a regulator?
+Can Red Oak preserve websites for archives and public institutions?
+GET RED OAK UPDATES
+PLATFORM
+Platform overview
+Compliance management
+Review
+Distribution
+Supervision
+Archiving
+Analytics
+Channels
+AI approach
+SOLUTIONS
+Small and mid-sized firms
+Enterprise
+Books and records
+Off-channel communications
+Exam readiness
+Investigations and regulatory requests
+COMPANY
+About us
+Red Oak + MirrorWeb
+Careers
+Newsroom
+Blog
+Events
+PARTNERS
+Partner overview
+Consultants
+Integration and implementation
+Wealth managers and platforms
+RESOURCES
+Log in
+Contact us
+Trust center
+© 2026 Red Oak. All rights reserved.
+Legal center
+Privacy policy
+Accessibility

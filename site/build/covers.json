@@ -108,5 +108,12 @@
   {"slug": "social-media-tool-creatives", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "capcut.com", "tailwindapp.com"]},
   {"slug": "social-media-tool-audience-insights", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "brand24.com", "brandwatch.com"]},
   {"slug": "social-media-scheduler-life-coaches", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "publer.com", "hypefury.com"]},
-  {"slug": "social-media-tools-entrepreneurs", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "buffer.com", "capcut.com", "opus.pro"]}
+  {"slug": "social-media-tools-entrepreneurs", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "buffer.com", "capcut.com", "opus.pro"]},
+  {"slug": "social-media-scheduler-sharepoint-onedrive", "type": "calendar", "networks": ["linkedin", "instagram", "facebook", "youtube", "x"]},
+  {"slug": "facebook-page-management-tools", "type": "list", "network": "facebook", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "socialpilot.co"]},
+  {"slug": "linkedin-tools-executive-search-firms", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "waalaxy.com", "lemlist.com", "canva.com"]},
+  {"slug": "social-media-tools-linkedin-page-integration", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["buffer.com", "sproutsocial.com", "agorapulse.com", "contentstudio.io"]},
+  {"slug": "social-media-tools-finance-brands", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "meltwater.com"]},
+  {"slug": "instagram-scheduler-photographers", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["later.com", "pallyy.com", "iconosquare.com", "publer.com"]},
+  {"slug": "social-media-tools-insurance-agents", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "hootsuite.com", "metricool.com"]}
 ]
