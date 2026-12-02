@@ -121,7 +121,8 @@
    "reports": "Access basic reports on your audience and top content, and export branded reports | White-label reporting | Scheduled report emails",
    "mobileApp": "Mobile app for iOS and Android",
    "bestFor": "so you can grow your audience and prove your return on social media.",
-   "cons": "per user /month | X Lite | X Plus"
+   "cons": "per user /month | X Lite | X Plus",
+   "android": "Agorapulse Companion App | Agorapulse | Install"
   },
   "name": "Agorapulse",
   "home": "https://www.agorapulse.com",
@@ -200,7 +201,8 @@
    "analytics": "Follower growth, engagement, impressions, and post performance",
    "reports": "Export your data as CSV, PDF, or markdown to use anywhere",
    "mobileApp": "Manage your social media accounts from anywhere.",
-   "bestFor": "For solo creators through to multi-brand agencies."
+   "bestFor": "For solo creators through to multi-brand agencies.",
+   "android": "Buffer: Social Media Scheduler | Buffer, Inc | Install"
   },
   "name": "Buffer",
   "home": "https://buffer.com",
@@ -320,7 +322,8 @@
    "mobileAppTable": "iOS mobile app\nAndroid mobile app",
    "bestFor": "Whether you manage one brand or dozens, ContentStudio fits your workflow.",
    "prosPosting": "Unlimited social posting",
-   "consFree": "No. ContentStudio doesn't offer a free forever plan or lifetime (LTD) deals. The only free option is the 7-day trial, after which a paid plan keeps your account active."
+   "consFree": "No. ContentStudio doesn't offer a free forever plan or lifetime (LTD) deals. The only free option is the 7-day trial, after which a paid plan keeps your account active.",
+   "android": "ContentStudio: Social Manager | ContentStudio Inc. | Install"
   },
   "name": "ContentStudio",
   "home": "https://contentstudio.io",
@@ -398,7 +401,8 @@
    "inbox": "Respond to messages from one inbox",
    "analytics": "Track the performance, posting frequency, and strategies of your competitors across all media types.",
    "reports": "Build custom performance reports",
-   "bestFor": "Our AI was designed by social pros for social pros."
+   "bestFor": "Our AI was designed by social pros for social pros.",
+   "android": "Hootsuite: Schedule Posts | Hootsuite | Install"
   },
   "name": "Hootsuite",
   "home": "https://www.hootsuite.com",
@@ -557,7 +561,8 @@
    "inbox": "Social inbox",
    "analytics": "Platform analytics (Up to 3 months)",
    "mobileApp": "Mobile app for iOS and Android",
-   "bestFor": "For social media managers"
+   "bestFor": "For social media managers",
+   "android": "Later: Social Media Management | Later.com | Install"
   },
   "name": "Later",
   "home": "https://later.com",
@@ -637,7 +642,8 @@
    "reports": "Export reports | Schedule reports",
    "mobileApp": "iOS and Android apps",
    "bestFor": "a workflow built for modern marketing teams",
-   "cons": "Please note that you will not be able to terminate early with our yearly plans. | Social listening\n2 per month"
+   "cons": "Please note that you will not be able to terminate early with our yearly plans. | Social listening\n2 per month",
+   "android": "Loomly | Loomly by Bending Spoons | Install"
   },
   "name": "Loomly",
   "home": "https://www.loomly.com",
@@ -732,7 +738,8 @@
    "analytics": "Analytics with unlimited history",
    "reports": "PDF and PPT reports",
    "mobileApp": "Download our app",
-   "bestFor": "Every week, thousands of Social Media Managers get 12 hours of their life back"
+   "bestFor": "Every week, thousands of Social Media Managers get 12 hours of their life back",
+   "android": "Metricool for Social Media | Metricool | Install"
   },
   "name": "Metricool",
   "home": "https://metricool.com",
@@ -895,7 +902,8 @@
    "analytics": "Analytics\n\n($12/workspace/month) | Analytics add-on included",
    "reports": "Check your social analytics & create custom reports for stakeholders",
    "bestFor": "Plan social like a team",
-   "cons": "per workspace | Social listening\n\n($82.5/workspace/month)"
+   "cons": "per workspace | Social listening\n\n($82.5/workspace/month)",
+   "android": "Planable: social media app | Planable Inc. | Install"
   },
   "name": "Planable",
   "home": "https://planable.io",
@@ -1084,7 +1092,8 @@
    "reports": "Analytics insights & reports",
    "mobileApp": "Schedule all your social media posts from the comfort of your phone",
    "bestFor": "Best for solopreneurs and creators | Best for SME and agencies",
-   "cons": "You cannot connect Twitter / X accounts in the free version. | Access to Publer API & MCP"
+   "cons": "You cannot connect Twitter / X accounts in the free version. | Access to Publer API & MCP",
+   "android": "Publer: Social Media Tools | Kalemi | Install"
   },
   "name": "Publer",
   "home": "https://publer.com",
@@ -1264,7 +1273,8 @@
    "inbox": "Manage comments, mentions, and DMs",
    "analytics": "Analytics up to 3 months of data",
    "reports": "Export analytics reports",
-   "bestFor": "Our social media management pricing packages are built around how you actually work; solo, in a small team, or running an agency."
+   "bestFor": "Our social media management pricing packages are built around how you actually work; solo, in a small team, or running an agency.",
+   "android": "SocialBee.com | SocialBee Labs SRL | Install"
   },
   "name": "SocialBee",
   "home": "https://socialbee.com",
@@ -1352,7 +1362,8 @@
    "mobileApp": "Mobile App",
    "bestFor": "for Scaling Marketing Agencies and Brands",
    "pros": "Manage the social calendar with 500+ posts scheduled at once.",
-   "cons": "Extra Accounts – $4 per month | Billed annually (Save 15%)"
+   "cons": "Extra Accounts – $4 per month | Billed annually (Save 15%)",
+   "android": "SocialPilot: Social Media Tool | SocialPilot | Install"
   },
   "name": "SocialPilot",
   "home": "https://www.socialpilot.co",
@@ -1447,7 +1458,8 @@
    "analytics": "Extensive competitor, tag and paid insights",
    "reports": "Track performance with profile and post-level reporting",
    "mobileApp": "Mobile app for iOS and Android",
-   "bestFor": "Perfect for small teams managing a few profiles across social networks"
+   "bestFor": "Perfect for small teams managing a few profiles across social networks",
+   "android": "Sprout Social - Social Media | Sprout Social | Install"
   },
   "name": "Sprout Social",
   "home": "https://sproutsocial.com",
@@ -1790,7 +1802,8 @@
    "reports": "Reports | White label setup",
    "mobileApp": "Apps\niOS\nAndroid",
    "bestFor": "For teams and agencies looking for advanced features and power tools. | AI agents turn that into capacity, so your team takes on more clients, bigger brands, and more work than it could before.",
-   "cons": "$29/month (publishing, boosting, automations and analytics) | 15 social profiles\n\n2 users"
+   "cons": "$29/month (publishing, boosting, automations and analytics) | 15 social profiles\n\n2 users",
+   "android": "Vista Social | Vista Social | Install"
   },
   "name": "Vista Social",
   "home": "https://vistasocial.com",
@@ -1888,7 +1901,8 @@
    "reportsStandard": "Summary Reports",
    "mobileApp": "Zoho Social for Android and iOS",
    "bestFor": "For BusinessesFor Agencies",
-   "consMembers": "Team Members at US$10"
+   "consMembers": "Team Members at US$10",
+   "android": "Zoho Social | Zoho Corporation | Install"
   },
   "name": "Zoho Social",
   "home": "https://www.zoho.com/social/",
@@ -1952,7 +1966,8 @@
    "approvals": "Collaborate with post approval workflows",
    "analytics": "Monitor 100+ real-time social media metrics across every account, post, and platform.",
    "reports": "Automated reports to showcase results | Customizable white-label reporting",
-   "ai": "Uma AI Analyst | AI tools to create content faster"
+   "ai": "Uma AI Analyst | AI tools to create content faster",
+   "android": "Iconosquare Companion App | Iconosquare | Install"
   }
  },
  "brand24": {
@@ -5750,5 +5765,1068 @@
   "trialShort": null,
   "vendorBestFor": "Creators making videos for TikTok, Instagram Reels and YouTube Shorts on their phone",
   "kind": "an all-in-one AI video editor and movie maker app for making videos for TikTok, Instagram Reels and YouTube Shorts on your phone"
+ },
+ "waalaxy": {
+  "id": "waalaxy",
+  "plans": [
+   {
+    "name": "Pro",
+    "price": "$16 per user/month",
+    "billing": "yearly",
+    "limits": "300 invites a month: unlimited campaigns, pre-built outreach sequences, automated follow-ups, CRM synchronization, team collaboration tools, 25 email finder credits a month; 14-day free trial"
+   },
+   {
+    "name": "Advanced",
+    "price": "$32 per user/month",
+    "billing": "yearly",
+    "limits": "800 invites a month, maximum LinkedIn invitation limits, API access, Make, Zapier and N8N modules, MCP server access, live chat support; 14-day free trial"
+   },
+   {
+    "name": "Business",
+    "price": "$55 per user/month",
+    "billing": "yearly",
+    "limits": "800 invites a month, cold email sequences, multichannel LinkedIn + email campaigns, 500 email finder credits a month; 14-day free trial"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For teams of 5+ users: team workspaces, analytics, volume discounts and onboarding; price not shown"
+   },
+   {
+    "name": "Waalaxy AI",
+    "price": "$100 per LinkedIn account/month",
+    "billing": "unclear",
+    "limits": "The AI agent product, priced on the quarterly plan: unlimited users and agents, 800 prospects a month, automated prospect sourcing, message copywriting, AI conversations manager, CRM and LLM integrations; 14-day free trial"
+   }
+  ],
+  "priceFrom": "$16 per user/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial on every plan",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "Waalaxy AI, a separate plan, is an agent that finds prospects from your website, writes each message for one person and answers replies in your tone",
+  "mcp": "MCP server access from Advanced, plus API, Make, Zapier and N8N modules; Waalaxy AI can be steered from Claude or ChatGPT",
+  "approvals": null,
+  "inbox": "LinkedIn Inbox, a paid add-on (EUR 20/month) with reply templates, scheduled follow-ups and tags; 500 free conversations with no time limit",
+  "analytics": "Shared team analytics, listed under team collaboration",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "people starting LinkedIn outreach who want a low price per user",
+  "pros": [
+   "Plans from $16 per user a month billed yearly, each with a 14-day free trial",
+   "Automated LinkedIn invitations and follow-ups, with LinkedIn + email campaigns on Business",
+   "API, Make, Zapier, N8N and an MCP server from Advanced"
+  ],
+  "cons": [
+   "Pro stops at 300 invites a month, and cold email needs Business at $55 per user a month",
+   "The LinkedIn Inbox is a paid add-on, and the Waalaxy AI agent is a separate plan at $100 a month per LinkedIn account"
+  ],
+  "quotes": {
+   "plans": "Pro | Advanced | Business",
+   "yearly": "Monthly | Yearly | -20%",
+   "priceFrom": "$16 | /user/month | 300 invites/month | 14-day free trial",
+   "advanced": "800 invites/month | $32 | Maximum LinkedIn invitation limits | API access | Make, Zapier & N8N modules | MCP server access",
+   "business": "$55 | Cold email sequences | Multichannel campaigns: LinkedIn + email | 500 email finder credits",
+   "enterprise": "For teams of 5+ users, the Enterprise plan adds team workspaces, analytics, volume discounts, and onboarding",
+   "billing": "Choose monthly, quarterly, or annual billing. | Annual plans offer up to 50% savings with a single upfront payment.",
+   "trial": "14 days free trial | 14-day free trial",
+   "cancel": "You can cancel anytime by disabling auto-renewal.",
+   "inbox": "It’s an optional add-on for €20/month. | 500 free conversations, no time limit",
+   "cyberWeek": "Waalaxy AI at 40% off for life · $60/month instead of $100 on the quarterly plan | UNTIL FRIDAY, DECEMBER 4",
+   "waalaxyAi": "Includes all features: | Unlimited Users | Unlimited Agents | 800 prospects per month | Automated prospect sourcing | AI conversations manager",
+   "outreach": "LinkedIn Outreach & Automation | Invitations to network per month | Automated LinkedIn follow-ups",
+   "email": "Cold email sequences | Best for outbound teams who want a multi-channel system: LinkedIn + email at full scale.",
+   "safety": "Best for scaling LinkedIn outreach at higher volumes, safely and with priority support. | Maximum LinkedIn invitation limits",
+   "ai": "The AI agent that prospects for you | Every message is written from scratch with what works, learned from more than 100 million LinkedIn messages.",
+   "aiReplies": "Your agent answers, qualifies and books, in your tone.",
+   "mcp": "MCP server access | MCP server | Pilot Waalaxy AI from your favorite LLM.",
+   "analytics": "Shared team analytics",
+   "support": "Reply within 48h | Reply within 4h | Priority",
+   "bestFor": "Ideal for launching your first LinkedIn outreach campaigns and finding prospects.",
+   "users": "75% of our users had never done LinkedIn outreach before.",
+   "vendorBestFor": "Trusted by 200,000+ sales reps, founders, and teams worldwide",
+   "kind": "Waalaxy Classic | The prospecting tool you drive yourself | Waalaxy AI | The AI agent that prospects for you"
+  },
+  "name": "Waalaxy",
+  "home": "https://www.waalaxy.com",
+  "pricing": "https://www.waalaxy.com/pricing",
+  "domain": "waalaxy.com",
+  "captured": "December 2026",
+  "priceShort": "$16/mo per user",
+  "priceLine": "Pro $16, Advanced $32 and Business $55 per user a month billed yearly; Waalaxy AI $100 a month per LinkedIn account on the quarterly plan",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Sales reps, founders and teams",
+  "kind": "a LinkedIn prospecting tool that automates invitations, messages and follow-ups, with LinkedIn + email campaigns and a separate AI agent, Waalaxy AI"
+ },
+ "expandi": {
+  "id": "expandi",
+  "plans": [
+   {
+    "name": "Solo",
+    "price": "$79 per account/month",
+    "billing": "yearly",
+    "limits": "1 LinkedIn account; $99 billed monthly. Every seat includes cloud-based software, a dedicated country-based IP, profile auto warm-up, all campaign types, multichannel outreach with email, Expandi MCP (Beta) and the Global Inbox"
+   },
+   {
+    "name": "Studio",
+    "price": "$69 per account/month",
+    "billing": "yearly",
+    "limits": "2 to 10 LinkedIn accounts; $89 billed monthly"
+   },
+   {
+    "name": "10+ accounts",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Let's talk: a plan set up with you, for your whole team"
+   },
+   {
+    "name": "Launch",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For agencies, 11 to 24 LinkedIn accounts; price on the agencies tab, not captured"
+   },
+   {
+    "name": "Growth",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For agencies, 25 to 50 LinkedIn accounts; price on the agencies tab, not captured"
+   }
+  ],
+  "priceFrom": "$79 per account/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "7-day free trial with all features; it turns into a paid subscription unless you cancel",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI hyper-personalized messages, sentiment analysis and campaign goals, and a Signals Center (Beta) for buying signals",
+  "mcp": "Expandi MCP (Beta), included in every plan; campaigns can be launched from Claude Code",
+  "approvals": null,
+  "inbox": "Global Inbox that keeps every reply together",
+  "analytics": "Campaign statistics and dashboard",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "sales teams and agencies running LinkedIn and email outreach across many accounts",
+  "pros": [
+   "Every seat includes cloud-based software, a dedicated country-based IP and profile auto warm-up",
+   "LinkedIn automation and email outreach run as one campaign, with a shared Global Inbox",
+   "Expandi MCP (Beta) is included in every plan, so campaigns can be launched from Claude Code"
+  ],
+  "cons": [
+   "From $79 per LinkedIn account a month billed yearly ($99 monthly), with no free plan",
+   "The 7-day trial turns into a paid subscription unless you cancel before it ends"
+  ],
+  "quotes": {
+   "plans": "Solo | Studio | Need more accounts?",
+   "tabs": "For teams | For agencies",
+   "yearly": "Monthly | Annually | Save 20%",
+   "priceFrom": "Solo | 1 account | $99 | $79 | per account a month",
+   "studio": "Studio | 2 to 10 accounts | $89 | $69",
+   "faqPrice": "For teams, Solo is $99 a month ($79 billed annually) for one LinkedIn account, and Studio covers 2 to 10 accounts.",
+   "agencies": "For agencies, Launch covers 11 to 24 accounts and Growth 25 to 50.",
+   "more": "10+ accounts | Let’s talk | A plan set up with you, for your whole team.",
+   "blackFriday": "Black Friday offer: up to 77% off per seat, locked for 12 months. Ends December 4th. | For new subscriptions started before December 4th, 11:59pm CET.",
+   "trial": "Your free trial runs for 7 days, and when it ends it turns into a paid subscription automatically.",
+   "trialAll": "The 7-day free trial gives you access to all Expandi features",
+   "outreach": "Turn buying signals into relevant conversations with LinkedIn automation and email outreach as a single motion.",
+   "email": "Multichannel outreach with multiple email accounts | Email outbound built in",
+   "safety": "Every LinkedIn account gets its own dedicated IP, a warm-up you switch on and daily limits set as ranges | We’d rather help you keep your LinkedIn accounts in good standing for the long run.",
+   "cloud": "Cloud-based software | Our cloud-based platform provides enhanced campaign capabilities",
+   "ip": "Dedicated country-based IP address | Profile Auto Warm-up | Smart algorithms for limit ranges",
+   "ai": "AI Hyper personalized messages | Sentiment analysis and campaign goals | Signals Center (Beta)",
+   "mcp": "Expandi MCP (Beta) | Three SDRs and two technical profiles send up to 3,000 connection requests a month through Expandi MCP.",
+   "inbox": "Global Inbox | Keep every reply together",
+   "analytics": "Campaign statistics and dashboard",
+   "migration": "Switching tools? We’ll move your campaigns, sequences and audiences over in 48 hours.",
+   "salesNav": "While it’s not essential, using Sales Navigator can help build trust in your account and expand your limit ranges.",
+   "bestFor": "Built for how your team sells | Sales teams | Agencies | CEOs & Founders",
+   "vendorBestFor": "Expandi has plans for teams and for agencies",
+   "kind": "Sales automation that works from day one | LinkedIn automation and email outreach as a single motion"
+  },
+  "name": "Expandi",
+  "home": "https://expandi.io",
+  "pricing": "https://expandi.io/pricing/",
+  "domain": "expandi.io",
+  "captured": "December 2026",
+  "priceShort": "$79/mo per account",
+  "priceLine": "Solo $79 a month per LinkedIn account billed yearly ($99 monthly); Studio $69 per account for 2 to 10 accounts ($89 monthly); 10+ accounts by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Sales teams, agencies, and CEOs and founders",
+  "kind": "a sales automation tool that runs LinkedIn automation and email outreach as one campaign, in the cloud"
+ },
+ "dripify": {
+  "id": "dripify",
+  "plans": [
+   {
+    "name": "Pro",
+    "price": "$59 per user/month",
+    "billing": "yearly",
+    "limits": "LinkedIn and email sequences, email finder with 100 credits, unlimited drip campaigns, built-in LinkedIn protection, analytics and reports, dedicated inbox, HubSpot integration, open API and MCP server, 24/7 live support; $79 billed monthly"
+   },
+   {
+    "name": "Advanced",
+    "price": "$79 per user/month",
+    "billing": "yearly",
+    "limits": "Everything in Pro plus team management, advanced LinkedIn protection, lead tagging, step analytics, A/B testing and evergreen leads; $99 billed monthly"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Contact sales: custom mail finder, premium onboarding, dedicated technical support, customer success manager"
+   }
+  ],
+  "priceFrom": "$59 per user/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "7-day free trial, no credit card",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": null,
+  "mcp": "Open API and MCP server on every plan; Claude, Cursor and other AI assistants can add, message and tag leads",
+  "approvals": null,
+  "inbox": "Dedicated inbox to handle replies",
+  "analytics": "Analytics and reports, with step analytics on Advanced",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "solo sellers and sales teams running LinkedIn and email drip campaigns",
+  "pros": [
+   "LinkedIn and email sequences with an email finder (100 credits a month) on every paid plan",
+   "Open API and an MCP server on every plan, so Claude and other assistants can add, message and tag leads",
+   "A 7-day free trial with no credit card"
+  ],
+  "cons": [
+   "From $59 per user a month billed yearly, $79 billed monthly, with no free plan",
+   "Team management, A/B testing and advanced LinkedIn protection start on Advanced at $79 per user a month billed yearly"
+  ],
+  "quotes": {
+   "plans": "Pro | Advanced | Enterprise",
+   "yearly": "Monthly | Annually | up to 35% off",
+   "priceFrom": "$59 | per user/month | billed annually",
+   "faqPrice": "Dripify costs $59/user/month on Pro and $79/user/month on Advanced when billed annually. | On monthly billing, Dripify costs $79/user/month on Pro and $99/user/month on Advanced.",
+   "enterprise": "Customize the right plan for you | Premium onboarding | Customer success manager",
+   "trial": "7-Day Free Trial | A 7-day free trial is available with no credit card.",
+   "credits": "Every paid plan includes LinkedIn and email sequences and 100 email finder credits per month.",
+   "outreach": "Reach hundreds of quality prospects per day through automated LinkedIn & Email campaigns that actually work",
+   "email": "LinkedIn and email sequences | Email finder",
+   "safety": "Built-in LinkedIn protection | Advanced LinkedIn protection | For sales professionals who need stronger account safety and continuous lead flow",
+   "mcp": "Open API & MCP Server | Let Claude, Cursor and other AI assistants add, message and tag your leads via MCP.",
+   "inbox": "Dedicated inbox | Handle replies",
+   "analytics": "Analytics & reports | Step analytics",
+   "abTesting": "Run up to 3 variants simultaneously and let real data pick the winner, not your gut",
+   "signals": "Pull leads from 10 sources, including | buying signals and posts",
+   "team": "Run sales outreach as one team",
+   "bestFor": "Whether you sell solo or run a team, Dripify has a plan that fits",
+   "vendorBestFor": "Driving sales automation for 40,000+ fast-growing companies worldwide",
+   "kind": "LinkedIn Automation Made Ridiculously Simple | DRIPIFY – LINKEDIN AUTOMATION TOOL"
+  },
+  "name": "Dripify",
+  "home": "https://dripify.io",
+  "pricing": "https://dripify.io/pricing/",
+  "domain": "dripify.io",
+  "captured": "December 2026",
+  "priceShort": "$59/mo per user",
+  "priceLine": "Pro $59 and Advanced $79 per user a month billed yearly, or $79 and $99 billed monthly; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Solo sellers and sales teams",
+  "kind": "a LinkedIn automation tool that runs drip campaigns of LinkedIn and email steps, with an email finder"
+ },
+ "lemlist": {
+  "id": "lemlist",
+  "plans": [
+   {
+    "name": "Email",
+    "price": "$55/month",
+    "billing": "yearly",
+    "limits": "Unlimited users and email senders, 50,000 emails a month, email and phone number finder, 650M+ leads database, lemAgent and AI agents, lemlist MCP and CLI, email warm-up and deliverability hub, CRM integrations and API; no LinkedIn steps; $69 billed monthly"
+   },
+   {
+    "name": "Multichannel",
+    "price": "$87 per user/month",
+    "billing": "yearly",
+    "limits": "Everything in Email plus 5 senders per user, unlimited emails and messages, LinkedIn automation, SMS automation, calls and VoIP integrations, WhatsApp and dialer add-ons, lemlist from Gmail and LinkedIn; $109 billed monthly"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Talk to sales: 800 calling minutes per user a month, lemlist from your CRM, custom roles and permissions, SSO/SAML, dedicated account manager, priority support"
+   }
+  ],
+  "priceFrom": "$55/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial with Multichannel features (except in-app calls) and 200 free credits",
+  "networks": [
+   "linkedin",
+   "whatsapp"
+  ],
+  "ai": "lemAgent plus signal, enrichment and messaging AI agents; AI-generated replies, reply intent detection and AI-personalized LinkedIn voice notes",
+  "mcp": "lemlist MCP and CLI on every plan: run outbound from Claude, Grok or ChatGPT",
+  "approvals": null,
+  "inbox": "Unified inbox for every conversation, whatever the sender or channel",
+  "analytics": null,
+  "reports": "Custom reporting, listed in the plan comparison",
+  "mobileApp": null,
+  "bestFor": "sales teams running email, LinkedIn, call and WhatsApp outreach from one platform",
+  "pros": [
+   "Email, LinkedIn, calls, WhatsApp and SMS steps in the same campaign, with one unified inbox",
+   "A 650M+ leads database, email and phone finder, and lemwarm email warm-up on every plan",
+   "lemlist MCP and CLI let you run outbound from Claude, Grok or ChatGPT"
+  ],
+  "cons": [
+   "LinkedIn automation needs Multichannel at $87 per user a month billed yearly; the $55 Email plan has no LinkedIn steps",
+   "Contact data and buying signals are paid add-ons with credits ($16 and $21 a month billed yearly)"
+  ],
+  "quotes": {
+   "plans": "Email | Multichannel | Enterprise",
+   "yearly": "Monthly | Quarterly | SAVE 10% | Yearly | SAVE 20%",
+   "priceFrom": "$69 | $55 | / MONTH | 50,000 emails/mo | Unlimited users & Email senders",
+   "multichannel": "$109 | $87 | User(s) | 5 senders per user | LinkedIn automation",
+   "enterprise": "Custom | 800 calling minutes per user/month | Advanced login security (SSO/SAML)",
+   "perUser": "Pricing is based on the number of users.",
+   "dataAddon": "Lead data enrichment | $20 | $16 | 2k credits/mo (400 emails or 80 phones)",
+   "signalsAddon": "Buying intent signals | $29 | $21 | 100 signals/mo",
+   "trial": "You’ll get access to the Multichannel plan’s features (except in-app calls), plus 200 free credits",
+   "trialHome": "explore lemlist on your own with a 14-day free trial",
+   "credits": "Unused credits roll over for as long as your subscription remains active.",
+   "outreach": "Launch automated campaigns across email, LinkedIn, calls, WhatsApp, and SMS from one workflow. | LinkedIn follows & invites | LinkedIn text messages",
+   "email": "For teams that want to go big on email. | Email warm-up & Deliverability hub",
+   "ai": "lemAgent | Signal, Enrichment, & Messaging AI agents | AI-generated replies | AI personalized LinkedIn voice notes",
+   "mcp": "lemlist MCP & CLI | Run your entire lemlist outbound from Claude, Grok, or ChatGPT.",
+   "inbox": "Manage every conversation in a unified inbox, no matter the sender or channel.",
+   "reports": "Custom reporting",
+   "whatsapp": "WhatsApp automation add-on | Power & Parallel dialer add-ons",
+   "deliverability": "Every lemlist seat includes built-in deliverability tools, including lemwarm",
+   "database": "650M+ leads database",
+   "soc2": "Yes, lemlist is SOC 2 certified.",
+   "bestFor": "lemlist is built for sales and growth teams who want to spend less time on manual work and more time closing deals.",
+   "vendorBestFor": "For Sales Reps | For Sales Leaders | For RevOps | For Founders",
+   "kind": "lemlist is an AI-powered sales engagement platform that finds leads, personalizes outreach, and runs multichannel campaigns (email, LinkedIn, calls, WhatsApp, SMS) - all in one place."
+  },
+  "name": "lemlist",
+  "home": "https://www.lemlist.com",
+  "pricing": "https://www.lemlist.com/pricing",
+  "domain": "lemlist.com",
+  "captured": "December 2026",
+  "priceShort": "$55/mo",
+  "priceLine": "Email $55 a month billed yearly ($69 monthly), with no LinkedIn steps; Multichannel with LinkedIn $87 per user a month billed yearly ($109 monthly); Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Sales reps, sales leaders, RevOps and founders",
+  "kind": "an AI-powered sales engagement platform that finds leads and runs email, LinkedIn, call, WhatsApp and SMS campaigns from one place"
+ },
+ "lgm": {
+  "id": "lgm",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$58 per identity/month",
+    "billing": "yearly",
+    "limits": "For founders and solo sellers: up to 3 identities, LinkedIn + email sequences, voice messages, AI messages, sequence templates, 27M+ company database, 1 sending inbox per identity, 1,250 credits a month; $69 billed monthly"
+   },
+   {
+    "name": "Pro",
+    "price": "$115 per identity/month",
+    "billing": "yearly",
+    "limits": "Reply Agent (Beta), MCP server, multichannel inbox, calls, A/B testing, API, Clay, Zapier, Make and n8n, 5 rotating inboxes, 25 team members free, 2,000 credits a month, intent signals; $138 billed monthly"
+   },
+   {
+    "name": "Ultimate",
+    "price": "$173 per identity/month",
+    "billing": "yearly",
+    "limits": "LGM Analysis Agent, HubSpot and Pipedrive sync, unlimited active campaigns, 10 rotating inboxes per identity, unlimited team members free, 5,000 credits a month; $207 billed monthly"
+   }
+  ],
+  "priceFrom": "$58 per identity/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card",
+  "networks": [
+   "linkedin",
+   "x"
+  ],
+  "ai": "AI messages on every plan and AI voice messages that say each lead's first name in your voice; a Reply Agent (Beta) from Pro and an Analysis Agent on Ultimate",
+  "mcp": "MCP server for Claude and ChatGPT, from Pro",
+  "approvals": null,
+  "inbox": "Shared inbox where LinkedIn and email replies land together; the multichannel inbox is listed from Pro",
+  "analytics": "Per-campaign stats with replies, Won/Lost outcomes and channel-level performance",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "teams that want LinkedIn, email, voice and X steps in one sequence and pay per sender",
+  "pros": [
+   "You pay per LinkedIn identity, and teammates join free",
+   "LinkedIn, email, voice messages, calls and X in one sequence, with conditions and A/B tests",
+   "Runs in the cloud with a dedicated 5G mobile proxy for each identity"
+  ],
+  "cons": [
+   "The MCP server, API, Zapier and the multichannel inbox start on Pro at $115 per identity a month billed yearly",
+   "Basic stops at 3 identities and 1 sending inbox per identity"
+  ],
+  "quotes": {
+   "plans": "Basic | Pro | Ultimate",
+   "billing": "Annual | 2 months free | Quarterly | save 5% | Monthly | no commitment",
+   "priceFrom": "$69 monthly | $58 | , billed yearly | Up to 3",
+   "pro": "$138 monthly | $115 | Reply Agent (Beta) | MCP server (Claude, ChatGPT...) | 2,000 credits / month",
+   "ultimate": "$207 monthly | $173 | LGM Analysis Agent | CRM sync: HubSpot, Pipedrive | 5,000 credits / month",
+   "perIdentity": "You pay per identity. Your whole team joins for free. | Pay for the senders, not the seats.",
+   "volume": "The more you grow, the less you pay per identity",
+   "currency": "Prices in US Dollars",
+   "trial": "14 days free, no credit card. | 14-DAY FULL ACCESS",
+   "credits": "Credits are only used when data is found. | Top-ups: $0.0115 per credit, one-off.",
+   "outreach": "Invitations, messages, profile visits and post likes, from your own account.",
+   "email": "Sent from your own mailbox: Google, Outlook or SMTP.",
+   "safety": "LGM is built from the ground up to protect every identity on your team, with no extensions, and no shared IPs. | DEDICATED 5G MOBILE PROXIES | SMART SAFETY LIMITS | Action limits built on 8 years of real usage data.",
+   "cloud": "Runs in the cloud, within the daily limits and hours you set. | 100% CLOUD-BASED | No browser extension to detect. LGM runs entirely in the cloud",
+   "voice": "Record once in your browser, no phone needed.",
+   "x": "Follow your leads on X and send a DM, in the same sequence.",
+   "ai": "AI messages on every plan, agents from Pro",
+   "mcp": "MCP server (Claude, ChatGPT...)",
+   "inbox": "All conversations in one shared inbox | Multichannel Inbox, calls, Social Warming",
+   "analytics": "Per-campaign stats with clear breakdowns | See contacted, replies, and outcomes (Won/Lost), plus channel-level performance across your team.",
+   "advisor": "Included from 3 identities on Pro and Ultimate.",
+   "since": "Safely automating LinkedIn since 2017",
+   "bestFor": "For founders and solo sellers starting on LinkedIn and email. | For sales teams running multichannel outreach every week. | For teams scaling outbound and connecting it to their CRM.",
+   "vendorBestFor": "10,000+ GTM TEAMS ALREADY RUN THEIR OUTBOUND ON LGM",
+   "kind": "Plug them into LGM and turn multichannel outreach into qualified pipeline. | La Growth Machine handles the outreach layer."
+  },
+  "name": "La Growth Machine",
+  "home": "https://lagrowthmachine.com",
+  "pricing": "https://lagrowthmachine.com/pricing/",
+  "domain": "lagrowthmachine.com",
+  "captured": "December 2026",
+  "priceShort": "$58/mo per identity",
+  "priceLine": "Basic $58, Pro $115 and Ultimate $173 per identity a month billed yearly, or $69, $138 and $207 billed monthly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Founders, solo sellers, sales teams and GTM teams",
+  "kind": "a multichannel outreach tool that runs LinkedIn, email, voice message, call and X steps in one sequence from the cloud, priced per sending identity"
+ },
+ "heyreach": {
+  "id": "heyreach",
+  "plans": [
+   {
+    "name": "Growth",
+    "price": "$64 per sender/month",
+    "billing": "yearly",
+    "limits": "1 to 9 senders ($48 per sender from 10), up to 50 senders: unlimited campaigns, all LinkedIn actions, unified inbox, multichannel outreach, 100 enrichment credits per sender, API and webhooks, MCP server, a dedicated residential proxy per sender; $79 billed monthly"
+   },
+   {
+    "name": "Agency",
+    "price": "$800/month",
+    "billing": "yearly",
+    "limits": "25 senders ($1,120 a month for 50 senders billed yearly): 1,000 enrichment credits, whitelabel, done-for-you onboarding, dedicated Slack channel; bring your own proxies; $999 billed monthly"
+   },
+   {
+    "name": "Unlimited",
+    "price": "$2,399/month",
+    "billing": "yearly",
+    "limits": "Unlimited senders, up to 300: 3,000 enrichment credits, multi-brand whitelabels (add-on), done-for-you migration, priority support; bring your own proxies; $2,999 billed monthly"
+   },
+   {
+    "name": "Done for you",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Book a call: ICP research, full campaign setup, multichannel outreach, dedicated GTM engineer and inbox manager, weekly and monthly reports"
+   }
+  ],
+  "priceFrom": "$64 per sender/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial of Growth with 3 LinkedIn accounts, no card; a 30-day trial of Agency or Unlimited on request",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI agents can run LinkedIn outreach end to end through Claude, ChatGPT and OpenClay; sentiment analysis and auto-tagged warm leads",
+  "mcp": "HeyReach MCP server on every plan, plus an API, CLI and webhooks",
+  "approvals": null,
+  "inbox": "Unified Inbox for every LinkedIn account, with replies on behalf of colleagues",
+  "analytics": "Real-time data, sentiment analysis and auto-tagged warm leads",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "agencies and sales teams running outreach from many LinkedIn accounts",
+  "pros": [
+   "Rotates sending across many LinkedIn accounts, and teammates, VAs and clients are free",
+   "Unified Inbox, API, webhooks and an MCP server on every plan",
+   "Growth gives each sender a dedicated residential proxy"
+  ],
+  "cons": [
+   "Agency and Unlimited require you to bring your own proxies",
+   "Email runs through integrations with Instantly, Smartlead and EmailBison, not in HeyReach itself"
+  ],
+  "quotes": {
+   "plans": "Growth | Agency | Unlimited | Done for you",
+   "billing": "Monthly | Quarterly | -10% | Yearly | -20%",
+   "priceFrom": "Growth (up to 50 senders): $79 per sender/month for 1–9 senders, or $59 per sender/month from 10 senders. | with yearly billing $64 or $48 per sender/month",
+   "agency": "Agency: 25 senders for $999/month ($900/month quarterly, $800/month yearly), or 50 senders for $1,399/month ($1,260/month quarterly, $1,120/month yearly).",
+   "unlimited": "Unlimited: $2,999/month for unlimited senders, up to 300 ($2,699/month quarterly, $2,399/month yearly).",
+   "doneForYou": "Done for you: custom pricing. Book a call to get a quote.",
+   "sender": "A sender (or a seat) is a LinkedIn account that you add to your organization. | HeyReach don’t charge you for adding team mates, VAs, clients or users.",
+   "trial": "allows you to test HeyReach for 14 days (no CC required) with 3 LinkedIn accounts",
+   "trial30": "You can request a 30 day free trial for both of the plans.",
+   "noCard": "Start for free | No card required",
+   "earlyStage": "A heavily discounted plan with everything you need to start filling your pipeline from day one. | Under $250,000 ARR",
+   "outreach": "Automate actions such as connection requests, messages, voice notes, and profile views.",
+   "rotate": "Connect unlimited LinkedIn accounts for one flat fee and automatically rotate sending between them.",
+   "safety": "The 'Growth' plan provides a dedicated residential proxy to each of the LinkedIn senders, while the 'Agency' and 'Unlimited' plans require you to bring your own proxies.",
+   "multichannel": "Native integrations with Instantly, Smartlead, and EmailBison that are simple to use.",
+   "ai": "Let your AI agents run LinkedIn outreach end-to-end, while you focus on closing. Connect HeyReach to Claude, ChatGPT, OpenClay, and more.",
+   "mcp": "MCP server | HeyReach MCP | HeyReach CLI",
+   "api": "HeyReach API and webhooks let your team automate every step of LinkedIn outreach",
+   "inbox": "Handle all LinkedIn messages in one centralized inbox, without logging in and out of accounts all the time.",
+   "analytics": "Real-time data, sentiment analysis, and auto-tagged warm leads",
+   "hubspot": "Every connection, message, and reply shows up automatically on your HubSpot contacts.",
+   "whitelabel": "With the Agency plan, you get one whitelabel branding included free of charge",
+   "notLinkedIn": "HeyReach is not associated with, or endorsed by, the LinkedIn Corporation.",
+   "bestFor": "For agencies, sales teams, and GTM experts who want to automate LinkedIn outreach, reach 1000+ leads weekly, and book more meetings.",
+   "vendorBestFor": "For Agencies | For Sales | For Growth",
+   "kind": "HeyReach - LinkedIn automation tool for agencies, sales teams, and GTM operators"
+  },
+  "name": "HeyReach",
+  "home": "https://www.heyreach.io",
+  "pricing": "https://www.heyreach.io/pricing",
+  "domain": "heyreach.io",
+  "captured": "December 2026",
+  "priceShort": "$64/mo per sender",
+  "priceLine": "Growth $64 per sender a month billed yearly ($79 monthly), $48 from 10 senders; Agency $800 a month for 25 senders and Unlimited $2,399 a month, billed yearly; Done for you by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Agencies, sales teams and GTM experts",
+  "kind": "a LinkedIn automation tool for agencies and sales teams that runs outreach from many LinkedIn sender accounts, with a unified inbox"
+ },
+ "duxsoup": {
+  "id": "duxsoup",
+  "plans": [
+   {
+    "name": "STACKED local",
+    "price": "$41.25 per seat/month",
+    "billing": "yearly",
+    "limits": "Runs on your own machine as a desktop app (Mac/Win): unlimited concurrent campaigns, AI personalization, campaign statistics and lead management, contact export, native integrations; $55 billed monthly"
+   },
+   {
+    "name": "STACKED cloud",
+    "price": "$74.17 per seat/month",
+    "billing": "yearly",
+    "limits": "Runs on their infrastructure, managed and monitored: everything in local, plus starting campaigns from anywhere and running continuously with no machine left on; $99 billed monthly"
+   }
+  ],
+  "priceFrom": "$41.25 per seat/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Free trial after downloading STACKED; length not stated",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI-powered personalization of every campaign message, and outreach controlled from your AI assistant",
+  "mcp": "AI and MCP capability, listed for individuals, teams and agencies",
+  "approvals": null,
+  "inbox": "Unified response inbox for LinkedIn, Sales Navigator and Recruiter replies",
+  "analytics": "Campaign analytics with response rates by message, step and audience",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "individuals, teams and agencies who want LinkedIn drip campaigns on their own computer or in the cloud",
+  "pros": [
+   "A desktop app on your own machine from $41.25 a seat a month billed yearly, or a cloud version",
+   "Five built-in safety controls, including daily limits, speed throttling and an auto-snooze",
+   "Works with LinkedIn, Sales Navigator and Recruiter, with native integrations to Salesforce, HubSpot, Pipedrive, OpenAI and Anthropic"
+  ],
+  "cons": [
+   "The local version needs your machine on; only the cloud version runs continuously, at $74.17 a seat a month billed yearly",
+   "No email outreach is listed; campaign actions are LinkedIn steps such as connect, message, InMail and endorse"
+  ],
+  "quotes": {
+   "plans": "STACKED local | STACKED cloud",
+   "yearly": "MONTHLY | YEARLY | SAVE 25%",
+   "priceFrom": "55.00 | 41.25 | /month per 1 seat | (Billed annually)",
+   "cloudPrice": "99.00 | 74.17 | Runs on our infrastructure, managed & monitored.",
+   "seats": "Billing model and seat count are selected at checkout",
+   "trial": "Download STACKED and start free trial",
+   "product": "STACKED, powered by Dux-Soup. One product, two ways to run it",
+   "outreach": "Up to 12 actions: Endorse, Follow, InMail, Connect, Message, Visit, Like a post | Detect responses and pause campaigns",
+   "safety": "Five built-in safety controls keep your outreach natural and your account protected. | Built-in daily limits | Smart speed throttling | Auto-snooze safeguard",
+   "desktop": "Runs on your own machine, desktop app (Mac/Win). | Client app: desktop installer (Mac & Windows)",
+   "cloud": "Runs continuously, no need to keep a machine on | cloud-based campaigns and contact management system",
+   "ai": "AI-powered personalized messaging. Control outreach from your favorite AI assistant.",
+   "mcp": "AI and MCP capability",
+   "inbox": "See replies from LinkedIn, Sales Navigator and Recruiter in one place.",
+   "analytics": "Track performance with campaign analytics that show response rates by message, step and audience",
+   "integrations": "Connect with Slack, Salesforce, Pipedrive, Hubspot, SharpSpring, Freshsales, OpenAI, Anthropic, MS Teams and HighLevel",
+   "teams": "Add and remove seats from your Dash, with per-day billing | Discounts for 10+ seats",
+   "agencies": "Add and remove accounts with per-day billing | Unlimited free agents | Discounted rates",
+   "bestFor": "For individuals, teams and agencies.",
+   "vendorBestFor": "For Individuals | For Agencies | For Teams",
+   "kind": "LinkedIn outreach that scales safely and gets real results | STACKED, your complete toolkit for"
+  },
+  "name": "Dux-Soup",
+  "home": "https://www.dux-soup.com",
+  "pricing": "https://www.dux-soup.com/pricing",
+  "domain": "dux-soup.com",
+  "captured": "December 2026",
+  "priceShort": "$41.25/mo per seat",
+  "priceLine": "STACKED local $41.25 and STACKED cloud $74.17 per seat a month billed yearly, or $55 and $99 billed monthly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "Individuals, teams and agencies",
+  "kind": "a LinkedIn outreach tool (STACKED, powered by Dux-Soup) that runs drip campaigns from a desktop app on your own machine or in the cloud"
+ },
+ "linkedhelper": {
+  "id": "linkedhelper",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$15 per license/month",
+    "billing": "monthly",
+    "limits": "1 license = 1 LinkedIn account; unlimited campaigns, CSV export (except messaging history), LH CRM, 20 advanced actions a day, webhooks for 20 profiles a day, 620 data credits and 250 AI credits a month; from $8.25 a month on a 12-month term"
+   },
+   {
+    "name": "Pro",
+    "price": "$45 per license/month",
+    "billing": "monthly",
+    "limits": "All Standard features plus unlimited daily actions, advanced data export, unlimited webhooks, unlimited messages with images, 3,100 data credits and 500 AI credits a month"
+   },
+   {
+    "name": "Cloud data storage",
+    "price": "From $16.50 per license/month",
+    "billing": "unclear",
+    "limits": "Same software and features; workspace data is stored on Linked Helper servers with automatic backups and sharing between accounts, while the automation still runs on your computer or VPS"
+   }
+  ],
+  "priceFrom": "$8.25 per license/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial with full Pro access, no card; campaigns pause at the end and nothing renews",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "Built-in AI writes invites and follow-ups from each profile, filters leads against your ICP, comments on posts and suggests replies; AI credits included",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Built-in inbox for LinkedIn chats without switching to LinkedIn",
+  "analytics": "Dashboard with key performance metrics and detailed campaign analytics",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "sales teams, recruiters and agencies who want desktop LinkedIn automation at a low price per account",
+  "pros": [
+   "From $15 a month per LinkedIn account, down to $8.25 on a 12-month term, with volume discounts up to 50%",
+   "Runs as a desktop app, not a Chrome extension, with per-account proxies, smart daily limits and randomized delays",
+   "30+ LinkedIn actions, AI messages and ICP filtering, data enrichment and CRM sync in one tool"
+  ],
+  "cons": [
+   "Your computer or a VPS has to stay on and run the app, even with Cloud data storage",
+   "Standard caps advanced actions, group and event messages and webhooks at 20 a day"
+  ],
+  "quotes": {
+   "plans": "Standard | Pro",
+   "storage": "Local-based storage version | Cloud-based storage version",
+   "priceFrom": "Base price per license | $15 / month",
+   "standard": "Standard | 15 | / month | Limited advanced actions (20/day) | 620 Data credits/month (Can be purchased separately if needed)",
+   "pro": "Pro | 45 | / month | Unlimited daily actions | 3100 Data credits/month (Can be purchased separately if needed)",
+   "terms": "1 month | 3 months | -11% | 6 months | -33% | 12 months | -45%",
+   "termNote": "Your additional discount depends on how long a subscription term you pay for upfront.",
+   "fromPrice": "from $8.25 / month | from $16.50 / month",
+   "volume": "1-9 licenses | No discount | 1,000+ licenses | -50%",
+   "stack": "The two discounts multiply, they are not added up. | $6.60 per license per month instead of $15 — 56% off in total.",
+   "license": "1 license = 1 LinkedIn account",
+   "trial": "14 days of Full Pro Access | When the trial ends, campaigns pause: nothing is charged and nothing renews on its own.",
+   "trialHome": "14-day free trial. No card required.",
+   "outreach": "It automates invites, follow-ups, profile visits and data export, and its built-in AI qualifies leads and personalizes messages.",
+   "desktop": "Linked Helper is LinkedIn automation software that runs as a desktop app. | Desktop app, not a Chrome extension",
+   "safety": "No code injected into the LinkedIn page — safer by design. | Smart daily limits on a rolling 24-hour window | Separate browser instances with randomized fingerprints help isolate accounts, but cannot eliminate the risk of LinkedIn restrictions.",
+   "machineOn": "Linked Helper is desktop software on both versions | Computer has to be on and running the app",
+   "vps": "Runs 24/7 on a VPS you control",
+   "ai": "Built-in AI tools qualify leads, personalize messages, and comment with context — right inside your campaigns. AI credits included.",
+   "aiCredits": "250 – 1,500 by term | 500 – 3,000 by term",
+   "inbox": "Built-in inbox for managing chats without switching to LinkedIn",
+   "analytics": "Dashboard with key performance metrics | Detailed campaign analytics",
+   "enrich": "Turn a LinkedIn profile URL into a complete lead record — verified emails, phone numbers, and 50+ data points",
+   "integrations": "Native integrations: HubSpot, Salesforce, Pipedrive, Zoho CRM, Zoho Recruit, ActiveCampaign, Close, Capsule, Streak, HighLevel, Instantly, Google Sheets",
+   "standardLimits": "Message to LinkedIn group members | 20 messages / day | Unlimited*",
+   "mcpFaq": "Does Linked Helper support MCP (Model Context Protocol)?",
+   "support": "Our support team answers around the clock in English, French, German, Spanish and Portuguese.",
+   "bestFor": "Linked Helper is LinkedIn automation and lead generation software for sales teams, recruiters, lead generation agencies and founders and startups.",
+   "vendorBestFor": "Agencies run client accounts in separate Workspaces with white label and no fee for managers.",
+   "kind": "Linked Helper is LinkedIn automation software that runs as a desktop app."
+  },
+  "name": "Linked Helper",
+  "home": "https://www.linkedhelper.com",
+  "pricing": "https://www.linkedhelper.com/pricing",
+  "domain": "linkedhelper.com",
+  "captured": "December 2026",
+  "priceShort": "$8.25/mo per license",
+  "priceLine": "Standard $15 and Pro $45 a month per LinkedIn account; Standard from $8.25 a month on a 12-month term paid upfront (-45%); Cloud data storage from $16.50 a month",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Sales teams, recruiters, lead generation agencies, founders and startups",
+  "kind": "LinkedIn automation software that runs as a desktop app and automates invites, follow-ups, profile visits and data export, with built-in AI"
+ },
+ "skylead": {
+  "id": "skylead",
+  "plans": [
+   {
+    "name": "All-in-one",
+    "price": "$100 per seat/month",
+    "billing": "monthly",
+    "limits": "One seat: LinkedIn automation, unlimited email accounts and email automation, 100,000 emails a month, infinite email warm-up, email finder and verifier, B2B database, smart sequences, image and GIF personalization, API; AI data enrichment and AI SDR are add-ons"
+   },
+   {
+    "name": "Agency",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Let's talk: agency dashboard, unibox for all client conversations, trainable AI SDR, client roles, white-label option; only a first-year promotion was shown, regular price not shown"
+   },
+   {
+    "name": "Annual",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Let's talk: everything in All-in-one, pay 10 months and get 2 months free, white-label option"
+   }
+  ],
+  "priceFrom": "$100 per seat/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "7-day free trial",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI data enrichment and an AI SDR that replies to leads and follows up, both add-ons",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Smart Inbox, listed in the feature table",
+  "analytics": null,
+  "reports": "Reporting and A/B testing, listed in the feature table",
+  "mobileApp": null,
+  "bestFor": "agencies and sales teams that want LinkedIn and cold email for one seat price",
+  "pros": [
+   "LinkedIn automation and unlimited email accounts in one seat, with 100,000 emails a month",
+   "Smart sequences switch between LinkedIn and email based on what each lead does",
+   "Cloud-based, with unlimited email warm-up and an email finder and verifier included"
+  ],
+  "cons": [
+   "One self-serve plan at $100 a seat a month; the Annual and regular Agency prices are not shown",
+   "AI data enrichment and the AI SDR are paid add-ons with prices not shown"
+  ],
+  "quotes": {
+   "plans": "All-in-one | Agency | Annual",
+   "priceFrom": "$100 | seat/month | One seat",
+   "annual": "Pay 10 months & get 2 months free",
+   "agency": "First-year promotion | for 25 seats/month | for unlimited seats/month",
+   "trial": "Start your 7-day free trial",
+   "outreach": "Send connection requests, LinkedIn messages and InMails. Include the View & Follow steps in the sequence to re-engage your leads.",
+   "email": "Connect unlimited email accounts and send 100 000+ emails per month, without damaging your domain.",
+   "cloud": "Cloud-based",
+   "sequences": "Build personalized, multichannel engagement flows using if/else conditions, and let Smart sequences make decisions based on your lead’s actions.",
+   "warmup": "Let Mailivery warm up an unlimited number of emails",
+   "ai": "AI data enrichment add-on | AI SDR add-on | AI SDR saves up to 27 hours per week with personalized outreach, automated replies, and smarter follow-up.",
+   "inbox": "Smart Inbox",
+   "reports": "Reporting | A/B testing",
+   "integrations": "Real-time sync with HubSpot, Pipedrive & Salesforce",
+   "teamMembers": "Unlimited team members",
+   "whitelabel": "White-label solution option",
+   "notLinkedIn": "Skylead is not affiliated or connected with LinkedIn in any way.",
+   "bestFor": "Skylead is your agency-ready LinkedIn automation tool & cold email software built to scale.",
+   "vendorBestFor": "Sales | Marketing | Recruiting | Agency",
+   "kind": "Your ultimate one-stop-shop LinkedIn automation tool and cold email software."
+  },
+  "name": "Skylead",
+  "home": "https://skylead.io",
+  "pricing": "https://skylead.io/pricing/",
+  "domain": "skylead.io",
+  "captured": "December 2026",
+  "priceShort": "$100/mo per seat",
+  "priceLine": "All-in-one $100 a seat a month; Annual (pay 10 months, get 2 free) and Agency by talking to sales",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Sales, marketing, recruiting and agencies",
+  "kind": "a LinkedIn automation tool and cold email software that runs both channels in smart sequences, built for agencies"
+ },
+ "meetalfred": {
+  "id": "meetalfred",
+  "plans": [
+   {
+    "name": "LinkedIn Only",
+    "price": "$39 per seat/month",
+    "billing": "yearly",
+    "limits": "1 seat and up to 3 active campaigns: AI Lead Finder (1,000 results), autopilot LinkedIn outreach, unlimited action sequences, smart LinkedIn inbox, CRM; $468 a year; $59 billed monthly"
+   },
+   {
+    "name": "Multi-Channel",
+    "price": "$49 per seat/month",
+    "billing": "yearly",
+    "limits": "Email and X automation, multi-channel sequences, unlimited campaigns, groups, events and post campaigns, social media post scheduling, CRM integrations, Zapier and webhooks; $588 a year; $69 billed monthly"
+   },
+   {
+    "name": "Agency",
+    "price": "$59 per seat/month",
+    "billing": "yearly",
+    "limits": "3-seat minimum ($177 a month, $2,124 a year): white label, team workspaces, collaborative inbox, team analytics, native Salesforce and HubSpot, dedicated account manager; $79 billed monthly"
+   },
+   {
+    "name": "Unlimited",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Unlimited seats with volume pricing, white-glove onboarding, dedicated success manager, 24/7 priority support, premium SLA, white label"
+   }
+  ],
+  "priceFrom": "$39 per seat/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Free trial with no credit card; the pricing FAQ says 7 days, the homepage says 30 days",
+  "networks": [
+   "linkedin",
+   "x"
+  ],
+  "ai": "AI Lead Search turns a plain description into lead filters, and AI personalization tailors each message",
+  "mcp": "Meet Alfred MCP lets ChatGPT, Claude, Gemini and other assistants find leads, build campaigns and draft replies; launching or sending asks you first",
+  "approvals": null,
+  "inbox": "Smart LinkedIn Inbox on every plan, plus an InMail and Sales Navigator inbox",
+  "analytics": "Performance dashboard, campaign analytics and reply and activity tracking on every plan",
+  "reports": "Exportable reports on Agency and Unlimited",
+  "mobileApp": null,
+  "bestFor": "individuals, teams and agencies running LinkedIn, email and X outreach per seat",
+  "pros": [
+   "LinkedIn automation from $39 a seat a month billed yearly, with email and X from $49",
+   "Runs from the cloud with no browser extension, human-like delays and daily limits set by account type",
+   "An MCP connection lets Claude or ChatGPT find leads and draft campaigns, which you approve before anything sends"
+  ],
+  "cons": [
+   "LinkedIn Only allows 1 seat and up to 3 active campaigns, with no email automation",
+   "The trial length differs (7 days in the pricing FAQ, 30 on the homepage), and payments are non-refundable after upgrading"
+  ],
+  "quotes": {
+   "plans": "LinkedIn Only | Multi-Channel | Agency | Unlimited",
+   "billing": "Monthly | Quarterly | Annual",
+   "priceFrom": "Plans start at $39 per seat per month, billed annually, saving up to 34% versus monthly.",
+   "faqPrice": "Meet Alfred starts at $39 per seat per month, billed annually, or $59 per seat per month, billed monthly.",
+   "yearlyTotals": "$468 per year | $588 per year | $2,124 per year",
+   "table": "$59/seat/mo | $49/seat/mo | $39/seat/mo | $69/seat/mo | $79/seat/mo | (3-seat minimum)",
+   "agency": "For example, an Agency team of 3 on annual billing pays $177 a month ($2,124 a year).",
+   "unlimited": "Unlimited is quote-based. Contact sales for pricing.",
+   "perSeat": "Each seat covers one user and one connected LinkedIn account, and seats can’t be shared.",
+   "trial": "Every new account starts with a 7-day free trial, and you don’t need a credit card.",
+   "trialHome": "Start your 30 Day Free Trial | No credit card required. Pause or cancel anytime.",
+   "refund": "Payments are non-refundable after upgrading, so we recommend starting with the free trial.",
+   "linkedinOnly": "LinkedIn Only covers LinkedIn outreach for 1 seat and up to 3 active campaigns.",
+   "outreach": "It automates essential tasks like connection requests, personalized LinkedIn messages, and campaign management",
+   "email": "Email automation and multi-channel sequences are available on Multi-Channel, Agency, and Unlimited.",
+   "safety": "Campaigns run from the cloud, not a browser extension. | No automation tool can remove platform risk entirely; Meet Alfred reduces it by design.",
+   "cloud": "Outreach runs from cloud infrastructure — no browser extension, nothing installed on your machine. | Cloud-based solution ideal for automated outreach on LinkedIn.",
+   "inMail": "LinkedIn Only and Multi-Channel: up to 30 InMails per day",
+   "ai": "AI Lead Search | Describe who you want to reach and Lead Finder turns it into filters for job title, industry, location and keywords",
+   "mcp": "Automate LinkedIn outreach using your favorite AI Assistant | Launching or sending always asks you first, within your working hours and daily limits.",
+   "inbox": "Smart LinkedIn Inbox | InMail & Sales Navigator Inbox",
+   "analytics": "Performance Dashboard | Campaign Analytics | Reply & Activity Tracking",
+   "reports": "Exportable Reports",
+   "x": "Bringing together LinkedIn, Email and X (formerly Twitter) to increase your chances of getting a reply by up to 10x.",
+   "posting": "Social Media Post Scheduling",
+   "support": "Meet Alfred provides 24/7 customer support, with an average response time of under 3 minutes.",
+   "pause": "Pause: pause once for 30, 60, 90, or 120 days.",
+   "bestFor": "Meet Alfred pricing for individuals, teams, and agencies",
+   "vendorBestFor": "Whether you’re a solo founder, a sales team of 20, or an agency managing 50+ client accounts, Meet Alfred scales with you.",
+   "kind": "MULTI-CHANNEL OUTREACH PLATFORM | Meet Alfred is a leading LinkedIn automation tool designed to simplify outreach, lead generation, and follow-up messaging."
+  },
+  "name": "MeetAlfred",
+  "home": "https://meetalfred.com",
+  "pricing": "https://meetalfred.com/pricing",
+  "domain": "meetalfred.com",
+  "captured": "December 2026",
+  "priceShort": "$39/mo per seat",
+  "priceLine": "LinkedIn Only $39, Multi-Channel $49 and Agency $59 per seat a month billed yearly, or $59, $69 and $79 billed monthly; Agency needs 3 seats; Unlimited by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "Solo founders, sales teams and agencies",
+  "kind": "a cloud-based LinkedIn automation tool that runs LinkedIn, email and X outreach in multi-channel sequences"
+ },
+ "salesrobot": {
+  "id": "salesrobot",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$39 per LinkedIn account/month",
+    "billing": "yearly",
+    "limits": "1 active campaign, limited daily quotas (20 connection requests and 20 messages a day), dashboard and reports, LinkedIn + email sequences"
+   },
+   {
+    "name": "Advanced",
+    "price": "$59 per LinkedIn account/month",
+    "billing": "yearly",
+    "limits": "Unlimited active campaigns, full daily quotas (75 connection requests and 75 messages a day), A/B testing, personal inbox, webhook and Zapier integration, CSV export"
+   },
+   {
+    "name": "Professional",
+    "price": "$79 per LinkedIn account/month",
+    "billing": "yearly",
+    "limits": "Everything in Advanced plus team management and activity control"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Contact us: premium onboarding, dedicated technical support, customer success manager"
+   }
+  ],
+  "priceFrom": "$39 per LinkedIn account/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card; can be extended on request",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "An AI appointment setter (add-on) replies to leads and books meetings; AI-personalized voice notes and videos, AI variables, reply suggestions and lead scoring",
+  "mcp": "MCP, API and CLI: use SalesRobot through AI assistants like Claude",
+  "approvals": null,
+  "inbox": "Unified inbox for LinkedIn and email replies",
+  "analytics": "Daily, weekly and monthly stats per campaign, real-time campaign reports and account-level analytics",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "agencies and B2B sales teams running LinkedIn and cold email outreach on a budget",
+  "pros": [
+   "LinkedIn and cold email sequences from $39 per LinkedIn account a month billed yearly",
+   "AI-personalized voice notes and video messages on LinkedIn, plus an AI appointment setter add-on",
+   "Cloud-based with dedicated local IP rotation and human-like behavior, plus MCP, API and CLI"
+  ],
+  "cons": [
+   "Basic has 1 active campaign and 20 connection requests a day",
+   "The vendor's own disclaimer says using it may not comply with LinkedIn's User Agreement"
+  ],
+  "quotes": {
+   "plans": "Basic | Advanced | Professional | Enterprise",
+   "billing": "Annually | up to 35% off | Monthly",
+   "priceFrom": "$39 | /LinkedIn acc/mo billed annually | 1 LinkedIn Account",
+   "advanced": "$59 | Unlimited active campaigns | Full daily quotas",
+   "professional": "$79 | Team management | Activity control",
+   "enterprise": "Customize the right plan for you | Premium onboarding",
+   "quotas": "Connection requests per day | We fully comply with LinkedIn limits and you can send up to 75 connection requests a day.",
+   "credits": "1 email address found = 3 credits | 225 free credits for every customer (75 emails found)",
+   "creditsAddon": "3000 | $43 | per user/month | billed annually | 20% off on Annually",
+   "emailAutomation": "Email Automation | $15 | per email account/month",
+   "blackFriday": "Black Friday Sale: 30% Off On All Plans Is Live! | Copy the code and apply it at checkout.",
+   "trial": "Free Trial (14 days) | No credit card required",
+   "trialExtend": "Contact us & we may extend your trial as per our discretion.",
+   "outreach": "Message 100s of people | on LinkedIn and cold email.",
+   "email": "Two-in-one LinkedIn and cold email automation tool | Unlimited Cold Email Automation",
+   "safety": "SalesRobot uses LinkedIn mobile app APIs on the backend which reduces LinkedIn Account ban risk to 0.00001 % (we did the math) | Using SalesRobot may not comply with LinkedIn's User Agreement and you understand that you are using SalesRobot at your own discretion and risk.",
+   "cloud": "Cloud-based performance (no browser needed) | Dedicated, local IP rotation",
+   "ai": "AI Appointment setter (add-on) | SalesRobot allows you to send AI personalized voice notes and video messages on LinkedIn.",
+   "mcp": "MCP, API & CLI integrations | Connect AI assistants: Use SalesRobot through AI assistants like Claude.",
+   "inbox": "Unified inbox (LinkedIn + Email)",
+   "analytics": "Daily, weekly, monthly stats per campaign | Real-time campaign performance reports | Account-level analytics",
+   "freeLinkedIn": "No. SalesRobot works smoothly with a free LinkedIn account.",
+   "bestFor": "Has all the capabilities and is used by serious agencies and B2B sales teams",
+   "vendorBestFor": "Trusted by 4100+ innovative B2B sales teams and lead gen agencies",
+   "kind": "Two-in-one LinkedIn and cold email automation tool"
+  },
+  "name": "SalesRobot",
+  "home": "https://www.salesrobot.co",
+  "pricing": "https://www.salesrobot.co/pricing",
+  "domain": "salesrobot.co",
+  "captured": "December 2026",
+  "priceShort": "$39/mo per account",
+  "priceLine": "Basic $39, Advanced $59 and Professional $79 per LinkedIn account a month billed yearly; monthly prices not captured; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "B2B sales teams and lead gen agencies",
+  "kind": "a two-in-one LinkedIn and cold email automation tool that runs outreach sequences from the cloud, with AI voice notes and an AI appointment setter"
+ },
+ "kaspr": {
+  "id": "kaspr",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "15 B2B email credits, 5 phone credits and 5 direct email credits a month, 100 exports; Chrome extension, lead management, enrichment automations, integrations, CSV enrichment"
+   },
+   {
+    "name": "Starter",
+    "price": "EUR 59 per user/month",
+    "billing": "monthly",
+    "limits": "Unlimited B2B email credits, 100 phone credits and 5 direct email credits a month, Kaspr on Sales Navigator, shared credits, up to 12,000 exports a year, limited API access, team usage reports"
+   },
+   {
+    "name": "Business",
+    "price": "EUR 99 per user/month",
+    "billing": "monthly",
+    "limits": "Unlimited B2B email credits, 200 phone credits and 200 direct email credits a month, Kaspr on LinkedIn Recruiter Lite, up to 30,000 exports a year, API access, custom member permissions"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Talk to sales: unlimited credits, intent data, advanced Salesforce enrichment, enterprise-level compliance, SSO"
+   }
+  ],
+  "priceFrom": "EUR 59 per user/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free plan, no credit card: 15 B2B email credits, 5 phone credits and 5 direct email credits a month, with the Chrome extension",
+  "trial": null,
+  "networks": [
+   "linkedin"
+  ],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": "Team usage reports from Starter",
+  "mobileApp": null,
+  "bestFor": "sales teams and recruiters who need phone numbers and emails for LinkedIn prospects",
+  "pros": [
+   "A free plan with no card: 15 B2B email, 5 phone and 5 direct email credits a month",
+   "A Chrome extension shows contact data on a prospect's LinkedIn profile, and on Sales Navigator from Starter",
+   "Unlimited B2B email credits from Starter, with API access and integrations"
+  ],
+  "cons": [
+   "No LinkedIn invitations, messages or sequences are listed; it finds contact data for outreach you run elsewhere",
+   "Phone credits stop at 100 a month on Starter and 200 on Business"
+  ],
+  "quotes": {
+   "plans": "Free | Starter | Business | Enterprise",
+   "free": "€0 | / month | per user | 15 B2B email credits | 5 Phone credits | 5 Direct email credits",
+   "freeHome": "Kaspr is free to get started (no credit card required).",
+   "priceFrom": "€59 | Unlimited B2B email credits | 100 Phone credits",
+   "business": "€99 | 200 Phone credits | 200 Direct email credits",
+   "enterprise": "Get a tailored solution with unlimited credits.",
+   "renew": "Our subscriptions automatically renew monthly, but you can change or update your subscription at any time.",
+   "exports": "Up to 12,000 exports per year | Up to 30,000 exports per year",
+   "extension": "LinkedIn Chrome Extension | Easy to use Chrome Extension to get contact data directly on your prospects profile",
+   "salesNav": "Kaspr on Sales Navigator | Kaspr on LinkedIn Recruiter Lite",
+   "data": "500m+ verified and compliant phone numbers and email addresses",
+   "reports": "Team Usage Reports",
+   "api": "Limited API access | API access",
+   "gdpr": "GDPR aligned",
+   "bestFor": "Instant access to accurate European contact data",
+   "vendorBestFor": "Kaspr For Sales | Kaspr For Recruitment | Kaspr For Founders",
+   "kind": "Instant access to accurate European contact data | Get access to accurate data in one click with the Kaspr Chrome Extension."
+  },
+  "name": "Kaspr",
+  "home": "https://www.kaspr.io",
+  "pricing": "https://www.kaspr.io/pricing",
+  "domain": "kaspr.io",
+  "captured": "December 2026",
+  "priceShort": "EUR 59/mo per user",
+  "priceLine": "Free plan; Starter EUR 59 and Business EUR 99 per user a month, renewed monthly; Enterprise by quote",
+  "freeShort": "15 emails, 5 phones",
+  "freeLine": "No card: 15 B2B email credits, 5 phone credits and 5 direct email credits a month, with the Chrome extension",
+  "trialShort": null,
+  "vendorBestFor": "Sales teams, recruiters and founders",
+  "kind": "a European B2B contact data tool whose LinkedIn Chrome extension finds phone numbers and email addresses on prospects' profiles"
  }
 }

@@ -799,5 +799,137 @@
     "start": "Price not shown",
     "free": true,
     "note": "Captured from the Google Play listing (US, English) on December 1, 2026; both files hold the same page (only the order of the featured stories and the footer locale differ). Play shows Install, \"Contains ads\" and \"In-app purchases\" but no prices. The listing names Premium Benefits (Getty-powered stock, auto captions, cloud projects, exclusive effects, ad-free), so the free version has ads and no auto captions. No trial shown."
+  },
+  "waalaxy": {
+    "lines": [
+      "Pro: $16/user/month billed annually (300 invites a month)",
+      "Advanced: $32/user/month billed annually (800 invites a month, API and MCP server)",
+      "Business: $55/user/month billed annually (800 invites a month, cold email, 500 email finder credits a month)",
+      "Enterprise: for teams of 5+ users, price not shown",
+      "Waalaxy AI: $100/month per LinkedIn account on the quarterly plan (regular price)",
+      "LinkedIn Inbox add-on: EUR 20/month (500 free conversations, no time limit)"
+    ],
+    "start": "$16/user/month (annual)",
+    "free": false,
+    "note": "Captured on the Waalaxy Classic pricing page with Yearly (-20%) selected; monthly prices were not captured. Monthly, quarterly and annual billing exist, and the FAQ says annual plans save up to 50% with one upfront payment. The homepage is about Waalaxy AI, a separate AI agent plan, and showed a Cyber Week deal (40% off for life, until Friday, December 4); the deal price is left out and only the regular price, $100 a month per LinkedIn account on the quarterly plan, is used. Every plan has a 14-day free trial; no free plan is shown. The LinkedIn Inbox add-on is priced in euros."
+  },
+  "expandi": {
+    "lines": [
+      "Solo: $79/account/month billed annually or $99/account/month billed monthly (1 LinkedIn account)",
+      "Studio: $69/account/month billed annually or $89/account/month billed monthly (2 to 10 accounts)",
+      "10+ accounts: Custom pricing, talk to sales",
+      "Agency plans (Launch: 11 to 24 accounts, Growth: 25 to 50): prices not captured"
+    ],
+    "start": "$79/account/month (annual)",
+    "free": false,
+    "note": "Captured with the For teams tab and Annually (save 20%) selected; each card shows the monthly price beside the annual one, and the FAQ confirms Solo is $99 a month or $79 billed annually. A Black Friday offer (up to 77% off per seat, locked for 12 months, for new subscriptions started before December 4) covered the page; those rates are left out and only the regular prices are used. The For agencies tab (Launch and Growth) was not captured. 7-day free trial with all features; it turns into a paid subscription unless cancelled. Every plan includes a free 48-hour migration."
+  },
+  "dripify": {
+    "lines": [
+      "Pro: $59/user/month billed annually or $79/user/month billed monthly (100 email finder credits a month)",
+      "Advanced: $79/user/month billed annually or $99/user/month billed monthly",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$59/user/month (annual)",
+    "free": false,
+    "note": "Captured with Annually (up to 35% off) selected; the FAQ gives the monthly prices ($79 Pro, $99 Advanced). 7-day free trial, no credit card. No free plan is shown, though the buttons read Start for free. No sale was showing."
+  },
+  "lemlist": {
+    "lines": [
+      "Email: $55/month billed annually or $69/month billed monthly (unlimited users, 50,000 emails a month; no LinkedIn)",
+      "Multichannel: $87/user/month billed annually or $109/user/month billed monthly (LinkedIn, email, SMS, calls)",
+      "Enterprise: Custom pricing, talk to sales",
+      "Lead data enrichment add-on: $16/month billed annually or $20 monthly (2k credits a month)",
+      "Buying intent signals add-on: $21/month billed annually or $29 monthly (100 signals a month)"
+    ],
+    "start": "$55/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly (save 20%) selected; each card shows the monthly price struck through beside the yearly one ($69/$55, $109/$87). The Email plan is shown at 50,000 emails a month with unlimited users and has no LinkedIn steps; LinkedIn automation starts on Multichannel, priced per user. WhatsApp automation and the power and parallel dialers are add-ons with prices not shown. 14-day free trial with Multichannel features except in-app calls, plus 200 free credits. No sale was showing."
+  },
+  "lgm": {
+    "lines": [
+      "Basic: $58/identity/month billed annually or $69/identity/month billed monthly (up to 3 identities, 1,250 credits a month)",
+      "Pro: $115/identity/month billed annually or $138/identity/month billed monthly (2,000 credits a month, MCP server, API)",
+      "Ultimate: $173/identity/month billed annually or $207/identity/month billed monthly (5,000 credits a month, HubSpot and Pipedrive sync)"
+    ],
+    "start": "$58/identity/month (annual)",
+    "free": false,
+    "note": "Captured with Annual (2 months free) and US Dollars selected; each card shows the monthly price beside the yearly one. Priced per LinkedIn identity (sender); teammates join free (25 on Pro, unlimited on Ultimate). Discounts grow with identities and billing period (up to -30% for 6+ identities on annual billing), and from 3 identities Pro and Ultimate add a dedicated Outreach Advisor. Extra credits cost $0.0115 each, one-off. 14-day free trial, no credit card. No sale was showing."
+  },
+  "heyreach": {
+    "lines": [
+      "Growth: $64/sender/month billed annually ($48 from 10 senders), or $79/sender/month billed monthly ($59 from 10 senders); up to 50 senders",
+      "Agency: $800/month billed annually or $999/month billed monthly (25 senders); 50 senders $1,120/month annually or $1,399/month monthly",
+      "Unlimited: $2,399/month billed annually or $2,999/month billed monthly (unlimited senders, up to 300)",
+      "Done for you: Custom pricing, book a call"
+    ],
+    "start": "$64/sender/month (annual)",
+    "free": false,
+    "note": "Captured with Monthly selected, so the cards show $79, $999 and $2,999; the yearly prices come from the pricing FAQ, which lists every plan by billing period (quarterly saves 10%, yearly 20%). Growth is priced per LinkedIn sender, with a dedicated residential proxy each; Agency and Unlimited are bundles that need your own proxies. Teammates, VAs and clients are free. 14-day free trial of Growth with 3 LinkedIn accounts, no card; a 30-day trial of Agency or Unlimited on request. A discounted Early stage program (under $250,000 ARR, fewer than 5 people) is by application, price not shown. No sale was showing."
+  },
+  "duxsoup": {
+    "lines": [
+      "STACKED local: $41.25/seat/month billed annually or $55/seat/month billed monthly (desktop app on your own machine)",
+      "STACKED cloud: $74.17/seat/month billed annually or $99/seat/month billed monthly (runs on their servers)"
+    ],
+    "start": "$41.25/seat/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly (save 25%) selected; the text shows both the monthly ($55, $99) and the yearly price per seat. Dux-Soup is now sold as STACKED, powered by Dux-Soup, in two versions: local (a Mac or Windows desktop app that needs your machine on) and cloud (runs continuously on their infrastructure). Seat count and billing are chosen at checkout; teams and agencies get per-day billing, and discounts for 10+ seats are mentioned without prices. A free trial starts after downloading STACKED; its length is not stated. No sale was showing."
+  },
+  "linkedhelper": {
+    "lines": [
+      "Standard: $15/license/month on a 1-month term; from $8.25/license/month on a 12-month term (local storage)",
+      "Pro: $45/license/month on a 1-month term (unlimited daily actions)",
+      "Cloud data storage: from $16.50/license/month",
+      "Term discounts: 3 months -11%, 6 months -33%, 12 months -45%; volume discounts from -10% (10 licenses) to -50% (1,000+)"
+    ],
+    "start": "$8.25/license/month (annual)",
+    "free": false,
+    "note": "One license covers one LinkedIn account. The base prices are $15 (Standard) and $45 (Pro) a month; paying 3, 6 or 12 months upfront takes 11%, 33% or 45% off, and volume discounts multiply on top. The cheapest price shown, Local from $8.25 a month, matches Standard on a 12-month term ($15 less 45%). The calculator was captured on 1 Standard license for 3 months ($13.33 a month, $40 total). The Cloud version (from $16.50 a month) stores workspace data on Linked Helper servers, but the automation still runs on your own computer or VPS. 14-day free trial with full Pro access, no card; nothing renews. No sale was showing."
+  },
+  "skylead": {
+    "lines": [
+      "All-in-one: $100/seat/month (LinkedIn and email automation, 100,000 emails a month)",
+      "Annual: talk to sales (pay 10 months, get 2 months free)",
+      "Agency: regular price not shown, let's talk"
+    ],
+    "start": "$100/seat/month",
+    "free": false,
+    "note": "One self-serve plan, All-in-one, at $100 a seat a month; there is no monthly/yearly toggle, and the Annual plan (pay 10 months, get 2 free) is by talking to sales with no price. The Agency card shows only a first-year promotion for 25 or unlimited seats; promotional prices are left out and the regular agency price is not shown. AI data enrichment and AI SDR are add-ons with prices not shown. 7-day free trial; buttons read Start for free, but no free plan is shown."
+  },
+  "meetalfred": {
+    "lines": [
+      "LinkedIn Only: $39/seat/month billed annually ($468/year) or $59/seat/month billed monthly",
+      "Multi-Channel: $49/seat/month billed annually ($588/year) or $69/seat/month billed monthly",
+      "Agency: $59/seat/month billed annually or $79/seat/month billed monthly; 3-seat minimum ($177/month, $2,124/year)",
+      "Unlimited: Custom pricing, contact sales"
+    ],
+    "start": "$39/seat/month (annual)",
+    "free": false,
+    "note": "Captured with Annual selected; each card shows the monthly price struck through beside the annual one, and the FAQ table lists monthly, quarterly and annual prices for every plan (quarterly: $49, $59 and $69). Priced per seat: one user and one LinkedIn account. The free trial needs no card, but its length differs: the pricing FAQ says 7 days and the homepage says 30 days. Payments are non-refundable after upgrading. No sale was showing."
+  },
+  "salesrobot": {
+    "lines": [
+      "Basic: $39/LinkedIn account/month billed annually (1 active campaign, limited daily quotas)",
+      "Advanced: $59/LinkedIn account/month billed annually (unlimited campaigns, full daily quotas)",
+      "Professional: $79/LinkedIn account/month billed annually (adds team management)",
+      "Enterprise: Custom pricing, contact us",
+      "Email finder credits add-on: 3,000 credits for $43/user/month billed annually",
+      "Email Automation: $15/email account/month"
+    ],
+    "start": "$39/LinkedIn account/month (annual)",
+    "free": false,
+    "note": "Captured with the LinkedIn + Email tab and Annually (up to 35% off) selected; monthly prices were not captured. The homepage ran a Black Friday sale (30% off all plans with a code at checkout); the code is left out, and the listed prices are the regular annual ones before any code. Every customer gets 225 free email finder credits (75 emails). 14-day free trial, no credit card, extendable on request. The homepage lists the AI appointment setter as an add-on; its price is not shown."
+  },
+  "kaspr": {
+    "lines": [
+      "Free: EUR 0/month per user (15 B2B email, 5 phone and 5 direct email credits a month)",
+      "Starter: EUR 59/user/month (unlimited B2B email credits, 100 phone credits a month)",
+      "Business: EUR 99/user/month (unlimited B2B email credits, 200 phone and 200 direct email credits a month)",
+      "Enterprise: Custom pricing, talk to sales"
+    ],
+    "start": "EUR 59/user/month",
+    "free": true,
+    "note": "Captured with Euro selected; prices are in euros and the FAQ says subscriptions renew monthly; no yearly price is shown. The comparison table gives Starter and Business phone and direct email credits per year (1,200 and 60 on Starter, 2,400 each on Business). Kaspr finds contact data: the pages list a LinkedIn Chrome extension, lead management, enrichment automations and integrations, but no LinkedIn invitations, messages or sequences. No sale was showing."
   }
 }
