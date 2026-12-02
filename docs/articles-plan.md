@@ -156,16 +156,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 81 | 11 Best LinkedIn Tools for Recruitment Marketing | `linkedin-tools-recruitment-marketing` | list | todo | `best-crm-for-recruitment-on-linkedin` |
-| 82 | The 12 Best Social Media Tools for Recruitment Agencies in 2027 | `social-media-tools-recruitment-agencies` | list | todo | `best-crm-for-recruitment` |
-| 83 | 11 Best Social Media Tools for Local Service Businesses | `social-media-tools-local-service-businesses` | list | todo | `best-crm-for-service-industry` |
-| 84 | 12 Best Social CRMs for Tracking Followers and Leads | `social-crm-tracking-followers-leads` | list | todo | `best-crm-for-social-media` |
-| 85 | 11 Best Social Media Tools for Staffing Agencies | `social-media-tool-staffing-agencies` | list | todo | `best-crm-for-staffing-agencies` |
-| 86 | 12 Best Discord Community Management Tools in 2027 | `discord-community-management-tools` | list | todo | `best-crm-for-whatsapp-business` |
-| 87 | 11 Best Social Media Schedulers for Freelance Social Media Managers | `social-media-scheduler-freelance-managers` | list | todo | `best-crm-freelancers` |
-| 88 | 12 Best Social Media Tools for Crowdfunding Campaigns | `social-media-tools-crowdfunding-campaigns` | list | todo | `best-crm-fundraising-investor-relations` |
-| 89 | 11 Best Social Media Schedulers for Google Workspace Users in 2027 | `social-media-schedulers-google-workspace-users` | list | todo | `best-crm-gmail-users` |
-| 90 | 12 Best Social Media Tools for Government Agencies in 2027 | `social-media-tool-government-agencies` | list | todo | `best-crm-gov-contractors` |
+| 81 | 11 Best LinkedIn Tools for Recruitment Marketing | `linkedin-tools-recruitment-marketing` | list | scheduled 12-18 12:58 UTC | `best-crm-for-recruitment-on-linkedin` |
+| 82 | The 12 Best Social Media Tools for Recruitment Agencies in 2027 | `social-media-tools-recruitment-agencies` | list | scheduled 12-19 12:02 UTC | `best-crm-for-recruitment` |
+| 83 | 11 Best Social Media Tools for Local Service Businesses | `social-media-tools-local-service-businesses` | list | scheduled 12-19 07:52 UTC | `best-crm-for-service-industry` |
+| 84 | 12 Best Social CRMs for Tracking Followers and Leads | `social-crm-tracking-followers-leads` | list | scheduled 12-18 11:00 UTC | `best-crm-for-social-media` |
+| 85 | 11 Best Social Media Tools for Staffing Agencies | `social-media-tool-staffing-agencies` | list | scheduled 12-19 06:29 UTC | `best-crm-for-staffing-agencies` |
+| 86 | 12 Best Discord Community Management Tools in 2027 | `discord-community-management-tools` | list | scheduled 12-18 15:55 UTC | `best-crm-for-whatsapp-business` |
+| 87 | 11 Best Social Media Schedulers for Freelance Social Media Managers | `social-media-scheduler-freelance-managers` | list | scheduled 12-19 09:40 UTC | `best-crm-freelancers` |
+| 88 | 12 Best Social Media Tools for Crowdfunding Campaigns | `social-media-tools-crowdfunding-campaigns` | list | scheduled 12-18 09:21 UTC | `best-crm-fundraising-investor-relations` |
+| 89 | 11 Best Social Media Schedulers for Google Workspace Users in 2027 | `social-media-schedulers-google-workspace-users` | list | scheduled 12-19 10:26 UTC | `best-crm-gmail-users` |
+| 90 | 12 Best Social Media Tools for Government Agencies in 2027 | `social-media-tool-government-agencies` | list | scheduled 12-18 20:02 UTC | `best-crm-gov-contractors` |
 
 ### Batch 10: Best Tools Listicles
 
