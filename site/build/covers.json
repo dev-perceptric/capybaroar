@@ -85,5 +85,6 @@
   {"slug": "social-media-tools-bookkeepers", "type": "list", "bg": "yolk", "tools": ["canva.com", "publer.com", "metricool.com", "later.com"]},
   {"slug": "social-media-schedulers-lightroom-users", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "buffer.com", "tailwindapp.com"]},
   {"slug": "social-media-tools-b2b-marketing", "type": "list", "bg": "yolk", "tools": ["buffer.com", "agorapulse.com", "canva.com", "taplio.com"]},
-  {"slug": "social-media-tools-investors-vcs", "type": "list", "bg": "yolk", "tools": ["typefully.com", "taplio.com", "brand24.com", "sproutsocial.com"]}
+  {"slug": "social-media-tools-investors-vcs", "type": "list", "bg": "yolk", "tools": ["typefully.com", "taplio.com", "brand24.com", "sproutsocial.com"]},
+  {"slug": "social-media-tool-b2b-startups", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "canva.com", "chatgpt.com"]}
 ]
