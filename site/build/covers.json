@@ -96,5 +96,6 @@
   {"slug": "linkedin-page-tool-consulting-agencies", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "planable.io", "loomly.com", "authoredup.com"]},
   {"slug": "social-media-tool-customer-service", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "chatfuel.com"]},
   {"slug": "linkedin-tool-wealth-advisors", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "loomly.com", "agorapulse.com"]},
-  {"slug": "social-inbox-managing-followers-dms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "loomly.com", "iconosquare.com", "metricool.com"]}
+  {"slug": "social-inbox-managing-followers-dms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "loomly.com", "iconosquare.com", "metricool.com"]},
+  {"slug": "social-media-tool-design-agencies", "type": "list", "bg": "yolk", "tools": ["canva.com", "figma.com", "planable.io", "frontify.com"]}
 ]
