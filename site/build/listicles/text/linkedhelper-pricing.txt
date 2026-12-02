@@ -1,0 +1,453 @@
+https://www.linkedhelper.com/pricing
+captured 2026-12-02
+
+Home
+Pricing
+Linked Helper Pricing:
+Plans for Safe LinkedIn Automation
+
+See how much your team saves when licenses are purchased together for one Workspace.
+
+Data storage
+Local
+Cloud
+What's the difference?
+Plan
+Standard
+Pro
+What's the difference?
+License Term
+1 month
+3 months
+-11%
+6 months
+-33%
+12 months
+-45%
+Number of license
+10
+-10%
+20
+-20%
+50
+-30%
+75
+-35%
+100
+-40%
+1,000+
+-50%
+
+All licenses must be purchased together for one Workspace.
+
+YOUR PRICE
+Local storage
+1 Standard license
+3 months
+$13.33
+
+Local tax may apply
+
+per license / month
+
+Base price per license
+$15 / month
+Term discount (3 months)
+-11%
+Volume discount (1 license)
+0%
+Price per license for 3 months
+$40
+Total due
+$45
+$40
+
+YOU SAVE
+
+Compared with 1-month term at list price, no volume discount
+
+$5
+Start free trial
+
+14-day free trial. No card required.
+
+Both choices can be upgraded later: Local to Cloud, Standard to Pro — at any time, including licenses on a subscription.
+Trusted by over 10,000 businesses worldwide
+Local or Cloud Data Storage?
+
+Same software, same automation, same features. The versions differ in where your workspace data is stored. A Local license can be upgraded to Cloud at any time — the account and its data move over automatically.
+
+Key Differences
+11
+Local
+
+from $8.25 / month
+
+Cloud
+
+from $16.50 / month
+
+Where the automation runs
+Same
+Linked Helper is desktop software on both versions
+On your own computer or VPS
+On your own computer or VPS
+Where your LinkedIn session lives
+Same
+On that same machine — never on our servers
+On that same machine — never on our servers
+Where your workspace data is stored
+Leads, campaigns, notes, message history
+On your own device
+On Linked Helper servers
+Computer has to be on and running the app
+Same
+Yes
+Yes
+Automation features
+Same
+All of them
+All of them
+Working from a second device
+Laptop at home, desktop at the office
+Move campaigns via backup files yourself
+Open the app and continue
+Backups
+Manual
+Automatic
+Sharing data with teammates automatically
+Inviting teammates into a workspace works on both versions
+Teammates can join, but the data stays on your device
+Yes
+Sharing data between LinkedIn accounts
+Leads and lists across the accounts in your workspace
+Only by exporting and importing files
+Automatic
+Webhooks
+Zapier, Make, your CRM
+Outgoing only
+Incoming and outgoing
+Upgrade to Cloud later
+At any time, including on a subscription
+Yes — the account and its data move over automatically
+—
+Compare Plans
+
+Start on Standard and upgrade to Pro at any time, including on a subscription.
+
+Show all features
+Show only differences
+AI Features
+7
+1 different
+Standard
+Pro
+AI Personalized Messages
+AI ICP Detection
+AI Commenter
+AI Reply Assistant
+AI Message Generator
+AI Text Editor
+AI credits included
+250 – 1,500 by term
+500 – 3,000 by term
+Lead generation
+9
+2 different
+Standard
+Pro
+Invite connections (sending connection requests)
+Message follow-ups / message sequences
+Reply detection
+Advanced conversation filtering
+InMails (paid or free to open profiles)
+Message to LinkedIn group members
+20 messages / day
+Unlimited*
+Message to LinkedIn event attendees
+20 messages / day
+Unlimited*
+Auto-accept received invitations
+Cancel sent pending invitations
+Data enrichment
+6
+1 different
+Standard
+Pro
+Full-profile data scraping
+Full-organization data scraping
+Find Profile Emails
+Data Enrichment — 50+ data points without visiting the profile
+Enrich data with emails using your own Snov.io or Apollo.io account
+Contact data enrichment (emails, phones & more)
+620 Data credits / month
+3,100 Data credits / month
+Campaigns
+9
+Standard
+Pro
+Unlimited campaigns
+Custom campaign builder with 30+ action types
+Library of ready-made workflow templates
+Dashboard with key performance metrics
+Detailed campaign analytics
+Smart custom settings of limits for actions and timeouts
+Flexible settings of working hours, with randomized start times
+Move leads between campaigns
+Clone a campaign
+Workspaces & team
+10
+Standard
+Pro
+Separate workspaces for each client, department or project
+Isolated data per workspace — accounts you have no access to stay invisible
+Workspace roles: Owner, Admin, Member, Guest
+Per-account access levels: Owner, Manager, Editor, Viewer
+Invite a client as a Guest with view-only access
+Bulk management via access lists
+Connect remotely to an account running on a colleague’s computer
+Move LinkedIn accounts, licenses and credits between workspaces
+Sync your CRM from the shared workspace
+Sync your Inbox from the shared workspace
+Hyper personalization
+6
+2 different
+Standard
+Pro
+Advanced message template editor
+LinkedIn & Custom variables
+IF-THEN-ELSE conditional logic in templates
+Spintax and message variations
+Messages with attached images
+20 messages / day
+Unlimited*
+Personalized images via Hyperise
+20 messages / day
+Unlimited*
+Bulk engagement
+9
+5 different
+Standard
+Pro
+Invite connections to a LinkedIn event or webinar
+20 invites / day
+Unlimited*
+Invite connections to follow your company in LinkedIn
+20 invites / day
+Unlimited*
+Invite connections to join a LinkedIn group
+20 invites / day
+Unlimited*
+Like and comment posts and articles
+20 likes / day
+Unlimited*
+Auto-tag prospects under posts with the “Boost post” action
+20 tags / day
+Unlimited*
+Auto-visit profiles as a warm-up
+Follow profiles
+Endorse skills of your connections
+Remove targeted unwanted connections
+Linked Helper CRM
+3
+Standard
+Pro
+Custom notes
+Tagging and auto-tagging
+Built-in inbox for managing chats without switching to LinkedIn
+Data export & integrations
+11
+5 different
+Standard
+Pro
+Export people profiles into CSV
+Export organization profiles into CSV
+Send a contact to your CRM natively, without Zapier
+20 profiles / day
+Unlimited*
+Native integrations: HubSpot, Salesforce, Pipedrive, Zoho CRM, Zoho Recruit, ActiveCampaign, Close, Capsule, Streak, HighLevel, Instantly, Google Sheets
+Send people profiles to 3rd parties via webhooks
+20 profiles / day
+Unlimited*
+Send organization profiles via webhooks
+20 organizations / day
+Unlimited*
+Zapier, Make and n8n via webhooks
+Scrape messaging history
+Export messaging history to CSV
+Send messaging history via webhooks
+Receive leads into campaigns via incoming webhooks
+Gather data
+13
+Standard
+Pro
+Search of profile and organization pages (LinkedIn, Sales Navigator, LinkedIn Recruiter)
+List of people who liked or commented a LinkedIn post
+Your 1st level connections page
+School alumni pages
+Custom Sales Navigator lead or account lists
+Recruiter projects (stored candidates)
+List of sent pending invitations
+Directly from profile pages on all platforms
+LinkedIn group members
+LinkedIn event attendees
+Employee lists from company pages
+Auto-Collect — keep pulling new profiles from a saved search on a schedule
+Import from CSV, TXT & HTML
+Safety & infrastructure
+8
+Standard
+Pro
+Runs as desktop software, not as a browser extension
+Passes major bot detectors — DataDome, Cloudflare, PerimeterX, Akamai, Imperva
+Human behavior simulation: mouse movement, typing, randomized delays
+Smart daily limits on a rolling 24-hour window
+Works from your own IP or a dedicated proxy
+Built-in proxy quality check
+Runs 24/7 on a VPS you control
+Built-in remote control through browser
+Support
+7
+Standard
+Pro
+Built-in chat
+WhatsApp
+Facebook Messenger
+Email
+Help Center articles and video tutorials
+Weekly group demo, every Friday
+Remote assistance
+Supported platforms
+4
+Standard
+Pro
+Free LinkedIn
+Premium LinkedIn
+Sales Navigator
+LinkedIn Recruiter (Lite and Pro)
+Choose Standard
+Choose Pro
+Linked Helper discounts for teams and long-term plans
+1. Volume discounts
+
+Your additional discount depends on the number of licenses purchased together.
+
+1-9 licenses
+No discount
+10-19 licenses
+-10%
+20-49 licenses
+-20%
+50-74 licenses
+-30%
+75-99 licenses
+-35%
+100-999 licenses
+-40%
+1,000+ licenses
+-50%
+2. Term discount
+
+Your additional discount depends on how long a subscription term you pay for upfront.
+
+1 month
+No discount
+3 months
+-11%
+6 months
+-33%
+12 months
+-45%
+3. How they stack
+
+The two discounts multiply, they are not added up.
+
+20 Standard licenses, 12 months
+$3,600
+After both discounts
+$1,584
+
+$6.60 per license per month instead of $15 — 56% off in total.
+
+To qualify – all licenses must be the same type, the same duration, and bought under one subscription.
+Before you pay for anything
+14 days of Full Pro Access
+
+Every feature, no daily caps, no credit card — AI credits included, so the AI features work at full quality too. When the trial ends, campaigns pause: nothing is charged and nothing renews on its own.
+
+Try Linked Helper Free
+14-day free trial. No card required.
+Frequently Asked Questions
+What do I get on the free trial?
+
+Full Pro access for 14 days — every feature, no daily caps. No credit card required, and nothing renews automatically: the trial simply ends and campaigns pause.
+
+Can my whole team try Linked Helper for free?
+What’s the difference between Local and Cloud Data Storage?
+Is Linked Helper a cloud-based LinkedIn automation tool?
+Where is my LinkedIn session stored?
+Where is my Linked Helper data stored?
+Does it run while my computer is off?
+Can I switch from Local-based to Cloud-based Storage later?
+What’s the difference between Standard and Pro?
+Can I upgrade from Standard to Pro mid-term?
+What exactly is limited on Standard?
+Do Workspace members require separate licenses?
+I run an agency. Can I keep clients separate?
+Can I pay by invoice?
+Can I add more licenses later?
+What is a license tied to?
+Do term and volume discounts stack?
+I bought 10+ licenses but got no discount. Why?
+Do my credits expire?
+Is each license a separate credit balance?
+What AI features do I get, and on which plan?
+Do I need my own ChatGPT subscription for the AI features?
+What does the AI personalize messages from?
+What does a credit actually buy?
+Will I be charged automatically?
+2810 N Church St, Wilmington, DE 19802, USA
+info@linkedhelper.com
++1 (302) 907-9302 (not for the support)
+PRODUCT
+Product overview
+Pricing
+Why it's safe
+Workspaces
+Cloud Data Storage
+Unified Inbox
+For agencies
+Download app
+KEY FEATURES
+AI Messages
+AI ICP Detection
+AI Comments
+Drip Campaigns
+Smart Invitations
+Data Enricher
+Personalization Suite
+Data Export
+RESOURCES
+Blog
+Reviews
+Alternatives
+Best LinkedIn automation tools
+Cheapest automation tools
+Safest automation tools
+Best tools for agencies
+Linked Helper Review
+INTEGRATIONS
+HubSpot
+Salesforce
+Pipedrive
+ActiveCampaign
+Zoho
+Google Sheets
+Webhooks
+All Integrations
+COMPANY
+About us
+Contact us
+Help center
+Weekly webinar
+Log in

@@ -75,5 +75,17 @@
   {"id": "filmorago", "name": "Filmora", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.wondershare.filmorago", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.wondershare.filmorago"},
   {"id": "youcut", "name": "YouCut", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.camerasideas.trimmer", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.camerasideas.trimmer"},
   {"id": "edits", "name": "Edits", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.instagram.basel", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.instagram.basel"},
-  {"id": "powerdirector", "name": "PowerDirector", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01"}
+  {"id": "powerdirector", "name": "PowerDirector", "domain": "play.google.com", "home": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01", "pricing": "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=com.cyberlink.powerdirector.DRA140225_01"},
+  {"id": "waalaxy", "name": "Waalaxy", "domain": "waalaxy.com", "home": "https://www.waalaxy.com", "pricing": "https://www.waalaxy.com/pricing"},
+  {"id": "expandi", "name": "Expandi", "domain": "expandi.io", "home": "https://expandi.io", "pricing": "https://expandi.io/pricing/"},
+  {"id": "dripify", "name": "Dripify", "domain": "dripify.io", "home": "https://dripify.io", "pricing": "https://dripify.io/pricing/"},
+  {"id": "lemlist", "name": "lemlist", "domain": "lemlist.com", "home": "https://www.lemlist.com", "pricing": "https://www.lemlist.com/pricing"},
+  {"id": "lgm", "name": "La Growth Machine", "domain": "lagrowthmachine.com", "home": "https://lagrowthmachine.com", "pricing": "https://lagrowthmachine.com/pricing/"},
+  {"id": "heyreach", "name": "HeyReach", "domain": "heyreach.io", "home": "https://www.heyreach.io", "pricing": "https://www.heyreach.io/pricing"},
+  {"id": "duxsoup", "name": "Dux-Soup", "domain": "dux-soup.com", "home": "https://www.dux-soup.com", "pricing": "https://www.dux-soup.com/pricing"},
+  {"id": "linkedhelper", "name": "Linked Helper", "domain": "linkedhelper.com", "home": "https://www.linkedhelper.com", "pricing": "https://www.linkedhelper.com/pricing"},
+  {"id": "skylead", "name": "Skylead", "domain": "skylead.io", "home": "https://skylead.io", "pricing": "https://skylead.io/pricing/"},
+  {"id": "meetalfred", "name": "MeetAlfred", "domain": "meetalfred.com", "home": "https://meetalfred.com", "pricing": "https://meetalfred.com/pricing"},
+  {"id": "salesrobot", "name": "SalesRobot", "domain": "salesrobot.co", "home": "https://www.salesrobot.co", "pricing": "https://www.salesrobot.co/pricing"},
+  {"id": "kaspr", "name": "Kaspr", "domain": "kaspr.io", "home": "https://www.kaspr.io", "pricing": "https://www.kaspr.io/pricing"}
 ]

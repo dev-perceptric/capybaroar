@@ -1,0 +1,250 @@
+https://lagrowthmachine.com
+captured 2026-12-02
+
+Product
+Why LGM
+Resources
+Pricing
+Login
+Get a demo
+14-day free trial
+14-day free trial
+Your GTM stack.
+Our engine
+built to convert.
+
+Keep the tools you love.
+Plug them into LGM and turn multichannel outreach into qualified pipeline.
+
+Build free for 14 days
+Explore integrations
+LGM - Multichannel Campaign Builder
+YOUR OUTBOUND MACHINEALL CHANNELS, ONE AUTOMATED FLOW
+LinkedInConnect
+VoiceMessage
+EmailFollow-up
+CallTask
+X / TwitterFollow
++1 DAY
++3 DAYS
++5 DAYS
++7 DAYS
++9 DAYS
+3x
+Outbound pipeline
+90%
+Prospecting time saved
+€1.2M
+Pipeline generated
+Auto-syncing to HubSpot & Pipedrive
+YOUR SYSTEM IS RUNNING
+LinkedIn
+Invitations, messages, profile visits and post likes, from your own account.
+Runs in the cloud, within the daily limits and hours you set.
+Voice messages
+Record once in your browser, no phone needed.
+AI says each lead's first name, in your own voice.
+Email
+Sent from your own mailbox: Google, Outlook or SMTP.
+Leads who don't accept on LinkedIn still hear from you.
+Calls
+A call task with your script, right when the lead engages.
+Call from your phone, your calling tool or HubSpot.
+X
+Follow your leads on X and send a DM, in the same sequence.
+Show up where your lead is active.
+10,000+ GTM TEAMS ALREADY RUN THEIR OUTBOUND ON LGM
+4.9/5
+on
+Safely automating LinkedIn since 2017
+Your stack stays yours.
+La Growth Machine handles the outreach layer.
+
+From the first touch to a qualified reply, La Growth Machine runs the sequences, manages the inbox, and tracks what's converting.
+
+Your other tools keep doing what they do best.
+Multichannel outreach, built for your stack
+Build sequences that
+fit the way you work
+Conditions, branches, and A/B tests built in
+
+If a lead accepts your LinkedIn request, send a message. If not, switch to email. Build the logic once with native conditions and A/B test anything from email subject lines to whether a connection request with or without a note gets more replies.
+
+Personalization that goes beyond first name
+
+Use custom attributes and AI Messages for copy. Record your voice once, add AI-generated intros per lead, and send personalized LinkedIn Voice messages at scale.
+
+Advanced enough for you, simple enough for your reps
+
+Configure the sequences, the conditions, and the limits. Reps handle replies and qualify leads in one click.
+
+“With La Growth Machine, the biggest difference is that we have regularity, before we did one-shots, now it’s a regular flow of leads."
+‍
+
+JULIE COUSIN, INVOX
+
+Every reply
+handled
+All conversations in one shared inbox
+
+LinkedIn and email replies land together, filtered by identity, campaign, or status. Your team responds from any connected identity without switching accounts or sharing passwords.
+
+Qualify leads in one click
+
+Tag replies as Interested, Call Booked, Negotiating, Not Interested, and more, directly from the Inbox. Tags feed into Replied/Won/Lost outcomes and can sync to your CRM.
+
+No reply goes cold because someone wasn't logged in
+
+Connect Slack to get instant alerts the moment a lead responds or a manual step needs action. Nothing waits until someone logs in.
+
+"Using La Growth Machine for 2 years and it never failed. Fan of the shared inbox feature that make replying to prospects super easy and fast."
+
+JB JEZEQUEL, EVABOOT
+
+Shared visibility
+on what converts
+Per-campaign stats with clear breakdowns
+
+See contacted, replies, and outcomes (Won/Lost), plus channel-level performance across your team. Drill down in Inbox and workflows, or segment by identity in HubSpot using LGM events.
+
+Export your data and take it anywhere
+
+Export campaign and lead data anytime, or pull it into your dashboards via API and Zapier. Your reporting stack stays yours.
+
+"Outreach with LGM is centralized, so you can steer it more effectively and better compare what’s working. AEs should focus on deals and replies and spend time on selling, not the process overhead."
+
+JULIA KLEBER, CELLO
+
+Build free for 14 days
+Explore all features
+Built for the people who
+‍BUILD & RUN pipeline
+LGM FOR BUILDERS
+You own the stack
+
+For GTM, Growth, RevOps, or SalesOps, LGM who need the flexibility to run the system you have in mind.
+
+Build sequences
+with custom variables, conditions, A/B tests, and AI Voice Messages
+Connect to Clay, Zapier, Make
+or any tool via webhooks and API
+Configure LinkedIn and email safety limits
+so your team's accounts stay protected
+Advanced enough for you to build
+simple enough for your SDRs to run
+LGM for GTM Engineers
+LGM FOR LEADERS
+You carry the quota
+
+For Sales and Marketing Leads who need to know what your team is doing and whether it's getting results.
+
+See which campaigns are working
+and which ones need adjustments
+Safe sending limits, LinkedIn protection,
+and reactive support
+Follow your team from the shared inbox:
+every conversation, every channel, in one place
+LGM for Head of Sales
+See what’s possible
+Julia Kleber
+FOUNDING GTM MANAGER, CELLO
+SaaS referral platform
+3x
+OUTBOUND PIPELINE: CELLO
+
+"We've significantly increased pipeline. About 30-35% now comes from outbound, up from roughly 10% before."
+
+See how they did it
+Bryan Flynn
+FOUNDING GTM, SPEAKEASY
+AI governance SaaS
+6x
+MORE MEETINGS: SPEAKEASY
+
+"Sending outreach through our sales leader's LGM identity gets us much stronger connection rates. People are more likely to accept from him. Same goes for the founder and some of our dev team accounts."
+
+See how they did it
+Jacob Malinsky
+GTM OPERATIONS, UTILA
+Web3 infrastructure platform
+2.5x
+FASTER OUTREACH: UTILA
+
+"LGM has been a reliable core of our outbound stack: strong multichannel sequencing, deep integrations, and a responsive support team that makes all the difference."
+
+See how they did it
+We know how to
+stay under the radar
+
+Getting a LinkedIn account flagged is not a risk your team can afford.
+LGM is built from the ground up to protect every identity on your team, with no extensions, and no shared IPs.
+Our number 1 priority is to keep you safe.
+
+100% CLOUD-BASED
+
+No browser extension to detect. LGM runs entirely in the cloud, invisible to LinkedIn's detection systems.
+
+DEDICATED 5G MOBILE PROXIES
+
+Every identity gets its own mobile connection, near their real location. Making it indistinguishable from a human browsing on their phone.
+
+SMART SAFETY LIMITS
+
+Action limits built on 8 years of real usage data. We tell you exactly what's safe and back it up with the numbers.
+
+See how we keep you safe
+Strategies from teams doing the work
+Built on real campaign data from 10k+ GTM teams, and co-created with GTM experts.
+See all resources
+Step-by-step outreach strategies, built by experts.
+Browse all playbooks
+Sessions with GTM, Growth, and RevOps teams.
+Browse all webinars
+Discover the latest B2B tips and strategies to sharpen your skills and scale your results
+Browse all articles
+Your outreach, connected to pipeline
+
+Join 10,000+ GTM teams who run their outreach on La Growth Machine.
+
+Start 14-day trial
+Register for Product Tour
+14-DAY FULL ACCESS
+NO CREDIT CARD REQUIRED
+CANCEL ANYTIME
+© Copyright 2026
+La Growth Machine
+All rights reserved
+English
+PRODUCT
+Features
+Integrations
+MCP
+Skills Library
+Git GTM Skills
+API Docs
+Help Center
+PLAYBOOKS
+How to Get Cited by LLMs Without Writing New Content
+Turn Every HubSpot Lead into a Booked Meeting Automatically
+Book 30 Meetings with a Single Viral LinkedIn Post
+Turn Cold Prospects into $3,000+ Clients 
+All our playbooks
+Get 2 insights each month in your inbox
+LEARN
+MCP Tool Kit
+Blog
+Resources
+Alternative to
+Hot Topics
+Glossary
+LGM CERTIFIED
+Become an Affiliate Partner
+LEGAL
+Terms
+Privacy
+LGM DPA / GDPR
+LinkedIn Account Safety
+COMPANY
+About
+Join LGM
+AI Manifesto
