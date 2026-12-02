@@ -9943,5 +9943,499 @@
   "trialShort": null,
   "vendorBestFor": "Event organizers and communities that run events in Discord",
   "kind": "a Discord event bot with a dashboard for organizers and one-click signups for members"
+ },
+ "fedica": {
+  "id": "fedica",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0/month",
+    "billing": "unclear",
+    "limits": "12 accounts (1 per platform), post to multiple networks unlimited, schedule up to 10 posts, unlimited drafts, schedule threads, polls and reposts"
+   },
+   {
+    "name": "Publish",
+    "price": "$10/month",
+    "billing": "yearly",
+    "limits": "$15 billed monthly; 15 accounts (1 per platform), up to 100,000 followers, schedule up to 100 posts, 1 user"
+   },
+   {
+    "name": "Grow",
+    "price": "$19/month",
+    "billing": "yearly",
+    "limits": "$29 billed monthly; Publish plan plus follower analysis, lead identification and follower tracking reports; schedule up to 2,000 posts, 1 user"
+   },
+   {
+    "name": "Research",
+    "price": "$79/month",
+    "billing": "yearly",
+    "limits": "$129 billed monthly; Grow plan plus competitor analyses, monitoring and listening; up to 300,000 followers, schedule up to 5,000 posts, unlimited users"
+   },
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For enterprise, influencers and agencies; contact us"
+   }
+  ],
+  "priceFrom": "$10/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "12 accounts (1 per platform), up to 10 scheduled posts, unlimited drafts, threads, polls and reposts",
+  "trial": null,
+  "networks": [
+   "mastodon",
+   "bluesky",
+   "pixelfed",
+   "peertube",
+   "x"
+  ],
+  "ai": "Optimize your messaging with AI for better engagement, clarity, tone and grammar; AI Optimizer in the plan table",
+  "mcp": "Fedica MCP is listed in the plan comparison",
+  "approvals": "Approval workflow, teams, roles and permissions are listed under Collaboration; Publish and Grow include 1 user",
+  "inbox": "Inbox is listed in the plan comparison",
+  "analytics": "Engagement metrics, follower analysis, followers mapped by country, state or city, demographics and best times to post",
+  "reports": "Follower tracking reports on Grow; export your analysis",
+  "mobileApp": null,
+  "bestFor": "people on Mastodon, Bluesky and other open networks who want to know who engages with their posts",
+  "pros": [
+   "Free plan with 12 accounts, unlimited drafts and scheduled threads, polls and reposts",
+   "Follower analysis with maps by city, demographics and segmentation",
+   "Its site says it was first on Mastodon, Bluesky, Pixelfed and PeerTube"
+  ],
+  "cons": [
+   "The free plan schedules up to 10 posts",
+   "Publish and Grow include 1 user; unlimited users start on Research at $79 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Publish, analyze, and grow | across 15 social platforms",
+   "mastodon": "First on Bluesky | First on Mastodon | First on Pixelfed | First on PeerTube",
+   "free": "12 accounts - 1 per platform | Schedule Posts - Up to 10 | Drafts - Unlimited | Schedule threads, polls and reposts",
+   "priceFrom": "$10.00/Month | or $15 billed monthly",
+   "grow": "$19.00/Month | or $29 billed monthly",
+   "research": "$79.00/Month | or $129 billed monthly",
+   "custom": "For enterprise, influencers and agencies",
+   "scheduling": "Advanced scheduling capabilities: schedule X threads, polls, tagged media & more",
+   "crossPost": "Cross-Platform Publishing | Create custom cross-posts with special features available for each platform",
+   "ai": "Optimize your messaging with AI for better engagement, clarity, tone and grammar | AI Optimizer",
+   "mcp": "Fedica MCP",
+   "inbox": "Engage\n\nInbox",
+   "analytics": "Map followers by country, state or city | Demographics: languages, gender, professions | Best Times to Post",
+   "growPlan": "Deep Follower Analysis | Lead Identification | Follower Tracking Reports",
+   "listening": "Track and measure hashtags, keywords, & post reach for demographic enriched analyses",
+   "collaboration": "Approval workflow | Roles and permissions",
+   "users": "Included Users\t1\t1\tUnlimited\tUnlimited",
+   "noCard": "Start Free — No Credit Card Required",
+   "usd": "*All prices are in USD",
+   "platforms": "** Availability varies by platform. See what works on which platform",
+   "minimum": "Minimum subscription is one month"
+  },
+  "name": "Fedica",
+  "home": "https://fedica.com",
+  "pricing": "https://fedica.com/pricing/",
+  "domain": "fedica.com",
+  "captured": "December 2026",
+  "priceShort": "$10/mo",
+  "priceLine": "Publish $10, Grow $19 and Research $79 a month billed yearly ($15, $29 and $129 billed monthly); free plan",
+  "freeShort": "10 posts",
+  "freeLine": "12 accounts (1 per platform), up to 10 scheduled posts, unlimited drafts",
+  "trialShort": null,
+  "vendorBestFor": "Creators and brands; the Custom plan is for enterprise, influencers and agencies",
+  "kind": "a social media publishing and analytics tool for 15 platforms, with deep follower analysis"
+ },
+ "socialchamp": {
+  "id": "socialchamp",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "15 scheduled posts, 3 social accounts, 1 user"
+   },
+   {
+    "name": "Standard",
+    "price": "$29/month",
+    "billing": "monthly",
+    "limits": "6 social accounts, 2 users, 1 workspace, unlimited post scheduling, bulk upload, analytics and reporting, basic approval workflow, social inbox, MCP access, Champ AI Suite; yearly $278.40/yr after the first year"
+   },
+   {
+    "name": "Professional",
+    "price": "$59/month",
+    "billing": "monthly",
+    "limits": "12 social accounts, 5 users, 3 workspaces, advanced analytics, multi layer approval workflow, client management, competitor analysis; yearly $566.40/yr after the first year"
+   },
+   {
+    "name": "Agency",
+    "price": "$149/month",
+    "billing": "monthly",
+    "limits": "30 social accounts, unlimited users and workspaces, white label reports, REST API, social listening; yearly $1,430.40/yr after the first year"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom; contact us"
+   }
+  ],
+  "priceFrom": "$29/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "15 scheduled posts, 3 social accounts, 1 user",
+  "trial": "Free trial on paid plans; length not shown",
+  "networks": [
+   "facebook",
+   "instagram",
+   "threads",
+   "x",
+   "bluesky",
+   "mastodon",
+   "linkedin",
+   "pinterest",
+   "tiktok",
+   "youtube",
+   "google business",
+   "telegram",
+   "whatsapp",
+   "discord"
+  ],
+  "ai": "Champ AI Suite on every paid plan (AI Suggested Time, AI Imaginator, AI Content Wizard); AI credit packs $9/100",
+  "mcp": "MCP access on every plan, free included",
+  "approvals": "Basic approval workflow on Standard, multi layer approval workflow on Professional; clients approve a post for every channel at once from an emailed link",
+  "inbox": "Social Inbox from Standard",
+  "analytics": "Analytics and reporting from Standard; advanced and cross-platform analytics on Professional",
+  "reports": "White label reports on Agency",
+  "mobileApp": "iOS and Android apps",
+  "bestFor": "agencies that want a workspace and client approvals for every client",
+  "pros": [
+   "Clients approve a post for every channel at once from an emailed link",
+   "Free forever plan, no credit card",
+   "MCP access and the social inbox from the Standard plan"
+  ],
+  "cons": [
+   "X (Twitter) is a paid add-on",
+   "Extra users cost $8 a month each on Professional and are not available on Standard"
+  ],
+  "quotes": {
+   "kind": "SOCIAL MEDIA MANAGEMENT FOR AGENCIES | Run every client from its own workspace",
+   "platforms": "Plan, publish, and report across 12+ social platforms, while clients approve a post for every channel at once, from an emailed link.",
+   "mastodon": "Bluesky | Mastodon | LinkedIn",
+   "free": "No credit card. Free forever plan. | 15 scheduled posts / 3 social accounts / 1 user",
+   "standard": "Standard | $29 | 6 Social Accounts | then $278.40/yr",
+   "professional": "$59 | 12 Social Accounts | then $566.40/yr",
+   "agency": "$149 | 30 Social Accounts | then $1,430.40/yr",
+   "standardIncludes": "2 Users | 1 workspace | Unlimited Post Scheduling | Bulk Upload | Analytics & Reporting | Basic Approval Workflow | Social Inbox | Boost Ads | MCP Access | Champ AI Suite",
+   "professionalIncludes": "5 Users | 3 Workspaces | Advanced Analytics and Reporting | Multi Layer Approval Workflow | Client Management | Competitor Analysis",
+   "agencyIncludes": "Unlimited Users | Unlimited Workspaces | White Label Reports | API access (REST) | Social Listening",
+   "addOns": "$5/profile/month | $4/profile/month | $8/user/month | Yes ($9/100)",
+   "xAddOn": "X (Twitter) add-on:",
+   "ai": "AI Suggested Time | AI Imaginator | AI Content Wizard | Bring your own OpenAI key — unlimited AI",
+   "apps": "iOS & Android Apps",
+   "inbox": "Unified social inbox",
+   "trial": "Start Free Trial",
+   "moneyBack": "15-day money-back guarantee"
+  },
+  "name": "Social Champ",
+  "home": "https://www.socialchamp.com",
+  "pricing": "https://www.socialchamp.com/pricing/",
+  "domain": "socialchamp.com",
+  "captured": "December 2026",
+  "priceShort": "$29/mo",
+  "priceLine": "Standard $29, Professional $59 and Agency $149 a month; free forever plan",
+  "freeShort": "3 accounts",
+  "freeLine": "15 scheduled posts, 3 social accounts, 1 user",
+  "trialShort": "Yes",
+  "vendorBestFor": "Agencies and marketers",
+  "kind": "a social media management tool for agencies, with a workspace and client approvals for every client"
+ },
+ "nuelink": {
+  "id": "nuelink",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$24/month",
+    "billing": "monthly",
+    "limits": "$192/year billed yearly; 10 social channels, 1 brand, 1 member, 10 automations, 500 Nue AI credits, 365 posts in queue, 1 link in bio, API and MCP access"
+   },
+   {
+    "name": "Premium",
+    "price": "$54/month",
+    "billing": "monthly",
+    "limits": "$432/year billed yearly; 30 social channels, 3 brands, 3 members, 30 automations, 3,000 Nue AI credits, unlimited posts, API and MCP access"
+   },
+   {
+    "name": "Business",
+    "price": "$84/month",
+    "billing": "monthly",
+    "limits": "$672/year billed yearly; 60 social channels, 6 brands, 6 members, 6,000 Nue AI credits, unlimited posts"
+   },
+   {
+    "name": "Agency",
+    "price": "$120/month",
+    "billing": "monthly",
+    "limits": "$960/year billed yearly; 100 social channels, 10 brands, 10 members, 10,000 Nue AI credits, unlimited posts"
+   },
+   {
+    "name": "Agency-Plus",
+    "price": "$300/month",
+    "billing": "monthly",
+    "limits": "$2,400/year billed yearly; 300 social channels, 30 brands, 30 members, 30,000 Nue AI credits, unlimited posts"
+   }
+  ],
+  "priceFrom": "$192/year",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "7-day free trial",
+  "networks": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "linkedin",
+   "x",
+   "pinterest",
+   "youtube",
+   "threads",
+   "bluesky",
+   "google business",
+   "telegram",
+   "mastodon"
+  ],
+  "ai": "Nue AI credits on every plan; connect ChatGPT or Claude to draft and schedule posts into your queue",
+  "mcp": "API and MCP access on all plans",
+  "approvals": "Approval workflow listed as coming soon",
+  "inbox": "Replies, mentions and new comments from Instagram, Facebook, LinkedIn, YouTube, Threads, Bluesky and Mastodon in one screen",
+  "analytics": "Followers, views, engagement, impressions and clicks; top performing posts",
+  "reports": "Branded reports and export on higher plans",
+  "mobileApp": null,
+  "bestFor": "creators and small businesses that want posts to go out on their own from a queue and automations",
+  "pros": [
+   "All 12 platforms on every plan, with no per-channel fees",
+   "Automations turn new products, articles and episodes into posts",
+   "API and MCP access on all plans"
+  ],
+  "cons": [
+   "No free plan; a 7-day free trial",
+   "Approval workflow is still listed as coming soon"
+  ],
+  "quotes": {
+   "kind": "Nuelink publishes to 12 platforms from one place. Schedule posts yourself, auto-post from your store, blog, podcast etc.. with automations",
+   "mastodon": "Google Business | Telegram | Mastodon",
+   "allPlatforms": "All 12 platforms, one price. | No per-channel fees.",
+   "standard": "$144 first year, then $192/year | or $24 billed monthly",
+   "premium": "$324 first year, then $432/year | or $54 billed monthly",
+   "business": "$504 first year, then $672/year | or $84 billed monthly",
+   "agency": "$720 first year, then $960/year | or $120 billed monthly",
+   "agencyPlus": "$1,800 first year, then $2,400/year | or $300 billed monthly",
+   "limits": "10 Social Channels | 1 Brand | 1 Member | 10 Automations | 500 Nue AI Credits | 365 Posts in Queue",
+   "mcp": "60k+ creators & businesses · 12 platforms · MCP/API on all plans",
+   "trial": "Start 7-day trial free →",
+   "ai": "Connect ChatGPT or Claude and say what to post. It drafts and schedules it into your queue.",
+   "automations": "Auto-post every time you publish a product, article, or episode",
+   "inbox": "Replies, mentions, and new comments from Instagram, Facebook, LinkedIn, YouTube, Threads, Bluesky, and Mastodon – all in one screen.",
+   "analytics": "Track followers, views, engagement, impressions, and clicks for Instagram, TikTok, LinkedIn, YouTube, and 7 more platforms.",
+   "brands": "Manage 10 brands from one dashboard, without mixing anything up",
+   "approvals": "Approval Workflow Soon",
+   "reports": "Branded Reports | Not included",
+   "setup": "Includes free account setup",
+   "bestFor": "If you make things, Nuelink puts them in front of people",
+   "users": "66,634+ | Creators & businesses"
+  },
+  "name": "Nuelink",
+  "home": "https://nuelink.com",
+  "pricing": "https://nuelink.com/pricing",
+  "domain": "nuelink.com",
+  "captured": "December 2026",
+  "priceShort": "$192/yr",
+  "priceLine": "Standard $192, Premium $432 and Business $672 a year billed yearly, or $24, $54 and $84 billed monthly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "E-commerce sellers, agencies, creators, small businesses, bloggers and podcasters",
+  "kind": "a social media scheduling and automation tool that publishes to 12 platforms from one queue"
+ },
+ "socialbu": {
+  "id": "socialbu",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "3 social accounts and 10 lifetime posts; X (Twitter) on paid plans"
+   },
+   {
+    "name": "Starter",
+    "price": "$22/month",
+    "billing": "yearly",
+    "limits": "$261 annually; 8 social accounts, up to 750 posts per month, no workspaces, works with Claude, ChatGPT and MCP agents, basic analytics, no social inbox"
+   },
+   {
+    "name": "Growth",
+    "price": "$59/month",
+    "billing": "yearly",
+    "limits": "$711 annually; 20 social accounts, up to 3,000 posts per month, 5 workspaces, advanced analytics, social inbox"
+   },
+   {
+    "name": "Agency",
+    "price": "$149/month",
+    "billing": "yearly",
+    "limits": "$1791 annually; 50 social accounts, up to 100,000 posts per month, 20 workspaces, advanced analytics, social inbox"
+   }
+  ],
+  "priceFrom": "$22/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "3 social accounts and 10 lifetime posts",
+  "trial": "7-day free trial",
+  "networks": [
+   "facebook",
+   "x",
+   "mastodon",
+   "instagram",
+   "threads",
+   "linkedin",
+   "google business",
+   "youtube",
+   "reddit",
+   "tiktok",
+   "pinterest",
+   "bluesky"
+  ],
+  "ai": "AI writer with credits on every plan (60 on Free to 10,000 on Agency), including Mastodon posts",
+  "mcp": "Works with Claude, ChatGPT and MCP agents on every paid plan; API + MCP Server",
+  "approvals": "Post approvals and client approvals; content approvals with workspaces",
+  "inbox": "Social Inbox on Growth and Agency",
+  "analytics": "Basic analytics on Starter, advanced analytics on Growth and Agency",
+  "reports": "Advanced reporting on higher plans",
+  "mobileApp": null,
+  "bestFor": "small teams and agencies that want scheduling, automation and listening in one workspace",
+  "pros": [
+   "Works with Claude, ChatGPT and MCP agents on every paid plan",
+   "Free plan for 3 social accounts",
+   "Listening streams and automations from Growth"
+  ],
+  "cons": [
+   "The free plan has 10 lifetime posts and no X",
+   "The social inbox starts on Growth at $59 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Manage your social media | from one workspace | Plan your content, collaborate with your team, and track results.",
+   "mastodon": "Twitter\t\t | Mastodon\t | Mastodon Posts",
+   "platforms": "Connect all 12 supported social networks",
+   "priceFrom": "From $22/mo billed yearly | $22 /month ($261 annually)",
+   "growth": "$59 /month ($711 annually)",
+   "agency": "$149 /month ($1791 annually)",
+   "yearly": "Billed Monthly  Billed Yearly | Save 25%",
+   "free": "Try SocialBu with 3 social accounts and 10 lifetime posts. X (Twitter) is available on paid plans.",
+   "trial": "Start free 7-day trial",
+   "mcp": "Works with Claude, ChatGPT & MCP agents | API + MCP Server",
+   "starter": "8 Social accounts | Up to 750 posts per month | No Workspaces | Basic Analytics | No Social Inbox",
+   "growthLimits": "20 Social accounts | Up to 3,000 posts per month | 5 Workspaces | Advanced Analytics | Social Inbox",
+   "approvals": "Post Approvals | Content Approvals | Client Approvals",
+   "listening": "Listening Streams\t\t1\t5\t10",
+   "automations": "Automations\t\t1\t50\t100",
+   "ai": "AI writer\t60 credits\t500 credits\t2,000 credits\t10,000 credits",
+   "extraAccounts": "Add additional social accounts for $3.00/month each, billed yearly.",
+   "users": "social media agencies and managers actively run their calendars on SocialBu."
+  },
+  "name": "SocialBu",
+  "home": "https://socialbu.com",
+  "pricing": "https://socialbu.com/pricing",
+  "domain": "socialbu.com",
+  "captured": "December 2026",
+  "priceShort": "$22/mo",
+  "priceLine": "Starter $22, Growth $59 and Agency $149 a month billed yearly; free plan",
+  "freeShort": "3 accounts",
+  "freeLine": "3 social accounts and 10 lifetime posts (no X)",
+  "trialShort": "7 days",
+  "vendorBestFor": "Solo marketers, small businesses, growing teams and agencies",
+  "kind": "a social media management tool that plans, publishes, automates and tracks posts from one workspace"
+ },
+ "coschedule": {
+  "id": "coschedule",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Schedule up to 15 posts at a time on 1 profile"
+   },
+   {
+    "name": "Starter",
+    "price": "$29/month",
+    "billing": "yearly",
+    "limits": "$39 billed monthly; 1 user seat, 3 social profiles ($5/mo for each extra), unlimited scheduling and publishing, ReQueue, analytics and reports, social inbox (Facebook and Instagram), AI Social Assistant, social media MCP"
+   },
+   {
+    "name": "Professional",
+    "price": "$49/month",
+    "billing": "yearly",
+    "limits": "$59 billed monthly; 2 user seats (extra seat $29/mo, limit 3), 5 social profiles, advanced inbox (9 networks), custom reports, social message approvals, white labeling and client calendars"
+   },
+   {
+    "name": "Suite",
+    "price": "From $69/month",
+    "billing": "unclear",
+    "limits": "Custom plans; custom seats and profiles, team permissions, content and campaign planning, SSO, dedicated account manager"
+   }
+  ],
+  "priceFrom": "$29/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Schedule up to 15 posts at a time on 1 profile",
+  "trial": "14-day free trial on any plan",
+  "networks": [
+   "bluesky",
+   "facebook",
+   "google business",
+   "instagram",
+   "linkedin",
+   "mastodon",
+   "pinterest",
+   "tiktok",
+   "threads",
+   "youtube",
+   "x"
+  ],
+  "ai": "AI Social Assistant and AI Campaign Assistant on Starter; AI insights and AI replies on Professional",
+  "mcp": "Social Media MCP (Claude, ChatGPT & More) on Starter",
+  "approvals": "Social message approvals on Professional",
+  "inbox": "Social inbox for Facebook and Instagram on Starter; advanced inbox for 9 networks on Professional",
+  "analytics": "Social media analytics and reports on Starter; advanced analytics and AI insights on Professional",
+  "reports": "Custom reports and dashboards, report scheduling and white label reports on Professional",
+  "mobileApp": null,
+  "bestFor": "marketing teams that want social posts on the same calendar as the rest of their marketing",
+  "pros": [
+   "Social posts sit on one calendar with the rest of your marketing",
+   "Social Media MCP for Claude and ChatGPT from Starter",
+   "ReQueue reshares evergreen posts to fill gaps"
+  ],
+  "cons": [
+   "Starter includes 1 user seat, and extra profiles cost $5 a month each",
+   "Approvals and the 9-network inbox need Professional"
+  ],
+  "quotes": {
+   "kind": "Social Media Management On The World's Best Calendar | Plan your social media and the rest of your marketing on one calendar your whole team can see.",
+   "mastodon": "LinkedIn | Mastodon | Pinterest",
+   "trial": "Try any plan free for 14 days.",
+   "starter": "$29 USD | Billed Annually | Includes 1 User Seat | Includes 3 Social Profiles | $5/mo for each additional profile",
+   "monthly": "Billed Monthly | $39/month | $59/month",
+   "professional": "$49 USD | Includes 2 User Seats | Add 1 additional seat for $29/mo | Includes 5 Social Profiles",
+   "suite": "Custom plans starting at only $69/month",
+   "free": "Looking for the free plan? Schedule up to 15 posts at a time on 1 profile.",
+   "starterIncludes": "Unlimited Social Scheduling & Publishing | Social Automation (ReQueue) | Social Media Analytics & Reports | Social Inbox (Facebook & Instagram) | AI Social Assistant & AI Campaign Assistant | Social Media MCP (Claude, ChatGPT & More)",
+   "proIncludes": "Advanced Inbox (9 Networks) | Inbox Saved Replies & AI Replies | Advanced Social Analytics & AI Insights | Custom Reports & Dashboards | Social Message Approvals | White Labeling, Client Calendars",
+   "requeue": "Pick your evergreen posts, and ReQueue reshares them to fill the gaps in your schedule.",
+   "ai": "Tell AI Campaign Assistant what you're promoting, and it drafts the whole campaign for you to review.",
+   "unlimited": "All paid plans allow unlimited publishing to all major social networks",
+   "altTags": "AI-Written Alt Tags",
+   "bestFor": "Best for the one-person marketing department. | Best for small marketing teams and agencies."
+  },
+  "name": "CoSchedule",
+  "home": "https://coschedule.com",
+  "pricing": "https://coschedule.com/pricing",
+  "domain": "coschedule.com",
+  "captured": "December 2026",
+  "priceShort": "$29/mo",
+  "priceLine": "Starter $29 and Professional $49 a month billed yearly ($39 and $59 billed monthly); Suite from $69 a month; free plan",
+  "freeShort": "15 posts",
+  "freeLine": "Schedule up to 15 posts at a time on 1 profile",
+  "trialShort": "14 days",
+  "vendorBestFor": "One-person marketing departments, small marketing teams and agencies",
+  "kind": "a social media management tool built on a marketing calendar, where social posts sit next to the rest of your marketing"
  }
 }

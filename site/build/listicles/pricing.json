@@ -1353,5 +1353,64 @@
     "start": "Free; Premium $6/month (annual)",
     "free": true,
     "note": "Captured with Annually selected (\"Save up to 25%\"); monthly prices were not captured. Every subscription is fully refundable within 7 days, with no separate trial. Memberships can be moved between servers."
+  },
+  "fedica": {
+    "lines": [
+      "Free: $0/month (12 accounts, 1 per platform; up to 10 scheduled posts)",
+      "Publish: $10/month billed annually or $15 billed monthly (15 accounts, up to 100 scheduled posts)",
+      "Grow: $19/month billed annually or $29 billed monthly (adds follower analysis)",
+      "Research: $79/month billed annually or $129 billed monthly (adds competitor analysis and listening, unlimited users)",
+      "Custom: contact us"
+    ],
+    "start": "$10/month (annual)",
+    "free": true,
+    "note": "Captured from fedica.com/pricing/ (served at /signup/) with the 15-accounts default. Prices in USD; the page says plans scale with the size of your social network and that the minimum subscription is one month. No trial shown. Check marks in the plan table did not survive as text, so which plan holds the inbox, MCP and approvals is not stated here."
+  },
+  "socialchamp": {
+    "lines": [
+      "Free: $0 (15 scheduled posts, 3 social accounts, 1 user)",
+      "Standard: $29/month (6 social accounts, 2 users); yearly renews at $278.40/yr",
+      "Professional: $59/month (12 social accounts, 5 users); yearly renews at $566.40/yr",
+      "Agency: $149/month (30 social accounts, unlimited users); yearly renews at $1,430.40/yr",
+      "Enterprise: Custom pricing, contact us"
+    ],
+    "start": "$29/month",
+    "free": true,
+    "note": "Captured on the Bundled Plans tab with yearly billing during a \"Big Holiday Savings\" sale (50% off yearly, 40% off the first 3 months monthly). The sale prices ($14.50, $29.50, $74.50 and the first-year totals) are left out; the struck-through list prices and the yearly renewal prices are used. A Pay Per Profile tab exists but was not captured as text. X (Twitter) is a paid add-on."
+  },
+  "nuelink": {
+    "lines": [
+      "Standard: $192/year billed yearly or $24/month billed monthly (10 social channels, 1 brand, 1 member)",
+      "Premium: $432/year billed yearly or $54/month billed monthly (30 social channels, 3 brands, 3 members)",
+      "Business: $672/year billed yearly or $84/month billed monthly (60 social channels, 6 brands, 6 members)",
+      "Agency: $960/year billed yearly or $120/month billed monthly (100 social channels, 10 brands)",
+      "Agency-Plus: $2,400/year billed yearly or $300/month billed monthly (300 social channels, 30 brands)"
+    ],
+    "start": "$192/year (annual)",
+    "free": false,
+    "note": "Captured during a Black Friday sale (\"6 months free in your first year\", 25% off the first 3 monthly payments, ending December 3). Sale prices ($12, $27, $42, $60, $150 a month and the first-year totals) are left out; the regular yearly price after the first year and the regular monthly price are used. Prices in USD. 7-day free trial; no free plan shown."
+  },
+  "socialbu": {
+    "lines": [
+      "Free: $0 (3 social accounts, 10 lifetime posts; no X)",
+      "Starter: $22/month billed yearly ($261 annually; 8 social accounts)",
+      "Growth: $59/month billed yearly ($711 annually; 20 social accounts)",
+      "Agency: $149/month billed yearly ($1791 annually; 50 social accounts)",
+      "Custom plan: request a demo"
+    ],
+    "start": "$22/month (annual)",
+    "free": true,
+    "note": "Captured with yearly billing shown (\"Save 25%\"); monthly prices were not captured. 7-day free trial on paid plans. Extra social accounts $3.00/month each, billed yearly."
+  },
+  "coschedule": {
+    "lines": [
+      "Free: $0 (up to 15 posts scheduled at a time on 1 profile)",
+      "Starter: $29/month billed annually or $39/month billed monthly (1 user, 3 social profiles)",
+      "Professional: $49/month billed annually or $59/month billed monthly (2 users, 5 social profiles)",
+      "Suite: custom plans from $69/month"
+    ],
+    "start": "$29/month (annual)",
+    "free": true,
+    "note": "Prices in USD. Extra social profiles $5/mo each; an extra Professional seat $29/mo (limit 3 users). 14-day free trial on any plan. The site showed a Black Friday banner (\"CoSchedule For Over 70% Off\"); no sale price is used. Mastodon is listed in the plan comparison; the Mastodon announcement (coschedule-mastodon.txt) says posts publish to any Mastodon server you connect."
   }
 }

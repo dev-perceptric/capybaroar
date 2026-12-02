@@ -171,16 +171,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 91 | 11 Best Social Media Tools for Graphic Designers | `social-media-tool-graphic-designers` | list | todo | `best-crm-graphic-designers` |
-| 92 | 12 Best Social Media Tools for Hospitals and Health Systems | `social-media-tool-hospitals-health-systems` | list | todo | `best-crm-healthcare-solutions` |
-| 93 | 11 Best Social Media Tools for Asset Managers | `social-media-tool-asset-managers` | list | todo | `best-crm-hedge-funds` |
-| 94 | 12 Best Instagram Tools for Influencers | `instagram-tools-for-influencers` | list | todo | `best-crm-instagram-influencers` |
-| 95 | The 11 Best Mastodon Scheduling Tools | `mastodon-scheduling-tools` | list | todo | `best-crm-integrations-with-whatsapp-features-and-benefits-explained` |
-| 96 | 12 Best LinkedIn Content Tools for Investment Advisors in 2027 | `linkedin-content-tool-investment-advisors` | list | todo | `best-crm-investment-advisors` |
-| 97 | 11 Best Social Media Tools for Investment Banks (2027) | `social-media-tools-investment-banks` | list | todo | `best-crm-investment-banking` |
-| 98 | Top 12 Social Media Tools for Investor Relations Teams in 2027 | `social-media-tools-investor-relations` | list | todo | `best-crm-investor-relations` |
-| 99 | 11 Best Social Media Schedulers for iPad in 2027 | `social-media-schedulers-ipad` | list | todo | `best-crm-ipad-users` |
-| 100 | Top 12 Best Social Media Scheduling Apps for iPhone in 2027 | `social-media-scheduling-apps-iphone` | list | todo | `best-crm-iphone-users` |
+| 91 | 11 Best Social Media Tools for Graphic Designers | `social-media-tool-graphic-designers` | list | scheduled 12-21 15:49 UTC | `best-crm-graphic-designers` |
+| 92 | 12 Best Social Media Tools for Hospitals and Health Systems | `social-media-tool-hospitals-health-systems` | list | scheduled 12-20 19:51 UTC | `best-crm-healthcare-solutions` |
+| 93 | 11 Best Social Media Tools for Asset Managers | `social-media-tool-asset-managers` | list | scheduled 12-20 08:18 UTC | `best-crm-hedge-funds` |
+| 94 | 12 Best Instagram Tools for Influencers | `instagram-tools-for-influencers` | list | scheduled 12-21 08:18 UTC | `best-crm-instagram-influencers` |
+| 95 | The 11 Best Mastodon Scheduling Tools | `mastodon-scheduling-tools` | list | scheduled 12-21 11:41 UTC | `best-crm-integrations-with-whatsapp-features-and-benefits-explained` |
+| 96 | 12 Best LinkedIn Content Tools for Investment Advisors in 2027 | `linkedin-content-tool-investment-advisors` | list | scheduled 12-21 12:14 UTC | `best-crm-investment-advisors` |
+| 97 | 11 Best Social Media Tools for Investment Banks (2027) | `social-media-tools-investment-banks` | list | scheduled 12-20 19:22 UTC | `best-crm-investment-banking` |
+| 98 | Top 12 Social Media Tools for Investor Relations Teams in 2027 | `social-media-tools-investor-relations` | list | scheduled 12-20 12:40 UTC | `best-crm-investor-relations` |
+| 99 | 11 Best Social Media Schedulers for iPad in 2027 | `social-media-schedulers-ipad` | list | scheduled 12-20 15:55 UTC | `best-crm-ipad-users` |
+| 100 | Top 12 Best Social Media Scheduling Apps for iPhone in 2027 | `social-media-scheduling-apps-iphone` | list | scheduled 12-21 06:25 UTC | `best-crm-iphone-users` |
 
 ### Batch 11: Best Tools Listicles
 
