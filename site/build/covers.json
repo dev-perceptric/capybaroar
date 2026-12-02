@@ -86,5 +86,7 @@
   {"slug": "social-media-schedulers-lightroom-users", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "buffer.com", "tailwindapp.com"]},
   {"slug": "social-media-tools-b2b-marketing", "type": "list", "bg": "yolk", "tools": ["buffer.com", "agorapulse.com", "canva.com", "taplio.com"]},
   {"slug": "social-media-tools-investors-vcs", "type": "list", "bg": "yolk", "tools": ["typefully.com", "taplio.com", "brand24.com", "sproutsocial.com"]},
-  {"slug": "social-media-tool-b2b-startups", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "canva.com", "chatgpt.com"]}
+  {"slug": "social-media-tool-b2b-startups", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "canva.com", "chatgpt.com"]},
+  {"slug": "social-media-scheduling-app-android", "type": "channel", "network": "instagram", "photo": "coffee", "face": "maya"},
+  {"slug": "linkedin-cold-outreach-tools", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"}
 ]

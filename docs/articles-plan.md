@@ -96,16 +96,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 41 | 11 Best Social Media Management Tools for Agencies | `social-media-management-tools-agencies` | list | todo | `best-crm-agency-needs` |
-| 42 | 12 Best Social Media Scheduling Apps for Android | `social-media-scheduling-app-android` | list | todo | `best-crm-android-users` |
-| 43 | 11 Best Social Media Schedulers for Squarespace Users (2027) | `social-media-schedulers-squarespace-users` | list | todo | `best-crm-apollo-users` |
-| 44 | 12 Best LinkedIn Tools for B2B SaaS in 2027 | `linkedin-tools-b2b-saas` | list | todo | `best-crm-b2b-saas` |
-| 45 | 11 Best Social Media Tools for B2B Marketing (2027) | `social-media-tools-b2b-marketing` | list | todo | `best-crm-b2b-sales` |
-| 46 | 12 Best Social Media Tools for B2B Startups in 2027 | `social-media-tool-b2b-startups` | list | todo | `best-crm-b2b-startups` |
-| 47 | The 11 Best Social Media Tools for Bookkeepers | `social-media-tools-bookkeepers` | list | todo | `best-crm-bookkeepers` |
-| 48 | 12 Best Social Media Tools for Investors and VCs (2027) | `social-media-tools-investors-vcs` | list | todo | `best-crm-business-angels` |
-| 49 | 11 Best Social Media Schedulers for Lightroom Users (2027) | `social-media-schedulers-lightroom-users` | list | todo | `best-crm-clay-users` |
-| 50 | The 12 Best Tools for LinkedIn Cold Outreach for Your Business | `linkedin-cold-outreach-tools` | list | todo | `best-crm-cold-calling` |
+| 41 | 11 Best Social Media Management Tools for Agencies | `social-media-management-tools-agencies` | list | scheduled 12-11 22:45 UTC | `best-crm-agency-needs` |
+| 42 | 12 Best Social Media Scheduling Apps for Android | `social-media-scheduling-app-android` | list | scheduled 12-10 18:21 UTC | `best-crm-android-users` |
+| 43 | 11 Best Social Media Schedulers for Squarespace Users (2027) | `social-media-schedulers-squarespace-users` | list | scheduled 12-11 15:42 UTC | `best-crm-apollo-users` |
+| 44 | 12 Best LinkedIn Tools for B2B SaaS in 2027 | `linkedin-tools-b2b-saas` | list | scheduled 12-11 16:29 UTC | `best-crm-b2b-saas` |
+| 45 | 11 Best Social Media Tools for B2B Marketing (2027) | `social-media-tools-b2b-marketing` | list | scheduled 12-10 08:08 UTC | `best-crm-b2b-sales` |
+| 46 | 12 Best Social Media Tools for B2B Startups in 2027 | `social-media-tool-b2b-startups` | list | scheduled 12-11 08:42 UTC | `best-crm-b2b-startups` |
+| 47 | The 11 Best Social Media Tools for Bookkeepers | `social-media-tools-bookkeepers` | list | scheduled 12-10 13:10 UTC | `best-crm-bookkeepers` |
+| 48 | 12 Best Social Media Tools for Investors and VCs (2027) | `social-media-tools-investors-vcs` | list | scheduled 12-11 17:36 UTC | `best-crm-business-angels` |
+| 49 | 11 Best Social Media Schedulers for Lightroom Users (2027) | `social-media-schedulers-lightroom-users` | list | scheduled 12-10 18:50 UTC | `best-crm-clay-users` |
+| 50 | The 12 Best Tools for LinkedIn Cold Outreach for Your Business | `linkedin-cold-outreach-tools` | list | scheduled 12-10 10:47 UTC | `best-crm-cold-calling` |
 
 ### Batch 6: Best Tools Listicles
 
