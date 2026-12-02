@@ -102,5 +102,9 @@
   {"slug": "compliant-social-media-scheduler-financial-advisors", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"},
   {"slug": "social-media-tool-fintech", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "brand24.com", "agorapulse.com"]},
   {"slug": "social-media-tool-organic-and-paid-campaigns", "type": "list", "bg": "yolk", "tools": ["agorapulse.com", "metricool.com", "hootsuite.com", "predis.ai"]},
-  {"slug": "social-media-tool-mortgage-brokers", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "socialpilot.co", "publer.com"]}
+  {"slug": "social-media-tool-mortgage-brokers", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "socialpilot.co", "publer.com"]},
+  {"slug": "social-media-tool-financial-planners", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "loomly.com", "advisorstream.com"]},
+  {"slug": "chatgpt-apps-for-social-media", "type": "list", "bg": "yolk", "tools": ["chatgpt.com", "hootsuite.com", "buffer.com", "metricool.com"]},
+  {"slug": "social-media-tool-creatives", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "capcut.com", "tailwindapp.com"]},
+  {"slug": "social-media-tool-audience-insights", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "brand24.com", "brandwatch.com"]}
 ]
