@@ -88,5 +88,9 @@
   {"slug": "social-media-tools-investors-vcs", "type": "list", "bg": "yolk", "tools": ["typefully.com", "taplio.com", "brand24.com", "sproutsocial.com"]},
   {"slug": "social-media-tool-b2b-startups", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "canva.com", "chatgpt.com"]},
   {"slug": "social-media-scheduling-app-android", "type": "channel", "network": "instagram", "photo": "coffee", "face": "maya"},
-  {"slug": "linkedin-cold-outreach-tools", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"}
+  {"slug": "linkedin-cold-outreach-tools", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"},
+  {"slug": "social-media-tool-independent-consultants", "type": "list", "bg": "yolk", "tools": ["buffer.com", "authoredup.com", "canva.com", "claude.com"]},
+  {"slug": "social-media-tool-engineering-firms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "planable.io", "agorapulse.com", "canva.com"]},
+  {"slug": "social-media-tool-conferences-trade-shows", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "brand24.com", "opus.pro", "capcut.com"]},
+  {"slug": "linkedin-tool-executive-coaches", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "hypefury.com", "canva.com", "claude.com"]}
 ]
