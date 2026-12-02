@@ -1264,5 +1264,94 @@
     "start": "$320/month",
     "free": false,
     "note": "One plan with the whole platform; the price calculator starts at 2 users and 1,500 contacts. A free trial is offered (\"Try for free\"), length not shown. \"Ask us about current promotional offers\" is shown; no offer price is used here. Text marketing is U.S. only. The pages name no social media publishing or social inbox."
+  },
+  "mee6": {
+    "lines": [
+      "Free: $0 (free column in the plan comparison)",
+      "Monthly: $11.99/month",
+      "Yearly: $49.99/year",
+      "Lifetime: $89.99, paid once"
+    ],
+    "start": "$11.99/month",
+    "free": true,
+    "note": "Regular prices only. The page was running a Cyber Week sale (-50%: $5.99 for the first month, $24.99 for the first year, $44.99 lifetime), which is left out. Every plan is fully refundable for 7 days and transferable to another server; Yearly and Lifetime include the Bot Personalizer addon. The plan comparison has a Free column; which features are free shows only as icons."
+  },
+  "carlbot": {
+    "lines": [
+      "Free: $0 (up to 250 reaction roles per server)",
+      "Premium: price not shown; bought on Patreon or Discord"
+    ],
+    "start": "Free; Premium price not shown",
+    "free": true,
+    "note": "The Premium page (carl.gg/get-premium) compares Free and Premium limits but shows no price; it links to Patreon and to the Discord app store. Patreon tiers can cover several servers; a Discord subscription covers one server. Cancel anytime. No trial shown."
+  },
+  "dyno": {
+    "lines": [
+      "Free: $0 (automod, tickets, 25 custom commands, 3 reaction role menus)",
+      "Standard: $49.99/year ($4.17/month billed yearly, one server)",
+      "Premium: $59.99/year ($5.00/month billed yearly, one server, social integrations)",
+      "Custom: $99.99/year ($8.33/month billed yearly, fully hosted custom bot)"
+    ],
+    "start": "$49.99/year",
+    "free": true,
+    "note": "Captured with Yearly selected on the Server tab; monthly prices were not captured, nor the Battle Pass tab. Each plan covers one server of your choice. No trial shown."
+  },
+  "statbot": {
+    "lines": [
+      "Free: $0 (stats, channel counters, dashboard)",
+      "Upgrades: History, Data+, Drilldowns, Statroles+ and Statdocks+, priced on the upgrade page"
+    ],
+    "start": "Free; upgrade prices not shown",
+    "free": true,
+    "note": "Statbot has no public pricing page: statbot.net/premium returned \"404 Not Found | You may need to log in to view this page.\" The pricing capture is the Statbot Premium docs page (docs.statbot.net/docs/usage/premium-upgrades), which lists five upgrades and stacking discounts but no prices. \"Free\" is inferred from the bot being free to invite with upgrades optional; the word free is not on the captured pages."
+  },
+  "tickettool": {
+    "lines": [
+      "Standard: Free",
+      "Premium Monthly: $7.99/month"
+    ],
+    "start": "$7.99/month",
+    "free": true,
+    "note": "Only a monthly Premium price is shown. The feature list under each plan is the same text; which ones Standard lacks shows only as icons, so only the Premium Features section is used for what Premium adds. No trial shown."
+  },
+  "sesh": {
+    "lines": [
+      "Free: $0 (events, RSVPs, reminders and polls)",
+      "Premium: $6.99/month (1 server)",
+      "Premium Bundle: $12.99/month (3 servers)",
+      "sesh Pro: $24.99/month (1 server, API, webhooks, custom branding, business license)"
+    ],
+    "start": "$6.99/month",
+    "free": true,
+    "note": "Captured with Monthly selected; Yearly (save 30%) and One-Time prices were not captured. Each paid plan shows Start Free Trial; the trial length is not stated. A custom sesh instance is quoted on request."
+  },
+  "wick": {
+    "lines": [
+      "Premium: $5/month",
+      "VIP: $20/month (12 premium servers)"
+    ],
+    "start": "$5/month",
+    "free": false,
+    "note": "Plans show after pressing PLANS on wickbot.com/premium; the pricing text holds both views. Prices are labeled \"PER MONTH\"; no yearly price shown. The bot is free to invite, but the pages do not state a free plan, so \"free\" is false here. No trial shown."
+  },
+  "arcane": {
+    "lines": [
+      "Free: $0 (basic features, role rewards and leaderboards)",
+      "Monthly plan: $7/month",
+      "Yearly plan: $75/year"
+    ],
+    "start": "$7/month",
+    "free": true,
+    "note": "Both plans include the bot customizer and can be transferred to another server once. Refunds only in certain situations, per its refund policy. No trial shown."
+  },
+  "apollo": {
+    "lines": [
+      "Free: $0 (unlimited events, 1 recurring event)",
+      "Premium: $6/month, $72 billed annually",
+      "Premium Pro: $20/month, $240 billed annually (cross-post events to multiple servers)"
+    ],
+    "start": "Free; Premium $6/month (annual)",
+    "free": true,
+    "note": "Captured with Annually selected (\"Save up to 25%\"); monthly prices were not captured. Every subscription is fully refundable within 7 days, with no separate trial. Memberships can be moved between servers."
   }
 }

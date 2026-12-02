@@ -9275,5 +9275,673 @@
   "trialShort": "Yes",
   "vendorBestFor": "Small businesses",
   "kind": "a small business CRM with marketing and sales automation, where each contact record holds tags, notes and lead scores"
+ },
+ "mee6": {
+  "id": "mee6",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Free column in the plan comparison; Premium plugins need a paid plan"
+   },
+   {
+    "name": "Monthly",
+    "price": "$11.99/month",
+    "billing": "monthly",
+    "limits": "All Premium plugins; fully refundable for 7 days; transferable to another server"
+   },
+   {
+    "name": "Yearly",
+    "price": "$49.99/year",
+    "billing": "yearly",
+    "limits": "All Premium plugins plus the Bot Personalizer addon; fully refundable for 7 days"
+   },
+   {
+    "name": "Lifetime",
+    "price": "$89.99 one-time",
+    "billing": "one-time",
+    "limits": "Paid only once; Bot Personalizer addon included; fully refundable for 7 days"
+   }
+  ],
+  "priceFrom": "$11.99/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free to add, with a Free column in the plan comparison; Premium unlocks every Premium plugin",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that want one bot for welcome messages, reaction roles, levels, tickets and social alerts",
+  "pros": [
+   "Welcome messages, reaction roles, levels, polls, giveaways and a ticketing plugin in one bot",
+   "Social alerts for Twitch, YouTube, X, Instagram, TikTok, Bluesky, Kick, Reddit and RSS feeds",
+   "Used by more than 21 million servers, per its page"
+  ],
+  "cons": [
+   "Many plugins and higher limits need Premium",
+   "Premium is $11.99 a month at the regular price, which can add up over a year"
+  ],
+  "quotes": {
+   "kind": "MEE6 is a complete Discord bot, easy-to-use, that millions of Discord servers worldwide trust to manage, entertain, and grow their community.",
+   "welcome": "Creative Welcome Messages",
+   "reactionRoles": "You can streamline the role-assigning process and allow members to auto-assign roles simply by reacting to a Discord message.",
+   "levels": "Elevate your server's activity by implementing our text-based leveling system, designed to track and reward your most active members.",
+   "tickets": "Make Moderation Easier With a MEE6 Ticketing Plugin",
+   "automod": "Take control of your server's moderation with filters. Keep each user happy with the auto-mod.",
+   "automation": "The MEE6 automation plugin enables you to automate actions on the Discord application.",
+   "socialAlerts": "Social Alerts | Subreddits | Twitch accounts | X accounts | YouTube channels | Instagram accounts | RSS feeds | TikTok accounts | Bluesky accounts | Kick accounts",
+   "alerts": "Stay connected with your community by sending them real-time notifications whenever you go live to play games on Twitch, upload a new video on YouTube, post on X, or make a post on Instagram.",
+   "timed": "Timed messages",
+   "stats": "Basic channel stats counters | Social channel stats counters",
+   "polls": "Take Polls With the MEE6 Poll Plugin",
+   "giveaways": "Hold Fun Giveaways",
+   "plans": "Lifetime | Yearly | Monthly",
+   "monthly": "$11.99 $5.99 for the first month",
+   "yearly": "$143.88 $24.99 for the first year, $49.99 after",
+   "lifetime": "$89.99 $44.99 paid only once",
+   "sale": "CYBER WEEK | -50%",
+   "refund": "Fully refundable for 7 days | Transferable to another server",
+   "personalizer": "Bot Personalizer addon included",
+   "free": "PLANS COMPARISON | Free | Premium",
+   "premium": "Unlock the full potential of your server by getting unrestricted access to all",
+   "users": "MEE6 is trusted and used by more than 21 million servers",
+   "bestFor": "The best all-in-one bot"
+  },
+  "name": "MEE6",
+  "home": "https://mee6.xyz/en",
+  "pricing": "https://mee6.xyz/en/premium",
+  "domain": "mee6.xyz",
+  "captured": "December 2026",
+  "priceShort": "$11.99/mo",
+  "priceLine": "Premium $11.99 a month, $49.99 a year or $89.99 once for lifetime (regular prices; a Cyber Week sale was running)",
+  "freeShort": "Free",
+  "freeLine": "Free to add; Premium plugins need a paid plan",
+  "trialShort": null,
+  "vendorBestFor": "Discord servers that want to manage, entertain and grow their community",
+  "kind": "a complete Discord bot that helps servers manage, entertain and grow their community, with welcome messages, reaction roles, levels, tickets and social alerts"
+ },
+ "carlbot": {
+  "id": "carlbot",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Up to 250 reaction roles per server, 5 YouTube channel alerts, 2 Twitch stream alerts, 100 weblog entries"
+   },
+   {
+    "name": "Premium",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Price not shown; bought on Patreon or Discord; 1,000 reaction roles, 20 YouTube and 5 Twitch alerts, levels, sticky messages, temporary channels"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Free tier with up to 250 reaction roles per server",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that want reaction roles, automod and logging in one free bot",
+  "pros": [
+   "Up to 250 reaction-role pairs per server, or 1,000 on Premium",
+   "Automod blocks bad links, spam, mass mentions and slurs, with per-rule punishments",
+   "Logs deleted and edited messages, joins, leaves, role changes and bans"
+  ],
+  "cons": [
+   "No prices on its Premium page; you buy through Patreon or Discord",
+   "Levels, sticky messages and temporary channels need Premium"
+  ],
+  "quotes": {
+   "kind": "Supercharge Your Discord With Carl-bot. | An All-in-one discord bot, trusted by",
+   "reactionRoles": "Up to 250 reaction-roles pairs per server with unique, verify, reversed, binding and temporary modes.",
+   "moderation": "Modlogs, timed punishments, sticky roles, full infraction history, everything your mod team needs.",
+   "automod": "Block bad links, spam, mass mentions, attachment spam and slurs. Per-rule punishments, custom rate limits and channel whitelists.",
+   "logging": "Deleted and edited messages, joins, leaves, role changes, bans, invites; split across channels to keep things tidy.",
+   "greetings": "Greet new members with rich embeds and variables. Send a separate DM, set a farewell, and announce bans cleanly.",
+   "suggestions": "Let members suggest ideas and vote on them. Anonymous mode, mod responses and a dedicated decision log.",
+   "notifications": "Lightning-fast Twitch and YouTube alerts so your server never misses a stream or new upload.",
+   "free": "Higher limits, exclusive tools and quality-of-life upgrades for communities that have outgrown the free tier.",
+   "buy": "Buy on Patreon | Buy on Discord",
+   "table": "Reaction roles per server | 250 | 1,000 | YouTube channel alerts | 5 | 20 | Twitch stream alerts",
+   "levels": "Levels & XP system",
+   "premiumHome": "Custom Avatar and Banner, Higher limits, More reaction roles, More triggers, sticky messages, levels, temp channels, more of everything for serious servers.",
+   "servers": "Yes, with Patreon. Higher Patreon tiers come with extra slots",
+   "cancel": "You can cancel from Patreon or Discord at any time and keep your Premium features until the end of the billing period.",
+   "bestFor": "Get more out of every Discord server you run."
+  },
+  "name": "Carl-bot",
+  "home": "https://carl.gg",
+  "pricing": "https://carl.gg/get-premium",
+  "domain": "carl.gg",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Free tier; Premium price not shown, bought on Patreon or Discord",
+  "freeShort": "Free",
+  "freeLine": "Free tier with up to 250 reaction roles per server",
+  "trialShort": null,
+  "vendorBestFor": "Discord servers of every size, with Premium for communities that outgrow the free tier",
+  "kind": "an all-in-one Discord bot for reaction roles, moderation, automod, logging and welcome messages"
+ },
+ "dyno": {
+  "id": "dyno",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Starboard, tickets, automod, 25 custom commands, 10 autoresponders, 3 reaction role menus, 3 forms, 3 active giveaways"
+   },
+   {
+    "name": "Standard",
+    "price": "$49.99/year",
+    "billing": "yearly",
+    "limits": "$4.17 a month billed yearly; one server; tickets, levels, unlimited commands and modules, advanced automod"
+   },
+   {
+    "name": "Premium",
+    "price": "$59.99/year",
+    "billing": "yearly",
+    "limits": "$5.00 a month billed yearly; one server; everything in Standard plus Twitch, YouTube, TikTok, Reddit and Kick integrations"
+   },
+   {
+    "name": "Custom",
+    "price": "$99.99/year",
+    "billing": "yearly",
+    "limits": "$8.33 a month billed yearly; a fully hosted custom Dyno with uploadable avatar, custom username and status"
+   }
+  ],
+  "priceFrom": "$49.99/year",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free for everyone: starboard, tickets, automod, 25 custom commands and 3 reaction role menus",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that want moderation and automod set up from a web dashboard",
+  "pros": [
+   "Free plan with automod, tickets, 25 custom commands and 3 reaction role menus",
+   "Advanced automod, levels and unlimited commands on Standard, from $4.17 a month billed yearly",
+   "Twitch, YouTube, TikTok, Reddit and Kick alerts on Premium"
+  ],
+  "cons": [
+   "Standard and Premium each cover one server of your choice",
+   "Social alerts need Premium at $59.99 a year"
+  ],
+  "quotes": {
+   "kind": "A fully customizable server moderation Discord bot for your Discord server that features a simple and intuitive web dashboard.",
+   "users": "Dyno is used on over 11.7 million servers",
+   "plans": "Standard | Premium | Custom",
+   "standard": "Standard Premium for one server of your choice. | 4.17 | Billed as $49.99 / year",
+   "standardFeatures": "Tickets NEW | Levels | Unlimited commands and modules | Advanced Automod",
+   "premium": "Dyno Premium for one server of your choice. | 5.00 | Billed as $59.99 / year",
+   "integrations": "Twitch Integration | YouTube Integration | TikTok Integration | Reddit Integration | Kick Integration",
+   "custom": "A fully hosted custom Dyno Premium. | 8.33 | Billed as $99.99 / year",
+   "customFeatures": "Uploadable Avatar | Custom Username | Custom Bot Status",
+   "billing": "MonthlyYearlyBetter deal",
+   "free": "Free for Everyone | Starboard | Tickets | Automod | 25 Custom Commands | 10 Autoresponders | 3 Active Giveaways | 3 Forms | 3 Reaction Role Menus | 3 Autoroles",
+   "automessage": "1 Automessage",
+   "bestFor": "The Discord Bot that does it all. Automatically"
+  },
+  "name": "Dyno",
+  "home": "https://dyno.gg",
+  "pricing": "https://dyno.gg/premium",
+  "domain": "dyno.gg",
+  "captured": "December 2026",
+  "priceShort": "$49.99/yr",
+  "priceLine": "Free plan; Standard $49.99, Premium $59.99 and Custom $99.99 a year, each for one server; monthly prices not captured",
+  "freeShort": "Free",
+  "freeLine": "Free for everyone with automod, tickets and 25 custom commands",
+  "trialShort": null,
+  "vendorBestFor": "Discord servers that want moderation run from a web dashboard",
+  "kind": "a fully customizable server moderation bot for Discord with a simple web dashboard"
+ },
+ "statbot": {
+  "id": "statbot",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Server stats through the bot, channel counters and a dashboard; data older than 30 days needs History"
+   },
+   {
+    "name": "Upgrades",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Five upgrades you pick one by one: History, Data+, Drilldowns, Statroles+ and Statdocks+; stacking discounts; prices on the upgrade page"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Free bot; premium upgrades are optional",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "In-depth data on member and channel activity, through the bot, channel counters or a personal dashboard",
+  "reports": "CSV exports on the dashboard with the Drilldowns upgrade",
+  "mobileApp": null,
+  "bestFor": "community builders who want member and channel activity stats",
+  "pros": [
+   "Server stats through the bot, channel counters or your own dashboard",
+   "Statroles give and remove roles based on activity over time",
+   "Pick only the premium upgrades you want, with stacking discounts"
+  ],
+  "cons": [
+   "No prices in its docs; they show on the upgrade page",
+   "Data older than 30 days needs the History upgrade"
+  ],
+  "quotes": {
+   "kind": "Statbot is the Discord server stats bot you need to build the best communities!",
+   "data": "In-depth data on member and channel activity used to be hard to come by on Discord, until now.",
+   "anywhere": "Access your server stats from anywhere, whether it be through the bot, channel counters, or your server's personalized dashboard.",
+   "counters": "Customizable channel counters",
+   "roles": "Statbot does what leveling bots cannot, give and remove roles based on a member's activity over time.",
+   "users": "Trusted by 938,168 servers",
+   "upgrades": "There are five upgrades available: | History | Data+ | Drilldowns | Statroles+ | Statdocks+",
+   "history": "Data older than 30 days is accessible on all features.",
+   "drilldowns": "Access to more detailed Dashboard pages, CSV exports, etc.",
+   "pick": "We allow you to pick and choose your",
+   "discounts": "you get stacking discounts which can unlock all of Statbot for a fraction of the normal price!",
+   "buy": "Upgrades can be purchased on the upgrade page by any member of a server.",
+   "bestFor": "Begin your journey as a professional community builder!"
+  },
+  "name": "Statbot",
+  "home": "https://statbot.net",
+  "pricing": "https://docs.statbot.net/docs/usage/premium-upgrades",
+  "domain": "statbot.net",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Free bot; five optional upgrades with stacking discounts, priced on the upgrade page",
+  "freeShort": "Free",
+  "freeLine": "Free bot; premium upgrades are optional",
+  "trialShort": null,
+  "vendorBestFor": "Community builders who want server stats",
+  "kind": "a Discord server stats bot that tracks member and channel activity, with channel counters and roles based on activity"
+ },
+ "tickettool": {
+  "id": "tickettool",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Free; ticket panels, transcripts and support roles"
+   },
+   {
+    "name": "Premium Monthly",
+    "price": "$7.99/month",
+    "billing": "monthly",
+    "limits": "Full customization, custom reactions, direct messages, ticket automation, ticket claiming, faster premium-only bot, premium support"
+   }
+  ],
+  "priceFrom": "$7.99/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Standard plan is free",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that run member support through tickets",
+  "pros": [
+   "Tickets open from panels with buttons, and forms ask questions first",
+   "Transcripts keep backups of tickets to review later",
+   "Free Standard plan, with Premium at $7.99 a month"
+  ],
+  "cons": [
+   "Ticket automation, claiming and full customization need Premium",
+   "Built for tickets, so roles, levels or stats may need another bot"
+  ],
+  "quotes": {
+   "kind": "Ticketing without clutter",
+   "panels": "Tickets are created using panels with buttons to keep your channel clean",
+   "forms": "(New) Forms | Ask questions before creating tickets.",
+   "transcripts": "Create backups of your tickets for reviewing later",
+   "tags": "Create custom tags to speed up the support process with predefined messages",
+   "close": "Tickets can be closed and reopened to allow continued support.",
+   "dashboard": "With Ticket Tools dashboard everything is easy to setup",
+   "users": "5,882,937 | Servers",
+   "tickets": "594,644,416 | Created Tickets",
+   "premium": "Premium Monthly | $7.99 | per month",
+   "free": "Standard | Free",
+   "premiumFeatures": "Premium Features | FULL CUSTOMIZATION | CUSTOM REACTIONS | DIRECT MESSAGES | TICKET AUTOMATION | TICKET CLAIMING | PREMIUM SUPPORT",
+   "automation": "Automate the closing or deletion of tickets to keep your server clean of old or unused tickets.",
+   "claiming": "Ticket claiming will allow your support team to claim tickets for easy distribution and management of tickets",
+   "dms": "Send direct messages to your users when tickets are created or closed!",
+   "bestFor": "We offer support on our discord for setup and configuration"
+  },
+  "name": "Ticket Tool",
+  "home": "https://tickettool.xyz",
+  "pricing": "https://tickettool.xyz/premium",
+  "domain": "tickettool.xyz",
+  "captured": "December 2026",
+  "priceShort": "$7.99/mo",
+  "priceLine": "Standard free; Premium $7.99 a month",
+  "freeShort": "Free",
+  "freeLine": "Standard plan is free",
+  "trialShort": null,
+  "vendorBestFor": "Discord servers that handle support through tickets",
+  "kind": "a Discord ticket bot: members open support tickets from panels with buttons, with forms, custom tags and transcripts"
+ },
+ "sesh": {
+  "id": "sesh",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Events, RSVPs, reminders, polls, 3 favorite templates, 24 hours of server logs, basic Google Calendar integration"
+   },
+   {
+    "name": "Premium",
+    "price": "$6.99/month",
+    "billing": "monthly",
+    "limits": "Premium for 1 server; repeating events, custom RSVP options, full Google Calendar sync, unlimited server logs and event templates"
+   },
+   {
+    "name": "Premium Bundle",
+    "price": "$12.99/month",
+    "billing": "monthly",
+    "limits": "Premium for 3 servers"
+   },
+   {
+    "name": "sesh Pro",
+    "price": "$24.99/month",
+    "billing": "monthly",
+    "limits": "Premium for 1 server plus API access, webhooks, custom branding and a business license"
+   }
+  ],
+  "priceFrom": "$6.99/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free tier in the feature comparison",
+  "trial": "Free trial on every paid plan; length not stated",
+  "networks": [],
+  "ai": "AI commands, limited on Free with higher limits on paid plans",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that plan events, game nights and meetings in Discord",
+  "pros": [
+   "Create events with a single message, with RSVPs, reminders and timezone conversion",
+   "Time polls help find when everyone is free",
+   "Two-way Google Calendar sync and recurring events on Premium"
+  ],
+  "cons": [
+   "Recurring events and custom RSVP options need Premium",
+   "API, webhooks and a business license need sesh Pro at $24.99 a month"
+  ],
+  "quotes": {
+   "kind": "The Best Calendar Bot For Discord",
+   "users": "4.90m events created on 319k servers with a population of 52.5m users.",
+   "single": "Create events with a single message",
+   "rsvp": "Simple RSVP plus optional reminders.",
+   "timezones": "Automatic timezone conversions. No more time math. Only time magic.",
+   "polls": "Create availability polls to find when everyone is free",
+   "gcal": "Add to Google Calendar or any other calendar app.",
+   "roles": "Grant roles to RSVPers",
+   "premiumHome": "Recurring events | Custom RSVP options | Add Discord roles to attendees | Two way GCal sync",
+   "plans": "Premium | $6.99 | Premium for 1 server",
+   "bundle": "Premium Bundle | $12.99 | Premium for 3 servers",
+   "pro": "sesh Pro | $24.99 | API Access | Webhooks | Business License | Commercial use fully permitted",
+   "billing": "Monthly | Yearly | (save 30%) | One-Time",
+   "trial": "Start Free Trial",
+   "free": "Feature Comparison | Features | Free | Premium | Pro",
+   "ai": "AI command usage | Limited | Higher limits",
+   "logs": "Server logs | 24 hours | Unlimited history",
+   "commercial": "Do I need sesh Pro for commercial use?",
+   "bestFor": "Get your peeps to actually show up."
+  },
+  "name": "Sesh",
+  "home": "https://sesh.fyi",
+  "pricing": "https://sesh.fyi/premium",
+  "domain": "sesh.fyi",
+  "captured": "December 2026",
+  "priceShort": "$6.99/mo",
+  "priceLine": "Free tier; Premium $6.99, Premium Bundle $12.99 (3 servers) and sesh Pro $24.99 a month; yearly saves 30%",
+  "freeShort": "Free",
+  "freeLine": "Free tier in the feature comparison",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Discord servers that plan events together",
+  "kind": "a calendar and event bot for Discord with RSVPs, reminders, time polls and Google Calendar sync"
+ },
+ "wick": {
+  "id": "wick",
+  "plans": [
+   {
+    "name": "Premium",
+    "price": "$5/month",
+    "billing": "monthly",
+    "limits": "Advanced anti raid, anti nuke, automod and quarantine; smart backups; advanced lockdown; customizable verification; increased ratelimits"
+   },
+   {
+    "name": "VIP",
+    "price": "$20/month",
+    "billing": "monthly",
+    "limits": "Everything in Premium plus dedicated resources, custom branding, super low latency and 12 premium servers"
+   }
+  ],
+  "priceFrom": "$5/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that need protection from raids, nukes and spam accounts",
+  "pros": [
+   "Built to stop raids and nukes, with advanced anti raid and anti nuke on Premium",
+   "Smart backups, quarantine and a lockdown system on Premium",
+   "VIP covers 12 premium servers with custom branding"
+  ],
+  "cons": [
+   "Its pages say little about what the free bot includes",
+   "Built for security, so welcome messages, events or stats may need another bot"
+  ],
+  "quotes": {
+   "kind": "Discord moderation and security that is always one step ahead",
+   "stats": "Raids Stopped | Nukes Stopped",
+   "premiumHead": "Iron out your Discord server and fully secure it. Go Premium.",
+   "premium": "PREMIUM | PER MONTH | Advanced Anti Raid | Advanced Anti Nuke | Advanced Automod | Advanced Quarantine | Smart Backups | Advanced Lockdown System | Customizable Verification | Increased Ratelimits",
+   "vip": "VIP | 20 | Everything from Premium | Dedicated Resources | Custom Branding | Super Low Latency | 12 Premium Servers",
+   "counts": "PREMIUM SERVERS | 1.3k | TOTAL MEMBERS | 30m | RAIDS STOPPED | 51k",
+   "bestFor": "Discord's largest communities use Premium"
+  },
+  "name": "Wick",
+  "home": "https://wickbot.com",
+  "pricing": "https://wickbot.com/premium",
+  "domain": "wickbot.com",
+  "captured": "December 2026",
+  "priceShort": "$5/mo",
+  "priceLine": "Premium $5 and VIP $20 a month",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Large Discord communities that need security",
+  "kind": "a Discord moderation and security bot that stops raids and nukes, with automod, quarantine and backups"
+ },
+ "arcane": {
+  "id": "arcane",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Basic features; free role rewards and leaderboards; 10 reaction roles, 5 custom commands, 3 counters"
+   },
+   {
+    "name": "Monthly plan",
+    "price": "$7/month",
+    "billing": "monthly",
+    "limits": "All plugins and settings; bot customizer; no commitment; transferable to another server"
+   },
+   {
+    "name": "Yearly plan",
+    "price": "$75/year",
+    "billing": "yearly",
+    "limits": "Billed every year; bot customizer; 1+ month free; transferable to another server"
+   }
+  ],
+  "priceFrom": "$7/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free features for every server, including role rewards and leaderboards",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "servers that want leveling, XP and role rewards to keep members active",
+  "pros": [
+   "Free role rewards and leaderboards for every server",
+   "Message and voice leveling that filters out AFK, muted and idle users",
+   "Auto moderation built on Discord AutoMod, plus counters and logging"
+  ],
+  "cons": [
+   "Free servers get 10 reaction roles and 5 custom commands",
+   "Voice XP needs the premium bot"
+  ],
+  "quotes": {
+   "kind": "Levelup your Discord Server with the best Leveling and Multi-Purpose Discord Bot!",
+   "users": "Join the other 3,100,000 servers.",
+   "leveling": "Arcane provides all servers with free role rewards and leaderboards.",
+   "voice": "Enable voice leveling in your server and let Arcane start calculating voice activity.",
+   "afk": "Voice leveling is powerful and able to filter out users who are afk, mute, deaf, or idling for xp.",
+   "counters": "Quickly and easily setup channel counters to showcase your server's member count, bots, boosts, goals, and more.",
+   "automod": "Prevent spamming, swearing, mass emojis, mass capitals and more with Arcane's Auto Moderation which is built upon Discord AutoMod.",
+   "logging": "Configure Arcane to log members who leave and join your server in less than a minute.",
+   "reactionRoles": "Allow users to give themselves roles with a reaction and give your Discord a modern feel.",
+   "youtube": "With Arcane you can easily setup notifications to be sent directly to your YouTube audience through Discord.",
+   "monthly": "Monthly plan | $7/mo | Billed every month",
+   "yearly": "Yearly plan | $75/y | Billed every year | 1+ month free",
+   "transfer": "Transferable to another server",
+   "free": "Comparison\tFree\tPremium",
+   "leaderboards": "Weekly leaderboards | Monthly leaderboards",
+   "limits": "Reaction roles\n\t\n10\n\t\n100",
+   "commands": "Custom commands\n\t\n5\n\t\n100",
+   "voiceXp": "The premium bot is required for Voice XP to work.",
+   "premiumFrom": "Premium starts at $7.",
+   "bestFor": "Arcane will increase server activity while keeping the server squeaky clean."
+  },
+  "name": "Arcane",
+  "home": "https://arcane.bot",
+  "pricing": "https://arcane.bot/premium",
+  "domain": "arcane.bot",
+  "captured": "December 2026",
+  "priceShort": "$7/mo",
+  "priceLine": "Free features; Premium $7 a month or $75 a year",
+  "freeShort": "Free",
+  "freeLine": "Free role rewards and leaderboards for every server",
+  "trialShort": null,
+  "vendorBestFor": "Discord servers that want more activity",
+  "kind": "a leveling and multi-purpose Discord bot with XP, role rewards, counters, logging and auto moderation"
+ },
+ "apollo": {
+  "id": "apollo",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Unlimited events, 1 recurring event, 1 reminder per event, signup presets, 2 months of event history"
+   },
+   {
+    "name": "Premium",
+    "price": "$6/month",
+    "billing": "yearly",
+    "limits": "$72 billed annually; custom signup options, unlimited recurring events, restricted events, up to 5 custom reminders, roles for attendees"
+   },
+   {
+    "name": "Premium Pro",
+    "price": "$20/month",
+    "billing": "yearly",
+    "limits": "$240 billed annually; cross-post events to multiple servers, custom bot name, bio, avatar and banner, priority support"
+   }
+  ],
+  "priceFrom": "$6/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan with unlimited events, 1 recurring event and 1 reminder per event",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "event organizers who want one-click signups, reminders and recurring events in Discord",
+  "pros": [
+   "Free plan with unlimited events and one-click signups",
+   "Scheduled event posts, custom reminders and roles for attendees",
+   "Cross-post events to multiple servers on Premium Pro"
+  ],
+  "cons": [
+   "The free plan allows 1 recurring event and 1 reminder per event",
+   "No separate free trial, though paid plans are refundable within 7 days"
+  ],
+  "quotes": {
+   "kind": "A dashboard for event organizers. One-click signups in Discord for everyone else.",
+   "head": "Run Discord events your community actually shows up for",
+   "users": "300,000+ | DISCORD SERVERS",
+   "scheduled": "Queue up a month of events in advance, and let Apollo post each one when it",
+   "reminders": "Apollo pings the people who signed up",
+   "roles": "The moment someone signs up, Apollo gives them the role",
+   "gcal": "Apollo syncs to Google Calendar so it shows up alongside everything else in their week.",
+   "free": "Free | For trying Apollo or running a small community. | $0 | Unlimited events | 1 recurring event | 1 reminder per event | Signup presets",
+   "premium": "per month ($72 billed annually) | Custom signup options | Unlimited recurring events | Restricted events | Up to 5 custom reminders | Assign roles to attendees",
+   "pro": "per month ($240 billed annually) | Cross-post events to multiple servers | Custom bot name & bio | Custom bot avatar & banner | Priority support",
+   "billing": "Monthly | Annually | Save up to 25%",
+   "refund": "7-day refund | Cancel anytime | Transferrable between servers",
+   "trial": "Apollo Premium doesn't have a separate trial, but every subscription is fully refundable within 7 days.",
+   "history": "Event history\t2 months\tUnlimited\tUnlimited",
+   "bestFor": "For communities that want more from their events."
+  },
+  "name": "Apollo",
+  "home": "https://apollo.fyi",
+  "pricing": "https://apollo.fyi/premium",
+  "domain": "apollo.fyi",
+  "captured": "December 2026",
+  "priceShort": "$6/mo",
+  "priceLine": "Free plan; Premium $6 and Premium Pro $20 a month billed yearly ($72 and $240 a year)",
+  "freeShort": "Free",
+  "freeLine": "Free plan with unlimited events",
+  "trialShort": null,
+  "vendorBestFor": "Event organizers and communities that run events in Discord",
+  "kind": "a Discord event bot with a dashboard for organizers and one-click signups for members"
  }
 }

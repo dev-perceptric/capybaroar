@@ -125,5 +125,8 @@
   {"slug": "social-media-tools-local-service-businesses", "type": "list", "bg": "yolk", "tools": ["canva.com", "buffer.com", "hootsuite.com", "metricool.com"]},
   {"slug": "social-media-tool-staffing-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "buffer.com", "canva.com", "chatgpt.com"]},
   {"slug": "social-media-scheduler-freelance-managers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "later.com", "planable.io", "metricool.com"]},
-  {"slug": "social-media-tools-crowdfunding-campaigns", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "chatgpt.com", "bitly.com"]}
+  {"slug": "social-media-tools-crowdfunding-campaigns", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "chatgpt.com", "bitly.com"]},
+  {"slug": "discord-community-management-tools", "type": "calendar", "networks": ["discord", "youtube", "x", "instagram"]},
+  {"slug": "social-crm-tracking-followers-leads", "type": "inbox", "networks": ["instagram", "linkedin", "facebook", "x"]},
+  {"slug": "social-media-tool-government-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "smarsh.com"]}
 ]
