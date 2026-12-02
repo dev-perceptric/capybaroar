@@ -1,0 +1,176 @@
+https://sesh.fyi/premium
+captured 2026-12-02
+
+Manual
+Premium
+Blog
+Dashboard
+Manual
+Premium
+Dashboard
+PREMIUM
+UNLOCK THE FULL POWER
+of sesh
+Monthly
+Yearly
+(save 30%)
+One-Time
+Premium
+$6.99
+per
+month
+Premium for 1 server
+Repeating events
+Custom RSVP options
+Full GCal sync
+Unlimited server logs
+Unlimited event templates
+Priority support
+...and much more!
+Start Free Trial
+Best deal
+Premium Bundle
+$12.99
+per
+month
+Premium for 3 servers
+Repeating events
+Custom RSVP options
+Full GCal sync
+Unlimited server logs
+Unlimited event templates
+Priority support
+...and much more!
+Start Free Trial
+sesh Pro
+$24.99
+per
+month
+Premium for 1 server
+All features included, plus more
+API Access
+Automate events and integrations
+Custom Branding
+Your own bot name and avatar
+Webhooks
+Real-time notifications to your services
+Priority Support
+Direct access via Discord and email
+Business License
+Commercial use fully permitted
+Start Free Trial
+View FAQ for info on transfers, commercial use & more
+Looking for custom features or a completely custom bot? See details
+See sesh premium in action
+Custom RSVP options
+
+Create custom RSVP options using your own emojis with attendee limits and waitlists.
+
+Recurring events
+
+Flexible repeat options - daily, weekly, monthly, yearly, by weekday.
+
+Attendee Roles
+
+Add roles to users who sign up and grant access to private event channels.
+
+Two way GCal Sync
+
+Instantly sync events between Discord and Google Calendar - no more delays!
+
+Feature Comparison
+Features
+Free
+Premium
+Pro
+Create and manage events
+Event RSVPs and notifications
+Event editing and deletion
+Event reminders
+Event threads
+Event and poll channels
+Create and manage polls
+Anonymous voting
+Personal reminders
+User preferences
+Server notifications
+Event templates
+3 favorites per server
+Unlimited favorites
+Unlimited favorites
+Server logs
+24 hours
+Unlimited history
+Unlimited history
+Outbound calendar sync
+1 per user/server
+5 per user/server
+30 per user/server
+Google Calendar integration
+Basic
+Full two-way sync
+Full two-way sync
+AI command usage
+Limited
+Higher limits
+Higher limits
+Recurring/repeating events
+Custom RSVP options with limits
+Attendee role automation
+Role-based RSVP restrictions
+Close RSVPs early
+Role-based poll restrictions
+Unlimited live list
+Inbound calendar sync
+5 per user/server
+30 per user/server
+Bidirectional calendar sync
+5 per user/server
+30 per user/server
+Time Finder advanced settings
+Bot name customization
+Bot profile customization
+API access
+Webhooks
+Business license
+
+Each tier includes everything from the previous tier, plus additional capabilities.
+
+Common Questions
+Frequently Asked Questions
+Can I transfer my premium subscription between servers?
+Do I need sesh Pro for commercial use?
+How does upgrade pricing work?
+What is custom branding?
+
+Still have questions? Reach out directly or ask in our Discord server.
+
+Custom sesh Instance
+
+Need something beyond our premium features? Get your own custom version of sesh with personalized branding and features tailored to your organization.
+
+Custom sesh Features
+Custom Integrations
+Dedicated Support Channel
+Enterprise-Grade Security
+Contact Us
+
+Get a custom quote based on your needs
+
+Looking for a completely custom bot? Check out Tunks Labs
+
+Privacy Policy and Terms of Service
+
+
+
+
+© Tunks 2026
+
+contact@tunks.games
+
+
+Group Time Finder
+Roadmap
+
+
+Timestamp Converter

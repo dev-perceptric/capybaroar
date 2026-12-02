@@ -1,0 +1,100 @@
+https://carl.gg
+captured 2026-12-02
+
+Docs
+Invite
+Discord
+Status
+ Games
+Discover
+Premium
+Login
+
+
+Supercharge Your Discord With Carl-bot.
+
+An All-in-one discord bot, trusted by 15,560,103 servers.
+
+Add to Discord
+Why Carl-bot?
+Reaction Roles
+
+Up to 250 reaction-roles pairs per server with unique, verify, reversed, binding and temporary modes.
+
+Learn more
+Moderation
+
+Modlogs, timed punishments, sticky roles, full infraction history, everything your mod team needs.
+
+Learn more
+Automod
+
+Block bad links, spam, mass mentions, attachment spam and slurs. Per-rule punishments, custom rate limits and channel whitelists.
+
+Learn more
+Logging
+
+Deleted and edited messages, joins, leaves, role changes, bans, invites; split across channels to keep things tidy.
+
+Learn more
+Custom Commands
+
+Make your own commands and features using TagScript
+
+Learn more
+Suggestions
+
+Let members suggest ideas and vote on them. Anonymous mode, mod responses and a dedicated decision log.
+
+Learn more
+Greetings
+
+Greet new members with rich embeds and variables. Send a separate DM, set a farewell, and announce bans cleanly.
+
+Learn more
+Permissions
+
+Per-command rules, bulk management on the dashboard, global overrides and redirected output so the bot never gets annoying.
+
+Learn more
+Engagement
+
+Starboard, sticky messages, fun commands like 8ball, roll and toproll to keep your community active.
+
+Learn more
+Notifications
+
+Lightning-fast Twitch and YouTube alerts so your server never misses a stream or new upload.
+
+Learn more
+Gaming
+
+Get notified the moment a game goes free or on a sale across major stores.
+
+Learn more
+Server Discovery
+
+List your community in our public server directory and reach members already looking for servers like yours.
+
+Learn more
+Premium
+
+Custom Avatar and Banner, Higher limits, More reaction roles, More triggers, sticky messages, levels, temp channels, more of everything for serious servers.
+
+Learn more
+Ready to upgrade your server?
+
+Join millions of communities already running on Carl-bot.
+
+Add to Discord
+Read the docs
+Carl.gg
+
+A service provided by BotLabs.gg · All Rights Reserved
+
+Terms of Use
+Privacy Policy
+Copyright Dispute
+GDPR Notice
+Cookie Policy
+EULA

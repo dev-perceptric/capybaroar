@@ -1,0 +1,177 @@
+https://carl.gg/get-premium
+captured 2026-12-02
+
+Docs
+Invite
+Discord
+Status
+ Games
+Discover
+Premium
+Login
+
+
+CARL-BOT PREMIUM
+Get more out of every Discord server you run.
+
+Higher limits, exclusive tools and quality-of-life upgrades for communities that have outgrown the free tier.
+
+Buy on Patreon
+Buy on Discord
+Free vs Premium
+
+What changes the moment you upgrade.
+
+FEATURE
+FREE
+ PREMIUM
+Reaction roles per server
+250
+1,000
+YouTube channel alerts
+5
+20
+Twitch stream alerts
+2
+5
+Weblog entries
+100
+500
+Levels & XP system
+No
+Yes
+Sticky messages
+No
+Yes
+Auto Purge
+No
+Yes
+Voice-role links
+No
+Yes
+Timed reaction roles
+No
+Yes
+Separate farewell channel
+No
+Yes
+Drama Watcher (mod actions)
+No
+Yes
+Custom bot avatar & banner
+No
+Yes
+Everything Premium unlocks
+
+The full toolkit, hand-picked for serious community owners.
+
+Levels & XP
+
+A full leveling system with role rewards, level-up announcements and a public leaderboard. Reward your most engaged members.
+
+Sticky Messages
+
+Pin a message to the bottom of any channel so it's the last thing everyone sees. Save templates and reuse them.
+
+Voice-Role Links
+
+Hand out roles automatically when members join voice channels, and take them away when they leave.
+
+Timed Reaction Roles
+
+Reaction roles that auto-expire after a set duration. Perfect for event access, giveaways and limited drops.
+
+Drama Watcher
+
+Pipe automod incidents into a dedicated channel where mods can take action with reactions instead of digging through logs.
+
+Personalize Carl-bot
+
+Upload a custom avatar and banner so Carl-bot looks like part of your server's brand.
+
+1,000 reaction roles
+
+Limit lifted from 250 to 1,000 per server, room for large communities.
+
+20 YouTube channels
+
+Track up to 20 channels for upload alerts, up from 5.
+
+5 Twitch streams
+
+Track up to 5 streams for live alerts, up from 2.
+
+500 weblog entries
+
+Weblog entries increase from 100 to 500.
+
+Higher purge limits
+
+Clear more messages in a single command.
+
+Separate farewell channel
+
+Goodbye messages in their own dedicated channel, separate from welcome.
+
+Temporary channels
+
+Channels that auto-delete after a set time, perfect for events.
+
+Immediate auto-feeds
+
+Auto-feeds fire instantly instead of waiting for a scheduled tick.
+
+Role-mention toggle in feeds
+
+Fine-grained control over role pings in short auto-feed messages.
+
+Advanced TagScript
+
+Multiple command blocks in a single tag for power users.
+
+Starboard customization
+
+Auto-star new entries and pick a custom emoji for your starboard.
+
+Non-Carl-bot ban logs
+
+Bans handed out by other mods or bots show up in your moderation log too.
+
+Common questions
+Running multiple servers? Can I use Premium on more than one?
+
+Yes, with Patreon. Higher Patreon tiers come with extra slots — each slot covers one server, and you can move slots between servers whenever you want. Discord subscriptions cover a single server per subscription.
+
+Patreon or Discord, which should I pick?
+
+Both unlock the same per-server features. If you only need Premium on one server, either works. If you run multiple servers, Patreon is the one that lets a single subscription cover several at once.
+
+Can I cancel anytime?
+
+Yes. You can cancel from Patreon or Discord at any time and keep your Premium features until the end of the billing period.
+
+What happens if Premium expires?
+
+Your premium-only data stays safe. Premium-only features stop working, and limits drop back to the free tier, but you can resubscribe at any time and pick up where you left off.
+
+Need help deciding?
+
+Hop into our support server and ask. We're happy to walk you through what makes sense for your community.
+
+Ready to upgrade?
+
+Join the communities already running on Carl-bot Premium.
+
+Buy on Patreon
+Buy on Discord
+
+Questions before you buy? Ask in our support server →
+
+Carl.gg
+A service provided by BotLabs.gg | All Rights Reserved
+Terms of Use
+Privacy Policy
+Copyright Dispute Policy
+GDPR Privacy Notice
+Cookie Policy
+End User License Agreement

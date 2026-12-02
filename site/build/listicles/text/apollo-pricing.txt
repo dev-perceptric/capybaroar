@@ -1,0 +1,153 @@
+https://apollo.fyi/premium
+captured 2026-12-02
+
+Apollo
+News
+Premium
+Support
+Dashboard
+Add to Discord
+Free to start. Premium when you outgrow it.
+
+Run events on us. Upgrade when your community needs more.
+
+Monthly
+Annually
+Save up to 25%
+Free
+
+For trying Apollo or running a small community.
+
+$0
+
+Add to Discord
+Unlimited events
+1 recurring event
+1 reminder per event
+Signup presets
+Most popular
+Premium
+
+For communities that want more from their events.
+
+$6
+
+per month ($72 billed annually)
+
+Get Premium
+Everything in Free
+Custom signup options
+Unlimited recurring events
+Restricted events
+Up to 5 custom reminders
+Assign roles to attendees
+Premium Pro
+
+For organizations running events at scale, under their own brand.
+
+$20
+
+per month ($240 billed annually)
+
+Get Premium Pro
+Everything in Premium
+Cross-post events to multiple servers
+Custom bot name & bio
+Custom bot avatar & banner
+Priority support
+
+7-day refund
+·
+Cancel anytime
+·
+Transferrable between servers
+
+Features	Free	Premium	Premium Pro
+Signup presets			
+Limited capacity events			
+Waitlists			
+Event duplication			
+Event history	2 months	Unlimited	Unlimited
+Event reminders	1 per event	Up to 5	Up to 5
+Cross-post events to multiple servers			
+Automation
+Auto-archive old events			
+Schedule event posts			
+Upcoming event digests			
+Recurring events	1 active	Unlimited	Unlimited
+Google Calendar sync	Manual	Automatic	Automatic
+Attendee management
+Private & restricted events			
+Assign roles to attendees			
+Close signups early			
+Add attendees to threads			
+Customization
+Custom signup options			
+Custom reminder messages			
+Custom event colors			
+Branding
+Custom bot name			
+Custom bot avatar			
+Custom bot bio			
+Custom bot banner			
+	Add to Discord	Get Premium	Get Premium Pro
+Frequently asked questions
+
+More questions? Our Discord community can help.
+
+Do you offer refunds?
+
+Yes. Premium subscriptions are fully refundable within 7 days of purchase. If Apollo isn't working out for your community, reach out in our Discord server and we'll process a full refund.
+
+Can I transfer my subscription to a different server?
+
+Yes. If you want to move your Premium subscription to a different Discord server, you can transfer it from your dashboard. There's no limit on how often you can transfer.
+
+Is there a free trial for Premium?
+
+Apollo Premium doesn't have a separate trial, but every subscription is fully refundable within 7 days. Try Premium for your community with no commitment — if it's not the right fit, reach out in our Discord server for a full refund.
+
+What happens to my events if I cancel?
+
+Your events stay accessible from your dashboard, but events using Premium features stop accepting new signups. Any recurring events beyond the free tier's limit will stop posting, and scheduled event posts won't go out either.
+
+How do I manage my subscription?
+
+All subscription management — including upgrading, downgrading, switching billing cycles, transferring between servers, and canceling — is self-serve from your billing dashboard.
+
+Can I switch between monthly and annual billing?
+
+Yes. You can switch between monthly and annual billing anytime from your billing dashboard. Switching to annual immediately credits any unused time from your monthly subscription. Switching from annual to monthly takes effect at the end of your annual term.
+
+Do I need to be a server admin to activate Premium?
+
+No. Anyone with an active Premium subscription can activate it on any server they're a member of — you don't need to be the server owner or have admin permissions.
+
+Do I need a separate subscription for each server?
+
+No. At checkout you can select the quantity, which is how many memberships you're purchasing. Memberships can be freely assigned to Discord servers you're in from your dashboard.
+
+Join our Discord
+Let Apollo take care of your next event.
+Upgrade my server
+Add to Discord
+ABOUT
+Getting Started
+About Apollo
+Premium
+News
+Newsletter
+RESOURCES
+Documentation
+Roadmap
+Feedback
+Blog
+GET IN TOUCH
+Support
+Privacy Policy
+Terms of Service
+JOIN OUR NEWSLETTER
+Subscribe
+
+  
+Apollo Calendar Engine Ltd © 2020–2026

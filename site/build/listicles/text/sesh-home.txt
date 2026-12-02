@@ -1,0 +1,97 @@
+https://sesh.fyi
+captured 2026-12-02
+
+Manual
+Premium
+Blog
+Dashboard
+Manual
+Premium
+Dashboard
+We just launched NoteCat, a new bot that lets you record your voice channels and get live transcripts + summaries, check it out!
+The Best Calendar Bot For Discord
+
+4.90m events created on 319k servers with a population of 52.5m users.
+
+Add to Discord
+Join Support Server
+😀EZPZ event creation
+
+Specify times however the hell you want. No more rigid formats to follow.
+
+Simple RSVP plus optional reminders.
+
+Wanna play Fortnite in a fortnight? We got you covered.
+
+🔍Find a time that fits
+
+Create availability polls to find when everyone is free
+
+Let members vote on their availability through Discord or web
+
+Perfect for scheduling group events and meetings
+
+No more endless back-and-forth about timing
+
+⚙️Ultra customizable
+
+Customize your event image, description, color, and RSVP options
+
+Set attendee limits and manage waitlists
+
+Grant roles to RSVPers
+
+Automatic timezone conversions. No more time math. Only time magic.
+
+📊Poll your peeps
+
+Live-updating results with bar graph
+
+Anonymous poll support
+
+Optionally allow users to add their own answers to the poll
+
+Time polls to help you pick the best time for an event
+
+📅Links to your calendar
+
+Add to Google Calendar or any other calendar app.
+
+Never miss a sesh again.
+
+Get your peeps to actually show up.
+
+Add to Discord
+Features
+ Create events with a single message
+ Handles timezones effortlessly
+ Links to Google Calendar
+ Poll support (vote to pick the best time)
+ Highly configurable
+ Fully optional web interface
+ Exportable event/attendee data
+Premium
+ Recurring events
+ Custom RSVP options
+ Add Discord roles to attendees
+ Two way GCal sync
+ Limit RSVP slots + waitlist
+ Restrict RSVPs and voting by role
+ ...and more!
+Premium
+
+Privacy Policy and Terms of Service
+
+
+
+
+© Tunks 2026
+
+ contact@tunks.games
+
+
+ Group Time Finder
+ Roadmap
+
+
+ Timestamp Converter

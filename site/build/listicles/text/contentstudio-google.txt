@@ -1,0 +1,185 @@
+https://docs.contentstudio.io/articles/bulk-upload-and-schedule-content-6289f54c
+captured 2026-12-02
+
+Bulk upload and schedule content
+Bulk upload and schedule content
+Ask AI about this page
+Copy page
+Open in ChatGPT
+Open in Claude
+Easily schedule hundreds of posts at once—Bulk Schedule allows you to plan and publish hundreds of posts across multiple channels and languages using a single CSV file. Whether you’re preparing campaigns or automating routine tasks, this guide will walk you through everything you need to know to get started quickly.
+In this article:
+How to bulk schedule posts
+Manage individual posts
+Perform bulk action on multiple posts
+FAQs
+The bulk scheduler feature allows you to:
+Populate multilingual data for your posts.
+Choose your social channels.
+Schedule your posts.
+How to Bulk Schedule Posts
+Go to
+Publisher
+→
+Automations
+→
+Bulk Schedule
+.
+On this page, you can view your previously created bulk schedules for the selected social accounts. To create a new one, you have two options:
+Upload Image
+— click this to upload your content as an image file.
+Upload CSV
+— click this to upload a CSV file with your scheduled posts.
+Uploading CSV
+Upload your
+CSV file
+. You can download the template CSV, fill it with your posts using Excel or Google Sheets, and then upload it to ContentStudio.
+Click
+Next
+.
+In this step, select the social channels and options you want to use for your Bulk Schedule.
+Add a
+Title
+for your posts.
+Select a
+Content Category
+if you want to categorize your posts.
+Choose the
+Social Accounts
+you want to publish to.
+Enable the
+Publish first comment
+option if required. You can also use
+Select All
+or
+None
+to apply this setting for selected accounts.
+Once everything is selected, click
+Next
+to proceed.
+The
+Publish first comment
+option is available only for:
+Facebook Pages
+Instagram API Posting Method
+LinkedIn Profiles and Pages
+In this step, schedule your posts for the selected social channels. You have four
+scheduling options
+for your bulk posts. When you select a Content Category while naming your bulk post and choosing accounts, the system automatically lands you on the Content Category tab in the Scheduling step. You’ll also see a note indicating the date and time of your first post according to the next available slot in that category. Click
+Next
+to proceed.
+The
+Schedule Posts
+and
+Save as Draft
+options are only available when you choose
+Use times from CSV
+or
+Regular Intervals
+as your scheduling method.
+The system will thoroughly read and process your CSV file. Once validated, you’ll be able to review and finalize your posts before publishing.
+📒 Once you've reviewed and scheduled your posts, they'll appear in the Planner, ready to be published as per your selected settings.
+Uploading Images
+If you want to upload images yourself, click the
+Upload Image
+option.
+Upload your images from any of the following sources:
+Media Library
+— choose from your previously uploaded files.
+Google Drive
+— import directly from your Google Drive.
+Dropbox
+— import directly from your Dropbox.
+Drag and Drop
+— simply drag and drop your images onto the upload area.
+In this step, select the social channels and options you want to use for your Bulk Schedule.
+Add a
+Title
+for your posts.
+Select a
+Content Category
+if you want to categorize your posts.
+Choose the
+Social Accounts
+you want to publish to.
+Enable the
+Publish first comment
+option if required. You can also use
+Select All
+or
+None
+to apply this setting for selected accounts.
+Once everything is selected, click
+Next
+to proceed.
+Choose your scheduling options for your bulk posts and click
+Next
+.
+You are now at the
+Finalize Your Posts
+step. Here you can:
+Generate captions for posts individually if they don't have one, or click
+Generate All Captions
+to generate captions for all posts at once.
+Edit or delete any post as needed.
+Click the
+Schedule
+button on a post to schedule it individually.
+Bulk select all posts and schedule them all at once.
+Manage individual posts
+Schedule
+You can select an individual post and schedule it by clicking on
+Schedule.
+The post will be accepted and scheduled for the selected posting schedule.
+Edit
+You can edit a post by clicking on the pencil icon in front of each post.
+Your post will appear in the editor, where you can change the text, add any link or image, change the time and date, change social channels, add labels, images, or tasks, etc.
+Remove
+You can remove a post by clicking the pencil icon next to each post.
+The post will be removed from the list.
+Manage bulk posts
+You can also select all or some of the posts and perform
+bulk operations:
+Accept and Schedule
+You can select multiple posts.
+Accept & schedule them in bulk.
+Labels
+You can apply labels to the selected posts.
+View doc
+.
+Campaigns
+You can add campaigns to the selected posts.
+View doc
+.
+Assigned campaigns and labels will be displayed alongside the posts in the table.
+Send for Approval
+You can send the selected posts to the approver, who will then receive an email notification to approve the posts.
+View doc
+.
+Delete
+You can bulk delete the selected posts.
+FAQs
+Q1: How many posts can I schedule using the Bulk Schedule feature?
+A: You can schedule up to 500 posts for your social media channels via the Bulk Schedule recipe.
+Q2: What format should I use for the date and time in the CSV file?
+A: The date and time should be in the format
+dd/mm/yyyy hh:mm
+or
+mm/dd/yyyy hh:mm
+. Ensure consistency to avoid errors.
+Q3: What data can I include in the CSV file?
+A: The CSV file should include columns for Post date and time, Message, Image URL, Link, First Comment, Include Link in Message, Video URL, Post type, and Post title.
+Q4: Can I upload both images and videos for a single post?
+A: Yes, you can include both image and video URLs in your CSV file. However, videos will take priority if both are provided.
+Q5: What happens if my CSV file's date and time format don’t match the selected format?
+A: An invalid date error will occur. To avoid this issue, ensure the formats in the CSV file and the system settings match.
+Was this article helpful?
+Yes
+No
+On this page
+How to Bulk Schedule Posts
+Uploading CSV
+Uploading Images
+Manage individual posts
+Manage bulk posts
+FAQs

@@ -1,0 +1,322 @@
+https://arcane.bot/premium
+captured 2026-12-02
+
+Add to Discord
+Custom Bot
+Leveling
+Support
+Premium
+Login
+PREMIUM
+Add a fresh coat of paint!
+
+Upgrade to Arcane Premium to unlock access to all plugins and settings
+
+Best value
+Monthly plan
+$7/mo
+
+Billed every month
+
+Bot Customizer
+
+No commitment
+
+Transferable to another server
+
+Login to purchase
+Best value
+Yearly plan
+$75/y
+
+Billed every year
+
+Bot Customizer
+
+1+ month free
+
+Transferable to another server
+
+Login to purchase
+
+Purchases are subject to our Terms of Service and Refund Policy.
+
+Comparison	Free	Premium
+
+Basic features
+Basic features and config
+	
+	
+
+
+Bot Customizer
+Custom name, avatar, banner & about-me
+	
+	
+1
+
+
+Voice Leveling
+Voice leveling/xp
+	
+	
+
+
+Custom voice XP values
+	
+	
+
+
+Leveling
+Message leveling/XP
+	
+	
+
+
+Custom XP values
+	
+	
+
+
+Reaction leveling/XP
+	
+	
+
+
+Custom reaction XP values
+	
+	
+
+
+Rank card backgrounds
+	
+	
+
+
+Advanced tags in level-up message
+	
+	
+
+
+Role rewards
+	
+15
+	
+∞
+
+
+Role rewards per level
+	
+1
+	
+3
+
+
+First place role updates
+	
+Daily2
+	
+Hourly2
+
+
+Booster roles
+	
+1
+	
+∞
+
+
+Booster channels
+	
+1
+	
+∞
+
+
+Disable vote booster
+	
+	
+
+
+Leaderboard banner
+	
+	
+
+
+Weekly leaderboards
+	
+	
+
+
+Monthly leaderboards
+	
+	
+
+
+/xp restrictions lifted
+	
+	
+3
+
+
+Moderation
+Moderation plugin
+	
+	
+
+
+Counters
+Total counters
+	
+3
+	
+∞
+
+
+Basic counters
+	
+	
+
+
+Advanced counters
+	
+	
+
+
+Goal counters
+	
+	
+
+
+Logging
+Message logs
+	
+1 hour
+	
+12 hours
+
+
+Advanced voice logs
+	
+	
+
+
+Fast logs
+	
+	
+
+
+Welcomer
+Custom background
+	
+	
+
+
+Welcomer colors
+	
+	
+
+
+Welcome message reactions
+	
+1
+	
+10
+
+
+First message reactions
+	
+1
+	
+10
+
+
+Role Management
+Reaction roles
+	
+10
+	
+100
+
+
+Auto Roles
+	
+1
+	
+10
+
+
+Notifications
+Youtube Alerts
+	
+24
+	
+54
+
+
+Custom commands
+Custom commands
+	
+5
+	
+100
+
+		
+Get Premium
+
+*1 NSFW Images are not allowed and will result in your subscription being canceled and blacklisted from Arcane
+*2 May update slower or quicker than advertised depending on demand of the bot and service. Update frequency not guaranteed
+*3 Restrictions are dynamic. See our docs
+*4 Premium servers can purchase additional notifications. See our docs
+
+Frequently asked questions
+Can I get a refund if I don't like it?
+
+We are willing to provide refunds in only certain situations. Please read our refund policy BEFORE purchasing.
+
+What payment methods do you accept?
+
+We currently support Debit/Credit cards and PayPal. We may add more payment methods in the future.
+
+How do I activate premium after purchase?
+
+Premium is activated immediately after your purchase. If you need help please join our support server.
+
+Can I transfer premium to another server?
+
+Yes. Each premium purchase can be transferred one time to another server.
+
+Where do I manage my subscriptions?
+
+On this page! Just log in with your Discord account and scroll up to "Active Subscriptions".
+
+Where can I get help with my subscription?
+
+In our Discord server (discord.gg/arcane) or by emailing contact@privy.gg
+
+What happens if I cancel?
+
+All premium perks will be disabled until you resubscribe.
+
+Do I need to use the premium bot?
+
+No but we recommend it! The premium bot is required for Voice XP to work.
+
+ARCANE.BOT
+
+Add a fresh coat of paint to your Discord server!
+
+© Copyright Privy.gg LLC 2018-2026. All rights reserved.
+Not affiliated with Discord Inc.
+
+Proudly developed in the United States of America
+
+Invite Arcane
+Home
+Premium
+Documentation
+Dashboard
+Captcha.bot
+Terms of Service
+Privacy Policy
+Refund Policy

@@ -118,5 +118,6 @@
   {"slug": "social-media-tools-insurance-agents", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "hootsuite.com", "metricool.com"]},
   {"slug": "social-media-archiving-tools-financial-services", "type": "inbox", "networks": ["linkedin", "facebook", "instagram", "youtube"]},
   {"slug": "content-planning-app-mac-users", "type": "calendar", "networks": ["instagram", "linkedin", "youtube", "tiktok", "pinterest"]},
-  {"slug": "social-networks-professional-networking", "type": "calendar", "networks": ["linkedin", "bluesky", "mastodon", "discord"]}
+  {"slug": "social-networks-professional-networking", "type": "calendar", "networks": ["linkedin", "bluesky", "mastodon", "discord"]},
+  {"slug": "social-media-schedulers-google-workspace-users", "type": "calendar", "networks": ["youtube", "instagram", "linkedin", "facebook", "tiktok"]}
 ]

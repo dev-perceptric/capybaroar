@@ -1,0 +1,378 @@
+https://www.folk.app/pricing
+captured 2026-12-02
+
+Products
+Solutions
+Resources
+Pricing
+Login
+Get a demo
+Pricing
+
+Every plan starts with a 14-day free trial. No credit card needed.
+
+Pay yearly
+−20%
+​
+$
+€
+Standard
+$24
+per user/month
+
+Billed yearly
+
+Pipeline management
+Email campaigns
+Contact enrichment
+AI Assistants
+AI fields
+LinkedIn extension
+Email, calendar & WhatsApp sync
+Phone call recording
+Try for free
+Premium
+$48
+per user/month
+
+Billed yearly
+
+All in Standard, plus:
+Custom objects & Deals
+Email sequences
+Workspace roles
+Dashboards
+API access & 5,000+ integrations
+More credits for enrichments, messages, AI fields...
+Full history of interactions
+Try for free
+Enterprise
+$80
+per user/month
+
+Starting price, annual billing only
+
+All in Standard & Premium, plus:
+Custom limits for enrichments, messages, AI fields...
+Security control (internal & sensitive interactions)
+Group-level permissions
+1:1 onboarding with a dedicated account manager
+Custom integrations
+Priority support
+Get a demo
+Trusted by 5,000+ companies worldwide
+4.9
+on Product Hunt
+4.8
+on Chrome store
+4.5
+on G2
+
+Features included in each plan
+
+
+Key features
+
+The CRM basics your team needs to manage contacts, companies and deals.
+
+
+Contacts	Unlimited	Unlimited	Unlimited
+People & Companies	
+Included
+	
+Included
+	
+Included
+
+Group & Views	
+Included
+	
+Included
+	
+Included
+
+Pipeline management	
+Included
+	
+Included
+	
+Included
+
+Import/Export CSV	
+Included
+	
+Included
+	
+Included
+
+Auto-merge contacts	
+Included
+	
+Included
+	
+Included
+
+folkX: Chrome extension	
+Included
+	
+Included
+	
+Included
+
+Mobile app	
+Included
+	
+Included
+	
+Included
+
+MCP	
+Included
+	
+Included
+	
+Included
+
+Zapier & Make apps	–
+Not included
+	
+Included
+	
+Included
+
+Rest API	–
+Not included
+	
+Included
+	
+Included
+
+Accounts sync	1/member	5/member	Custom
+Email & calendar providers	Google, Outlook	Google, Outlook	Google, Outlook
+WhatsApp sync	
+Included
+	
+Included
+	
+Included
+
+Objects (deals, etc.)	–
+Not included
+	
+Included
+	
+Included
+
+Dashboards	–
+Not included
+	
+Included
+	
+Included
+
+
+Intelligence
+
+AI that researches, enriches and follows up on your contacts for you.
+
+
+Phone call recording	
+Included
+	
+Included
+	
+Included
+
+Find emails (enrichment)	500/month	1,000/month	Custom
+AI fields	2,000/month	5,000/month	Custom
+Relationship intelligence	
+Included
+	
+Included
+	
+Included
+
+Research Assistant	
+Included
+	
+Included
+	
+Included
+
+Workflow Assistant	1,500/month	10,000/month	Custom
+Follow-up Assistant	
+Included
+	
+Included
+	
+Included
+
+Recap Assistant	
+Included
+	
+Included
+	
+Included
+
+Scan business cards	
+Included
+	
+Included
+	
+Included
+
+Record voice notes	
+Included
+	
+Included
+	
+Included
+
+
+Messages & Sequences
+
+Reach contacts one by one or at scale, right from folk.
+
+
+Messages	2,000/member/month	5,000/member/month	Custom
+Sequences	–
+Not included
+	
+Included
+	
+Included
+
+Save and use templates	
+Included
+	
+Included
+	
+Included
+
+LinkedIn and Gmail templates	
+Included
+	
+Included
+	
+Included
+
+Campaign analytics	
+Included
+	
+Included
+	
+Included
+
+Custom domains	1	3	Custom
+
+Collaboration & admin
+
+Work as a team, with the right access for everyone.
+
+
+Sign-in	Google or email	Google or email	Google or email
+Interaction history	Last 30 per contact	Full history	Full history
+Share lists	
+Included
+	
+Included
+	
+Included
+
+Mentions & Notes	
+Included
+	
+Included
+	
+Included
+
+Reminders	
+Included
+	
+Included
+	
+Included
+
+Workspace roles	–
+Not included
+	
+Included
+	
+Included
+
+Group-level permissions	–
+Not included
+	–
+Not included
+	
+Included
+
+Security controls	–
+Not included
+	–
+Not included
+	
+Included
+
+
+Support
+
+Help from our team, from your first import to day-to-day questions.
+
+
+Migration service	–
+Not included
+	
+Included
+	
+Included
+
+Priority support	–
+Not included
+	–
+Not included
+	
+Included
+
+1:1 onboarding session	–
+Not included
+	–
+Not included
+	
+Included
+
+Dedicated account manager	–
+Not included
+	–
+Not included
+	
+Included
+
+Pay by invoice	–
+Not included
+	–
+Not included
+	
+Included
+
+
+Get started
+	
+Try for free
+	
+Try for free
+	
+Get a demo
+Can I try folk for free with my team?
+
+When you sign up on folk, we automatically activate a 2-week free trial on your workspace, so that you can fully test folk for free with all the premium features.
+
+What happens if I don’t upgrade at the end of the trial?
+Do I need to add my credit card during the free trial?
+How does adding or removing members impact my bill?
+How do I upgrade my plan?
+Can I change my payment method?
+What happens if my payment fails? Like if my credit card expires?
+How do I cancel my paid plan?
+Can I belong to multiple workspaces on folk?
+Can I update my billing details to add the right info on my invoices?
