@@ -1,0 +1,188 @@
+https://apps.apple.com/us/app/trello/id1278508951?mt=12
+captured 2026-12-02
+
+for Mac 
+Search
+Discover
+Arcade
+Create
+Work
+Play
+Develop
+Categories
+Categories
+Categories
+Productivity
+Utilities
+Photo & Video
+Games
+Business
+Education
+Music
+Social Networking
+Trello
+
+Organize anything, together
+
+Only for Mac
+
+Free
+
+View in Mac App Store
+AGE RATING
+4+
+Years
+CATEGORY
+Business
+DEVELOPER
+Trello, Inc.
+LANGUAGE
+EN
++ 51 More
+SIZE
+157.2
+MB
+Mac
+
+Trello gives you perspective over all your projects, at work and at home.
+
+Bring Trello to Mac in a dedicated workspace. The Trello Desktop App features native notifications, powerful enhancements and more - away from the distractions of your browser.
+
+Stay productive with a beautiful minimal interface that doesn’t get in the way of your work.
+Create new cards instantly from anywhere with a Quick Add window.
+Get notified whenever there’s new activity in any of your Trello boards.
+Work on multiple boards at once with multiple windows.
+Set a global shortcut that opens the main window from anywhere.
+Navigate between your starred boards with a quick shortcut.
+Use Touch Bar to view starred boards, create new cards, and open new windows.
+
+All Trello shortcuts work just like the web, including keyboard shortcuts, drag & drop and more.
+
+---
+
+Some useful Trello shortcuts:
+Ctrl+Alt+Space - Open Quick Add window to quickly create a card (customizable)
+Cmd+Shift+N - Create another window
+Right-click on card - quick edit menu
+Cmd+Alt+C - Copy URL of current open card or board
+Cmd+Alt+V - Open any Trello card or board by pasting it into the app from your clipboard
+Cmd+Alt+T - Open app from anywhere (customizable)
+Cmd+1-9 - Quick access to your Starred Boards
+Cmd+Shift+B - Open Boards page
+Cmd+D - Open Default Board
+
+---
+
+Whether it's managing a team, writing an epic screenplay, or just making a grocery list, Trello is your sidekick for getting things done and staying organized.
+
+"Trello is an awesome project management tool that makes collaboration easy and, dare I say, even fun."
+LIFEHACKER
+
+With Trello you can:
+
+• Create boards to organize anything you're working on
+• Use them solo or invite coworkers, friends and family to collaborate
+• Customize workflows for different projects
+• Add checklists of "To-Dos" on cards
+• Assign tasks to yourself and coworkers
+• Comment on items with your friends
+• Upload photos and videos
+• Attach files
+• Display cards in a calendar view with the Calendar Power-Up
+• Trello is free to use forever with options to upgrade to Gold for loads of extra fun and functionality
+more
+
+Ratings & Reviews
+This app hasn’t received enough ratings or reviews to display an overview.
+Getting there
+03/15/2018
+go.joker.cat
+
+This app is good. Its very similar to the website though. Its nice to have an app now on the desktop. But it woudl be great if there were more features. Like drag and drop in the boards menu so you can move boards from one team to another, etc. Also its just a bit clunky still. I love trello, use it on my phone and comptuer. Its getting there slowly but surely. Could use some upgrading a bit though. I wish they had a bit more of a way of creating a difffernt type of board. Love the pictures and video links elmetns though. Like instad of just having the dorp down lists having the option to do like a general note pad on one would be great where you can keep typing rather than just bubles or have to open the note and do description. Love the pictures and video links elements though. That way I could move fully off Notes as well and use this for things like journaling ideas etc. As of now its really jsut great for vision boarding and lists. Calander things too but this is a bit clunky. Its more of a reminder option thats kinda nice but i dont use it much the way its set up.
+
+more
+Buggy and less performant than on the web
+10/13/2017
+Kurose
+
+The main reason to use a standalone app of something you can get in the web browser is that it should be more performant and feel more native than in the browser. This app needs some real work still as it’s neither. It actually seems like it’s just a webview inside an application window, because it gives me the exact same “disconnected from server for too long, please reload” messages I get on the web - unlike the iOS app which has great offline capability.It is also SLOWER and buggier than the web - we’re talking ASANA SLOW, which was the original reason I ditched that and started using Trello... Switching from the list view to the calendar view is particularly buggy. Sometimes it doesn’t work, or there’s a several second lag during which I’ve clicked again three times and then it flashes back and forth the number of times I’ve clicked once it catches up. This is not a computer processing speed issue - I regularly edit videos and photos with less lag than the Trello app. Please make a native app that is actually performant - it’s clear to see you’ve just thrown a web view into an app and put it up on the app store to get another marketing touch point to make users sign up. It’s lazy and below Trello’s normally high standards.
+
+more
+So incredible for certain kinds of organizing
+10/09/2018
+kate gee
+
+I have been trello gold for a while - because I evangelize the heck out of it! It has been incredible for my work place and I also have finally figured out how to use it for my own organizing. I have one complaint - as an art organization that uses drawing tablets - trello is the only app that can not accept input from the tablet and pen (this goes for all the desktop & laptop macs we have - using multiple brands of tablets.) I contacted trello to see if this was something we could solve and was told it was the manufactures fault - but I highly suspect something else is going on now that we have purchased yet another 100$ tablet that also doesn't work. If I didn't love and use the app so much I wouldn't have even noticed - so let this just be a testament to how much more I wish I could use it without this hangup. Kudos to all the 1,000 other things they have made absolutely incredibly right and functional. It boggles the mind.  If you are wondering if you should be using it - yes, especially if you work in teams and deal with images - there is really nothing else that can compare. It handles hundreds of images with ease and grace. I have tried a million systems and can hardly believe how great this one is - and that it still doesn't have to cost you anything. So yeah, download it! (...and then help me figure out how to make it work with our tablets!)
+
+more
+Trello is great, app has problems
+06/09/2020
+elmstreetschool
+
+Currently this app has some serious bugs, at least on my Mac. It has become somehow invisible to Finder and the menu has disappeared. Fortunately the app is identical to the website so getting around in Trello isn’t affected, but starting and quitting are now a hassle. I would rate the Trello system (as opposed to the app) 4 1/2 stars. I use it for everything. It's so flexible that it works for production workflow, as lesson planner, storage shed for links/ideas, image transfer device. Support for Trello is good.  I recommend the Calendar power-up which links project deadlines to a Google calendar. They have a paid plan if you want extras but there’s no pressure to upgrade.  I think Trello was designed for people in a specific type of corporate environment, so home users will need to work around some issues — I spend a lot of time trying to make my data fit into the board/card/list structure, and the Facebook-like Home Page is useless and annoying. On the whole, though: Trello is an amazing tool for free. But, unless your internet is unreliable, there’s not much difference between the app and the website.
+
+more
+What’s New
+
+Bugfixes and improvements
+
+Version 2.16.10
+Oct 23
+App Privacy
+
+The developer, Trello, Inc., indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+
+Data Linked to You
+
+The following data may be collected and linked to your identity:
+
+Contact Info
+Identifiers
+Usage Data
+Diagnostics
+Other Data
+
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+
+Accessibility
+
+The developer has not yet indicated which accessibility features this app supports. Learn More
+
+Information
+Seller
+Trello, Inc.
+Size
+157.2 MB
+Category
+Business
+Compatibility
+Requires macOS 12.0 or later. 
+Languages
+English and 51 more 
+Age Rating
+4+ 
+Copyright
+© Trello, Inc.
+Developer Website
+Privacy Policy
+More by Trello, Inc.
+View
+Trello: Daily Task Tracker
+Track & Manage To Do Lists
+United States
+Español (México)
+العربية
+Русский
+简体中文
+Français (France)
+한국어
+Português (Brazil)
+Tiếng Việt
+繁體中文 (台灣)
+
+Copyright © 2026 Apple Inc. All rights reserved.
+
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

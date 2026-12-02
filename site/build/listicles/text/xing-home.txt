@@ -1,53 +1,46 @@
 https://www.xing.com
 captured 2026-12-02
 
+Skip navigation
+
 Find jobs
 
-Companies
-
-Network
-
-Search
-
-Log in
 Create a job ad
-
-Products
-
+Log in
 Tell the XING AI about the job you want
-🧮 Accountant
+🏛️ Foundation
 💼 Field sales representative
-🛋️ Psychologist
 ❤️‍🔥 Social worker
 🥕 Health manager
-👨‍👧‍👦 Social worker
-👩‍💻 Office clerk
-🎨 Design jobs
+🧑🏽‍🎓 Working student
+🧮 Accountant
 🏫 Administration
 📦 Logistics jobs
-🧑🏽‍🎓 Working student
-🏛️ Foundation
-👨🏻‍💻 Freelance jobs
 📣 Marketing jobs
+👩‍💻 Office clerk
 👣 Career changer
+🎨 Design jobs
+👨🏻‍💻 Freelance jobs
+🛋️ Psychologist
+👨‍👧‍👦 Social worker
 Search with my profile
 I want to earn more
 Change careers
 👨‍🔧 Facility manager
-👮🏻 Security officer
-🌿 Sustainability jobs
-👶 Nursery teacher
-💰 Sales jobs
-🤹 Project manager
+🛫 Flight attendant
 💸 Banker
-🚚 Lorry driver
 🎚️ Controller
 👷 Forklift driver
+🌿 Sustainability jobs
+🚚 Lorry driver
+👮🏻 Security officer
+🤹 Project manager
 🤳 Social media manager
-🛫 Flight attendant
-📈 Data analyst
-🖼️ Museum jobs
+👶 Nursery teacher
 📞 Call centre jobs
+🖼️ Museum jobs
+💰 Sales jobs
+📈 Data analyst
 Over 1 million jobs to choose from
 
 Suggestions for you
@@ -197,39 +190,15 @@ Over 270,000 employers hiring
 Popular employers with vacancies to fill
 
 Hiring
-IKEA
+dm
 
-> 10.000 Mitarbeitende; 9.755 Follower
-
-View jobs
-Hiring
-BMW
-
-> 10.000 Mitarbeitende; 95.398 Follower
+> 10.000 Mitarbeitende; 12.155 Follower
 
 View jobs
 Hiring
-Siemens
+SAP
 
-> 10.000 Mitarbeitende; 117.771 Follower
-
-View jobs
-Hiring
-duerenhoff GmbH
-
-11-50 Mitarbeitende; 607 Follower
-
-View jobs
-Hiring
-ROSSMANN
-
-> 10.000 Mitarbeitende; 6.766 Follower
-
-View jobs
-Hiring
-Kaufland
-
-> 10.000 Mitarbeitende; 14.661 Follower
+> 10.000 Mitarbeitende; 45.608 Follower
 
 View jobs
 Hiring
@@ -245,21 +214,9 @@ Amazon
 
 View jobs
 Hiring
-Deutsche Post
+Siemens
 
-> 10.000 Mitarbeitende; 31.815 Follower
-
-View jobs
-Hiring
-SAP
-
-> 10.000 Mitarbeitende; 45.608 Follower
-
-View jobs
-Hiring
-dm
-
-> 10.000 Mitarbeitende; 12.155 Follower
+> 10.000 Mitarbeitende; 117.771 Follower
 
 View jobs
 Hiring
@@ -269,9 +226,27 @@ Ottobock
 
 View jobs
 Hiring
-AOK
+Deutsche Post
 
-> 10.000 Mitarbeitende; 10.306 Follower
+> 10.000 Mitarbeitende; 31.815 Follower
+
+View jobs
+Hiring
+Kaufland
+
+> 10.000 Mitarbeitende; 14.661 Follower
+
+View jobs
+Hiring
+duerenhoff GmbH
+
+11-50 Mitarbeitende; 607 Follower
+
+View jobs
+Hiring
+BASF
+
+> 10.000 Mitarbeitende; 35.560 Follower
 
 View jobs
 Hiring
@@ -287,9 +262,27 @@ Deutsche Bahn
 
 View jobs
 Hiring
-BASF
+AOK
 
-> 10.000 Mitarbeitende; 35.560 Follower
+> 10.000 Mitarbeitende; 10.306 Follower
+
+View jobs
+Hiring
+IKEA
+
+> 10.000 Mitarbeitende; 9.755 Follower
+
+View jobs
+Hiring
+ROSSMANN
+
+> 10.000 Mitarbeitende; 6.766 Follower
+
+View jobs
+Hiring
+BMW
+
+> 10.000 Mitarbeitende; 95.398 Follower
 
 View jobs
 Let the jobs come to you!
@@ -311,13 +304,63 @@ Over 20,000 recruiters hiring
 Recruiters looking for you and your skill set
 
 Hiring
-Fatma Koc
+Stefanie Klöck
 
-Associate - Talent Acquisition
+Senior Active Sourcing Specialist
 
-PwC Deutschland
+Hays
 
-Active sourcer for the financial Services sector
+Sales and marketing expert placement
+
+View jobs
+Hiring
+Maria Heucke
+
+Recruiterin
+
+Ottobock
+
+Passionate about recruiting #weempowerpeople
+
+View jobs
+Hiring
+Kristin Semelka
+
+Recruiting
+
+TERBERG Spezialfahrzeuge
+
+Recruiter, including apprenticeships
+
+View jobs
+Hiring
+Johanna Eckert
+
+Recruiting Specialist
+
+BDO
+
+Tax & auditing recruiter
+
+View jobs
+Hiring
+Jonas Masanneck
+
+Recruiting Consultant
+
+onlyfy TalentService
+
+Non-tech and life sciences recruiter
+
+View jobs
+Hiring
+Jan Götze
+
+Leiter Active Sourcing IT-Akademiker·innen
+
+DB
+
+Hiring IT experts and managers
 
 View jobs
 Hiring
@@ -328,6 +371,36 @@ Senior Recruiter
 K.A. Schmersal GmbH & Co. KG
 
 Recruiter for all positions for the Schmersal Group.
+
+View jobs
+Hiring
+Ralph Ostermeier
+
+Tech Recruiter
+
+EDEKA DIGITAL
+
+Your contact for IT jobs at EDEKA
+
+View jobs
+Hiring
+Fatma Koc
+
+Associate - Talent Acquisition
+
+PwC Deutschland
+
+Active sourcer for the financial Services sector
+
+View jobs
+Hiring
+Miriam Djambou
+
+Recruiterin
+
+DIS AG
+
+IT and engineering placement
 
 View jobs
 Hiring
@@ -351,73 +424,13 @@ Reply rate: Less than 4 hours
 
 View jobs
 Hiring
-Hüseyin Yalcin
+Bahne Groth
 
-Teamkoordinator Active Sourcing
+Talent Acquisition Manager
 
-Bechtle
+flaschenpost SE
 
-Reply rate: Less than 3 hours
-
-View jobs
-Hiring
-Veronika Gersdorf
-
-Recruiting & Employer Branding Specialist
-
-Holmes Place
-
-Recruiter for blue and white collar vacancies
-
-View jobs
-Hiring
-Jonas Masanneck
-
-Recruiting Consultant
-
-onlyfy TalentService
-
-Non-tech and life sciences recruiter
-
-View jobs
-Hiring
-Stefanie Klöck
-
-Senior Active Sourcing Specialist
-
-Hays
-
-Sales and marketing expert placement
-
-View jobs
-Hiring
-Ralph Ostermeier
-
-Tech Recruiter
-
-EDEKA DIGITAL
-
-Your contact for IT jobs at EDEKA
-
-View jobs
-Hiring
-Miriam Djambou
-
-Recruiterin
-
-DIS AG
-
-IT and engineering placement
-
-View jobs
-Hiring
-Maria Heucke
-
-Recruiterin
-
-Ottobock
-
-Passionate about recruiting #weempowerpeople
+Recruiter for positions at flaschenpost headquarters
 
 View jobs
 Hiring
@@ -431,53 +444,13 @@ Transport and logistics recruiter
 
 View jobs
 Hiring
-Bahne Groth
+Veronika Gersdorf
 
-Talent Acquisition Manager
+Recruiting & Employer Branding Specialist
 
-flaschenpost SE
+Holmes Place
 
-Recruiter for positions at flaschenpost headquarters
-
-View jobs
-Hiring
-Robin Maurer
-
-Teamleiter Recruiting
-
-Migros
-
-Recruiting & employer branding for three companies
-
-View jobs
-Hiring
-Johanna Eckert
-
-Recruiting Specialist
-
-BDO
-
-Tax & auditing recruiter
-
-View jobs
-Hiring
-Jan Götze
-
-Leiter Active Sourcing IT-Akademiker·innen
-
-DB
-
-Hiring IT experts and managers
-
-View jobs
-Hiring
-Carola Ludewig
-
-Talent Acquisition Candidate Partner (TACP)
-
-Amazon
-
-Hiring security professionals at various levels
+Recruiter for blue and white collar vacancies
 
 View jobs
 Hiring
@@ -498,6 +471,26 @@ Recruiterin
 Krankenhaus Reinbek St. Adolf-Stift
 
 Inpatient and outpatient nursing care for over 10 years
+
+View jobs
+Hiring
+Hüseyin Yalcin
+
+Teamkoordinator Active Sourcing
+
+Bechtle
+
+Reply rate: Less than 3 hours
+
+View jobs
+Hiring
+Carola Ludewig
+
+Talent Acquisition Candidate Partner (TACP)
+
+Amazon
+
+Hiring security professionals at various levels
 
 View jobs
 Hiring

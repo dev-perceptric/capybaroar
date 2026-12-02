@@ -1,0 +1,384 @@
+https://www.proofpoint.com/us/products/digital-communications-governance/capture
+captured 2026-12-02
+
+
+Skip to main content
+PRODUCTS
+SOLUTIONS
+RESOURCES
+COMPANY
+HOW TO BUY
+REQUEST A DEMO
+SEARCH
+PARTNERS
+SUPPORT
+LOGIN
+EN: AMERICAS
+Digital Communications Governance
+Capture
+
+Electronic communications and collaboration tools are a must for today’s businesses. Capturing these communications can challenge and strain limited IT resources. Proofpoint makes it simple for you to capture, manage and archive mobile communications, meetings, enterprise collaboration, social media, email, voice, files and other channels. 
+
+DOWNLOAD THE GUIDE
+Read the data sheet
+Watch our webinar
+
+Worried about the Telemessage hack? Learn more. 
+
+ 
+
+WATCH NOW
+Overview
+Key Features
+Resources
+Request a Demo
+OVERVIEW
+
+Watch the Demo
+
+KEY FEATURES
+Capture
+Connect content across sources
+
+Proofpoint Capture gathers content across your digital channels and delivers it to your repository, regardless of the user’s device or location. With our modular design, you choose only the connections you need.
+
+Unify
+Format data for easier analysis
+
+We deliver content to your repository solution in a consistent format. This makes it easier for you to map conversations and supervise across sources. And where allowed by the source, we include contextual details such as message threading and attachments.
+
+Scale
+Remove the burden of maintenance
+
+With Proofpoint Capture, your IT team no longer needs to maintain fragile connections between your repository solution and each of your content sources. We perform ongoing QA and manual review to flag all changes to content sources. And we update our connectors accordingly to keep the content flowing.
+
+Manage
+Monitor social media as it happens
+
+Our Proofpoint Patrol add-on provides your social media compliance teams with content and threat monitoring in near real time across sensitive public platforms. Teams can enforce compliance policies at scale and remove risky content quickly—in some cases even before it is published.
+
+Learn more
+
+Reconcile
+Ensure complete capture
+
+With our Proofpoint Track add-on, you can verify that captured communications are successfully received by downstream services.
+
+ 
+
+Mobile
+Capture mobile comms securely
+
+Proofpoint Capture supports capturing a variety of mobile communications, including WhatsApp, SMS, iMessage, Signal and more. Store captured mobile communications to Proofpoint Archive or other 3rd party repositories.
+
+Learn more
+
+RESOURCES
+Resources
+Featured Resource
+Proofpoint Capture
+READ MORE
+Resource
+Global Digital Communications Compliance for Regulated Industries
+Resource
+Proofpoint Compliance and Security for Collaboration Apps
+REQUEST A DEMO
+Request a demo
+ 
+Learn how our integrated platform helps you:
+Stop cyberattacks
+Prevent data loss
+Reduce human risk across your environment
+*
+Country:
+Country *
+United States
+Afghanistan
+Aland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+British Virgin Islands
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Cook Islands
+Costa Rica
+Cote d'Ivoire
+Croatia
+Curacao
+Cyprus
+Czech Republic
+Democratic Republic of the Congo
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+France, Metropolitan
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Hawaii
+Heard Island and McDonald Islands
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Republic of
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau
+Macedonia
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+Neutral Zone
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestine
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Republic of the Congo
+Reunion
+Romania
+Rwanda
+Saint Barthelemy
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome & Principe
+Saudi Arabia
+Senegal
+Serbia
+Serbia and Montenegro
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Sweden
+Switzerland
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+United Arab Emirates
+United Kingdom
+United States Minor Outlying Islands
+Uruguay
+US Virgin Islands
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Wallis and Futuna
+West Bank
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+SUBMIT
+For more information, please see our Privacy Policy. If you prefer not to receive marketing emails from Proofpoint, you can opt-out of all marketing communications or customize your preferences here.
+PRODUCTS
+Platform Overview
+Collaboration Security
+Data Security and Governance
+AI Security
+PARTNERS
+Channel Partners and Distributors
+MSP Partners
+Technology and Alliance Partners
+GET SUPPORT
+Product Support Login
+Support Services
+IP Address Blocked?
+MORE
+About Proofpoint
+Why Proofpoint
+How to Buy
+Careers
+Leadership Team
+News Center
+AI, Privacy, and Trust
+Hornetsecurity
+CONNECT WITH US
+Facebook
+X
+LinkedIn
+YouTube
+Instagram
++1 408 517 4710
+Attend an Event
+Contact Us
+Free Demo Request
+Proofpoint home
+Terms and Conditions
+Privacy Policy
+Sitemap
+Cookies Settings
+
+© 2026. All rights reserved.

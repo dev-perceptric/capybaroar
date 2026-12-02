@@ -970,5 +970,94 @@
     "start": "$58/month (billed yearly)",
     "free": false,
     "note": "Only the annual view in USD was captured (Annual, Save 17%); monthly prices are not in the capture, so they are left out. Extra profiles +US$80/yr each on Grow, +US$100/yr on Accelerate; extra users +US$150/yr on Accelerate. Every plan includes a 14-day free trial, no credit card required; the trial starts on Accelerate. No free plan. OneDrive folder sync is described on skedsocial.com/integrations/onedrive-social-media-integration (saved as text/sked-onedrive.txt)."
+  },
+  "pagefreezer": {
+    "lines": [
+      "Starting as low as $1,500 a year; price depends on scope of services",
+      "Custom quote after a scoping call; no per-capture fees"
+    ],
+    "start": "$1,500/year",
+    "free": false,
+    "note": "The pricing page shows only a starting price (\"Starting as low as $1,500* annually\", *dependent on scope of services) and a quote form. Price depends on what you capture (websites, social media accounts, evidence collection users), how much, and retention/export/compliance needs. No free plan or trial shown; a demo is offered."
+  },
+  "proofpoint": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Home is the Proofpoint Patrol social media compliance page; the pricing capture is the Proofpoint Archive page (no pricing page exists for these products). Neither shows prices, only Request a demo. Archive is the base solution; Supervision and Discover are add-ons that require Archive, and Automate requires Supervision. Patrol is called an add-on on the Capture page."
+  },
+  "jatheon": {
+    "lines": [
+      "No prices shown; book a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Jatheon has no pricing page (jatheon.com/pricing returns 404); the pricing capture is the Get a Demo page, which asks for the number of users to archive. No prices, free plan or trial shown. LinkedIn is listed as \"coming soon\" on the social media archiving page."
+  },
+  "intradyn": {
+    "lines": [
+      "No prices shown; request a free custom quote",
+      "Support included; proof of concept trial offered"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Intradyn has no public price list (intradyn.com/pricing returns 404); the pricing capture is the Request a Custom Quote page. It says hardware and virtual appliances are licensed by storage capacity and the cloud offering is priced per active mailbox, with a nominal upfront fee to import existing data; social media pricing is not described. Support is included. Trials of the virtual and cloud solutions are offered."
+  },
+  "thetalake": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Home is the Social Video Compliance solution page; Theta Lake has no pricing page (thetalake.com/pricing returns 404), so the pricing capture is the Request a Demo page. No prices, free plan or trial shown. The social video page is written as guidance on what a social video compliance solution should do."
+  },
+  "redoak": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "mirrorweb.com now redirects to Red Oak (\"MirrorWeb has combined with Red Oak\"); see redoak-mirrorweb.txt. Home is the Red Oak archiving page; Red Oak has no pricing page (redoak.com/pricing returns 404), so the pricing capture is the demo request page. No prices, free plan or trial shown."
+  },
+  "messagewatcher": {
+    "lines": [
+      "Build your own bundle: from $50/month (monthly minimum)",
+      "Small Business Bundle: $125/month (1 website, 1 each of Facebook, YouTube, Instagram and LinkedIn company, 5 LinkedIn personal, 5 email accounts)",
+      "Small Business Compliance Bundle: $300/month (25 email, 25 personal LinkedIn accounts)",
+      "Medium Business Compliance Bundle: $3000/month (1,000 email, 500 LinkedIn personal accounts)",
+      "Per account: LinkedIn personal $10/month; Facebook, Instagram, LinkedIn company, YouTube $30/month; X $50/month"
+    ],
+    "start": "$50/month",
+    "free": false,
+    "note": "Monthly prices with no long-term contracts and no setup fees for social accounts. X / Twitter is not in the bundles and is sold separately at $50 per account a month. Legal hold is free. A free trial is offered. Teams, Slack and Salesforce archiving are quoted on request."
+  },
+  "archive360": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Home is the Digital Communications Governance and Archiving page; the pricing capture is the Request a Demo form. No prices, free plan or trial shown. The page names email, chat, meetings and mobile messaging; social media appears only in a sentence about growing channels, and no social networks are named."
+  },
+  "archiveintel": {
+    "lines": [
+      "Archive Intel Platform: $99/month platform fee",
+      "Plus $12/user/month per connector (LinkedIn, email, social media, Slack, Teams, Zoom and more)",
+      "Text archiving (iMessage, WhatsApp, Android SMS): $40/user/month",
+      "AI Marketing Review add-on: from $500/month"
+    ],
+    "start": "$99/month + $12/user/month",
+    "free": false,
+    "note": "Published prices with no minimums, no onboarding, retrieval or export fees, and 1TB storage included. Pricing is per user per connector. Home capture is the LinkedIn archiving page; the full channel list (Facebook, X, Instagram, YouTube, StockTwits) is in archiveintel-channels.txt. No free plan or trial shown."
+  },
+  "opentext": {
+    "lines": [
+      "No prices shown; contact sales or book a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Erado is now part of OpenText Cybersecurity (erado.com redirects to a legacy page; see opentext-erado.txt). Home is the OpenText Core Business Communication Archive page; the pricing capture is the Contact Us page. No prices, free plan or trial shown; an interactive product tour needs no sign-up."
   }
 }
