@@ -1,0 +1,324 @@
+https://nuelink.com/mastodon-post-scheduling
+captured 2026-12-02
+
+🛍️ Black Friday extended: 6 months free on yearly plans. Ends in 1d 23h 26m · Claim deal
+Features
+Pricing
+Automations
+Login
+Sign Up
+Schedule Mastodon Posts in Advance with Nuelink
+Schedule your Mastodon posts, including text, images, and videos in advance, and manage all your Mastodon accounts in one dashboard.
+Use CSV bulk upload, auto-threading, AI writer, hashtag manager, and many other features to make your scheduling experience more efficient and advanced.
+Schedule your Mastodon posts Now
+Features
+Easy Mastodon Scheduling Setup
+Getting started with Mastodon scheduling on Nuelink takes less than 2 minutes. Connect your Mastodon account or accounts, create your post, choose a time and date, and hit schedule.
+You can also use advanced options like follow-up posts or auto-threading with just a few clicks.
+Learn how to set up and schedule Mastodon posts with Nuelink.
+Schedule your Mastodon posts Now
+Manage Multiple Mastodon Accounts
+Connect and schedule content for as many Mastodon accounts as you need, no limits within your plan. Whether you're managing personal profiles, client accounts, or multiple brands, Nuelink lets you add and switch between Mastodon accounts easily. You can also schedule the same post to all of the accounts if needed.
+Schedule your Mastodon posts Now
+Advanced Privacy Settings for Mastodon Posts
+When scheduling Mastodon posts with Nuelink, you get full control over how your content is shared and who sees it.
+Choose from four privacy levels based on your needs:
+Public post: Visible to everyone
+Unlisted post: Skips public feeds but remains accessible via link
+Followers-only post: Only visible to your followers
+Direct post: Sent privately to selected users
+You can also add a Content Warning (CW) to any scheduled post to hide sensitive or optional information behind a label. This is great for giving your audience control over what they choose to view
+Schedule your Mastodon posts Now
+Mastodon Insights
+Track how your Mastodon content is performing over time with clear, easy-to-read analytics.
+At a glance, you can see:
+Total followers and how that's changed
+Views, likes, (reposts), and replies, all with growth or drop percentages
+Shared posts count, including week-over-week change
+Use this overview to spot what's working, adjust your content strategy, and stay consistent.
+You can also download your report as a PDF based on a specific time range for sharing with your team or clients.
+Schedule your Mastodon posts Now
+Mastodon Follow-Up Comments Scheduling
+Add a follow-up comment to your Mastodon content automatically. Great for boosting engagement or providing extra context.
+Write your comment ahead of time with your post and customize it with text, emojis, hashtags, and variables like {{title}} and {{caption}}.
+Set a delay to post the comment after the original content (e.g., 60 minutes).
+Schedule your Mastodon posts Now
+Hashtag Manager
+Keep all your best-performing and trending Mastodon hashtags in one place.
+With the Hashtag Manager, you can:
+Save and organize hashtags by category or campaign
+Quickly add them to the Mastodon posts you're scheduling
+Schedule your Mastodon posts Now
+AI Writing Assistant
+Nuelink helps you write scroll-stopping Mastodon content in seconds.
+Just drop a prompt and our built-in AI will generate a complete, optimized caption for Mastodon, ready to schedule.
+If you already have your caption, you can use the help of NueAI to rephrase, expand, or shorten it.
+Use it to overcome writer's block, save time, and keep your content flow going strong.
+Schedule your Mastodon posts Now
+Auto-Thread for Long Mastodon Posts
+Turn any long caption into a full Mastodon thread with a single click.
+Enable the Auto-thread option to automatically split your content into separate posts. Or just insert three line breaks (↵↵↵) to decide exactly where each post starts.
+Schedule your Mastodon posts Now
+Schedule Mastodon Polls in Advance
+With Nuelink, you can schedule interactive Mastodon polls just like regular posts.
+Create your question, add up to four choices (each up to 25 characters), and pick the duration — 1 day, 3 days, or 1 week.
+You can also style your poll using emojis, formatting options, and even generate ideas with NueAI directly inside the editor.
+Schedule your Mastodon posts Now
+Bulk Schedule Mastodon Posts
+Schedule weeks or even months of Mastodon content in minutes.
+With the bulk import feature, you can upload up to 100 Mastodon posts or full threads using a single CSV file. Just prep your content in Google Sheets, customizing captions, posting dates, and other settings, then upload it to Nuelink.
+Your posts will be scheduled instantly, exactly as planned.
+Learn more about Nuelink's Mastodon bulk scheduling
+Schedule your Mastodon posts Now
+Crosspost Mastodon to Other Channels
+Save time by automatically sharing your Mastodon content across other platforms.
+With Nuelink's crossposting feature, you can publish once on Mastodon and have that same content appear on LinkedIn, Facebook, and Pinterest.
+Simply choose your preferred channels, customize settings for each one, and set up the automation to do the work for you.
+Learn more about Nuelink's Mastodon crossposting feature.
+Schedule your Mastodon posts Now
+Unified Comments Inbox
+Manage all your Mastodon replies (and comments from other platforms) in one place.
+Easily view, reply to, and organize comments across your Mastodon accounts and other social media platforms in one dashboard without switching tabs.
+Use filters like New, Replied, and Dismissed to stay on top of conversations, and respond directly from your Nuelink dashboard.
+Schedule your Mastodon posts Now
+NEW · WORKS WITH CHATGPT & CLAUDE
+Tell your AI what to post. Nuelink publishes it.
+Already use ChatGPT or Claude? Connect it to Nuelink in a couple of minutes via MCP, then just type what you want: “write three posts about our summer sale and schedule them for next week.” It drafts them and adds them to your schedule, across the accounts you've connected.
+💬
+Just type what you want
+Ask in plain English: “turn this blog into 5 posts,” “schedule this for Friday.” Your assistant does the steps; you just talk.
+🛡️
+It can't go rogue
+Your AI only posts to the accounts and time slots you've already set in Nuelink. Want a checkpoint? Tell it to save drafts for your approval.
+🎁
+Free on every plan
+API & MCP access from day one, even on the free trial. No developer tier, no extra fee.
+1
+Generate your key
+Settings → API → Create token.
+2
+Connect your tool
+Add mcp.nuelink.com/mcp to Claude or ChatGPT.
+3
+Just ask
+"Show my collections, then queue a post about X."
+Try saying
+"Queue this to my Product Launches collection 🌿"
+"Draft 5 captions and save them for review"
+"Schedule this to my Reels collection for Friday 9am"
+Connect your AI in 2 minutes →
+Prefer code? Read the docs →
+BLACK FRIDAY
+6 months free on yearly plans.
+Get 6 months free in your first year, or save 25% on monthly for your first 3 paid months. Offer ends December 3.
+Start my free trial →
+7-day free trial · $0 today · BFCM26 applied automatically
+Perfect for Content Marketing Agencies and SMM
+I love Nuelink for several reasons. Firstly, as a Digital Marketing Agency, we find it incredibly beneficial for managing our customers' accounts. Nuelink consistently introduces a wide range of new features every month, which keeps our work dynamic and allows us to stay ahead of the curve in the ever-changing digital landscape...
+Joel Dakhoff.
+Marketing Manager, SEPHIROTEC GmbH
+EXCLUSIVE OFFER 🚀
+Get the social presence you deserve.
+Yearly 6 months free in your first year
+STANDARD
+$12/monthUSD
+$144 first year, then $192/year
+or $24 billed monthly
+6 months free in year one
+Start free trial →
+Includes free account setup
+10 Social Channels
+1 Brand
+1 Member
+10 Automations
+10 Collections
+500 Nue AI Credits
+365 Posts in Queue
+1 Link in bio
+API & MCP Access
+PREMIUM
+$27/monthUSD
+$324 first year, then $432/year
+or $54 billed monthly
+6 months free in year one
+Start free trial →
+Includes free account setup
+30 Social Channels
+3 Brands
+3 Members
+30 Automations
+30 Collections
+3,000 Nue AI Credits
+Unlimited Posts
+3 Link in bio
+API & MCP Access
+BUSINESS
+$42/monthUSD
+$504 first year, then $672/year
+or $84 billed monthly
+6 months free in year one
+Start free trial →
+Includes free account setup
+60 Social Channels
+6 Brands
+6 Members
+60 Automations
+60 Collections
+6,000 Nue AI Credits
+Unlimited Posts
+6 Link in bio
+API & MCP Access
+AGENCY
+$60/monthUSD
+$720 first year, then $960/year
+or $120 billed monthly
+6 months free in year one
+Start free trial →
+Includes free account setup
+100 Social Channels
+10 Brands
+10 Members
+100 Automations
+100 Collections
+10,000 Nue AI Credits
+Unlimited Posts
+10 Link in bio
+API & MCP Access
+AGENCY-PLUS
+$150/monthUSD
+$1,800 first year, then $2,400/year
+or $300 billed monthly
+6 months free in year one
+Start free trial →
+Includes free account setup
+300 Social Channels
+30 Brands
+30 Members
+300 Automations
+300 Collections
+30,000 Nue AI Credits
+Unlimited Posts
+30 Link in bio
+API & MCP Access
+4.9/5
+from 600+ Reviews, check them out!
+Black Friday yearly pricing applies to your first annual payment: 12 months for the price of 6 monthly payments, billed annually. Your plan then renews at our regular yearly price. Yearly savings are compared with regular monthly billing. Monthly savings apply to your first 3 paid months, then regular monthly pricing applies. Offer ends December 3.
+Recognized by industry leaders
+SUPPORT
+Zero-AI Customer Service
+Unlike other tools, we offer human customer service that starts from day one, regardless of your plan. For agencies, we include Priority Support to ensure your questions are answered, issues are addressed, and suggestions are heard promptly. We're here for you!
+Sanae
+Bilal
+Bouchra
+The Nuelink Support Team has been awesome to work with!! Special thanks to Sanae for making sure I got what I needed in record time! We're new to the platform, but so far loving their analytics and all the functionalities within!
+Mary Norwood
+Brand Manager | WSS Solutions
+Frequently Asked Questions.
+How can I connect my Mastodon account to Nuelink?
+How can I schedule my Mastodon posts using Nuelink?
+What types of content can I schedule for Mastodon using Nuelink?
+What image formats are supported by Nuelink for Mastodon scheduling?
+What's the maximum file size for Mastodon images scheduled via Nuelink?
+What are the image size requirements for Mastodon posts?
+Can I schedule Mastodon posts with multiple media files using Nuelink?
+What are the requirements for multimedia carousels on Mastodon?
+What video formats does Nuelink support for Mastodon scheduling?
+What are the file size and duration limits for Mastodon videos?
+Can I set a custom cover image for Mastodon videos?
+Need more help? Contact Us
+BLACK FRIDAY
+6 months free on yearly plans.
+Get 6 months free in your first year, or save 25% on monthly for your first 3 paid months. Offer ends December 3.
+Start my free trial →
+7-day free trial · $0 today · BFCM26 applied automatically
+Nuelink helps you plan, automate and manage your social media and saves you time to focus on your business while your social media runs itself.
+PRODUCT
+Pricing
+Publishing
+Automations Hot
+Bulk Scheduling Hot
+Comment Inbox
+Link Shortener
+Link In Bio
+Analytics
+Integrations
+Mobile App
+Public API New
+AI Agents (MCP)
+CHANNELS
+Facebook
+Instagram
+TikTok
+LinkedIn
+X / Twitter
+YouTube
+Pinterest
+Google Business
+Threads
+Bluesky
+Mastodon
+Telegram
+AUTOMATIONS
+Shopify
+WordPress
+WooCommerce
+IG Crossposting Hot
+Substack
+Etsy
+INTEGRATIONS
+RESOURCES
+Blog
+Help Center
+Video Tutorials
+Newsletter
+Roadmap
+Affiliates Hot
+Reviews
+Status
+FAQs
+Public API Docs
+COMPANY
+About Us
+Contact
+COMMUNITY
+Facebook Group
+Discord New
+EXTENSIONS
+FREE TOOLS
+AI Image Generator
+Instagram Reels Downloader
+Instagram Photo Splitter
+Instagram Comment Generator
+TikTok Comment Generator
+Image Description Generator
+Telegram Image Resizer
+Facebook Text Formatter
+Instagram Text Formatter
+LinkedIn Text Formatter
+WhatsApp Text Formatter
+Twitter Text Formatter
+YouTube Caption Generator
+LinkedIn Caption Generator
+USE CASES
+Creators
+Small Businesses
+Agencies
+eCommerce
+NonProfits
+Startups
+Founders
+COMPARE
+Nuelink vs Hootsuite
+Nuelink vs Buffer
+Nuelink vs Later
+Nuelink vs SocialBee
+Nuelink vs Planable
+Nuelink vs Agorapulse
+All Comparisons
+Copyright © 2026 Nuelink.
+Privacy
+|
+Terms
+|
+GDPR
+Start Free Trial →

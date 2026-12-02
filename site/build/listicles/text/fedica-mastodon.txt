@@ -1,0 +1,122 @@
+https://fedica.com/mastodon/tools
+captured 2026-12-02
+
+Log in
+Solutions
+Platforms
+Blog
+Plans
+Contact
+Social Media Tools
+Mastodon Analytics and Scheduling Tools
+Fedica's Mastodon tools bring free scheduling, cross-platform publishing, and comprehensive analytics into one connected account. Built for social media managers and agencies, creators, and Mastodon users in general, Fedica schedules Mastodon posts and polls for free, then helps you understand who's engaging, segment your followers, and track who follows and unfollows you.
+View Plans
+About Mastodon
+What Is Mastodon?
+Mastodon is a decentralized, open-source social network built on the ActivityPub protocol, part of the wider Fediverse of interoperable social apps. Instead of one company running the whole platform, independent servers interoperate to form a single global network, so you can follow accounts on any Mastodon server from a single account - no single company owns it, and it's developed by a non-profit, free to use, copy, study, and change. There's no algorithm and no ads: posts appear in chronological order, with support for polls, content warnings, and custom emojis.
+Publishing
+Mastodon Publishing
+Posts, threads, polls, and boosts all schedule to Mastodon from one Content Calendar, with a posting language picker and content warnings on every post. Fedica's Mastodon Scheduler walks through all of it, step by step.
+Mastodon scheduling is free on Fedica's free plan, alongside 14 other platforms
+Inbox
+Mastodon Unified Inbox
+Fedica's Social Media Inbox brings Mastodon mentions, replies and private messages into one place alongside your other connected platforms, so you don't miss a conversation that moved on while you were checking another app.
+Full thread context: see the whole conversation, not just the single line that tagged you.
+Clear triage: Unresolved, New, and All tabs show exactly what still needs your attention.
+Team collaboration: assign any conversation to a teammate, and add internal notes your team can see but the public can't.
+Mastodon DMs included: Fedica supports both mentions and direct messages for Mastodon, alongside X (Twitter), Facebook, Instagram, and Bluesky.
+Analytics
+Mastodon Engagement Dashboard
+Fedica's engagement dashboard shows you who's engaging with your Mastodon content and how, so you can build messaging that actually lands.
+Engager identification: see the people behind your likes, replies, and boosts.
+Content Segmentation: group your Mastodon posts to see which topics and formats perform.
+Filterable Metrics: filter engagement by keyword, location, or metric to find what's working.
+Mastodon is one of 9 platforms on Fedica's core dashboard, and one of just 4 platforms - alongside X (Twitter), Bluesky, and Pixelfed - with Content Segmentation, Filterable Metrics, and engager identification. The engagement dashboard requires one of Fedica's paid plans; it isn't available on the Free plan.
+Follower Analysis
+Mastodon Follower Analysis
+Engagement, mapping, demographic data, personas, and your most influential followers: Follower Analysis covers all of it for your Mastodon audience, one of the best-covered platforms in the product.
+Demographics and personas: gender, occupation, age, and language, sorted into personas.
+Most influential and most engaged followers: know exactly who to prioritize.
+Other-account analysis: common followers and analysis of other Mastodon, X (Twitter), and Bluesky accounts.
+Follower Analysis is available on Fedica's Grow plan; it isn't included on the Free plan.
+Followers Map
+Mastodon Followers Map
+See where your Mastodon audience actually lives with Fedica's Mastodon followers map, broken down by country, state or province, and city, as an interactive map or chart. Use that location data to plan region-specific content, campaigns, and events. The followers map is available on Fedica's paid plans; it isn't included on the Free plan.
+Demographics
+Mastodon Follower Demographics
+Fedica's Social Media Demographics breaks down your Mastodon followers by language, occupation, gender, age, and location, so you know exactly who's in your audience.
+Five-way breakdown: language, occupation, gender, age, and location, in one report.
+Target smarter: identify who's genuinely interested in your brand.
+Also covers 6 other platforms: Bluesky, Instagram, LinkedIn, TikTok, Threads, and X (Twitter).
+Social Media Demographics is available to Fedica's paid plans members; it isn't included on the Free plan.
+Follower Segmentation
+Mastodon Follower Segmentation
+Fedica's Sort Followers tool lets you stack filters to segment your Mastodon audience down to the exact group worth acting on.
+Stack any combination of filters: demographics, activity, and more, at once.
+Categorize and export: turn a sorted group into a list, export it, or feed it into a Pipeline.
+Also works on 3 other platforms: X (Twitter), Bluesky, and Pixelfed.
+Sort Followers requires Fedica's Grow plan or higher; it isn't available on the Free plan.
+Track
+Track Mastodon Follows and Unfollows
+Fedica's follower tracking shows exactly who unfollowed you on Mastodon, and flags whether they left on their own, deactivated, or got suspended.
+Email briefs: daily, weekly, or monthly updates on who unfollowed you and who's new.
+Follow history: a running history of every follow and unfollow from the moment you connect.
+Same platform coverage as Sort Followers: X (Twitter), Bluesky, Mastodon, and Pixelfed.
+Follower tracking requires Fedica's Grow plan or higher; it isn't included on the Free plan or lower paid tiers.
+Why Fedica
+Why Use Fedica for Mastodon
+A long time advocate of the Fediverse, Fedica added Mastodon support on December 6 2022, the first social media management tool to do so - see Fedica's original Mastodon announcement. Mastodon's API makes it possible to have deeper integration than other platforms, which is why Mastodon is covered by the majority of tools within Fedica. Scheduling, Pipelines, free polls, engagement analytics, and a full follower toolkit (Follower Analysis, a followers map, demographics, and segmentation) all sit in one workflow, so you're not juggling separate tools - alongside 14 other platforms. Threads schedule to X (Twitter), Bluesky, Threads, and Mastodon; polls schedule to X (Twitter), Threads, LinkedIn, and Mastodon. Follower tracking keeps you informed on who follows and unfollows you, with email briefs.
+How It Works
+How Fedica's Mastodon Tools Work
+Connect your Mastodon account to Fedica.
+Schedule posts to your calendar, or organize them into Pipelines for different topics or campaigns.
+Cross-post threads to X (Twitter), Bluesky, and Threads, or polls to X (Twitter), Threads, and LinkedIn, all from the same publisher.
+Track engagement on Fedica's Mastodon engagement dashboard and Follower Analysis.
+Segment your followers and track who follows and unfollows you.
+Who It's For
+Who Uses Fedica's Mastodon Tools
+Mastodon's own built-in tools aren't enough for anyone managing a real presence there.
+Social media managers and agencies: manage every client's Mastodon account, plus their other platforms, from one place.
+Creators: schedule, publish, and analyze your Mastodon presence without juggling separate apps.
+Mastodon users in general: get the scheduling, publishing, and analytics tools Mastodon doesn't build in natively.
+Mastodon Tools Specs
+Here's what's included:
+Category	What it covers
+Platform	Mastodon
+Scheduling	Free - posts, threads, polls, and boosts; video on paid plans. See the Mastodon Scheduler
+Social Media Inbox	Mastodon mentions, replies, and private messages - see Fedica's plans
+AI-Optimized Publishing	Fedica paid plans members
+Engagement Dashboard	Fedica paid plans members; no free-plan access. Content Segmentation, Filterable Metrics, and engager identification included for Mastodon
+Follower Analysis	Grow plan; not on the Free plan. Includes demographics, personas, influential-follower surfacing, and other-account analysis for Mastodon
+Followers Map	Fedica paid plans. Map and geographic stats only; no drillable per-location follower list (X (Twitter) only)
+Social Media Demographics	Fedica paid plans members; not on the Free plan
+Follower Segmentation	Grow plan or higher; not on the Free plan
+Follower tracking	Grow plan or higher; not on the Free plan or lower paid tiers
+Mastodon scheduling, threads, and polls are free on Fedica. AI-Optimized Publishing, the engagement dashboard, Follower Analysis, the followers map, Social Media Demographics, Follower Segmentation, and follower tracking all require a paid plan. See Fedica's plans for full pricing details.
+FAQ
+Frequently Asked Questions
+What Mastodon tools does Fedica offer?
+Fedica offers Mastodon scheduling, Pipelines, free threads and polls, an engagement dashboard, Follower Analysis, a followers map, Social Media Demographics, Follower Segmentation, and follower tracking, all from one connected account. Scheduling and polls are free. The engagement dashboard and every follower tool require one of Fedica's paid plans. Mastodon gets the same depth of coverage as Fedica's other major platforms, not a stripped-down version.
+Is Mastodon scheduling free on Fedica?
+Yes. Posts, threads, polls, and boosts all schedule to Mastodon for free. Fedica's Mastodon Scheduler page covers the details, from posting language to content warnings.
+Does Fedica have a unified inbox for Mastodon mentions and messages?
+Yes. Fedica's Social Media Inbox brings Mastodon mentions, replies, and private messages into one place alongside X (Twitter), Facebook, Instagram, and Bluesky, with full thread context on every mention, triage across Unresolved, New, and All tabs, and the ability to assign conversations to teammates with internal notes.
+Does Fedica's engagement dashboard support Content Segmentation for Mastodon?
+Mastodon is one of just 4 platforms - alongside X (Twitter), Bluesky, and Pixelfed - with Content Segmentation, Filterable Metrics, and engager identification on Fedica's engagement dashboard. Mastodon is also one of 9 platforms on the core dashboard. The dashboard requires one of Fedica's paid plans; it isn't available on the Free plan.
+Can I see Mastodon follower demographics and personas?
+Fedica's Follower Analysis shows demographics, personas, your most influential followers, and analysis of other accounts for your Mastodon audience, one of the best-covered platforms for this feature, available on Fedica's Grow plan and not included on the Free plan.
+Can I segment my Mastodon followers?
+Fedica's Sort Followers lets you stack any combination of filters to segment your Mastodon audience, then categorize a group into a list, export it, or feed it into a Pipeline. Sort Followers works across X (Twitter), Bluesky, Mastodon, and Pixelfed, and requires Fedica's Grow plan or higher.
+Can I track who unfollowed me on Mastodon?
+You'll see exactly who unfollowed you on Mastodon with Fedica's follower tracking, which also flags whether they left on their own, deactivated, or got suspended, and sends daily, weekly, or monthly email briefs. Follower tracking works across X (Twitter), Bluesky, Mastodon, and Pixelfed, and requires Fedica's Grow plan or higher.
+Pick the Perfect Plan for Me
+About
+Affiliates
+FAQ
+Blog
+Contact
+Languages
+Copyright © 2026 Fedica
+|
+Terms & Privacy
+Apps & Extensions

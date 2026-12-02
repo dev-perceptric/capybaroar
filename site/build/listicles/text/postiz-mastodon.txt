@@ -1,0 +1,106 @@
+https://postiz.com/channels/mastodon
+captured 2026-12-02
+
+AI Agents
+Dev Docs
+Channels
+News
+Blog
+Pricing
+Log In
+Start for $0
+MASTODON
+Mastodon Post Scheduler to Schedule Mastodon Posts and Toots
+Schedule Mastodon toots across any instance, queue threads, and plan every post from one dashboard. Postiz's Mastodon scheduler pairs AI content generation with real analytics, so your Mastodon account publishes at the right time — every time, without babysitting.
+Start for $0
+Schedule Mastodon toots visually
+Drag, drop, and queue weeks of Mastodon toots on a visual calendar. Reorder, duplicate, or reschedule across any instance without leaving Postiz.
+AI captions built for Mastodon
+Generate Mastodon-native toots, threads, and CTAs with the built-in AI writer. Keep your tone consistent whether you post to one instance or many.
+Cross-post to 30+ channels
+Publish the same toot to Mastodon, X, LinkedIn, Bluesky, Threads and more in one click. One scheduler, 30+ channels, zero copy-paste.
+Collaborate with your team
+Invite teammates into a shared workspace, leave internal comments on drafts, and align on every Mastodon toot before it hits the fediverse.
+Everything you need in a Mastodon post scheduler
+Plan, draft, and publish Mastodon toots from one workspace. Postiz replaces browser tabs, spreadsheets, and half-built scripts with a real Mastodon marketing tool.
+Visual Mastodon content calendar
+See every Mastodon toot, draft, and queued post on a month or week view. Drag to reschedule, click to edit, filter by instance or teammate.
+Connect any Mastodon instance
+Postiz uses Mastodon's OAuth flow so you can connect mastodon.social or any custom instance. Switch between instances from a single Postiz workspace.
+AI-powered Mastodon toots
+Turn a blog post, URL, or rough idea into a ready-to-publish Mastodon toot. The AI adapts tone and length to fit the 500 character limit.
+Analytics that matter
+Track reach, engagement, and views on every scheduled Mastodon toot. See which formats and send times actually move your audience.
+Start with a free trial
+Begin on a 7-day free trial of Postiz Cloud, connect your Mastodon account, and schedule your first toots in minutes. Pick a plan when you're ready.
+Take the hassle out of Mastodon
+Draft up to 100 posts in advance and schedule them to go live at the optimal time, leaving you more time to do the things you love (like scrolling through Mastodon)
+Start for $0
+Frequently asked questions
+How do I schedule Mastodon posts with Postiz?
+Is Postiz free to try for Mastodon scheduling?
+Can I connect a custom Mastodon instance, not just mastodon.social?
+How do I cross-post to Threads, Bluesky, and Mastodon together?
+Can I schedule toots with images, videos, and content warnings on Mastodon?
+Can I post Mastodon threads automatically?
+Can AI assistants like Claude or Cursor schedule Mastodon toots for me?
+Does Postiz have an API to schedule Mastodon toots programmatically?
+Can Postiz auto-repost evergreen Mastodon toots?
+Ready to get started?
+Grow your social media presence with Postiz.
+Schedule, analyze, and engage with your audience.
+Start for $0
+Agentic social media scheduler (cloud / open-source)
+Tools
+API
+N8N Custom Node
+Make.com integration
+Free Marketing Tools
+AI Agents
+ChatGPT
+OpenAI dots
+Claude
+Claude Duet
+Claude Cowork
+Claude Code
+Codex
+Cursor
+Gemini
+OpenClaw
+Hermes Agent
+Grok Bot
+Grok Build
+DeepSeek
+Kimi K3
+Muse
+Manus
+Cue
+Perplexity Computer
+nanoclaw
+Paperclip
+MCP Server
+AI Agents CLI
+Resources
+Blog
+GitHub
+Docs
+Channels
+Compare
+Alternatives
+Reviews
+Roadmap
+Discord
+Affiliate
+Company
+About
+Contact
+Enterprise
+Pricing
+Terms of service
+Privacy Policy
+Data Processor
+Uptime Monitor
+We are hiring
+© Postiz, 2026. All rights reserved.
+Designed by
+Hosted cloud + open-source ❤️

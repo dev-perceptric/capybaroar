@@ -131,5 +131,10 @@
   {"id": "wick", "name": "Wick", "domain": "wickbot.com", "home": "https://wickbot.com", "pricing": "https://wickbot.com/premium"},
   {"id": "arcane", "name": "Arcane", "domain": "arcane.bot", "home": "https://arcane.bot", "pricing": "https://arcane.bot/premium"},
   {"id": "apollo", "name": "Apollo", "domain": "apollo.fyi", "home": "https://apollo.fyi", "pricing": "https://apollo.fyi/premium"},
-  {"id": "keap", "name": "Keap", "domain": "keap.com", "home": "https://keap.com", "pricing": "https://keap.com/pricing"}
+  {"id": "keap", "name": "Keap", "domain": "keap.com", "home": "https://keap.com", "pricing": "https://keap.com/pricing"},
+  {"id": "fedica", "name": "Fedica", "domain": "fedica.com", "home": "https://fedica.com", "pricing": "https://fedica.com/pricing/"},
+  {"id": "socialchamp", "name": "Social Champ", "domain": "socialchamp.com", "home": "https://www.socialchamp.com", "pricing": "https://www.socialchamp.com/pricing/"},
+  {"id": "nuelink", "name": "Nuelink", "domain": "nuelink.com", "home": "https://nuelink.com", "pricing": "https://nuelink.com/pricing"},
+  {"id": "socialbu", "name": "SocialBu", "domain": "socialbu.com", "home": "https://socialbu.com", "pricing": "https://socialbu.com/pricing"},
+  {"id": "coschedule", "name": "CoSchedule", "domain": "coschedule.com", "home": "https://coschedule.com", "pricing": "https://coschedule.com/pricing"}
 ]

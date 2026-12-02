@@ -128,5 +128,8 @@
   {"slug": "social-media-tools-crowdfunding-campaigns", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "chatgpt.com", "bitly.com"]},
   {"slug": "discord-community-management-tools", "type": "calendar", "networks": ["discord", "youtube", "x", "instagram"]},
   {"slug": "social-crm-tracking-followers-leads", "type": "inbox", "networks": ["instagram", "linkedin", "facebook", "x"]},
-  {"slug": "social-media-tool-government-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "smarsh.com"]}
+  {"slug": "social-media-tool-government-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "smarsh.com"]},
+  {"slug": "social-media-tool-asset-managers", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "smarsh.com", "brandwatch.com"]},
+  {"slug": "linkedin-content-tool-investment-advisors", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "canva.com", "chatgpt.com", "hootsuite.com"]},
+  {"slug": "social-media-tools-investment-banks", "type": "list", "bg": "yolk", "tools": ["sprinklr.com", "hootsuite.com", "canva.com", "talkwalker.com"]}
 ]
