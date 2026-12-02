@@ -78,5 +78,12 @@
   {"slug": "digital-asset-management-tools-social-teams", "type": "calendar", "networks": ["instagram", "linkedin", "facebook", "tiktok", "pinterest"]},
   {"slug": "video-editing-apps-android", "type": "channel", "network": "tiktok", "photo": "croissant", "face": "ana"},
   {"slug": "ai-carousel-makers", "type": "list", "bg": "yolk", "tools": ["aicarousels.com", "canva.com", "taplio.com", "claude.com"]},
-  {"slug": "ai-design-tools-small-business", "type": "list", "bg": "yolk", "tools": ["canva.com", "figma.com", "designer.microsoft.com", "capcut.com"]}
+  {"slug": "ai-design-tools-small-business", "type": "list", "bg": "yolk", "tools": ["canva.com", "figma.com", "designer.microsoft.com", "capcut.com"]},
+  {"slug": "social-media-management-tools-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "socialpilot.co", "planable.io"]},
+  {"slug": "social-media-schedulers-squarespace-users", "type": "list", "bg": "yolk", "tools": ["buffer.com", "publer.com", "socialpilot.co", "agorapulse.com"]},
+  {"slug": "linkedin-tools-b2b-saas", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "taplio.com", "claude.com", "chatgpt.com"]},
+  {"slug": "social-media-tools-bookkeepers", "type": "list", "bg": "yolk", "tools": ["canva.com", "publer.com", "metricool.com", "later.com"]},
+  {"slug": "social-media-schedulers-lightroom-users", "type": "list", "bg": "yolk", "tools": ["later.com", "canva.com", "buffer.com", "tailwindapp.com"]},
+  {"slug": "social-media-tools-b2b-marketing", "type": "list", "bg": "yolk", "tools": ["buffer.com", "agorapulse.com", "canva.com", "taplio.com"]},
+  {"slug": "social-media-tools-investors-vcs", "type": "list", "bg": "yolk", "tools": ["typefully.com", "taplio.com", "brand24.com", "sproutsocial.com"]}
 ]
