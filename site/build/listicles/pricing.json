@@ -1233,5 +1233,36 @@
     "start": "Free",
     "free": true,
     "note": "joinmastodon.org has no pricing page, so the homepage is used for both captures. Individual servers can have their own rules."
+  },
+  "hubspot": {
+    "lines": [
+      "Free: $0/month for up to 2 users, no credit card (social media tools not included)",
+      "Starter: limited-time sale price shown for new customers; regular $20/mo/seat shown struck through (social media not listed)",
+      "Professional: from $800/month on an annual commitment, 3 core seats included, extra core seats from $45/month; social media with 50 connected accounts; plus a one-time $3,000 onboarding fee",
+      "Enterprise: from $3,600/month, 5 core seats included, extra core seats from $75/month; social media with 300 connected accounts; plus a one-time $7,000 onboarding fee"
+    ],
+    "start": "$800/month (Professional, annual commitment)",
+    "free": true,
+    "note": "Captured from the Marketing Hub pricing page (hubspot.com/pricing/marketing). Social media is listed from Professional. Professional shows $800/mo with $890/mo struck through; both billing options (Pay Monthly and Pay Annually) say commit annually, and the captured text does not say which was selected. Starter showed a limited-time new-customer sale ($7/mo/seat, \"Save up to 65% on Starter\"), left out here. The 14-day free trial comes from the social media tools page. CRM features (contact management, communication history) come from the free CRM page, saved as hubspot-crm.txt."
+  },
+  "folk": {
+    "lines": [
+      "Standard: $24/user/month billed yearly",
+      "Premium: $48/user/month billed yearly",
+      "Enterprise: from $80/user/month, annual billing only"
+    ],
+    "start": "$24/user/month (yearly)",
+    "free": false,
+    "note": "Captured with \"Pay yearly\" (-20%) switched on, in USD; monthly prices were not captured. Every plan starts with a 14-day free trial, no credit card. No free plan shown (\"Start for free\" leads to the trial). The folkX extension details come from folk.app/products/folkx, saved as folk-folkx.txt."
+  },
+  "keap": {
+    "lines": [
+      "Keap: from $320/month billed monthly (shown for 2 users and 1,500 contacts); price grows with users and contacts",
+      "Implementation services: required, price not shown",
+      "Text marketing: Tier 1 included; higher tiers $24 to $279/month"
+    ],
+    "start": "$320/month",
+    "free": false,
+    "note": "One plan with the whole platform; the price calculator starts at 2 users and 1,500 contacts. A free trial is offered (\"Try for free\"), length not shown. \"Ask us about current promotional offers\" is shown; no offer price is used here. Text marketing is U.S. only. The pages name no social media publishing or social inbox."
   }
 }
