@@ -3,6 +3,8 @@
 # it commits the new pages and starts "Build images", which deploys them (a push made with GITHUB_TOKEN does not start
 # other workflows on its own, but a workflow_dispatch does). When nothing is due the build changes nothing and the job
 # ends. Costs $0: the repository is public, so Actions minutes are free.
+# GitHub's timer has not fired in this repo, so each publish time also gets a one-off scheduled task that starts
+# this workflow by hand (workflow_dispatch); the timer stays as a backup.
 # Actions are pinned to full commit SHAs (the tag each one was at is in the comment).
 name: Publish scheduled posts
 
