@@ -1,0 +1,174 @@
+https://socialbu.com/mastodon
+captured 2026-12-02
+
+Product
+AI Agents
+Platforms
+Pricing
+Resources
+Login
+Sign Up
+Schedule Mastodon Posts and Complete Threads
+Manage Mastodon beside your other social accounts while keeping alt text and content warnings with the posts that need them. Schedule standalone posts or complete threads, reply to supported comments, and see available results.
+Start for free
+Compare Plans
+Cancel anytime. Free for 7 days.
+Manage one account or many
+Plan Mastodon posts beside the rest of your social calendar.
+Schedule complete threads
+Publish the first post and every follow-up reply as one thread.
+Keep alt text and warnings with each post
+Include alt text, sensitive-media settings, and warning text when a post needs them.
+What you can manage for Mastodon in SocialBu
+Available features depend on your plan, account type, and what Mastodon allows for that account.
+Publish posts, media, and threads
+Create text, image, GIF, or video posts, then add each follow-up reply in the order it should publish. Include alt text, mark media as sensitive, or add a content warning when needed. Choose Public, Unlisted, or Followers only for post visibility.
+Schedule one account or many
+Publish now or choose a future time, customize content for each selected Mastodon account, and see every account and date on the calendar.
+Continue a draft with AI autocomplete
+Use AI autocomplete to continue the text in the composer. Availability depends on your plan.
+Use approvals for team or client work
+Publish directly when you work alone, or let an authorized teammate approve or reject the account, thread, alt text, sensitive-content choice, warning, and time.
+Schedule posts in bulk
+Import Mastodon posts and thread replies from CSV with their content warnings, media, alt text, and publishing times.
+Reuse a posting schedule
+Add posts to a queue with recurring time slots, or use an RSS automation to create posts from new feed items.
+Reply to Mastodon comments
+Use Respond to read, reply to, and delete supported comments.
+See available Mastodon results
+Use Analyze for follower totals and the replies, boosts, and favourites SocialBu can retrieve for connected posts.
+Important support details
+Publishing rules, inbox actions, and available metrics can differ between Mastodon servers.
+RSS and queued posts still have to meet the media and content rules of the connected server.
+How to schedule Mastodon posts in SocialBu
+1
+Connect the Mastodon profile on its server. Check the server and handle when selecting the account in the composer.
+2
+Write the post and add follow-up replies if it is a thread. Give a post for another server its own version when the audience or limits differ.
+3
+Attach supported media and add alt text. Choose the visibility, write a content warning, or mark the media as sensitive when those settings fit the post.
+4
+Preview the warning and media together. Send the draft for content approval if someone else needs to review the wording or visibility.
+5
+Set a time or add to a queue. Review the scheduled handle and time in the calendar.
+Review warnings alongside visibility
+Confirm the full handle, including the server, if the same username appears on several accounts. Choose Public, Unlisted, or Followers only on the post. Then review any content warning and sensitive-media setting. For a longer update, split the message into ordered replies and preview each part separately.
+Schedule posts for one Mastodon account or many
+Schedule posts for one or more Mastodon accounts and customize the text for each one when needed. See every account, post status, and publishing date on the calendar.
+Publish a complete Mastodon thread
+Add the first post and every follow-up reply, set their order, and schedule the thread together instead of returning to publish each reply separately.
+Add alt text and content warnings before publishing
+Attach supported media, add alt text, mark sensitive content, and include warning text when the post needs it. These settings publish with the post on the selected Mastodon account.
+See what each account has published and what comes next
+View scheduled and published Mastodon posts by account and date. Filter to one profile or see its posts alongside the rest of your social calendar.
+Let a teammate approve warnings and media
+If a teammate needs to approve a post, send it with the account, full thread, alt text, sensitive-content setting, warning text, and publishing time included.
+Schedule many Mastodon posts from one CSV
+Add posts and thread replies to the CSV template and import them together with their accounts and publishing times. Use it for a larger campaign or a busy calendar.
+Share new feed items on Mastodon automatically
+Connect your RSS feed and choose a Mastodon account. When the feed has a new item, SocialBu can create a post or add it to a publishing queue.
+Run Mastodon alongside your other social accounts
+Use Publish for standalone posts and full threads across every connected account. Keep alt text, sensitive-content settings, and warning text with the posts that need them.
+CSV imports, publishing queues, and RSS automation help with repeat content. Use Respond for supported comments and Analyze for available post and follower results.
+Check the audience on every connected server
+If you post a public release announcement and a separate update for followers, give each draft its own visibility. When you reuse the same announcement on another server, confirm the full handle and preview there too. The audience, text length, or supported attachments for one account can differ from another.
+For a project thread, start with the release summary and keep the migration steps in follow-up replies. Check the length of each reply and keep the media description beside its attachment. Put the finished thread in a recurring queue if it fits an existing series, or schedule it directly if it needs to match a release time.
+Mastodon scheduling FAQ
+Can I schedule Mastodon posts with a content warning?
+Which visibility settings can I choose?
+Can I schedule a Mastodon thread?
+Does the same media work on every Mastodon server?
+Can I see boosts and favourites in SocialBu?
+Related resources for Mastodon
+AI integrations
+Post to Mastodon from ChatGPT or Claude
+ChatGPT setup
+Claude setup
+Cursor setup
+All integrations
+Free tools
+Mastodon post generator
+Character counter
+Guides
+Schedule posts on Mastodon
+Plan a Mastodon posting schedule
+Start scheduling Mastodon posts
+Manage Mastodon from the same calendar as your other social accounts. Plan a few posts or a full campaign with the right thread order, alt text, sensitive-content setting, and warning text for each post.
+Start for free
+Compare Plans
+Cancel anytime. Free for 7 days.
+Product
+Publish
+Curate
+Generate
+Respond
+Automate
+Analyze
+Collaborate
+Listen
+AI Agents
+ChatGPT
+Claude
+Cursor
+Claude Code
+Codex
+Gemini CLI
+Grok
+OpenClaw
+Perplexity
+Mistral Le Chat
+GitHub Copilot CLI
+Integrations
+MCP Server
+ChatGPT Plugin
+SocialBu API
+API Docs
+Zapier
+Make
+n8n
+Google Drive
+Dropbox
+Bitly
+All Integrations
+Platforms
+Facebook
+Instagram
+X (Twitter)
+LinkedIn
+TikTok
+YouTube
+Threads
+Pinterest
+Reddit
+Bluesky
+Mastodon
+Google Business Profile
+Compare
+Compare SocialBu
+SocialBu vs. Hootsuite
+SocialBu vs. Agorapulse
+SocialBu vs. Sprout Social
+SocialBu vs. Later
+SocialBu vs. Buffer
+Best For
+Agencies
+Small Business
+All Solutions
+Company
+About us
+Pricing
+Book a demo
+Affiliate Program
+Resources & Support
+SocialBu Blog
+Free Tools
+How-to Videos
+Knowledge Base
+Contact us
+Product Roadmap
+© 2026 SocialBu. All Rights Reserved.
+Privacy
+|
+Terms
+|
+Policy

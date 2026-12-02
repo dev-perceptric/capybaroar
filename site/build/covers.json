@@ -131,5 +131,10 @@
   {"slug": "social-media-tool-government-agencies", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "agorapulse.com", "smarsh.com"]},
   {"slug": "social-media-tool-asset-managers", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "smarsh.com", "brandwatch.com"]},
   {"slug": "linkedin-content-tool-investment-advisors", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "canva.com", "chatgpt.com", "hootsuite.com"]},
-  {"slug": "social-media-tools-investment-banks", "type": "list", "bg": "yolk", "tools": ["sprinklr.com", "hootsuite.com", "canva.com", "talkwalker.com"]}
+  {"slug": "social-media-tools-investment-banks", "type": "list", "bg": "yolk", "tools": ["sprinklr.com", "hootsuite.com", "canva.com", "talkwalker.com"]},
+  {"slug": "social-media-schedulers-ipad", "type": "calendar", "networks": ["instagram", "pinterest", "tiktok", "facebook", "linkedin"]},
+  {"slug": "social-media-scheduling-apps-iphone", "type": "channel", "network": "instagram", "photo": "croissant", "face": "rae"},
+  {"slug": "social-media-tool-graphic-designers", "type": "list", "bg": "yolk", "tools": ["figma.com", "kittl.com", "canva.com", "pallyy.com"]},
+  {"slug": "social-media-tool-hospitals-health-systems", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sprinklr.com", "everyonesocial.com"]},
+  {"slug": "instagram-tools-for-influencers", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["capcut.com", "canva.com", "later.com", "inro.social"]}
 ]

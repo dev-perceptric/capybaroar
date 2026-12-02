@@ -1,4 +1,4 @@
-https://publer.com/mastodon-scheduler
+https://publer.com/integrations/mastodon
 captured 2026-12-02
 
 Use of Cookies
