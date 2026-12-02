@@ -126,16 +126,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 61 | 11 Best Compliant Social Media Schedulers for Financial Advisors | `compliant-social-media-scheduler-financial-advisors` | list | todo | `best-crm-financial-advisors` |
-| 62 | 12 Best Social Media Tools for Financial Planners | `social-media-tool-financial-planners` | list | todo | `best-crm-financial-planners` |
-| 63 | 11 Best Social Media Tools for Fintech | `social-media-tool-fintech` | list | todo | `best-crm-fintech-solutions` |
-| 64 | 12 Best Social Media Tools for Running Organic and Paid Campaigns | `social-media-tool-organic-and-paid-campaigns` | list | todo | `best-crm-for-advertising` |
-| 65 | 11 Best Social Media Tools for Mortgage Brokers | `social-media-tool-mortgage-brokers` | list | todo | `best-crm-for-brokers` |
-| 66 | 12 Best ChatGPT Apps for Social Media in 2027 | `chatgpt-apps-for-social-media` | list | todo | `best-crm-for-chat-gpt` |
-| 67 | 11 Best Social Media Schedulers for Life Coaches | `social-media-scheduler-life-coaches` | list | todo | `best-crm-for-coaches` |
-| 68 | 12 Best Social Media Tools for Creatives | `social-media-tool-creatives` | list | todo | `best-crm-for-creatives` |
-| 69 | 11 Best Social Media Tools for Audience Insights | `social-media-tool-audience-insights` | list | todo | `best-crm-for-data-enrichment` |
-| 70 | 12 Best Social Media Tools for Entrepreneurs | `social-media-tools-entrepreneurs` | list | todo | `best-crm-for-entrepreneurs` |
+| 61 | 11 Best Compliant Social Media Schedulers for Financial Advisors | `compliant-social-media-scheduler-financial-advisors` | list | scheduled 12-14 18:05 UTC | `best-crm-financial-advisors` |
+| 62 | 12 Best Social Media Tools for Financial Planners | `social-media-tool-financial-planners` | list | scheduled 12-15 20:30 UTC | `best-crm-financial-planners` |
+| 63 | 11 Best Social Media Tools for Fintech | `social-media-tool-fintech` | list | scheduled 12-15 18:04 UTC | `best-crm-fintech-solutions` |
+| 64 | 12 Best Social Media Tools for Running Organic and Paid Campaigns | `social-media-tool-organic-and-paid-campaigns` | list | scheduled 12-15 08:52 UTC | `best-crm-for-advertising` |
+| 65 | 11 Best Social Media Tools for Mortgage Brokers | `social-media-tool-mortgage-brokers` | list | scheduled 12-14 16:30 UTC | `best-crm-for-brokers` |
+| 66 | 12 Best ChatGPT Apps for Social Media in 2027 | `chatgpt-apps-for-social-media` | list | scheduled 12-15 13:43 UTC | `best-crm-for-chat-gpt` |
+| 67 | 11 Best Social Media Schedulers for Life Coaches | `social-media-scheduler-life-coaches` | list | scheduled 12-14 13:58 UTC | `best-crm-for-coaches` |
+| 68 | 12 Best Social Media Tools for Creatives | `social-media-tool-creatives` | list | scheduled 12-14 20:13 UTC | `best-crm-for-creatives` |
+| 69 | 11 Best Social Media Tools for Audience Insights | `social-media-tool-audience-insights` | list | scheduled 12-15 15:33 UTC | `best-crm-for-data-enrichment` |
+| 70 | 12 Best Social Media Tools for Entrepreneurs | `social-media-tools-entrepreneurs` | list | scheduled 12-14 17:36 UTC | `best-crm-for-entrepreneurs` |
 
 ### Batch 8: Best Tools Listicles
 

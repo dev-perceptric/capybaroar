@@ -5,7 +5,7 @@ POST = {
     'keyword': 'social media tool for audience insights',
     'kwVariants': ['social media tools for audience insights', 'audience insights tools', 'social media audience analysis tools'],
     'title': '11 Best Social Media Tools for Audience Insights',
-    'desc': 'Compare 11 social media tools for audience insights in 2027 on best times, top content, sentiment and demographics. See where Capybaroar fits and what it skips.',
+    'desc': 'Compare 11 social media tools for audience insights in 2027 on best times, top posts, sentiment and demographics. See where Capybaroar fits and what it skips.',
     'heroAlt': 'A heatmap of the best hours to post next to top posts and audience charts, for the best social media tools for audience insights in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'brand24.com', 'brandwatch.com']},
     'leaders': ['sprout', 'hootsuite'],
