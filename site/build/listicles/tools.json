@@ -87,5 +87,8 @@
   {"id": "skylead", "name": "Skylead", "domain": "skylead.io", "home": "https://skylead.io", "pricing": "https://skylead.io/pricing/"},
   {"id": "meetalfred", "name": "MeetAlfred", "domain": "meetalfred.com", "home": "https://meetalfred.com", "pricing": "https://meetalfred.com/pricing"},
   {"id": "salesrobot", "name": "SalesRobot", "domain": "salesrobot.co", "home": "https://www.salesrobot.co", "pricing": "https://www.salesrobot.co/pricing"},
-  {"id": "kaspr", "name": "Kaspr", "domain": "kaspr.io", "home": "https://www.kaspr.io", "pricing": "https://www.kaspr.io/pricing"}
+  {"id": "kaspr", "name": "Kaspr", "domain": "kaspr.io", "home": "https://www.kaspr.io", "pricing": "https://www.kaspr.io/pricing"},
+  {"id": "smarsh", "name": "Smarsh", "domain": "smarsh.com", "home": "https://www.smarsh.com/channels/social/", "pricing": "https://www.smarsh.com/channels/social/"},
+  {"id": "snappykraken", "name": "Snappy Kraken", "domain": "snappykraken.com", "home": "https://snappykraken.com", "pricing": "https://snappykraken.com/pricing"},
+  {"id": "advisorstream", "name": "AdvisorStream", "domain": "advisorstream.com", "home": "https://www.advisorstream.com", "pricing": "https://www.advisorstream.com/pricing"}
 ]
