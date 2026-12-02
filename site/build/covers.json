@@ -98,5 +98,9 @@
   {"slug": "linkedin-tool-wealth-advisors", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "loomly.com", "agorapulse.com"]},
   {"slug": "social-inbox-managing-followers-dms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "loomly.com", "iconosquare.com", "metricool.com"]},
   {"slug": "social-media-tool-design-agencies", "type": "list", "bg": "yolk", "tools": ["canva.com", "figma.com", "planable.io", "frontify.com"]},
-  {"slug": "evergreen-social-media-queue-tools", "type": "list", "bg": "yolk", "tools": ["socialbee.com", "publer.com", "contentstudio.io", "metricool.com"]}
+  {"slug": "evergreen-social-media-queue-tools", "type": "list", "bg": "yolk", "tools": ["socialbee.com", "publer.com", "contentstudio.io", "metricool.com"]},
+  {"slug": "compliant-social-media-scheduler-financial-advisors", "type": "channel", "network": "linkedin", "photo": "coffee", "face": "ana"},
+  {"slug": "social-media-tool-fintech", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "brand24.com", "agorapulse.com"]},
+  {"slug": "social-media-tool-organic-and-paid-campaigns", "type": "list", "bg": "yolk", "tools": ["agorapulse.com", "metricool.com", "hootsuite.com", "predis.ai"]},
+  {"slug": "social-media-tool-mortgage-brokers", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "socialpilot.co", "publer.com"]}
 ]
