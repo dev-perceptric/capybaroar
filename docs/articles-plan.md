@@ -141,16 +141,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 71 | 11 Best LinkedIn Tools for Executive Search Firms in 2027 | `linkedin-tools-executive-search-firms` | list | todo | `best-crm-for-executive-search-firms` |
-| 72 | 12 Best Facebook Page Management Tools in 2027 | `facebook-page-management-tools` | list | todo | `best-crm-for-facebook-leads` |
-| 73 | 11 Best Social Media Tools for Finance Brands (2027 List) | `social-media-tools-finance-brands` | list | todo | `best-crm-for-finance` |
-| 74 | 12 Best Social Media Archiving Tools for Financial Services (2027) | `social-media-archiving-tools-financial-services` | list | todo | `best-crm-for-financial-services` |
-| 75 | 11 Best Social Media Tools for Insurance Agents in 2027 | `social-media-tools-insurance-agents` | list | todo | `best-crm-for-insurers` |
-| 76 | Top 13 Social Media Tools With LinkedIn Page Integration for 2027 | `social-media-tools-linkedin-page-integration` | list | todo | `best-crm-for-linkedin` |
-| 77 | 11 Best Content Planning Apps for Mac Users | `content-planning-app-mac-users` | list | todo | `best-crm-for-mac-users` |
-| 78 | 12 Best Social Networks for Professional Networking in 2027 | `social-networks-professional-networking` | list | todo | `best-crm-for-networking` |
-| 79 | 11 Best Social Media Schedulers for SharePoint and OneDrive | `social-media-scheduler-sharepoint-onedrive` | list | todo | `best-crm-for-office-365` |
-| 80 | 12 Best Instagram Schedulers for Photographers | `instagram-scheduler-photographers` | list | todo | `best-crm-for-photographers` |
+| 71 | 11 Best LinkedIn Tools for Executive Search Firms in 2027 | `linkedin-tools-executive-search-firms` | list | scheduled 12-17 17:49 UTC | `best-crm-for-executive-search-firms` |
+| 72 | 12 Best Facebook Page Management Tools in 2027 | `facebook-page-management-tools` | list | scheduled 12-16 07:33 UTC | `best-crm-for-facebook-leads` |
+| 73 | 11 Best Social Media Tools for Finance Brands (2027 List) | `social-media-tools-finance-brands` | list | scheduled 12-16 14:10 UTC | `best-crm-for-finance` |
+| 74 | 12 Best Social Media Archiving Tools for Financial Services (2027) | `social-media-archiving-tools-financial-services` | list | scheduled 12-16 15:04 UTC | `best-crm-for-financial-services` |
+| 75 | 11 Best Social Media Tools for Insurance Agents in 2027 | `social-media-tools-insurance-agents` | list | scheduled 12-17 15:07 UTC | `best-crm-for-insurers` |
+| 76 | Top 13 Social Media Tools With LinkedIn Page Integration for 2027 | `social-media-tools-linkedin-page-integration` | list | scheduled 12-17 15:50 UTC | `best-crm-for-linkedin` |
+| 77 | 11 Best Content Planning Apps for Mac Users | `content-planning-app-mac-users` | list | scheduled 12-17 22:14 UTC | `best-crm-for-mac-users` |
+| 78 | 12 Best Social Networks for Professional Networking in 2027 | `social-networks-professional-networking` | list | scheduled 12-16 20:44 UTC | `best-crm-for-networking` |
+| 79 | 11 Best Social Media Schedulers for SharePoint and OneDrive | `social-media-scheduler-sharepoint-onedrive` | list | scheduled 12-17 10:04 UTC | `best-crm-for-office-365` |
+| 80 | 12 Best Instagram Schedulers for Photographers | `instagram-scheduler-photographers` | list | scheduled 12-16 21:54 UTC | `best-crm-for-photographers` |
 
 ### Batch 9: Best Tools Listicles
 

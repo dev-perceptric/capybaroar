@@ -1059,5 +1059,179 @@
     "start": "Price not shown",
     "free": false,
     "note": "Erado is now part of OpenText Cybersecurity (erado.com redirects to a legacy page; see opentext-erado.txt). Home is the OpenText Core Business Communication Archive page; the pricing capture is the Contact Us page. No prices, free plan or trial shown; an interactive product tour needs no sign-up."
+  },
+  "notion": {
+    "lines": [
+      "Free: $0/seat/month (limited storage, trial of Notion AI, Notion Calendar)",
+      "Plus: $10/seat/month billed yearly",
+      "Business: $20/seat/month billed yearly",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$10/seat/month (yearly)",
+    "free": true,
+    "note": "Captured with the Pay yearly toggle selected (\"Save up to 20% with yearly\"); monthly prices were not captured. Plus and Enterprise are marked \"Plans may not be available for every workspace.\" Mac app shown on notion.com/desktop (notion-mac.txt)."
+  },
+  "trello": {
+    "lines": [
+      "Free: $0 (up to 10 collaborators per Workspace)",
+      "Standard: $5/user/month billed annually ($6 billed monthly)",
+      "Premium: $10/user/month billed annually ($12.50 billed monthly)",
+      "Enterprise: $17.50/user/month billed annually ($210 a year per user)"
+    ],
+    "start": "$5/user/month (annual)",
+    "free": true,
+    "note": "Premium shows \"Try for free\" with no trial length. The Mac app is linked from trello.com/platforms (Desktop, App Store button) and its Mac App Store page says \"Only for Mac\" (trello-mac.txt)."
+  },
+  "craft": {
+    "lines": [
+      "Starter: $0 (1,500 blocks total, 1 Personal Space)",
+      "Plus: $8/month billed yearly",
+      "Team: $5/member/month (minimum 3 members)",
+      "Enterprise: contact us"
+    ],
+    "start": "$8/month (yearly)",
+    "free": true,
+    "note": "Captured with the Yearly toggle selected during a Black Friday sale (40% off yearly, code BLACKFRIDAY26-A); the struck-through regular Plus price ($8.0) is used and the sale price ($4.8) is left out. The Family plan ($9.0 a month) and the education and non-profit discounts are left out. Team billing period is taken from the Yearly toggle."
+  },
+  "milanote": {
+    "lines": [
+      "Free: $0, no time limit (100 notes, images or links; 10 file uploads)",
+      "Pay per person: $9.99/month billed annually or $12.50 billed monthly",
+      "Team: $49/month billed annually for up to 10 people"
+    ],
+    "start": "$9.99/month (annual)",
+    "free": true,
+    "note": "The team plan has a people selector (10 or 50); only the 10-person price was captured. Paid plans show \"Start your free trial\" with no length. Mac app on milanote.com/download-desktop-app (milanote-mac.txt)."
+  },
+  "clickup": {
+    "lines": [
+      "Free Forever: $0 (60 MB storage, unlimited tasks and free members)",
+      "Core: $9/user/month billed yearly",
+      "Business: $17/user/month billed yearly",
+      "Enterprise: Custom, talk to sales",
+      "Max: $100/user/month billed yearly"
+    ],
+    "start": "$9/user/month (yearly)",
+    "free": true,
+    "note": "Captured with the Yearly toggle selected (\"Save up to 33% with yearly\"). Each card also shows a struck \"Regular price\" ($12, $25, $120), which appears to be the monthly price; no sale or end date is named, so the yearly prices are used. Mac app listed on the homepage (\"MACOS\", \"Mac & Windows\")."
+  },
+  "airtable": {
+    "lines": [
+      "Free: $0 (up to 5 editors, 1,000 records per base)",
+      "Team: $20/seat/month billed annually ($24 billed monthly)",
+      "Business: $45/seat/month billed annually ($54 billed monthly)",
+      "Enterprise Scale: Custom pricing, contact sales"
+    ],
+    "start": "$20/seat/month (annual)",
+    "free": true,
+    "note": "Portals add-ons (from $120 for 15 guests a month on Team) are left out. Mac app on airtable.com/downloads (airtable-mac.txt)."
+  },
+  "bear": {
+    "lines": [
+      "Free: $0 (local notes, document scanning, 3 themes)",
+      "Bear Pro: $3.99/month or $39.99/year after a 7-day free trial"
+    ],
+    "start": "$3.99/month",
+    "free": true,
+    "note": "Prices are on the homepage price section (bear.app/#price). The page says the 15% yearly saving may vary by country, currency and taxes. The Mac app is linked from the homepage (Mac App Store button, \"Bear for Mac\")."
+  },
+  "linkedin": {
+    "lines": [
+      "Basic: free",
+      "Premium Career: free trial (price not shown)",
+      "Premium All-in-One: free trial (price not shown)"
+    ],
+    "start": "Free (basic)",
+    "free": true,
+    "note": "The homepage is a sign-in page with public sections (top content, jobs, games). premium.linkedin.com shows Premium Career and All-in-One with free trials but no prices."
+  },
+  "xing": {
+    "lines": [
+      "Profile and job search: no price shown",
+      "XING Premium: price not shown before you log in"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "xing.com/purchase/premium and /purchase/projobs redirect to a login page, so the homepage is used for both captures. A first visit shows a consent dialog offering XING Premium (saved as xing-premium.txt); the screenshot was taken after accepting it. Jobs on the page are in Germany and Austria. \"free\" is not stated, so the profile is marked as price not shown."
+  },
+  "meetup": {
+    "lines": [
+      "Membership: free"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "meetup.com/meetup-plus/ showed \"Group not found\", so the homepage is used for both captures. Organizer prices were not captured."
+  },
+  "alignable": {
+    "lines": [
+      "Member: free to join"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "No pricing page found (alignable.com/pricing and /upgrade are 404; /premium is a local community page), so the homepage is used for both captures. The FAQ names a Member plan without a price."
+  },
+  "reddit": {
+    "lines": [
+      "Reddit: sign up, no price shown",
+      "Reddit Premium: $5.99/month or $49.99/year"
+    ],
+    "start": "No price shown",
+    "free": false,
+    "note": "The homepage is a public feed with ads. Premium: \"Subscriptions automatically renew\"; AI search only in some locations. \"free\" is not stated on either page."
+  },
+  "discord": {
+    "lines": [
+      "Discord: no price shown",
+      "Nitro Basic and Nitro: prices not shown on the Nitro page"
+    ],
+    "start": "No price shown",
+    "free": false,
+    "note": "The Nitro page lists perks but showed no prices in this capture. \"free\" is not stated on either page."
+  },
+  "github": {
+    "lines": [
+      "Free: $0 (unlimited public and private repositories)",
+      "Team: $4/user/month",
+      "Enterprise: $21/user/month (30-day free trial)"
+    ],
+    "start": "$0",
+    "free": true,
+    "note": "Billing period for Team and Enterprise is shown only as \"per user / month\". Copilot plans are priced separately and are left out."
+  },
+  "behance": {
+    "lines": [
+      "Behance: free (15-30% platform fees on transactions)",
+      "Behance Pro: US$9.99/month after a 7-day free trial"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "The Pro price shows twice as US$9.99/mo with no billing period; yearly pricing was not captured."
+  },
+  "dribbble": {
+    "lines": [
+      "Free: $0",
+      "Pro Lite: $4/month billed yearly",
+      "Pro Standard: $8/month billed yearly",
+      "Pro Plus: $99/month billed yearly"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "Captured with \"Pay annually\" selected (\"Save 50% annually\"); monthly prices not captured. The homepage text shows a WELCOME20 first-payment code for hiring services; it is left out and the screenshot was retaken without the bar."
+  },
+  "bluesky": {
+    "lines": [
+      "Bluesky: no price shown"
+    ],
+    "start": "No price shown",
+    "free": false,
+    "note": "bsky.social has no pricing page, so the homepage is used for both captures. \"free\" is not stated."
+  },
+  "mastodon": {
+    "lines": [
+      "Mastodon: free and open-source (join mastodon.social or another server)"
+    ],
+    "start": "Free",
+    "free": true,
+    "note": "joinmastodon.org has no pricing page, so the homepage is used for both captures. Individual servers can have their own rules."
   }
 }

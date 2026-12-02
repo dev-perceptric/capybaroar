@@ -222,7 +222,7 @@ def what(p):
     w = p['what']
     checks = ''.join(f'<li>✅ {x}</li>' for x in w['bullets'])
     return (f'<h2 id="what">{esc(p["whatH2"])}</h2>\n<p><b>{w["def"]}</b></p>\n{w["body"]}\n'
-            f'<p>Most tools include:</p><ul class="lx-checks">{checks}</ul>\n<p>{w["close"]}</p>')
+            f'<p>Most {p.get("noun", "tools")} include:</p><ul class="lx-checks">{checks}</ul>\n<p>{w["close"]}</p>')
 
 
 def why(p):
@@ -277,11 +277,12 @@ def recap(p):
         st = (re.match(r'⭐+', rating(p, k, tid)) or [None])[0] or '&ndash;'
         rows += (f'<tr><th scope="row"><a href="{esc(href)}"{rel}>{logo(tid, 20)}<span>{esc(f["name"])}</span></a></th>'
                  f'<td>{st}</td><td>{esc(it["best"])}</td><td>{esc(start_price(it))}</td></tr>')
+    one = p.get('noun', 'tools').removesuffix('s')
     return (f'<h2 id="recap">{esc(p["recapH2"])}</h2>\n'
-            '<div class="scroll"><table class="cmp lx-cmp"><caption class="sr">Recap of every tool</caption><thead><tr>'
-            '<th scope="col">Tool</th><th scope="col">Rating</th><th scope="col">Best feature</th><th scope="col">Starting price</th>'
+            f'<div class="scroll"><table class="cmp lx-cmp"><caption class="sr">Recap of every {one}</caption><thead><tr>'
+            f'<th scope="col">{one.capitalize()}</th><th scope="col">Rating</th><th scope="col">Best feature</th><th scope="col">Starting price</th>'
             f'</tr></thead><tbody>{rows}</tbody></table></div>\n'
-            f'<p class="lx-try"><b><a href="{SIGNUP_URL}">👉 Try Capybaroar for free</a></b></p>')
+            f'<p class="lx-try"><b><a href="{SIGNUP_URL}">👉 Try Capybaroar free for 14 days</a></b></p>')
 
 
 def faq(p):

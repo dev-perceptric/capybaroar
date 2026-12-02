@@ -116,5 +116,7 @@
   {"slug": "social-media-tools-finance-brands", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "meltwater.com"]},
   {"slug": "instagram-scheduler-photographers", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["later.com", "pallyy.com", "iconosquare.com", "publer.com"]},
   {"slug": "social-media-tools-insurance-agents", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "hootsuite.com", "metricool.com"]},
-  {"slug": "social-media-archiving-tools-financial-services", "type": "inbox", "networks": ["linkedin", "facebook", "instagram", "youtube"]}
+  {"slug": "social-media-archiving-tools-financial-services", "type": "inbox", "networks": ["linkedin", "facebook", "instagram", "youtube"]},
+  {"slug": "content-planning-app-mac-users", "type": "calendar", "networks": ["instagram", "linkedin", "youtube", "tiktok", "pinterest"]},
+  {"slug": "social-networks-professional-networking", "type": "calendar", "networks": ["linkedin", "bluesky", "mastodon", "discord"]}
 ]

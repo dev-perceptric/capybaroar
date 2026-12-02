@@ -7803,5 +7803,1213 @@
   "trialShort": null,
   "vendorBestFor": "Finance, healthcare and government organizations",
   "kind": "a cloud-native compliance archiving and eDiscovery platform that captures email, chat, social media and collaboration data in one archive"
+ },
+ "notion": {
+  "id": "notion",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "yearly",
+    "limits": "For individuals: limited storage, trial of Notion AI, basic forms and sites, Notion Calendar, databases"
+   },
+   {
+    "name": "Plus",
+    "price": "$10/month per seat",
+    "billing": "yearly",
+    "limits": "For small teams and professionals: custom forms and sites, charts, file uploads, trial of Notion AI"
+   },
+   {
+    "name": "Business",
+    "price": "$20/month per seat",
+    "billing": "yearly",
+    "limits": "Notion Agent, Custom Agents, Notion Notetaker, Enterprise Search, SAML SSO"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing; contact sales"
+   }
+  ],
+  "priceFrom": "$10/month per seat",
+  "priceFromBilling": "yearly",
+  "freePlan": "For individuals: limited storage, a trial of Notion AI, basic forms and sites, Notion Calendar and databases",
+  "trial": null,
+  "networks": [],
+  "ai": "Notion Agent, Custom Agents and Notion Notetaker on Business; Free and Plus include a trial of Notion AI",
+  "mcp": "Notion MCP lets you decide what agents like ChatGPT, Claude and Cursor can and cannot do",
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "teams that keep docs, projects and meetings in one workspace shared with AI agents",
+  "pros": [
+   "Docs, projects and meetings in one shared workspace",
+   "Free plan with Notion Calendar and databases",
+   "Desktop app for macOS"
+  ],
+  "cons": [
+   "Notion Agent and Custom Agents start on Business at $20 per seat a month billed yearly",
+   "Free and Plus include only a trial of Notion AI"
+  ],
+  "quotes": {
+   "kind": "With docs, projects, meetings, and tools together, your team and agents work off the same info.",
+   "plans": "Free | Plus* | Business | Enterprise*",
+   "priceFrom": "$10 | per seat / month | For small teams and professionals to work together.",
+   "business": "$20 | For growing businesses to streamline teamwork. | Notion Agent | Custom Agents | Notion Notetaker",
+   "yearly": "Pay yearly | Save up to 20% with yearly",
+   "free": "For individuals to organize personal projects and life. | Limited storage | Trial of Notion AI | Notion Calendar | Databases including subtasks, dependencies, custom properties and more",
+   "mcp": "With Notion MCP, you decide what agents can and can’t do.",
+   "agents": "ChatGPT, Claude, Cursor… they all share your context. Switch agents without starting over.",
+   "offline": "Choose pages to download for offline use.",
+   "mac": "Download for macOS | macOS Universal",
+   "bestFor": "A shared brain for your team and agents."
+  },
+  "name": "Notion",
+  "home": "https://www.notion.com",
+  "pricing": "https://www.notion.com/pricing",
+  "domain": "notion.com",
+  "captured": "December 2026",
+  "priceShort": "$10/mo",
+  "priceLine": "Free plan; Plus $10 and Business $20 per seat a month billed yearly; Enterprise by quote",
+  "freeShort": "Yes",
+  "freeLine": "Personal projects with limited storage, Notion Calendar and a trial of Notion AI",
+  "trialShort": null,
+  "vendorBestFor": "Individuals, small teams and growing businesses",
+  "kind": "a connected workspace where docs, projects and meetings sit together, so your team and AI agents work from the same information"
+ },
+ "trello": {
+  "id": "trello",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Up to 10 collaborators per Workspace, unlimited cards, up to 10 boards per Workspace, Inbox"
+   },
+   {
+    "name": "Standard",
+    "price": "$5/month per user",
+    "billing": "yearly",
+    "limits": "$6 billed monthly; unlimited boards, AI features, Planner, card mirroring, custom fields"
+   },
+   {
+    "name": "Premium",
+    "price": "$10/month per user",
+    "billing": "yearly",
+    "limits": "$12.50 billed monthly; Calendar, Timeline, Table, Dashboard and Map views, admin features"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$17.50/month per user",
+    "billing": "yearly",
+    "limits": "$210.00 annual price per user; Atlassian Guard Standard, unlimited Workspaces"
+   }
+  ],
+  "priceFrom": "$5/month per user",
+  "priceFromBilling": "yearly",
+  "freePlan": "Up to 10 collaborators per Workspace, unlimited cards, up to 10 boards per Workspace and the Inbox",
+  "trial": null,
+  "networks": [],
+  "ai": "AI features from Standard: AI summarization, AI organization and AI-generated boards",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "iOS and Android mobile apps on every plan; a Mac desktop app on the Mac App Store",
+  "bestFor": "turning ideas and to-dos into boards, lists and cards",
+  "pros": [
+   "Boards, lists and cards for a simple content pipeline",
+   "Free plan with unlimited cards and up to 10 boards",
+   "Calendar and Timeline views on Premium"
+  ],
+  "cons": [
+   "Calendar and Timeline views need Premium at $10 per user a month billed yearly",
+   "AI features start on Standard"
+  ],
+  "quotes": {
+   "kind": "Stay organized and efficient with Inbox, Boards, and Planner.",
+   "bestFor": "Capture, organize, and tackle your to-dos from anywhere.",
+   "plans": "FREE | STANDARD | PREMIUM | ENTERPRISE",
+   "free": "Free for up to 10 collaborators per Workspace | Unlimited cards | Up to 10 boards per Workspace",
+   "priceFrom": "Per user/month if billed annually ($6 billed monthly)",
+   "premium": "Per user/month if billed annually ($12.50 billed monthly) | Views: Calendar, Timeline, Table, Dashboard, and Map",
+   "enterprise": "Per user/month - billed annually ($210.00 annual price per user)",
+   "ai": "Upgrade to unlock our new AI features, starting at $5 a month.",
+   "aiBoards": "Describe your goal and instantly get a personalized, ready-to-use board to help you get started, complete with lists and cards.",
+   "inbox": "When it’s on your mind, it goes in your Inbox. Capture your to-dos from anywhere, anytime.",
+   "planner": "Drag, drop, get it done. Snap your top tasks into your calendar and make time for what truly matters.",
+   "email": "Easily turn your emails into to-dos!",
+   "mobileApp": "iOS and Android mobile apps",
+   "mac": "Only for Mac | Bring Trello to Mac in a dedicated workspace. | Requires macOS 12.0 or later."
+  },
+  "name": "Trello",
+  "home": "https://trello.com",
+  "pricing": "https://trello.com/pricing",
+  "domain": "trello.com",
+  "captured": "December 2026",
+  "priceShort": "$5/mo",
+  "priceLine": "Free plan; Standard $5, Premium $10 and Enterprise $17.50 per user a month billed yearly",
+  "freeShort": "Yes",
+  "freeLine": "Up to 10 collaborators and 10 boards per Workspace, with unlimited cards",
+  "trialShort": null,
+  "vendorBestFor": "Individuals and teams who want to get organized",
+  "kind": "a visual tool that organizes to-dos and projects on boards, lists and cards, with an Inbox and a Planner"
+ },
+ "craft": {
+  "id": "craft",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "1,500 blocks total, 1 Personal Space, 1 GB storage, basic export, 1-click publish"
+   },
+   {
+    "name": "Plus",
+    "price": "$8/month",
+    "billing": "yearly",
+    "limits": "Unlimited content and blocks, 10 personal spaces, AI max model, advanced export and publishing"
+   },
+   {
+    "name": "Team",
+    "price": "$5/month per member",
+    "billing": "yearly",
+    "limits": "Minimum 3 members; everything in Plus for everyone, 25 shared team spaces, roles and permissions"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "SSO and SCIM, advanced admin controls, priority support; contact us"
+   }
+  ],
+  "priceFrom": "$8/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Starter: 1,500 blocks total, 1 Personal Space and 1 GB of storage",
+  "trial": null,
+  "networks": [],
+  "ai": "Write with AI; AI models Core, Fast and Max on Starter and the AI max model on Plus",
+  "mcp": "MCP connections for Claude, ChatGPT, Claude Code, Cursor, Raycast and other MCP clients",
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "writing notes, drafts and plans in one polished app",
+  "pros": [
+   "Docs, tasks, calendar and daily notes in one app",
+   "Named Mac App of the Year at the App Store Awards",
+   "MCP connections for Claude, ChatGPT and Cursor"
+  ],
+  "cons": [
+   "Free Starter stops at 1,500 blocks in total",
+   "Unlimited content needs Plus at $8 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Your space for notes, tasks, and big ideas",
+   "features": "Docs | Tasks | Calendar | Whiteboards | Daily Notes",
+   "useCases": "Notes, tasks, travel plans, blog drafts | Meeting notes, social media posts | Creative ideas, plans, projects, scripts",
+   "write": "In Craft, your writing moves with you — capture ideas instantly across all your devices, then refine them when you’re ready.",
+   "plan": "Keep your ideas and tasks together where they belong. Craft embeds tasks directly in your documents, keeping your best thinking connected to what needs to get done.",
+   "mcp": "MCP connections | Claude | ChatGPT | Cursor | Raycast | Other MCP Clients",
+   "award": "App Store Award | Mac App of the Year",
+   "mac": "Craft for Mac",
+   "free": "STARTER | 1,500 blocks total | 1 Personal Space",
+   "priceFrom": "PLUS | $8.0 | Unlimited content and blocks | 10 personal spaces",
+   "team": "$5 | /member /month | Min. 3 members",
+   "yearly": "Yearly | Monthly",
+   "publish": "Publishing directly from Craft just feels natural"
+  },
+  "name": "Craft",
+  "home": "https://www.craft.do",
+  "pricing": "https://www.craft.do/pricing",
+  "domain": "craft.do",
+  "captured": "December 2026",
+  "priceShort": "$8/mo",
+  "priceLine": "Free Starter plan; Plus $8 a month billed yearly; Team $5 per member a month (3 members minimum)",
+  "freeShort": "Yes",
+  "freeLine": "1,500 blocks total and 1 Personal Space",
+  "trialShort": null,
+  "vendorBestFor": "Individuals, teams and organisations",
+  "kind": "a productivity app for notes, docs, tasks, a calendar and whiteboards, built as a space for notes, tasks and big ideas"
+ },
+ "milanote": {
+  "id": "milanote",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "100 notes, images or links, 10 file uploads, unlimited shared boards; no time limit"
+   },
+   {
+    "name": "Pay per person",
+    "price": "$9.99/month",
+    "billing": "yearly",
+    "limits": "Or $12.50 billed monthly; unlimited notes, images, links and file uploads"
+   },
+   {
+    "name": "Team",
+    "price": "$49/month",
+    "billing": "yearly",
+    "limits": "For up to 10 people; unlimited notes, images, links and file uploads"
+   }
+  ],
+  "priceFrom": "$9.99/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "100 notes, images or links, 10 file uploads and unlimited shared boards, with no time limit",
+  "trial": "Free trial on paid plans (length not shown)",
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Mobile apps, an iPad app and a desktop app for Mac and Windows",
+  "bestFor": "planning creative projects and campaigns on visual boards",
+  "pros": [
+   "Visual boards for notes, images, videos and links",
+   "Made for marketing and content creation work",
+   "Free plan with no time limit"
+  ],
+  "cons": [
+   "Free plan stops at 100 notes, images or links",
+   "Unlimited notes need a paid plan at $9.99 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Milanote is an easy-to-use tool for organizing creative projects.",
+   "boards": "Milanote lets you combine notes, images, videos, sketches and more with ease.",
+   "marketing": "Marketing | Map out campaigns, content, moodboards & more",
+   "content": "Content creation | Draft scripts, make storyboards & collect inspiration",
+   "collaborate": "Invite others to edit, comment or just view your boards",
+   "free": "Free | with no time limit | 100 notes, images or links | 10 file uploads | Unlimited shared boards",
+   "priceFrom": "Pay per person | $9.99/ month | billed annually | or $12.50 billed monthly",
+   "team": "Upgrade your teamSave 50% | $49/ month",
+   "trial": "Start your free trial",
+   "mac": "Download Mac App",
+   "mobileApp": "Download the Mobile app | Download the iPad app | Download the Desktop app"
+  },
+  "name": "Milanote",
+  "home": "https://milanote.com",
+  "pricing": "https://milanote.com/plans",
+  "domain": "milanote.com",
+  "captured": "December 2026",
+  "priceShort": "$9.99/mo",
+  "priceLine": "Free plan; $9.99 a month per person billed yearly ($12.50 monthly); $49 a month for a team of up to 10 billed yearly",
+  "freeShort": "Yes",
+  "freeLine": "100 notes, images or links and 10 file uploads, no time limit",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Creative professionals and teams",
+  "kind": "an easy-to-use tool for organizing creative projects, with notes, images, videos and links on visual boards"
+ },
+ "clickup": {
+  "id": "clickup",
+  "plans": [
+   {
+    "name": "Free Forever",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "60 MB storage, unlimited tasks and free members, collaborative docs, Kanban boards, Calendar view"
+   },
+   {
+    "name": "Core",
+    "price": "$9/month per user",
+    "billing": "yearly",
+    "limits": "Regular price $12 shown; ClickUp Brain2 trial, custom fields, unlimited storage, Gantt charts and forms"
+   },
+   {
+    "name": "Business",
+    "price": "$17/month per user",
+    "billing": "yearly",
+    "limits": "Regular price $25 shown; ClickUp Brain2, advanced dashboards, 10K automations a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom; talk to our team"
+   },
+   {
+    "name": "Max",
+    "price": "$100/month per user",
+    "billing": "yearly",
+    "limits": "Regular price $120 shown; the full Max AI engine plus every Enterprise-grade control"
+   }
+  ],
+  "priceFrom": "$9/month per user",
+  "priceFromBilling": "yearly",
+  "freePlan": "60 MB storage, unlimited tasks and free members, collaborative docs, Kanban boards and Calendar view",
+  "trial": null,
+  "networks": [],
+  "ai": "ClickUp Brain2 with premium models on Business; a Brain2 trial on Core; AI Writer and AI Notetaker",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Apps for macOS, Windows, iOS and Android",
+  "bestFor": "teams that want tasks, docs, calendars and AI in one workspace",
+  "pros": [
+   "Tasks, docs, chat and calendar in one workspace",
+   "Free Forever plan with unlimited tasks and members",
+   "Apps for macOS and Windows"
+  ],
+  "cons": [
+   "Free plan includes 60 MB of storage",
+   "Full ClickUp Brain2 AI starts on Business at $17 per user a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "ClickUp connects your work, knowledge, and conversations to",
+   "products": "Mind Maps | Calendar | Docs | AI Writer | Automations",
+   "plans": "Free Forever | Core | Business | Enterprise",
+   "free": "Free Forever | No credit card required | 60 MB Storage | Unlimited Tasks & Subtasks | Unlimited Free Members | Collaborative Docs | Kanban Boards | Calendar View",
+   "priceFrom": "Core | $9 | Regular price | $12 | user / mo · billed yearly",
+   "business": "$17 | Regular price | $25 | user / mo · billed yearly",
+   "yearly": "Save up to 33% with yearly",
+   "ai": "ClickUp Brain² Trial | ClickUp Brain² | Premium Models",
+   "mac": "AVAILABLE EVERYWHERE | MACOS | Mac & Windows",
+   "guarantee": "100% Money-back Guarantee"
+  },
+  "name": "ClickUp",
+  "home": "https://clickup.com",
+  "pricing": "https://clickup.com/pricing",
+  "domain": "clickup.com",
+  "captured": "December 2026",
+  "priceShort": "$9/mo",
+  "priceLine": "Free Forever plan; Core $9 and Business $17 per user a month billed yearly; Enterprise by quote",
+  "freeShort": "Yes",
+  "freeLine": "Unlimited tasks and free members with 60 MB of storage",
+  "trialShort": null,
+  "vendorBestFor": "Teams of every size",
+  "kind": "one workspace for tasks, docs, chat and calendars that connects your work to AI that can find answers and take action"
+ },
+ "airtable": {
+  "id": "airtable",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Unlimited bases, 1,000 records per base, up to 5 editors, 500 AI credits per editor a month, 100 automation runs"
+   },
+   {
+    "name": "Team",
+    "price": "$20/month per seat",
+    "billing": "yearly",
+    "limits": "$24 billed monthly; 50,000 records per base, 15,000 AI credits per paid user, Gantt and timeline view"
+   },
+   {
+    "name": "Business",
+    "price": "$45/month per seat",
+    "billing": "yearly",
+    "limits": "$54 billed monthly; 125,000 records per base, admin panel, SAML SSO"
+   },
+   {
+    "name": "Enterprise Scale",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing; contact sales"
+   }
+  ],
+  "priceFrom": "$20/month per seat",
+  "priceFromBilling": "yearly",
+  "freePlan": "Unlimited bases with 1,000 records per base, up to 5 editors and 500 AI credits per editor each month",
+  "trial": null,
+  "networks": [],
+  "ai": "Airtable agents and AI credits on every plan; Omni builds apps with your data",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Desktop apps for macOS and Windows and a mobile app",
+  "bestFor": "teams that plan work in shared tables and views",
+  "pros": [
+   "Shared tables for ideas, drafts and launch dates",
+   "Free plan with unlimited bases and up to 5 editors",
+   "Desktop app for macOS 12 or later"
+  ],
+  "cons": [
+   "Free plan stops at 1,000 records per base",
+   "Gantt and timeline views need Team at $20 per seat a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Build AI-powered workflows that unify data, maximize collaboration, and set your teams up for long-term success. No code required.",
+   "plans": "Free | Team | Business | Enterprise Scale",
+   "free": "Unlimited bases | 1,000 records per base | Up to 5 editors | 500 AI credits per editor each month.",
+   "priceFrom": "$20USD | per seat/month | billed annually | $24 billed monthly",
+   "business": "$45USD | $54 billed monthly",
+   "team": "Gantt and timeline view | Expanded color, formatting, and calendar options",
+   "ideas": "Read this brief and generate 10 campaign ideas for our summer launch.",
+   "marketing": "Learn how to prep your marketing organization for AI integration and layer Airtable across your most critical marketing workflows.",
+   "agents": "Airtable agents think dynamically across thousands of records",
+   "mac": "Download macOS app | Requires macOS 12+ (Monterey or later)",
+   "mobileApp": "Download the Airtable Mobile App"
+  },
+  "name": "Airtable",
+  "home": "https://www.airtable.com",
+  "pricing": "https://www.airtable.com/pricing",
+  "domain": "airtable.com",
+  "captured": "December 2026",
+  "priceShort": "$20/mo",
+  "priceLine": "Free plan; Team $20 and Business $45 per seat a month billed yearly ($24 and $54 monthly)",
+  "freeShort": "Yes",
+  "freeLine": "Unlimited bases, 1,000 records per base and up to 5 editors",
+  "trialShort": null,
+  "vendorBestFor": "Individuals, teams, departments and large organizations",
+  "kind": "a no-code platform for building AI-powered workflows and apps on shared data"
+ },
+ "bear": {
+  "id": "bear",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Local access to your notes, document scanning, 3 free themes, 1 app icon"
+   },
+   {
+    "name": "Bear Pro",
+    "price": "$3.99/month",
+    "billing": "monthly",
+    "limits": "Or $39.99/year after a 7-day free trial; iCloud sync, Bear Web, OCR search, more export formats and themes"
+   }
+  ],
+  "priceFrom": "$3.99/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Local access to your notes, document scanning, 3 free themes and 1 app icon",
+  "trial": "7-day free trial of Bear Pro",
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Apps for Mac, iPhone and iPad",
+  "bestFor": "writers who want fast Markdown notes on a Mac",
+  "pros": [
+   "Fast, native Markdown notes on Mac, iPhone and iPad",
+   "Tags and workspaces to sort ideas and drafts",
+   "Apple Design Award winner"
+  ],
+  "cons": [
+   "Sync across devices needs Bear Pro",
+   "Its page shows no team plan or shared workspace for a group"
+  ],
+  "quotes": {
+   "kind": "Bear is a beautiful, powerfully simple Markdown note taking app to capture, write, and organize your life.",
+   "devices": "on Mac, iPhone, iPad and now in your Browser",
+   "plan": "Powerful tools to take notes, plan your week, write a book, or even build a wiki",
+   "native": "Fast, native apps that keep pace with your imagination, online and off",
+   "tags": "Easily organize notes and projects with flexible tags",
+   "workspaces": "Turn any tag into a dedicated workspace, perfect for separating work and life.",
+   "award": "Winner of the coveted Apple Design Award",
+   "sync": "iCloud sync | PRO | Your notes stay up-to-date across all your devices, automatically.",
+   "web": "Read and write your Bear notes in any web browser, even on Windows or Linux.",
+   "priceFrom": "A 7 day free trial, then | $3.99/month | $39.99/year",
+   "free": "Local access to your notes | Document scanning | 3 free themes | 1 app icon",
+   "mac": "Bear for Mac"
+  },
+  "name": "Bear",
+  "home": "https://bear.app",
+  "pricing": "https://bear.app/#price",
+  "domain": "bear.app",
+  "captured": "December 2026",
+  "priceShort": "$3.99/mo",
+  "priceLine": "Free app; Bear Pro $3.99 a month or $39.99 a year after a 7-day free trial",
+  "freeShort": "Yes",
+  "freeLine": "Local notes, document scanning and 3 themes",
+  "trialShort": "7 days",
+  "vendorBestFor": "People who write and organize notes on Apple devices",
+  "kind": "a Markdown note-taking app for Mac, iPhone and iPad to capture, write and organize your notes"
+ },
+ "linkedin": {
+  "id": "linkedin",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Join, connect with people, find jobs and explore top content"
+   },
+   {
+    "name": "Premium Career",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For job seekers; free trial, price not shown"
+   },
+   {
+    "name": "Premium All-in-One",
+    "price": null,
+    "billing": "unclear",
+    "limits": "For small businesses; free trial, price not shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "LinkedIn basic is free",
+  "trial": "Free trial of Premium Career and All-in-One",
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "people building a career or a small business",
+  "pros": [
+   "Built for your professional life, from jobs to learning",
+   "Post a job for millions of people to see",
+   "Premium plans for job seekers and small businesses with a free trial"
+  ],
+  "cons": [
+   "Premium prices are not shown on its Premium page",
+   "You need to sign in to see most of the network"
+  ],
+  "quotes": {
+   "kind": "Welcome to your professional community",
+   "who": "Who is LinkedIn for? | Anyone looking to navigate their professional life.",
+   "connect": "Connect with people who can help | Discover your next opportunities | Learn the skills you need to succeed",
+   "content": "Discover relevant posts and expert insights — curated by topic and in one place.",
+   "jobs": "Find the right job or internship for you | Post your job for millions of people to see",
+   "premium": "The smarter way to advance your career or small business — all on the network that works for you.",
+   "jobSeekers": "Premium for job seekers | Find the right job faster | Stand out to hiring managers | Network with recruiters",
+   "business": "Premium for small businesses | Expand your network and grow your business. | Find and engage more prospective clients",
+   "free": "What is the difference between LinkedIn basic (free) and LinkedIn Premium?",
+   "trial": "Start your free trial today. Easy to cancel.",
+   "plans": "Try Career for free | Try All-in-One for free"
+  },
+  "name": "LinkedIn",
+  "home": "https://www.linkedin.com",
+  "pricing": "https://premium.linkedin.com/",
+  "domain": "linkedin.com",
+  "captured": "December 2026",
+  "priceShort": "Free",
+  "priceLine": "Free basic account; Premium Career and All-in-One with a free trial, prices not shown",
+  "freeShort": "Yes",
+  "freeLine": "A basic account to connect, find jobs and read posts",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Anyone looking to navigate their professional life",
+  "kind": "a professional community where people connect, find jobs, post jobs and learn skills"
+ },
+ "xing": {
+  "id": "xing",
+  "plans": [
+   {
+    "name": "Profile",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Create a profile, set job preferences and get job offers; no price shown"
+   },
+   {
+    "name": "XING Premium",
+    "price": null,
+    "billing": "unclear",
+    "limits": "No personalised ads, profile visit statistics, more visibility to recruiters; price not shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "XING AI job search: describe the job you want",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "The XING app",
+  "bestFor": "job seekers in Germany, Austria and nearby who want recruiters to find them",
+  "pros": [
+   "Over 20,000 recruiters hiring on the network",
+   "Over 1 million jobs to search with XING AI",
+   "Premium adds profile visit statistics"
+  ],
+  "cons": [
+   "Its homepage centers on jobs in German-speaking countries",
+   "Premium price is not shown before you log in"
+  ],
+  "quotes": {
+   "ai": "Tell the XING AI about the job you want",
+   "jobs": "Over 1 million jobs to choose from",
+   "employers": "Over 270,000 employers hiring",
+   "recruiters": "Over 20,000 recruiters hiring | Recruiters looking for you and your skill set",
+   "profile": "Let the jobs come to you! | Create a profile, set your job preferences, and watch the offers come to you!",
+   "cv": "Build a professional CV in minutes",
+   "places": "Nürnberg | München | Wien | Recruiting Specialist DACH",
+   "premium": "Find your dream job with XING Premium | Use XING without personalised advertising and advertising tracking, and benefit from features such as profile visit statistics and more visibility to recruiters.",
+   "app": "Download the XING app"
+  },
+  "name": "XING",
+  "home": "https://www.xing.com",
+  "pricing": "https://www.xing.com",
+  "domain": "xing.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; XING Premium is sold after you log in",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Job seekers and recruiters",
+  "kind": "a careers network where you find jobs, build a profile and get found by recruiters"
+ },
+ "meetup": {
+  "id": "meetup",
+  "plans": [
+   {
+    "name": "Membership",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Join groups and events near you or online"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Membership is free",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "meeting people in your field at local and online events",
+  "pros": [
+   "Free membership",
+   "Local and online events every day",
+   "Career and Business is a top category"
+  ],
+  "cons": [
+   "Many events are social, so finding work events may take a search",
+   "Organizers set up their own groups and quality can vary"
+  ],
+  "quotes": {
+   "kind": "Whatever your interest, from hiking and reading to networking and skill sharing, there are thousands of people who share it on Meetup.",
+   "tagline": "The  people platform.",
+   "free": "Membership is free.",
+   "why": "People use Meetup to meet new people, learn new things, find support, get out of their comfort zones, and pursue their passions, together.",
+   "categories": "Technology | Career and Business",
+   "events": "Startup Pitch Events San Francisco: 5 Founders on Stage | by San Francisco Startup Networking: Founders & Investors",
+   "online": "Upcoming online events | OpenMetadata Office Hours",
+   "group": "Create your own Meetup group."
+  },
+  "name": "Meetup",
+  "home": "https://www.meetup.com",
+  "pricing": "https://www.meetup.com",
+  "domain": "meetup.com",
+  "captured": "December 2026",
+  "priceShort": "Free",
+  "priceLine": "Membership is free",
+  "freeShort": "Yes",
+  "freeLine": "Free membership to join groups and events",
+  "trialShort": null,
+  "vendorBestFor": "Anyone who wants to meet people who share an interest",
+  "kind": "a people platform for finding local groups and events, in person and online, around shared interests like networking and skill sharing"
+ },
+ "alignable": {
+  "id": "alignable",
+  "plans": [
+   {
+    "name": "Member",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Join for free; groups, events and introductions"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Join for free",
+  "trial": null,
+  "networks": [],
+  "ai": "AI tools help you make personalized introductions at scale",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "small business owners looking for referrals, clients and partners",
+  "pros": [
+   "Built for small business owners",
+   "Networking groups by industry, location or interest",
+   "Free to join"
+  ],
+  "cons": [
+   "Mostly North American members",
+   "Paid options are not shown on its homepage"
+  ],
+  "quotes": {
+   "kind": "Join the business networking platform trusted by over 11 million business owners",
+   "members": "11 Million | members in North America",
+   "entrepreneurs": "built for entrepreneurs",
+   "groups": "Meet like-minded business owners in networking groups that range from industry and location-based, to people who share your background or interests.",
+   "events": "Join high quality networking events where you can start building meaningful relationships, rather than navigating sales pitches and small talk.",
+   "contacts": "Our technology connects you to your existing contacts, and shows you the opportunities their networks can give you.",
+   "ai": "And our AI tools help you make personalized introductions at scale.",
+   "communities": "Unlock business opportunities in over 35,000 communities across North America.",
+   "free": "Join for Free | Get Started Free",
+   "plan": "What's included in the Member plan?"
+  },
+  "name": "Alignable",
+  "home": "https://www.alignable.com",
+  "pricing": "https://www.alignable.com",
+  "domain": "alignable.com",
+  "captured": "December 2026",
+  "priceShort": "Free",
+  "priceLine": "Free to join; paid options not shown on the homepage",
+  "freeShort": "Yes",
+  "freeLine": "Free membership",
+  "trialShort": null,
+  "vendorBestFor": "Small business owners in North America",
+  "kind": "a business networking platform for small business owners, with groups, events and introductions"
+ },
+ "reddit": {
+  "id": "reddit",
+  "plans": [
+   {
+    "name": "Reddit",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Sign up to join communities; no price shown"
+   },
+   {
+    "name": "Reddit Premium",
+    "price": "$5.99/month",
+    "billing": "monthly",
+    "limits": "Or $49.99/year; ads-free browsing, AI search, performance analytics"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI Search on Premium: ask 100 questions a day (some locations)",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "asking questions and joining topic communities in your field",
+  "pros": [
+   "Topic communities for almost any field",
+   "Questions and answers from real people",
+   "Premium adds analytics on your posts"
+  ],
+  "cons": [
+   "Its homepage feed mixes fun posts with ads",
+   "Analytics on your posts need Premium at $5.99 a month"
+  ],
+  "quotes": {
+   "communities": "r/AskReddit | r/wallstreetbets | r/CleaningTips",
+   "premium": "Going ads-free is awesome, but Premium offers so much more!",
+   "priceFrom": "$5.99/Month | $49.99/Year (Save 30%)",
+   "analytics": "Performance Analytics | Analyze your content's performance",
+   "ai": "AI Search | Ask 100 questions a day",
+   "ads": "Advertisement: Meet your new collaborator.",
+   "rules": "Moderator Code of Conduct"
+  },
+  "name": "Reddit",
+  "home": "https://www.reddit.com",
+  "pricing": "https://www.reddit.com/premium",
+  "domain": "reddit.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Free to browse; Reddit Premium $5.99 a month or $49.99 a year",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "People who want to talk about a topic with others",
+  "kind": "a site of topic communities where people post, ask questions and discuss what they care about"
+ },
+ "discord": {
+  "id": "discord",
+  "plans": [
+   {
+    "name": "Discord",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Open in your browser or download; no price shown"
+   },
+   {
+    "name": "Nitro Basic",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom emoji anywhere, 50 MB uploads; price not shown"
+   },
+   {
+    "name": "Nitro",
+    "price": null,
+    "billing": "unclear",
+    "limits": "1 GB uploads, HD video streaming, custom profiles; price not shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "On your PC, phone or console",
+  "bestFor": "running or joining a community around a shared interest",
+  "pros": [
+   "Voice, video and text chat in one place",
+   "Build a worldwide community in your own space",
+   "Opens in your browser, with apps for PC and phone"
+  ],
+  "cons": [
+   "Built around games and hanging out, so work servers take finding",
+   "Nitro prices are not shown on its Nitro page"
+  ],
+  "quotes": {
+   "kind": "Discord is great for playing games and chilling with friends, or even building a worldwide community. Customize your own space to talk, play, and hang out.",
+   "chat": "Seamlessly text, call, video chat, and play games, all in one group chat.",
+   "hop": "Easily hop in and out of voice or text chats without having to call or invite anyone",
+   "devices": "On your PC, phone, or console, you can still hang out on Discord.",
+   "browser": "Open Discord in your browser",
+   "nitro": "NITRO BASIC | Custom emoji anywhere | 50 MB uploads | NITRO | 1 GB uploads | HD video streaming"
+  },
+  "name": "Discord",
+  "home": "https://discord.com",
+  "pricing": "https://discord.com/nitro",
+  "domain": "discord.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; Nitro Basic and Nitro are paid add-ons",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Friends and communities",
+  "kind": "a group chat app for voice, video and text, where people hang out with friends or build a worldwide community"
+ },
+ "github": {
+  "id": "github",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Unlimited public and private repositories, 2,000 CI/CD minutes a month, Issues and Projects"
+   },
+   {
+    "name": "Team",
+    "price": "$4/month per user",
+    "billing": "unclear",
+    "limits": "Multiple reviewers, code owners, Pages and Wikis, 3,000 CI/CD minutes a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$21/month per user",
+    "billing": "unclear",
+    "limits": "AI-powered development, governed at enterprise scale; free trial"
+   }
+  ],
+  "priceFrom": "$4/month per user",
+  "priceFromBilling": "unclear",
+  "freePlan": "Unlimited public and private repositories, Issues and Projects",
+  "trial": "30-day free trial of GitHub Enterprise, Copilot and Advanced Security",
+  "networks": [],
+  "ai": "Copilot, an AI coding agent",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "developers who want their work and contributions to speak for them",
+  "pros": [
+   "Over 225M developers on the platform",
+   "Public repositories show your work to anyone",
+   "Free plan with unlimited repositories"
+  ],
+  "cons": [
+   "Built for code, so it suits developers more than other roles",
+   "Networking happens through projects more than posts"
+  ],
+  "quotes": {
+   "kind": "Repository hosting, code review, and collaboration",
+   "developers": "225M+ | developers building on GitHub",
+   "repos": "230+ | repositories created every minute",
+   "prs": "43M+ | pull requests merged each month",
+   "activity": "repo starred by | repo forked from | pull request from",
+   "free": "The basics for individuals and organizations | Unlimited public/private repositories | Issues & Projects | Community support",
+   "team": "Advanced collaboration for individuals and organizations | per user / month",
+   "trial": "Start free for 30 days",
+   "copilot": "AI coding agent for tasks, projects, and automated work"
+  },
+  "name": "GitHub",
+  "home": "https://github.com",
+  "pricing": "https://github.com/pricing",
+  "domain": "github.com",
+  "captured": "December 2026",
+  "priceShort": "$4/mo",
+  "priceLine": "Free plan; Team $4 and Enterprise $21 per user a month",
+  "freeShort": "Yes",
+  "freeLine": "Unlimited public and private repositories",
+  "trialShort": "30 days (Enterprise)",
+  "vendorBestFor": "Individuals, organizations and enterprises",
+  "kind": "a platform for hosting code, reviewing it and working on it together, with the Copilot AI coding agent"
+ },
+ "behance": {
+  "id": "behance",
+  "plans": [
+   {
+    "name": "Behance",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Publish projects, offer freelance services, message others, job board; 15-30% platform fees"
+   },
+   {
+    "name": "Behance Pro",
+    "price": "US$9.99/month",
+    "billing": "unclear",
+    "limits": "0% platform fees, advanced analytics, available for work, exclusive freelance jobs, Adobe Portfolio"
+   }
+  ],
+  "priceFrom": "US$9.99/month",
+  "priceFromBilling": "unclear",
+  "freePlan": "Publish projects, offer freelance services, message others and use the job board",
+  "trial": "7-day free trial of Behance Pro",
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "designers and creatives who want clients to find their portfolio",
+  "pros": [
+   "Portfolio projects that hirers browse",
+   "Message others and connect with the community",
+   "Pro has 0% platform fees and shows who viewed your work"
+  ],
+  "cons": [
+   "Free accounts pay 15-30% platform fees on transactions",
+   "Built for creative work, so it suits other roles less"
+  ],
+  "quotes": {
+   "kind": "A comprehensive platform to help hirers and creators navigate the creative world from discovering inspiration, to connecting with one another",
+   "hire": "Hire a Freelancer | Try Behance Pro",
+   "free": "Foundational tools to showcase your work and find creative opportunities. | Free | Publish projects to showcase your work | Message others and connect with the community | Access to our full-time job board | Transact on Behance with 15-30% platform fees",
+   "priceFrom": "US$9.99/mo",
+   "pro": "0% platform fees on all transactions | Advanced analytics on your profile and projects | Mark yourself as being available for work | Exclusive recommended freelance jobs",
+   "viewed": "See who's viewed your profile and projects",
+   "schedule": "Schedule your projects to publish at a set day/time to get maximum engagement with your audience.",
+   "trial": "Start your 7 day free trial today",
+   "portfolio": "Your Pro membership includes full access to Adobe Portfolio."
+  },
+  "name": "Behance",
+  "home": "https://www.behance.net",
+  "pricing": "https://www.behance.net/pro",
+  "domain": "behance.net",
+  "captured": "December 2026",
+  "priceShort": "US$9.99/mo",
+  "priceLine": "Free account; Behance Pro US$9.99 a month after a 7-day free trial",
+  "freeShort": "Yes",
+  "freeLine": "Portfolio, freelance services, messages and the job board, with 15-30% platform fees",
+  "trialShort": "7 days",
+  "vendorBestFor": "Creatives and the people who hire them",
+  "kind": "a platform where creators show their work and hirers find them, from inspiration to connecting with one another"
+ },
+ "dribbble": {
+  "id": "dribbble",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Profile and shots"
+   },
+   {
+    "name": "Pro Lite",
+    "price": "$4/month",
+    "billing": "yearly",
+    "limits": "Enhanced profile layout, receive leads and send proposals, up to 3 services, portfolio website"
+   },
+   {
+    "name": "Pro Standard",
+    "price": "$8/month",
+    "billing": "yearly",
+    "limits": "0% designer platform fee, Recommendations and InstantMatch, advanced analytics, 3 team seats"
+   },
+   {
+    "name": "Pro Plus",
+    "price": "$99/month",
+    "billing": "yearly",
+    "limits": "0% client platform fee, 300 project brief credits a month, 10 team seats"
+   }
+  ],
+  "priceFrom": "$4/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "A free profile to share your design work",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "designers who want leads and clients from their portfolio",
+  "pros": [
+   "Portfolio of real design and development work",
+   "Clients post briefs and receive proposals",
+   "Pro from $4 a month billed yearly"
+  ],
+  "cons": [
+   "Leads and proposals need a Pro plan",
+   "Built for designers, so it suits other roles less"
+  ],
+  "quotes": {
+   "kind": "Browse real design and development work | Hire top-rated freelancers and agencies",
+   "brief": "Generate your brief and receive proposals–for free",
+   "pro": "Get more leads, | win more work | Rank higher in search and client recommendations | Keep 100% of your payouts with 0% platform fees",
+   "priceFrom": "Lite | $4/ | mo, billed yearly",
+   "standard": "Standard | $8/ | Appear in Recommendations & InstantMatch | Advanced analytics",
+   "plus": "Plus | $99/",
+   "free": "Everything in Free",
+   "lite": "Receive leads & send proposals | Portfolio website",
+   "yearly": "Save 50% annually"
+  },
+  "name": "Dribbble",
+  "home": "https://dribbble.com",
+  "pricing": "https://dribbble.com/pro",
+  "domain": "dribbble.com",
+  "captured": "December 2026",
+  "priceShort": "$4/mo",
+  "priceLine": "Free profile; Pro Lite $4, Standard $8 and Plus $99 a month billed yearly",
+  "freeShort": "Yes",
+  "freeLine": "A free profile for your work",
+  "trialShort": null,
+  "vendorBestFor": "Designers, freelancers and agencies",
+  "kind": "a design community where designers show their work and clients hire freelancers and agencies"
+ },
+ "bluesky": {
+  "id": "bluesky",
+  "plans": [
+   {
+    "name": "Bluesky",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Log in or sign up; no price shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Apps on the App Store and Google Play Store",
+  "bestFor": "joining open conversations in your field with feeds you choose",
+  "pros": [
+   "Find your community among millions of users",
+   "Choose your own feeds and moderation",
+   "One account works across the open social internet"
+  ],
+  "cons": [
+   "Its page shows no job or business profile tools",
+   "Communities in your field may still be small"
+  ],
+  "quotes": {
+   "kind": "Bluesky is social media as it should be. Find your community among millions of users, unleash your creativity, and have some fun again.",
+   "feeds": "Stay focused on your friend group, keep up-to-date on the latest news, or explore with an algorithm that learns what you like. On Bluesky, there's a feed for that.",
+   "moderation": "Use powerful moderation lists, content filters, and more to control what ends up in your timeline.",
+   "open": "Bluesky is an open network. With one account, you can access both an easy-to-use social network and a shared identity across the entire social internet.",
+   "apps": "Or find us on the App Store and Google Play Store",
+   "developers": "Use our public APIs to create bots, clients, custom feeds, and more."
+  },
+  "name": "Bluesky",
+  "home": "https://bsky.social",
+  "pricing": "https://bsky.social",
+  "domain": "bsky.social",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Anyone who wants an open social network",
+  "kind": "an open social network where you find your community, pick your own feeds and keep one account across the social internet"
+ },
+ "mastodon": {
+  "id": "mastodon",
+  "plans": [
+   {
+    "name": "Mastodon",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Free and open-source software; join mastodon.social or pick another server"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Mastodon is free and open-source software",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Mastodon apps",
+  "bestFor": "following people in your field without algorithms or ads",
+  "pros": [
+   "No algorithms or ads in your home feed",
+   "Pick a server that fits your field or community",
+   "Follow anyone across any Mastodon server"
+  ],
+  "cons": [
+   "You pick a server first, which can feel confusing",
+   "Your field may be quiet on some servers"
+  ],
+  "quotes": {
+   "kind": "Social networking that's not for sale.",
+   "servers": "Join mastodon.social | Pick another server",
+   "feed": "No algorithms or ads to waste your time. Follow anyone across any Mastodon server from a single account and receive their posts in chronological order",
+   "audience": "Mastodon provides you with a unique possibility of managing your audience without middlemen.",
+   "rules": "Each server creates their own rules and regulations",
+   "free": "Mastodon is free and open-source software.",
+   "ads": "We will never serve ads or push profiles for you to see.",
+   "fediverse": "With one account you get access to a whole universe of social apps—the fediverse.",
+   "work": "Mastodon is a privacy-friendly way to communicate with people which are interested in my work",
+   "institutions": "For Institutions"
+  },
+  "name": "Mastodon",
+  "home": "https://joinmastodon.org",
+  "pricing": "https://joinmastodon.org",
+  "domain": "joinmastodon.org",
+  "captured": "December 2026",
+  "priceShort": "Free",
+  "priceLine": "Free and open-source; join mastodon.social or another server",
+  "freeShort": "Yes",
+  "freeLine": "Free, open-source and ad-free",
+  "trialShort": null,
+  "vendorBestFor": "People and institutions who want social media without ads",
+  "kind": "a free, open-source and decentralized social network where you join a server and follow people across all of them"
  }
 }
