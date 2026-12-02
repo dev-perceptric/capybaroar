@@ -92,5 +92,9 @@
   {"slug": "social-media-tool-independent-consultants", "type": "list", "bg": "yolk", "tools": ["buffer.com", "authoredup.com", "canva.com", "claude.com"]},
   {"slug": "social-media-tool-engineering-firms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "planable.io", "agorapulse.com", "canva.com"]},
   {"slug": "social-media-tool-conferences-trade-shows", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "brand24.com", "opus.pro", "capcut.com"]},
-  {"slug": "linkedin-tool-executive-coaches", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "hypefury.com", "canva.com", "claude.com"]}
+  {"slug": "linkedin-tool-executive-coaches", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "hypefury.com", "canva.com", "claude.com"]},
+  {"slug": "linkedin-page-tool-consulting-agencies", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "planable.io", "loomly.com", "authoredup.com"]},
+  {"slug": "social-media-tool-customer-service", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "chatfuel.com"]},
+  {"slug": "linkedin-tool-wealth-advisors", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "loomly.com", "agorapulse.com"]},
+  {"slug": "social-inbox-managing-followers-dms", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "loomly.com", "iconosquare.com", "metricool.com"]}
 ]
