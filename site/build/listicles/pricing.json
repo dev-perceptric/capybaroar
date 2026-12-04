@@ -1424,5 +1424,47 @@
     "start": "$7/month (annual)",
     "free": true,
     "note": "Pro and Premium offer a 7-day free trial. Social media scheduling and unlimited Instagram auto-replies are listed on Premium; the Social Planner page (linktree-planner.txt) says the free plan includes essential scheduling tools and paid plans unlock unlimited scheduling. Team plans start at $49/mo with no billing period shown. Captured from linktr.ee (linktree.com redirects there)."
+  },
+  "socialinsider": {
+    "lines": [
+      "Adapt: $83/month billed annually ($990/year; 20 social accounts, 1 seat)",
+      "Optimize: $124/month billed annually ($1,490/year; 30 social accounts, 2 seats)",
+      "Predict: $199/month billed annually ($2,390/year; 40 social accounts, 5 seats)",
+      "Enterprise: Custom pricing"
+    ],
+    "start": "$83/month (annual)",
+    "free": false,
+    "note": "Captured with the Yearly toggle on (\"Two months off for yearly plans\", \"Save 16%\"); monthly prices were not captured. The struck-out yearly totals ($1,188, $1,788, $2,868) are left out. Add-ons: extra profiles $6/month each, extra team members $15/month, API access $100/month, Looker Studio $100/month. 14-day free trial with no credit card; no free plan. LinkedIn analytics detail (impressions, follower growth, post-level and audience insights) comes from socialinsider-linkedin.txt (socialinsider.io/linkedin-analytics)."
+  },
+  "demandbird": {
+    "lines": [
+      "Pro: $29.25/month billed annually ($351/year; 5 social accounts max)",
+      "Business: $51.75/month billed annually ($621/year; 10 social accounts, then $10/month per extra account)",
+      "Agency: $141.75/month billed annually ($1,701/year; 20 social accounts, then $10/month per extra account)"
+    ],
+    "start": "$29.25/month (annual)",
+    "free": false,
+    "note": "inlytics.io and inlytics.io/pricing redirect to demandbird.com, so this is the product the Inlytics address now leads to; the captured pages do not name Inlytics. Captured with Annual billing on (save 25%) and the account slider at its default; monthly prices were not captured. 7-day free trial on every plan, card required, $0 today; no free plan. LinkedIn Company Pages, approvals and the REST API start on Business; the MCP server is on every plan. 30-day full refund. LinkedIn analytics detail (personal profiles and Company Pages through the official LinkedIn API, impressions, new followers, best time to post, brandable PDF reports) comes from demandbird-linkedin.txt (demandbird.com/use-cases/analytics/)."
+  },
+  "ayrshare": {
+    "lines": [
+      "Premium: $149/month billed monthly (1 social profile)",
+      "Launch: $299/month billed monthly (up to 10 social profiles; 28-day free trial)",
+      "Business: from $599/month billed monthly, or $499/month billed annually (30 social profiles included)",
+      "Enterprise: Custom pricing, contact sales (from 300 social profiles)"
+    ],
+    "start": "$149/month",
+    "free": false,
+    "note": "Captured with Monthly billing shown; yearly saves 17%, and only the Business base ($499 a month billed yearly) shows a yearly price. A profile is one customer, brand or location with any number of networks. The 28-day free trial gives Launch plan access; Premium, Business and Enterprise are billed at signup. Max Pack is a $300/month add-on on Launch and Business. The page lists both \"Up to 14 social accounts\" and \"Up to 13 social accounts\" for Premium, so no account count is used."
+  },
+  "zernio": {
+    "lines": [
+      "Free: $0/month (first 2 connected social accounts)",
+      "Build: $6/account/month for accounts 3 to 10, $3 for 11 to 100, $1 for 101+ (billed monthly)",
+      "Enterprise: Custom pricing, contact sales (past 2,000 accounts)"
+    ],
+    "start": "Free (2 accounts)",
+    "free": true,
+    "note": "getlate.dev and getlate.dev/pricing redirect to zernio.com; the homepage structured data lists \"Late\" and \"getlate.dev\" as alternate names, but the visible text does not. Usage-based: every feature included, no plans or seats. X API costs are passed through at X's rates; managed ads, sent messages past 10,000 a month and some automations are metered. The \"Meta Ads and Google Ads connections free until Dec 31\" offer is limited-time and left out. The page says both \"Sixteen networks\" and \"18 channels\"."
   }
 }

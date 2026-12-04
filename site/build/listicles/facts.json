@@ -10541,5 +10541,386 @@
   "trialShort": "7 days",
   "vendorBestFor": "Creators, musicians and brands that want one link in bio",
   "kind": "a link in bio tool that puts everything you create, curate and sell in one link, with a Social Planner for scheduling posts"
+ },
+ "socialinsider": {
+  "id": "socialinsider",
+  "plans": [
+   {
+    "name": "Adapt",
+    "price": "$83/month",
+    "billing": "yearly",
+    "limits": "Billed at $990/year; up to 20 social accounts, 3 months of historical data, 1 seat, 10 profile replacements a month"
+   },
+   {
+    "name": "Optimize",
+    "price": "$124/month",
+    "billing": "yearly",
+    "limits": "Billed at $1,490/year; up to 30 social accounts, 6 months of historical data, 2 seats, 15 replacements a month"
+   },
+   {
+    "name": "Predict",
+    "price": "$199/month",
+    "billing": "yearly",
+    "limits": "Billed at $2,390/year; up to 40 social accounts, 12 months of historical data, 5 seats, 20 replacements a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing based on volume and needs"
+   }
+  ],
+  "priceFrom": "$83/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card required",
+  "networks": [
+   "tiktok",
+   "instagram",
+   "linkedin",
+   "facebook",
+   "x",
+   "youtube"
+  ],
+  "ai": "Socialinsider AI answers questions about benchmarks, insights and reports; AI-powered content pillars show what works for competitors",
+  "mcp": "MCP connector on all plans; API access is a $100/month add-on",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Cross-network analytics, competitor benchmarking and historical data from 3 to 12 months by plan",
+  "reports": "Automated reports and unlimited exports on all plans",
+  "mobileApp": null,
+  "bestFor": "brands and agencies that benchmark their results against competitors",
+  "pros": [
+   "Competitor benchmarking, automated reports and unlimited exports on all plans",
+   "Socialinsider AI answers questions about benchmarks, insights and reports",
+   "MCP connector on all plans, with a 14-day free trial and no credit card"
+  ],
+  "cons": [
+   "From $83 a month billed yearly, with 1 seat on Adapt",
+   "Historical data is 3 months on Adapt and 12 months on Predict; API access costs $100 a month extra"
+  ],
+  "quotes": {
+   "kind": "Lead with social media analytics, not assumptions. Prove your impact fast with the only",
+   "competitors": "tool built for unbeatable competitor analysis across every major platform.",
+   "plans": "Adapt | Optimize | Predict | Enterprise",
+   "priceFrom": "$83 | /month | Billed at $1,188 $990/year",
+   "optimize": "$124 | Billed at $1,788 $1,490/year",
+   "predict": "$199 | Billed at $2,868 $2,390/year",
+   "yearly": "Two months off for yearly plans",
+   "accounts": "Up to 20 social accounts | Up to 30 social accounts | Up to 40 social accounts",
+   "history": "3 months | 6 months | 12 months",
+   "seats": "1 seat | 2 seats | 5 seats",
+   "allPlans": "All plans include | Cross-network analytics | Competitor benchmarking | Automated reports | Unlimited exports | MCP connector | Priority support",
+   "trial": "14-Day free trial. No credit card required. Cancel anytime.",
+   "addons": "Additional profiles | $6/month/profile | Additional team members | $15/month",
+   "api": "API access | $100/month | Looker Studio access",
+   "ai": "Have a conversation with Socialinsider AI about exactly what you need, whether it’s specific benchmarks, insights, or reports.",
+   "pillars": "AI-powered content pillars show you what’s working for competitors and across your industry.",
+   "history2": "Historical social media data lets you compare performance over time, helping you understand trends rather than just snapshots.",
+   "exports": "Export full reports, raw data, or platform ready files for deeper analysis.",
+   "networks": "TikTok Analytics | Instagram Analytics | LinkedIn Analytics | Facebook Analytics | Twitter Analytics | YouTube Analytics",
+   "linkedin": "LinkedIn Analytics | LinkedIn Benchmarks",
+   "users": "We are using this social media analytics dashboard for all our 40 social media clients. We can have all the performance data in one single place.",
+   "bestFor": "For new teams who need quick credibility and simple, reliable analytics",
+   "vendorBestFor": "For established brands and larger teams that need deeper insights"
+  },
+  "name": "Socialinsider",
+  "home": "https://www.socialinsider.io",
+  "pricing": "https://www.socialinsider.io/pricing",
+  "domain": "socialinsider.io",
+  "captured": "December 2026",
+  "priceShort": "$83/mo",
+  "priceLine": "Adapt $83, Optimize $124 and Predict $199 a month billed yearly; Enterprise custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "New teams, established brands and growing teams that report to managers",
+  "kind": "a social media analytics and competitor analysis tool that benchmarks your results against other accounts on every major network"
+ },
+ "demandbird": {
+  "id": "demandbird",
+  "plans": [
+   {
+    "name": "Pro",
+    "price": "$29.25/month",
+    "billing": "yearly",
+    "limits": "$351.00 billed yearly; 5 social accounts max (1 Twitter/X), up to 20 team members, 1 workspace, MCP server"
+   },
+   {
+    "name": "Business",
+    "price": "$51.75/month",
+    "billing": "yearly",
+    "limits": "$621.00 billed yearly; 10 social accounts included (3 Twitter/X), then $10/mo per extra account ($15 Twitter/X); up to 50 team members, approval workflows, LinkedIn Company Pages, REST API"
+   },
+   {
+    "name": "Agency",
+    "price": "$141.75/month",
+    "billing": "yearly",
+    "limits": "$1,701.00 billed yearly; 20 social accounts included (5 Twitter/X), then $10/mo per extra account; unlimited team members, white-label client branding"
+   }
+  ],
+  "priceFrom": "$29.25/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "7-day free trial on every plan; a card is required, but nothing is due today",
+  "networks": [
+   "linkedin",
+   "x",
+   "instagram",
+   "facebook",
+   "threads",
+   "bluesky",
+   "substack",
+   "youtube",
+   "mastodon",
+   "pinterest",
+   "tiktok",
+   "google business"
+  ],
+  "ai": "AI drafting, AI rewrites, post idea generation and AI images, with monthly limits per plan",
+  "mcp": "MCP server on every plan to publish from ChatGPT or Claude; REST API on Business and Agency",
+  "approvals": "Approval workflows on Business and Agency",
+  "inbox": null,
+  "analytics": "Cross-platform analytics and opportunity detection, smart scheduling and best time to post on every plan",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "B2B teams and agencies that post on LinkedIn",
+  "pros": [
+   "Cross-platform analytics and best time to post on every plan",
+   "MCP server on every plan, so you can publish from ChatGPT or Claude",
+   "No per-seat fee: 20 team members on Pro and 50 on Business"
+  ],
+  "cons": [
+   "LinkedIn Company Pages, approvals and the REST API start on Business",
+   "The 7-day free trial needs a card, and there is no free plan"
+  ],
+  "quotes": {
+   "kind": "One platform for creators and teams to plan, produce, approve, publish, and measure. Use our dashboard, or plug in via our MCP.",
+   "b2b": "B2B teams and agencies use DemandBird to plan, draft, repurpose, collaborate, schedule, publish, and analyze social media campaigns.",
+   "plans": "Pro | Business | Agency",
+   "priceFrom": "29 | .25 | $351.00 billed yearly (save 25%)",
+   "business": "51 | .75 | $621.00 billed yearly (save 25%)",
+   "agency": "141 | $1,701.00 billed yearly (save 25%)",
+   "proAccounts": "5 social accounts max (1 Twitter/X)",
+   "businessAccounts": "10 social accounts included (3 Twitter/X) | Then $10/mo per extra account ($15 Twitter/X)",
+   "agencyAccounts": "20 social accounts included (5 Twitter/X)",
+   "analytics": "Cross-platform analytics | Cross-platform analytics & opportunity detection | Smart scheduling & best time to post",
+   "mcp": "MCP server | Publish from ChatGPT / Claude",
+   "mcpFaq": "The DemandBird MCP server lets you connect DemandBird to AI tools like Claude, Cursor, or any MCP-compatible client, so you can schedule and publish content directly from your AI workflow. It is included on every plan: Pro, Business and Agency. The REST API is on Business and Agency.",
+   "businessFeatures": "Approval workflows | LinkedIn Company Pages | REST API | Post via WhatsApp & SMS",
+   "seats": "Seats are free up to each plan’s cap, with no per-seat cost on any paid plan: 20 team members on Pro, 50 on Business, and unlimited on Agency.",
+   "trial": "Yes, every plan includes a 7-day free trial. A card is required to start, but nothing is due today. No contracts, cancel anytime.",
+   "networks": "Twelve platforms today: LinkedIn, Twitter/X, Instagram, Facebook, Threads, Bluesky, Substack, YouTube, Mastodon, Pinterest, TikTok, and Google Business.",
+   "linkedinDemo": "IMPRESSIONS | ENGAGEMENTS | NEW FOLLOWERS | Top posts | By tag",
+   "linkedin": "LinkedIn | 2 profiles | 30D | 90D | 6M | Trends vs. prior period",
+   "ai": "AI drafting | AI rewrites | AI images",
+   "refund": "If you’re not happy within the first 30 days, we’ll refund you in full, no questions asked.",
+   "whiteLabel": "White-label client branding",
+   "bestFor": "Helping B2B teams grow on social",
+   "vendorBestFor": "Social media management for creators, teams, and agencies."
+  },
+  "name": "DemandBird",
+  "home": "https://demandbird.com",
+  "pricing": "https://demandbird.com/pricing/",
+  "domain": "demandbird.com",
+  "captured": "December 2026",
+  "priceShort": "$29.25/mo",
+  "priceLine": "Pro $29.25, Business $51.75 and Agency $141.75 a month billed yearly (save 25% on yearly)",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Creators, B2B teams and agencies",
+  "kind": "a social media management platform for B2B teams and agencies to plan, write, approve, publish and measure posts, with an MCP server on every plan"
+ },
+ "ayrshare": {
+  "id": "ayrshare",
+  "plans": [
+   {
+    "name": "Premium",
+    "price": "$149/month",
+    "billing": "monthly",
+    "limits": "1 social profile, post to 14+ networks, unlimited scheduled posts, basic analytics, comments moderation, single user"
+   },
+   {
+    "name": "Launch",
+    "price": "$299/month",
+    "billing": "monthly",
+    "limits": "Up to 10 social profiles, post for many users, historical content, advanced analytics, webhooks, unlimited team members; 28-day free trial"
+   },
+   {
+    "name": "Business",
+    "price": "$599/month",
+    "billing": "monthly",
+    "limits": "30 social profiles included, tiered pricing from the 31st profile up to 300; $499/month base billed yearly"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom volume-based pricing from 300 social profiles"
+   }
+  ],
+  "priceFrom": "$149/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "28-day free trial with Launch plan access; Premium, Business and Enterprise are billed at signup",
+  "networks": [
+   "facebook",
+   "x",
+   "bluesky",
+   "instagram",
+   "linkedin",
+   "reddit",
+   "telegram",
+   "tiktok",
+   "google business",
+   "threads",
+   "pinterest",
+   "snapchat",
+   "youtube",
+   "whatsapp"
+  ],
+  "ai": null,
+  "mcp": "Native MCP server with 27 tools; works with Claude Code, ChatGPT, Copilot, Cursor, Gemini CLI, n8n and any MCP client",
+  "approvals": null,
+  "inbox": "Read, reply and moderate comments across networks from one endpoint; DMs through the API",
+  "analytics": "Per-post and per-account analytics in one schema; basic on Premium, advanced from Launch",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "developers and product builders who add social posting to their own app",
+  "pros": [
+   "One API to post, schedule and analyze across 14+ social networks",
+   "Native MCP server with 27 tools for AI agents",
+   "Each customer gets a profile key and a white-label linking page"
+  ],
+  "cons": [
+   "From $149 a month billed monthly for 1 social profile",
+   "Built for developers; you need to write code or use an agent to use it"
+  ],
+  "quotes": {
+   "kind": "Ayrshare is a unified social media API that lets developers, product builders, and marketers post, schedule, and analyze content across 14+ social networks with one integration, plus an MCP server for AI agents.",
+   "networks": "Post to Facebook, X, Bluesky, Instagram, LinkedIn, Reddit, Telegram, TikTok, Google Business Profile, Threads, Pinterest, Snapchat, YouTube, and WhatsApp (beta) through a single API.",
+   "mcp": "Native MCP Server, Built for the AI Agent Stack",
+   "mcpTools": "Works with Claude Code, ChatGPT, Copilot, Cursor, Gemini CLI, VS Code, n8n, LangChain, CrewAI, AutoGen, and any MCP client or framework that supports tool calling. Access 27 tools covering publishing, analytics, history, comments, DMs, and profiles through the same Ayrshare API.",
+   "multiTenant": "Each customer gets a profile key, a white-label linking page, and their own rate limits.",
+   "analytics": "Per-post and per-account analytics across every supported network, normalized into one schema.",
+   "webhooks": "Real-time event delivery for posts, comments, mentions, and DMs.",
+   "comments": "Read, reply and moderate comments across networks from a single endpoint.",
+   "plans": "Premium | Launch | Business | Enterprise",
+   "priceFrom": "$149/mo | billed monthly | 1 social profile",
+   "launch": "$299/mo | Up to 10 social profiles",
+   "business": "$599/mo | 30 social profiles included",
+   "businessYearly": "FIRST 30 SOCIAL PROFILES | monthly | $599 | annual | $499",
+   "enterprise": "From 300 social profiles",
+   "yearly": "Save 17%",
+   "trial": "Try everything before you commit with our Launch plan access. | Premium, Business, and Enterprise are billed at signup (no free trial). At day 28, keep Launch or switch to the plan that fits",
+   "analyticsTiers": "Basic analytics & reporting | Advanced analytics & insights",
+   "users": "Unlimited team members (Launch and above)",
+   "single": "Single user",
+   "perProfile": "We bill by social profile: one customer, brand, or location connected to any number of social networks.",
+   "scale": "Trusted by 10,000+ teams, from AI startups to Fortune 500 companies.",
+   "bestFor": "Whether you're building a SaaS product, launching an AI startup, running an agency platform, or managing social for your own brand, there's a plan that fits.",
+   "vendorBestFor": "For MVPs and beta testing"
+  },
+  "name": "Ayrshare",
+  "home": "https://www.ayrshare.com",
+  "pricing": "https://www.ayrshare.com/pricing/",
+  "domain": "ayrshare.com",
+  "captured": "December 2026",
+  "priceShort": "$149/mo",
+  "priceLine": "Premium $149, Launch $299 and Business $599 a month billed monthly (yearly saves 17%); Enterprise custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "28 days",
+  "vendorBestFor": "SaaS products, AI startups, agency platforms and brands",
+  "kind": "a unified social media API that lets developers and product builders post, schedule and analyze content across 14+ social networks with one integration, plus an MCP server for AI agents"
+ },
+ "zernio": {
+  "id": "zernio",
+  "plans": [
+   {
+    "name": "Build",
+    "price": "$6/account/month",
+    "billing": "monthly",
+    "limits": "Usage-based: first 2 accounts free, then $6 per account for 3 to 10, $3 for 11 to 100 and $1 for 101+; every feature included, billed monthly to your card"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom terms, available past 2,000 accounts"
+   }
+  ],
+  "priceFrom": "$6/account/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "First 2 connected social accounts free, no credit card: unlimited posts, analytics, the full API and 10,000 inbox messages a month",
+  "trial": null,
+  "networks": [
+   "instagram",
+   "tiktok",
+   "x",
+   "linkedin",
+   "facebook",
+   "youtube",
+   "threads",
+   "pinterest",
+   "bluesky",
+   "google business",
+   "snapchat",
+   "whatsapp",
+   "telegram",
+   "discord"
+  ],
+  "ai": null,
+  "mcp": "MCP server with 1,400+ tools for Claude, Cursor or any MCP client; SDKs, a REST API and a CLI",
+  "approvals": null,
+  "inbox": "Inbox for comments and DMs on every connected account",
+  "analytics": "Impressions, reach, engagement and follower tracking",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "developers and AI agents that need one API for social posting, messaging and ads",
+  "pros": [
+   "First 2 social accounts free, with the full API, analytics and unlimited posts",
+   "MCP server with 1,400+ tools, plus SDKs and a REST API",
+   "Webhooks for post status, messages and comments"
+  ],
+  "cons": [
+   "Built for developers and teams with technical resources",
+   "X API costs are passed through on top of the account price"
+  ],
+  "quotes": {
+   "kind": "Marketing infrastructure for agents | Give your product or agent a way to reach customers anywhere.",
+   "social": "Post, schedule, reply to comments and DMs, pull the analytics. Sixteen networks, one API.",
+   "ways": "Write it yourself with the SDKs, hand it to an agent over MCP, or run it from a shell.",
+   "mcp": "Yes. Zernio ships an MCP server with 1,400+ tools. Point Claude, Cursor, or any MCP client at it and your agent can post, run ads, and manage DMs in plain language.",
+   "channels": "18 channels: Instagram, TikTok, X, LinkedIn, Facebook, YouTube, Threads, Pinterest, Bluesky, Google Business, Snapchat, WhatsApp, Telegram, Discord, Slack, iMessage, LINE, and WeChat.",
+   "whiteLabel": "Yes. Your users never see Zernio branding.",
+   "apps": "No. We handle all developer apps, approvals, and quota limits.",
+   "failed": "We auto-retry, then fire a webhook with the reason. No silent failures, no polling.",
+   "pricing": "You pay per connected social account per month. The first 2 accounts are free. After that, pricing is graduated: $6/account for 1-10, $3/account for 11-100, $1/account for 101+ (no cap).",
+   "tiers": "3–10 | $6/account/mo | 11–100 | $3/account/mo | 101+ | $1/account/mo",
+   "free": "Yes. Your first 2 connected social accounts are completely free, no credit card required. That includes 10,000 inbox messages a month, unlimited posts, analytics, and the full API.",
+   "included": "Every connected social account includes scheduling, analytics, inbox (comments + DMs), full API access, and unlimited posts.",
+   "analytics": "Impressions, reach, engagement, follower tracking",
+   "webhooks": "Real-time events for post status, messages, comments",
+   "x": "X (Twitter) charges per API call on their end. We pass through their exact rates with zero markup so you only pay for what you use.",
+   "developers": "Zernio is built for developers and teams with technical resources. If you can make API calls, you can use Zernio. We also integrate with no-code tools like n8n, Make, and Zapier.",
+   "enterprise": "The same platform, custom terms. | Available past 2,000 accounts",
+   "users": "Join 200,000+ of the world's most ambitious developers and builders",
+   "bestFor": "For builders and developers",
+   "vendorBestFor": "Give your product or agent a way to reach customers anywhere."
+  },
+  "name": "Zernio",
+  "home": "https://zernio.com",
+  "pricing": "https://zernio.com/pricing",
+  "domain": "zernio.com",
+  "captured": "December 2026",
+  "priceShort": "$6/account/mo",
+  "priceLine": "First 2 accounts free; then $6 per account a month for 3 to 10, $3 for 11 to 100 and $1 for 101+, billed monthly; Enterprise custom",
+  "freeShort": "2 accounts",
+  "freeLine": "First 2 connected social accounts free, no credit card, with unlimited posts, analytics and the full API",
+  "trialShort": null,
+  "vendorBestFor": "Builders and developers",
+  "kind": "a social media and marketing API for developers and AI agents: one integration to post, schedule, reply to comments and DMs, and pull analytics across many networks"
  }
 }

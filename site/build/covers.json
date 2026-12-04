@@ -143,5 +143,6 @@
   {"slug": "lightweight-social-media-scheduler", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "publer.com", "metricool.com"]},
   {"slug": "social-media-tool-membership-organizations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "loomly.com"]},
   {"slug": "social-media-scheduler-linktree-users", "type": "list", "bg": "yolk", "tools": ["linktr.ee", "later.com", "buffer.com", "hootsuite.com"]},
-  {"slug": "low-cost-social-media-scheduler-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "socialpilot.co", "socialbee.com", "zoho.com"]}
+  {"slug": "low-cost-social-media-scheduler-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "socialpilot.co", "socialbee.com", "zoho.com"]},
+  {"slug": "social-media-tool-lead-capture", "type": "inbox", "networks": ["instagram", "facebook", "linkedin", "tiktok"]}
 ]
