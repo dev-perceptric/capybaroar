@@ -10437,5 +10437,109 @@
   "trialShort": "14 days",
   "vendorBestFor": "One-person marketing departments, small marketing teams and agencies",
   "kind": "a social media management tool built on a marketing calendar, where social posts sit next to the rest of your marketing"
+ },
+ "linktree": {
+  "id": "linktree",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "free",
+    "limits": "Unlimited basic links, email and phone sign-ups"
+   },
+   {
+    "name": "Starter",
+    "price": "$7/mo",
+    "billing": "yearly",
+    "limits": "Billed annually, or $9 monthly; personalized Linktree, unlimited featured links, basic analytics"
+   },
+   {
+    "name": "Pro",
+    "price": "$14/mo",
+    "billing": "yearly",
+    "limits": "Billed annually, or $17 monthly; remove Linktree branding, custom designs, sell and earn with 0% fees, mailing list integrations; 7-day free trial"
+   },
+   {
+    "name": "Premium",
+    "price": "$30/mo",
+    "billing": "yearly",
+    "limits": "Billed annually, or $35 monthly; link rules and routing, AI integrations, all-time analytics, data export, social media scheduling, unlimited Instagram auto-replies; 7-day free trial"
+   },
+   {
+    "name": "Teams and Enterprise",
+    "price": "From $49/mo",
+    "billing": "unclear",
+    "limits": "For agencies, teams and anyone managing multiple Linktrees; custom plans for agencies and enterprise"
+   }
+  ],
+  "priceFrom": "$7/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan with unlimited basic links and email and phone sign-ups",
+  "trial": "7-day free trial of Pro and Premium",
+  "networks": [
+   "instagram",
+   "facebook",
+   "tiktok",
+   "linkedin",
+   "pinterest",
+   "youtube"
+  ],
+  "ai": "AI integrations on Premium; Social Planner AI writes captions, finds trending hashtags and suggests post timing",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Basic analytics on Starter; all-time analytics and data export on Premium",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "creators who want a link in bio page that collects emails, sells products and schedules posts",
+  "pros": [
+   "Free plan with unlimited basic links and email and phone sign-ups",
+   "Social Planner auto-posts to Instagram, Facebook, TikTok, LinkedIn, Pinterest and YouTube Shorts",
+   "Mailing list integrations on Pro and unlimited Instagram auto-replies on Premium"
+  ],
+  "cons": [
+   "Social media scheduling is listed on Premium at $30 a month billed yearly",
+   "No social inbox, approvals or client reports named on its pages"
+  ],
+  "quotes": {
+   "kind": "The fast, friendly and powerful link in bio tool.",
+   "plans": "Starter | Pro | Premium | Free",
+   "priceFrom": "$7 | Billed annually, or $9 monthly",
+   "pro": "$14 | Billed annually, or $17 monthly",
+   "premium": "$30 | Billed annually, or $35 monthly",
+   "teams": "For agencies, teams and anyone managing multiple Linktrees. Plans from $49/mo.",
+   "free": "Unlimited basic links | Email and phone sign-ups",
+   "trial": "Try free for 7 days",
+   "scheduling": "Social media scheduling | Unlimited Instagram auto-replies",
+   "schedule": "Schedule social posts to go live across platforms and never miss a posting day again.",
+   "emails": "Collect emails on your Linktree so you can stay connected on and off social platforms.",
+   "mailing": "Mailing list integrations",
+   "emailSms": "Build an audience you reach anywhere, any time by collecting email and SMS details on your Linktree.",
+   "ai": "AI integrations",
+   "analytics": "Basic analytics | All-time analytics | Data export",
+   "networks": "Our social media scheduling tool supports auto-publishing (and cross-posting) to Instagram, Facebook, TikTok, LinkedIn, Pinterest and YouTube Shorts",
+   "planner": "Linktree’s Social Planner helps you stay consistent, save hours every week and grow your audience faster with a powerful scheduling tool all from one place.",
+   "grid": "Easily plan and preview your Instagram grid before you post.",
+   "aiPlanner": "Use AI to generate captions, find trending hashtags and optimize post timing.",
+   "bestTime": "Get recommendations on the best time to post and schedule your content at the time your audience is most likely to engage.",
+   "freePlanner": "The free plan includes essential scheduling tools, while upgraded plans unlock unlimited scheduling, advanced analytics and even more AI credits to power your growth faster.",
+   "autoReply": "When your audience comments a keyword, they instantly receive a reply with a link you choose.",
+   "sell": "Sell and earn with 0% fees",
+   "users": "Join 70M+ people using Linktree for their link in bio.",
+   "bestFor": "One link to help you share everything you create, curate and sell from your Instagram, TikTok, Twitter, YouTube and other social media profiles.",
+   "vendorBestFor": "The only link in bio trusted by 70M+"
+  },
+  "name": "Linktree",
+  "home": "https://linktr.ee",
+  "pricing": "https://linktr.ee/s/pricing",
+  "domain": "linktr.ee",
+  "captured": "December 2026",
+  "priceShort": "$7/mo",
+  "priceLine": "Starter $7, Pro $14 and Premium $30 a month billed yearly ($9, $17 and $35 billed monthly); free plan",
+  "freeShort": "Yes",
+  "freeLine": "Free plan with unlimited basic links and email and phone sign-ups",
+  "trialShort": "7 days",
+  "vendorBestFor": "Creators, musicians and brands that want one link in bio",
+  "kind": "a link in bio tool that puts everything you create, curate and sell in one link, with a Social Planner for scheduling posts"
  }
 }

@@ -1,0 +1,732 @@
+https://zernio.com
+captured 2026-12-04
+
+New: Conversions API and server-side tracking →
+The Zernio Social Report: what 11.5M posts tell us
+Marketing infrastructure for agents
+
+Give your product or agent a way to reach customers anywhere.
+Skip months of platform approvals and go live today.
+
+Start for free
+Continue with Google
+
+Works with
+
+Claude Code
+Cursor
+Codex
+Grok bot
++6
+ChatGPT, Gemini CLI, OpenAI dots, Meta Muse, OpenClaw, Hermes
+Copy setup prompt
+
+Join 200,000+ of the world's most ambitious developers and builders
+
+Marketing infrastructure
+One integration for every channel. Official APIs only
+
+We've done the platform reviews, so you don't have to. One integration covers social, blogs, messaging, voice, and ads. Platform changes, token rotations, and rate limits are ours to absorb.
+
+POST /v1/posts
+
+posts_create
+· 5 accounts
+const { data: post } = await zernio.posts.createPost({
+  body: {
+    content: 'Launch day!',
+    mediaItems: [{ type: 'video', url: videoUrl }],
+    platforms: [
+      { platform: 'instagram', accountId: 'acc_xxx' },
+      { platform: 'linkedin',  accountId: 'acc_yyy' },
+      { platform: 'tiktok',    accountId: 'acc_zzz' },
+    ],
+    publishNow: true,
+  },
+});
+
+Launch day!
+
+Published August 12, 2026 at 11:21
+
+Instagram
+Reel
+published
+View
+LinkedIn
+Post
+published
+View
+TikTok
+Video
+published
+View
+Social
+
+Post, schedule, reply to comments and DMs, pull the analytics. Sixteen networks, one API.
+
+Learn more
+Advertise
+
+12 ad managers, one API. Launch campaigns, send conversions back, read the spend.
+
+Learn more
+Communication
+
+Buy a number for WhatsApp, SMS and calls, and connect Gmail, Outlook or any IMAP mailbox for email. One inbox for the replies.
+
+Learn more
+
+Publish and manage articles on
+WordPress
+Shopify
+with the Blogs API.
+
+“Zernio is great.”
+
+Guillermo Rauch
+
+CEO, Vercel
+
+Unified Social Media API
+Everything social, not just posting
+
+Go from signup to your first post, message, report, or ad in under 5 minutes.
+
+Advertising API
+Run campaigns without 12 ad managers
+
+Meta, Google, LinkedIn, TikTok, Pinterest, X, OpenAI, Reddit, Microsoft and Amazon Ads, The Trade Desk and Snapchat. One set of endpoints, one shape coming back.
+
+Launch
+
+Create campaigns, ad sets, and creatives from code. No ad manager, no 12 logins.
+
+Moderate
+
+Change budgets, pause, and resume mid-flight. Let an agent do it on a schedule.
+
+Report
+
+Spend and performance from every ad network in one shape.
+
+POST /v1/ads/create
+
+const { data: ad } = await zernio.adcampaigns.createStandaloneAd({
+  body: {
+    accountId: 'acc_meta',
+    adAccountId: 'act_1234567890',
+    name: 'Summer sale',
+    goal: 'conversions',
+    promotedObject: { pixelId, customEventType: 'PURCHASE' },
+    budgetAmount: 50,
+    budgetType: 'daily',
+    headline: 'Offline maps for every trail',
+    body: 'Download once, hike anywhere.',
+    callToAction: 'LEARN_MORE',
+    linkUrl: 'https://trailkit.app/pro',
+    imageUrl: creativeUrl,
+    countries: ['US'],
+  },
+});
+await zernio.adcampaigns.updateAdSet({
+  path: { adSetId: sale.platformAdSetId },
+  body: {
+    platform: 'facebook',
+    budget: { amount: 80, type: 'daily' },
+  },
+});
+ 
+await zernio.adcampaigns.updateAdCampaignStatus({
+  path: { campaignId: retargeting.platformCampaignId },
+  body: { platform: 'tiktok', status: 'paused' },
+});
+ 
+const { data } = await zernio.adcampaigns.updateAdCampaignStatus({
+  path: { campaignId: brand.platformCampaignId },
+  body: { platform: 'google', status: 'active' },
+});
+const { data } = await zernio.adcampaigns.listAdCampaigns({
+  query: {
+    fromDate: '2026-07-28',
+    toDate: '2026-08-26',
+    hasDelivery: true,
+  },
+});
+ 
+const total = data.campaigns.reduce((t, c) => t + c.metrics.spend, 0);
+ 
+const rows = data.campaigns.map((c) => ({
+  network: c.platform,
+  name: c.campaignName,
+  ...c.metrics,
+}));
+Summer sale
+act_1234567890
+Active
+Campaign
+Sales · Purchase
+Ad set
+$50/day · United States
+Ad
+Image · Learn more
+Offline maps for every trail
+trailkit.app/pro
+Learn more
+
+Campaigns
+
+Summer sale
+$50$80/day
+Active
+Retargeting
+$40/day
+Paused
+Brand
+$30/day
+Active
+
+updated: 3 ads · skipped: 1 (pending review)
+
+Total spend
+$696
+Last 30 days
+Summer sale
+Meta Ads · $0.94 CPC
+$412
+Retargeting
+TikTok Ads · $1.21 CPC
+$188
+Brand
+Google Ads · $0.62 CPC
+$96
+X Ads
+Meta Ads
+LinkedIn Ads
+Pinterest Ads
+Google Ads
+TikTok Ads
+OpenAI Ads
+Reddit Ads
+Microsoft Ads
+Amazon Ads
+The Trade Desk Ads
+Snapchat Ads
+Communication API
+Infrastructure for your voice agents and chatbots
+
+One unified API for WhatsApp, iMessage, SMS, calls and email, with one inbox and one bill.
+
+Voice & Calls
+Add voice calling into your app and connect your AI agent
+Remind Me
+Message
+Decline
+Accept
++1 (415) 555-0142
+AI Agent
+SMS & MMS
+Send and receive SMS with carrier registration handled
++1 (415) 555-0142
+
+Your order #4821 has shipped 📦
+
+Track it: acme.co/t/4821
+
+Yes! You can change the shipping address.
+
+Email
+Read, send and reply from your users' Gmail, Outlook and IMAP mailboxes
+Lena Fischer
+Demo on Thursday?
+now
+Contoso Billing
+Invoice INV-2041
+now
+northsupply
+Any update on my order?
+9:40
+iMessage
+Add iMessage to your product
+
+iMessage · Today 09:41
+
+Hi Priya! Your oat latte is ready
+
+Grab it at the counter, it's on us today
+
+Read 09:41
+
+No way, thank you!! On my way
+
+See you in a bit ☕
+
+Priya
+WhatsApp
+Build WhatsApp messaging and calling into your product or bot
+
+New Broadcast
+
+Channel
+
+WhatsApp
+
+Template
+
+Winter sale · 50% off
+
+Recipients
+
+Ryan
+Laura
+James
+Mike
+Joe
+Mark
+Zack
++1.236
+Send broadcast
+Today
+
+Don't miss out!
+
+Hi Marc, for the next 24 hours only, all winter jackets are 50% off.
+
+🛒 Shop the collection: zernio.shop/sale
+
+The North Store
+
+12.00
+
+You
+
+Don't miss out!
+
+Hi Marc, for the next 24 hours only, all winter jackets are 50% off...
+
+Oh nice, been waiting for these 👀
+
+12.00
+Phone Numbers
+Calls, SMS, and WhatsApp, all on one number
+
+Search, buy, and verify phone numbers in 55 countries via Zernio API.
+
+Find your number
+
+Choose a country
+
+Pick where your number is based.
+
+Search countries...
+
+Filter
+Country ^
+Price
+United States
+(US)
+2 types
+$3/mo
+Estonia
+(EE)
+Documents required
+$4/mo
+Australia
+(AU)
+2 types
+from
+$3/mo
+Sweden
+(SE)
+3 types
+from
+$3/mo
+Brazil
+(BR)
+Documents required
+$5/mo
+Indonesia
+(ID)
+Documents required
+Pre-order
+$30/mo
+Austria
+(AT)
+3 types
+from
+$3/mo
+Customer stories
+What teams build on top of Zernio
+“We're now at the level where we're thinking, this is actually pretty good to have in our platform. But as soon as clients ask for more, I know with Zernio we can add those things quickly.”
+Danijel Dercksen
+Digital Director, ACT.agency
+Read their story
+Built for enterprise scale
+
+Run 2,000+ connected accounts across your workspaces without losing track of who did what. Custom pricing and a direct line to engineering.
+
+SSO Authentication
+MFA
+SCIM
+RBAC
+Audit logs
+SOC 2
+Talk to sales
+Connected accounts
+2,418
+312 this month
+Instagram
+612 Accounts
+LinkedIn
+487 Accounts
+TikTok
+341 Accounts
+X
+298 Accounts
+WhatsApp
+296 Accounts
+Meta Ads
+216 Accounts
+Google Ads
+168 Accounts
+Integrate
+Three ways in. Same API behind all of them
+
+Write it yourself with the SDKs, hand it to an agent over MCP, or run it from a shell.
+
+API (8 SDKs)
+MCP
+CLI
+Write it once, in your language
+
+Eight SDKs across 18 platforms, plus the raw REST API.
+
+Read the docs
+import Zernio from '@zernio/node';
+const zernio = new Zernio(); // reads ZERNIO_API_KEY
+ 
+const { data: post } = await zernio.posts.createPost({
+  body: {
+    content: 'Hello world from Zernio!',
+    platforms: [
+      { platform: 'twitter',   accountId: 'acc_xxx' },
+      { platform: 'linkedin',  accountId: 'acc_yyy' },
+      { platform: 'instagram', accountId: 'acc_zzz' },
+    ],
+    publishNow: true,
+  },
+});
+Node
+Python
+Go
+Ruby
+Java
+PHP
+.NET
+Rust
+200,000+ builders
+What developers say after shipping
+Elena Zarino
+Web Developer
+
+I integrated Zernio's API and MCP into my Claude Copilot and Claude Code setup, and it filled a gap I'd been working around for a while.
+
+Leon
+Founder, Moving Monkey
+
+We're integrating Zernio into our coaching app's WhatsApp inbox and love how clean the SDK is. Thank you for that.
+
+Justin
+Founder, StandoutResults
+
+We'd been using the HighLevel API for social posting, every post stuck in draft, a lot of hassle. Zernio has been a breeze to work with.
+
+Elena Zarino
+Web Developer
+
+I integrated Zernio's API and MCP into my Claude Copilot and Claude Code setup, and it filled a gap I'd been working around for a while.
+
+Leon
+Founder, Moving Monkey
+
+We're integrating Zernio into our coaching app's WhatsApp inbox and love how clean the SDK is. Thank you for that.
+
+Justin
+Founder, StandoutResults
+
+We'd been using the HighLevel API for social posting, every post stuck in draft, a lot of hassle. Zernio has been a breeze to work with.
+
+Marko
+Developer, Meta Ads API
+
+It works flawlessly now. Superb, as always. You and the team rock, keep up the amazing work.
+
+Razvan Ghetiu
+Founder, purplepalm.ai
+
+I use Zernio for my SaaS purplepalm.ai. Integration was incredibly easy - had everything up and running in less than an hour. The API is super straightforward.
+
+Dev Singh
+Founder, ad-attribution SaaS
+
+I love the speed and quality here, the API is awesome. I've never seen anyone ship integrations this fast.
+
+Marko
+Developer, Meta Ads API
+
+It works flawlessly now. Superb, as always. You and the team rock, keep up the amazing work.
+
+Razvan Ghetiu
+Founder, purplepalm.ai
+
+I use Zernio for my SaaS purplepalm.ai. Integration was incredibly easy - had everything up and running in less than an hour. The API is super straightforward.
+
+Dev Singh
+Founder, ad-attribution SaaS
+
+I love the speed and quality here, the API is awesome. I've never seen anyone ship integrations this fast.
+
+Jim
+Developer
+
+Zernio makes programmatic multi-platform posting as simple as I've ever seen it. The API is straightforward, well-documented, and it just works.
+
+Chris
+Founder, captureflow.ai
+
+I'm building captureflow.ai on Zernio and I love the platform. Super happy to be using you guys.
+
+Zahareus
+Developer
+
+I spent a long time looking for a simple way to integrate a self-hosted stack. Zernio was just perfect, and I highly recommend it.
+
+Jim
+Developer
+
+Zernio makes programmatic multi-platform posting as simple as I've ever seen it. The API is straightforward, well-documented, and it just works.
+
+Chris
+Founder, captureflow.ai
+
+I'm building captureflow.ai on Zernio and I love the platform. Super happy to be using you guys.
+
+Zahareus
+Developer
+
+I spent a long time looking for a simple way to integrate a self-hosted stack. Zernio was just perfect, and I highly recommend it.
+
+How fast can I integrate Zernio compared to building custom integrations?
+
+Custom integrations take 8-12 months. Zernio takes under an hour.
+
+Do I need to create developer apps for each platform?
+
+No. We handle all developer apps, approvals, and quota limits.
+
+What happens when a post fails?
+
+We auto-retry, then fire a webhook with the reason. No silent failures, no polling.
+
+Is Zernio white-label friendly?
+
+Yes. Your users never see Zernio branding.
+
+Will posting through Zernio get my accounts banned or reduce reach?
+
+No. We only use official platform APIs, so your posts are treated exactly like native posts.
+
+Can Zernio handle thousands of client accounts?
+
+Yes. Scales to unlimited accounts, no changes needed.
+
+Can AI agents use Zernio?
+
+Yes. Zernio ships an MCP server with 1,400+ tools. Point Claude, Cursor, or any MCP client at it and your agent can post, run ads, and manage DMs in plain language.
+
+Which channels does Zernio support?
+
+18 channels: Instagram, TikTok, X, LinkedIn, Facebook, YouTube, Threads, Pinterest, Bluesky, Google Business, Snapchat, WhatsApp, Telegram, Discord, Slack, iMessage, LINE, and WeChat. With Ads API support for 12 of them. The Blogs API also supports WordPress.com, self-hosted WordPress, and Shopify articles, and the Email and Calendar APIs connect Gmail, Outlook, any IMAP mailbox, Google Calendar and Outlook Calendar.
+
+Ship your first channel today
+
+No credit card, no sales call. Connect an account, publish, and see the webhook come back in minutes.
+
+Start for free
+SOC 2
+GDPR compliant
+99.97% uptime
+Free to start
+
+For builders and developers
+
+Posting API
+Comments API
+Messaging API
+Analytics API
+Inbox API
+Scheduler API
+Comments to DM
+Ads API
+Conversions API
+Server-side tracking
+Email API
+Calendar API
+Files API
+Phone Numbers
+SMS & MMS
+Voice & Call
+
+For agents
+
+Claude Code
+Cursor
+Codex
+ChatGPT
+Gemini CLI
+OpenAI dots
+Meta Muse
+OpenClaw
+Grok bot
+Hermes
+
+Social
+
+TikTok
+Instagram
+Facebook
+YouTube
+LinkedIn
+X
+Google Business Profile
+Threads
+Snapchat
+Pinterest
+Bluesky
+Reddit
+
+Messaging
+
+WhatsApp
+Telegram
+Discord
+iMessage
+LINE
+Slack
+WeChat
+
+CRM
+
+HubSpot
+LeadConnector
+Salesforce
+
+Ads
+
+Meta Ads
+Google Ads
+TikTok Ads
+LinkedIn Ads
+OpenAI Ads
+X Ads
+Pinterest Ads
+Reddit Ads
+Microsoft Ads
+The Trade Desk Ads
+Amazon Ads
+Snapchat Ads
+
+Email, Calendar & Files
+
+Google account
+Microsoft account
+Email (IMAP)
+
+Blogs & Commerce
+
+Shopify
+WordPress
+Webflow
+Wix
+
+Analytics
+
+Google Analytics
+Google Search Console
+Google Tag Manager
+Stripe
+
+Conversions
+
+Klaviyo
+Attentive
+Impact
+Awin
+Taboola
+Outbrain
+Campaign Manager 360
+
+Use cases
+
+Agencies
+SaaS platforms
+AI video and content tools
+Customer messaging
+
+Resources
+
+Docs
+Pricing
+Affiliates
+MCP Server
+Changelog
+Status
+Roadmap
+Enterprise
+Features
+All platforms
+Open Analytics
+Conversion Leak Report
+n8n Templates
+Chat SDK Adapter
+
+Compare
+
+vs Buffer
+vs Postiz
+vs Blotato
+vs Ayrshare
+vs Twilio
+vs Unipile
+vs Publer
+All comparisons
+
+Company
+
+About
+Careers
+Customers
+Blog
+Leaderboard
+Creators
+Press
+Trust Portal
+Rebrand
+Virtual Numbers
+WhatsApp Numbers
+SMS Numbers
+Toll-Free Numbers
+Business Numbers
+SIP Trunking
+WhatsApp Pricing Calculator
+AI Agents
+Slack MCP
+LinkedIn MCP
+Google Ads MCP
+Meta Ads MCP
+X MCP
+WhatsApp MCP
+YouTube MCP
+Instagram MCP
+Telegram MCP
+TikTok MCP

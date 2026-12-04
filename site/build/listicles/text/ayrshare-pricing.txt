@@ -1,0 +1,559 @@
+https://www.ayrshare.com/pricing/
+captured 2026-12-04
+
+Ayrshare
+Platform
+Solutions
+Docs
+Resources
+Pricing
+Book A Demo
+Log in
+Get started
+Full-Stack Social Media API
+Ayrshare Pricing
+Built for Products, Not Seats
+
+Embed the Ayrshare Social Media API into your product and pay for active social profiles, not users, seats, or internal team members. As your customers connect social accounts, your usage grows with them. When a customer churns, your costs go back down.
+
+View plans
+Estimate your cost
+
+30M+
+
+Daily API calls
+
+99.99%
+
+uptime historically
+
+14+
+
+Social media networks
+
+AI-Native
+
+Built for AI platforms
+
+One Social Profile: As Many Social Networks As You Need
+
+We bill by social profile: one customer, brand, or location connected to any number of social networks.
+
+This means you can connect LinkedIn, Instagram, Facebook, TikTok, X, and more. It still counts as one profile.
+
+CUSTOMER
+
+API Cafe
+
+SF LOCATION
+
+1 profile
+
+The Rules Are Simple
+1
+Multiple Networks = 1 profile
+
+One customer with Pinterest, Bluesky, YouTube, Reddit, X, TikTok (and more!) still counts as one profile. We bill the customer, not the channels.
+
+2
+Independent Brands or Locations = Separate Profiles
+
+A franchise with 10 locations posting independently counts as 10 different profiles.
+
+3
+Remove a Customer, Billing Stops
+
+Delete the profile via the API, and billing for that profile stops. Your costs shrink when your usage shrinks.
+
+Each profile includes
+
+Posting & scheduling.
+
+Analytics & performance data.
+
+Moderation for comments, DMs, and reviews.
+
+Start Where You Are Today.
+Scale When You Need To
+
+Whether you're building a SaaS product, launching an AI startup, running an agency platform, or managing social for your own brand, there's a plan that fits. Questions about pricing or volume discounts? Contact us
+
+Monthly
+Yearly
+Save 17%
+28-DAY FREE TRIAL
+
+Try everything before you commit with our Launch plan access.
+
+Premium, Business, and Enterprise are billed at signup (no free trial). At day 28, keep Launch or switch to the plan that fits
+
+Premium
+
+For businesses managing their own social presence
+
+$149/mo
+
+billed monthly
+
+1 social profile
+
+Up to 14 social accounts across 14 networks
+
+Post to 14+ social networks
+
+Schedule unlimited posts
+
+Basic analytics & reporting
+
+Comments Moderation
+
+24/7 email support
+
+Get started
+Launch
+
+For MVPs and beta testing
+
+$299/mo
+
+billed monthly
+
+Up to 10 social profiles
+
+Everything in Premium
+
+Up to 140 accounts across 14 networks
+
+Automate posting for many users
+
+Historical content access
+
+Advanced analytics & insights
+
+Expanded API rate limits
+
+Custom branding options
+
+24/7 email & chat support
+
+Webhook integrations
+
+Facebook, Instagram, and Google ads included
+
+Start free trial
+Most Popular
+Business
+
+For SaaS platforms and agencies that want to scale
+
+$599/mo
+
+billed monthly
+
+30 social profiles included
+
+Everything in Launch
+
+Up to 420 accounts across 14 networks
+
+Tiered pricing from your 31st profile, up to 300 social profiles
+
+Flexible pricing that grows with your business
+
+Get started
+Enterprise
+
+For enterprises with unique requirements
+
+Custom
+
+volume-based pricing
+
+From 300 social profiles
+
+Everything in Business
+
+Up to thousands of social accounts across 14 networks
+
+Dedicated account manager
+
+Advanced security & compliance
+
+Max Pack AI upgrade included
+
+Priority support & onboarding
+
+Private Hotline
+
+Contact sales
+
+All plans include
+
+API access and documentation
+
+Unlimited team members (Launch and above)
+
+14+ social platforms
+
+Email support
+
+See machine-readable pricing (for AI agents)
+
+Compare Every Plan Side By Side
+
+Feature
+
+Premium
+
+$149/month
+
+Launch
+
+$299/month
+
+Business
+
+from $599/month
+
+Enterprise
+
+Custom
+
+Profiles and scale
+
+Social profiles included
+
+1
+
+Up to 10
+
+11 to 300 social profiles
+
+From 300 social profiles
+
+Social accounts included
+
+Up to 13 social accounts
+
+Up to 130 social accounts
+
+Up to 390 social accounts
+
+Up to thousands of social accounts
+
+Post on behalf of your users
+
+Social networks supported
+
+14+
+
+14+
+
+14+
+
+14+
+
+Engineers or team members
+
+Single user
+
+Unlimited
+
+Unlimited
+
+Unlimited
+
+Posting and content
+
+Post to 14+ social networks
+
+Schedule unlimited posts
+
+Historical content access
+
+Analytics and engagement
+
+Analytics and reporting
+
+Basic
+
+Advanced
+
+Advanced
+
+Advanced
+
+API and integrations
+
+API access and documentation
+
+API rate limits
+
+Standard
+
+Expanded
+
+Expanded
+
+Custom
+
+Webhook integrations
+
+Custom branding options
+
+Max Pack AI upgrade
+
+Not offered
+
+Paid add-on
+
+Paid add-on
+
+Included
+
+Facebook, Instagram, and Google ads
+
+Not offered
+
+Included
+
+Included
+
+Included
+
+Billing and support
+
+Billing cycle
+
+Monthly or yearly
+
+Monthly or yearly
+
+Monthly or yearly
+
+Custom terms
+
+Volume pricing or discounts
+
+Automatic tiered pricing
+
+Deeper custom discounts
+
+Support channels
+
+email and chat
+
+priority email and chat
+
+priority email and chat
+
+phone, email, chat and dedicated manager
+
+24/7 support
+
+Private hotline
+
+Advanced security and compliance
+
+Included
+
+28-day free trial
+
+Custom onboarding
+
+Estimate Your Monthly Cost In Seconds
+
+Move the slider to match the number of customer profiles you'll manage. We'll calculate your monthly cost using our Business Plan's pricing instantly.
+
+SOCIAL PROFILES MANAGED
+
+100
+
+10
+250
+500
+1,000
+
+UP TO 1,300 SOCIAL ACCOUNTS
+
+BILLING CYCLE
+
+Monthly
+Yearly (save 17%)
+
+Recommended plan: Business
+
+ESTIMATED MONTHLY COST
+
+$1,228
+
+/ month
+
+Effective rate: $12.28 per profile
+
+First 30 social profiles (base)
+
+$599
+
++ 70 profiles × $8.99
+
+$629
+
+Monthly total
+
+$1,228
+
+Get started
+
+FIRST 30 SOCIAL PROFILES
+
+monthly
+
+$599
+
+annual
+
+$499
+
+FLAT BASE /MONTH
+
+31 TO 100 SOCIAL PROFILES
+
+monthly
+
+$8.99
+
+annual
+
+$7.99
+
+PER PROFILE /MONTH
+
+101 TO 500 SOCIAL PROFILES
+
+monthly
+
+$3.49
+
+annual
+
+$2.99
+
+PER PROFILE /MONTH
+
+500+ SOCIAL PROFILES
+
+monthly
+
+$2.49
+
+annual
+
+$1.99
+
+PER PROFILE /MONTH
+
+Add Extra Capacity When You Need It
+
+Available as a paid add-on on Launch and Business plans and included with Enterprise. It also unlocks during the Launch plan's 28-day free trial.
+
+Max Pack
+
+Unlock maximum posting limits and advanced features. Included with Enterprise.
+
+$300
+
+PER MONTH
+
+Infrastructure You Don't Have To Build Or Maintain
+Compliance First
+
+We track platform requirements, API changes, and partner updates across supported networks so your team doesn't have to.
+
+More Than Publishing
+
+Publishing, historical content, analytics, moderation, and engagement APIs through a single integration.
+
+Running at Scale
+
+Over 50,000 posts per day and more than 30 million API calls, with 99.99% uptime historically. When your customers need to publish, the API needs to work. That's why every plan includes access to our engineering team.
+
+Ayrshare Pricing, Explained Plainly
+Does one customer with multiple social networks count as one profile in Ayrshare pricing?
+How does Ayrshare pricing work for multi-location businesses or franchise customers?
+Does Ayrshare charge per user, seat, or team member?
+How does Ayrshare pricing compare to other social media APIs and tools?
+Does Ayrshare charge per API call or per post?
+Can I remove churned, inactive, or test profiles to lower my bill?
+Does Ayrshare offer volume discounts for high-profile counts?
+Is there a minimum commitment for Ayrshare pricing plans?
+Does Ayrshare offer a free trial?
+How do I estimate Ayrshare API pricing for my product?
+Ship Social Features in Days, Not Quarters
+
+Start your 28-day free trial, or talk with our team about pricing for thousands of profiles.
+
+Start free trial
+Book A Demo
+Subscribe to The Share
+
+Monthly updates on social platform changes, API releases, and social media news.
+
+​
+Subscribe
+Ayrshare
+
+The social media API that's infrastructure for your product, compliance-first, full-stack, and proven at scale.
+
+PRODUCT
+Publishing API
+History API
+AI Agent
+Analytics API
+Engagement API
+Multi-Tenant
+Networks
+Newsletter RSS
+SOLUTIONS
+For AI Companies
+For SaaS Platforms
+For Video Platforms
+For Creator Platforms
+For Digital Agencies
+For Enterprise
+WHY AYRSHARE
+Ayrshare vs Buffer
+Ayrshare vs Hootsuite
+Ayrshare vs Sprout
+See all comparisons
+DEVELOPERS
+Documentation
+API References
+MCP Server
+NEW
+Integrations
+SDKs
+iOS App
+Android App
+Status
+Changelog
+Request a Feature
+RESOURCES
+Blog
+Customer Stories
+Podcast
+API Guide
+Media Guidelines
+Help Center
+Banned Hashtag Checker
+Analytics Reference
+COMPANY
+About us
+Privacy
+Terms of Service
+Data Protection Agreement
+Privacy Settings
+
+© 2026 Ayrshare · 251 Little Falls Drive, Wilmington, DE 19808
+
+All systems operational

@@ -136,5 +136,12 @@
   {"id": "socialchamp", "name": "Social Champ", "domain": "socialchamp.com", "home": "https://www.socialchamp.com", "pricing": "https://www.socialchamp.com/pricing/"},
   {"id": "nuelink", "name": "Nuelink", "domain": "nuelink.com", "home": "https://nuelink.com", "pricing": "https://nuelink.com/pricing"},
   {"id": "socialbu", "name": "SocialBu", "domain": "socialbu.com", "home": "https://socialbu.com", "pricing": "https://socialbu.com/pricing"},
-  {"id": "coschedule", "name": "CoSchedule", "domain": "coschedule.com", "home": "https://coschedule.com", "pricing": "https://coschedule.com/pricing"}
+  {"id": "coschedule", "name": "CoSchedule", "domain": "coschedule.com", "home": "https://coschedule.com", "pricing": "https://coschedule.com/pricing"},
+  {"id": "linktree", "name": "Linktree", "domain": "linktr.ee", "home": "https://linktr.ee", "pricing": "https://linktr.ee/s/pricing"},
+  {"id": "socialinsider", "name": "Socialinsider", "domain": "socialinsider.io", "home": "https://www.socialinsider.io", "pricing": "https://www.socialinsider.io/pricing"},
+  {"id": "demandbird", "name": "DemandBird", "domain": "demandbird.com", "home": "https://demandbird.com", "pricing": "https://demandbird.com/pricing/"},
+  {"id": "ayrshare", "name": "Ayrshare", "domain": "ayrshare.com", "home": "https://www.ayrshare.com", "pricing": "https://www.ayrshare.com/pricing/"},
+  {"id": "zernio", "name": "Zernio", "domain": "zernio.com", "home": "https://zernio.com", "pricing": "https://zernio.com/pricing"},
+  {"id": "kit", "name": "Kit", "domain": "kit.com", "home": "https://kit.com", "pricing": "https://kit.com/pricing"},
+  {"id": "mailchimp", "name": "Mailchimp", "domain": "mailchimp.com", "home": "https://mailchimp.com", "pricing": "https://mailchimp.com/pricing/marketing/"}
 ]

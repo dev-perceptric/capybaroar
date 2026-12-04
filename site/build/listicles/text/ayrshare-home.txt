@@ -1,0 +1,327 @@
+https://www.ayrshare.com
+captured 2026-12-04
+
+WhatsApp API Now Available in Ayrshare: Send and Receive WhatsApp Messages
+Docs
+|
+Status
+
+Unified Social Media API for Posting, Scheduling, Analytics, and AI Agents
+
+Ayrshare is a unified social media API that lets developers, product builders, and marketers post, schedule, and analyze content across 14+ social networks with one integration, plus an MCP server for AI agents. Stop maintaining 14+ social media integrations and ship in days, not quarters.
+
+Start building
+Infrastructure for product builders
+
+Trusted by 10,000+ teams, from AI startups to Fortune 500 companies.
+
+Publishing
+Analytics
+Moderation
+History
+const API_KEY = "Your API KEY";
+
+
+fetch("https://app.ayrshare.com/api/post", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${API_KEY}`,
+  },
+  body: JSON.stringify({
+    post: "Today is a great day to post!",
+    platforms: ["x", "bluesky", "tiktok", "facebook",
+      "linkedin", "youtube", "instagram"],
+    mediaUrls: ["https://img.ayrshare.com/awesome.png"],
+  }),
+});
+
+99.99%
+
+uptime historically
+
+30M+
+
+API calls per day
+
+14+
+
+Social media networks
+
+AI-Native
+
+Native MCP server for any AI agent
+
+WHAT YOU GET
+A Complete Social Media API
+
+Everything you need to build social publishing into your product. One integration for posting, scheduling, analytics, history, comments, DMs, and moderation.
+
+Read the docs
+One API Across the Full Social Workflow
+
+Most social media APIs stop at publishing; Ayrshare covers the rest of the workflow, too. Publish content, pull historical posts, track performance, manage conversations, and keep everything behind one consistent schema.
+
+Built for Multi-Tenant Products
+
+OAuth, token refresh, tenant isolation, and account management are already handled. Each customer gets a profile key, a white-label linking page, and their own rate limits. Connect your users to social networks and start shipping features instead of maintaining integrations. Running at more than 30 million API calls per day.
+
+Compliance You Don't Have to Chase
+
+Social platforms, APIs, and policies change. But keeping up with all of that is our job, not yours. As an official social network partner, we track platform updates, maintain integrations, and help customers stay compliant with 24/7 support.
+
+Complete Loop for AI Agents
+
+AI agents need context from historical content, a reliable way to take action, feedback on performance, and guardrails to avoid mistakes. With Ayrshare, you get it all.
+
+Trusted by developers across AI startups, SaaS platforms, digital agencies, and enterprise teams
+
+14+ POWERFUL SOCIAL NETWORKS
+Publish Across 14+ Social Networks with One API
+
+Post to Facebook, X, Bluesky, Instagram, LinkedIn, Reddit, Telegram, TikTok, Google Business Profile, Threads, Pinterest, Snapchat, YouTube, and WhatsApp (beta) through a single API. New platforms are added without changing your integration.
+
+See pricing
+BETA
+Create a Social Media Post with a Few Lines of Code
+
+The Ayrshare social media API handles authentication, platform requirements, ongoing maintenance, and network-specific edge cases, so your team never maintains 14+ integrations again.
+
+Node.js
+cURL
+Python
+Go
+PHP
+Ruby
+C#
+const API_KEY = "Your API KEY";
+
+
+fetch("https://app.ayrshare.com/api/post", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${API_KEY}`,
+  },
+  body: JSON.stringify({
+    post: "Today is a great day to post!",
+    platforms: ["x", "bluesky", "tiktok", "facebook",
+      "linkedin", "youtube", "instagram"],
+    mediaUrls: ["https://img.ayrshare.com/awesome.png"],
+  }),
+});
+Try Ayrshare free
+BUILT FOR AI AGENTS
+The Foundational Layer for AI Content Agents
+
+AI agents have no issue generating content. The problem is giving them enough context to sound like on-brand, enough visibility to learn what works, and enough guardrails to stay out of trouble. That's where Ayrshare comes in.
+
+1
+History API
+GET /HISTORY
+
+Pull 200-500 historical posts per profile. Give agents examples of how your brand communicates before they publish their first post.
+
+LEARN
+2
+Publishing API
+POST /POST
+
+One reliable API call publishes to 14+ networks. Your agent does not need to know X BYOK rules or TikTok content policy, Ayrshare handles it.
+
+ACT
+3
+Analytics API
+GET /ANALYTICS
+
+Per-post and per-account metrics in one schema. Close the reinforcement loop so your agent learns what works.
+
+OBSERVE
+4
+Domain Guardrails
+POST /VALIDATE
+
+Banned hashtag detection, posting limit enforcement, content validation. Protect accounts from the mistakes AI generates at scale.
+
+STAY SAFE
+# Add the Ayrshare MCP server (Claude Code shown; works in any MCP client)
+$ claude mcp add --transport http ayrshare \
+  https://api.ayrshare.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+
+
+# Ask your agent to publish with context
+create_post({
+  post: "Launch day. Ship social from the product.",
+  platforms: ["x", "linkedin", "instagram"],
+  scheduleDate: "2026-06-15T16:00:00Z"
+})
+Native MCP Server, Built for the AI Agent Stack
+
+Works with Claude Code, ChatGPT, Copilot, Cursor, Gemini CLI, VS Code, n8n, LangChain, CrewAI, AutoGen, and any MCP client or framework that supports tool calling. Access 27 tools covering publishing, analytics, history, comments, DMs, and profiles through the same Ayrshare API.
+
+See the AI builder Guide
+ONE API
+API First. More Than Publishing
+
+Send analytics, scheduling, comments, messaging without stitching together multiple APIs.
+
+Send Analytics and Metrics
+
+Per-post and per-account analytics across every supported network, normalized into one schema.
+
+User History
+
+Pull historical posts, replies, mentions and engagement events back into your product.
+
+Reflect Management
+
+Analytics API
+
+Real-time insights with full webhook support and historical replay.See the analytics API
+
+Test History
+
+Replay events, debug payloads, and audit every API request.
+
+Inspection
+
+Inspect every payload, response and webhook in real time from your dashboard.
+
+Webhooks
+
+Real-time event delivery for posts, comments, mentions, and DMs.
+
+One Brand From
+
+Read, reply and moderate comments across networks from a single endpoint.
+
+Packaging
+
+Comment Management
+
+Read, reply and moderate comments across networks from a single endpoint.
+
+AI-Ready Messaging
+
+Native MCP server, agent-ready endpoints, and structured outputs your LLMs can call directly.
+
+Start building
+WHAT OUR CUSTOMERS SAY
+10,000+ Teams Use Ayrshare
+
+Ayrshare is the social media API behind AI startups, SaaS products, agencies, and enterprise platforms.
+
+”
+
+I found the API easy to use and implement. I previously tried to integrate directly with the social networks and it was a serious pain. I mainly used the publishing, analytics, and comment features, though I know there are a lot more things I haven’t tried yet.
+
+“
+
+Jason G.
+
+Advisory Consultant • Enterprise (> 1000 emp.)
+
+”
+
+We’ve run 4M+ publish calls across seven platforms and never put an engineer on chasing API changes. Ayrshare is one of the best calls we’ve made since 2022.
+
+“
+
+Vedant Maheshwari
+
+CEO & Co-founder • Quso.ai
+
+Case study
+
+”
+
+Greatest Social Media Integration API EVER!! The great documentation they have actually doesn’t take time to understand and its API response is very fast syncing.
+
+“
+
+Diaa N.
+
+Senior Backend Developer • Computer Software
+
+”
+
+The History API meant our AI did not sound generic on its first post. We ramped from prototype to production publishing in two weeks.
+
+“
+
+D
+
+Digible
+
+Agency · multi-property platform
+
+See all customers
+Start Building in Minutes
+
+Get API keys, make your first request, and start posting in minutes. For larger deployments, talk to our team about custom plans and volume pricing.
+
+Get started now
+Book A Demo
+Subscribe to The Share
+
+Monthly updates on social platform changes, API releases, and social media news.
+
+​
+Subscribe
+Ayrshare
+
+The social media API that's infrastructure for your product, compliance-first, full-stack, and proven at scale.
+
+PRODUCT
+Publishing API
+History API
+AI Agent
+Analytics API
+Engagement API
+Multi-Tenant
+Networks
+Newsletter RSS
+SOLUTIONS
+For AI Companies
+For SaaS Platforms
+For Video Platforms
+For Creator Platforms
+For Digital Agencies
+For Enterprise
+WHY AYRSHARE
+Ayrshare vs Buffer
+Ayrshare vs Hootsuite
+Ayrshare vs Sprout
+See all comparisons
+DEVELOPERS
+Documentation
+API References
+MCP Server
+NEW
+Integrations
+SDKs
+iOS App
+Android App
+Status
+Changelog
+Request a Feature
+RESOURCES
+Blog
+Customer Stories
+Podcast
+API Guide
+Media Guidelines
+Help Center
+Banned Hashtag Checker
+Analytics Reference
+COMPANY
+About us
+Privacy
+Terms of Service
+Data Protection Agreement
+Privacy Settings
+
+© 2026 Ayrshare · 251 Little Falls Drive, Wilmington, DE 19808
+
+All systems operational

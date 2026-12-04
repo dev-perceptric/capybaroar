@@ -1,0 +1,478 @@
+https://zernio.com/pricing
+captured 2026-12-04
+
+Product
+Platforms
+Docs
+Pricing
+Affiliates
+Log in
+Start for free
+Pricing
+Pay for what you use
+
+One platform: social accounts, blogs, ads, phone numbers, calls, SMS, RCS, WhatsApp, iMessage.
+
+Every feature included, no plans, no seats.
+
+New Meta Ads and Google Ads connections are free until Dec 31.
+
+Your accounts
+1
+0
+1–2
+Free
+3–10
+$6/account/mo
+11–100
+$3/account/mo
+101+
+$1/account/mo
+2k
+$1/account/mo
+10k
+2
+accounts
+free
+8
+accounts
+× $6
+$
+4
+8
+
+Build
+
+Usage-based, card on file.
+
+$
+4
+8
+/month
+
+avg $4.80 per account
+
+Billed monthly to your card. You never prepay for accounts.
+
+Start for free
+2 accounts free to start, no credit card
+Every feature included, nothing gated behind a plan
+Usage-based billing, cancel anytime
+Self-service at any scale, no sales call
+
+Access to all platforms across social, blogs, messaging and ads
+
+Enterprise
+
+The same platform, custom terms.
+
+Custom
+
+Available past 2,000 accounts
+Talk to sales
+Trusted by
+SCIM provisioning, audit logs and RBAC
+Dedicated Slack channel with engineering
+Prepaid commitment, invoiced up front
+
+Everything in Build, plus custom rates
+
+Compare all features
+
+“Zernio is great.”
+
+Guillermo Rauch
+
+CEO, Vercel
+
+Supported Platforms
+
+Everything social in one API
+
+Post, message, report, or ad across every major platform from one API
+
+Scheduling + publishing
+
+Social platforms
+
+Unlimited posts, threads, first comment, queue, calendar
+
+Unlimited
+Unlimited
+
+Blogs API
+
+Create, edit, publish and delete WordPress, Shopify, Wix and Webflow articles. Each connected site or store counts as one account.
+
+Unlimited
+Unlimited
+
+Analytics
+
+Social platforms
+
+Impressions, reach, engagement, follower tracking
+
+Unlimited
+Unlimited
+
+Messaging
+
+Read and send DMs · first 10,000 sent a month free, then metered (see Messages rates below)
+
+Included
+Included
+
+Comments + reviews
+
+Reply to comments, manage reviews
+
+Unlimited
+Unlimited
+
+Ads
+
+Boost posts, create campaigns · managed ads metered per active ad (see Ads rates below)
+
+Included
+Included
+
+Webhooks
+
+Social platforms
+
+Real-time events for post status, messages, comments
+
+Unlimited
+Unlimited
+
+Creator campaigns
+
+Verified views, authenticity score and ledger for clipping, UGC and influencer campaigns. Tracked creator accounts are free while the campaign pays creators through Zernio, otherwise they bill as connected accounts. X reads are billed at cost.
+
+Included
+Included
+X/Twitter API
+passed through at X's exact rates, zero markup
+Phone numbers
+Calls
+SMS
+WhatsApp
+iMessage
+RCS
+Ads
+Messages
+Automations
+Balance & payouts
+Support & terms
+
+Every price is shown before you buy, and every call, message, and number is an itemized line on your usage page. Full per-country tables: number pricing and WhatsApp costs.
+
+200,000+ builders
+What developers say after shipping
+Elena Zarino
+Web Developer
+
+I integrated Zernio's API and MCP into my Claude Copilot and Claude Code setup, and it filled a gap I'd been working around for a while.
+
+Leon
+Founder, Moving Monkey
+
+We're integrating Zernio into our coaching app's WhatsApp inbox and love how clean the SDK is. Thank you for that.
+
+Justin
+Founder, StandoutResults
+
+We'd been using the HighLevel API for social posting, every post stuck in draft, a lot of hassle. Zernio has been a breeze to work with.
+
+Elena Zarino
+Web Developer
+
+I integrated Zernio's API and MCP into my Claude Copilot and Claude Code setup, and it filled a gap I'd been working around for a while.
+
+Leon
+Founder, Moving Monkey
+
+We're integrating Zernio into our coaching app's WhatsApp inbox and love how clean the SDK is. Thank you for that.
+
+Justin
+Founder, StandoutResults
+
+We'd been using the HighLevel API for social posting, every post stuck in draft, a lot of hassle. Zernio has been a breeze to work with.
+
+Marko
+Developer, Meta Ads API
+
+It works flawlessly now. Superb, as always. You and the team rock, keep up the amazing work.
+
+Razvan Ghetiu
+Founder, purplepalm.ai
+
+I use Zernio for my SaaS purplepalm.ai. Integration was incredibly easy - had everything up and running in less than an hour. The API is super straightforward.
+
+Dev Singh
+Founder, ad-attribution SaaS
+
+I love the speed and quality here, the API is awesome. I've never seen anyone ship integrations this fast.
+
+Marko
+Developer, Meta Ads API
+
+It works flawlessly now. Superb, as always. You and the team rock, keep up the amazing work.
+
+Razvan Ghetiu
+Founder, purplepalm.ai
+
+I use Zernio for my SaaS purplepalm.ai. Integration was incredibly easy - had everything up and running in less than an hour. The API is super straightforward.
+
+Dev Singh
+Founder, ad-attribution SaaS
+
+I love the speed and quality here, the API is awesome. I've never seen anyone ship integrations this fast.
+
+Jim
+Developer
+
+Zernio makes programmatic multi-platform posting as simple as I've ever seen it. The API is straightforward, well-documented, and it just works.
+
+Chris
+Founder, captureflow.ai
+
+I'm building captureflow.ai on Zernio and I love the platform. Super happy to be using you guys.
+
+Zahareus
+Developer
+
+I spent a long time looking for a simple way to integrate a self-hosted stack. Zernio was just perfect, and I highly recommend it.
+
+Jim
+Developer
+
+Zernio makes programmatic multi-platform posting as simple as I've ever seen it. The API is straightforward, well-documented, and it just works.
+
+Chris
+Founder, captureflow.ai
+
+I'm building captureflow.ai on Zernio and I love the platform. Super happy to be using you guys.
+
+Zahareus
+Developer
+
+I spent a long time looking for a simple way to integrate a self-hosted stack. Zernio was just perfect, and I highly recommend it.
+
+What's included with every account?
+
+Every connected social account includes scheduling, analytics, inbox (comments + DMs), full API access, and unlimited posts. No add-ons, no feature tiers. Two things meter on top: managed ads (first 500 free) and messages you send from the inbox (first 10,000 a month free, then $1 per 10,000). On new accounts, automation runs past 2,000 a month are billed too, at $2 per 1,000. Website events from the tracking tag are free up to 100,000 a month, then $10 per million.
+
+How does the pricing work?
+
+You pay per connected social account per month. The first 2 accounts are free. After that, pricing is graduated: $6/account for 1-10, $3/account for 11-100, $1/account for 101+ (no cap). Each tier only applies to accounts within that range.
+
+Is there a free tier?
+
+Yes. Your first 2 connected social accounts are completely free, no credit card required. That includes 10,000 inbox messages a month, unlimited posts, analytics, and the full API.
+
+Why are X/Twitter API costs separate?
+
+X (Twitter) charges per API call on their end. We pass through their exact rates with zero markup so you only pay for what you use. Analytics and inbox sync for X accounts are opt-in, so you control the costs.
+
+What payment methods do you accept?
+
+We accept all major credit cards (Visa, MasterCard, American Express) and process payments securely through Stripe.
+
+Is there a setup fee?
+
+No. No setup fees, no hidden costs, no contracts. Connected accounts, messages and ads are on a monthly bill. Phone numbers, SMS, calls, X, iMessage, RCS and Verify are paid from a prepaid balance (every account from December 1, 2026): add funds from $5, with no card fee.
+
+Can I disconnect accounts anytime?
+
+Yes. Disconnect any social account at any time and you stop being charged for it. There are no cancellation fees or penalties.
+
+Do you offer refunds?
+
+Zernio is usage-based, so you only pay for the social accounts you actually connect during each billing period, and you can stop incurring charges at any time by disconnecting accounts. Money in your prepaid balance never expires and is not refundable. If you spot a billing error or were charged because of an outage on our side, email support and we'll credit your account.
+
+Can I schedule videos?
+
+Yes! You can schedule videos to YouTube, TikTok, Instagram (Reels), Facebook, LinkedIn, and Pinterest. We support all major video formats.
+
+Do I need to be a developer to use Zernio?
+
+Zernio is built for developers and teams with technical resources. If you can make API calls, you can use Zernio. We also integrate with no-code tools like n8n, Make, and Zapier.
+
+How reliable is the service?
+
+We maintain 99.7%+ uptime and have delivered over 2 million posts. Our infrastructure runs on Vercel with global edge distribution, and we monitor every post delivery in real-time.
+
+For builders and developers
+
+Posting API
+Comments API
+Messaging API
+Analytics API
+Inbox API
+Scheduler API
+Comments to DM
+Ads API
+Conversions API
+Server-side tracking
+Email API
+Calendar API
+Files API
+Phone Numbers
+SMS & MMS
+Voice & Call
+
+For agents
+
+Claude Code
+Cursor
+Codex
+ChatGPT
+Gemini CLI
+OpenAI dots
+Meta Muse
+OpenClaw
+Grok bot
+Hermes
+
+Social
+
+TikTok
+Instagram
+Facebook
+YouTube
+LinkedIn
+X
+Google Business Profile
+Threads
+Snapchat
+Pinterest
+Bluesky
+Reddit
+
+Messaging
+
+WhatsApp
+Telegram
+Discord
+iMessage
+LINE
+Slack
+WeChat
+
+CRM
+
+HubSpot
+LeadConnector
+Salesforce
+
+Ads
+
+Meta Ads
+Google Ads
+TikTok Ads
+LinkedIn Ads
+OpenAI Ads
+X Ads
+Pinterest Ads
+Reddit Ads
+Microsoft Ads
+The Trade Desk Ads
+Amazon Ads
+Snapchat Ads
+
+Email, Calendar & Files
+
+Google account
+Microsoft account
+Email (IMAP)
+
+Blogs & Commerce
+
+Shopify
+WordPress
+Webflow
+Wix
+
+Analytics
+
+Google Analytics
+Google Search Console
+Google Tag Manager
+Stripe
+
+Conversions
+
+Klaviyo
+Attentive
+Impact
+Awin
+Taboola
+Outbrain
+Campaign Manager 360
+
+Use cases
+
+Agencies
+SaaS platforms
+AI video and content tools
+Customer messaging
+
+Resources
+
+Docs
+Pricing
+Affiliates
+MCP Server
+Changelog
+Status
+Roadmap
+Enterprise
+Features
+All platforms
+Open Analytics
+Conversion Leak Report
+n8n Templates
+Chat SDK Adapter
+
+Compare
+
+vs Buffer
+vs Postiz
+vs Blotato
+vs Ayrshare
+vs Twilio
+vs Unipile
+vs Publer
+All comparisons
+
+Company
+
+About
+Careers
+Customers
+Blog
+Leaderboard
+Creators
+Press
+Trust Portal
+Rebrand
+Virtual Numbers
+WhatsApp Numbers
+SMS Numbers
+Toll-Free Numbers
+Business Numbers
+SIP Trunking
+WhatsApp Pricing Calculator
+AI Agents
+Slack MCP
+LinkedIn MCP
+Google Ads MCP
+Meta Ads MCP
+X MCP
+WhatsApp MCP
+YouTube MCP
+Instagram MCP
+Telegram MCP
+TikTok MCP

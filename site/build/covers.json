@@ -138,5 +138,8 @@
   {"slug": "social-media-tool-hospitals-health-systems", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "sprinklr.com", "everyonesocial.com"]},
   {"slug": "instagram-tools-for-influencers", "type": "list", "network": "instagram", "bg": "yolk", "tools": ["capcut.com", "canva.com", "later.com", "inro.social"]},
   {"slug": "mastodon-scheduling-tools", "type": "list", "network": "mastodon", "bg": "yolk", "tools": ["buffer.com", "publer.com", "zoho.com", "typefully.com"]},
-  {"slug": "social-media-tools-investor-relations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "meltwater.com", "brandwatch.com"]}
+  {"slug": "social-media-tools-investor-relations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "meltwater.com", "brandwatch.com"]},
+  {"slug": "linkedin-schedulers", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "authoredup.com", "hootsuite.com", "publer.com"]},
+  {"slug": "lightweight-social-media-scheduler", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "publer.com", "metricool.com"]},
+  {"slug": "social-media-tool-membership-organizations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "loomly.com"]}
 ]

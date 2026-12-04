@@ -1412,5 +1412,17 @@
     "start": "$29/month (annual)",
     "free": true,
     "note": "Prices in USD. Extra social profiles $5/mo each; an extra Professional seat $29/mo (limit 3 users). 14-day free trial on any plan. The site showed a Black Friday banner (\"CoSchedule For Over 70% Off\"); no sale price is used. Mastodon is listed in the plan comparison; the Mastodon announcement (coschedule-mastodon.txt) says posts publish to any Mastodon server you connect."
+  },
+  "linktree": {
+    "lines": [
+      "Free: $0 (unlimited basic links, email and phone sign-ups)",
+      "Starter: $7/month billed annually or $9/month billed monthly",
+      "Pro: $14/month billed annually or $17/month billed monthly",
+      "Premium: $30/month billed annually or $35/month billed monthly (social media scheduling)",
+      "Teams and Enterprise: from $49/month"
+    ],
+    "start": "$7/month (annual)",
+    "free": true,
+    "note": "Pro and Premium offer a 7-day free trial. Social media scheduling and unlimited Instagram auto-replies are listed on Premium; the Social Planner page (linktree-planner.txt) says the free plan includes essential scheduling tools and paid plans unlock unlimited scheduling. Team plans start at $49/mo with no billing period shown. Captured from linktr.ee (linktree.com redirects there)."
   }
 }
