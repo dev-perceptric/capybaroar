@@ -187,5 +187,6 @@
   {"id": "khoros", "name": "Khoros", "domain": "khoros.com", "home": "https://khoros.com", "pricing": "https://khoros.com/platform/communities"},
   {"id": "tweethunter", "name": "Tweet Hunter", "domain": "tweethunter.io", "home": "https://tweethunter.io", "pricing": "https://tweethunter.io/pricing"},
   {"id": "circleboom", "name": "Circleboom", "domain": "circleboom.com", "home": "https://circleboom.com", "pricing": "https://circleboom.com/twitter-management-tool/pricing"},
-  {"id": "postwise", "name": "Postwise", "domain": "postwise.ai", "home": "https://postwise.ai", "pricing": "https://postwise.ai/pricing"}
+  {"id": "postwise", "name": "Postwise", "domain": "postwise.ai", "home": "https://postwise.ai", "pricing": "https://postwise.ai/pricing"},
+  {"id": "respondio", "name": "respond.io", "domain": "respond.io", "home": "https://respond.io", "pricing": "https://respond.io/pricing"}
 ]
