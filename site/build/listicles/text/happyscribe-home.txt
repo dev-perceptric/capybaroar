@@ -1,0 +1,529 @@
+https://www.happyscribe.com
+captured 2026-12-04
+
+Product
+Tools
+Solutions
+Enterprise
+Pricing
+Log in
+Contact sales
+Start for free
+AI notes for every meeting. Transcripts for every file.
+
+Your meetings, your files, your in-person conversations, in 150+ languages.
+
+Start for free
+Talk to sales
+
+Free to try, no credit card
+
+SOC 2 Type II
+GDPR compliant
+EU data residency
+
+Rated 4.6 on G2
+
++
+Q4 Strategy Sync | Meet with the growth team
+42:18 · Add tags
+EN
+Translate
+Create subtitles
+Share
+Export
+Summary with Actions
+Key points
+Budget approval is the current blocker for the Q4 launch
+Jonas owns budget sign-off, due Friday 25
+Pricing page ships as soon as the budget clears (Claire)
+Action items
+Jonas Get the budget sign-off done by Friday 25
+Claire Ship the pricing page once the budget clears
+Tomasz Rework the forecast with the new headcount plan
+Ask your meetings anything
+00:14:02.620
+Jonas
+
+Budget approval is still the blocker for the Q4 launch. I'll own the sign-off and get it done by Friday.
+
+00:14:11.450
+Claire
+
+Once that clears, I can ship the pricing page the same day.
+
+00:14:16.840
+Tomasz
+
+Then I'll rework the forecast with the new headcount plan.
+
+00:14:21.660
+Léa
+
+Parfait, je préviens l'équipe commerciale dès que c'est validé.
+
+00:14:27.310
+Jonas
+
+Great. I'll send the recap to the whole team after this call.
+
+00:14:31.980
+Claire
+
+And I'll share the pricing page draft in the channel tonight.
+
+5
+5
+00:14:32.434
+1.0x
+
+Trusted by 41,000+ teams, from newsrooms to law firms
+
+Why HappyScribe?
+Record and upload
+
+Capture online and offline meetings, or upload pre-recorded sessions.
+
+Zoom, Meet, and Teams
+Upload any file format
+Bot-free on mobile and web recorder
+Desktop app (coming soon)
+Transcribe
+
+Who said what, in 150+ languages, with specialized terms spelled right.
+
+150+ languages and dialects
+Speakers named automatically
+Your terms, spelled right
+Translate to 80+ languages in one click
+Analyze and export
+
+Get the summary, ask follow-ups, and ship notes to your tools.
+
+Decisions and action items
+Chat with your meetings
+Works with Claude and ChatGPT
+Export to Word, PDF, and subtitles
+Start for free
+Talk to sales
+Get more from every meeting
+Deutsch
+Español
+Français
+Português
+Italiano
+Nederlands
+العربية
+Polski
+Svenska
+Türkçe
+Ελληνικά
+हिन्दी
+150+ languages
+Transcribe, translate, and edit subtitles, in the same workspace.
+Pierre
+Anna
+Marta
+Speaker diarization
+From one-on-ones to boardroom meetings, tell people apart in real conversations.
+Jonas Weber
+Northwind
+Claire Martin
+Acme
+Tomasz Nowak
+Northwind
+Relationship memory
+Every person and company you've met, remembered for you. Ask who you haven't spoken to lately.
+Recording 14:22
+Jonas
+Claire
+Tomasz
+Bot-free recording
+Record online and offline calls from your Mac or phone, without a bot.
+Zoom
+Google Meet
+Microsoft Teams
+Zoom, Google Meet, Teams
+The AI notetaker auto-joins from your Outlook or Google calendar.
+north wind
+→
+Northwind
+ebit da
+→
+EBITDA
+zoe marketti
+→
+Zoë Marchetti
+AI glossary for unique names and jargon
+Set your spelling once, and every transcript and summary follows it.
+Made for the conversations your work depends on
+Research
+Sales
+Journalism
+Legal
+Education
+Organize your research interviews.
+Find the exact quote across interviews
+Extract themes and takeaways from every interview
+Every quote tied to the right speaker and timestamp
+Start for free
+How researchers use it
+Expert interview, energy markets
+Expert00:14:02
+
+Grid prices should fall after Q3.
+
+Analyst00:14:09
+
+What drives that drop?
+
+KEY TAKEAWAYS
+Prices expected to fall after Q3
+Renewables named as the main driver
+3 quotes saved, with speaker and timestamp
+Accuracy in every language
+
+Up to +15 points more accurate than other transcription and notetaker tools
+
+HappyScribe
+Other tools
+English
++5 pts
+93%
+vs 88%
+Deutsch
++10 pts
+91%
+vs 81%
+Español
++10 pts
+90%
+vs 80%
+Français
++12 pts
+90%
+vs 78%
+Nederlands
++15 pts
+89%
+vs 74%
+Italiano
++13 pts
+88%
+vs 75%
+Start for free
+Talk to sales
+Ask your meetings anything with AI Chat and MCP
+
+Client objections, deadlines, or lesson plans — dig deeper into your conversations.
+
+Ask anything
++
+Auto
+⌄
+Who committed to what, and by when?
+Pull every quote about the headcount plan.
+Draft the follow-up email, in German.
+Ask from anywhere
+Connect to Claude
+Connect to ChatGPT
+Connect to MCP
+Go bot-free on your calls
+
+Record on your phone or straight from your computer. Everything lands in the same HappyScribe workspace.
+
+Mobile app
+
+Record interviews, lectures, and meetings, online or offline, with transcripts in 150+ languages. Available on iPhone and Android.
+
+Download the mobile app
+9:41
+Happening now
+Google Meet
+LIVE
+Q4 Strategy Sync
+Started 3 min ago ·
+English
+Upcoming meetings
+TUE
+11:30
+Customer interview · Acme
+Google Meet
+WED
+15:00
+Design review
+Microsoft Teams
+Record
+Recordings
+Q3 customer interview
+32:14
+English
+·
+Yesterday
+Sales kickoff Q4
+1:08:42
+English
+·
+3 days ago
+Lecture · Macroeconomics
+52:08
+Français
+·
+Last week
+Voice memo
+4:21
+English
+·
+Last week
+Account
+SC
+Sarah Chen
+sarah@happyscribe.com
+Connected calendars
+Default language
+English
+Auto-join meetings
+Notifications
+Design review
+Today, 3:12 PM
+4 attendees
+English
+00:14:32
+Pause
+Stop
+Q4 Strategy Sync
+04:32
+·
+English
+·
+Today
+Sarah Chen
+00:00 - 00:14
+
+Let's review the Q4 numbers. We're seeing strong growth in mobile — 2.3× year-over-year on transcription minutes.
+
+Marc Rivera
+00:14 - 00:31
+
+Agreed. The Notetaker integration is the biggest driver — most new accounts come in through it.
+
+Léa Dubois
+00:31 - 00:48
+
+For Q1 we should double down on multi-language. French and German are next.
+
+01:42
+04:32
+Home
+Recordings
+Account
+Desktop app
+Available soon
+
+Hit record on any Zoom, Meet, or Teams call, right from your Mac. Capture the audio or the whole screen, and keep the call bot-free.
+
+Download the desktop app
+zoom.us
+Edit
+View
+Window
+15:26
+Zoom Meeting
+Jonas
+Claire
+Tomasz
+Ana
+Mute
+Stop Video
+Participants
+Chat
+Share Screen
+Leave
+Connect HappyScribe to the tools you already use
+
+Plus Slack, Notion, Salesforce and 7,000+ more apps through Zapier.
+
+Google Calendar
+Outlook Calendar
+Zoom
+Google Meet
+Microsoft Teams
+Google Drive
+Dropbox
+YouTube
+Claude
+ChatGPT
+API
+All integrations
+Loved by teams around the world
+4.6
+Rated on G2
+“
+
+I've been using HappyScribe for three years, and I still prefer it over any other A.I. transcription service or notetaker I've tried.
+
+Laura Z.
+Owner
+G2
+“
+
+I love the agility and quality of HappyScribe, especially the quality of the summaries.
+
+Marion G.
+Enterprise
+G2
+“
+
+The transcription performance is the best out of the different services I've tested (Fireflies, Fathom, Gemini).
+
+Jon B.
+Founder
+G2
+Try for free
+Book a demo
+Your meetings stay yours
+
+Your recordings belong to you. They stay in the EU and never train AI unless you say so.
+
+SOC 2 Type II
+GDPR compliant
+EU data residency
+Retention you control
+No employee access
+AI training off
+Explore security and privacy
+HappyScribe for Enterprise
+
+Pricing built around your team size, with a dedicated account manager and SSO when you need it.
+
+Talk to sales
+See HappyScribe for Enterprise
+Sign in to HappyScribe
+you@acme.com
+Continue with SSO
+Okta
+Microsoft Entra
+Google
+Organization settings
+Single sign-on (SAML)
+SAML
+Content retention policies
+90 days
+Workspace controls, many teams
+12 teams
+Dedicated account manager
+Named
+Workspaces
+Sales
+24
+Research
+18
+Legal
+9
+Support
+31
+FAQs
+
+The things people ask before their first meeting.
+
+What is HappyScribe and what does it do?
+How accurate is HappyScribe's AI transcription?
+Is HappyScribe free?
+How does HappyScribe compare to Otter, Fireflies or Fathom?
+Is HappyScribe GDPR compliant, SOC 2 certified, and secure?
+What languages and file formats does HappyScribe support?
+How does HappyScribe work as an AI notetaker for Zoom, Teams and Google Meet?
+Does HappyScribe record meetings without a bot?
+Can HappyScribe transcribe in-person meetings?
+Be fully present in every meeting.
+
+Let HappyScribe take care of the notes. Try it free on your next call.
+
+Start for free
+Book a demo
+
+AI notes and transcripts, in 150+ languages.
+
+AI Notetaker
+
+AI Notetaker for meetings
+AI Notetaker for Zoom
+AI Notetaker for Google Meet
+AI Notetaker for Microsoft Teams
+AI Notetaker app
+
+Transcription
+
+AI transcription
+Professional transcription
+Audio to text
+Video to text
+MP3 to text
+MP4 to text
+YouTube transcript generator
+
+Subtitles & translation
+
+AI subtitle generator
+Professional subtitling
+SDH subtitles
+Add subtitles to video
+Video translation
+Audio translation
+
+Free tools
+
+Video to audio converter
+Video to MP3
+Video compressor
+Audio compressor
+Audio to MP3
+MP4 to MP3
+Subtitle time shift
+All free tools
+
+Platform
+
+Integrations
+MCP server
+API
+150+ languages
+Security
+Enterprise
+
+Solutions
+
+Sales call transcription
+Journalists & newsrooms
+Research interviews
+E-learning localization
+AI Notetaker for lawyers
+Government transcription
+
+Compare
+
+Otter alternative
+Rev alternative
+TurboScribe alternative
+Descript alternative
+Notta alternative
+Trint alternative
+All comparisons
+
+Company
+
+Pricing
+Customer stories
+Blog
+Changelog
+Help center
+Status
+Newsroom
+Affiliate program
+© 2026 HappyScribe, made in Europe
+Terms
+Privacy
+Cookies
+Google API disclosure
+Do Not Sell or Share My Personal Information
+English

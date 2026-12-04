@@ -11013,5 +11013,791 @@
   "trialShort": "14 days",
   "vendorBestFor": "Businesses that sell with email and SMS",
   "kind": "an email and SMS marketing platform with automations, templates, AI tools and 300+ app integrations"
+ },
+ "visme": {
+  "id": "visme",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Unlimited projects, limited templates and design assets, 500MB storage, 50 slides/pages per project, JPG, PNG and PDF downloads"
+   },
+   {
+    "name": "Starter",
+    "price": "$12.25/month per person",
+    "billing": "yearly",
+    "limits": "$147/year; all premium assets, full access to templates and assets, JPG, PNG and PDF downloads, 1GB storage, email and chat support"
+   },
+   {
+    "name": "Business",
+    "price": "$24.75/month per person",
+    "billing": "yearly",
+    "limits": "$297/year; PPTX, HTML5, video and GIF downloads, Brand Kit, analytics, most integrations, privacy controls, 10GB storage"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom price from 10 users; custom sub-domain, project management and approvals, SSO and 2FA, 25GB storage per user, dedicated customer success manager"
+   }
+  ],
+  "priceFrom": "$12.25/month per person",
+  "priceFromBilling": "yearly",
+  "freePlan": "Basic: unlimited projects with limited templates and design assets, JPG, PNG and PDF downloads",
+  "trial": null,
+  "networks": [],
+  "ai": "Create with AI: paste your content or describe it, and Visme designs it; AI design tools and brand controls",
+  "mcp": null,
+  "approvals": "Project management and approvals on Enterprise",
+  "inbox": null,
+  "analytics": "Analytics on Business",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "business teams that make branded presentations, reports, infographics and social graphics",
+  "pros": [
+   "Makes presentations, infographics, documents, social media graphics and videos in one place",
+   "Brand Kit, analytics and most integrations on Business",
+   "A free Basic plan with unlimited projects"
+  ],
+  "cons": [
+   "Priced per person, from $12.25 a month billed yearly",
+   "Approvals are listed on Enterprise, which has a custom price from 10 users"
+  ],
+  "quotes": {
+   "plans": "Basic | Starter | Business | Enterprise",
+   "free": "US $0 | $0/year | Unlimited projects | Limited Templates & Design Assets",
+   "priceFrom": "US $12.25 /month per person | $147/year",
+   "business": "US $24.75 /month per person | $297/year",
+   "yearly": "Monthly | Yearly | Save 50%",
+   "businessFeatures": "Download as PPTX, HTML5, Video & GIF | Brand Kit, Analytics, Most Integrations | Privacy Controls",
+   "businessFor": "For teams that need branding collaboration and deeper control.",
+   "enterprise": "Custom Price from 10 users",
+   "approvals": "Project Management & Approvals",
+   "sso": "Single Sign-on (SSO) & 2FA",
+   "storage": "500MB | 1GB | 10GB | 25GB/user",
+   "downloads": "JPG, PNG, PDF, MP4, GIF, PPTx, HTML5",
+   "kind": "Visme is an AI-powered content platform that helps business teams create and manage branded presentations, reports, proposals, and visual content at scale.",
+   "whatFor": "Visme is an AI-powered all-in-one visual content platform used to create presentations, infographics, documents, reports, charts, social media graphics, videos and forms. It includes AI design tools and brand controls, so people can produce professional content without design experience.",
+   "ai": "Create with AI | Your numbers, your words. Designed, not rewritten.",
+   "features": "Visme AI | Data visualization | Templates | Branded content | Content calendar | Graphics and assets | Interactivity",
+   "team": "Create and communicate collaboratively while maintaining brand consistency across projects.",
+   "comments": "Avoid the back-and-forth as your team collaborates, comments, and goes from draft to final iteration.",
+   "assets": "Store, organize, and search for what you need in one place.",
+   "social": "Social Graphics",
+   "socialQuote": "we create banners for announcements on social media",
+   "templates": "Choose from thousands",
+   "users": "Trusted by 35M+ leading companies and creators",
+   "bestFor": "THE AI CONTENT SYSTEM FOR TEAMS",
+   "vendorBestFor": "Business owner | Marketing manager | Project manager | Sales/Account manager"
+  },
+  "name": "Visme",
+  "home": "https://www.visme.co/",
+  "pricing": "https://www.visme.co/pricing/",
+  "domain": "visme.co",
+  "captured": "December 2026",
+  "priceShort": "$12.25/mo per person",
+  "priceLine": "Starter $12.25 and Business $24.75 per person a month billed yearly; free Basic plan; Enterprise by quote from 10 users",
+  "freeShort": "Unlimited projects",
+  "freeLine": "Basic is free with unlimited projects and limited templates and design assets",
+  "trialShort": null,
+  "vendorBestFor": "Business owners, marketing managers, project managers and sales teams",
+  "kind": "an AI-powered content platform that helps business teams create and manage branded presentations, reports, proposals and visual content, including social media graphics"
+ },
+ "napoleoncat": {
+  "id": "napoleoncat",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$79/month",
+    "billing": "yearly",
+    "limits": "2 users, 5 profile slots; unlimited post scheduling, team collaboration, analytics, competitor tracking, automated reporting; no Social Inbox"
+   },
+   {
+    "name": "Pro",
+    "price": "$89/month",
+    "billing": "yearly",
+    "limits": "2 users, 5 profile slots, 10K Inbox capacity; everything in Standard plus the All-in-one Social Inbox, AI Reply Suggestions, saved responses, team performance reports, mobile app"
+   },
+   {
+    "name": "Expert",
+    "price": "$119/month",
+    "billing": "yearly",
+    "limits": "From 2 users and 5 profile slots, 10K Inbox capacity (more on sliders); everything in Pro plus automatic moderation for popular questions, automatic comment hiding and deletion, automatic sentiment analysis, advanced search"
+   },
+   {
+    "name": "Enterprise",
+    "price": "from $465/month",
+    "billing": "unclear",
+    "limits": "AI Reply Suggestions, API access, custom reporting, custom compliance, SLA; get in touch"
+   }
+  ],
+  "priceFrom": "$79/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial on the Expert plan with all features, no credit card required",
+  "networks": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x"
+  ],
+  "ai": "AI detects spam, hate speech and sentiment and suggests replies; AI Reply Suggestions from Pro; the AI Assistant is listed as an add-on at 29 USD a month",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "All-in-one Social Inbox for comments, messages and reviews from Pro; auto-moderation rules from Expert",
+  "analytics": "Profile analytics, competitor benchmarking and custom KPI dashboards",
+  "reports": "Automated scheduled reports and team performance reports",
+  "mobileApp": "iOS and Android app from Pro",
+  "bestFor": "teams that need auto-moderation for busy comment sections and ad comments",
+  "pros": [
+   "Auto-moderation rules by keyword, sentiment or content type across Facebook, Instagram, TikTok, YouTube and LinkedIn Company Pages",
+   "Moderates comments under ads on Meta, TikTok and YouTube in real time",
+   "Social Inbox with AI Reply Suggestions and saved responses from Pro"
+  ],
+  "cons": [
+   "Auto-moderation starts on Expert, from $119 a month billed yearly",
+   "No free plan; plans start with 2 users and 5 profile slots"
+  ],
+  "quotes": {
+   "kind": "NapoleonCat centralizes comments, messages, and reviews into a unified inbox. Leveraging AI and auto-moderation, it protects your brand 24/7, prioritizes key conversations, and saves your team hours every week.",
+   "autoModeration": "Delete spam, hide hate, reply to customers automatically",
+   "rules": "Create rules based on keywords, sentiment, or content type. NapoleonCat executes them in real time across Facebook, Instagram, TikTok, YouTube and LinkedIn Company Pages.",
+   "actions": "Auto-delete spam comments and scam links | Auto-hide hate speech and profanity | Auto-reply with answers, links, or promo codes | Automate comment replies with DMs | Trigger rules for organic posts and paid ads",
+   "ads": "NapoleonCat is one of the only tools that automatically moderates comments under sponsored posts on Meta, TikTok, and YouTube in real time.",
+   "ai": "AI helps your moderation team by detecting spam, understanding sentiment and suggesting the right response. Auto-moderation then takes action automatically: it hides spam, answers common questions and can even auto-comment on TikTok for you.",
+   "assign": "Assigning conversations across teams | Assign messages to team members | Internal notes",
+   "networks": "NapoleonCat supports Facebook, Instagram, TikTok, YouTube, LinkedIn, Google My Business, X (Twitter), Messenger, App Store, and Google Play.",
+   "priceFrom": "NapoleonCat plans start at $79/month (billed annually) or $89/month (billed monthly).",
+   "plans": "Standard | $79/mo | Pro | $89/mo | 10K Inbox Capacity | Expert | $119/mo | from$465/mo",
+   "yearly": "Monthly | Yearly",
+   "pro": "All-in-one Social Inbox | AI Reply Suggestions | Saved responses",
+   "expert": "Automatic moderation for popular questions | Automatic comment hiding and deletion | Automatic sentiment analysis",
+   "users": "2 users | 5 profile slots",
+   "addon": "Add-on 29 USD/month",
+   "trial": "When you sign up, you’ll get a 14-day trial on our Expert Plan at no cost.",
+   "noCard": "No credit card required · All features included",
+   "mobileApp": "iOS & Android app",
+   "analytics": "Profile analytics | Competitor benchmarking | Automated scheduled reports | Custom KPI dashboards",
+   "bestFor": "TRUSTED BY MARKETING AND CUSTOMER SERVICE TEAMS IN 70+ COUNTRIES"
+  },
+  "name": "NapoleonCat",
+  "home": "https://napoleoncat.com",
+  "pricing": "https://napoleoncat.com/pricing/",
+  "domain": "napoleoncat.com",
+  "captured": "December 2026",
+  "priceShort": "$79/mo",
+  "priceLine": "Standard $79, Pro $89 and Expert $119 a month billed yearly; Enterprise from $465 a month",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Marketing and customer service teams",
+  "kind": "a social media management tool that brings comments, messages and reviews into one inbox, with AI and auto-moderation"
+ },
+ "statusbrew": {
+  "id": "statusbrew",
+  "plans": [
+   {
+    "name": "Lite",
+    "price": "$69/month",
+    "billing": "yearly",
+    "limits": "1 user, 5 social profiles; unlimited posts, bulk scheduling, All-in-one Social Inbox, hide organic comments on Facebook & Instagram"
+   },
+   {
+    "name": "Standard",
+    "price": "$129/month",
+    "billing": "yearly",
+    "limits": "3 users, 10 social profiles; Lite plus reporting, Google Business Profile, Rule Engine for automated comment management"
+   },
+   {
+    "name": "Premium",
+    "price": "$229/month",
+    "billing": "yearly",
+    "limits": "6 users, 15 social profiles (can add more); Standard plus AI sentiment analysis, assignment & approval workflows, team & SLA reporting, competitor benchmarking, social & web listening"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing; unlimited profiles and users, HubSpot & Salesforce, Insights API, SAML SSO, MCP support"
+   }
+  ],
+  "priceFrom": "$69/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no card required",
+  "networks": [],
+  "ai": "AI in Engage builds inbox views, automation rules and on-brand replies from plain language; AI sentiment analysis on Premium",
+  "mcp": "MCP support (Claude, ChatGPT, Gemini, Copilot) on Enterprise",
+  "approvals": "Approval workflows; assignment & approval workflows on Premium",
+  "inbox": "All-in-one Social Inbox on every plan, with a Rule Engine for automated comment management from Standard",
+  "analytics": "Custom reports from 270+ metrics, paid performance dashboards and competitor analysis",
+  "reports": "Reports delivered on a daily, weekly, monthly or custom schedule",
+  "mobileApp": "Companion app",
+  "bestFor": "teams that want comment rules and ad comment replies for less than the big suites",
+  "pros": [
+   "Unified inbox for organic and paid social interactions",
+   "Hide Facebook and Instagram comments on Lite; Rule Engine for automated comment management from Standard",
+   "Auto-routes messages with buying intent and complaints to the right team"
+  ],
+  "cons": [
+   "Lite includes 1 user and 5 social profiles",
+   "Assignment workflows and AI sentiment start on Premium at $229 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Surprisingly potent social media management tool",
+   "parity": "Statusbrew has 1:1 feature parity with Sprout Social & Hootsuite and is generally lower priced for the same features, social channels, and team access.",
+   "inbox": "Reduce the chaos with a unified inbox for all organic/paid social media interactions.",
+   "route": "Auto-route messages with buying intent & customer complaints to the right team.",
+   "moderate": "Auto-moderate negative comments, trolls, bots, imposters across social.",
+   "autoHide": "Auto-hide new Facebook and Instagram comments in one click, then unhide only the ones you choose.",
+   "aiEngage": "Describe what you want in plain language, and AI builds it: inbox views, automation rules, and on-brand replies.",
+   "adComments": "Ad Comment Management",
+   "dynamicAds": "We've struggled to handle hundreds of comments per day manually. We've tried lots of platforms, but none of them could handle answering comments on Dynamic Ads...until we found Statusbrew!",
+   "lite": "Lite | $69.00 | billed annually | 1 user | 5 social profiles | All-in-one Social Inbox | Hide Organic Comments on Facebook & Instagram",
+   "standard": "Standard | $129.00 | 3 users | 10 social profiles | Rule Engine for automated comment management",
+   "premium": "Premium | $229.00 | 6 users (can add more users) | 15 social profiles (can add more profiles) | AI Sentiment analysis | Assignment & approval workflows | Team & SLA reporting | Social & Web Listening",
+   "enterprise": "Custom pricing | MCP Support (Claude/ChatGPT/Gemini/Copilot)",
+   "yearly": "Payment frequency | Yearly | Monthly",
+   "trial": "Try Statusbrew With A 14-Day Free Trial | No card required. Cancel anytime.",
+   "reports": "Build custom report widgets from 270+ metrics and 22 visualizations, then arrange them however you like.",
+   "schedule": "Automatically deliver reports on a daily, weekly, monthly, or custom schedule to internal or external recipients.",
+   "mobileApp": "And a Companion App!",
+   "agency": "From | $49 | /mo/client"
+  },
+  "name": "Statusbrew",
+  "home": "https://statusbrew.com",
+  "pricing": "https://statusbrew.com/pricing",
+  "domain": "statusbrew.com",
+  "captured": "December 2026",
+  "priceShort": "$69/mo",
+  "priceLine": "Lite $69, Standard $129 and Premium $229 a month billed yearly; Enterprise custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Small businesses, agencies, enterprises and franchises",
+  "kind": "a social media management tool for publishing, engagement and reports, with a unified inbox for organic and paid interactions"
+ },
+ "brandwise": {
+  "id": "brandwise",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": "$49/month",
+    "billing": "monthly",
+    "limits": "Price shown at 2,000 comments a month: 3,000 credits a month; every feature and unlimited team members; 1 credit = 1 comment moderated, 1 item labeled or 1 AI reply; price rises with the comment slider"
+   },
+   {
+    "name": "Enterprise",
+    "price": "from $402/month",
+    "billing": "yearly",
+    "limits": "32,000+ credits a month, custom volume pricing; contact us"
+   }
+  ],
+  "priceFrom": "$49/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "7-day free trial",
+  "networks": [
+   "facebook",
+   "instagram",
+   "tiktok"
+  ],
+  "ai": "Obie AI agent moderates comments, writes AI replies and resolves DMs, email and live chat, trained on your catalog, policies and past replies",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Social Inbox for Facebook, Instagram and TikTok, plus email and live chat, on every plan",
+  "analytics": "Volume, response times and AI performance across every channel; team analytics",
+  "reports": "Scheduled reports and campaign reporting",
+  "mobileApp": null,
+  "bestFor": "ecommerce brands with busy ad comments on Facebook, Instagram and TikTok",
+  "pros": [
+   "AI comment moderation, AI replies and a keyword blacklist on every plan",
+   "Unlimited team members and pages on every plan",
+   "Built for ad comments, with Meta Ads and Shopify integrations"
+  ],
+  "cons": [
+   "Covers Facebook, Instagram and TikTok comments only",
+   "Price rises with credits: each comment moderated, label or AI reply uses 1 credit"
+  ],
+  "quotes": {
+   "kind": "One AI agent that moderates Facebook, Instagram, and TikTok comments, resolves DMs, email, and live chat, and automates the work behind them",
+   "audience": "For social-first ecommerce teams",
+   "volume": "From hundreds to hundreds of thousands of comments and DMs a day, Brandwise can moderate and answer them all in real time.",
+   "noSeats": "Unlimited teammates and unlimited pages on every plan. Pricing scales with the work our AI does, not with the size of your team.",
+   "inbox": "All your pages and accounts across every platform, plus email and live chat, in one place.",
+   "adComments": "We've run DTC brands ourselves and understand the pain of managing ad comments and support tickets.",
+   "adModeration": "Ad Comment Moderation",
+   "features": "Social Inbox (FB, IG, TikTok) | AI Comment Moderation | AI Replies | Smart Labels | Keyword Blacklist | Workflow Automations | Meta Ads Integration | Shopify Integration | Team Collaboration | Unlimited Team Members",
+   "everyPlan": "Every feature and unlimited team members on every plan.",
+   "price": "Standard | $49 | Billed monthly, cancel anytime | 3,000 | Credits a month",
+   "slider": "2,000 | comments / month | Bill annually | 2 months free",
+   "credit": "1 credit = 1 comment moderated, 1 item labeled, or 1 AI reply.",
+   "enterprise": "from | $402 | Billed annually, cancel anytime | 32,000+",
+   "trial": "Start 7-day free trial",
+   "handoff": "Your team stays in the loop on anything complex or sensitive",
+   "analytics": "Track volume, response times, and AI performance across every channel",
+   "brand": "Obie pulls your catalog, policies, order data, and past conversations into every answer, and acts only where you've approved it.",
+   "assigned": "Assigned to me"
+  },
+  "name": "Brandwise",
+  "home": "https://brandwise.ai",
+  "pricing": "https://brandwise.ai/pricing",
+  "domain": "brandwise.ai",
+  "captured": "December 2026",
+  "priceShort": "$49/mo",
+  "priceLine": "Standard from $49 a month billed monthly for 3,000 credits (about 2,000 comments a month); Enterprise from $402 a month billed annually",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Social-first ecommerce teams",
+  "kind": "an AI agent for ecommerce brands that moderates Facebook, Instagram and TikTok comments and resolves DMs, email and live chat"
+ },
+ "emplifi": {
+  "id": "emplifi",
+  "plans": [
+   {
+    "name": "Social Marketing Essential",
+    "price": "$1,249/month",
+    "billing": "unclear",
+    "limits": "Starting at; manage all social channels, publish, engage and respond with an AI co-pilot; unlimited users and connected profiles; up to 10 public profiles for benchmarking"
+   },
+   {
+    "name": "Social Marketing Advanced",
+    "price": "$2,499/month",
+    "billing": "unclear",
+    "limits": "Starting at; advanced team workflows, AI Reply Assistant, AI Image Scoring, AI ReportBuilder; up to 50 public profiles"
+   },
+   {
+    "name": "Social Marketing Intelligent",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote"
+   },
+   {
+    "name": "Social Care Essential / Advanced",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote; all DMs, comments and mentions in one platform; Advanced adds an AI co-pilot for case summaries and replies and Salesforce integration"
+   }
+  ],
+  "priceFrom": "$1,249/month",
+  "priceFromBilling": "unclear",
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Fuel AI agentic layer; AI reply suggestions; AI Reply Assistant on Social Marketing Advanced; AI co-pilot for case summaries and replies on Social Care Advanced",
+  "mcp": null,
+  "approvals": "Approval workflows in Social Marketing",
+  "inbox": "Unified inbox for DMs, comments, mentions and reviews (Social Care), with CRM cases",
+  "analytics": "Unified analytics; AI ReportBuilder on Social Marketing Advanced",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "enterprise brands that run social care with CRM cases",
+  "pros": [
+   "One inbox for DMs, comments, mentions and reviews, with CRM cases",
+   "Unlimited users and connected profiles on every plan",
+   "Two-way Salesforce Service Cloud case sync"
+  ],
+  "cons": [
+   "Social Marketing starts at $1,249 a month; Social Care is by custom quote",
+   "No free plan or trial shown; you book a meeting or demo"
+  ],
+  "quotes": {
+   "kind": "AI-powered social media management platform | Emplifi makes teams of 5 run like 50 — for enterprise brands that publish, sell, and serve customers on social.",
+   "care": "Reply faster and catch problems early with one unified inbox for DMs, comments, and mentions",
+   "careBody": "See every DM, comment, and review in one inbox, then turn each conversation into a CRM case instantly without copy-pasting.",
+   "respond": "Respond to DMs, comments and reviews from the same spot",
+   "engage": "Track sentiment, generate on-brand reply suggestions",
+   "brands": "trusted by 22,000 enterprise brands",
+   "salesforce": "Emplifi Care supports two-way Salesforce Service Cloud case sync.",
+   "pricingModel": "Quotes flex with audience size, interaction volume, and content scale, not seat count. AI is your secret weapon, and users are unlimited.",
+   "essential": "ESSENTIAL | Starting at: | $1,249 / Month",
+   "advanced": "ADVANCED | $2,499 / Month | Elevate your AI capabilities with AI Reply Assistant and AI Image Scoring.",
+   "users": "Users | Unlimited | Connect Profiles",
+   "careEssential": "Centralize all DMs, comments, and mentions in one unified platform.",
+   "careAdvanced": "Equip agents with an AI co-pilot for case summarization and writing replies.",
+   "careQuote": "Contact for: | Custom quote",
+   "escalate": "Seamlessly escalate complex issues from public to private support.",
+   "demo": "Get a demo | Book a meeting"
+  },
+  "name": "Emplifi",
+  "home": "https://emplifi.io",
+  "pricing": "https://emplifi.io/pricing/",
+  "domain": "emplifi.io",
+  "captured": "December 2026",
+  "priceShort": "$1,249/mo",
+  "priceLine": "Social Marketing from $1,249 (Essential) or $2,499 (Advanced) a month; Social Care by custom quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Enterprise brands",
+  "kind": "an AI-powered social media management platform for enterprise brands that publish, sell and serve customers on social"
+ },
+ "happyscribe": {
+  "id": "happyscribe",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "10 free minutes to transcribe, subtitle or translate uploaded files; unlimited recordings up to 45 minutes each; 1 seat; exports in DOCX, TXT, SRT and MP4 (watermarked)"
+   },
+   {
+    "name": "Basic",
+    "price": "$8.50/month",
+    "billing": "yearly",
+    "limits": "1,440 AI minutes a year for uploaded files; 1 seat; watermark removed from video exports"
+   },
+   {
+    "name": "Pro",
+    "price": "$19/month",
+    "billing": "yearly",
+    "limits": "7,200 AI minutes a year for uploaded files; 3 seats; all export options; unlimited AI Chat"
+   },
+   {
+    "name": "Business",
+    "price": "$59/month",
+    "billing": "yearly",
+    "limits": "72,000 AI minutes a year for uploaded files; 5 seats; workspace roles; unlimited style guides and glossaries"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact us; SSO/SAML, premium support and account management"
+   }
+  ],
+  "priceFrom": "$8.50/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan: 10 free minutes for uploaded files, unlimited recordings up to 45 minutes each, watermarked MP4 exports",
+  "trial": null,
+  "networks": [],
+  "ai": "AI transcription and subtitles in 150+ languages, AI translation to 80+ languages, AI notetaker and AI Chat",
+  "mcp": "MCP server for AI assistants; connects to Claude and ChatGPT",
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Mobile app on iPhone and Android for recording",
+  "bestFor": "creators and teams who need accurate subtitles in many languages, with SRT files or burned-in video",
+  "pros": [
+   "AI transcription and subtitles in 150+ languages, with translation to 80+ languages",
+   "Exports SRT files or MP4 video with hardcoded subtitles, watermark-free from Basic",
+   "Human-made subtitling and subtitle translation from $2.00 a minute"
+  ],
+  "cons": [
+   "Prices shown are billed yearly; Basic gives 1,440 AI minutes a year for uploaded files",
+   "The free plan has 10 one-time minutes for files and watermarked MP4 exports"
+  ],
+  "quotes": {
+   "kind": "Transcribe, translate, and edit subtitles, in the same workspace.",
+   "hero": "AI notes for every meeting. Transcripts for every file.",
+   "plans": "Free | Basic | Pro | Business",
+   "priceFrom": "$8.50 | Billed annually · Save 50%",
+   "pro": "$19 | Billed annually · Save 34%",
+   "business": "$59",
+   "minutes": "1,440 minutes per year for uploaded files | 7,200 minutes per year for uploaded files | 72,000 minutes per year for uploaded files",
+   "free": "10 free minutes to transcribe, subtitle or translate your audio and video files",
+   "freeExports": "Export files in DOCX, TXT, SRT and MP4 (watermarked)",
+   "watermark": "Remove watermark from video exports",
+   "subtitles": "AI transcription & subtitles\t150+ languages",
+   "translation": "Translate to 80+ languages in one click",
+   "srt": "Export formats\tTXT, SRT\tTXT, SRT, PDF, DOCX",
+   "hardcoded": "Hardcoded subtitles (MP4)\tWatermarked\tWatermark-free\tWatermark-free\tWatermark-free",
+   "subtitleTools": "AI subtitle generator | Add subtitles to video | SDH subtitles | Subtitle time shift | Video translation",
+   "human": "Don't want to correct AI yourself? Save time and headaches with our incredibly fast and affordable human-made subtitling, subtitle translation and professional transcription services.",
+   "humanPrice": "From $2.00/min | 99% accuracy | Delivery in 4h+",
+   "seats": "1 user seat included | 3 user seats included | 5 user seats included",
+   "accuracy": "Up to +15 points more accurate than other transcription and notetaker tools",
+   "integrations": "Integrate with Youtube, Vimeo, Drive, Box, and Dropbox",
+   "mcp": "MCP server for AI assistants | Connect to Claude | Connect to ChatGPT",
+   "mobileApp": "Record interviews, lectures, and meetings, online or offline, with transcripts in 150+ languages. Available on iPhone and Android.",
+   "users": "Trusted by 41,000+ teams, from newsrooms to law firms",
+   "g2": "Rated 4.6 on G2",
+   "bestFor": "For individuals with small production needs | For professionals and small teams with medium-sized production needs | For teams and agencies with larger production needs"
+  },
+  "name": "Happy Scribe",
+  "home": "https://www.happyscribe.com",
+  "pricing": "https://www.happyscribe.com/pricing",
+  "domain": "happyscribe.com",
+  "captured": "December 2026",
+  "priceShort": "$8.50/mo",
+  "priceLine": "Free plan; Basic $8.50, Pro $19 and Business $59 a month billed yearly; Enterprise by quote",
+  "freeShort": "10 min",
+  "freeLine": "Free plan with 10 one-time minutes for uploaded files and watermarked MP4 exports",
+  "trialShort": null,
+  "vendorBestFor": "Individuals, professionals, small teams and agencies with production needs",
+  "kind": "an AI transcription and subtitle platform that transcribes, translates and subtitles audio and video in 150+ languages"
+ },
+ "rev": {
+  "id": "rev",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "45 AI transcription and caption minutes a month, 1 user, English only"
+   },
+   {
+    "name": "Essentials",
+    "price": "$25.49/seat/month",
+    "billing": "yearly",
+    "limits": "$305.90 billed annually; 5,000 AI transcription and caption minutes per user a month, up to 3 users, English and Spanish, 10% off human-verified transcription"
+   },
+   {
+    "name": "Pro",
+    "price": "$47.99/seat/month",
+    "billing": "yearly",
+    "limits": "$575.88 billed annually; 10,000 AI transcription and caption minutes per user a month, up to 5 users, 37+ languages, 15% off human-verified transcription"
+   },
+   {
+    "name": "Unlimited",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom; unlimited AI transcription and caption minutes and users, CJIS and HIPAA compliance, SSO"
+   }
+  ],
+  "priceFrom": "$25.49/seat/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free plan with 45 AI transcription and caption minutes a month for 1 user, English only",
+  "trial": null,
+  "networks": [],
+  "ai": "AI transcription and AI captions in 37+ languages, plus investigative AI tools for case files",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Mobile app for dictation and recording on the go",
+  "bestFor": "legal and investigative teams, and anyone who wants human-verified captions or subtitles bought by the minute",
+  "pros": [
+   "AI captions from $0.25 a minute and human captions from $1.99 a minute, a la carte",
+   "Global subtitles in 17+ languages, and AI captions in 37+ languages",
+   "Free plan with 45 AI transcription and caption minutes a month"
+  ],
+  "cons": [
+   "Its plans and homepage are built around legal and investigative work",
+   "Subscriptions are priced per seat, from $25.49 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "Rev is an investigative platform that turns your case evidence (audio, video, images, and documents) into a searchable, citable record.",
+   "hero": "Put Rev To Work On Your Whole Case",
+   "pricingTitle": "Pricing Plans For Legal And Investigative Work",
+   "plans": "Free | Essentials | Pro | Unlimited",
+   "priceFrom": "$25.49 per seat/month | 2 months free · $305.90 billed annually",
+   "pro": "$47.99 per seat/month | 2 months free · $575.88 billed annually",
+   "free": "45 AI transcription & caption minutes/month  ·  1 user",
+   "essentialsMinutes": "5,000 AI transcription & caption minutes/user/month  ·  3 users",
+   "proMinutes": "10,000 AI transcription & caption minutes/user/month  ·  5 users",
+   "alaCarte": "Interested in a la carte services? Our pricing starts at $0.25/min for AI transcriptions or captions, $1.99/min for human transcriptions or captions, $6.49-15.99/min for global subtitles (pricing dependent on language needs).",
+   "services": "Human-verified services are also available a la carte: AI and human transcription, legal transcription, AI and human captioning, and global subtitle translation.",
+   "captionsIncluded": "All subscribers can access both AI transcripts and AI captions as part of their monthly AI minutes.",
+   "languages": "AI transcription & captions: 37+ languages | Human captions: English and Spanish | Global subtitles: 17+ languages:",
+   "accuracy": "With Rev, AI transcription is included with every subscription and returns a 96%+ accurate transcript in minutes.",
+   "humanAccuracy": "Human transcription is also available for challenging audio, tough accents, or when accuracy has to be 99%+ guaranteed",
+   "turnaround": "Rev can transcribe your audio or video file in a few minutes using our AI transcription service, and under 12 hours for human transcription.",
+   "videoIntegrations": "Video Platform Integrations",
+   "accessibility": "Video Distribution & Accessibility",
+   "mobileApp": "Mobile app for dictation and recording on the go",
+   "cancel": "No, you can cancel your subscription at any time without any penalty.",
+   "users": "Trusted by 2,000+ law firms & agencies, partner of legal orgs nationwide",
+   "bestFor": "The quick, reliable starting point for solo practitioners and small firms."
+  },
+  "name": "Rev",
+  "home": "https://www.rev.com",
+  "pricing": "https://www.rev.com/pricing",
+  "domain": "rev.com",
+  "captured": "December 2026",
+  "priceShort": "$25.49/mo",
+  "priceLine": "Free plan; Essentials $25.49 and Pro $47.99 per seat a month billed yearly; Unlimited custom; captions a la carte from $0.25 a minute",
+  "freeShort": "45 min/mo",
+  "freeLine": "Free plan with 45 AI transcription and caption minutes a month for 1 user",
+  "trialShort": null,
+  "vendorBestFor": "Law firms, agencies, solo practitioners and investigative teams",
+  "kind": "an investigative platform that transcribes recordings, and also sells AI and human captions and global subtitles by the minute"
+ },
+ "exolyt": {
+  "id": "exolyt",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$0/month",
+    "billing": "monthly",
+    "limits": "1 tracked TikTok account, 1 hashtag, 1 influencer campaign; account, hashtag and sound analytics; 7 days of history in charts"
+   },
+   {
+    "name": "Essentials",
+    "price": "$330/month",
+    "billing": "yearly",
+    "limits": "$400 a month billed monthly; 50 tracked TikTok accounts, hashtags and sounds; 3 social listening projects; country analytics, industry insights, video comments; 90 days of history"
+   },
+   {
+    "name": "Advanced",
+    "price": "$790/month",
+    "billing": "yearly",
+    "limits": "$950 a month billed monthly; 300 tracked TikTok accounts, hashtags and sounds; 15 social listening projects; age and gender analytics, sentiment analysis, video transcriptions; at least 1 year of history"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Bigger, customized or project-based plans; contact sales"
+   }
+  ],
+  "priceFrom": "$330/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Basic, $0 a month: 1 tracked TikTok account, 1 hashtag and 1 influencer campaign, no credit card",
+  "trial": "Free trial, no credit card required",
+  "networks": [
+   "tiktok"
+  ],
+  "ai": "AI-backed audience insights, social listening with AI analysis and sentiment analysis",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "TikTok account, video, hashtag and sound analytics, with competitor analysis and history from 7 days to at least 1 year by plan",
+  "reports": "CSV exports on paid plans, with history on Advanced",
+  "mobileApp": null,
+  "bestFor": "brands and agencies that live on TikTok and want to track any account, video, hashtag or sound",
+  "pros": [
+   "Analytics for any TikTok account, video, hashtag and sound, plus competitor analysis",
+   "Free Basic plan for 1 tracked TikTok account, no credit card",
+   "10 team members on every paid plan, with chat support without chatbots"
+  ],
+  "cons": [
+   "Covers TikTok only",
+   "Paid plans start at $330 a month billed yearly ($400 monthly)"
+  ],
+  "quotes": {
+   "kind": "Use Exolyt for everything related to all organic TikTok content: social listening, trends, accounts, videos, influencer campaigns, and more.",
+   "hero": "The best tool for TikTok analytics & insights",
+   "platform": "TikTok Social Intelligence Platform",
+   "plans": "Basic | Essentials | Advanced",
+   "free": "$0 per month | No credit card required | 1 tracked TikTok account",
+   "priceFrom": "$400 per month | $330 per month when billed annually",
+   "advanced": "$950 per month | $790 per month when billed annually",
+   "allPaid": "All paid subscription plans include | 10 team members | Chat support without chatbots | Onboarding & training call",
+   "analytics": "TikTok Accounts' Analytics | Hashtag Analytics | Sound Analytics",
+   "essentials": "Country analytics | Industry Insights | Videos' Comments",
+   "advancedFeatures": "Age & gender analytics | Influencer Database | Sentiment analysis | Video transcriptions",
+   "history": "History in charts\t7 days\t90 days\tAt least 1 year",
+   "tracked": "Tracked TikTok accounts\t1\t50\t300",
+   "updates": "1x / day\t2x / day\t6x / day",
+   "competitors": "Competitor Analysis | Compare your position to competitors",
+   "performance": "Performance Monitoring | Get constantly updated performance stats and tap into real-time industry trends to advance business efforts strategically",
+   "overview": "360 Account Overview | Get a holistic understanding of social performance on any TikTok account",
+   "trial": "Start a free trial",
+   "csv": "CSV with history",
+   "enterprise": "Are you an enterprise customer or need a bigger plan, customized solution, or project-based pricing?",
+   "cancel": "You can cancel your subscription at any time.",
+   "bestFor": "Small teams who are getting started with analytics for organic TikTok content.",
+   "vendorBestFor": "Basic analytics for small teams who work daily with organic TikTok content. | For medium-sized companies requiring advanced data analysis with AI."
+  },
+  "name": "Exolyt",
+  "home": "https://exolyt.com",
+  "pricing": "https://exolyt.com/pricing",
+  "domain": "exolyt.com",
+  "captured": "December 2026",
+  "priceShort": "$330/mo",
+  "priceLine": "Basic free; Essentials $400 a month or $330 billed yearly, Advanced $950 a month or $790 billed yearly; Enterprise custom",
+  "freeShort": "1 account",
+  "freeLine": "Basic plan for $0 a month: 1 tracked TikTok account, 1 hashtag, no credit card",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Small teams and medium-sized companies that work with organic TikTok content",
+  "kind": "a TikTok analytics and social intelligence platform for organic TikTok content: accounts, videos, hashtags, trends and influencer campaigns"
+ },
+ "dashsocial": {
+  "id": "dashsocial",
+  "plans": [
+   {
+    "name": "Engage",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Unlimited users, 1 social set per brand; planning and publishing calendar, cross-channel analytics, community management, link in bio for Instagram and TikTok; get a demo"
+   },
+   {
+    "name": "Advance",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Everything in Engage plus custom dashboards and reporting, Vision AI trends and content prediction, competitive benchmarks; get a demo"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Everything in Advance plus regional and brand-level reporting, market-level benchmarks, SSO; get a demo"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": "14 days of free, no-commitment access",
+  "networks": [
+   "tiktok",
+   "instagram",
+   "facebook",
+   "pinterest",
+   "linkedin",
+   "youtube",
+   "threads"
+  ],
+  "ai": "Vision AI learns from your brand to create, recommend, respond, report and predict; photo and video engagement predictions",
+  "mcp": "Dash MCP puts its analytics to work anywhere",
+  "approvals": "Content approvals",
+  "inbox": "All-in-one community inbox, with TikTok comments",
+  "analytics": "Cross-channel analytics, best times to post, Instagram Stories insights, TikTok trending video alerts and competitive benchmarks",
+  "reports": "Automated daily, weekly and monthly reporting; custom dashboards on Advance",
+  "mobileApp": null,
+  "bestFor": "consumer brands that want TikTok and Instagram insights, benchmarks and creators in one platform",
+  "pros": [
+   "Unlimited users on every plan, with every account for one brand",
+   "Best times to post, Instagram Stories insights and TikTok trending video alerts",
+   "Competitive benchmarks and Vision AI content prediction on Advance"
+  ],
+  "cons": [
+   "No prices on its page; you get a demo",
+   "Benchmarks and custom dashboards start on Advance"
+  ],
+  "quotes": {
+   "kind": "Dash Social brings content, creators, community, campaigns, and performance together in one agentic system powered by brand-intelligent AI.",
+   "plans": "Engage | Advance | Enterprise",
+   "noPrices": "Get a Demo",
+   "users": "Unlimited Users | Includes 1 Social Set Per Brand",
+   "engage": "Social planning and publishing calendar | Cross-channel analytics | Community management | Link in bio for Instagram and TikTok",
+   "advance": "Custom dashboards and reporting | Vision AI-powered trends and content prediction | Competitive benchmarks",
+   "enterprise": "Regional and brand-level performance reporting | Market-level benchmarks",
+   "bestTimes": "Best Times to Post",
+   "stories": "Instagram Stories Insights and Automatic Grouping",
+   "tiktok": "TikTok Trending Video Alerts | TikTok Trending Sounds",
+   "reports": "Automated Reporting (Daily, Weekly, Monthly)",
+   "benchmarks": "Competitive Insights and Benchmarking | 3 Competitors",
+   "predictions": "Photo and Video Engagement Predictions",
+   "approvals": "Content Approvals",
+   "inbox": "All-In-One Community Inbox",
+   "networks": "A social set is the group of profiles you connect for one brand across platforms (TikTok, Instagram, Facebook, Pinterest, LinkedIn, YouTube, and Threads).",
+   "trial": "Yes. Enjoy 14 days of free, no-commitment access.",
+   "noSeatFees": "No. All Dash Social plans include unlimited users at no extra cost.",
+   "mcp": "put that intelligence to work anywhere with MCP",
+   "vision": "Vision AI is continuously learning from your social data, audience interactions, creative, performance, competitors, and the way your team works.",
+   "addons": "You can add Creator Management, Premium Analytics, and Social Listening for advanced measurement and brand monitoring.",
+   "customers": "THE BEST BRANDS ON SOCIAL. POWERED BY DASH.",
+   "bestFor": "Built for growing brands to master social and build momentum. | For leading teams to elevate social with smart insight and proven impact.",
+   "vendorBestFor": "Designed for large organizations to drive social success at scale."
+  },
+  "name": "Dash Social",
+  "home": "https://www.dashsocial.com",
+  "pricing": "https://www.dashsocial.com/pricing",
+  "domain": "dashsocial.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; Engage, Advance and Enterprise by demo, all with unlimited users",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Growing brands, leading social teams and large organizations",
+  "kind": "a social media management platform for brands that brings content, creators, community, campaigns and performance together with brand-intelligent AI"
  }
 }

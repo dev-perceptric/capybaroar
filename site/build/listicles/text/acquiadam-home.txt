@@ -1,0 +1,490 @@
+https://www.acquia.com/products/acquia-dam
+captured 2026-12-04
+
+___
+Skip to main content
+
+A machine-readable guide to this site for AI agents and language models is available at /llms.txt.
+
+Primary Menu
+Solutions 
+Products 
+Resources 
+Partners 
+Customer Success 
+Utility
+Search
+Register
+Language
+Support
+Get Started
+DAM
+Features
+Add Ons
+Integrations
+Use Cases
+Resources
+Pricing
+Try Acquia DAM Now
+MOVE FASTER.
+STAY ON BRAND.
+
+Acquia DAM uses AI to find and organize every asset across every team, tool, and AI, so your people spend less time searching and more time creating.
+
+Request a Demo
+EVERY ASSET, EVERYWHERE, ON BRAND
+0:00
+Move faster
+
+AI tag and deduplicates assets, so the library is always clean, current, and findable.
+
+Go global, stay local
+
+Search in any language, with templates and portals that scale to any market without a creative bottleneck.
+
+Protect your brand
+
+Portals auto-populate with the latest approved assets, and rights management stops anything going out that should not.
+
+Capabilities
+
+WHAT YOU CAN DO
+Natural Language Search
+
+Intent-based search in plain language, optimized for English today, with improving results in other languages. Find the asset you mean, not just the keywords you typed.
+
+Asset intelligence at upload
+
+Automatic tagging, alt text, and duplicate detection keep the library clean without manual effort.
+
+Portals & Microsites
+
+Distribute assets with any audience, any format, in a custom branded page, all tied back to your governance.
+
+Templates
+
+Create on-brand, localized materials without routing every request through creative.
+
+Video Creator
+
+Templatize, create, edit, and translate videos with AI, no agency required.
+
+Insights
+
+Clear, actionable data to track and optimize every asset, and show the impact of your content investment.
+
+Product Catalogs
+
+Elevate product listings and reduce time to market with specs, attributes, and licensing tied to every asset.
+
+Flexible Workflows
+
+Streamline asset creation, approval, and release with reviews built into the content lifecycle.
+
+Content Publishing
+
+Publish web-optimized assets to every site and channel, then track exactly where each one is being used.
+
+Nearly 300 Integrations
+
+Pre-built connectors across design, marketing, and e-commerce platforms, plus an open API for everything else.
+
+AI Connectivity
+
+Connect Claude, Microsoft Copilot, or your chosen AI assistant to find, fix, and resize assets through a native MCP Server.
+
+Rights Management and Governance
+
+Rights, expiration, and usage rules travel with every asset, with role-based permissions and full audit trails.
+
+RESULTS CUSTOMERS REPORT
+83%
+83%
+Reduction in time to find images — Zurich Insurance, 20,000 users
+50%
+50%
+Reduction in time getting assets to customers, agencies, and partners — Autodesk
+50%
+50%
+Reduction in time from receiving images to publishing on the website — Rent the Runway
+30,000
+30,000
+Digital assets centralized into a single source of truth — Boston Consulting Group
+PUT YOUR ASSETS TO WORK
+YOUR AI FINDS IT BEFORE YOU ASK
+
+Your AI assistant finds approved assets, fixes missing metadata, and creates web-ready crops, within your DAM permissions.
+
+0:00
+SHARE ALWAYS-CURRENT BRAND PORTALS
+
+Partners and regional teams pull from portals that auto-populate with the latest approved assets.
+
+0:00
+SELF-SERVE, ON-BRAND TEMPLATES
+
+Locked fonts, colors, and layouts let distributed teams create on-brand collateral and video without routing through creative.
+
+0:00
+Coming to the command center next
+Acquia DAM customers have Early Access to Acquia Source and Acquia AI today. DAM joins the command center next — and your assets become something agents can act on.
+Explore Acquia Source
+Walkthrough
+SEE ACQUIA DAM IN ACTION
+
+Want a closer look? Move through the workflow at your own pace.
+
+Acquia DAM
+{
+https://www.acquia.com/walkthroughs/acquia-dam/assets
+}
+REQUEST A
+DEMO
+
+Build a more streamlined content supply chain – one that erases inefficiencies, silos, and redundant processes to speed operations and maximize the ROI of digital assets.
+
+Get More Out of Your Content
+AI-assisted organization and search help your teams find the assets they need, when they need them.
+Speed Up Time to Market
+Get projects and campaigns to market faster with standardized workflows, integrations, and automations throughout the asset lifecycle.
+Drive Brand Consistency
+Empower marketing, web, and sales teams with centralized brand guidelines and approved assets.
+Extend Product Capabilities
+Empower your team to customize your solution and unlock advanced features by integrating powerful add-ons and specialized tools.
+Built on Widen Technology Advanced by Acquia
+Whether you are a long-time Widen user or new to Acquia, you are backed by a heritage of service and a future of limitless connectivity.
+First Name
+Last Name
+Business Email
+Company
+Job Title
+Country
+Country
+Afghanistan
+Åland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua & Barbuda
+Argentina
+Armenia
+Aruba
+Ascension Island
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia & Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+British Virgin Islands
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Canary Islands
+Cape Verde
+Caribbean Netherlands
+Cayman Islands
+Central African Republic
+Ceuta & Melilla
+Chad
+Chile
+China
+Christmas Island
+Clipperton Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo - Brazzaville
+Congo - Kinshasa
+Cook Islands
+Costa Rica
+Côte d’Ivoire
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czechia
+Denmark
+Diego Garcia
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard & McDonald Islands
+Honduras
+Hong Kong SAR China
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao SAR China
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar (Burma)
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North Korea
+North Macedonia
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territories
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn Islands
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Russia
+Rwanda
+Samoa
+San Marino
+São Tomé & Príncipe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia & South Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+St. Barthélemy
+St. Helena
+St. Kitts & Nevis
+St. Lucia
+St. Martin
+St. Pierre & Miquelon
+St. Vincent & Grenadines
+Sudan
+Suriname
+Svalbard & Jan Mayen
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad & Tobago
+Tristan da Cunha
+Tunisia
+Türkiye
+Turkmenistan
+Turks & Caicos Islands
+Tuvalu
+U.S. Outlying Islands
+U.S. Virgin Islands
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Wallis & Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+State
+- Select -
+Alabama
+Alaska
+American Samoa
+Arizona
+Arkansas
+Armed Forces (AA)
+Armed Forces (AE)
+Armed Forces (AP)
+California
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+Georgia
+Guam
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Marshall Islands
+Maryland
+Massachusetts
+Michigan
+Micronesia
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Northern Mariana Islands
+Ohio
+Oklahoma
+Oregon
+Palau
+Pennsylvania
+Puerto Rico
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virgin Islands
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+Frequently Asked Questions
+What is digital asset management (DAM) and how does it work?
+How does a DAM system differ from Google Drive or Dropbox?
+Why do enterprises need a digital asset management platform?
+What integrations does Acquia DAM support?
+How much does Acquia DAM (Widen) cost?
+Can I connect Acquia DAM to my AI assistant?

@@ -1,0 +1,371 @@
+https://cloudinary.com
+captured 2026-12-04
+
+PLATFORM
+SOLUTIONS
+DEVELOPERS
+RESOURCES
+PARTNERS
+PRICING
+Support
+Docs
+Login
+CONTACT SALES
+SIGN UP FOR FREE
+The Visual Media Platform Every Brand on the Planet Needs
+
+Platform and APIs to automate the entire image and video lifecycle at scale, powering visual websites and apps to social, email, in-store screens and AI agents.
+
+SIGN UP FOR FREECONTACT SALES
+4M
+Developers
+14K
+Brands
+Agent-Ready
+Built for Developers, Teams, and Agents
+Developers
+
+Ship faster with powerful media APIs.
+
+Builders
+
+Create and experiment with low-code tools and AI.
+
+Commerce Teams
+
+Drive conversions with rich, optimized images and video.
+
+Product Teams
+
+Deliver high-performance visual experiences.
+
+DAM And Content Teams
+
+Maintain control and consistency at scale.
+
+Content Ops
+
+Streamline workflows and scale media operations.
+
+AI Agents
+
+Level up your agents with context-rich media.
+
+Marketers
+
+Launch and adapt content across every channel.
+
+Solutions for Every Use Case
+WEB PERFORMANCE
+OMNICHANNEL CONTENT
+COMMERCE EXPERIENCES
+MEDIA OPERATIONS
+ASSET MANAGEMENT
+AI AUTOMATION
+High-performance web & app experiences.
+Fast, responsive images and video optimized for every device and network, automatically.
+Dynamic content for every channel.
+Create once, adapt everywhere — real-time transformations for web, mobile, social, and beyond.
+High-converting commerce experiences.
+Rich, optimized product visuals that drive engagement and increase conversions.
+Scalable media operations.
+Automate tagging, moderation, approvals, and workflows at scale.
+Centralized asset management.
+Organize, search, and control all media with AI-powered metadata and enterprise-grade governance.
+AI-powered media automation.
+Generate, transform, and optimize media dynamically with AI and agents.
+Connects To Your Entire Tech Stack
+
+Prebuilt integrations, APIs, and MCP server support so any application, AI tool, LLM, or agent can connect to your Cloudinary media stack.
+
+LEARN MORE
+Storyblok
+Shutterstock
+Cursor
+Mobius
+Intuiface
+Mobiuslabs
+Syndigo
+Unsplash
+Ziflow
+Wrike
+Movidmo
+Codex
+Zapier
+Progress
+Microsoft
+WordPress
+Uniform
+Sanity
+Salesforce
+Netlify
+Marketo
+Make
+Claude
+Magnolia
+iStock
+Mailchimp
+Hygraph
+Hootsuite
+Getty Images
+Hubspot
+n8n
+Google
+Figma
+Creative Force
+CoreMedia
+Adobe
+base44
+Contentsquare
+Contentstack
+Contentful
+CloudCannon
+Comestri
+Conscia
+ButterCMS
+Bluestone
+AWS
+Alttext.ai
+Akeneo
+Builder.io
+Trusted at a Global Scale
+80 billion
+assets under management
+4 million
+developers and counting
+Thousands
+of the world's leading brands — from fast-growing startups to global enterprises
+
+Leader in the Gartner® Magic Quadrant™ for DAM platforms
+
+Leader in the IDC MarketScape for Worldwide Intelligent DAM
+
+Featured in the Gartner® Market Guide™ for Video Platform Services
+
+Leader in Globe for Enterprise Video
++40% reduction
+in asset management costs
+How Paul Smith Tailored Its Global DAM for Modern Commerce
+LEARN MORE ->
+20% increase
+in conversions
+due to high quality images
+How Grubhub Delivers 400M Images Across Every Device
+LEARN MORE ->
+0.5% more
+conversions
+after unlocking video for the first time
+Marks & Spencer Delivers Beautiful CX With Cloudinary
+LEARN MORE ->
+AI for Visual Media
+
+We’ve been AI-native since our founding in 2012. Today, that means media intelligence, specialized agents, generative editing, and content creation – AI built into every stage of the visual media lifecycle.
+
+MEDIA INTELLIGENCE
+AGENTIC OPERATIONS
+GENAI EDITING
+MEDIA GENERATION
+OPEN AGENT ECOSYSTEM
+Understand Visual Media
+
+The intelligence layer behind every asset,  automatically understanding and optimizing every visual experience.
+
+Feature Highlights:
+
+Smart Crop
+Intelligent optimization
+AI Vision
+
+LEARN MORE
+
+Automate Media Workflows
+
+Specialized agents that keep your media organized, discoverable and governed – and moving through every workflow automatically.
+
+Feature Highlights:
+
+Workflow Agent
+Search Agent
+Taxonomy Agent
+Moderation Agent
+
+LEARN MORE
+
+Transform Existing Media
+
+Edit, restore, or replace any part of an image or video at massive scale.
+
+Feature Highlights:
+
+Generative Fill
+Generative Restore
+Background Replace
+
+LEARN MORE
+
+Generate What's Next
+
+Create new visual media from prompts, existing assets, or both.
+
+Feature Highlights:
+
+Image to Video
+Image Generation
+Video Highlight Generation
+
+LEARN MORE
+
+Open Agent Ecosystem
+
+Connect media workflows to any AI tool, agent, or model.
+
+Feature Highlights:
+
+MCP Servers
+Third-party agent connectivity
+Developer APIs
+Enterprise governance
+
+LEARN MORE
+
+Every Stage of the Visual Media Lifecycle, Connected
+INGEST & STORE
+MODERATE & ALIGN
+MANAGE & GOVERN
+ENRICH & FIND
+TRANSFORM & GENERATE
+OPTIMIZE & DELIVER
+AUTOMATE & ORCHESTRATE
+Ingest & Store
+Centralize all visual media.
+Moderate & Align
+Ensure brand consistency and content safety at scale.
+Manage & Govern
+Organize, control, and protect assets.
+Enrich & Find
+Auto-tag and structure content for search and discovery.
+Transform & Generate
+Edit and create media dynamically with APIs and AI.
+Optimize & Deliver
+Automatically serve the best version for every user.
+Automate & Orchestrate
+Trigger workflows and actions with AI agents.
+The Cloudinary Difference
+Captivate and convert.
+
+Built specifically for the demands of visual media, so you can provide the most visually compelling experiences.
+
+Build faster. Stay ahead.
+
+APIs at the core, modern UI, pre-built integrations, and agent-ready infrastructure ensure you get to market fast.
+
+A Partner at Every Stage
+
+Cloudinary customers trust us to deliver outcomes, not just technology.
+
+SEE MORE CUSTOMER STORIES ->
+Consultative Approach
+
+We work with you to choose the best-fit solution.
+
+“Cloudinary has been a great partner. They’ve really owned the whole process from start to finish, which has helped with many other projects in parallel…. They were responsive, flexible, and accommodating.”
+Implementation Support
+
+Get expert services for onboarding and scaling.
+
+“It’s very rare to find a company where the products and the care and support – from implementation, onward – is as strong. To me, Cloudinary is a must have and a relief to use.”
+
+—Hannah Bennett, Head of Digital, Paul Smith
+
+Top-rated Support
+
+High customer satisfaction driven by responsive, expert teams.
+
+“I can ask them anything, and I would get a response quickly, and I would get an accurate response…. Cloudinary has changed our lives. It's been incredible."
+
+—Altia Peenz, Digital Marketing
+
+One Platform. Every Visual Experience.
+Cloudinary Image
+The Perfect Image, Delivered Every Time
+
+Automated image transformations, GenAI editing, and optimized delivery for any device, channel, or use case.
+
+LEARN MORE →
+
+Cloudinary Video
+Cloudinary AI
+Cloudinary Assets
+Cloudinary MediaFlows
+Cloudinary Moderation
+Resources
+‹
+›
+Need-to-Know Guide to Scale Video Experiences
+
+Introducing faster customization, accessibility compliance, and high-definition live streaming.
+
+Modernizing the Visual Stack
+
+The business case for Adopting an ai-powered visual solution.
+
+Take the Work Out of Workflows
+
+Forrester found that customers can gain 203% ROI on an month payback.
+
+The Trends Reshaping Retail
+
+Learn more about the state of modern retail and what trends are driving priorities in...
+
+Heavy Images Are Costing You Sales
+
+In this guide, we’ll build a high-performance image orchestration pipeline for image delivery.
+
+Ready to start using Cloudinary?
+
+Create stunning visual experiences in minutes.
+
+GET STARTED
+Products
+Platform
+Image
+Video
+DAM
+Demos
+Pricing
+FAQ
+Solutions
+E-commerce
+Retail
+Media & Entertainment
+Travel & Hospitality
+Non-Profits
+Our Customers
+Resource Library
+Developers
+Image API
+Video API
+Getting Started
+Documentation
+SDKs
+Add-Ons
+Background Remover
+AI Image Generation
+Company
+About Us
+Customers
+Partners
+Events
+Careers
+Newsroom
+Blog
+Labs
+Trust
+Contact Us
+Technical Support
+Contact Sales
+Education & Training
+    
+Terms of Use Privacy Policy DMCA Notice
+
+© 2026 Cloudinary. All rights reserved.

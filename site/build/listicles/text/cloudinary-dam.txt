@@ -1,0 +1,148 @@
+https://cloudinary.com/pricing (Digital Asset Management tab)
+captured 2026-12-04
+
+PLATFORM
+SOLUTIONS
+DEVELOPERS
+RESOURCES
+PARTNERS
+PRICING
+Support
+Docs
+Login
+CONTACT SALES
+SIGN UP FOR FREE
+Cloudinary Assets offers intelligent digital asset management for managing, transforming and delivering optimized images, videos and more
+Image and Video APIs
+Digital Asset Management
+Enterprise
+Full featured rich media DAM.
+CONTACT US
+Custom
+Work directly with our expert team to
+craft a plan to meet your exact needs
+Features
+Streamline Content Operations.
+Empower teams to launch dynamic visual experiences in a fraction of the time
+Faster Innovation.
+Adopt cutting-edge technology with the flexibility for today and tomorrow
+Full-team Collaboration.
+Unify customer experience teams on one platform to reduce complexity
+One-File Approach.
+Leveraging a “one file, many variations’ approach means no duplicates, no clutter, and reduced storage cost
+Collaboration is Key.
+Add value for all team members with access via an intuitive UI, widget library, REST API or SDK
+Powered by Artificial Intelligence.
+Content-aware algorithms and object detection for faster, smarter work
+Trial
+Start exploring Cloudinary Assets DAM.
+GET A TRIAL
+Free
+Try for 30 days
+3 Users / 1 Account
+25 Gigabytes (GB) of Storage
+Features
+Easy Setup.
+Setup, tune, and populate your catalog quickly using step-by-step video tutorials
+Auto Tagging.
+AI-powered automatic keywording adds value to every asset
+Video Support.
+Not just for imagery, out-of-the-box support for all video files
+Asset Variations.
+Access a large library of presets to transform, size, crop, and color your files for any project need
+Interested in support offerings?
+The Power of a Credit
+One credit can be used interchangeably on all our services.
+Mix and match across these resources up to your plan’s monthly credit limit.
+1
+credit
+=
+1,000
+transformations
+image and video
+processing
+OR
+1GB
+managed storage
+for all digital assets
+OR
+1GB
+image bandwidth
+high-performance CDN
+OR
+PAID PLANS ONLY
+2GB
+video bandwidth
+boosted 2:1 for
+video delivery
+The Cloudinary system automatically calculates the number of credits used. The specific breakdown can be viewed in your dashboard.
+Compare plans and FAQ →
+Interested in support offerings?
+Interested in Professional Services?
+Are you a nonprofit?
+Calculate Credits Based on Your Needs
+If you require any technical assistance, please contact our Support team via our Help Center.
+Number of files to upload per month? *
+File Types *
+Both
+Images
+Videos
+Average file size (MB) *
+Video Quality *
+SD
+HD
+Average Video length (seconds) *
+Number of transformations (versions per file) ? *
+Monthly visitors (traffic) *
+Average number of views per user*
+DAM Use Case *
+Yes
+No
+Additional features
+Analytics
+Image/Video Optimization
+Enhanced Security
+Backup Storage
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+ESTIMATE
+Products
+Platform
+Image
+Video
+DAM
+Demos
+Pricing
+FAQ
+Solutions
+E-commerce
+Retail
+Media & Entertainment
+Travel & Hospitality
+Non-Profits
+Our Customers
+Resource Library
+Developers
+Image API
+Video API
+Getting Started
+Documentation
+SDKs
+Add-Ons
+Background Remover
+AI Image Generation
+Company
+About Us
+Customers
+Partners
+Events
+Careers
+Newsroom
+Blog
+Labs
+Trust
+Contact Us
+Technical Support
+Contact Sales
+Education & Training
+Terms of Use Privacy Policy DMCA Notice
+© 2026 Cloudinary. All rights reserved.

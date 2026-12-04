@@ -1478,5 +1478,103 @@
     "start": "$13/month",
     "free": true,
     "note": "Captured from the Email Marketing tab of mailchimp.com/pricing/marketing/ in USD at 0-500 contacts. Prices are monthly starting prices and grow with contacts; overages apply past contact or send limits. A limited-time offer (save 15% on 10,000+ contacts, shown on Premium as $297.50/mo for 12 months) is left out. Essentials and Standard have a 14-day free trial that needs payment details; SMS is a paid add-on in select countries. Social features on its pages are integrations: Meta Lead Ads (Facebook, Messenger, Instagram leads) and LinkedIn lead gen forms; no social post scheduling is shown, and mailchimp.com/features/social-media-management/ returned \"We lost this page\" (December 2026)."
+  },
+  "visme": {
+    "lines": [
+      "Basic: $0, free (unlimited projects, limited templates and assets)",
+      "Starter: $12.25/month per person billed yearly ($147/year)",
+      "Business: $24.75/month per person billed yearly ($297/year)",
+      "Enterprise: custom price from 10 users"
+    ],
+    "start": "$12.25/month per person (annual)",
+    "free": true,
+    "note": "Captured with Yearly selected (\"Save 50%\" against monthly); monthly prices were not captured. Prices are per person in US dollars. Brand Kit is on Business; approvals are on Enterprise. No trial shown."
+  },
+  "napoleoncat": {
+    "lines": [
+      "Standard: $79/month billed annually (2 users, 5 profiles, no Social Inbox)",
+      "Pro: $89/month billed annually (Social Inbox, AI Reply Suggestions, saved replies)",
+      "Expert: from $119/month billed annually (auto-moderation and comment hiding)",
+      "Enterprise: from $465/month"
+    ],
+    "start": "$79/month (annual)",
+    "free": false,
+    "note": "Captured with the Yearly toggle selected (up to 18% off); the homepage FAQ confirms \"$79/month (billed annually) or $89/month (billed monthly)\" for the entry plan. Monthly prices for Pro and Expert were not captured. Prices exclude VAT and rise with users, profile slots and Inbox capacity on sliders. 14-day free trial of Expert, no card. No free plan."
+  },
+  "statusbrew": {
+    "lines": [
+      "Lite: $69/month billed annually (1 user, 5 social profiles)",
+      "Standard: $129/month billed annually (3 users, 10 social profiles)",
+      "Premium: $229/month billed annually (6 users, 15 social profiles)",
+      "Enterprise: Custom pricing"
+    ],
+    "start": "$69/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly payment frequency selected; monthly prices were not captured. Agency pricing is shown separately from $49 per client a month. 14-day free trial, no card. No free plan."
+  },
+  "brandwise": {
+    "lines": [
+      "Standard: from $49/month billed monthly (3,000 credits, about 2,000 comments a month)",
+      "Enterprise: from $402/month billed annually (32,000+ credits)"
+    ],
+    "start": "$49/month",
+    "free": false,
+    "note": "Captured at the default 2,000 comments a month on the slider, with Bill annually off; the price rises with comment volume (500 to 30k+). Annual billing gives 2 months free; annual Standard prices were not captured. DMs, emails and live chat are an add-on to the comment estimate. 7-day free trial. No free plan."
+  },
+  "emplifi": {
+    "lines": [
+      "Social Marketing Essential: from $1,249/month",
+      "Social Marketing Advanced: from $2,499/month",
+      "Social Marketing Intelligent: custom quote",
+      "Social Care (the inbox for DMs and comments): custom quote"
+    ],
+    "start": "$1,249/month",
+    "free": false,
+    "note": "Social Marketing prices are shown as \"Starting at\" with no billing period. The Social Care tab (captured separately as emplifi-care.txt) shows custom quotes for Essential and Advanced; Intelligent is a preview. Social Commerce was not captured. Pricing scales with audience size, interaction volume and content scale; users and connected profiles are unlimited. No free plan or trial shown; demo only."
+  },
+  "happyscribe": {
+    "lines": [
+      "Free: $0 (10 one-time AI minutes for uploaded files, watermarked MP4 exports)",
+      "Basic: $8.50/month billed annually (1,440 AI minutes a year, 1 seat)",
+      "Pro: $19/month billed annually (7,200 AI minutes a year, 3 seats)",
+      "Business: $59/month billed annually (72,000 AI minutes a year, 5 seats)",
+      "Enterprise: contact us"
+    ],
+    "start": "$8.50/month (annual)",
+    "free": true,
+    "note": "Captured with the Annually toggle on (\"Save 50%\"; Basic \"Save 50%\", Pro and Business \"Save 34%\"); monthly prices were not captured. Extra AI minutes cost $0.20/min on paid plans. Extra seats show two figures (\"$29$19/mo\"), likely a struck price, so they are left out. Human proofreading from $2.00/min ($1.90 on Business). No trial shown beyond the free plan."
+  },
+  "rev": {
+    "lines": [
+      "Free: $0 (45 AI transcription and caption minutes a month, 1 user)",
+      "Essentials: $25.49 per seat/month billed annually ($305.90/year)",
+      "Pro: $47.99 per seat/month billed annually ($575.88/year)",
+      "Unlimited: custom, talk to a specialist",
+      "A la carte: AI captions from $0.25/min, human captions from $1.99/min, global subtitles $6.49 to $15.99/min"
+    ],
+    "start": "$25.49/seat/month (annual)",
+    "free": true,
+    "note": "Captured with the Annual toggle on (\"Annual - 2 months free\"); monthly prices were not captured on the pricing page, though the homepage FAQ says plans range \"from free plans to $59.99/seat/month\". A la carte prices come from the homepage FAQ. The pricing page is titled \"Pricing Plans For Legal And Investigative Work\"; captions and subtitles appear as AI minutes in each plan and as human-verified services."
+  },
+  "exolyt": {
+    "lines": [
+      "Basic: $0/month (1 tracked TikTok account, no credit card)",
+      "Essentials: $400/month, or $330/month billed annually (50 tracked accounts)",
+      "Advanced: $950/month, or $790/month billed annually (300 tracked accounts)",
+      "Enterprise: custom, contact sales"
+    ],
+    "start": "$330/month (annual)",
+    "free": true,
+    "note": "Monthly and annual prices both shown on the plan cards. All paid plans include 10 team members, chat support and an onboarding call. Prices are VAT 0%. Free trial offered with no credit card; trial length not stated. TikTok only."
+  },
+  "dashsocial": {
+    "lines": [
+      "Engage: price not shown, get a demo (unlimited users)",
+      "Advance: price not shown, get a demo (unlimited users)",
+      "Enterprise: price not shown, get a demo (unlimited users)"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page shows three plans with no prices, only Get a Demo. Every plan includes unlimited users; each brand is one social set (TikTok, Instagram, Facebook, Pinterest, LinkedIn, YouTube and Threads). The FAQ offers 14 days of free, no-commitment access. Creator Management, Premium Analytics and Social Listening are add-ons. TikTok video and account insights detail comes from dashsocial-video.txt (dashsocial.com/tiktok), which says these tools are \"Available in all Dash Social plans\"."
   }
 }

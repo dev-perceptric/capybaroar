@@ -1,0 +1,222 @@
+https://www.rev.com
+captured 2026-12-04
+
+Explore Cases
+Evaluating Rev? Talk With A Workflow Specialist
+Book A Call
+Product
+Industries
+Resources
+About Rev
+Pricing
+Log In
+Talk to a Specialist
+Try Rev Free
+#1 IN LEGAL TRANSCRIPTION ACCURACY
+Put Rev To Work On Your Whole Case
+Rev brings body cam footage, jail calls, depositions, reports, Word docs, PDFs, and photos into one secure case workspace, transcribes every recording for you, then puts a full suite of investigative AI tools to work on all of it.
+Try Rev Free
+No credit card required. SOC 2 Type II audited. Your data is never used to train third-party LLMs.
+Trusted by 2,000+ law firms & agencies, partner of legal orgs nationwide
+From Upload To First Draft, Without Leaving The Platform
+Body cam, jail calls, interrogations, witness statements, case photos. Rev turns discovery into a searchable, citable case record, then into the draft report or motion you need to file. In minutes, not days.
+View all Investigative Platform features
+Cases NEW
+Put every matter file into one case, then link your chats to it. They keep the context of every file, so nothing needs re-explaining. Add matter details, import from Clio, and share with your team.
+Explore Cases
+Document Editor
+Multi-File Evidence Analysis
+Image Analysis NEW
+Investigative Workflows
+Transcription & Clipping
+Mobile App
+Built For Every Role In The Investigation
+From the courtroom to the field, Rev fits the way your team already works.
+View all industries
+Criminal Prosecution
+Build the case theory and meet your burden of proof before the complaint is filed, with every finding tied to the evidence.
+Rev for prosecutors
+Criminal Defense
+Review body cam, jail calls, and interrogations in a fraction of the time. Catch the inconsistency that changes the case, cited to the file.
+Rev for criminal defense
+Law Enforcement
+Search hours of body cam and interview footage in minutes. Spend less time in playback and more time on the investigation itself.
+Rev for law enforcement
+Civil Law
+Search discovery, depositions, and intake calls at once, and build a stronger case on evidence you can verify.
+Rev for civil litigation
+Court Reporting Agencies
+Deliver certified transcripts faster, from rough draft to court-ready, without sacrificing an ounce of accuracy.
+Rev for court reporting
+Trusted When It Matters Most
+Nearly 2,000 law firms and government agencies rely on Rev when the stakes are highest, and the results back it up.
+1M
+PAGES ANALYZED  IN ONE CASE
+20 Yrs
+SENTENCE INSTEAD OF 50 OR LIFE
+30+
+HOURS SAVED PER CASE
+
+"The reason why Rev was so powerful is because I was able to prepare within seconds during the middle of the trial."
+
+Craig Greening
+Founder, Greening Law Group
+Read Greening Law Group’s Success Story
+30 sec
+TO FIND A KEY FACT (WAS 45 MIN)
+190+
+VIDEO FILES IN ONE CASE
+30 min
+MEMO REVIEW (WAS 2-3 HOURS)
+
+"What we have experienced with Rev when it comes to being able to better manage, utilize and access the massive amounts of video... has been the biggest game changer of any software to date that I've come across."
+
+Brad Banks
+Owner, Banks & Brower Law Firm
+Read Banks & Bowers' Success Story
+97%
+REDUCTION IN DRAFTING TIME
+15+
+AFFIDAVITS SEARCHED AT ONCE
+1 Min
+AFFIDAVIT DRAFT FROM A 30-MIN INTAKE
+
+"I can spend a half hour talking to a client and literally less than a minute drafting a pretty comprehensive affidavit."
+
+Keif Storrar
+Partner, Doubek, Pyfer & Storrar
+Read Doubek, Pyfer & Storrar’s Success Story
+Built To Pass The Toughest Security Review, Not Just A Comfort Check
+Rev is the only Investigative Platform purpose-built for the hardest environments, legal transcription, criminal courts, investigations, and depositions under oath.
+Learn more about security
+Your Data Stays Put
+Nothing you upload is ever sold to third parties
+Encrypted End To End
+TLS in transit, server-side encryption at rest, with unique keys per file
+You Control Who Sees What
+Permissions set file-by-file or by workspace, with SSO, MFA, and domain claiming
+Audited, Not Self-Certified
+SOC 2 Type II verified by an independent auditor, with our SOC 3 report available to review
+Built For Privileged Work
+A closed-loop platform you can use on evidence that general AI tools can't ethically handle
+Frequently Asked Questions
+What Is Rev?
+
+Rev is an investigative platform that turns your case evidence (audio, video, images, and documents) into a searchable, citable record. Every recording is timestamped and searchable to the second, backed by legal transcription services built for the hardest audio environments. Instead of scrubbing back and forth through recordings or documents, you can search across all your case files at once, whatever the format, find the moment you need, and create a document from it: a report, a motion, a case summary, all with the exact citation to the evidence attached.
+
+‍
+
+How Much Does Rev Cost?
+
+Rev’s Investigative Platform is subscription-based, with pricing ranging from free plans to $59.99/seat/month, to custom-built for teams that require higher security and need a workflow specialist assigned to their account. How much you’ll pay depends on a variety of factors, including number of seats, transcription minutes needed, and how many files you want to analyze at once. Paid plans also include a discount on human-verified transcription. See pricing →
+
+If you're not sure which structure fits, we can build a custom plan for you, or you can talk to a workflow specialist who'll walk you through the options. Talk to a specialist →
+
+Interested in a la carte services? Our pricing starts at $0.25/min for AI transcriptions or captions, $1.99/min for human transcriptions or captions, $6.49-15.99/min for global subtitles (pricing dependent on language needs). See how much you’d pay with our pricing calculator.
+
+What Services Does Rev Offer?
+Rev offers transcription, search, analysis, template workflows, clipping, and drafting in one subscription-based investigative platform.
+
+Human-verified services are also available a la carte: AI and human transcription, legal transcription, AI and human captioning, and global subtitle translation. Subscribers get discounted rates on human-verified services, with the exception of legal transcription.
+What Kinds Of Files Can I Upload?
+In Rev, you can upload audio, video, images, and documents, including PDF, Word, and TXT. Drag and drop, upload from your device, pull from Clio, Dropbox, Box, Google Drive, or OneDrive, or paste a URL. Files are transcribed automatically and ready to search when they land.
+Does Rev's AI Hallucinate?
+Rev's AI reduces hallucination risk by only pulling findings from the files you upload, rather than searching the internet or providing a best guess. But the more important part is that every finding links back to a citation with the exact timestamp and source file, so you can check it yourself in seconds.
+What's The Difference Between AI And Human Transcription?
+
+The main differences between AI and human transcription are the accuracy and turnaround times. With Rev, AI transcription is included with every subscription and returns a 96%+ accurate transcript in minutes. Human transcription is also available for challenging audio, tough accents, or when accuracy has to be 99%+ guaranteed (plus, get a discount on human services on every paid plan).
+
+Is My Evidence Secure, And Who Can Access It?
+
+Rev is SOC 2 Type II audited, GDPR compliant, and we offer CJIS- and HIPAA-compliant environments on Unlimited plans. Files are encrypted in transit and at rest, never public or findable through search engines, with permissions set file-by-file or at the workspace level. Your content is never sold to third-party LLMs. See our full security approach →
+
+How Long Does Rev Take To Transcribe Audio Or Video?
+Rev can transcribe your audio or video file in a few minutes using our AI transcription service, and under 12 hours for human transcription.
+Can I Delete My Files And Transcripts From Rev?
+Yes, you can easily delete your files and transcripts in the Rev platform at any time. Rev follows strict data retention and deletion policies, so your data is never stored beyond its intended use.
+Who Sees My Files If I Order Human Transcription?
+If you order human transcription with Rev, only vetted transcriptionists have access to your files. Our vetting process includes ID verification, signed NDAs, and continual monitoring of both performance and verification status. They see the file they're assigned, and nothing else in your account.
+What Languages Does Rev Support?
+
+Rev supports 37+ languages, including Spanglish. Coverage depends on the service:
+
+AI transcription & captions: 37+ languages
+Human transcription: English 
+Human captions: English and Spanish
+Global subtitles: 17+ languages: 
+
+Visit our support portal to view our full list for Available Languages.
+
+Own The Facts.  Pursue The Truth.
+
+Want a workflow built for your team? Talk to a specialist about custom templates, integrations, or rollout across your team
+
+Try Rev Free
+Talk to a Specialist
+PRODUCT
+Cases
+Multi-File Evidence Analysis
+Document Editor
+Image Analysis
+Transcript Editor & Clipping
+AI Templates
+Mobile App
+Pricing
+HUMAN-VERIFIED
+Human Transcription
+Human Captions
+Legal Rough Draft
+Legal Premium Transcript
+Court Reporting Self-Service
+Global Subtitles
+SmartDepo
+INDUSTRIES
+Criminal Prosecution
+Criminal Defense
+Law Enforcement
+Civil Law
+Court Reporting Agencies
+Research & Consulting
+Newsrooms & Journalists
+Education
+Video Distribution & Accessibility
+RESOURCES
+Blog
+Reports & Guides
+Learning Center
+Transcript Library
+Success Stories
+Webinars
+Reviews
+Apps & Tools
+Services By Location
+Events
+DEVELOPERS
+API ↗
+Documentation ↗
+API Status ↗
+Changelog ↗
+ABOUT
+Company
+Careers
+Press
+Partners
+Security
+Freelancers
+Support
+Visit Rev on Facebook
+Visit Rev on X
+Visit Rev on Instagram
+Visit Rev on LinkedIn
+Visit Rev on YouTube
+Download on the App Store
+Get it on Google Play
+© rev.com
+Legal
+Security
+Terms
+Privacy
+CA Privacy Policy
+Sitemap
+Log In
+Theme

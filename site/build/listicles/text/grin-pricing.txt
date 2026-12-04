@@ -1,0 +1,314 @@
+https://grin.co/pricing
+captured 2026-12-04
+
+Platform
+Gia
+Pricing
+Creators
+Marketplace
+Log in
+Start free trial
+
+PRICING
+
+Invest more in creators. Less in everything around them.
+
+Gia and the GRIN platform handle the sourcing, outreach, contracts and payouts, so more of your budget goes to the people who move your product.
+
+Free
+
+Best for: Trying GRIN
+
+$0
+/mo
+
++ 20% management fee on wallet deposits
+
+Start Free
+2 live campaigns
+10 gifts in total to try the flow
+Search 1,200* creators a month
+Unlimited Gia chat, CRM contacts and marketplace access
+
+30 days free
+
+Starter
+
+Best for: Your first real program
+
+$200
+/mo
+
++ 10% management fee on wallet deposits
+
+Start 30-day trial
+
+Then $200/mo unless you switch.
+
+Unlimited live campaigns
+100 gifts a month
+Search 12,000* creators a month
+Export creator lists and contact emails
+
+Recommended
+
+Growth
+
+Best for: Growing and multi-brand programs
+
+$500
+/mo
+
++ 7% management fee on wallet deposits
+
+Buy Growth
+
+Everything in Starter, plus:
+
+Multiple brands
+300 gifts a month
+Search 36,000* creators a month
+
+Scale
+
+Best for: Programs funding $50K+ a month
+
+$1,500
+/mo
+
++ 5% management fee on wallet deposits
+
+Buy Scale
+
+Everything in Growth, plus:
+
+1,000 gifts a month
+Search 120,000* creators a month
+The lowest self-serve management fee
+
+ENTERPRISE
+
+Built for your biggest programs.
+
+For brands sending thousands of gifts a month or funding large creator budgets. Pricing, limits and terms are set with our team.
+
+Dedicated account manager and onboarding help
+Custom limits
+Card, ACH or invoice billing
+Annual agreement
+Talk to sales
+
+700K+ creators · trusted by SKIMS, ColourPop, IPSY, and more
+
+HOW IT WORKS
+
+From one request to a running campaign.
+
+Gia does the work. You stay in control.
+
+Step
+1
+You ask
+
+Tell Gia what you want in plain language.
+
+G
+
+Gia
+
+New request
+
+You
+
+Find 30 skincare creators under 100K followers and invite them to our spring gifting program.
+
+Step
+2
+Gia plans it
+
+She finds matching creators, builds the program and drafts the outreach, then shows you the plan.
+
+G
+
+Gia
+
+Plan ready to review
+
+Persona
+Skincare, under 100K followers
+Matches
+30 creators
+Program
+Spring gifting
+Outreach
+Drafted
+Approve
+Edit
+Step
+3
+You decide, Gia runs it
+
+Choose how hands-on to be, and Gia gets to work. Track every creator in one pipeline.
+
+G
+
+Gia
+
+Spring gifting pipeline
+
+Contacted
+
+30
+
+Applied
+
+12
+
+Enrolled
+
+8
+
+G
+@glowwithnadia
+Enrolled
+D
+@dewyskin.daily
+Applied
+
+INCLUDED WITH EVERY PLAN
+
+The core of GRIN, on every plan.
+
+Higher plans raise your limits and add brands. Everything here comes with every plan, including Free.
+
+Gia, your AI agent
+
+Ask in plain language and Gia finds creators, drafts and sends outreach, builds campaigns and reports on results. She shows you the plan, and you choose how much of her work to review.
+
+Creator marketplace
+
+Creators discover your programs and apply to join, on every plan, including Free.
+
+All campaign types
+
+Gifting, paid partnerships, affiliate and UGC on every plan.
+
+Escrow wallet and payouts
+
+Fund your wallet. Creator fees are held in escrow and paid out through Stripe, and commissions are paid from the same wallet.
+
+Unlimited CRM
+
+Every creator and prospect, with no per-contact billing.
+
+Shopify in one click
+
+Or connect a custom or headless store through the API, on every plan.
+
+Content tracking
+
+Posts from your program creators are found and tracked automatically, with impressions and engagement.
+
+Compare plans
+
+Every limit and feature, side by side.
+
+Published prices, no required sales call
+Not priced per seat
+GRIN takes nothing from creator earnings
+Escrow payouts on every plan
+Creator marketplace on every plan
+Free	Starter	Growth	Scale	Enterprise
+$0	$200 / mo	$500 / mo	$1,500 / mo	Custom
+Trying GRIN	Your first real program	Growing and multi-brand programs	Programs funding $50K+ a month	Thousands of gifts a month or large creator budgets
+Start free	30-day free trial	Buy now	Buy now	Talk to sales
+Card or ACH on file	Card or ACH on file	Card or ACH on file	Card or ACH on file	Card, ACH or invoice
+20%	10%	7%	5%	Custom
+
+Unlimited	Unlimited	Unlimited	Unlimited	Unlimited
+
+1,200	12,000	36,000	120,000	Custom
+No	Yes	Yes	Yes	Yes
+Unlimited	Unlimited	Unlimited	Unlimited	Unlimited
+Yes	Yes	Yes	Yes	Yes
+
+2	Unlimited	Unlimited	Unlimited	Unlimited
+10 gifts total	100 / mo	300 / mo	1,000 / mo	Custom
+Yes	Yes	Yes	Yes	Yes
+Yes	Yes	Yes	Yes	Yes
+Yes	Yes	Yes	Yes	Yes
+No	No	Yes	Yes	Yes
+
+Tracked	Tracked	Tracked	Tracked	Tracked
+
+Self-serve	Self-serve	Self-serve	Self-serve	Included
+No plan charge	Monthly	Monthly	Monthly	Annual
+
+*Search limits are counted in result pages: 100, 1,000, 3,000 or 10,000 a month. Creator counts assume about 12 creators per page.
+
+What's next
+
+On the roadmap. Not available yet.
+
+Boost creator content as ads (Growth and up)
+Social listening
+Annual billing on self-serve plans
+Fees and limits
+
+The details, in plain terms.
+
+Trial. Starter comes with a 30-day free trial. Deposits made during the trial carry Starter's 10% management fee. When the trial ends, billing starts automatically at $200 a month unless you switch to Free or another plan first. Growth and Scale bill from the day you buy.
+Your wallet. It holds the money you set aside to pay creators. Creator fees and commissions are paid from it.
+Management fee. Added on top when you fund your wallet, at your plan's rate. On Starter, a $1,000 deposit puts $1,000 in your wallet plus a $100 fee. The fee covers work done when you fund, so it is not refunded if you later withdraw unspent funds.
+Card processing. Card deposits may carry a processing fee. ACH is the lowest-cost option.
+Going live. Paid partnership and affiliate campaigns need at least $250 in the wallet. Gifting-only campaigns need no deposit.
+Limits. Reset each month, except Free's 10 gifts, which are in total. Reaching a limit prompts an upgrade, never an overage charge.
+Creators. GRIN takes nothing from what creators earn.
+
+PRICING QUESTIONS
+
+Straight answers before you choose.
+
+Everything else buyers ask before they start.
+
+Is there a free trial?
+Can I try Growth first?
+What happens when my Starter trial ends?
+Which plan costs least for me?
+What does the management fee cover?
+When is the fee charged, and is it refunded if I withdraw?
+What counts as a gift, and what happens at a limit?
+Do creators pay anything?
+Do I need a contract or a sales call?
+Prices are monthly in USD. Management fees apply to wallet deposits and are added on top. A card or ACH account goes on file at signup.
+Try Starter free for 30 days.
+Start free trial
+or start on Free
+Start Free
+
+© Grin Technologies Inc. 2026. All rights reserved.
+
+PLATFORM
+GRIN with Gia
+GRIN Classic
+Marketplace
+Platform Status
+Start Free
+Contact sales
+Customer Support
+G2
+COMPANY
+Community
+Blog
+Careers
+GRIN Help
+FOLLOW US
+LEGAL & POLICIES
+All legal documents
+GRIN Trust Center
+Terms of Service
+Privacy Policies
+Privacy Request
+Cookie Notice
+Creator Terms of Service
+Do Not Sell My Personal Information

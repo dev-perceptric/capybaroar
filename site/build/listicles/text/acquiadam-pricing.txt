@@ -1,0 +1,206 @@
+https://www.acquia.com/products/acquia-dam/pricing-plans
+captured 2026-12-04
+
+___
+Skip to main content
+
+A machine-readable guide to this site for AI agents and language models is available at /llms.txt.
+
+Primary Menu
+Solutions 
+Products 
+Resources 
+Partners 
+Customer Success 
+Utility
+Search
+Register
+Language
+Support
+Get Started
+DAM
+Features
+Add Ons
+Integrations
+Use Cases
+Resources
+Pricing
+Try Acquia DAM Now
+DAM PRICING TO SCALE YOUR CONTENT
+NOT YOUR COSTS
+
+Annual SaaS subscriptions and upfront implementation based on your needs. Like our software and services, our pricing is designed to encourage growth and adoption – not cause headaches.
+
+Request a Demo
+	
+Workgroup
+	
+Mid-Market
+	
+Enterprise
+
+
+
+Best For
+
+	
+
+Teams moving from shared drives to an AI-powered DAM to gain control of their library, automate tagging, and integrate with a few tools.
+
+	
+
+Organization wide adoption, tailoring access to multiple departments, regions, and integrated tools.
+
+	
+
+Large-scale content operations replacing legacy DAMs with a secure, unlimited, and fully integrated smart hub.
+
+
+
+
+Users
+
+	
+
+50 users of any type*
+
+	
+
+500 users of any type*
+
+	
+
+Unlimited users of any type*
+
+
+
+
+Storage
+
+	
+
+1 TB of storage*
+
+	
+
+5 TB of storage*
+
+	
+
+10 TB of storage*
+
+
+
+
+SSO
+
+	
+
+Available Add-on
+
+	
+
+Included (SAML/SSO)
+
+	
+
+Included (SAML/SSO)
+
+
+
+
+API Access
+
+	
+500k Calls/Month
+	
+1M Calls/Month
+	
+Standard API Access
+
+
+
+* Additional users and storage can be purchased
+
+Included in Every Tier
+Native AI Capabilities
+
+Every tier includes AI Search, AI Tagging, and AI knowledge base to accelerate your work.
+
+Insights
+
+Custom reports and dashboards to track your content and DAM KPIs.
+
+Effortless Sharing
+
+Standard portals empower you to share curated assets with non-users.
+
+No "User Type" Penalties
+
+There is no distinction between End and Power users, so everyone gets the access they need.
+
+Native Drupal Connector
+
+Included at no extra cost to bridge the gap between your DAM and your CMS.
+
+Widen Heritage
+
+Benefit from 20+ years of DAM expertise and an active community of over 1.5 million users.
+
+HIPAA Ready
+
+All tiers and add-ons are HIPAA ready for healthcare security requirements. 
+
+Smart Notifications
+
+Automatically notify teams as content relevant to their role moves through the content lifecycle – from creation to expiration.
+
+Acquia DAM Add Ons
+Entries
+
+Optimize Acquia DAM to manage all product content and simplify distribution.
+
+Learn More
+Workflow
+
+Streamline collaboration, reviews, and approvals with online proofing. Workflow connects the online proofing process to your DAM system.
+
+Learn More
+Templates
+
+Create region-specific, on-brand, web-to-print collateral. Free up designer time while helping salespeople, marketers, and dealers customize content on demand.
+
+Learn More
+Portals+
+
+Upgrade standard Portals for additional capabilities optimized for sharing brand guidelines, video content, and more.
+
+Learn More
+Video Creator
+
+An easy-to-use video creator that empowers anyone to explain, train, inform, or personalize their communication.
+
+Learn More
+Syndicate
+
+AI-powered data automation and connectivity for listing your products everywhere your customers shop.
+
+Learn More
+Native Integrations
+
+Quickly connect your assets and data with creative, marketing, and AI tools.
+
+Learn More
+Frequently Asked Questions
+How does Acquia DAM pricing differ from other DAM vendors?
+
+Most DAM vendors charge per "user type," forcing you to categorize your staff into rigid, increasingly expensive buckets. This creates a "success tax" every time you grow. At Acquia, our pricing is designed for adoption. We offer flat-fee tiers with generous user counts or completely unlimited access. You won’t be penalized for adding a new department, agency partner, or acquisition—and you’ll never have to compromise your security by limiting a team's access just to stay within a seat count. You get the control you need without the "per-seat" headache.
+
+
+Does your pricing include implementation and support?
+
+What happens if we decide to cancel our DAM subscription?
+
+Is there a free trial available for Acquia DAM?
+
+Does Acquia DAM offer pricing for small businesses or startups?

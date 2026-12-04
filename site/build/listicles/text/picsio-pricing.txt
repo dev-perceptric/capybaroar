@@ -1,0 +1,647 @@
+https://pics.io/pricing
+captured 2026-12-04
+
+Log in
+Book a demo
+Try for free
+Transparent, predictable pricing
+
+NEW
+AI included in every plan — for images, video and audio. No add-on needed.
+
+Monthly
+Annually
+Save up to 15%
+Solo
+
+For individual use
+
+$100/mo
+monthly plan only
+Try for free
+
+No credit card required
+
+BYOS or 100GB+ Pics.io storage
+1+ user included
+Included AI:
+NEW
+250 assets + 20 min/mo
+
+Core features
+
+10 sharing links
+Basic integrations
+Basic analytics
+MOST POPULAR
+Micro
+
+For growing business
+
+$225/mo
+$3,000$2,700/yr
+Try for free
+
+No credit card required
+
+BYOS or 1TB+ Pics.io storage
+10+ users
+Included AI:
+NEW
+9,000 assets + 600 min/yr
+
+All in Solo, plus:
+
+Sharing portals
+Inbox for uploads
+Version control
+Custom fields
+Commenting
+Roles and permissions
+24/7 customer support
+AI toolkit (paid add-on)
+See all features
+Small
+
+For established brands
+
+$680/mo
+$9,600$8,160/yr
+Book a demo
+
+Next day booking
+
+BYOS or 3TB+ Pics.io storage
+50+ users
+Included AI:
+NEW
+18,000 assets + 1,200 min/yr
+
+All in Micro, plus:
+
+Branding
+Watermarking
+Metadata replication
+API
+See all features
+Enterprise
+
+For large-scale content production
+
+Let’s talk
+Contact sales
+
+Best price guaranteed!
+
+BYOS or 5TB+ Pics.io storage
+100+ users
+Included AI:
+NEW
+Custom allowance
+
+All in Small, plus:
+
+Okta SSO
+Metadata recovery
+Advanced analytics
+Unlimited trainings
+See all features
+Enhance your plan with the AI add-on
+AI Kit
+Transcription, Auto-tagging, Face recognition, Image captioning, Visual & Similar Images search, AI video summary, Text recognition, Chapters, Actions
+from $600/yr
+(Tiers 1-5)
+Tier progression
+Tier 1
+Tier 2
+Tier 3
+Tier 4
+Tier 5
+IMAGE INTELLIGENCE KIT
+Includes: Auto-taggingFace recognitionImage captioningVisual & Similar Images search
+AI actions limit
+Visual & Similar Images search version
+Tier cost
+36 000 assets
+Basic*
+Indexing fee included
+$600
+/yr
+180 000 assets
+Basic*
+Indexing fee included
+$1 890
+/yr
+360 000 assets
+Pro*
+Indexing fee included
+$3 240
+/yr
+900 000 assets
+Pro*
+Indexing fee included
+$6 750
+/yr
+1 800 000 assets
+Pro*
+Indexing fee included
+$10 800
+/yr
+VIDEO & AUDIO INTELLIGENCE KIT
+Includes: Auto-taggingTranscriptionAI video summaryText recognitionChaptersActions
+AI minutes limit
+Tier cost
+6 000 min
+$600
+/yr
+30 000 min
+$1 890
+/yr
+60 000 min
+$3 240
+/yr
+150 000 min
+$6 750
+/yr
+300 000 min
+$10 800
+/yr
+Basic: Finds visually similar images by matching patterns, colors, and shapes.
+Pro: Finds visually and semantically related images by using AI to understand the meaning of an image by its metadata and visuals.
+A one-time indexing fee applies to monthly plans. This fee is waived for yearly subscriptions.
+CDN
+BETA
+$1,200 /yr
+CDN for websites, custom domains. (Available from Solo plan and only with Pics.io storage)
+Compare the plans
+Storage & users
+		
+
+Free users included
+10	50	100+
+
+Extra user
+$240	$180	<$180
+
+Pics.io storage
+1 TB	3 TB	5+ TB
+
+Extra storage (per 100 GB)
+$194	$172	<$145
+
+BYOS
+		
+
+Guest users
+		
+
+Import assistance
+		
+
+Essentials
+		
+
+Thumbnails
+		
+
+Advanced search
+		
+
+Collection import
+		
+
+Mobile app
+		
+
+View modes
+		
+
+Search & organization
+		
+
+Collections
+		
+
+Tagging
+		
+
+Visual comparison
+		
+
+Version control
+		
+
+Custom fields
+		
+
+Archive
+		
+
+Metadata import
+optional
+		
+
+Metadata replication
+optional
+		
+
+Metadata recovery
+optional
+	
+optional
+	
+
+Collaboration
+		
+
+Commenting
+		
+
+Free inboxes included
+1	5	10
+
+Extra inbox
+$240	$180	<$130
+
+Sharing
+		
+
+Single asset sharing
+		
+
+Sharing portals
+		
+
+Password protection
+		
+
+Expiration dates
+		
+
+Image CDN (beta)
+optional
+	
+optional
+	
+
+Analytics & reporting
+		
+
+Audit Trail
+1 month	6 months	3 years
+
+Storage
+		
+
+Library
+		
+
+Sharing portals
+		
+
+Teammates
+		
+
+Teams
+		
+
+Asset
+		
+
+Admin & user management
+		
+
+2FA
+		
+
+Google SSO
+		
+
+Microsoft SSO
+		
+
+Okta SSO
+optional
+	
+optional
+	
+
+Custom roles
+		
+
+Watermarking
+optional
+		
+
+Branding
+optional *
+		
+
+Integrations & API
+		
+
+Slack
+		
+
+Shopify
+		
+
+Zapier
+		
+
+Webhooks
+		
+
+Zoho CRM
+		
+
+Adobe
+optional
+		
+
+Wordpress
+		
+
+Google
+		
+
+API access
+optional
+		
+
+Custom
+		
+
+AI & automation
+		
+
+Included AI (assets)
+9,000 / yr	18,000 / yr	Custom
+
+Included AI (minutes)
+600 / yr	1,200 / yr	Custom
+
+Auto-tagging
+		
+
+Face recognition
+		
+
+Transcription
+		
+
+Image captioning
+		
+
+Automatic AI on upload
+AI Kit	AI Kit	AI Kit
+
+Custom Prompts
+AI Kit	AI Kit	AI Kit
+
+Visual & Similar images search
+AI Kit	AI Kit	AI Kit
+
+AI Kit add-on
+optional
+	
+optional
+	
+optional
+
+
+MCP Server
+		
+
+Support
+		
+
+Help center
+		
+
+24/7 support
+		
+
+Success manager
+		
+
+Academy & team training
+		
+
+Product trainings
+1	3	
+
+Extra training
+$50	$50	free
+
+Dedicated engineer
+		
+
+* The pricing for this add-on applies to customers subscribed after June 25, 2024. Customers subscribed before this date will retain their previous pricing and features unless they choose to switch to the new plan.
+
+TRUSTED BY VARIOUS BUSINESSES AROUND THE WORLD
+
+Pics.io approximately saves us half an hour per image. I like the interface in Pics.io DAM. I think it's easy to navigate. I really like this product. There was nothing in place before I got here. Adopting Pics.io digital asset management has been a big step in the right direction for us. So thank you!
+
+S. Weinberger
+
+Digital Media Designer, Eagle County Government
+
+"Pics.io helps centralize our storage, making our photos and other assets easy to archive and retrieve. The integration with Google Drive ensures everything is backed up and safe. We also appreciate the tagging and custom fields, which make it easier to organize and search for assets."
+
+Oliver
+
+ADI.tv’s Head of Marketing
+
+“Before Pics.io, our team spent up to 13% of their day just finding and uploading designs—on average, 9%. Since implementing Pics.io, the marketing team specifically has seen a 73% reduction in time spent searching for and retrieving assets compared to pre-launch.”
+
+Madeline
+
+Chief Marketing Officer at Keyes Company
+
+"Pics.io helped us clean up that process. It’s now much easier to organize, share, and access content without wasting time digging through duplicates or endlessly searching for the right file."
+
+Mike
+
+Marketing Manager for the New Zealand Open
+
+"The biggest benefit is the ability to store, categorize, and quickly find what we need. With Pics.io’s tagging and search functions, we can access assets instantly and share them easily with external partners."
+
+Dom
+
+Head of Marketing at Espresso Displays
+
+“Pics.io helps us keep everything organized, so our social media manager can easily find specific images or features to highlight. Our content writers also use it for emails, blogs, and website content. It’s a valuable tool for both sales and marketing."
+
+Mike
+
+Brand Manager at MT Solar
+
+I absolutely love how adding comments to photos or videos or adding comments to videos is time-stamped. And then you can also set time codes in a comment too. That's been hugely helpful for me as a video editor.
+
+D. Roseberry
+
+Media Director, Collage Dance
+
+We were searching for a service that would help us organize, manage and utilize our photos & media assets. We were spending a lot of time, sometimes hours, looking for the necessary file! Luckily, with Pics.io searchable and shareable asset organization, we are better organized and no longer have this issue.
+
+J. Rowe
+
+Marketing Manager Simpleray
+
+I find Pics.io the easiest to use, the most intuitive, and the most robust
+
+A. Metzger
+
+Director of Communications at
+Global Forest Generation
+
+The main thing that drove us to you was that we could use our storage system based on our Google Drive system. All the other providers were charging lots of extra money for storage.
+
+R. Oseguera
+
+Senior Post Producer Analyst, Kavak
+
+So the biggest challenge that was solved was getting every contributor working in the same location, all the files living together
+
+D. Zechman
+
+Creative Director, WebMechanix
+
+I can't believe how well Pics.io DAM works. It's really amazing! Our staff put files in a shared Google Drive just for this purpose and then it shows up in Pics.io
+
+D. Goldberg
+
+Digital Director, PEN America
+
+We needed a metadata-based solution where we could just flag assets or write the description and then use the search tools to be able to discover those files more easily
+
+T. Pontin
+
+Senior Photographer, Printful
+
+Pics.io DAM is not only a time saver but convenience, and just allows us to be more productive
+
+L. Deloza
+
+Director of Communications, International Literacy Association
+
+Pics.io has been really easy to work with!
+
+C. Cronin
+
+Communications Manager, Build the Era
+
+Pics.io has dramatically sped-up the process of storing, sorting, and searching our photos. The positive impact it has had on our productivity has been immeasurable. And it uses our existing Google Drive storage, so no need to manage yet another cloud storage platform.
+
+E. Balko
+
+Content Specialist Concordia College
+
+Last year we realized that we needed a Digital Asset Manager (DAM). None of us were saving images in the same location and there was no way to search for them. That's when we found Pics.io! One year later all our images are tagged, searchable, and even have face recognition! Pics.io has saved us a lot of time and money.
+
+H. Wilson
+
+Regional Stewardship Manager Georgia-Alabama Land Trust
+
+It is very intuitive and brings a lot of necessary features for today's workflow. For me, the foundation with Google Drive integration was tipping the scale and I made the decision to get more into it. For somebody getting in touch for the first time with classical dam-services, it is a perfect starter with more than fair pricing and a 24/7 scaling option for all features.
+
+B. Frischbier
+
+Art Direction SAE Institute GmbH
+
+It’s so easy to find and reuse images with Pics.io! Everything is kept in one place and we can tag and sort our files cross-team, and then share them with our PR team. Without Pics.io it would be impossible to keep on-top of our social media marketing.
+
+A. Wilder
+
+Head of Design & Branding Inception Group
+
+What we really like about Pics.io is that it allows you to build everything off your cloud storage. It’s really great as we’re already paying for your cloud storage to store all our files in the cloud, so it seems kind of silly to pay twice, right? With Pics.io you get the same unlimited storage for the same effective price!
+
+R. Cromartie
+
+President of RocketBrand
+
+Great system! We've been using Pics.io to store and modify our pictures here at work for some months now. The assistance is really good, fast and efficient.
+
+A. Andriolo
+
+Marketing Specialist Girolibero
+
+My clients and I love working with this platform. Good handling. Easy to use.
+
+A. Boehle
+
+Photographer Alexander Boehle PhotoProduction
+
+Platform is easy to use and great for managing images.
+
+C. Meneou
+
+Marketing Director
+
+We've already started a trial to learn more about the Pics.io tool, but it feels like we've known it for years. I'm super excited to show this tool to our clients.
+
+L. Schweizer
+
+Managing Director Schweizer Communications
+
+This program is so easy to use and very intuitive and the customer service is top-notch when something isn't clear. This program has already saved my team a lot of time.
+
+A. Stutesman
+
+Marketing Supervisor Avid4 Adventure
+
+Design plays an important role in the work we do at Recruitee and Pics.io helps us efficiently centralize, manage and share our many visual assets.
+
+F. Goetzen
+
+Chief Growth Officer Recruitee
+
+Pricing FAQ
+Does unused AI roll over?
+What happens when I reach the limit?
+I’m an existing customer. Do I get Included AI?
+How does it work with AI Kit?
+How does the 7-day free trial work?
+What if we need a little more time than 7 days to test Pics.io?
+Do you offer refunds?
+Which methods of payment do you accept?
+What if I have, say, 15 people in my team? Micro plan stops at 10 teammates… Do I have to buy Small plan?
+How can I get a discount?
+Can I test Pics.io with my teammates during the trial period?
+What do credits mean in Pics.io? How can I use them?
+Can I change my billing plan?
+Who are teammates in Pics.io? Are these the people we share a website with?
+I'm from a non-profit organization. May we get a discount?
+How can I unsubscribe from Pics.io?
+Where can I learn more detailed information about different billing plans in Pics.io?
+What if our company wants a customized plan?
+Book a demo today
+
+Live product tour tailored to your specific needs
+
+Identify inefficiencies and productivity blockers
+
+Answers to all your questions from DAM expert
+
+No commitment to purchase
+
+Schedule your free live demo
+Get personalized 1:1 demo with our product expert
+Work email*
+Your name*
+Phone number
+ Middle name
+ Department
+Schedule my demo
+
+By submitting this form, I agree to Pics.io Terms of Service and Privacy Policy and will receive communications from Pics.io
+
+Start free 7-day trial
+English
+Copyright © 2009-2026 TopTechPhoto. All rights reserved.
+Terms of Service | Privacy Policy | Cookies Policy
+ 
+ 
+ 
