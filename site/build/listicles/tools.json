@@ -176,5 +176,16 @@
   {"id": "acquiadam", "name": "Acquia DAM", "domain": "acquia.com", "home": "https://www.acquia.com/products/acquia-dam", "pricing": "https://www.acquia.com/products/acquia-dam/pricing-plans"},
   {"id": "filecamp", "name": "Filecamp", "domain": "filecamp.com", "home": "https://filecamp.com", "pricing": "https://filecamp.com/pricing-plans/"},
   {"id": "dash", "name": "Dash", "domain": "dash.app", "home": "https://www.dash.app", "pricing": "https://www.dash.app/pricing"},
-  {"id": "lytho", "name": "Lytho", "domain": "lytho.com", "home": "https://www.lytho.com", "pricing": "https://www.lytho.com/pricing/"}
+  {"id": "lytho", "name": "Lytho", "domain": "lytho.com", "home": "https://www.lytho.com", "pricing": "https://www.lytho.com/pricing/"},
+  {"id": "salesnavigator", "name": "LinkedIn Sales Navigator", "domain": "linkedin.com", "home": "https://business.linkedin.com/sales-solutions/sales-navigator", "pricing": "https://business.linkedin.com/sales-solutions/compare-plans"},
+  {"id": "beehiiv", "name": "beehiiv", "domain": "beehiiv.com", "home": "https://www.beehiiv.com", "pricing": "https://www.beehiiv.com/pricing"},
+  {"id": "circle", "name": "Circle", "domain": "circle.so", "home": "https://circle.so", "pricing": "https://circle.so/pricing"},
+  {"id": "discourse", "name": "Discourse", "domain": "discourse.org", "home": "https://www.discourse.org", "pricing": "https://www.discourse.org/pricing"},
+  {"id": "skool", "name": "Skool", "domain": "skool.com", "home": "https://www.skool.com", "pricing": "https://www.skool.com/pricing"},
+  {"id": "mightynetworks", "name": "Mighty Networks", "domain": "mightynetworks.com", "home": "https://www.mightynetworks.com", "pricing": "https://www.mightynetworks.com/pricing"},
+  {"id": "bettermode", "name": "Bettermode", "domain": "bettermode.com", "home": "https://bettermode.com", "pricing": "https://bettermode.com/pricing"},
+  {"id": "khoros", "name": "Khoros", "domain": "khoros.com", "home": "https://khoros.com", "pricing": "https://khoros.com/platform/communities"},
+  {"id": "tweethunter", "name": "Tweet Hunter", "domain": "tweethunter.io", "home": "https://tweethunter.io", "pricing": "https://tweethunter.io/pricing"},
+  {"id": "circleboom", "name": "Circleboom", "domain": "circleboom.com", "home": "https://circleboom.com", "pricing": "https://circleboom.com/twitter-management-tool/pricing"},
+  {"id": "postwise", "name": "Postwise", "domain": "postwise.ai", "home": "https://postwise.ai", "pricing": "https://postwise.ai/pricing"}
 ]

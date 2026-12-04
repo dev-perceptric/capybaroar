@@ -13716,5 +13716,849 @@
   "trialShort": null,
   "vendorBestFor": "Brands running ambassador, creator and referral programs",
   "kind": "an ambassador community platform to manage ambassador, creator, referral and employee advocate programs with activities, rewards and a branded app"
+ },
+ "salesnavigator": {
+  "id": "salesnavigator",
+  "plans": [
+   {
+    "name": "Advanced",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Price not shown; shared activity alerts when a sales colleague comments on or updates a shared team list"
+   },
+   {
+    "name": "Advanced Plus",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Price not shown; add leads directly to your CRM, content-engagement alerts when a decision-maker at an account interacts with your LinkedIn content, Sales Navigator for Microsoft Teams"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": "Free trial offered; length not shown",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI-powered account and lead insights (Account IQ & Lead IQ)",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "B2B sellers who want to find the right buyers on LinkedIn and act on buying signals",
+  "pros": [
+   "Search 1+ billion members with 50+ filters like function, seniority level and years at company",
+   "Real-time lead and account alerts, plus Buyer Intent signals when buyers show interest in your company",
+   "CRM sync with Salesforce, HubSpot, Microsoft Dynamics, Oracle and more"
+  ],
+  "cons": [
+   "No prices on its plans page; you start a free trial or request a demo",
+   "Adding leads straight to your CRM and content-engagement alerts are only on Advanced Plus"
+  ],
+  "quotes": {
+   "kind": "Find the right buyers, build stronger relationships, and grow your pipeline with an AI-powered sales tool built on LinkedIn’s B2B network.",
+   "b2b": "Powerful features designed for B2B sellers",
+   "search": "Search with 50+ filters like function, seniority level, years at company, experience, and more",
+   "members": "Rapidly sift through 1+ billion members to uncover the best leads",
+   "alerts": "Streamline outreach by saving custom filters, receiving real-time lead alerts, and acting on fresh prospects",
+   "leadAlerts": "Lead & account alerts: get notified when the leads you've saved have important updates, like a job or role change",
+   "contentAlerts": "Content-engagement alerts, like when a decision-maker at an account interact with your LinkedIn content¹ or ads²",
+   "teamAlerts": "Shared activity alerts show when your sales colleague comments or updates a shared a team list²",
+   "planNotes": "¹ Available only on Advanced Plus plan. ² Available only on Advanced and Advanced Plus plans.",
+   "crmAdd": "Add leads directly to your CRM | Add leads instantly, saving time and cutting down manual entry | Available only on Advanced Plus plan.",
+   "crm": "Keep your CRM current with real-time updates and sync across Salesforce, HubSpot, and more",
+   "crmList": "Integrates with Salesforce, HubSpot, Microsoft Dynamics, Oracle, and more",
+   "leadCreation": "Add leads and accounts to your CRM directly from Sales Navigator, no manual entry required",
+   "intent": "Buyer Intent | Act on warm signals at the right time by seeing when buyers show interest in your company",
+   "ai": "Cut research time and elevate buyer conversations with instant, AI-powered account and lead insights",
+   "teams": "Team seat management & centralized billing",
+   "plans": "Individual sellers | Sales teams | Sales teams using integrated CRM",
+   "msTeams": "Act on buying signals while they matter with Sales Navigator for Microsoft Teams | Available only with the Sales Navigator Advanced Plus plan.",
+   "trial": "Start your free trial",
+   "noPrices": "Find the best plan for your needs by comparing features and cost.",
+   "forrester": "A Forrester study found Sales Navigator paid for itself in less than 6 months.",
+   "bestFor": "Sales Navigator adapts to your industry, geography, role, and how you use it, helping you find the right buyers, engage with relevance, and act at the right moment.",
+   "vendorBestFor": "Best for | Individual sellers | Sales teams | Sales teams using integrated CRM"
+  },
+  "name": "LinkedIn Sales Navigator",
+  "home": "https://business.linkedin.com/sales-solutions/sales-navigator",
+  "pricing": "https://business.linkedin.com/sales-solutions/compare-plans",
+  "domain": "linkedin.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; plans for individual sellers, sales teams and teams using an integrated CRM, with a free trial",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "Individual sellers, sales teams and sales teams using an integrated CRM",
+  "kind": "an AI-powered sales tool built on LinkedIn's B2B network that helps sellers find the right buyers, act on real-time signals and keep their CRM up to date"
+ },
+ "beehiiv": {
+  "id": "beehiiv",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0/month",
+    "billing": "monthly",
+    "limits": "Free forever; up to 2,500 subscribers, 1 team seat, 1 publication, unlimited email sends, landing pages, recommendation network, API and integrations"
+   },
+   {
+    "name": "Lite",
+    "price": "$49/month",
+    "billing": "yearly",
+    "limits": "Shown for 1,000 subscribers with yearly billing; up to 100,000 subscribers, 2 team seats, 3 guest authors, 3 publications; paid subscriptions, automations, beehiiv MCP, audience polls, A/B testing"
+   },
+   {
+    "name": "Pro",
+    "price": "$95/month",
+    "billing": "yearly",
+    "limits": "Shown for 1,000 subscribers with yearly billing; up to 250,000 subscribers, 10 team seats, unlimited guest authors, 10 publications; remove beehiiv branding, advanced analytics, AI credits, webhooks, dynamic content"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom; contact sales; SSO / SAML, dedicated IPs, unlimited team seats"
+   }
+  ],
+  "priceFrom": "$49/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free forever, up to 2,500 subscribers and 1 team seat",
+  "trial": "Lite and Pro can be tried for free with no credit card; length not shown",
+  "networks": [],
+  "ai": "AI in the editor that's actually helpful; AI credits on Pro; AI-powered websites and landing pages from a prompt",
+  "mcp": "beehiiv MCP on Lite and up",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Campaign analytics and subscriber metrics on every plan; advanced analytics on Pro",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "newsletters and brands that want to publish, grow and earn from email",
+  "pros": [
+   "Free plan for up to 2,500 subscribers with unlimited email sends",
+   "Referrals, recommendations, SEO, automations and analytics built in",
+   "Website, podcast and community on every plan, with beehiiv MCP from Lite"
+  ],
+  "cons": [
+   "Lite is $49 a month billed yearly at 1,000 subscribers, and the price grows with your list",
+   "It is a newsletter platform; it does not schedule posts to social networks"
+  ],
+  "quotes": {
+   "kind": "The all-in-one platform helping the world's best newsletters publish, grow and earn.",
+   "allPlans": "All plans include | Newsletter | Website | Podcast | Community | Digital Products",
+   "free": "$0 | Free forever | Unlimited email sends | Recommendation network | API and integrations",
+   "freeLimits": "Subscribers, Free,\nUp to 2,500",
+   "lite": "$49 | Yearly billing | Paid subscriptions | Automations | beehiiv MCP | Audience Polls | A/B Testing",
+   "pro": "$95 | Remove beehiiv branding | Advanced analytics | AI Credits | Webhooks | Dynamic Content",
+   "enterprise": "Custom | Contact sales | SSO / SAML | Dedicated IPs",
+   "slider": "Pricing for | 1,000 | subscribers | Yearly (and save) | Monthly",
+   "seats": "Team seats, Free,\n1 | Team seats, Lite,\n2 | Team seats, Pro,\n10",
+   "guests": "Guest authors, Lite,\n3 | Guest authors, Pro,\nUnlimited",
+   "subscribers": "Subscribers, Lite,\nUp to 100,000 | Subscribers, Pro,\nUp to 250,000",
+   "trial": "Try for free | No credit card required",
+   "grow": "Referrals, recommendations, SEO, automations, and analytics built right in.",
+   "create": "Write and design newsletters that match your brand with a fast editor, beautiful templates, and AI that's actually helpful.",
+   "automate": "Create journeys, segment subscribers, and personalize your content, all without writing a single line of code.",
+   "analytics": "Campaign analytics, Free, Yes | Subscriber metrics, Free, Yes",
+   "websites": "Create landing pages, sales pages, websites, and more with a simple prompt.",
+   "podcast": "Publish once and automatically send episodes to Spotify, Apple Podcasts, Overcast, and more.",
+   "users": "4.9/5 from 28,479 customers",
+   "bestFor": "For creators and brands scaling content-led business.",
+   "vendorBestFor": "TRUSTED BY THE WORLD'S TOP PUBLISHERS, CREATORS, AND BRANDS"
+  },
+  "name": "beehiiv",
+  "home": "https://www.beehiiv.com",
+  "pricing": "https://www.beehiiv.com/pricing",
+  "domain": "beehiiv.com",
+  "captured": "December 2026",
+  "priceShort": "$49/mo",
+  "priceLine": "Free up to 2,500 subscribers; Lite $49 and Pro $95 a month billed yearly at 1,000 subscribers; Enterprise custom",
+  "freeShort": "Up to 2,500 subscribers",
+  "freeLine": "Free forever for up to 2,500 subscribers, with 1 team seat",
+  "trialShort": "Free to try",
+  "vendorBestFor": "Creators, publishers, media companies and marketing teams",
+  "kind": "an all-in-one newsletter platform to publish, grow and earn from a newsletter, with a website, podcast and community built in"
+ },
+ "circle": {
+  "id": "circle",
+  "plans": [
+   {
+    "name": "Professional",
+    "price": "$89/mo",
+    "billing": "yearly",
+    "limits": "Unlimited members, community, courses, live events, website, member directory, reporting & analytics, payments, gamification, custom domain, iOS, Android & desktop apps; 2,500 AI credits a month"
+   },
+   {
+    "name": "Business",
+    "price": "$199/mo",
+    "billing": "yearly",
+    "limits": "Everything in Professional plus bots, workflows, custom profile fields, Circle APIs & MCP, webhooks, branded email notifications, remove Circle branding; 2,500 AI credits a month"
+   },
+   {
+    "name": "Scale",
+    "price": "$419/mo",
+    "billing": "yearly",
+    "limits": "Everything in Business plus avatars, AI inbox, AI workflows, unlimited workflows, custom SSO, higher limits; 5,000 AI credits a month"
+   },
+   {
+    "name": "Circle Plus",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing: custom branded mobile apps, branded push notifications, unlimited admins, moderators & spaces"
+   }
+  ],
+  "priceFrom": "$89/mo",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card required",
+  "networks": [],
+  "ai": "Circle AI on every plan (2,500 AI credits a month on Professional); bots on Business; AI inbox and AI workflows on Scale",
+  "mcp": "Circle APIs & MCP on Business",
+  "approvals": null,
+  "inbox": "AI inbox on Scale",
+  "analytics": "Reporting & analytics on Professional",
+  "reports": null,
+  "mobileApp": "iOS, Android & desktop apps on Professional; custom branded mobile apps on Circle Plus",
+  "bestFor": "creators and brands that want one branded home for a community, courses and events",
+  "pros": [
+   "Community, courses, live events and a member directory on Professional",
+   "Unlimited members on every plan",
+   "iOS, Android and desktop apps, with branded apps on Circle Plus"
+  ],
+  "cons": [
+   "From $89 a month billed yearly, with bots and workflows on Business at $199",
+   "Built for paid memberships and courses more than for social channels"
+  ],
+  "quotes": {
+   "kind": "The #1 AI platform for community, learning, and coaching businesses.",
+   "community": "Give your members a home they’ll never want to leave.",
+   "events": "Host live events with 50 on-screen speakers, or thousands of viewers.",
+   "apps": "Launch your own custom mobile branded apps to 7x your mobile engagement.",
+   "plans": "Professional | Business | Scale | Circle Plus",
+   "priceFrom": "$89 | /mo*",
+   "business": "$199 | Run your business on autopilot with bots, workflows, MCP, and APIs",
+   "scale": "$419 | Scale your business with avatars, advanced automation, and higher limits",
+   "yearly": "*Prices displayed in USD, based on annual billing and do not include applicable taxes.",
+   "trial": "Start your free 14-day trial today. No credit card required.",
+   "professional": "Unlimited members | Community | Courses | Live events | Website | Member directory | Rich member profiles | Reporting & analytics | Payments | Gamification",
+   "mobile": "iOS, Android & desktop apps",
+   "mcp": "Circle APIs & MCP",
+   "aiCredits": "2,500 AI credits/mo",
+   "aiInbox": "AI inbox | AI workflows",
+   "plus": "Custom branded mobile apps | Branded push notifications | Unlimited admins, moderators & spaces",
+   "footer": "Discussions | Courses | Events | Chat | Customization | Gamification",
+   "users": "20,000+ businesses run on Circle",
+   "sale": "Cyber Monday is here: up to 30% off Circle, our only sale this year"
+  },
+  "name": "Circle",
+  "home": "https://circle.so",
+  "pricing": "https://circle.so/pricing",
+  "domain": "circle.so",
+  "captured": "December 2026",
+  "priceShort": "$89/mo",
+  "priceLine": "Professional $89, Business $199 and Scale $419 a month, billed yearly; Circle Plus custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Community, learning and coaching businesses",
+  "kind": "an AI platform for community, learning and coaching businesses, with discussions, courses, events and branded apps"
+ },
+ "discourse": {
+  "id": "discourse",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Unlimited members, 2 staff seats, 10 categories, 500k monthly page views, 5GB storage"
+   },
+   {
+    "name": "Pro",
+    "price": "$100/month",
+    "billing": "monthly",
+    "limits": "Unlimited members & chat, unlimited public & private categories, custom groups, custom domain, API and webhook access, 15+ plugins, 5 staff seats"
+   },
+   {
+    "name": "Business",
+    "price": "$500/month",
+    "billing": "monthly",
+    "limits": "Everything on Pro plus advanced reporting & analytics, workflows, events, gamification, SSO, 20+ additional plugins, 15 staff seats, priority support"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing: expert design & development, 99.9% uptime guarantee, 50+ additional plugins, unlimited staff seats"
+   }
+  ],
+  "priceFrom": "$100/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free plan with unlimited members, 2 staff seats and 10 categories",
+  "trial": "Paid plans free for 14 days, no credit card required up front",
+  "networks": [],
+  "ai": "AI-assisted community management features and AI spam detection; AI daily credits on every plan",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Admin dashboard to monitor community health; advanced reporting & analytics on Business",
+  "reports": "Advanced reporting & analytics on Business",
+  "mobileApp": "Mobile app listed in the plan comparison",
+  "bestFor": "brands that want an open source forum for support, product feedback and member discussion",
+  "pros": [
+   "Topics, built-in real-time chat and private messages in one forum",
+   "Built-in moderation tools and AI-assisted community management",
+   "Open source, with self-hosting or managed hosting and full data export"
+  ],
+  "cons": [
+   "Hosted plans jump from $100 to $500 a month",
+   "The free plan is limited to 2 staff seats and 10 categories"
+  ],
+  "quotes": {
+   "kind": "Discourse is the customizable, scalable community platform powering more than 22,000 communities that create knowledge through conversation.",
+   "connect": "Connect with your community using open discussions, chat, private messages, or straight from email—all in Discourse.",
+   "chat": "Get the conversation started with topics | Built-in real-time chat | Private messaging and DMs",
+   "moderation": "Protect your community with built-in moderation tools | AI-assisted community management features | Monitor community health with our admin dashboard",
+   "support": "Reduce support costs for your organization by enabling your users to support each other and easily find answers to previously asked questions.",
+   "upvote": "Community can upvote helpful posts/answers",
+   "openSource": "The entire Discourse codebase is freely available on GitHub.",
+   "data": "Export everything, anytime. Self-host or use our managed hosting.",
+   "plans": "Pro | Business | Enterprise | Free plan",
+   "priceFrom": "$100 | /month",
+   "business": "$500 | Advanced reporting & analytics | Workflows | Events | Gamification",
+   "pro": "Unlimited members & chat | Unlimited public & private categories | Custom groups | Custom domain | API and Webhook access | 15+ plugins | 5 staff seats",
+   "trial": "Start with the free plan or try any paid plan free for 14 days.",
+   "noCard": "No credit card required up front.",
+   "staff": "Staff seats | 2\t5\t15\tUnlimited",
+   "categories": "Number of categories\t10\tUnlimited\tUnlimited\tUnlimited",
+   "aiSpam": "AI spam detection",
+   "mobile": "Mobile app",
+   "usd": "All prices in USD."
+  },
+  "name": "Discourse",
+  "home": "https://www.discourse.org",
+  "pricing": "https://www.discourse.org/pricing",
+  "domain": "discourse.org",
+  "captured": "December 2026",
+  "priceShort": "$100/mo",
+  "priceLine": "Free plan; Pro $100 and Business $500 a month; Enterprise custom",
+  "freeShort": "2 staff seats",
+  "freeLine": "Unlimited members, 2 staff seats, 10 categories and 500k monthly page views",
+  "trialShort": "14 days",
+  "vendorBestFor": "Support hubs, team workspaces, product feedback and developer communities",
+  "kind": "an open source community platform for discussion forums, with chat, private messages and built-in moderation"
+ },
+ "skool": {
+  "id": "skool",
+  "plans": [
+   {
+    "name": "Hobby",
+    "price": "$9/month",
+    "billing": "monthly",
+    "limits": "Unlimited members, courses, videos and live calls; 10% transaction fee"
+   },
+   {
+    "name": "Pro",
+    "price": "$99/month",
+    "billing": "monthly",
+    "limits": "Unlimited members, courses, videos and live calls; 2.9% transaction fee; custom URL and affiliates"
+   }
+  ],
+  "priceFrom": "$9/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "Try for free (length not shown)",
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": "Run your business from almost anywhere, including your mobile device",
+  "bestFor": "creators and experts who want a simple paid community with courses and live calls",
+  "pros": [
+   "Community, courses and events in one simple platform",
+   "Unlimited members, courses, videos and live calls on both plans",
+   "A public directory where people discover communities"
+  ],
+  "cons": [
+   "Hobby takes a 10% transaction fee on sales",
+   "Custom URL and affiliates need Pro at $99 a month"
+  ],
+  "quotes": {
+   "kind": "Skool is a community platform. You can discover communities or create your own.",
+   "build": "Build your own community, courses, and events",
+   "charge": "Charge subscription memberships or 1-time course purchases",
+   "simple": "Skool is simple, you can set it up in less than 30-minutes, and because it's an all-in-one platform, you don't need to integrate any tools for it to work.",
+   "mobile": "This gives you the flexibility to access and run your business from almost anywhere, including your mobile device.",
+   "discover": "Discover communities | or create your own",
+   "plans": "Hobby | $9/month | Pro | $99/month",
+   "unlimited": "Unlimited members | Unlimited courses | Unlimited videos | Unlimited live calls",
+   "fees": "10% transaction fee | 2.9% transaction fee",
+   "extras": "Custom URL | Affiliates",
+   "yearly": "2 months free! | Monthly | Yearly",
+   "trial": "TRY FOR FREE"
+  },
+  "name": "Skool",
+  "home": "https://www.skool.com",
+  "pricing": "https://www.skool.com/pricing",
+  "domain": "skool.com",
+  "captured": "December 2026",
+  "priceShort": "$9/mo",
+  "priceLine": "Hobby $9 a month with a 10% transaction fee; Pro $99 a month with a 2.9% fee",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "Free trial",
+  "vendorBestFor": "Creators, artists, hobbyists and experts",
+  "kind": "a community platform where you discover communities or create your own, with courses, events and paid memberships"
+ },
+ "mightynetworks": {
+  "id": "mightynetworks",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$79/month",
+    "billing": "yearly",
+    "limits": "$95/mo billed monthly; chat, activity feed, courses, events, livestreaming, member profiles, groups (spaces), messaging, gamification, analytics, web, iOS and Android apps; 2% revenue share on sales"
+   },
+   {
+    "name": "Momentum",
+    "price": "$209/month",
+    "billing": "yearly",
+    "limits": "$251/mo billed monthly; automated community management workflows (welcome members, onboarding, badges, polls), Claude and ChatGPT via MCP, APIs and webhooks; 1% revenue share"
+   },
+   {
+    "name": "Path to Pro",
+    "price": "$419/month",
+    "billing": "yearly",
+    "limits": "$503/mo billed monthly; success coaching, live onboarding, priority support; 1% revenue share"
+   },
+   {
+    "name": "Mighty Pro",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom pricing: your own branded iOS and Android apps, strategy services, custom development; 0.5% revenue share"
+   }
+  ],
+  "priceFrom": "$79/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card required",
+  "networks": [],
+  "ai": "Mighty Cohost, an AI agent that sets up and runs your community, on every plan",
+  "mcp": "Connect Claude and ChatGPT (via MCP) on Momentum",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Analytics on every plan",
+  "reports": null,
+  "mobileApp": "Mighty web, iOS, and Android apps on every plan; branded apps on Mighty Pro",
+  "bestFor": "hosts who want a paid community with courses, events and an AI agent that handles the admin",
+  "pros": [
+   "Chat, activity feed, courses, events and livestreaming on Starter",
+   "Mighty Cohost AI agent on every plan",
+   "Web, iOS and Android apps, with free migration on every plan"
+  ],
+  "cons": [
+   "Takes a revenue share of 0.5% to 2% on sales",
+   "Automated community workflows and MCP start on Momentum at $209 a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "On Mighty, communities help people succeed with courses, events, connection, and accountability.",
+   "cohost": "Let Mighty Cohost, our AI agent, set up and run your community. Cohost creates content, schedules events, and handles everyday tasks so you can focus on your members.",
+   "every": "Every Mighty plan comes with your own community, courses, and events, delivered on the web and native mobile apps.",
+   "starter": "Chat | Activity Feed | Courses | Events | Livestreaming | Member Profiles | Groups (Spaces) | Messaging | Gamification",
+   "apps": "Mighty web, iOS, and Android apps",
+   "automate": "Automate Community Management Without Limits | Welcome members | Set up onboarding | Give badges",
+   "mcp": "Connect Claude and ChatGPT (via MCP)",
+   "plans": "Starter Plan | Momentum Plan | Path to Pro Plan | Mighty Pro Plan",
+   "monthly": "$95 | /mo billed monthly | $251 | $503",
+   "yearly": "Prices shown are billed annually, and annual plans get 2 months free. | Starter: $79 a month | Momentum: $209 a month | Path to Pro: $419 a month",
+   "fees": "2% on Starter, 1% on Momentum and Path to Pro, and 0.5% on Mighty Pro.",
+   "trial": "Try Mighty free for 14 days, no credit card required.",
+   "migration": "Free Migration on Every Plan",
+   "spaces": "spaces on every plan",
+   "analytics": "Analytics"
+  },
+  "name": "Mighty Networks",
+  "home": "https://www.mightynetworks.com",
+  "pricing": "https://www.mightynetworks.com/pricing",
+  "domain": "mightynetworks.com",
+  "captured": "December 2026",
+  "priceShort": "$79/mo",
+  "priceLine": "Starter $79, Momentum $209 and Path to Pro $419 a month billed yearly ($95, $251 and $503 billed monthly); Mighty Pro custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Creators and brands building communities and courses",
+  "kind": "a community platform for paid communities, courses and events, with web and mobile apps and an AI agent called Mighty Cohost"
+ },
+ "bettermode": {
+  "id": "bettermode",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$149/month",
+    "billing": "yearly",
+    "limits": "$1,788/year billed yearly; Q&A, discussion, events, polls, custom domain, private messaging and chat, social login, basic analytics, up to 10,000 members, up to 5 collaborators"
+   },
+   {
+    "name": "Growth",
+    "price": "$1,500/month",
+    "billing": "yearly",
+    "limits": "$18,000/year billed yearly; courses, Ask AI and federated search, member segments, API, webhooks and sandbox, up to 25,000 members, up to 10 collaborators"
+   },
+   {
+    "name": "Premium",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact for pricing: Advanced Design Studio, custom CMS, SAML single sign-on, 99.9% uptime SLA, 100,000+ members"
+   }
+  ],
+  "priceFrom": "$149/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day trial, no credit card required",
+  "networks": [],
+  "ai": "Toggy AI agents (Build, Grow, Moderate); Toggy Core $750/month add-on with 2,000 credits; Ask AI on Growth",
+  "mcp": "Bettermode MCP on every plan: connect Claude, ChatGPT or any AI tool that speaks MCP",
+  "approvals": "Toggy Grow drafts welcomes and introductions that your team approves before they send",
+  "inbox": null,
+  "analytics": "Basic analytics on Starter",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "B2B brands that want a customer community for Q&A, discussions and events",
+  "pros": [
+   "Q&A, discussion, events and polls on Starter",
+   "Bettermode MCP on every plan for Claude and ChatGPT",
+   "Toggy Moderate reviews every post, holds spam and flags edge cases"
+  ],
+  "cons": [
+   "Starter is $149 a month billed yearly, and Growth jumps to $1,500",
+   "Toggy AI agents are a $750 a month add-on"
+  ],
+  "quotes": {
+   "kind": "Bettermode is the community platform organizations rely on to connect buyers and customers, build trust and drive measurable impact on revenue.",
+   "tagline": "THE COMMUNITY PLATFORM FOR PEOPLE AND AI AGENTS",
+   "answers": "Answers in your community become public pages that search engines index and AI assistants cite.",
+   "mcp": "Connect Claude, ChatGPT or any AI tool that speaks MCP, then ask in plain language. | On every plan",
+   "moderate": "Toggy Moderate reviews every post as it lands, holds the spam and flags the edge cases.",
+   "grow": "Toggy Grow drafts welcomes and introductions, and someone on your team approves each one before it sends.",
+   "starter": "Launch a branded community you own, instead of another Slack or Discord group.",
+   "starterApps": "Core apps: Q&A, Discussion, Events, Polls | Private messaging and chat | Basic analytics | Up to 10,000 members | Up to 5 collaborators",
+   "plans": "STARTER | GROWTH | PREMIUM",
+   "priceFrom": "$149 | /month | $1,788/YEAR, BILLED YEARLY",
+   "growth": "$1,500 | $18,000/YEAR, BILLED YEARLY | Ask AI and federated search | Up to 25,000 members",
+   "yearly": "Monthly | Yearly | SAVE UP TO 25%",
+   "trial": "Start 14-day trial | No credit card required",
+   "toggy": "TOGGY CORE | $750 | 2,000 CREDITS A MONTH",
+   "integrations": "Slack | Discord | Mailchimp | Zapier",
+   "users": "Teams at Lenovo, Mercedes-Benz, Webflow, Bosch, Ancestry, SafetyCulture, Logitech, HiBob, ViewSonic, BILL, Aspect, FlutterFlow, Redzone, Yoto and Xano run their communities on Bettermode."
+  },
+  "name": "Bettermode",
+  "home": "https://bettermode.com",
+  "pricing": "https://bettermode.com/pricing",
+  "domain": "bettermode.com",
+  "captured": "December 2026",
+  "priceShort": "$149/mo",
+  "priceLine": "Starter $149 and Growth $1,500 a month, billed yearly; Premium by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Organizations that connect buyers and customers",
+  "kind": "a community platform for brands that connects buyers and customers, with Q&A, discussions, events and AI agents"
+ },
+ "khoros": {
+  "id": "khoros",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Aurora AI for customer communities (Answer Assist, AI Moderation) and Iris AI for social and messaging",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Iris AI routing and AI-suggested responses for social and messaging",
+  "analytics": "Analytics on trends, sentiment and gaps; Metrics Explorer",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "large brands that run a branded customer community next to social care",
+  "pros": [
+   "Branded customer community where members get answers from peers",
+   "AI Moderation with reasons attached and Answer Assist with cited sources",
+   "Iris AI covers social publishing, listening and replies from the same vendor"
+  ],
+  "cons": [
+   "No prices on its pages; you request a demo",
+   "Built for enterprise teams, which can be a lot for a small community"
+  ],
+  "quotes": {
+   "kind": "Khoros builds AI-native customer engagement software: Aurora AI for customer communities, Iris® AI for social and messaging.",
+   "community": "Aurora AI runs your branded customer community, where members get answers from peers and from your community’s own past solutions.",
+   "communityFeatures": "Answer Assist with cited sources | AI Moderation with reasons attached | Analytics on trends, sentiment and gaps",
+   "social": "Iris AI runs your brand’s social channels, from what you publish to how you listen and respond.",
+   "socialFeatures": "AI content creation and publishing | Listening in 187 languages | Routing and AI-suggested responses",
+   "gamification": "Gamification, reputation and recognition that turn passive members into contributors",
+   "badges": "Badges, reputation and leaderboards",
+   "participate": "Polls | Contests | Recognition | Events | Events Calendar",
+   "control": "AI Moderation | Orchestrator | Branded Emails | Metrics Explorer",
+   "enterprise": "300+ | enterprise communities run on Khoros",
+   "since": "4,000+ | communities powered since 2001",
+   "noPrices": "Request a demo | Book a demo"
+  },
+  "name": "Khoros",
+  "home": "https://khoros.com",
+  "pricing": "https://khoros.com/platform/communities",
+  "domain": "khoros.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Support, community, marketing and care teams",
+  "kind": "an AI-native customer engagement platform with Aurora AI for branded customer communities and Iris AI for social and messaging"
+ },
+ "tweethunter": {
+  "id": "tweethunter",
+  "plans": [
+   {
+    "name": "Discover",
+    "price": "$29/month",
+    "billing": "monthly",
+    "limits": "1 X account; 12M+ viral tweets library, custom tweet inspirations, tweet and thread scheduling, evergreen tweets, 3,000 auto-DMs a month, auto-plug and auto-retweet, complete X analytics"
+   },
+   {
+    "name": "Grow",
+    "price": "$49/month",
+    "billing": "monthly",
+    "limits": "5 X accounts; everything in Discover, 7,500 auto-DMs a month, AI writer (daily AI-written tweets, rewrites, thread ideas and hooks) and X CRM (lists of accounts, engage with tweets from lists)"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$200/month",
+    "billing": "monthly",
+    "limits": "Unlimited X accounts; everything in Grow, 15,000 auto-DMs a month, ghostwriting mode, priority support, custom trained AI, smart AI reply generation, unlimited AI use"
+   }
+  ],
+  "priceFrom": "$29/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "7-day free trial on every plan, plus a 30-day refund policy",
+  "networks": [
+   "x"
+  ],
+  "ai": "AI writer on Grow: daily AI-written tweets, rewrites, finishing a tweet, thread ideas and hooks; custom trained AI and smart AI replies on Enterprise",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Complete X analytics: key metrics, top tweets, daily follower growth and detailed tweet analytics with impressions, clicks, engagement and profile visits",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "creators and brands that want to grow and sell on X",
+  "pros": [
+   "Evergreen tweets, auto-plug and auto-retweet on every plan",
+   "Searchable library of viral tweets for post ideas",
+   "X CRM on Grow to build lists of accounts and engage with their tweets"
+  ],
+  "cons": [
+   "Works with X only",
+   "AI writing starts on Grow at $49 a month"
+  ],
+  "quotes": {
+   "kind": "Tweet Hunter is an all-in-one X (formerly Twitter) growth tool, designed to help you grow and monetize your X audience.",
+   "discover": "Discover | Start building your audience | 29\n/mo | 1 𝕏 account   included in plan",
+   "discoverIncludes": "Over 12M viral tweets library | Custom tweet inspirations | Engage with other people 5x faster | Tweet and thread scheduling | Evergreen tweets | 3000 Auto-DMs/month | Auto-plug & Auto-retweet | Complete X Analytics",
+   "grow": "Grow & monetize at max speed with the AI writer and CRM. | 49\n/mo | 5 𝕏 accounts   included in plan | 7,500 Auto-DMs/month",
+   "aiWriter": "AI WRITER | Daily AI-written tweets | Re-write tweets | Finish writing a tweet | Thread ideas & hooks",
+   "crm": "X CRM | Create lists of accounts | Import from previous tweet & DM interactions | Engage with tweets from specific lists",
+   "enterprise": "For X professionals, serious about growing their business. | 200\n/mo | Unlimited 𝕏 accounts | 15,000 Auto-DMs/month | Ghostwriting mode",
+   "enterpriseAi": "Custom trained AI | Smart AI reply generation | Unlimited AI use",
+   "monthly": "Monthly\nYearly",
+   "trial": "Start 7-day free trial",
+   "refund": "All our plans include a free 7-day trial as well as a 30-day refund policy, no questions asked.",
+   "library": "Just type in a keyword or @handle and find high-performing tweets that generate engagement and followers.",
+   "scheduling": "Set your tweets and threads to be posted when you want them to. Schedule your content weeks in advance. And enjoy our easy \"add to queue\" system.",
+   "autoDm": "Send DMs to people when they interact with your tweets.",
+   "automations": "Auto Plug 👉 reply to your best performing tweets with a link to your product/service | Evergreen Tweets 👉 randomly RT your best tweets when you’re sleeping | Auto Retweet 👉 schedule retweets of your own tweets",
+   "bestTime": "Find out your best time to tweet",
+   "analytics": "Daily follower growth | Detailed tweet analytics | Impressions, clicks, engagement, profile visits. It's all there.",
+   "topTweets": "Identify top tweets that generated the most followers, engagement and reach",
+   "lists": "Build targeted lists of X users based on keywords, engagement, or profile criteria",
+   "accounts": "Add as many X accounts as you want at no extra cost",
+   "bestFor": "Tweet Hunter is for every person and brand looking to build a X following and generate more sales, subscribers, clients (or any business goal) through X (formerly Twitter).",
+   "users": "Trusted by 5644+ 𝕏 creators"
+  },
+  "name": "Tweet Hunter",
+  "home": "https://tweethunter.io",
+  "pricing": "https://tweethunter.io/pricing",
+  "domain": "tweethunter.io",
+  "captured": "December 2026",
+  "priceShort": "$29/mo",
+  "priceLine": "Discover $29, Grow $49 and Enterprise $200 a month, billed monthly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Every person and brand looking to build an X following and generate more sales, subscribers and clients",
+  "kind": "an all-in-one X (formerly Twitter) growth tool designed to help you grow and monetize your X audience"
+ },
+ "circleboom": {
+  "id": "circleboom",
+  "plans": [
+   {
+    "name": "Limited Plan",
+    "price": "$12.99/month",
+    "billing": "yearly",
+    "limits": "Paid annually, shown next to a struck-through $16.24; tweet, like, bookmark and DM delete services, X Post Planner and AI Writer (content inspiration, peak activity hours, auto RT, reshare and queue scheduling, bulk scheduling, cross-posting)"
+   },
+   {
+    "name": "Pro",
+    "price": "$23.99/month",
+    "billing": "yearly",
+    "limits": "Paid annually for accounts up to 25,000 followers, shown next to a struck-through $31.99; follower and following insights, account growth and follower tracking, X account search, find influencers, auto-follow from matching tweets, AI Writer, post and video engagement analytics, competitor analysis"
+   }
+  ],
+  "priceFrom": "$12.99/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "x",
+   "instagram",
+   "bluesky",
+   "threads",
+   "linkedin",
+   "facebook"
+  ],
+  "ai": "AI Writer with content inspiration and fast content creation for X posts",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Follower and following insights, account growth and follower tracking, when your followers are online, demographics, and post and video engagement analytics",
+  "reports": "X account analysis report and X competitor analysis and benchmark report on Pro",
+  "mobileApp": null,
+  "bestFor": "X users who want to find accounts, track followers and clean up their profile",
+  "pros": [
+   "Deep X account search to find influencers and engaging accounts",
+   "Follower tracking, unfollower alerts and fake or bot follower detection",
+   "Auto RT, reshare and queue scheduling with an AI Writer"
+  ],
+  "cons": [
+   "Pro price depends on your follower count",
+   "Who followed and unfollowed you is tracked only up to 25,000 followers"
+  ],
+  "quotes": {
+   "kind": "Circleboom enables users, brands, and SMBs to grow and strengthen their Twitter accounts.",
+   "growth": "Achieve growth, reach, and control. Far beyond what X alone can offer for creators and brands.",
+   "official": "Circleboom : An Official\nEnterprise Developer",
+   "annual": "Use Circleboom Twitter up to 6 months free with the Annual Plan",
+   "limited": "Limited Plan | $16.24 | 12.99/month | Paid Annualy",
+   "limitedScope": "For only Tweet/Like/Bookmark/DM Delete Services + X Post Planner + AI Writer",
+   "pro": "Pro\n$31.99\n$\n23.99/month | Up to 25,000 Followers",
+   "aiWriter": "X AI WRITER FOR CREATORS | AI Writer | Content Inspiration | Peak Activity Hours (Follower’s Online Times) | Auto RT, Reshare and Queue Scheduling | Bulk Schedule Tweets",
+   "crossPost": "Share Tweets on Instagram, Bluesky, Threads, LinkedIn, Facebook",
+   "followers": "All Follower / Following Insights | Account Growth & Follower Tracking | X Account Analysis Report | Unfollowers / Followers Alert | Fake / Bot / Inactive Detection | Who Unfollowed / Followed Me",
+   "online": "When Your Followers Are Online Analysis",
+   "search": "ADVANCED X ACCOUNT SEARCH | X Account Search (Bio & Profile) | Find Influencers | X Community Search | Auto-follow X Accounts from Matching Tweets",
+   "advocates": "Engaging & Loyal Accounts | Find your Brand Advocates and expand your reach.",
+   "postAnalytics": "View post and video impressions, likes, reposts, bookmarks, profile click counts, URL click counts, video view counts,etc.",
+   "competitors": "X Competitor Analysis & Benchmark Report",
+   "unfollowLimit": "The \"Who Followed Me\" and \"Who Unfollowed Me\" features are available only for accounts with up to 25,000 followers.",
+   "searches": "Pro plan includes 10, Plus 30, and Premium 150 searches per month",
+   "demo": "Try Demo/Free",
+   "bestFor": "Circleboom enables users, brands, and SMBs to grow and strengthen their Twitter accounts."
+  },
+  "name": "Circleboom",
+  "home": "https://circleboom.com",
+  "pricing": "https://circleboom.com/twitter-management-tool/pricing",
+  "domain": "circleboom.com",
+  "captured": "December 2026",
+  "priceShort": "$12.99/mo",
+  "priceLine": "Limited Plan $12.99 and Pro from $23.99 a month, paid annually; Pro depends on follower count",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Users, brands and SMBs that want to grow and strengthen their X accounts",
+  "kind": "a Twitter (X) management tool that helps users, brands and small businesses grow their X accounts, from an official X Enterprise Developer"
+ },
+ "postwise": {
+  "id": "postwise",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$37/month",
+    "billing": "unclear",
+    "limits": "3 social accounts, 500 AI-generated posts a month, 3 months of scheduling, 3 custom AI voices, GhostWriter AI assistant, basic analytics dashboard, email support"
+   },
+   {
+    "name": "Boss",
+    "price": "$59/month",
+    "billing": "unclear",
+    "limits": "5 social accounts, 1,000 AI-generated posts a month, 12 months of scheduling, advanced analytics dashboard, email and chat support"
+   },
+   {
+    "name": "Unlimited",
+    "price": "$97/month",
+    "billing": "unclear",
+    "limits": "Unlimited social accounts, AI-generated posts and scheduling, custom AI training, priority support"
+   }
+  ],
+  "priceFrom": "$37/month",
+  "priceFromBilling": "unclear",
+  "freePlan": null,
+  "trial": "7-day free trial on all plans, no credit card required",
+  "networks": [
+   "x",
+   "linkedin",
+   "threads"
+  ],
+  "ai": "AI turns your ideas into posts for X, LinkedIn and Threads; GhostWriter AI assistant and custom AI voices; custom AI training on Unlimited",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Analytics dashboard: basic on Basic, advanced on Boss, enterprise-grade on Unlimited; engagement tracking",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "creators who want AI to write and schedule posts for X, LinkedIn and Threads",
+  "pros": [
+   "AI writes several post options from one idea",
+   "Growth features like viral post repurposing and engagement tracking",
+   "Posts to X, LinkedIn and Threads from one dashboard"
+  ],
+  "cons": [
+   "Covers X, LinkedIn and Threads only",
+   "Basic connects 3 social accounts"
+  ],
+  "quotes": {
+   "kind": "Our AI transforms your thoughts into engaging posts for Twitter/X, LinkedIn, and Threads - in seconds.",
+   "ideas": "Input your idea and watch our AI craft multiple viral-worthy posts in seconds.",
+   "batch": "Batch create content in one session, schedule it across platforms, and watch your engagement grow while you focus on other things.",
+   "growth": "Access growth features like viral post repurposing and engagement tracking that help you build your audience systematically.",
+   "multi": "Post to Twitter/X, LinkedIn, and Threads from one dashboard.",
+   "basic": "Basic\n\n$37/month | 3 Social Accounts | 500 AI-Generated Posts/month | 3 Months Scheduling | 3 Custom AI Voices | GhostWriter® AI Assistant",
+   "boss": "Boss\n\n$59/month | 5 Social Accounts | 1,000 AI-Generated Posts/month | 12 Months Scheduling | Advanced Analytics Dashboard",
+   "unlimited": "Unlimited\n\n$97/month | Unlimited Social Accounts | Unlimited AI-Generated Posts | Unlimited Scheduling | Custom AI Training",
+   "analytics": "Analytics Dashboard\tBasic\tAdvanced\tEnterprise-grade",
+   "trial": "No credit card required. 7-day free trial on all plans.",
+   "users": "Join 9,000+ creators already growing",
+   "bestFor": "Write, schedule, and grow your following effortlessly",
+   "threading": "Tweet Threading",
+   "retweets": "Retweet Scheduler",
+   "xAnalytics": "Get detailed Twitter analytics and insights to understand what works best for your audience."
+  },
+  "name": "Postwise",
+  "home": "https://postwise.ai",
+  "pricing": "https://postwise.ai/pricing",
+  "domain": "postwise.ai",
+  "captured": "December 2026",
+  "priceShort": "$37/mo",
+  "priceLine": "Basic $37, Boss $59 and Unlimited $97 a month",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Creators who want to write, schedule and grow their following",
+  "kind": "an AI writing and scheduling tool that turns your ideas into posts for X (Twitter), LinkedIn and Threads"
  }
 }

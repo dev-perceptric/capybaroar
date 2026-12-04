@@ -158,5 +158,7 @@
   {"slug": "digital-asset-management-software-for-social-teams", "type": "calendar", "networks": ["pinterest", "instagram", "youtube", "linkedin", "threads"]},
   {"slug": "content-pipeline-management-software", "type": "list", "bg": "yolk", "tools": ["asana.com", "trello.com", "planable.io", "monday.com"]},
   {"slug": "creator-relationship-management-software", "type": "inbox", "networks": ["instagram", "tiktok", "youtube", "x"]},
-  {"slug": "ambassador-program-software", "type": "calendar", "networks": ["instagram", "tiktok", "facebook", "youtube", "linkedin"]}
+  {"slug": "ambassador-program-software", "type": "calendar", "networks": ["instagram", "tiktok", "facebook", "youtube", "linkedin"]},
+  {"slug": "social-media-management-platforms-compared", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "agorapulse.com"]},
+  {"slug": "collaborative-social-media-tools", "type": "list", "bg": "yolk", "tools": ["canva.com", "slack.com", "notion.com", "planable.io"]}
 ]

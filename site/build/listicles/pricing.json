@@ -1823,5 +1823,115 @@
     "start": "Price not shown",
     "free": false,
     "note": "The plans page lists features for Launch, Essential, Pro and Premium with Book a Demo buttons; no prices are shown. Unlimited segments, referrals, missions and admins; no hidden transaction or payment processing fees."
+  },
+  "salesnavigator": {
+    "lines": [
+      "No prices shown; plans for individual sellers, sales teams and sales teams using an integrated CRM",
+      "Free trial offered (length not shown)"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The compare-plans page lists three columns (Individual sellers, Sales teams, Sales teams using integrated CRM) with features but no prices; the plan names Advanced and Advanced Plus appear on the homepage. Adding leads to your CRM, content-engagement alerts and Sales Navigator for Microsoft Teams are Advanced Plus only; shared activity alerts are on Advanced and Advanced Plus. A free trial and demos are offered; trial length not shown. The pricing FAQ answers were collapsed and not captured."
+  },
+  "beehiiv": {
+    "lines": [
+      "Free: $0/month forever (up to 2,500 subscribers, 1 team seat)",
+      "Lite: $49/month billed yearly at 1,000 subscribers (2 team seats, beehiiv MCP)",
+      "Pro: $95/month billed yearly at 1,000 subscribers (10 team seats, advanced analytics)",
+      "Enterprise: Custom pricing, contact sales"
+    ],
+    "start": "$49/month (annual)",
+    "free": true,
+    "note": "Captured with Yearly (and save) selected and the subscriber slider at 1,000; prices grow with subscribers and monthly prices were not captured. The homepage showed a holiday banner (20% off annual plans with a code through Friday, 12/4); that code is not applied to the prices shown and is left out. Lite and Pro say Try for free, no credit card required; trial length not shown. beehiiv is a newsletter platform and does not post to social networks."
+  },
+  "circle": {
+    "lines": [
+      "Professional: $89/month billed annually (2,500 AI credits a month)",
+      "Business: $199/month billed annually (bots, workflows, APIs & MCP)",
+      "Scale: $419/month billed annually (AI inbox, AI workflows, 5,000 AI credits a month)",
+      "Circle Plus: custom pricing (branded mobile apps)"
+    ],
+    "start": "$89/month (annual)",
+    "free": false,
+    "note": "Prices are \"based on annual billing\" in USD; monthly prices were not captured. 14-day free trial, no credit card. Both pages showed a Cyber Monday banner (\"up to 30% off Circle\"); the plan prices shown are the regular annual prices and no sale price is used. Email Hub is an optional add-on charged on top of the community plan."
+  },
+  "discourse": {
+    "lines": [
+      "Free: $0 (unlimited members, 2 staff seats, 10 categories)",
+      "Pro: $100/month (5 staff seats)",
+      "Business: $500/month (15 staff seats, events, gamification, SSO)",
+      "Enterprise: custom pricing"
+    ],
+    "start": "$100/month",
+    "free": true,
+    "note": "Hosting plans in USD shown \"/month\" with no yearly toggle in the capture. Paid plans can be tried free for 14 days, no credit card required up front. The free plan appears as \"Free plan\" with a Get started link and as the first column of the comparison table. Discourse can also be self-hosted (open source)."
+  },
+  "skool": {
+    "lines": [
+      "Hobby: $9/month (10% transaction fee)",
+      "Pro: $99/month (2.9% transaction fee, custom URL, affiliates)"
+    ],
+    "start": "$9/month",
+    "free": false,
+    "note": "The monthly view was captured; a Yearly option says \"2 months free!\" but yearly prices were not captured. Both plans say \"Try for free\"; the trial length is not shown. The homepage is a public directory of communities; what Skool does comes from its About page (skool-about.txt). Some community listings on the homepage mention Black Friday offers; these are offers by community owners, not Skool prices."
+  },
+  "mightynetworks": {
+    "lines": [
+      "Starter: $79/month billed annually ($95 billed monthly; 2% revenue share)",
+      "Momentum: $209/month billed annually ($251 billed monthly; 1% revenue share)",
+      "Path to Pro: $419/month billed annually ($503 billed monthly; 1% revenue share)",
+      "Mighty Pro: custom pricing (branded apps; 0.5% revenue share)"
+    ],
+    "start": "$79/month (annual)",
+    "free": false,
+    "note": "The pricing page shows prices \"billed monthly\"; the yearly prices come from the homepage FAQ (\"Prices shown are billed annually, and annual plans get 2 months free\"). Each plan takes a revenue share on successful sales. 14-day free trial, no credit card required. The brand now calls itself Mighty."
+  },
+  "bettermode": {
+    "lines": [
+      "Starter: $149/month billed yearly ($1,788/year; up to 10,000 members)",
+      "Growth: $1,500/month billed yearly ($18,000/year; up to 25,000 members)",
+      "Premium: contact for pricing",
+      "Toggy Core AI agents add-on: $750/month (2,000 credits a month)"
+    ],
+    "start": "$149/month (annual)",
+    "free": false,
+    "note": "Captured with the Yearly toggle on (\"Save up to 25%\"); monthly prices were not captured. 14-day trial on Starter and Growth, no credit card required. Toggy (AI agents for moderation and member growth) is priced separately."
+  },
+  "khoros": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing link points to the community platform page (khoros.com/platform/communities); neither captured page shows plans or prices, only Request a demo and Book a demo. No free plan or trial shown."
+  },
+  "tweethunter": {
+    "lines": [
+      "Discover: $29/month billed monthly (1 X account, evergreen tweets, auto-plug and auto-retweet, 3,000 auto-DMs a month)",
+      "Grow: $49/month billed monthly (5 X accounts, AI writer, X CRM, 7,500 auto-DMs a month)",
+      "Enterprise: $200/month billed monthly (unlimited X accounts, ghostwriting mode, custom trained AI)"
+    ],
+    "start": "$29/month",
+    "free": false,
+    "note": "Captured with the Monthly toggle on; yearly prices were not shown in the capture. The homepage FAQ still says plans start at $49/mo with AI writing at $99/mo; the pricing page (Discover $29, Grow $49, Enterprise $200) is used here. Each plan starts with a 7-day free trial; the homepage FAQ adds a 30-day refund policy. The pricing page also shows a \"Special offer\" of a free growth guide with the trial; no discount is used."
+  },
+  "circleboom": {
+    "lines": [
+      "Limited Plan: $12.99/month paid annually (delete services, X Post Planner and AI Writer)",
+      "Pro: from $23.99/month paid annually for up to 25,000 followers (follower insights, account search, analytics)"
+    ],
+    "start": "$12.99/month (annual)",
+    "free": false,
+    "note": "Captured from circleboom.com/twitter-management-tool/pricing with the Yearly toggle on and the \"Up to 25,000 Followers\" size picked. Each yearly price sits next to a struck-through higher price ($16.24 and $31.99), and the page header says \"Use Circleboom Twitter up to 6 months free with the Annual Plan\"; the struck prices are not used. The footnotes name Plus and Premium plans, but their prices were not in the capture. \"Try Demo/Free\" is the only trial wording; no trial length is shown."
+  },
+  "postwise": {
+    "lines": [
+      "Basic: $37/month (3 social accounts, 500 AI-generated posts a month, 3 months of scheduling)",
+      "Boss: $59/month (5 social accounts, 1,000 AI-generated posts a month, advanced analytics)",
+      "Unlimited: $97/month (unlimited accounts, AI posts and scheduling, custom AI training)"
+    ],
+    "start": "$37/month",
+    "free": false,
+    "note": "Captured from postwise.ai/pricing, which does not say whether prices are billed monthly or yearly. The homepage shows an older two-plan table (Basic $37 with 400 AI credits and 5 accounts; Unlimited $97 \"paid annually\"); the pricing page is used here. 7-day free trial on all plans, no credit card required. Tweet threading and the retweet scheduler come from postwise.ai/scheduler/twitter (postwise-x.txt)."
   }
 }

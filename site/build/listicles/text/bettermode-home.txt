@@ -1,0 +1,427 @@
+https://bettermode.com
+captured 2026-12-04
+
+Product
+Solutions
+Integrations
+Resources
+Customer showcase
+Pricing
+Sign up
+Book a demo
+
+THE COMMUNITY PLATFORM FOR PEOPLE AND AI AGENTS
+
+Community gives 
+pipeline
+pipeline
+a 
+better
+mode
+
+Bettermode is the community platform organizations rely on to connect buyers and customers, build trust and drive measurable impact on revenue.
+
+Start free trial
+Book a demo
+
+Teams at Lenovo, Mercedes-Benz, Webflow, Bosch, Ancestry, SafetyCulture, Logitech, HiBob, ViewSonic, BILL, Aspect, FlutterFlow, Redzone, Yoto and Xano run their communities on Bettermode.
+
+Buyers changed 
+ how they buy.
+Community is how you keep up.
+ChatGPT
+Claude
+Perplexity
+
+How do I connect a domain I bought elsewhere to CloudProject?
+
+Add it in your site settings, then create a CNAME record at your registrar that points to CloudProject. cloud-project.bettermode.io
+
+Sources
+Be the answer when buyers ask AI
+
+Answers in your community become public pages that search engines index and AI assistants cite.
+
+See how owned answers work
+Megan Shaw
+2h · Discussions
+
+How we track trials in one funnel
+
+29 reactions
+13 replies
+Give word of mouth
+a home you own
+
+Prospects see customers trade playbooks and vouch for you before a sales call.
+
+See how advocacy works
+Revenue influence
+DevApp · HubSpot · As of Nov 30
+Influenced pipeline
+$418K
+Closed-won
+Last 90 days
+$112K
+Deals influenced
+19
+Pipeline over time
+Open pipeline
+Closed-won
+$500K
+$250K
+$0
+Nov 24
+Nov 26
+Nov 28
+Nov 30
+Turn belonging into revenue
+
+Events and peer help keep customers close, and you see the pipeline at companies with members.
+
+See how belonging works
+One community platform. Eight jobs on the marketing plan.
+Owned answers and AI visibility
+
+Answer a question once in public and it keeps working, showing up for the next thousand buyers who ask the same thing.
+
+PROVES:
+
+Guest and member visits, and organic search in Google Analytics.
+
+WITH AI:
+
+AI Answers replies from what members have already written, with its sources shown.
+
+Explore the solution
+Advocacy and social proof
+Demand capture
+Events that keep working
+The content engine
+Product launches
+Brand and belonging
+Retention and expansion
+
+BETTERMODE MCP
+
+Ask your community from the AI tool you already use
+
+Connect Claude, ChatGPT or any AI tool that speaks MCP, then ask in plain language.
+
+On every plan
+Admins choose read-only or read and write
+No delete tools, by design
+Open in Claude
+Open in ChatGPT
+
+Read the setup guide
+
+Your AI tool
+Edumark
+
+Who replied the most in Cohort 2: Advanced SEO this month?
+
+Read posts and members in Edumark
+
+Three students wrote the most replies in Cohort 2: Advanced SEO this month:
+
+Gail Mercer
+34 replies
+Joel Hart
+27 replies
+Renee Wells
+19 replies
+
+Want me to draft a thank-you note to each of them? Nothing sends until you approve.
+
+Who replied the most in Cohort 2: Advanced SEO this month?
+How did my community grow this month?
+Welcome students who joined but never posted
+What happened in the community this week?
+Ask about your community
+Meet Toggy, your community’s AI agents
+
+Toggy does the busywork, from drafting your community to reading every post, and your team makes the calls.
+
+Build
+
+Describe your community and Toggy Build assembles it: spaces, permissions, your brand in place. A live draft in minutes, ready for review.
+
+Grow
+
+Toggy Grow drafts welcomes and introductions, and someone on your team approves each one before it sends.
+
+Moderate
+
+Toggy Moderate reviews every post as it lands, holds the spam and flags the edge cases. Each call comes with its reasoning, and one click overrides it.
+
+See Toggy in a demo
+Visit toggy.ai
+
+CUSTOMER STORIES
+
+How leading brands put community to work
+More community teams building in public
+
+Lenovo grew member interaction in its Legion community by 270%.
+
+gaming.lenovo.com
+
+Logitech cut support tickets with a knowledge base open 24/7.
+
+sync.logitech.com/hub
+
+In Xano’s open community, Ask AI answers common questions.
+
+community.xano.com
+
+Yoto Space brings parents, kids and creators together.
+
+yoto.space
+
+ViewSonic gives educators one place for lessons and support.
+
+community.myviewboard.com
+RESULTS OUR CUSTOMERS HAVE PUBLISHED
+270%
+growth in member interaction in Lenovo’s Legion community
+6 weeks
+for Lenovo Legion to move its community to Bettermode
+4M+
+pageviews on the Logitech Hub
+99,000+
+members in the FlutterFlow Community
+24%
+growth in Xano’s community engagement rate
+A G2 category leader, voted by our users
+
+Our experience with Bettermode has been fantastic. It’s become an essential part of how we support and engage our users, and we’re excited to see it evolve further with our community.
+
+Lizbeth Ramos
+Developer Community Manager, Xano
+
+Bettermode was selected for its ease of use and for filling in almost all of our coaches’ wishlist.
+
+Jennifer Serrat
+Community Manager, CoachHub
+
+Lenovo moved its Legion community to Bettermode in six weeks. Member interaction grew 270%.
+
+Read the Lenovo story
+
+94%
+
+of B2B buyers used an LLM during their most recent software purchase.
+
+SOURCE: 6SENSE, 2025
+
+SUP-4821
+Open
+
+Created in Jira from a community post, so nobody retypes it.
+
+HEADLESS 360
+
+Build your way
+
+Host it on your domain, embed it in your product or build on our API, with one record of members and content.
+
+podders.bettermode.io
+Podders.
+Home
+Releases
+Roadmap
+Feature Requests
+Log in
+Feature Requests
+Trending
+Latest
+31
+Let a friend add songs to my queue
+Lyrics turned our car rides into karaoke. Now let my friend add songs from her own phone.
+5
+Voice command and smart home integration
+Control Podders with my voice and my smart speakers, without picking up the phone.
+5
+Exclusive music content
+Artist interviews and early releases I can’t get anywhere else.
+Hosted
+
+Your domain and your brand, with pages search engines and AI assistants can read.
+
+Podders.
+Home
+Search
+Library
+Community
+Community
+Feature Requests
+Trending
+Latest
+31
+Let a friend add songs to my queue
+Lyrics turned our car rides into karaoke. Now let my friend add songs from her own phone.
+5
+Voice command and smart home integration
+Control Podders with my voice and my smart speakers, without picking up the phone.
+5
+Exclusive music content
+Artist interviews and early releases I can’t get anywhere else.
+Embedded
+
+Put the community, one space or a single post inside your product, behind your login.
+
+POST
+api.bettermode.com
+query {
+  posts(limit: 2) {
+    nodes { title }
+  }
+}
+webhook
+post.published
+Requests
+Trending this week
+Let a friend add songs to my queue
+Megan Shaw · 31 votes
+5
+Voice command and smart home integration
+Feature request
+Beth replied
+to your request
+Headless
+
+Build your own front end on the GraphQL API, with member, post and space webhooks.
+
+Explore Headless 360
+Read the developer docs
+Plugs into the stack you already run
+Browse integrations
+Read the API docs
+
+Bettermode has over 100 integrations, including HubSpot, Salesforce, Zendesk, Intercom, Jira, Zoom, Zapier and Make, plus Claude and ChatGPT through the MCP server.
+
+ENTERPRISE
+
+A community platform your security team can sign off on
+
+Secure from the first review, flexible in how you build, and fast to launch or move over from the platform you have now.
+
+A secure platform
+
+Single sign-on with SAML, roles for every admin and moderator, and hosting on AWS in the US or Germany. AI search and AI Answers run on AWS Bedrock, and we never train AI models on your data.
+
+How we keep your community secure
+Flexible in how you build
+
+Host the community on your own domain, embed it in your product or go headless on our API. Your members and content live in one place, whichever you choose.
+
+Explore Headless 360
+Fast to launch or migrate
+
+Toggy Build reads your site and puts up a live draft in minutes, ready for your review. Coming from another platform? Our team moves your members, content and structure over with you.
+
+How to migrate without losing SEO
+Bettermode trust center
+
+trust.bettermode.com
+
+SOC 2 Type 2 report
+Audited every year, shared under NDA on every plan
+Cyber insurance certificate
+Cyber liability and technology errors and omissions cover, on request
+Data processing agreement
+For every customer
+Data residency
+AWS in the US or Germany
+Start your security review
+(opens the trust center in a new tab)
+Book a demo
+Best practices for better communities
+Visit the blog
+ARTICLE
+Community-led growth for B2B SaaS: what it is and how to start
+
+9 MIN READ
+
+GUIDE
+How to grow a successful online community
+
+FREE GUIDE
+
+GUIDE
+The 90-day community visibility playbook
+
+FREE GUIDE
+
+What is Bettermode?
+
+Bettermode is an all-in-one community platform: discussion forums, events, knowledge base and member analytics on your own domain. Marketing teams use it to turn customer conversations into search visibility, advocacy and pipeline.
+
+How does a community generate pipeline?
+How long does it take to launch a community on Bettermode?
+Can we migrate from Discourse, Gainsight, Circle or Khoros?
+Does Bettermode integrate with HubSpot and Salesforce?
+What security and compliance standards does Bettermode meet?
+How much does Bettermode cost?
+What are Bettermode’s AI agents?
+Is there a free trial?
+
+GET STARTED
+
+Own the growth channel your competitors can’t copy
+
+Tell us what the community is for, and we’ll show you how Bettermode does it.
+
+Or try Starter or Growth free for 14 days
+
+Work email *
+First name *
+Last name *
+Company size *
+Select company size
+1-19
+20-49
+50-199
+200-999
+1,000-4,999
+5,000+
+Anything we should know before the call?
+
+By submitting, you agree that Bettermode may contact you about your request and relevant products and services. You can unsubscribe anytime. See our Privacy Policy for details on your data rights.
+
+Submit
+Make the switch to a
+better
+mode.
+
+The community platform marketers use to turn engagement into measurable growth.
+
+PRODUCT
+Discussions
+AI Answers
+Knowledge base
+Analytics
+Integrations
+Pricing
+SOLUTIONS
+Owned answers and AI visibility
+Advocacy and social proof
+Demand capture
+Retention and expansion
+RESOURCES
+Blog
+Guides
+Help center
+Community
+Changelog
+COMPANY
+About
+Customers
+Partners
+Careers
+Contact
+© 2026 Bettermode. All rights reserved.
+Privacy
+Terms
+Security

@@ -1,0 +1,932 @@
+https://bettermode.com/pricing
+captured 2026-12-04
+
+Product
+Solutions
+Integrations
+Resources
+Customer showcase
+Pricing
+Sign up
+Book a demo
+BETTERMODE COMMUNITY PLATFORM PRICING
+
+Pick the plan that’s right for you.
+
+Monthly
+Yearly
+SAVE UP TO 25%
+
+Plans and prices
+BETTERMODE
+STARTER
+PLAN
+
+$149
+/month
+
+$1,788/YEAR, BILLED YEARLY
+
+Launch a branded community you own, instead of another Slack or Discord group.
+
+Set up self-serve in minutes
+
+Start 14-day trial
+
+No credit card required
+
+INCLUDES
+
+Core apps: Q&A, Discussion, Events, Polls
+Custom domain
+Remove “Powered by Bettermode”
+API access (limited)
+Private messaging and chat
+Social login
+Basic analytics
+Chat and email support
+Up to 10,000 members
+Up to 5 collaborators
+
+INTEGRATIONS
+
+Slack
+Discord
+Mailchimp
+Zapier
+Make
+Google Analytics
+BETTERMODE
+GROWTH
+PLAN
+
+$1,500
+/month
+
+$18,000/YEAR, BILLED YEARLY
+
+For teams scaling an established community, with AI search and deeper integrations.
+
+Hands-on onboarding with our team
+
+Start 14-day trial
+
+No credit card required
+
+INCLUDES EVERYTHING IN STARTER, PLUS:
+
+Courses
+Ask AI and federated search
+Member segments
+API, webhooks and sandbox environment
+Sender email customization
+Activity log
+OAuth2 and JWT
+Up to 25,000 members
+Up to 10 collaborators
+
+INTEGRATIONS
+
+Slack
+Discord
+Mailchimp
+Zapier
+Make
+Google Analytics
+Google Tag Manager
+Custom code snippet
+Usercentrics
+OneTrust
+Fullstory
+Hotjar
+Amplitude
+Mixpanel
+HubSpot
+Zendesk
+Intercom
+Jira
+Salesforce
+BETTERMODE
+PREMIUM
+PLAN
+
+Contact for pricing
+
+Full design control, custom content models and SAML single sign-on.
+
+Dedicated customer success manager
+
+Talk to sales
+
+Custom invoicing, purchase orders and net terms
+
+INCLUDES EVERYTHING IN GROWTH, PLUS:
+
+Advanced Design Studio
+Custom CMS
+SAML single sign-on
+99.9% uptime SLA
+Audit log (90 days)
+Security and legal review
+100,000+ members
+20+ collaborators
+
+INTEGRATIONS
+
+Slack
+Discord
+Mailchimp
+Zapier
+Make
+Google Analytics
+Google Tag Manager
+Custom code snippet
+Usercentrics
+OneTrust
+Fullstory
+Hotjar
+Amplitude
+Mixpanel
+HubSpot
+Zendesk
+Intercom
+Jira
+Salesforce
+
+TOGGY PRICING
+
+Meet Toggy, your community’s agent assistant
+
+Toggy is a team of AI agents that takes on the busywork of running your community, and your team makes the calls. Toggy Moderate reviews every post as it lands, and Toggy Grow drafts the follow-ups and introductions your team approves before they go out.
+
+Full details on toggy.ai
+TOGGY CORE
+
+$750
+/month
+
+2,000 CREDITS A MONTH
+
+For communities on Starter or Growth.
+
+Toggy Moderate and Toggy Grow
+Additional credits at $0.30 each
+Real-time credit dashboard
+Unlimited admins and moderators
+Data processing agreement included
+TOGGY PREMIUM
+
+Contact for pricing
+
+Goes with Bettermode Premium and comes with an SLA. Talk to our sales team for a quote.
+
+Book a demo
+How credits work
+
+A credit is one unit of agent work. Toggy Core includes 2,000 a month.
+
+1 credit
+for a moderation decision
+2 credits
+for a Grow action
+0 credits
+for analysis
+Compare plans
+Bettermode plans compared: usage limits, features, sign-in options, support and integrations on Starter, Growth and Premium
+Usage
+
+
+Members
+	Up to 10,000	Up to 25,000	100,000+
+
+Collaborators
+Admins and moderators
+	5	10	20+
+
+Features
+
+
+Member profile and directory
+	
+Included
+	
+Included
+	
+Included
+
+
+Private spaces
+	
+Included
+	
+Included
+	
+Included
+
+
+Q&A
+	
+Included
+	
+Included
+	
+Included
+
+
+Discussion
+	
+Included
+	
+Included
+	
+Included
+
+
+Events
+	
+Included
+	
+Included
+	
+Included
+
+
+Polls
+	
+Included
+	
+Included
+	
+Included
+
+
+Courses
+	
+Not included
+	
+Included
+	
+Included
+
+
+Private messaging and chat
+	
+Included
+	
+Included
+	
+Included
+
+
+Group chat
+	
+Included
+	
+Included
+	
+Included
+
+
+Theme customization
+	
+Included
+	
+Included
+	
+Included
+
+
+CMS (content management system)
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Design Studio
+	Standard	Standard	Advanced
+
+In-app notifications
+	
+Included
+	
+Included
+	
+Included
+
+
+Email notifications
+	
+Included
+	
+Included
+	
+Included
+
+
+Email digest
+	
+Included
+	
+Included
+	
+Included
+
+
+Translation locale
+	
+Included
+	
+Included
+	
+Included
+
+
+Custom profile fields
+	
+Included
+	
+Included
+	
+Included
+
+
+Member segments
+	
+Not included
+	
+Included
+	
+Included
+
+
+Moderation
+	
+Included
+	
+Included
+	
+Included
+
+
+AI spam detector
+	
+Included
+	
+Included
+	
+Included
+
+
+Analytics
+	
+Included
+	
+Included
+	
+Included
+
+
+Search
+	
+Included
+	
+Included
+	
+Included
+
+
+Ask AI
+	
+Not included
+	
+Included
+	
+Included
+
+
+Federated search
+	
+Not included
+	
+Included
+	
+Included
+
+
+Search engine optimization
+	
+Included
+	
+Included
+	
+Included
+
+
+Custom domain
+	
+Included
+	
+Included
+	
+Included
+
+
+Data residency
+	US / EU	US / EU	US / EU
+
+Remove “Powered by Bettermode”
+	
+Included
+	
+Included
+	
+Included
+
+
+Sender email customization
+	
+Not included
+	
+Included
+	
+Included
+
+
+API and webhooks
+	Limited	
+Included
+	
+Included
+
+
+MCP (AI connector)
+	Limited to 10/day	Unlimited	Unlimited
+
+Sandbox environment
+	
+Not included
+	
+Included
+	
+Included
+
+
+Audit log
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Subfolder URL
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Login and single sign-on
+
+
+Bettermode login
+	
+Included
+	
+Included
+	
+Included
+
+
+Social login
+Google, Facebook, LinkedIn, Discord, Slack
+	
+Included
+	
+Included
+	
+Included
+
+
+OAuth2
+Auth0, WordPress, Okta, custom and more
+	
+Not included
+	
+Included
+	
+Included
+
+
+JWT
+	
+Not included
+	
+Included
+	
+Included
+
+
+SAML
+For admins and moderators
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Support
+
+
+Community
+	
+Included
+	
+Included
+	
+Included
+
+
+Chat and email support
+	
+Included
+	
+Included
+	
+Included
+
+
+Onboarding support
+	
+Not included
+	
+Included
+	
+Included
+
+
+Migration support
+	
+Not included
+	Add-on	Add-on
+
+Customer success manager
+	
+Not included
+	
+Not included
+	
+Included
+
+
+99.9% uptime SLA
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Custom billing
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Security and legal review
+	
+Not included
+	
+Not included
+	
+Included
+
+
+Integrations
+
+
+Slack
+	
+Included
+	
+Included
+	
+Included
+
+
+Discord
+	
+Included
+	
+Included
+	
+Included
+
+
+Mailchimp
+	
+Included
+	
+Included
+	
+Included
+
+
+Zapier
+	
+Included
+	
+Included
+	
+Included
+
+
+Make
+	
+Included
+	
+Included
+	
+Included
+
+
+Google Analytics
+	
+Included
+	
+Included
+	
+Included
+
+
+Google Tag Manager
+	
+Not included
+	
+Included
+	
+Included
+
+
+Custom code snippet
+	
+Not included
+	
+Included
+	
+Included
+
+
+Usercentrics
+	
+Not included
+	
+Included
+	
+Included
+
+
+OneTrust
+	
+Not included
+	
+Included
+	
+Included
+
+
+Fullstory
+	
+Not included
+	
+Included
+	
+Included
+
+
+Hotjar
+	
+Not included
+	
+Included
+	
+Included
+
+
+Amplitude
+	
+Not included
+	
+Included
+	
+Included
+
+
+Mixpanel
+	
+Not included
+	
+Included
+	
+Included
+
+
+HubSpot
+	
+Not included
+	
+Included
+	
+Included
+
+
+Zendesk
+	
+Not included
+	
+Included
+	
+Included
+
+
+Intercom
+	
+Not included
+	
+Included
+	
+Included
+
+
+Jira
+	
+Not included
+	
+Included
+	
+Included
+
+
+Salesforce
+	
+Not included
+	
+Included
+	
+Included
+Enterprise and security
+
+What security, legal and procurement teams check before they sign, and the plan that includes each one.
+
+Book a demo
+Read the trust center
+Read the data processing agreement
+SAML single sign-on
+AVAILABLE ON
+PREMIUM
+Admins and moderators sign in through your company’s identity provider over SAML, so staff use the accounts your IT team already manages. Members sign in with social login, OAuth2 or JWT.
+Data residency
+AVAILABLE ON
+EVERY PLAN
+Choose whether your community’s data is stored in the United States or in Germany for the EU. Bettermode is hosted on Amazon Web Services.
+SOC 2 Type 2
+AVAILABLE ON
+EVERY PLAN
+Audited every year against the Security criteria; the latest report covers May 2025 to April 2026. Qualified customers and prospects on every plan get the report, bridge letter and pentest results under NDA through our trust center.
+GDPR and CCPA
+AVAILABLE ON
+EVERY PLAN
+Bettermode is GDPR and CCPA compliant, and its data processing agreement also covers UK GDPR and PIPEDA, with EU standard contractual clauses. A cookie consent manager is built in, and OneTrust and Usercentrics connect on Growth and Premium.
+Uptime SLA
+AVAILABLE ON
+PREMIUM
+Premium includes a 99.9% uptime SLA. Anyone can check live status and incident history for North America and Europe at status.bettermode.com.
+Secure site embedding
+AVAILABLE ON
+EVERY PLAN
+Admins list the domains allowed to embed the community, so no other site can frame it, which protects members from clickjacking. Admins can also add custom security headers to harden the browser against common attacks.
+Data encryption
+AVAILABLE ON
+EVERY PLAN
+Member data is encrypted at rest and in transit, and every custom domain is served over SSL.
+JWT
+AVAILABLE ON
+GROWTH AND PREMIUM
+Your own application signs a token for a member who’s already logged in to your product, and Bettermode signs them in with it, so there’s no second login. OAuth2 single sign-on comes with the same plans.
+Trusted by customers, rated on G2
+
+“Our experience with Bettermode has been fantastic. It’s become an essential part of how we support and engage our users, and we’re excited to see it evolve further with our community.”
+
+Lizbeth Ramos, Developer Community Manager, Xano
+
+Your community has a better mode.
+
+A category leader on G2, voted by the people who use Bettermode.
+
+94%
+
+of B2B buyers used an LLM during their most recent software purchase.
+
+SOURCE: 6SENSE, 2025
+
+SUP-5136
+Open
+
+Created in Jira from a community post, so nobody retypes it.
+
+cloud-project.bettermode.io/account-billing
+Pricing questions
+
+Quick answers on prices, billing, trials, Toggy, security and how the plans differ.
+
+How much does Bettermode cost?
+
+Bettermode has three plans, priced in US dollars: Starter is US$149 a month billed yearly (US$1,788 a year) or US$199 a month billed monthly, Growth is US$1,500 a month billed yearly (US$18,000 a year) or US$1,750 a month billed monthly, and Premium is priced by our sales team for your community. Billed monthly, Starter comes to US$2,388 a year and Growth to US$21,000 a year. You can try Starter or Growth free for 14 days without a credit card.
+
+How much do I save with annual billing?
+Is there a free trial?
+How many members and collaborators does each plan include?
+Which Bettermode plans include Courses?
+Which Bettermode plans include Member segments?
+Which plans include single sign-on (SSO)?
+What does Growth add to Starter?
+What does Premium add to Growth?
+Which integrations come with each plan?
+How much does Toggy cost?
+What is Bettermode?
+How does a community generate pipeline?
+How long does it take to launch a community on Bettermode?
+Can we migrate from Discourse, Gainsight, Circle or Khoros?
+Does Bettermode integrate with HubSpot and Salesforce?
+What security and compliance standards does Bettermode meet?
+
+GET STARTED
+
+Own the growth channel your competitors can’t copy
+
+Tell us what the community is for, and we’ll show you how Bettermode does it.
+
+Or try Starter or Growth free for 14 days
+
+Work email *
+First name *
+Last name *
+Company size *
+Select company size
+1-19
+20-49
+50-199
+200-999
+1,000-4,999
+5,000+
+Anything we should know before the call?
+
+By submitting, you agree that Bettermode may contact you about your request and relevant products and services. You can unsubscribe anytime. See our Privacy Policy for details on your data rights.
+
+Submit
+Make the switch to a
+better
+mode.
+
+The community platform marketers use to turn engagement into measurable growth.
+
+PRODUCT
+Discussions
+AI Answers
+Knowledge base
+Analytics
+Integrations
+Pricing
+SOLUTIONS
+Owned answers and AI visibility
+Advocacy and social proof
+Demand capture
+Retention and expansion
+RESOURCES
+Blog
+Guides
+Help center
+Community
+Changelog
+COMPANY
+About
+Customers
+Partners
+Careers
+Contact
+© 2026 Bettermode. All rights reserved.
+Privacy
+Terms
+Security

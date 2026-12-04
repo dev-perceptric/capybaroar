@@ -1,0 +1,292 @@
+https://www.discourse.org/pricing
+captured 2026-12-04
+
+Skip to content
+About
+Features
+Discover
+Enterprise
+Pricing
+Resources
+Get started
+Discourse hosting plans
+
+Change plans anytime. All prices in USD. No credit card required up front.
+
+Pro
+$100
+/month
+Your community is growing and needs better tools to scale, manage spam, and support your brand.
+
+Includes:
+
+Unlimited members & chat
+Unlimited public & private categories
+Unlimited tags
+Custom groups
+Email support
+Custom & community themes
+Custom domain
+API and Webhook access
+15+ plugins
+5 staff seats
+Start free trial ->
+Business
+$500
+/month
+Your community is a core channel and you want to expand beyond Q&A to cover events, docs, voting, and more.
+
+Everything on Pro, plus:
+
+Advanced reporting & analytics
+Workflows
+Events
+Gamification
+SSO (Open ID & OAuth2)
+20+ additional plugins
+15 staff seats
+Priority support
+Standard migration services
+Start free trial ->
+Enterprise
+Custom pricing
+
+Your community is mission-critical and needs deep customization, integrations, and hands-on support. Learn more ->
+
+Everything on Business, plus:
+
+Expert design & development services
+99.9% uptime guarantee
+Custom migration services
+GDPR & CCPA compliant hosting
+50+ additional plugins
+Unlimited staff seats
+Talk to Sales ->
+Free plan
+Explore how a community could work for your organization.
+Get started ->
+
+The infrastructure behind the world's top communities
+
+Compare plans & features
+Community
+Members	Unlimited	Unlimited	Unlimited	Unlimited
+
+Staff seats
+	2	5	15	Unlimited
+
+Monthly page views
+	500k	500k	500k	1M+
+Monthly emails	20k	100k	300k	1.5M+
+Number of categories	10	Unlimited	Unlimited	Unlimited
+
+Storage
+	5GB	20GB	100GB	200GB+
+
+AI daily credits
+	100k	500k	1M	5M
+
+Content translation languages
+	2	4	5	10
+Public access				
+Secure web access				
+
+Mobile app
+				
+
+Chat
+				
+
+AI spam detection
+				
+Global CDN				
+Custom member groups				
+Tags				
+Community summary emails				
+Custom private categories				
+Custom themes and components				
+Custom domain				
+API and Webhook access				
+Support
+Community support
+				
+Dedicated email support				
+
+Priority email support
+				
+Professional Services
+Migrations
+				
+
+Custom design & development work
+				
+Authentication
+Discourse ID
+				
+
+Local login with email
+				
+Discord				
+Facebook				
+GitHub				
+Twitter				
+Google				
+
+Apple
+				
+
+DiscourseConnect (SSO)
+				
+
+Amazon
+				
+
+Learning Management Systems Integration
+				
+
+
+LinkedIn
+				
+
+
+Microsoft
+				
+
+OAuth2 and OpenID Connect
+				
+
+SAML
+				
+Plugins
+AI
+				
+
+Checklist
+				
+
+Footnote
+				
+
+Spoiler alert
+				
+
+Cakeday
+				
+
+Captcha
+				
+
+Math
+				
+
+Reactions
+				
+
+Advertising
+				
+
+Chat integration
+				
+
+GitHub
+				
+
+Graphviz
+				
+
+Patreon
+				
+
+Solved
+				
+
+Subscriptions
+				
+
+Yearly review
+				
+
+Assign
+				
+
+Workflows
+				
+
+Calendar
+				
+
+Data explorer
+				
+
+Doc Categories
+				
+
+Gamification
+				
+
+Policy
+				
+
+Templates
+				
+
+Topic voting
+				
+
+User notes
+				
+
+Zendesk
+				
+
+Code review
+				
+
+
+Saved search
+				
+
+
+Topic tooltips
+				
+Add-ons
+Extra page views		100k		
+Extra storage		20GB		
+Extra emails		50k		
+Extra staff users		5		
+Security & legal agreements				
+Dedicated cloud hosting on AWS				
+Staging sites				
+Custom styling and configuration support				
+
+Custom outgoing email address
+				
+Unofficial & custom plugins				
+Subfolder support				
+Looking for custom functionality not covered here? Ask us about it.
+Frequently asked questions
+
+Can’t find the answer you’re looking for? Get in touch with us.
+
+Are there educational or non-profit discounts?
+What if none of these plans fit my budget?
+Can I self-host Discourse?
+Can I create a Discourse community using an AI coding agent?
+Can I switch plans?
+Can I transition from self-install to hosted, or vice-versa?
+What happens if I go over the plan limits?
+Can I switch to a different host?
+Where is my Discourse community hosted?
+Who are your customers?
+Do I need a credit card to start a free trial?
+Join our newsletter
+
+Get community tips and product updates delivered to your inbox
+
+Don’t worry, we won't share your email and you can unsubscribe anytime.
+
+Read our blog
+
+Long-form deep dives, case studies, and how-tos from the Discourse team.
+
+Visit the blog →

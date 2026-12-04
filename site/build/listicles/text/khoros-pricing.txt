@@ -1,0 +1,157 @@
+https://khoros.com/platform/communities
+captured 2026-12-04
+
+Skip to content
+COMMUNITY PLATFORM
+A new dawn for your customer community.
+Aurora AI is the AI-native evolution of the Khoros community platform. Peer knowledge becomes cited answers, engagement drives retention, and the intelligence it builds stays yours.
+Request a demo
+Aurora AI vs. Classic
+ANSWER ASSIST
+AI MODERATION
+ORCHESTRATOR
+● ● ● Aurora AI · Community
+Illustrative UI
+MEMBER QUESTION · NO EXPERT REPLY YET
+
+Can I export badge history
+
+for members in one group?
+
+● ● ●
+Answer Assist is searching community threads
+ANSWER ASSIST
+Yes — run the member export from Group admin and filter by badge activity. The export includes earned dates.
+Cited from: “Exporting group data” (accepted solution) · Admin guide
+WORKFLOW
+Answer posted to the thread with citations
+Flagged for moderator review as a solution
+Knowledge base gap logged for “group exports”
+
+$500M+
+
+annual support costs saved through self-service
+
+4,000+
+
+communities powered since 2001
+
+HOW IT WORKS
+
+Three layers. One operating system.
+Not a forum with AI bolted on. Three integrated layers that reinforce each other.
+LAYER 01
+Human engine
+Gamification, reputation and recognition that turn passive members into contributors — the human signal the AI layers learn from.
+Badges, reputation and leaderboards
+Expert recognition and tiers
+Member journey automation
+LAYER 02
+Intelligence layer
+AI systems trained on your community’s own voice. The intelligence stays yours, not ours.
+Community Language Model (CLM)
+Answer Assist
+AI Moderation
+LAYER 03
+Action layer
+Orchestrator: rules-based automation that runs without an LLM. Add LLM intelligence on top only where you choose.
+Rules-based — no LLM required
+Routing, escalation and lifecycle
+Deterministic actions with a full audit trail
+
+AI AGENTS
+
+Specialized agents that work together.
+Each agent shows its source or its reason, so your team can check the work.
+
+PRODUCT WALKTHROUGHS
+
+Watch Aurora AI at work.
+
+Four walkthroughs, each covering one part of the platform: helping members find answers, giving them reasons to participate, giving your team more control, and making the community look like your brand.
+
+Help members find answers
+Federated Search
+Promoted Results
+Answer Assist
+Expert Requests
+Clarification Questions
+Give members reasons to participate
+Polls
+Contests
+Recognition
+Events
+Events Calendar
+Give community teams more control
+AI Moderation
+Orchestrator
+Branded Emails
+Metrics Explorer
+A community that feels like your brand
+Branded Home
+Carousels
+Audiences
+Social Feed
+Reactions
+Mobile
+
+KEY CAPABILITIES
+
+The foundation for your next community.
+● ● ● Classic → Aurora AI
+Illustrative UI
+Migration progress
+Complete
+100%
+
+WHO IT’S FOR
+
+Value for every stakeholder.
+
+FAQ
+
+Frequently asked questions.
+What is Aurora AI?
+How is Aurora AI different from Classic?
+Do Classic customers need to migrate data?
+What AI capabilities does Aurora AI include?
+Is Aurora AI built for enterprise security and scale?
+How do I get started?
+AI-native customer engagement. Aurora AI for community, Iris® AI for social.
+2028 E Ben White Blvd, Suite 240-2650
+Austin, TX 78741
+info@khoros.com
+Linkedin-in
+ 
+X-twitter
+ 
+Facebook-f
+ 
+Instagram
+ 
+Youtube
+AURORA AI
+Overview
+Technical overview
+Benefits
+CommunityGuard
+Aurora AI vs. Classic
+IRIS® AI
+Overview
+Capabilities
+Benefits
+Platform
+COMPANY
+About
+Customer stories
+Partners
+Trust Center
+Let’s connect
+LEGAL
+Privacy notice
+Terms of use
+Disclaimer
+Customer agreements
+Service level agreement
+Data protection
+© 2026 Khoros, LLC. All rights reserved.

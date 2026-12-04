@@ -1,0 +1,166 @@
+https://www.discourse.org
+captured 2026-12-04
+
+Skip to content
+About
+Features
+Discover
+Enterprise
+Pricing
+Resources
+Get started
+One Platform.
+Any Community.
+
+Discourse is the customizable, scalable community platform powering more than 22,000 communities that create knowledge through conversation.
+
+Start your free trial
+Talk to Sales
+What would you like to build?
+Support hub
+Team workspace
+Product feedback
+Developer community
+
+Reduce support costs for your organization by enabling your users to support each other and easily find answers to previously asked questions.
+
+Let staff share internal notes for support context
+Automate support workflows
+Community can upvote helpful posts/answers
+Empower your staff by reducing repeated questions
+Get started
+Discourse Enterprise
+Enterprise-grade infrastructure
+for mission-critical communities
+Tailor your community to fit your organization's needs with advanced customization and integration. Our Professional Services team helps you get the most out of your community from day one.
+Dedicated infrastructure and SLA guarantees
+SSO, SAML, and enterprise authentication
+Custom development and integrations to create a branded experience
+White-glove onboarding and guidance from people who know code
+Learn about Enterprise
+Across our hosting
+2.3M+
+MONTHLY POSTS CREATED
+0.8B+
+MONTHLY PAGE VIEWS SERVED
+We host individual sites with
+75K+
+MONTHLY ACTIVE USERS
+33.8M+
+MONTHLY VIEWS
+Building blocks for a
+complete community platform
+Hundreds of features to build, manage, and grow a healthy community.
+Designed to fit your brand
+
+Out-of-the-box themes, branding options, and powerful customization tools, so your community feels like home.
+
+Create a searchable public knowledge base
+Customize look and feel
+Organize members with groups and roles
+Every way to connect
+
+Connect with your community using open discussions, chat, private messages, or straight from email—all in Discourse.
+
+Get the conversation started with topics
+Built-in real-time chat
+Private messaging and DMs
+Easy to manage
+
+From a variety of moderation tools to settings for every feature Discourse gives you the flexibility to be as hands on or off as you want to be.
+
+Protect your community with built-in moderation tools
+AI-assisted community management features
+Monitor community health with our admin dashboard
+From startups to global enterprises
+
+Scale your community without sacrificing flexibility or control. Whether you're just starting out or already serving millions, Discourse grows with you.
+
+SSO and social logins
+Gamification features
+SEO optimized for Google
+Themes & plugins
+
+Extend your community with official and community-built themes and plugins.
+
+Install ready-made themes and plugins yourself
+Build custom themes and plugins on our flexible platform
+Collaborate with our Professional Services team to customize your community
+You own your
+community and your data
+Powering tech communities for 10+ years with secure infrastructure and full ownership of your data.
+Open source at heart
+
+The entire Discourse codebase is freely available on GitHub. No black boxes, no vendor lock-in, no surprises. Audit it, fork it, extend it.
+
+View on GitHub ->
+Your data, your control
+
+Export everything, anytime. Self-host or use our managed hosting. Switch whenever you want. We've never sold user data and never will.
+
+Our approach to data sovereignty ->
+"Discourse is the most amazing thing we have ever used. We have never experienced software so reliable. Ever."
+Jonathan Bulava
+Developer Advocacy at Twitch
+Discourse Discover
+See Discourse in action across the internet's best communities
+Don't just take our word for it—explore thousands of thriving communities built on Discourse, from open source projects to game developers, from product communities to AI leaders.
+Explore the communities powered by Discourse
+Inspired?
+Launch your community in minutes.
+Start your free trial
+Talk to Sales
+What our
+customers are saying
+"...if you want the conversation forgotten, put it on Slack. If it matters, put it on Discourse."
+David Santoro, Co-founder
+Read their success story ->
+Local Guides
+"It was a pleasure to work with the team. We knew that we were being guided by experts who deeply know what communities need in order to thrive."
+Flavia Siqueira, Project Manager
+Watch the webinar ->
+"Being hosted... and having all the current features is a tremendous help to the team and company. There is no one that offers this level of customization."
+Sara Leslie, Sr. Director Online Communities & Education
+Read their success story ->
+"The more I look deeply at @discourse the bigger the respect I have for the product… they have many many years of iterating fast on a solid forum product and it shows."
+Paulo Fonseca
+Read on X ->
+See what others love about Discourse →
+Support that
+understands your stack
+Expert support team
+
+Our advocates aren't reading from scripts. They're engineers who know Discourse inside out and can help you architect the right solution.
+
+Meet our team ->
+Community forum
+
+Join a community of builders, moderators, and enthusiasts who love helping others get the most out of Discourse — from setup tips to advanced customizations.
+
+Join the Discourse community ->
+Resource center
+
+Explore expert guides, community insights, and helpful tools designed to make running your Discourse community easier and more effective.
+
+Visit the Resource Center ->
+"It's been such a privilege to work with you guys over the years. I can't stress how exceptional it was to have such friendly and knowledgeable suppliers to work with. Huge props! Not only did you make this project possible, you made it thoroughly enjoyable!"
+Tristan Robinson
+Project Manager at Hella
+Join our newsletter
+
+Get community tips and product updates delivered to your inbox
+
+Don’t worry, we won't share your email and you can unsubscribe anytime.
+
+Read our blog
+
+Long-form deep dives, case studies, and how-tos from the Discourse team.
+
+Visit the blog →
+Start building your
+community today
+
+Start with the free plan or try any paid plan free for 14 days.
+
+Start for free
+Talk to Sales
