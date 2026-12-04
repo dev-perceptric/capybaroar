@@ -366,7 +366,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 221 | Best Social Media Management Tools in 2027: 11 Platforms Compared | `social-media-management-tools` | list | todo | `best-social-media-management-tools` |
+| 221 | Best Social Media Management Tools in 2027: 11 Platforms Compared | `social-media-management-platforms-compared` | list | todo | `best-social-media-management-tools` |
 | 222 | 12 Best Social Media Software for B2B Marketing in 2027 | `social-media-software-for-b2b-marketing` | list | todo | `best-software-for-social-selling` |
 | 223 | 11 Best X (Twitter) Growth Tools for 2027 | `x-twitter-growth-tools` | list | todo | `best-twitter-lead-generation-tools` |
 | 224 | 12 Best Social Media Tools for Venture Capital Firms (2027 Reviews) | `social-media-tools-for-venture-capital-firms` | list | todo | `best-venture-capital-crm` |
