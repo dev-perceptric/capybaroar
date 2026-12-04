@@ -1,0 +1,150 @@
+https://www.notion.com/help/notion-mcp
+captured 2026-12-04
+
+New
+Introducing Notion Notetaker
+Learn more
+Product
+Enterprise
+Resources
+Pricing
+Request a demo
+Try Notion
+Help Center
+Notion AI
+Connect AI tools to your workspace with Notion MCP
+Play
+IN THIS HELP DOC
+Connect your favorite AI apps, like Claude, ChatGPT, and Cursor, directly to your Notion workspace.
+Jump to FAQs
+Notion MCP (Model Context Protocol) is a powerful way to connect your favorite AI apps directly to your Notion workspace. Think of it as a bridge that lets AI assistants like Claude, ChatGPT, and Cursor read from and write to your Notion pages in real-time.
+Unlike traditional integrations, MCP is designed specifically for AI agents. It's fast, context-aware, and works seamlessly with how you already use Notion. No complex setup required—just connect once and your AI apps can instantly access your workspace.
+Use cases & inspiration
+For developers: Use Cursor to automatically generate technical documentation from your code files and create structured project pages in Notion.
+For product teams: Have AI apps analyze user feedback and create feature specifications or launch checklists in your product roadmap.
+For researchers: Transform scattered notes and research findings into well-organized databases and comprehensive review documents.
+For content creators: Generate editorial calendars, blog outlines, and campaign tracking pages based on trending topics and performance data.
+For personal productivity: Create detailed travel itineraries, organize learning materials, or turn meeting recordings into actionable task lists.
+Learn more about how different teams use Notion MCP →
+Getting started
+Ready to connect your AI apps to Notion? Here's how:
+Browse the Notion MCP Gallery: Visit our gallery to connect popular AI apps with just a few clicks. In Notion, you can also go to Settings → Notion MCP.
+Connect through the AI tool directly: Many compatible AI apps have built-in options to connect to Notion MCP in their settings or integrations menu
+For custom MCP connections: Check out our developer docs for step-by-step setup instructions and manual connection methods for supported MCP clients.
+View supported tools: See the full list of compatible AI apps and their capabilities.
+Set up your agent with the setup prompt
+Connecting your AI app to Notion MCP gives it access to your workspace, but most agents only use Notion when you ask. The setup prompt teaches your agent to check Notion for context before it answers, save useful work back to Notion, and remember what matters from chat to chat.
+One shared brain for every agent: Your context, Skills, and work live in Notion, so any agent you connect can pick up where the last one left off.
+Stop starting from zero: Your agent saves your preferences, decisions, and project details to a private Memories database you can review and edit.
+Your workspace stays the way you like it: The setup prompt adapts to how your workspace is already organized, and your agent asks before it creates or changes anything.
+To get started:
+Connect your AI app to Notion MCP. See getting started above.
+Share the setup prompt with your agent:
+Claude: Open the setup prompt in Claude
+ChatGPT: Open the setup prompt in ChatGPT
+Any other agent: Start a new chat and paste:
+Help me set up Notion as my context system using this guide: <https://developers.notion.com/prompts/setup>
+Follow the steps your agent suggests. It offers to import your Memories, recent work, and skills, then saves an Agent Operating Guide in Notion.
+Add the custom instructions your agent gives you to your AI app's settings, so future chats remember to use Notion:
+ChatGPT: Settings → Personalization → Custom Instructions
+Claude: Settings → Account → Instructions for Claude
+GrokBot: There isn't a lasting place to save instructions yet, so share your Agent Operating Guide at the start of each new chat.
+Run the setup prompt once for each agent you connect. For full details, see the setup prompt in our developer docs →
+Best practices
+When using Notion MCP, keep these tips in mind:
+Start with single-player use cases: MCP works best for individual workflows where you're connecting your personal AI apps to your Notion workspace.
+Use descriptive page titles: AI apps rely on clear page titles to understand your content structure.
+Be mindful of permissions: Remember that MCP tools act with your full Notion permissions. They can access everything you can access.
+Admin controls for MCP
+Admins on the Enterprise plan can manage which MCP clients and AI apps are allowed to connect to their Notion workspace through Notion MCP (for example Cursor, Claude, or ChatGPT).
+With MCP Governance enabled, Enterprise admins can:
+Approve specific AI apps and MCP clients that can connect to Notion MCP.
+Block any tool that is not explicitly approved.
+Enforce these controls at the workspace level (admin-managed).
+See which members have connected each MCP client, and disconnect them.
+Turn off opening and editing Notion pages inside MCP clients such as ChatGPT, with the Open Notion pages in MCP clients setting. This is on by default.
+Set up an enterprise-managed connection so your identity provider manages connections for supported AI apps.
+Notion MCP continues to respect all existing Notion permissions.
+On the Enterprise plan, you can manage how supported AI apps such as Claude connect to Notion using enterprise-managed connections. An admin sets up the connection once for the whole team, so members don't need to approve it themselves. You can set this up with your own identity provider, such as Okta, or by trusting Claude to confirm who's on your team, so any single sign-on provider works. Learn more about setting up enterprise-managed connections for Notion MCP →
+How to set up these controls
+Workspace owners on the Enterprise plan can choose which external AI apps members can connect through Notion MCP:
+Go to Settings → Notion MCP.
+Open the Manage workspace clients tab.
+Select Approved MCP clients (or Manage approved list if no clients are approved yet) to review which MCP clients are approved. You can do this before you turn on restrictions.
+To approve more, select Add approved MCP client. Search for the MCP client, or add it by its redirect URL, then select Approve.
+Go back to Manage workspace clients. Under Which clients members can connect, choose Approved MCP clients only.
+Notion warns you that MCP clients that aren't approved will stop working right away. If members used unapproved clients in the last 30 days, it also shows how many. Select Switch anyway to confirm.
+MCP clients that workspace owners connect are approved automatically. Clients that other members already connected are not.
+Once an MCP client is approved, any member in the workspace can connect it. Members find it in Settings → Notion MCP and select Enable. MCP clients that aren't approved show Disabled by admin instead.
+Popular AI apps
+Notion MCP works with leading AI platforms:
+Anthropic Claude: Connect Claude Desktop or Claude.ai to your Notion workspace. You can also open Notion pages alongside your chat and edit them live.
+Cursor: The AI-powered code editor with seamless Notion integration.
+ChatGPT: Connect ChatGPT to your Notion workspace. You can also open Notion pages alongside your chat and edit them live.
+More connections are being added regularly. Any AI app that supports the Model Context Protocol can connect to Notion.
+Learn more:
+Notion MCP Overview
+Getting started with Notion MCP
+Security and privacy best practices
+Browse all supported tools and capabilities
+FAQs
+Can we allow Cursor and Claude but block Gemini or Grok?
+Can we enable MCP without losing control of our data?
+Can admins see which AI apps users are connecting?
+Why is an AI app not on the approved list, but still listed under Connected tools?
+Can I disconnect all users from a specific AI app?
+How do I disconnect all of the external AI apps or Notion MCP?
+Which AI tools can connect to Notion MCP?
+Can an admin approve an AI app that is not in the current list?
+How do I rename a custom AI app?
+Can AI apps connected through Notion MCP see my connected sources?
+CONTENTS
+Use cases & inspiration
+Getting started
+Set up your agent with the setup prompt
+Best practices
+Admin controls for MCP
+How to set up these controls
+Popular AI apps
+GIVE FEEDBACK
+Was this resource helpful?
+👍👎
+Up next
+Notion AI Connectors
+With Notion AI Connectors, you can use Notion as a single place to find the information you need — even if it lives outside your workspace.
+Read more
+→
+We shape our tools,
+and thereafter our tools shape us.
+Marshall McLuhan
+Product
+Features
+What's New
+Notion AI
+Pricing
+Request a demo
+Download
+Explore more
+Resources
+Customer stories
+Connections
+Marketplace
+Help Center
+Academy
+Community
+Company
+About us
+Careers
+Security
+Status
+Terms & privacy
+Your privacy rights
+Notion for
+Enterprise
+Small businesses
+Startups
+Developers
+English (US)
+Do Not Sell or Share My Info
+Cookie settings
+© 2026 Notion Labs, Inc.

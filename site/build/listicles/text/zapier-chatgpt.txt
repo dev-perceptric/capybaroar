@@ -1,0 +1,446 @@
+https://zapier.com/apps/chatgpt/integrations
+captured 2026-12-04
+
+Skip to content
+Platform
+Connect
+Resources
+Plans and pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+ChatGPT (OpenAI) Integrations
+AI Assistants
+Build ChatGPT (OpenAI) automations with your AI agent. Run them on Zapier.
+Add Zapier to Claude, ChatGPT, Cursor, or another AI agent, and your agent can build automations across ChatGPT (OpenAI) and 10,000+ other apps.
+apps to connect
+10,000+
+available app actions
+28
+Automate ChatGPT (OpenAI) with Zapier
+Start free with email
+Start free with Google
+Work in Claude, ChatGPT, or Cursor? Connect Zapier to it while you set up your account.
+Dependable AI workflows
+Full audit trails and controls
+Easy visual workflow manager
+Free tier available
+SOC 2 Type II, SOC 3, GDPR, and CCPA compliant
+Top teams trust Zapier to automate work
+ChatGPT (OpenAI) MCP server: connect ChatGPT (OpenAI) to your AI agent with Zapier
+Install Zapier once, then tell your agent what you want done. Behind the scenes, Zapier MCP finds the right triggers and actions to use with ChatGPT (OpenAI) and runs them—all with your credentials managed by Zapier and kept out of the model.
+Prompt
+MCP client
+Coding agent
+Terminal
+PASTE INTO ANY AI TOOL
+Copy
+Connect to Zapier MCP at https://mcp.zapier.com/api/v1/connect and help me sign in to Zapier or sign up. Then connect my ChatGPT (OpenAI) account and help me build a Zap with ChatGPT (OpenAI): ask me what I want to automate. Read the setup steps at https://zapier.com/AGENTS.md if you can't connect.
+Paste this prompt into Claude, ChatGPT, Cursor, or your preferred AI agent to build ChatGPT (OpenAI) automations.
+Ask your AI agent to do it
+Tell Claude, ChatGPT, or your go-to AI agent to install Zapier MCP, and it’ll get you started with Zapier.
+Install Zapier MCP
+Wire it into your own code
+Connect your agent to ChatGPT (OpenAI) and 10,000+ more apps with the TypeScript SDK. Zapier handles OAuth and token refresh.
+Open the SDK docs
+Set it up from your terminal
+Tell your coding agent to run one command. It installs Zapier MCP so your agent can use ChatGPT (OpenAI) and other apps.
+View on GitHub
+Popular ChatGPT (OpenAI) integrations
+Use a premade ChatGPT (OpenAI) automation template to start building from anywhere: in your go-to agent interface, in code, or in Zapier.
+Automatically reply to Google Business Profile reviews with ChatGPT
+Google Business Profile + ChatGPT (OpenAI)
+Build with your AI tool
+Build in Zapier
+Send prompts to ChatGPT for Google Forms responses and add the ChatGPT response to a Google Sheet
+Google Forms + ChatGPT (OpenAI) + Google Sheets
+Build with your AI tool
+Build in Zapier
+Create email copy with ChatGPT from new Gmail emails and save as drafts in Gmail
+Gmail + ChatGPT (OpenAI)
+Build with your AI tool
+Build in Zapier
+Create email copy with ChatGPT from new Microsoft Outlook emails and save as drafts
+Microsoft Outlook + ChatGPT (OpenAI)
+Build with your AI tool
+Build in Zapier
+Create ChatGPT conversations from new Jotform submissions
+Jotform + ChatGPT (OpenAI)
+Build with your AI tool
+Build in Zapier
+Create ChatGPT conversations from new tl;dv transcripts
+tl;dv + ChatGPT (OpenAI)
+Build with your AI tool
+Build in Zapier
+Load more
+Connect ChatGPT (OpenAI) to the apps you already use
+ChatGPT (OpenAI) + Google Forms
+Forms & Surveys
+ChatGPT (OpenAI) + Gmail
+Email
+ChatGPT (OpenAI) + Airtable
+Databases
+ChatGPT (OpenAI) + Notion
+Task Management
+ChatGPT (OpenAI) + Slack
+Team Chat
+ChatGPT (OpenAI) + Microsoft Outlook
+Calendar
+ChatGPT (OpenAI) + Google Docs
+Documents
+ChatGPT (OpenAI) + Typeform
+Forms & Surveys
+ChatGPT (OpenAI) + Google Calendar
+Calendar
+ChatGPT (OpenAI) + Dropbox
+File Management & Storage
+ChatGPT (OpenAI) + Google Business Profile
+Google
+ChatGPT (OpenAI) + HubSpot
+Marketing Automation
+ChatGPT (OpenAI) + Feedly
+Social Media Accounts
+ChatGPT (OpenAI) + Facebook Messenger
+Facebook
+ChatGPT (OpenAI) + monday.com
+Project Management
+Show more
+ChatGPT (OpenAI) triggers and actions
+With Zapier MCP installed, your AI agent can build automations across 10,000+ apps and 90,000+ triggers and actions. Automations run reliably on Zapier from an app event, on a schedule (cron), or from a webhook. Here are the ChatGPT (OpenAI) triggers and actions your agent can build with right away.
+All
+Actions
+Analyze Images
+(Recommended) Upload an image(s) and send a message or question about it. Powered by Responses API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Analyze Image Content With Vision (Legacy)
+Upload an image and send a message or question about it. Powered by Chat Completions API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Analyze Text
+(Recommended) Summarize, classify, and analyze text. Powered by Responses API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Analyze Text Sentiment (Legacy)
+Generate an analysis of the overall sentiment of a block of text. Powered by Chat Completions API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Ask Questions (Beta)
+Asks yes or no, pick one, or scale questions about text or images, and returns each answer with a confidence score. Powered by the Decisions API (beta).
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Conversation (Legacy)
+Sends a Chat to OpenAI and generates a Completion, optionally storing messages as we do. Powered by Chat Completions API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Check Moderations
+Classifies if text is potentially harmful.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Classify Text (Legacy)
+Classify your text into one of your provided categories. Powered by Chat Completions API.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Load more
+What your agent can do with ChatGPT (OpenAI)
+Your agent picks the right ChatGPT (OpenAI) action from what you ask. Connect Zapier once and it can use 28 ChatGPT (OpenAI) tools, each with typed inputs. Zapier handles ChatGPT (OpenAI)’s login, so you never paste an API key. The same actions run from TypeScript through the Zapier SDK.
+MCP tools
+API and SDK
+Set up ChatGPT (OpenAI) MCP in Claude, Claude Code, ChatGPT, Cursor, and Codex
+Zapier MCP works with any MCP client that supports Streamable HTTP. Connect or add Zapier in your AI tool, sign in when prompted, then ask for ChatGPT (OpenAI).
+MCP SERVER · STREAMABLE HTTP · OAUTH
+Copy
+https://mcp.zapier.com/api/v1/connect
+Claude
+Connect Zapier in Claude and sign in when prompted. Claude setup guide
+Claude Code
+Install Zapier MCP in Claude Code, then sign in from the terminal. Claude Code setup guide
+claude mcp add --transport http zapier https://mcp.zapier.com/api/v1/connect
+ChatGPT
+Connect Zapier in ChatGPT and approve the sign-in. ChatGPT setup guide
+Cursor
+mcp.json
+Add Zapier to Cursor and sign in. Cursor setup guide
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+Codex
+Add Zapier to Codex and sign in. Codex setup guide
+VS Code and other clients
+mcp.json
+Add Zapier to any MCP client that supports Streamable HTTP.
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+OpenCode
+opencode.json
+Add Zapier to OpenCode.
+{ "type": "remote", "url": "https://mcp.zapier.com/api/v1/connect" }
+Terminal auto-installer
+Install Zapier MCP in whichever client you have.
+npx @zapier/install-zapier
+How your agent gets these tools
+Connect Zapier to your AI tool (pick yours above) and sign in once in the browser. Zapier sets up your MCP server, with no token to paste.
+Ask your agent to connect ChatGPT (OpenAI). It calls discover_zapier_actions to find the ChatGPT (OpenAI) actions, then enable_zapier_action to add them.
+Approve the ChatGPT (OpenAI) sign-in when prompted. If ChatGPT (OpenAI) isn’t connected yet, the first call returns a sign-in link.
+Ask for what you want done in plain language. Each enabled action becomes its own tool, named as below. Until then, execute_zapier_read_action and execute_zapier_write_action run it.
+Use ChatGPT (OpenAI) in 35 AI tools with Zapier MCP
+Amazon Quick by AWS
+Antigravity by Google
+Antigravity CLI by Google
+ChatGPT by OpenAI
+Claude by Anthropic
+Claude Code by Anthropic
+Claude Cowork by Anthropic
+Claude Duet by Anthropic
+Claude for Small Business by Anthropic
+Copilot Studio by Microsoft
+Dots by OpenAI
+Figma Make by Figma
+Gemini by Google
+Gemini Enterprise by Google
+Grok by SpaceXAI
+Grok Bot by SpaceXAI
+Grok Build (Cursor) by Anysphere
+Julius AI by Caesar Labs
+Kiro by AWS
+Linear Agent by Linear
+Manus by Manus AI
+Muse by Meta
+OpenClaw by the OpenClaw Foundation
+OpenCode by Anomaly
+Pally
+Replit by Replit
+Slackbot by Slack
+Superhuman Go by Superhuman
+Toolhouse
+v0 by Vercel
+Vapi by Vapi
+Vibe by Mistral AI
+VS Code by Microsoft
+Warp by Denver Technologies
+Zed by Zed Industries
+28 ChatGPT (OpenAI) MCP tools
+All (28)
+Read-only (6)
+Writes data (22)
+Tool	MCP name	What it does
+Find Conversation	chatgpt_openai_find_conversation
+Search · Read-only. Find a conversation for native OpenAI conversation management.
+Required: conversation_id (Conversation ID)
+Find File	chatgpt_openai_find_file
+Search · Read-only. Finds a file by filename.
+Required: filename_to_search_for (Filename To Search For)
+Optional: file_purpose_to_search_for
+Find Response	chatgpt_openai_find_response
+Search · Read-only. Find a stored Responses API result by response ID for audit trails and debugging.
+Required: response_id (Response ID)
+Get Video	chatgpt_openai_get_video
+Search · Read-only. Retrieve the status and details of a video generation job created with Sora. Use this to check if a video is ready for download.
+Required: video_id (Video)
+Search Embeddings	chatgpt_openai_search_embeddings
+Search · Read-only. This best matches a query string (like "big animal") to a list of document strings (like "mouse", "cat", "buffalo", and "blue whale").
+Required: query, documents
+Make API GET Request	chatgpt_openai_make_api_get_request
+Action · Read-only. Make a GET HTTP request to ChatGPT (OpenAI)'s API, without needing to handle authentication.
+Fixed parameters:
+- method: GET
+Required: fail_on_errors (Stop on error), url
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+Analyze Images	chatgpt_openai_analyze_images
+Action · Writes data. (Recommended) Upload an image(s) and send a message or question about it. Powered by Responses API.
+Required: images
+Optional: user_message (Message), max_tokens (Max Tokens)
+Analyze Image Content With Vision (Legacy)	chatgpt_openai_analyze_image_content_with_vision_l
+Action · Writes data. Upload an image and send a message or question about it. Powered by Chat Completions API.
+Required: images (Image)
+Optional: user_message (Message), max_tokens (Max Tokens)
+Analyze Text	chatgpt_openai_analyze_text
+Action · Writes data. (Recommended) Summarize, classify, and analyze text. Powered by Responses API.
+Required: text_to_analyze (Text to Be Analyzed), model, analysis_type (Analysis Type)
+Analyze Text Sentiment (Legacy)	chatgpt_openai_analyze_text_sentiment_legacy
+Action · Writes data. Generate an analysis of the overall sentiment of a block of text. Powered by Chat Completions API.
+Required: text_to_analyze (Text to Be Analyzed), model
+Optional: max_tokens (Max Tokens), temperature
+Ask Questions (Beta)	chatgpt_openai_ask_questions_beta
+Action · Writes data. Asks yes or no, pick one, or scale questions about text or images, and returns each answer with a confidence score. Powered by the Decisions API (beta).
+Optional: content, images, yes_no_questions (Yes or no questions), pick_one_name (Pick one: name), pick_one_question (Pick one: question), pick_one_options (Pick one: options), scale_name (Scale: name), scale_question (Scale: question), scale_levels (Scale: levels, lowest at top), min_confidence (Minimum confidence), when_unsure (When an answer is unsure)
+Conversation (Legacy)	chatgpt_openai_conversation_legacy
+Action · Writes data. Sends a Chat to OpenAI and generates a Completion, optionally storing messages as we do. Powered by Chat Completions API.
+Required: user_message (User Message), model
+Optional: use_latest_stable_model (Use Latest Stable Version), memory_key (Memory Key), user_name (User Name), assistant_name (Assistant Name), system_message (Assistant Instructions), max_tokens (Max Tokens), temperature, top_p (Top P)
+Check Moderations	chatgpt_openai_check_moderations
+Action · Writes data. Classifies if text is potentially harmful.
+Required: model (Moderation Model)
+Optional: text_to_classify (Text to be classified), images (Images to Moderate)
+Classify Text (Legacy)	chatgpt_openai_classify_text_legacy
+Action · Writes data. Classify your text into one of your provided categories. Powered by Chat Completions API.
+Required: text_to_classify (Text to Be Classified), categories, model
+Optional: max_tokens (Max Tokens), temperature, top_p (Top P)
+Conversation	chatgpt_openai_conversation
+Action · Writes data. (Recommended) Send a chat to OpenAI, optionally storing messages for continuous conversation. This enhanced action can also help with web search, file search, and advanced tooling such as MCP. Powered by Responses API.
+Required: model, user_message (User Message)
+Optional: instructions, use_prompt_template (Use Prompt Template), images, files, max_tokens (Max Tokens), tool_choice (Tool Choice), parallel_tool_calls (Parallel Tool Calls), max_tool_calls (Max Tool Calls), tools, response_format (Response Format), memory_key (Memory Key), prompt_cache_key (Prompt Cache Key), safety_identifier (Safety Identifier), metadata
+Create Embedding	chatgpt_openai_create_embedding
+Action · Writes data. Generate vector embeddings for text input.
+Required: input (Text to embed)
+Optional: model, dimensions, encoding_format (Encoding format)
+Create Image Edit	chatgpt_openai_create_image_edit
+Action · Writes data. Creates a new image by editing an existing image with a prompt.
+Required: image, prompt
+Optional: mask, model, user (End user ID)
+Create Transcription	chatgpt_openai_create_transcription
+Action · Writes data. Creates a new transcription, using Whisper, from an audio or video file.
+Required: file
+Optional: prompt, response_format (Response Format), timestamp_granularities (Timestamp Granularity), language (Language of the Audio), temperature
+Create Video	chatgpt_openai_create_video
+Action · Writes data. Create a new video generation job using Sora. Returns a video job ID that can be used to check the render status.
+Required: prompt
+Optional: model, seconds (Duration (seconds)), size (Resolution)
+Extract Structured Data (Legacy)	chatgpt_openai_extract_structured_data_legacy
+Action · Writes data. Sends unstructured text and returns structured data using OpenAI's "Function Calling" capability. Powered by Chat Completions API.
+Required: prompt (Unstructured Text), model, description, arguments (Values to Extract)
+Extract Structured Data	chatgpt_openai_extract_structured_data
+Action · Writes data. (Recommended) Improved structured data extraction with better formatting options and more reliable schema adherence. Powered by Responses API.
+Required: prompt (Unstructured Text), model, description, arguments (Values to Extract)
+Generate An Image	chatgpt_openai_generate_an_image
+Action · Writes data. Generates an image using a relevant OpenAI model.
+Required: prompt
+Optional: model, user
+Send Prompt	chatgpt_openai_send_prompt
+Action · Writes data. Sends a prompt to OpenAI and generates a completion. Note: this uses the legacy OpenAI Completions API. We recommend using Conversation or Conversation With Assistant actions instead, which are powered by the latest OpenAI APIs.
+Required: model, prompt
+Optional: temperature, max_tokens (Maximum Length), stop (Stop Sequences), top_p (Top P), frequency_penalty (Frequency Penalty), presence_penalty (Presence Penalty)
+Summarize Text (Legacy)	chatgpt_openai_summarize_text_legacy
+Action · Writes data. Enter a block of text and generate a summary. Powered by Chat Completions API.
+Required: text_to_summarize (Text to Be Summarized), model
+Optional: max_tokens (Max Tokens), temperature, top_p (Top P)
+Convert Text to Speech	chatgpt_openai_convert_text_to_speech
+Action · Writes data. Converts a given text to speech.
+Required: model, input (Text), voice
+Optional: response_format, speed
+Create Translation	chatgpt_openai_create_translation
+Action · Writes data. Creates a new translation.
+Required: file
+Optional: prompt, response_format (Response Format), temperature
+Write an Email	chatgpt_openai_write_an_email
+Action · Writes data. Writes the content of an email based on your provided prompt for use in a subsequent step.
+Required: name (Recipient Name), email (Recipient Email), from (From Name), prompt (Email Prompt), tone, type (Body Type), model
+Optional: max_tokens (Max Tokens), temperature, top_p (Top P)
+Make API Mutating Request	chatgpt_openai_make_api_mutating_request
+Action · Writes data. Make a mutating HTTP request (POST, PUT, PATCH, DELETE, etc.) to ChatGPT (OpenAI)'s API, without needing to handle authentication.
+Required: fail_on_errors (Stop on error), method (HTTP Method), url
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+Frequently asked questions about automating with ChatGPT (OpenAI)
+How do I connect ChatGPT (OpenAI) to Claude?
+Can I use the ChatGPT (OpenAI) API without managing API keys?
+What can an AI agent do with ChatGPT (OpenAI)?
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+Point your AI agent to this page’s markdown file to build ChatGPT (OpenAI) automations. It covers how ChatGPT (OpenAI) connects, every trigger and action with its inputs, and how to run them with Zapier MCP, the SDK, or the CLI.
+Apps
+ChatGPT (OpenAI)
+About ChatGPT (OpenAI)
+ChatGPT is an AI tool built by OpenAI that enables conversational automation.
+Connect ChatGPT (OpenAI) to 10,000+ apps
+Learn more
+Help
+Related categories: AI Assistants
+Start free with email
+Start free with Google
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

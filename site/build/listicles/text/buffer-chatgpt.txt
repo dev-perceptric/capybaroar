@@ -1,0 +1,191 @@
+https://buffer.com/mcp
+captured 2026-12-04
+
+Privacy Notice
+We use cookies to enhance your experience and analyze our traffic. By continuing to use our site, you agree to our use of cookies.
+Do not sell my personal information
+Top navigation
+Buffer
+Features
+Integrations
+Made for
+Resources
+Pricing
+Log in
+Get started for free
+BUFFER MCP
+Manage social media using an AI agent
+Draft posts, schedule them to 12 social platforms, and check what's coming up right in Claude, ChatGPT, or the other tools you're already in all day.
+Get started for free
+HOW IT WORKS
+It takes about a minute to set up, and you only do it once.
+1
+Connect your tools
+Head to Settings → Integrations in Buffer, pick your tool, and connect. No code required (promise!)
+2
+Ask your AI to do the work
+Just ask. "Draft a LinkedIn post about our product update and schedule it for Thursday morning." Your assistant sends it straight to Buffer.
+3
+Review and publish from Buffer
+Everything lands in your Buffer queue. Review it, tweak it if you want to, then let Buffer handle the publishing.
+WHAT YOU CAN DO
+Draft posts in conversation
+Bye bye, copy-pasting between endless tabs. Prompt your AI assistant to draft your posts and send it straight to Buffer.
+Schedule from a prompt
+"Schedule this for tomorrow at 9am on LinkedIn and Threads." Your assistant handles the timing and the channels.
+Check what's coming up
+Ask what's in your queue this week. Get a summary without opening Buffer.
+Capture ideas on the fly
+Had an idea mid-conversation? Tell your assistant to save it as a Buffer idea for later.
+Manage all 12 social platforms
+Your assistant can see all your connected channels and post to whichever ones you choose, all from one conversation.
+See what's working
+Ask your assistant to review your recent posts and spot the patterns. Find out what to post more of.
+Connect your favorite accounts
+Buffer × LinkedIn
+Buffer × LinkedIn
+Buffer × Threads
+Buffer × Threads
+Buffer × Pinterest
+Buffer × Pinterest
+Buffer × Bluesky
+Buffer × Bluesky
+Buffer × YouTube
+Buffer × YouTube
+Buffer × X
+Buffer × X
+Buffer × Google Business Profile
+Buffer × Google Business Profile
+Buffer × Instagram
+Buffer × Instagram
+Buffer × Substack
+Buffer × Substack
+Buffer × Mastodon
+Buffer × Mastodon
+Buffer × TikTok
+Buffer × TikTok
+Buffer × Facebook
+Buffer × Facebook
+INTEGRATIONS
+Works with the tools you already use
+Most connections are one-click. For tools that need an API key, Buffer walks you through it in under a minute.
+Browse all integrations
+Benefits
+Understand your performance
+Ask your assistant what's working across your channels. It can pull your Buffer insights and turn them into plain answers about what to post next.
+Post more consistently
+When publishing is this easy, it happens more often. Fill gaps in your calendar without sitting down for a dedicated social media session.
+Keep control of what goes out
+Your AI assistant drafts and schedules, and you approve. Everything goes through your Buffer queue, so nothing publishes without you seeing it first.
+Free on every Buffer plan
+MCP access is included on every plan, including Free. Connect your tools and start using it today.
+FAQs
+What is MCP?
+Do I need to know how to code?
+Which AI tools work with Buffer?
+Which social platforms can I post to?
+Is this free?
+Will my AI assistant post without my permission?
+What can my AI assistant actually do in Buffer?
+I use Buffer for my business. Is this secure?
+Where can I learn more about the technical details?
+RESOURCES
+Learn more about Buffer and AI
+The Best MCP Servers for Social Media: The 8-Tool Stack I Use Every Week As A Creator
+In this article, I share the best MCPs I use for social media.
+Tamilore Oladipo
+Buffer's API is Open for Building
+Schedule, publish, and manage your social presence from the tools you already use.
+Amanda Marochko
+How to Post on Social Media from Claude
+Learn how to post on social media from Claude using Buffer.
+Tamilore Oladipo
+Ready when you are. Connect your AI tool and start posting.
+Read the docs
+Get started for free
+Buffer
+Product
+Create
+Publish
+Insights
+Community
+Collaborate
+AI Assistant
+Content Planner
+Social Media Calendar
+Social Media MCP
+Pricing
+Channels
+Bluesky
+Facebook
+Google Business Profile
+Instagram
+LinkedIn
+Mastodon
+Pinterest
+Substack
+New
+Threads
+TikTok
+X
+YouTube
+Apps & integrations
+Integrations
+Browser Extension
+iOS App
+Android App
+Buffer API
+Developer Docs
+Made for
+Agencies
+Creators
+Developers
+Higher Education
+Nonprofits
+Publishers
+Small Business
+Startups
+Resources & support
+Blog
+Case Studies
+Template Library
+Resource Library
+Our Community
+Social Media Terms Glossary
+Help Center
+Changelog
+Request a Feature
+Status
+Company
+About
+Careers
+Press
+Partner Program
+Open Hub
+Transparent Metrics
+Transparent Pricing
+Transparent Salaries
+Product Roadmap
+Free tools and social media data
+Benchmarks, best times to post, and tools you can use right now.
+Buffer
+English
+Social media
+Instagram
+Facebook
+Bluesky
+X
+LinkedIn
+Threads
+Policies
+Copyright ©2026 Buffer
+|
+Privacy
+|
+Terms
+|
+Security
+|
+Legal
+|
+Sitemap

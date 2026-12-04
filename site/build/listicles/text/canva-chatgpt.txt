@@ -1,0 +1,210 @@
+https://www.canva.com/help/connect-chatgpt-to-canva/
+captured 2026-12-04
+
+But first, cookies 🍪
+We use essential cookies to make Canva work. We’d like to use other cookies to improve and personalize your visit, tailor ads you see from us on Canva and partner sites, and to analyze our website’s performance, but only if you accept. Learn more about your choices in our cookie policy.
+Accept all cookies
+Manage cookies
+Help Assistant
+Get answers to your follow-up questions about the article instantly.
+Skip to main content
+Canva home
+Design
+Product
+Plans
+Business
+Education
+Help
+Sign up
+Log in
+Help
+Ask a question
+Editing and designing
+...
+Create designs with the Canva plugin in ChatGPT
+Create designs with the Canva plugin in ChatGPT
+IN THIS ARTICLE
+Before you start
+Confirm Canva is connected
+Print your design
+AI allowance and upgrades
+Troubleshooting connecting Canva to ChatGPT
+Connect your Canva account to ChatGPT to access supported Canva capabilities from ChatGPT. The connection uses Canva’s AI Connector. You can then create a design in ChatGPT using the Canva plugin. Preview the options in ChatGPT, then select one to continue editing in Canva.
+ChatGPT is an AI assistant that connects to Canva through the Canva AI Connector. For other available assistants, see Connect Canva to an AI assistant.
+Before you start
+Make sure you’re signed in to the correct Canva account. The Canva plugin in ChatGPT requires a ChatGPT account and is available for all Canva accounts, including Canva Free and Canva Education.
+If you’re using ChatGPT Business/Enterprise: Your workspace admin needs to enable Apps & Connectors before you can connect Canva. See OpenAI’s guide to managing workspace settings in ChatGPT Enterprise.
+If you're on a Canva team, your admin may need to allow AI assistants to connect before you can use the Canva Plugin in ChatGPT.
+Some actions, such as using Brand Templates, need a paid plan. Eligible plans: Canva Pro, Canva Teams, Canva Business, Canva Nonprofit, Canva Enterprise, or Canva Education.
+Some actions need a paid plan. You can search Brand Templates on Canva Pro, Canva Teams, Canva Business, Canva Nonprofit, Canva Enterprise, or Canva Education. Autofill is available on all Canva plans except Pro Lite and Canva Free.
+You may be asked to sign in and authorize Canva during setup.
+Connect your Canva account to ChatGPT
+Desktop
+Desktop
+Turn on Canva in ChatGPT:
+Open ChatGPT and select Settings.
+Select @ Plugins.
+Select
+and follow the prompts to connect your Canva account.
+For more details, see OpenAI's guide to Apps in ChatGPT.
+Confirm Canva is connected
+To check that Canva is connected, open @ Plugins in ChatGPT and confirm Canva appears as connected/enabled.
+Disconnect your Canva account from ChatGPT
+Desktop browser
+Desktop browser
+To temporarily disable Canva
+Open ChatGPT and select @ Plugins.
+Find Canva and select
+(more icon).
+Select Manage, then select
+(more icon).
+Select Disconnect.
+To completely remove your account
+Open ChatGPT and select @ Plugins.
+Find Canva and select
+(more icon).
+Select Uninstall.
+Create designs with the Canva plugin in ChatGPT
+You can create, edit, and preview designs directly in ChatGPT through the Canva App.
+In a chat with Canva turned on, describe what you want to create and say you want it in Canva.
+Include the type of design, the style, and any text in your prompt.
+Preview the options in ChatGPT, then select one to open it in Canva and continue editing.
+You can also ask Canva in ChatGPT to:
+Generate an image, or edit one you've uploaded
+Remove the background from an image (Canva Pro and above)
+Turn a flat image into an editable design
+Find, resize, or copy your existing designs, or import a design from a URL
+If you're on a paid Canva plan (including Canva Education), you can search Brand Templates shared with you. On all plans except Pro Lite and Canva Free, you can fill a Brand Template or design with your own data (autofill) to create designs at scale.
+Learn more about what you can do with Actions you can take in AI assistants connected to Canva MCP.
+Print your design
+When a design can be printed, like a flyer, poster, or business card, select the option to print it with Canva. Your design opens in Canva with print options ready, so you can choose your paper and quantity and place your order.
+AI allowance and upgrades
+Creating designs and images uses your Canva AI allowance. Canva shows you in the chat when you're close to your limit. If you reach it, select the upgrade link to get more. Learn more about understanding your AI usage.
+Learn more about what you can do with Actions you can take in AI assistants connected to Canva MCP.
+Troubleshooting connecting Canva to ChatGPT
+I see "Access Restricted by Team Admin" when trying to use the Canva plugin in ChatGPT
+Ask your admin to allow the Canva AI Connector under Controls and Permissions.
+If you can’t find Canva in @ Plugins, or it’s connected but not working, try the following:
+If you’re using a managed workspace (Business/Enterprise), ask your workspace admin to enable Apps & Connectors.
+Close and reopen ChatGPT, then try again.
+Disconnect Canva, then reconnect it.
+I see an upgrade message when I tried to work on Brand Templates
+You might be using a Canva Free account. Searching Brand Templates needs a paid Canva plan, while data autofill requires Canva Enterprise.
+You’ll only see templates that have been shared with you. First, check that you’re using the correct account. If you still can’t access the templates, ask a team admin to share them with you.
+A Canva link from ChatGPT doesn't open
+ChatGPT sometimes generates links that look like Canva links but don't point to a real design. Open the design from the preview in ChatGPT instead, or find it in your Canva projects.
+The designs I made in ChatGPT aren’t in my Canva account
+Only designs you select in ChatGPT are saved to your Canva account. To save one, choose Save or Open in Canva from the chat result.
+Canva says I've reached my AI limit
+Creating designs and images in ChatGPT uses your Canva AI allowance, not your ChatGPT plan.
+Select the upgrade link in the chat to get more, or wait until your allowance rese
+Was this helpful?
+Helpful
+Unhelpful
+People also viewed
+Generate unique designs instantly with AI
+Use Canva AI to create personalized designs quickly. Whether you need a social media post, presentation, or video, you can generate designs that match your style and needs. Tips : Learn more about how this feature counts toward your AI usage. Learn how to write better prompts to maximize your AI allowance . Access Canva AI You can access Canva AI from the homepage or inside the editor by selecting Canva AI on the side navigation on desktop, or on the bottom menu on mobile. From the homepage, go to Canva AI on the side navigation. Describe the design that you have in mind. (Optional) Select any of the available design types for a more specific prompt. (Optional) You can also select the microphone icon and speak your prompt. (Optional) Select the plus icon to see additional options: Upload: This lets you upload a file from your device. Add from Canva: This lets you add an existing design or upload to your prompt. Apply brand: This lets you select and apply a Brand Kit to your design. Connect: This lets you connect to various third-party apps to import your files. Press Enter on your keyboard or select Submit .  Once your design is generated, you can Edit it in the editor, Download it to your device, or enter another prompt for a different result. From the homescreen, go to Canva AI on the bottom navigation. If you can't find it, tap More . Describe the design you have in mind. (Optional) Select any of the available design types for a more specific prompt. (Optional) You can also select the microphone icon and speak your prompt. (Optional) Select the plus icon to see additional options: Upload: This lets you upload a file from your device. Add from Canva: This lets you add an existing design or upload to your prompt. Apply brand: This lets you select and apply a Brand Kit to your design. Connect: This lets you connect to various third-party apps to import your files. Tap Submit .  Once your design is generated, you can Edit it in the editor, Download it to your device, or enter another prompt for a different result. Use Web Research in Canva AI to find the latest information on your topic. You will see up to eight templates in the results. Select Brand Hub to incorporate your brand’s styles. If you’re using Canva AI from the homepage, you may preview a result by clicking the (more icon) that appears. Then, select Preview this template . Click Customize this template to get to the editor. What kind of designs can I create with Canva AI? You can create presentations, posters, cards, flyers, invitations (square), business cards, postcards, documents, and social media designs (Instagram posts, stories, Facebook posts, Facebook covers, Pinterest pins, YouTube thumbnails, YouTube banners, and X/Twitter posts). You can also use Canva AI for Video to create social media videos, such as Instagram Reels or TikTok videos. You can create videos that are 1920×1080 px (horizontal), 1080×1920 px (vertical), or 1080×1080 px (square).  Can I control who in my team has access to Canva AI features? If you’re an owner or admin,  you can choose who can access Canva AI in your team. Learn how to change your teams’ access to Magic Features. If you’re a team member and can’t access a Canva AI feature, it’s possible that access is restricted to you. Contact your team’s owner or admin, or your class teacher, to request access. Depending on the language set in Canva, some Team members may not have access to Canva AI even if it’s enabled. My images or videos are not uploading If your images or videos are not uploading, make sure your files are supported and within Canva’s upload size limit. See Upload formats and requirements for details. Related articles Get started with Canva AI Create a presentation with Canva AI Create a video clip in Canva AI Create interactive designs with Canva Code
+Connect AI assistants and tools to Canva
+You can connect AI assistants to your Canva account using the Canva AI Connector. Once connected, your assistant can create and find your existing designs. Depending on your Canva plan and AI assistant, you can also search and autofill Brand Templates and export files, all in one chat. Here are the AI assistants and tools you can use with Canva right now. What's supported: • AWS — Give AI agents built on AWS access to your Canva designs as part of their workflows. • Atlassian Rovo — Search, chat, and create Canva designs from Rovo, Atlassian's AI teammate for Jira and Confluence. • ChatGPT — Ask ChatGPT to search, generate, and edit your Canva designs right from the chat. • Claude — Use Claude to search, create, and edit Canva designs without switching apps. • Codex — Let OpenAI's coding agent pull Canva designs and assets into its workflows. • Copilot — Bring Canva designs into Copilot so you can create and edit without leaving Microsoft 365. • Cursor — Give Cursor access to your Canva designs and assets while you build. • Dust — Connect Dust's custom AI agents to Canva so your team's workflows can create and pull designs automatically. • Fireflies AI — Turn meeting notes and action items from Fireflies into Canva designs automatically. • Gemini — Ask Gemini to find, create, and edit your Canva designs. • Glean — Let Glean surface your Canva designs alongside the rest of your company's knowledge. • Kimi — Connect Kimi, Moonshot AI's assistant, to search and generate Canva designs from a chat. • Langdock — Give your team's Langdock AI workflows access to Canva to create and edit designs. • Lovable — Pull Canva designs and assets into the apps you build with Lovable. • Make — Automate Canva actions, like creating or exporting a design, as steps in your Make scenarios. • Manus — Let Manus, the autonomous AI agent, create and edit Canva designs as part of its tasks. • Perplexity Computer — Have Perplexity's Computer agent create, edit, and export Canva designs as part of a bigger task. • Poke — Text Poke to create or find a Canva design, no app required. • Snowflake Intelligence — Bring Canva designs into Snowflake Intelligence alongside your company's data. • Superhuman Go — Let Superhuman Go pull in Canva designs while it helps you get through your inbox. • xAI (Grok) — Ask Grok to search, generate, and edit your Canva designs. Don't see the tool you use? Let us know through here . We add more regularly. For team admins At the moment, you can only turn the AI Connector on or off for your whole team. If you don’t want AI assistants to connect to Canva, keep the AI Connector turned off. Learn more about Setting up admin controls on third-party app integrations. Additional resources Connect AI assistants to Canva with the AI Connector Actions you can take in AI assistants connected to Canva Use the Canva app in ChatGPT
+Use Canva AI to refine designs through conversation
+Canva AI lets you edit your designs through conversation. Describe what you want to change, and Canva AI will apply the updates directly to your design. This isn't available for everyone just yet. We're working on it, and we’ll get it to you soon! Tips: Understanding your AI usage . Learn how Canva AI usage works. Prompt like a Pro to learn more about how to get the most out of Generate & refine designs. What you can design with Canva AI Canva AI handles a wide range of editing tasks through conversation. Instead of manually editing, describe what you want and the agent applies the changes for you. Improve your design: Ask the agent to make your design look better or more professional. Create style variations: Generate different looks, each on a new page. Resize or flip your design: Adapt your design to fit different platforms. Add pages to a presentation: Expand your deck using content from an attached document. Apply bulk edits: Make the same change across all pages, like converting images to black and white. Transform your design's theme: Swap content to match a new topic or occasion. Generate Gantt charts: Create Gantt charts and other visuals from details you provide. Create charts from your own data: Upload a CSV file or connect a supported data source to generate a chart you can add to your design. Learn more in Generate charts with AI . Open a design in the editor. Select the Canva AI tab in the sidebar. In the prompt bar, type what you want to change (for example, “Make all headlines blue” or “Add a background that matches the brand”) Select (Submit). Wait for Canva AI to analyze your design and start making changes. Review the result. Continue the conversation to refine or ask for more changes. To stop the agent mid-task, select the Stop button while it's processing. You can then type a new prompt or make manual edits. From your homepage, tap More . Tap Canva AI . In the prompt bar, type what you want to change (for example, “Make all headlines blue” or “Add a background that matches the brand”). Tap the right arrow to send your prompt. Wait for Canva AI to analyze your design and start making changes. Review the result. Continue the conversation to refine or ask for more changes. To stop the agent mid-task, tap the Stop button while it's processing. You can then type a new prompt or make manual edits. Use Web Research in Canva AI to find the latest information on your topic. Tips for better results Try different prompt styles. General prompts like "make it better" work well, and you can also get specific with "make the headline larger and change the background to blue." Start with simpler designs. The agent works best on less complex layouts. Multi-layered designs may produce lower-quality results. Break large requests into smaller steps . This helps the agent process your changes faster. Canva AI made changes I didn't expect Canva AI interprets your prompt and makes design decisions on its own. Open-ended prompts like "make it better" may lead to broader changes than you intended. Use a more specific prompt. Include details like color, size, or position. Describe elements clearly. For example, "the large blue heading on page 1" or "the image in the top corner." Undo changes using Ctrl+Z (Windows) or Cmd+Z (Mac), then try again with a clearer prompt. Tip: The more specific your prompt, the better the agent can target the right elements. Use a more specific prompt. Include details like color, size, or position. Describe elements clearly. For example, "the large blue heading on page 1" or "the image in the top corner." Undo changes by tapping Undo , then try again with a clearer prompt. Tip: The more specific your prompt, the better the agent can target the right elements. Canva AI is slow or seems stuck Complex designs or long conversations can take more time to process. Select the Stop button to interrupt the agent. Type a simpler, more focused prompt. If Canva AI appears stuck and the Stop button doesn't respond, refresh the page and try again. Tap the Stop button to interrupt the agent. Type a simpler, more focused prompt. If Canva AI appears stuck and the Stop button doesn't respond, close and reopen the design and try again.
+Use Canva's AI tools without creating a design
+You can generate AI images, turn text into voiceovers, and remove or add backgrounds directly from Canva's dedicated pages without having to open the editor or start a design. Enter your prompt or upload your file, sign in or create a Canva account when prompted, and then download, share, or continue editing your result in Canva. If you choose to edit your generated result in Canva, a new design opens in the Canva editor in a new browser tab. The AI Image Generation, Text-to-Speech, or Background Remover page stays open in your original tab. You can access these tools from the links listed below, or through Quick Tools on the Canva homepage. Generate images from a text prompt or by uploading a photo using one of Canva's AI image generation pages. Open one of the AI image generation pages listed below. Enter your prompt, or upload an image on pages that support it. Select Create . Sign in or create a Canva account when prompted. Wait while Canva generates your image. You may see 1-4 images once it finishes. (Optional) Describe a change and select Regenerate if you'd like a new set of options. (Optional) Choose an art style and aspect ratio from the dropdowns if available. Select the image you prefer. Choose Download , Open in editor , or Save to Canva . Supported AI image generation pages Generate AI images from any of these pages: 3D Character Creator 3D Model Generator AI Art Generator AI Book Cover Generator AI Character Generator AI Face Generator AI Image Generator AI Painting Generator AI Portrait Generator AI Poster Generator AI Tattoo Generator AI Thumbnail Maker Anime AI Generator AI Fantasy Character Creator Random Image Generator AI Wallpaper Generator AI Logo Generator AI Sticker Generator AI Comic Generator 2D to 3D Image Converter AI Action Figure Generator AI Animal Generator AI Baby Generator AI Coloring Page Generator AI Doll Generator AI Emoji Generator AI Hairstyle Changer AI Meme Generator AI Virtual Staging AI Banner Design AI Long Hair Generator Realistic AI Image Generator Turn Photo Into Painting Wall Art Generator Word Art Generator Photo to Sketch Photo to Cartoon Turn written text into an AI voiceover using one of Canva's text-to-speech pages. Open one of the Text-to-Speech or AI Voice Generator pages listed below. Enter the text you'd like to turn into a voiceover. Below the text field, select the voice you prefer. Some pages won’t have this option. Select Generate AI Voice . Sign in or create a Canva account when prompted. Wait while Canva generates the voiceover. Select Play to preview it. (Optional) Select Regenerate if you'd like a different result. Choose Download or Open in editor . In some pages (e.g. TikTok Voice Generator and British Accent Generator), the option to choose a voice or accent will appear after you select Create or Generate . The voice and accent options will appear in a dropdown menu. Supported Text-to-Speech and AI Voice pages Generate AI voice from any of these pages: Text-to-speech AI Voice Generator AI Character Voice Generator TikTok Voice Generator British Accent Generator Remove or add backgrounds from an image, GIF, or video using one of Canva's Background Remover or Add Background pages.  Open one of the Background Remover or Add Background pages listed below. Select Upload your file . Choose the file from your device. You can also drag and drop the file directly into the page. Sign in or create a Canva account when prompted. Wait while Canva processes your file. Choose Download or Open in editor . Supported Background Remover and Add Background pages Add or remove backgrounds from any of these pages: PNG Maker Remove Background from Signature Transparent Image Maker Background Remover Photo Cutter Remove Black Background Remove White Background Logo Background Remover GIF Background Remover Add White Background Known limitations You must sign in or create a Canva account before the conversion is processed.  Selecting Edit in Canva opens the Canva editor in a new browser tab.  Quick Tools on the Canva homepage is currently only available on the Canva desktop app and Canva desktop browser. Existing limitations in AI tools also apply to generated results from AI Generation, Text-to-Speech, or Background Remover pages. This means users on a free Canva plan may need to upgrade after reaching their AI usage limit. For more information, go to Understanding your AI usage .
+Skip to end of footer
+Download Canva for free
+Windows
+Mac
+Product
+Latest launches
+Visual Suite
+Canva AI
+Brand management
+Social media
+Features
+Print
+Apps Marketplace
+Affinity
+Plans
+Pricing
+Pro
+Business
+Enterprise
+Education
+Higher education
+Nonprofits
+Contact Sales
+About
+About Canva
+Newsroom
+Events
+Canva Originals
+Careers
+Social impact
+Sustainability
+Case studies
+Community
+Canva Communities
+Creators
+Affiliates
+Canva Represents Fund
+Content partners
+Business partner directory
+Canva Developers
+Inspiration
+Design Trends
+AI creativity podcast
+Learn blog
+Templates Marketplace
+Font pairing
+Color wheel
+Colors
+Color palette generator
+Help
+Help Center
+Security
+Trust Center
+Canva Safe AI
+Accessibility
+Enterprise services
+Design School
+Sitemap
+Tools
+QR code generator
+AI logo generator
+Signature generator
+Business name generator
+PDF converter
+PDF to JPG converter
+JPG to PDF converter
+Graph maker
+English (US)
+(opens in a new tab or window)
+(opens in a new tab or window)
+(opens in a new tab or window)
+(opens in a new tab or window)
+(opens in a new tab or window)
+(opens in a new tab or window)
+(opens in a new tab or window)
+Privacy
+Terms
+© 2026 All Rights Reserved
+Skip to start of footer
+Suggestions will appear below the field as you type
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+Copy link to heading
+2 more
+Help Assistant

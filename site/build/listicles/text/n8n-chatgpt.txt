@@ -1,0 +1,222 @@
+https://n8n.io/integrations/openai/
+captured 2026-12-04
+
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+213K
+SIGN IN
+GET STARTED
+See llms.txt for all machine-readable content.
+OpenAI integrations | Workflow automation with n8n
+Back to integrations
+Integrate OpenAI with 2,000+ apps and services
+Unlock OpenAI’s full potential with n8n, connecting it to similar AI apps and over 2,000 other services. Automate AI workflows by integrating, training, and deploying models across various platforms. Create adaptable and scalable workflows between OpenAI and your stack. All within a building experience you will love.
+GET STARTED
+SEE N8N IN ACTION
+Create workflows with OpenAI integrations
+773 integrations
+Popularity
+Google Sheets
+Telegram
+Gmail
+Supabase
+Google Drive
+HTTP Request
+Slack
+Airtable
+Microsoft Excel (OneDrive)
+Notion
+Discord
+Postgres
+MySQL
+GitHub
+Google Calendar
+MongoDB
+LOAD MORE
+Documentation
+READ OPENAI NODE DOCS + EXAMPLES
+Popular ways to use the OpenAI integration
+Angie, personal AI assistant with Telegram voice and text
+If
+Edit Fields (Set)
+Telegram
++5
+Fully automated AI video generation & multi-platform publishing
+Google Sheets
+HTTP Request
+If
++9
+Generate AI videos with Google Veo3, save to Google Drive and upload to YouTube
+Google Sheets
+HTTP Request
+If
++7
+AI-powered WhatsApp chatbot for text, voice, images, and PDF with RAG
+HTTP Request
+Edit Fields (Set)
+Switch
++15
+Personal life manager with Telegram, Google services & voice-enabled AI
+If
+Edit Fields (Set)
+Telegram
++6
+Generate AI viral videos with NanoBanana & VEO3, shared on socials via Blotato
+Google Sheets
+HTTP Request
+Merge
++12
+Automated LinkedIn content creation with GPT-4 and DALL-E for scheduled posts
+Merge
+LinkedIn
+Schedule Trigger
++5
+AI-powered WhatsApp chatbot 🤖📲 for text, voice, images & PDFs with memory 🧠
+HTTP Request
+If
+Edit Fields (Set)
++10
+Clone viral TikToks with AI avatars & auto-post to 9 platforms using Perplexity & Blotato
+Google Sheets
+HTTP Request
+Edit Fields (Set)
++6
+LOAD MORE
+Supported actions
+Text
+Image
+Audio
+File
+Conversation
+Video
+Message a Model
+Generate a model response with GPT 3, 4, 5, etc. using Responses API
+Classify Text for Violations
+Check whether content complies with usage policies
+About OpenAI
+OpenAI, the creator of ChatGPT, offers a range of powerful models including GPT-3, DALL·E, and Whisper. Leverage these models to build AI-powered workflows.
+RELATED CATEGORIES
+AI
+SIMILAR INTEGRATIONS
+AI Agent
+OpenAI
+Google Gemini
+Anthropic
+Summarization Chain
+Basic LLM Chain
+Question and Answer Chain
+LangChain Code
+GitHub Document Loader
+Embeddings Cohere
+See all integrations
+Trusted by teams building smarter workflows.
+OpenAI integration tutorials
+How to create a ChatGPT Discord bot
+TUTORIAL
+TUTORIAL
+How to create an AI bot in Telegram
+How to use OpenAI node with n8n to automate your workflows
+TUTORIAL
+TUTORIAL
+How to get started with ChatGPT in your n8n projects: 5 simple workflows
+How to create an AI-driven tweet generator bot in 10 minutes
+TUTORIAL
+Connect OpenAI with your company’s tech stack and create automation workflows
+CONTACT SALES
+Need help setting up your OpenAI integration?
+Discover our latest community's recommendations and join the discussions about OpenAI integration.
+How to define AI-powered Extra Workflow Inputs in AI tools?
+June 4, 2024
+·
+Artem
+Describe the question I need to pass to the tool some data from the AI Agent. Like, “task name” and “task tags” to create a task via Custom Workflow Tool. So I don’t know what to refer to in the Extra Inputs. Because th&hellip;
+OPEN TOPIC
+The prompt is not being executed
+August 20, 2024
+·
+Sérgio Eduardo Floresta Filho
+Hello! My goal is to use Google Forms to collect information from my clients and then use n8n to automate the processing of this information. My workflow involves: Collecting data through Google Forms. Using n8n to re&hellip;
+OPEN TOPIC
+How to handle multi-message prompts in OpenAI Chat node?
+October 18, 2025
+·
+Heisenbug
+Describe the problem/error/question I want to send multiple messages to the OpenAI Chat node (LangChain → LLM Prompt Template) in a single execution, simulating a conversation. The first message is fixed, and the followi&hellip;
+OPEN TOPIC
+OpenAI node - How to use the new Endpoint?
+December 30, 2025
+·
+Julien
+Is it possible to choose the Responses API or OpenAI ? It has been updated a few months ago by OpenAI, but the node still seems to be using the old Completions API. [https://platform.openai.com/docs/guides/migrate-to-re&hellip;
+OPEN TOPIC
+OpenAI not receicving JSON data from previous node
+August 26, 2024
+·
+Andrew Adawdad
+Describe the problem/error/question Im currently using the openAI node to send a text message to the system. I am sending the previous nodes JSON data, but the openai response says that im only sending {{ $json }} instea&hellip;
+OPEN TOPIC
+LOAD MORE
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+DANNY MELAMED
+I have found the holy grail of automation.
+LUISA VIDAL
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+FELIX LEBER
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+RIC NEVES
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+ROBYN TINDALL
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+NANBING
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+CHARLEY MANN
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+RAY FOURIE
+n8n is the glue that holds many of our systems together.
+PAUL COOK
+I can move fast, go deep when things get complex, and never feel boxed in.
+ALI MAZLOUM
+Simple enough to
+understand + sophisticated
+enough to ship
+START BUILDING
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+MERCH
+DOCS
+CHANGELOG
+STATUS
+EDUCATION
+AI AGENT REPORT
+EVENTS
+PARTNERS
+N8N ON SAP
+N8N ALTERNATIVES
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+This website uses cookies
+We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Read more
+Essential
+Functional
+Marketing
+Accept all
+Decline all
+Show details
