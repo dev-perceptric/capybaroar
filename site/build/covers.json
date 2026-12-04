@@ -154,5 +154,9 @@
   {"slug": "video-captioning-software", "type": "channel", "network": "youtube", "photo": "shape", "face": "jon"},
   {"slug": "short-form-video-analytics-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "metricool.com", "later.com"]},
   {"slug": "social-media-engagement-tools-for-small-business", "type": "list", "bg": "yolk", "tools": ["metricool.com", "hootsuite.com", "zoho.com", "socialpilot.co"]},
-  {"slug": "comment-management-software", "type": "list", "bg": "yolk", "tools": ["napoleoncat.com", "sproutsocial.com", "agorapulse.com", "sendible.com"]}
+  {"slug": "comment-management-software", "type": "list", "bg": "yolk", "tools": ["napoleoncat.com", "sproutsocial.com", "agorapulse.com", "sendible.com"]},
+  {"slug": "digital-asset-management-software-for-social-teams", "type": "calendar", "networks": ["pinterest", "instagram", "youtube", "linkedin", "threads"]},
+  {"slug": "content-pipeline-management-software", "type": "list", "bg": "yolk", "tools": ["asana.com", "trello.com", "planable.io", "monday.com"]},
+  {"slug": "creator-relationship-management-software", "type": "inbox", "networks": ["instagram", "tiktok", "youtube", "x"]},
+  {"slug": "ambassador-program-software", "type": "calendar", "networks": ["instagram", "tiktok", "facebook", "youtube", "linkedin"]}
 ]

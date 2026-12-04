@@ -1669,5 +1669,159 @@
     "start": "Price not shown",
     "free": false,
     "note": "The pricing page is a feature table with a \"Get pricing\" form and no prices. Stakeholders and reviewers appear as a row, but their limits did not come through in the captured text. No free plan or trial shown; book a demo."
+  },
+  "grin": {
+    "lines": [
+      "Free: $0/month + 20% management fee on wallet deposits",
+      "Starter: $200/month + 10% management fee on wallet deposits (30-day free trial)",
+      "Growth: $500/month + 7% management fee on wallet deposits",
+      "Scale: $1,500/month + 5% management fee on wallet deposits",
+      "Enterprise: custom pricing, annual agreement"
+    ],
+    "start": "Free; paid from $200/month",
+    "free": true,
+    "note": "Public prices, month to month, not priced per seat. Each plan adds a management fee when the brand funds its creator wallet (on Starter, a $1,000 deposit has a $100 fee). Starter has a 30-day free trial with a card or ACH on file."
+  },
+  "aspire": {
+    "lines": [
+      "No prices shown; book a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing link points to the Book a Demo page; no plans, prices or trial are shown. Ambassador features come from aspire.io/strategy/ambassador-marketing (aspire-ambassador.txt)."
+  },
+  "creatoriq": {
+    "lines": [
+      "No prices shown; request pricing"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page is a Request pricing form; a platform specialist shares pricing and packages on a call. No free plan or trial shown."
+  },
+  "upfluence": {
+    "lines": [
+      "Find High-Impact Creators: custom quote",
+      "Scale Creator Programs: custom quote",
+      "Run Programs on Autopilot: custom quote"
+    ],
+    "start": "Custom quote",
+    "free": false,
+    "note": "Pricing is modular and custom-quoted; the page names three plans but shows no prices. No free plan or trial shown. Upfluence is now part of Awin."
+  },
+  "modash": {
+    "lines": [
+      "Essentials: $199/month billed yearly ($2,388/year)",
+      "Performance: $499/month billed yearly ($5,988/year)",
+      "Enterprise: from $1,225/month billed yearly"
+    ],
+    "start": "$199/month (annual)",
+    "free": false,
+    "note": "Captured with yearly billing shown; monthly prices were not captured. 14-day free trial with no credit card. Payments and affiliate management start on Performance."
+  },
+  "traackr": {
+    "lines": [
+      "No prices shown; request pricing"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page is a Request pricing form for a call with a platform specialist. No free plan or trial shown."
+  },
+  "impact": {
+    "lines": [
+      "Starter: $30/month + 2.5% of revenue (Shopify, WooCommerce and other listed store platforms only)",
+      "Essentials: $500/month, includes up to $2,500/month in partner payouts",
+      "Pro: $2,500/month, includes up to $14,300/month in partner payouts",
+      "Enterprise: custom"
+    ],
+    "start": "$30/month + 2.5% of revenue",
+    "free": false,
+    "note": "Prices in USD. The FAQ lists \"Why do you require a 12-month contract?\" (answer not captured), so billing terms are unclear. Creator influencer management and advocate referral are listed from Essentials; Creator Premium and Advocate Premium are add-ons. Free for creators and publishers."
+  },
+  "hypeauditor": {
+    "lines": [
+      "No prices shown; book a demo",
+      "Free start: media plans, campaign management and demo versions of other features"
+    ],
+    "start": "Free start; price not shown",
+    "free": true,
+    "note": "The pricing link opens a Book your free demo page with no plan prices. It offers to start for free with media plans, campaign management and demo versions of other features."
+  },
+  "influencity": {
+    "lines": [
+      "Discover: $158/month billed yearly ($1,900/year)",
+      "Professional: $318/month billed yearly ($3,816/year)",
+      "Business: $1,118/month billed yearly ($13,420/year)",
+      "Enterprise: let's talk"
+    ],
+    "start": "$158/month (annual)",
+    "free": false,
+    "note": "Prices are in an embedded frame (app.influencity.com), captured in the Annual payment view (pay annually and get 20% off); monthly prices were not captured. 7-day free trial on all plans, no credit card."
+  },
+  "club": {
+    "lines": [
+      "Software plans (run it yourself): from $1,500/month billed annually",
+      "Co-Pilot (managed): $3,200/month billed annually",
+      "Auto-Pilot (managed): $3,950/month billed annually",
+      "All plans: 12-month contract, 8% CPA on in-app sales via discount codes, 4.79% transaction cost"
+    ],
+    "start": "$1,500/month (annual)",
+    "free": false,
+    "note": "The pricing page opened on the managed service view; the software plans show only a \"from\" price. Annual billing saves 25% (15% bi-annual, 10% quarterly). The homepage has a \"Sign up for free\" button but no free plan is described. brandbassador.com redirected to club.co when captured."
+  },
+  "duel": {
+    "lines": [
+      "No prices shown; book a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing link points to the Book a Demo page; no plans or prices are shown."
+  },
+  "socialladder": {
+    "lines": [
+      "No prices shown; request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The homepage FAQ lists \"Pricing?\" (answer not captured) and the pricing link is the Request a Demo page; no plans or prices are shown."
+  },
+  "socialsnowball": {
+    "lines": [
+      "No prices shown; book a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "socialsnowball.io/pricing returned Page Not Found when captured, so the Book Demo page was captured instead; no plans or prices are shown."
+  },
+  "influitive": {
+    "lines": [
+      "Customer Advocacy: talk with sales",
+      "Digital Community: talk with sales"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page names two plans with their features and a Talk with Sales button; no prices, free plan or trial are shown."
+  },
+  "roster": {
+    "lines": [
+      "Starter: flat monthly price, quote on a demo (1 program, 2 campaigns, 10 actions)",
+      "Growth: flat monthly price, quote on a demo (3 programs, 6 campaigns, 30 actions)",
+      "Pro: flat monthly price, quote on a demo (6 programs, 15 campaigns, 60 actions)",
+      "Enterprise: unlimited programs, quote on a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "Every plan is one flat monthly price set by program size; the page shows no numbers and says a demo gives real numbers. Roster takes no cut of sales. No free plan or trial shown."
+  },
+  "brandchamp": {
+    "lines": [
+      "Launch: book a demo",
+      "Essential: book a demo",
+      "Pro: book a demo",
+      "Premium: book a demo",
+      "Enterprise: custom quote"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The plans page lists features for Launch, Essential, Pro and Premium with Book a Demo buttons; no prices are shown. Unlimited segments, referrals, missions and admins; no hidden transaction or payment processing fees."
   }
 }

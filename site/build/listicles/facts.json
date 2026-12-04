@@ -12538,5 +12538,1183 @@
   "trialShort": null,
   "vendorBestFor": "High-volume, on-brand marketing teams",
   "kind": "a marketing platform that combines an AI-powered DAM with review and approval and a way to plan and manage content and creative work"
+ },
+ "grin": {
+  "id": "grin",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0/month",
+    "billing": "monthly",
+    "limits": "Plus a 20% management fee on wallet deposits; 2 live campaigns, 10 gifts in total, search 1,200 creators a month, unlimited Gia chat, CRM contacts and marketplace access"
+   },
+   {
+    "name": "Starter",
+    "price": "$200/month",
+    "billing": "monthly",
+    "limits": "Plus a 10% management fee on wallet deposits; 30 days free; unlimited live campaigns, 100 gifts a month, search 12,000 creators a month, export creator lists and contact emails"
+   },
+   {
+    "name": "Growth",
+    "price": "$500/month",
+    "billing": "monthly",
+    "limits": "Plus a 7% management fee on wallet deposits; multiple brands, 300 gifts a month, search 36,000 creators a month"
+   },
+   {
+    "name": "Scale",
+    "price": "$1,500/month",
+    "billing": "monthly",
+    "limits": "Plus a 5% management fee on wallet deposits; 1,000 gifts a month, search 120,000 creators a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Pricing, limits and terms set with the GRIN team; annual agreement, dedicated account manager"
+   }
+  ],
+  "priceFrom": "$200/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free plan: $0 a month plus a 20% management fee on wallet deposits; 2 live campaigns and 10 gifts in total",
+  "trial": "30 days of Starter free, card or ACH on file; $200 a month after day 30 unless you switch",
+  "networks": [],
+  "ai": "Gia, an AI agent, finds creators, drafts and sends outreach, builds campaigns and reports on results",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Gia drafts outreach and keeps every creator thread in one inbox",
+  "analytics": "Posts from program creators are found and tracked automatically, with impressions and engagement",
+  "reports": "See what every program delivered, in one place",
+  "mobileApp": null,
+  "bestFor": "brands that want an AI agent to find creators and run gifting, affiliate and paid programs",
+  "pros": [
+   "Gia, an AI agent, finds creators, drafts outreach and builds campaigns",
+   "Unlimited creator CRM, escrow wallet and payouts on every plan",
+   "Public prices from $0 a month, month to month, not priced per seat"
+  ],
+  "cons": [
+   "A management fee of 5% to 20% is added when you fund the creator wallet",
+   "Multiple brands start on Growth at $500 a month"
+  ],
+  "quotes": {
+   "kind": "CREATOR MARKETING FOR BRANDS",
+   "what": "GRIN finds creators, drafts the outreach and runs gifting, affiliate and paid programs, with one wallet for creator payments.",
+   "crm": "Unlimited CRM | Every creator and prospect, with no per-contact billing.",
+   "contracts": "Agree terms with creators in one deal record that locks at acceptance.",
+   "payments": "Fund your wallet. Creator fees are held in escrow and paid out through Stripe, and commissions are paid from the same wallet.",
+   "campaigns": "Gifting, paid partnerships, affiliate and UGC on every plan.",
+   "tracking": "Posts from your program creators are found and tracked automatically, with impressions and engagement.",
+   "reports": "See what every program delivered, in one place.",
+   "ai": "Ask in plain language and Gia finds creators, drafts and sends outreach, builds campaigns and reports on results.",
+   "inbox": "Gia drafts outreach and keeps every creator thread in one inbox.",
+   "marketplace": "Creators discover your programs and apply to join, on every plan, including Free.",
+   "priceFrom": "Plans from $0 to $1,500 a month",
+   "fees": "One plan price, plus a management fee when you fund your wallet for creators.",
+   "free": "$0 a month | + 20% management fee on wallet deposits",
+   "starter": "$200 a month | + 10% management fee on wallet deposits",
+   "growth": "Best for: Growing and multi-brand programs",
+   "trial": "30 days of Starter free. Card or ACH on file; $200 a month after day 30 unless you switch.",
+   "monthly": "Public pricing, month to month",
+   "seats": "Not priced per seat",
+   "creatorEarnings": "GRIN takes nothing from creator earnings",
+   "shopify": "Shopify in one click",
+   "enterprise": "Annual agreement",
+   "users": "5,000 | brands since 2017",
+   "vendorBestFor": "A bigger creator program. Without a bigger team."
+  },
+  "name": "GRIN",
+  "home": "https://grin.co",
+  "pricing": "https://grin.co/pricing",
+  "domain": "grin.co",
+  "captured": "December 2026",
+  "priceShort": "$200/mo",
+  "priceLine": "Free $0, Starter $200, Growth $500 and Scale $1,500 a month, month to month, plus a 5% to 20% management fee on wallet deposits",
+  "freeShort": "Free plan",
+  "freeLine": "$0 a month plus a 20% wallet fee; 2 live campaigns and 10 gifts in total",
+  "trialShort": "30 days",
+  "vendorBestFor": "Brands growing a creator program without a bigger team",
+  "kind": "a creator marketing platform for brands where Gia, an AI teammate, finds creators, drafts outreach and runs gifting, affiliate and paid programs, with one wallet for creator payments"
+ },
+ "aspire": {
+  "id": "aspire",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Book a demo; no prices shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI Creator Discovery finds best-fit creators using plain language; workflow automations",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Track creator content from click to checkout",
+  "reports": "Visual dashboards for sales, engagement, clicks, content and posting frequency",
+  "mobileApp": null,
+  "bestFor": "e-commerce brands that want creator, affiliate and ambassador programs with Shopify",
+  "pros": [
+   "AI Creator Discovery and a large creator marketplace",
+   "Contact Hub keeps every creator and collaboration in one view",
+   "Ambassador programs with contracts, follow-ups and an influencer CRM"
+  ],
+  "cons": [
+   "No prices on its site; you book a demo",
+   "Built around Shopify stores and e-commerce brands"
+  ],
+  "quotes": {
+   "kind": "The all-in-one creator marketing platform",
+   "what": "Aspire combines technology, data, and human expertise to turn creator partnerships into predictable, scalable growth.",
+   "discovery": "AI Creator Discovery | Find best-fit creators using plain language, not cookie-cutter filters",
+   "marketplace": "Let the world's largest marketplace bring creators to you",
+   "crm": "Contact Hub | Every creator. Every collaboration. One view.",
+   "incentives": "Personalized Incentives | Tailor agreements, commissions, and rewards to the creator.",
+   "automation": "Workflow Automations | Run the busywork once. Then never again.",
+   "seeding": "Product seeding without the back-and-forth.",
+   "storefronts": "Give creators a shoppable page that pulls live from your store.",
+   "tracking": "Follow every post from click to checkout. Know which creators are moving product and put more behind what's working.",
+   "recruit": "Connect Shopify to see which creators are already buying your products, then invite them to promote what they already love.",
+   "ambassador": "Ambassador Program | Build a creator roster that grows with your brand, long-term.",
+   "ambassadorPage": "Mobilize a loyal ambassador army",
+   "ambassadorScale": "Simplify communication, automate manual workflows, and scale to thousands of ambassadors.",
+   "contracts": "Add a step to virtually meet & greet your new ambassadors, automate follow-ups, and seamlessly send and sign contracts.",
+   "ambassadorCrm": "Keep track of birthdays, addresses, and more in your influencer CRM.",
+   "ambassadorRoi": "Monitor sales, engagement, clicks, content, and posting frequency in robust visual dashboards. Reward top performers, and nurture new VIP customers to rise to the top.",
+   "invite": "Post your campaign on the world’s largest Creator Marketplace, invite top customers, or search for new creators.",
+   "noPrices": "SEE ASPIRE IN ACTION - BOOK YOUR DEMO",
+   "users": "Trusted by 800+ brands",
+   "vendorBestFor": "Powering commerce through creators"
+  },
+  "name": "Aspire",
+  "home": "https://www.aspire.io",
+  "pricing": "https://www.aspire.io/book-a-demo",
+  "domain": "aspire.io",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; book a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "E-commerce brands",
+  "kind": "an all-in-one creator marketing platform for e-commerce brands that turns creator partnerships into growth, with AI creator discovery, a creator marketplace and Shopify tools"
+ },
+ "creatoriq": {
+  "id": "creatoriq",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Request pricing; a platform specialist shares pricing and packages"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Applied Creator Intelligence: AI to find, vet and measure creators, and an analytics agent grounded in your campaign data",
+  "mcp": "Extensible via MCP, tech stack integrations and a bi-directional API",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "100s of metrics and a measurement suite; an analytics agent answers questions from your campaign data",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "enterprise brands and agencies that run creator programs across many brands, markets and teams",
+  "pros": [
+   "Search what 20M creators post, with up to 12 months of content refreshed daily",
+   "Always-on brand safety flags for creator content",
+   "Extensible via MCP and a bi-directional API"
+  ],
+  "cons": [
+   "No prices on its site; you request pricing",
+   "Built for enterprise programs, which may be more than a small brand needs"
+  ],
+  "quotes": {
+   "kind": "CreatorIQ is enterprise infrastructure that connects every creator, campaign, and signal into one compounding intelligence advantage.",
+   "discover": "Search what 20M creators actually post, with up to 12 months of content refreshed daily",
+   "protect": "Vet creator content at a scale no manual review process can replicate.",
+   "safety": "always-on risk flags help you partner with confidence and catch issues early",
+   "measure": "Turn information into insight with defensible answers from your analytics agent grounded in your own campaign data. Leverage 100s of metrics and a robust measurement suite",
+   "scale": "Expand your program across teams, brands, and markets without adding complexity.",
+   "mcp": "built on the Creator Graph® and extensible via MCP, leading tech stack integrations, and a bi-directional API",
+   "governance": "CreatorIQ gives enterprises the governance, measurement, safety, and scale their programs demand.",
+   "products": "Creator Discovery | Creator Evaluation | Creator Management | Campaign Execution | Measurement",
+   "pay": "CreatorIQ Recruit | CreatorIQ Convert | CreatorIQ Pay",
+   "reviewPayments": "Having a central location for creator communications, payments, + documents saves so many headaches.",
+   "ai": "Explore AI built to help enterprise brands find, vet, and measure creators",
+   "noPrices": "Request | pricing | Give you more information on our pricing and packages",
+   "users": "Trusted by 1,300+ of the world's most innovative brands and agencies",
+   "roi": "373% creator program ROI over three years",
+   "vendorBestFor": "If your operation spans multiple brands, markets, or teams"
+  },
+  "name": "CreatorIQ",
+  "home": "https://www.creatoriq.com",
+  "pricing": "https://www.creatoriq.com/-pricing-request-page",
+  "domain": "creatoriq.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request pricing from a platform specialist",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Enterprise brands and agencies across many brands, markets and teams",
+  "kind": "an enterprise creator marketing platform that connects every creator, campaign and signal in one place, with AI to find, vet and measure creators"
+ },
+ "upfluence": {
+  "id": "upfluence",
+  "plans": [
+   {
+    "name": "Find High-Impact Creators",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote; search and contact creators, recruitment pages, mass outreach, AI e-mail assistant"
+   },
+   {
+    "name": "Scale Creator Programs",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote; adds Jaice AI campaign creation, e-commerce integrations, sales tracking with no fees, bulk product sending, creator marketplace, real-time campaign analytics"
+   },
+   {
+    "name": "Run Programs on Autopilot",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote; adds budget management, bulk global payouts in local currencies, compliant payments, tax forms and invoicing"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Jaice, an AI campaign co-pilot for creator selection, outreach and campaign creation",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Sales and ROI tracking with a custom dashboard and individual tracking links",
+  "reports": "Aggregate campaign results in a custom dashboard",
+  "mobileApp": null,
+  "bestFor": "e-commerce brands that run influencer, affiliate and ambassador programs",
+  "pros": [
+   "Jaice AI co-pilot for creator selection and outreach",
+   "Contract templates, outreach templates and unique promo codes",
+   "Pays creators in any currency, with KYC checks and tax forms handled"
+  ],
+  "cons": [
+   "Pricing is custom-quoted, with no prices on its page",
+   "Global payouts and tax forms are on the top plan"
+  ],
+  "quotes": {
+   "kind": "Influencer Marketing Platform",
+   "what": "Influencer marketing, affiliate programs, creator management, user generated content, brand ambassadors: build valuable partnerships to grow your business.",
+   "crm": "CREATOR RELATIONSHIP MANAGEMENT | Save time on influencer management",
+   "workflow": "See all creators hired, drafts submitted, sales generated, and payments issued in one place.",
+   "contracts": "Upfluence provides influencer contract templates and influencer outreach email templates to make your life easier and streamline the hiring process.",
+   "codes": "Create unique, custom promotion codes from within Upfluence.",
+   "payments": "Easily pay creators in a 100% secure and compliant way, in any currency.",
+   "kyc": "Upfluence collects creator payout details with built-in KYC verification and secure document collection.",
+   "tracking": "Get precise sales tracking and ROI calculation for any influencer and affiliate campaign",
+   "dashboard": "Aggregate campaign results in a custom dashboard",
+   "ai": "Jaice is the first AI campaign co-pilot that works like a true teammate",
+   "marketplace": "15+ million creators, ready to work",
+   "pricing": "Upfluence pricing is modular and custom-quoted.",
+   "plans": "Find High-Impact Creators | Scale Creator Programs | Run Programs on Autopilot",
+   "payoutsTop": "Send bulk global payouts in local currencies | Simplify tax forms & invoicing process",
+   "awin": "Upfluence is now part of Awin",
+   "vendorBestFor": "For brands & agencies looking to quickly and easily search and contact creators who match their audience, at scale."
+  },
+  "name": "Upfluence",
+  "home": "https://www.upfluence.com",
+  "pricing": "https://www.upfluence.com/pricing/",
+  "domain": "upfluence.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Custom quote for three modular plans",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Brands and agencies that run influencer and affiliate programs",
+  "kind": "an influencer marketing platform, now part of Awin, for influencer, affiliate and ambassador programs, with creator search, outreach, promo codes and creator payments"
+ },
+ "modash": {
+  "id": "modash",
+  "plans": [
+   {
+    "name": "Essentials",
+    "price": "$199/month",
+    "billing": "yearly",
+    "limits": "$2,388 billed yearly; up to 100 creators, 2 team members, 300 opened profiles, 150 unlocked creator emails, 100 creators' content tracked; Manage, Discover, Track, Email, AI connector (MCP), Shopify integration, gifting"
+   },
+   {
+    "name": "Performance",
+    "price": "$499/month",
+    "billing": "yearly",
+    "limits": "$5,988 billed yearly; up to 250 creators, 5 team members, 800 opened profiles, 400 unlocked creator emails, 250 creators' content tracked; adds payments and affiliate management (0% fee on payouts up to $10K/yr)"
+   },
+   {
+    "name": "Enterprise",
+    "price": "$1,225/month",
+    "billing": "yearly",
+    "limits": "Starts at $1,225 a month billed yearly; above 250 creators, more team members and limits, custom domain for links"
+   }
+  ],
+  "priceFrom": "$199/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card required",
+  "networks": [
+   "instagram",
+   "tiktok",
+   "youtube"
+  ],
+  "ai": "AI Search to find and vet creators",
+  "mcp": "AI connector (MCP) on every plan",
+  "approvals": null,
+  "inbox": "Email with creator and campaign info next to the thread, with Gmail and Outlook sync",
+  "analytics": "Automatic content collection and performance tracking, without creators signing up",
+  "reports": "Campaign reporting with Shopify data in one place",
+  "mobileApp": null,
+  "bestFor": "Shopify brands that want one place to find, manage, track and pay creators",
+  "pros": [
+   "CRM for creator contacts, notes, statuses and history",
+   "Tracks creator content automatically, without creators signing up",
+   "AI connector (MCP) on every plan"
+  ],
+  "cons": [
+   "From $199 a month billed yearly",
+   "Creator payments and affiliate tools start on Performance at $499"
+  ],
+  "quotes": {
+   "kind": "Shopify-first influencer marketing platform to find creators, manage partnerships, track performance, and pay creators from one place.",
+   "crm": "Keep every collaboration organized from start to finish with one CRM for contacts, notes, statuses, history, and performance context.",
+   "discover": "Find and vet the right creators fast with AI Search, filters, and audience analytics across Instagram, TikTok, and YouTube.",
+   "email": "Email with full context: creator and campaign info lives right next to the thread (Gmail/Outlook sync).",
+   "track": "Automatic content collection and performance tracking, without creators signing up.",
+   "pay": "Send fast, secure payments to creators worldwide.",
+   "gifting": "Send products at scale, cut “address & size” follow-ups, and track what gets posted automatically.",
+   "affiliates": "Links + codes, attribution, and automated payouts (without stitching systems together).",
+   "shopify": "Two-way sync between Shopify and Modash",
+   "priceFrom": "$199 | / month | billed yearly | $2,388",
+   "performance": "$499 | billed yearly | $5,988",
+   "enterprise": "Starts at | $1,225 | / month (billed yearly)",
+   "mcp": "AI connector (MCP)",
+   "payments": "Payments | (0% fee on payouts up to $10K/yr)",
+   "upgrade": "Upgrade for payments and affiliates.",
+   "trial": "14-day free trial • No credit card required",
+   "users": "2,800+ in-house teams already run paid partnerships, gifting, and affiliates with Modash",
+   "vendorBestFor": "Built for brands using Shopify"
+  },
+  "name": "Modash",
+  "home": "https://www.modash.io",
+  "pricing": "https://www.modash.io/pricing",
+  "domain": "modash.io",
+  "captured": "December 2026",
+  "priceShort": "$199/mo",
+  "priceLine": "Essentials $199 and Performance $499 a month billed yearly; Enterprise from $1,225 a month billed yearly",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "In-house teams and brands using Shopify",
+  "kind": "a Shopify-first influencer marketing platform to find creators, manage partnerships, track performance and pay creators from one place"
+ },
+ "traackr": {
+  "id": "traackr",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Request pricing; schedule a call with a platform specialist"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Abigail, an AI creator marketing strategist, builds creator shortlists, AI-assisted workflows and reports",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Creator data and benchmarks across 70 countries",
+  "reports": "Abigail generates reports showing what worked and what did not",
+  "mobileApp": null,
+  "bestFor": "global brands that want creator data, benchmarks and measurement across markets",
+  "pros": [
+   "Abigail turns a campaign brief into a ranked creator shortlist",
+   "AI-assisted workflows to activate creators at scale",
+   "Benchmarks across 70 countries"
+  ],
+  "cons": [
+   "No prices on its site; you request pricing",
+   "Its pages focus on data and measurement more than on creator payments"
+  ],
+  "quotes": {
+   "kind": "The AI creator marketing platform powering the top‑performing brands.",
+   "abigail": "Uncover the growth levers hiding in your creator data and action them at scale with Abigail, the AI creator marketing strategist.",
+   "plan": "Turn a campaign brief into the best-fit creator shortlist — automatically.",
+   "activate": "we help you do it with AI-assisted workflows that turn strategy into results",
+   "measure": "Abigail generates reports showing you exactly what worked and what didn’t",
+   "countries": "70 | countries supported and benchmarked providing global reach with local precision",
+   "noPrices": "Request pricing | Schedule a call with one of our platform specialist to get you more information on our pricing and packages",
+   "danone": "How Danone used Traackr to give 18 markets a shared way to measure creator performance.",
+   "vendorBestFor": "Executives | Program owners | Practitioners | Global enterprises"
+  },
+  "name": "Traackr",
+  "home": "https://www.traackr.com",
+  "pricing": "https://www.traackr.com/pricing",
+  "domain": "traackr.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request pricing",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Global enterprises, program owners and practitioners",
+  "kind": "an AI creator marketing platform where Abigail, an AI strategist, plans, activates and measures creator programs from your creator data"
+ },
+ "impact": {
+  "id": "impact",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$30/month",
+    "billing": "unclear",
+    "limits": "Plus 2.5% of revenue; only for Shopify, WooCommerce, BigCommerce, Adobe Commerce, Squarespace, Ecwid, Shoplazza, nopCommerce and Zoho Commerce; basic tracking and reporting, partner recommendations, no add-ons"
+   },
+   {
+    "name": "Essentials",
+    "price": "$500/month",
+    "billing": "unclear",
+    "limits": "For brands driving up to $2m a year in ecommerce revenue; includes up to $2,500 a month in partner payouts; Partner Marketplace, creator influencer management, advocate customer referral"
+   },
+   {
+    "name": "Pro",
+    "price": "$2,500/month",
+    "billing": "unclear",
+    "limits": "For brands driving $2m to $15m a year; includes up to $14,300 a month in partner payouts; API-based tracking, custom commission rates, Data Lab"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom; white-labeled partner portal, multi-touch attribution"
+   }
+  ],
+  "priceFrom": "$30/month",
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Tracking, reporting and attribution for affiliate, creator and referral partners",
+  "reports": "All tracking and reporting from Essentials; Data Lab analytics on Pro",
+  "mobileApp": null,
+  "bestFor": "ecommerce brands that run affiliate, creator and referral partners in one platform",
+  "pros": [
+   "Creator recruitment, contracts, payments and reporting in one view",
+   "Pays partners in 70+ currencies",
+   "Self-serve Starter from $30 a month for some store platforms"
+  ],
+  "cons": [
+   "Creator influencer management starts on Essentials at $500 a month",
+   "Its FAQ mentions a 12-month contract"
+  ],
+  "quotes": {
+   "kind": "impact.com is the partnership management platform connecting brands with affiliate publishers, creators, and advocates to drive measurable results and revenue.",
+   "creators": "Find the right creators and get campaigns live faster, with performance and payments handled in one place.",
+   "influencers": "Centralize recruitment, contracts, payments, and reporting, and swap the spreadsheets for one clear view.",
+   "advocates": "Expand beyond traditional affiliates—empower customers, employees, and fans to refer new business, with tracking and rewards built in.",
+   "referral": "Turn your top brand advocates into your best acquisition channel, with every referral tracked and rewarded automatically.",
+   "pay": "Automate affiliate contracts and payouts in 70+ currencies",
+   "partners": "Find and vet affiliates and publishers from 250K+ partners",
+   "priceFrom": "Start self-serve from $30/mo, or talk to us about a plan built to scale.",
+   "starter": "$30/mo | 2.5% of revenue | Available only for: Shopify, WooCommerce, BigCommerce, Adobe Commerce, Squarespace, Ecwid, Shoplazza, nopCommerce, Zoho Commerce",
+   "essentials": "$500/mo | includes up to $2,500/mo in partner payouts | Creator—influencer management | Advocate—customer referral",
+   "pro": "$2,500/mo | Includes up to $14,300/mo in partner payouts",
+   "enterprise": "Custom partner payouts",
+   "contract": "Why do you require a 12-month contract?",
+   "usd": "All plan prices and included partner payout amounts are in USD.",
+   "users": "Join 6,500+ brands driving efficiency, deeper insights, and sustained growth with impact.com",
+   "vendorBestFor": "For brands working with influencers"
+  },
+  "name": "impact.com",
+  "home": "https://impact.com",
+  "pricing": "https://impact.com/pricing/",
+  "domain": "impact.com",
+  "captured": "December 2026",
+  "priceShort": "$30/mo",
+  "priceLine": "Starter $30 a month plus 2.5% of revenue, Essentials $500 and Pro $2,500 a month, Enterprise custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Brands running affiliate, creator and referral partnerships",
+  "kind": "a partnership management platform that connects brands with affiliate publishers, creators and advocates, with recruitment, contracts, tracking and payouts"
+ },
+ "hypeauditor": {
+  "id": "hypeauditor",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Book a demo; you can start with free media plans, campaign management and demo versions of other features"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Start for free with media plans, campaign management and demo versions of other features",
+  "trial": null,
+  "networks": [
+   "instagram",
+   "youtube",
+   "tiktok",
+   "x",
+   "twitch"
+  ],
+  "ai": "AI search, AI fraud detection, an AI companion and one-click AI outreach",
+  "mcp": "API and MCP listed in its menu",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Creator analytics with 35+ vetting metrics, fraud detection and competitor analysis",
+  "reports": "Campaign reports from creator lists to a final report",
+  "mobileApp": null,
+  "bestFor": "brands and agencies that want to vet creators for fake followers before they partner",
+  "pros": [
+   "Fraud detection and 35+ metrics to vet creators",
+   "Built-in CRM, automated contracting and payment tracking",
+   "Start free with media plans and campaign management"
+  ],
+  "cons": [
+   "No prices on its pricing page; you book a demo",
+   "Built for vetting and analytics, so ambassador tasks may need another tool"
+  ],
+  "quotes": {
+   "kind": "Influencer marketing platform to find, vet, and activate creators, analyze competitors, and leverage emerging trends to create winning campaigns",
+   "manage": "AI companion | Built-in CRM | Automated contracting | Payment tracking | One-click AI outreach",
+   "irm": "Track communications, sort out contracts, send briefs, approve drafts, and finalize payments",
+   "discover": "Instagram, YouTube, TikTok, X, Twitch",
+   "database": "228.2M influencers in our database",
+   "vetting": "35+ metrics for influencer vetting",
+   "fraud": "Best-in-class fraud detection | Authenticity checks",
+   "fraudRate": "Of all known fraud activity detected",
+   "outreach": "Enhance your influencer recruitment process with dedicated landing pages that attract creators",
+   "campaign": "Keep track of your campaign at every stage, from creating influencer lists to generating a final campaign report.",
+   "competitors": "Competitor analysis | Competitor benchmarking",
+   "mcp": "API and MCP",
+   "free": "Start with free media plans, campaign management, and demo versions of other features | Get started for free",
+   "noPrices": "Book your free demo",
+   "vendorBestFor": "Join the growing network of brands and agencies using HypeAuditor today"
+  },
+  "name": "HypeAuditor",
+  "home": "https://hypeauditor.com",
+  "pricing": "https://hypeauditor.com/pricing/",
+  "domain": "hypeauditor.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; book a demo or start free with limited features",
+  "freeShort": "Free start",
+  "freeLine": "Free media plans, campaign management and demo versions of other features",
+  "trialShort": null,
+  "vendorBestFor": "Brands and agencies",
+  "kind": "an AI-powered influencer marketing platform to find, vet and activate creators, with fraud detection, creator analytics and campaign management"
+ },
+ "influencity": {
+  "id": "influencity",
+  "plans": [
+   {
+    "name": "Discover",
+    "price": "$158/month",
+    "billing": "yearly",
+    "limits": "$1,900 billed yearly; 5,000 discovery results a month, 30 creator insight tokens a month, 1 user; find and analyze influencers, verified contacts, exports"
+   },
+   {
+    "name": "Professional",
+    "price": "$318/month",
+    "billing": "yearly",
+    "limits": "$3,816 billed yearly; 10,000 discovery results, 150 tokens a month, 30 tracked profiles, 3 users; influencer CRM, rosters for approval, bulk outreach, sequences, campaign results"
+   },
+   {
+    "name": "Business",
+    "price": "$1,118/month",
+    "billing": "yearly",
+    "limits": "$13,420 billed yearly; unlimited discovery results, 1,000 tokens a month; multiple campaigns, automated workflows, end-to-end management"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Let's talk; unlimited workspaces, API access"
+   }
+  ],
+  "priceFrom": "$158/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "7-day free trial on all plans, no credit card required",
+  "networks": [
+   "tiktok",
+   "instagram",
+   "youtube",
+   "twitch"
+  ],
+  "ai": "AI-powered tools to filter influencers",
+  "mcp": "MCP to use Influencity Data with Claude and ChatGPT",
+  "approvals": "Share interactive rosters for approval on Professional",
+  "inbox": null,
+  "analytics": "Campaign results, tracked social content and stories",
+  "reports": "Campaign reports you can compile and share",
+  "mobileApp": null,
+  "bestFor": "brands and agencies that want influencer discovery, a CRM and campaign tools with public prices",
+  "pros": [
+   "Public prices with a 7-day free trial and no card",
+   "Influencer CRM, bulk outreach and sequences on Professional",
+   "MCP to use its data with Claude and ChatGPT"
+  ],
+  "cons": [
+   "From $158 a month billed yearly, and the CRM starts on Professional at $318",
+   "Discover plan has 1 user"
+  ],
+  "quotes": {
+   "kind": "Influencer Relationship Management | Your processes in one central hub",
+   "discover": "Influencer Discover | Find the influencers that work for you",
+   "database": "Influencer Database | Curate lists and manage relationships",
+   "payments": "Influencer Payments | Pay multiple influencers in any currency",
+   "seeding": "Influencer Seeding | Integrate your e-commerce store",
+   "recruit": "Recruit Influencers | Find influencers interested in your brand",
+   "mcp": "MCP | Use Influencity Data with Claude and ChatGPT",
+   "trial": "7-DAY FREE TRIAL ON ALL PLANS",
+   "noCard": "No credit card required",
+   "discoverPlan": "Discover | $158 | /month | $1,900 | billed yearly -",
+   "professional": "Professional | $318 | $3,816",
+   "business": "Business | $1,118 | $13,420",
+   "annual": "Pay annually and get | 20% off",
+   "crm": "Organize your Influencer CRM deftly | Share interactive rosters for approval | Send bulk outreach emails | Automate follow-ups & sequences",
+   "results": "Auto-track social content & stories | Measure campaign results",
+   "users": "Trusted by Leading Brands in 70+ Countries",
+   "channels": "+295M TikTok influencers at your fingertips",
+   "vendorBestFor": "Brands | Use tools that grow with your brand | Agencies | Deliver the results your clients need"
+  },
+  "name": "Influencity",
+  "home": "https://influencity.com",
+  "pricing": "https://influencity.com/pricing/",
+  "domain": "influencity.com",
+  "captured": "December 2026",
+  "priceShort": "$158/mo",
+  "priceLine": "Discover $158, Professional $318 and Business $1,118 a month billed yearly; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Brands, agencies and e-commerce",
+  "kind": "an influencer marketing platform with influencer discovery, an influencer relationship manager, campaign tools, payments and reports, plus social media tools"
+ },
+ "club": {
+  "id": "club",
+  "plans": [
+   {
+    "name": "Software plans",
+    "price": "$1,500/month",
+    "billing": "yearly",
+    "limits": "From $1,500 a month billed annually; you run the program yourself with the full platform and support"
+   },
+   {
+    "name": "Co-Pilot",
+    "price": "$3,200/month",
+    "billing": "yearly",
+    "limits": "Billed annually; managed service, everything in Pro, your own Brand Executive, 15 hours of hands-on work a month"
+   },
+   {
+    "name": "Auto-Pilot",
+    "price": "$3,950/month",
+    "billing": "yearly",
+    "limits": "Billed annually; fully run for you by a senior team, 30 hours a month"
+   }
+  ],
+  "priceFrom": "$1,500/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": "Review every submission and approve it or not; Club then pays the reward automatically",
+  "inbox": null,
+  "analytics": "Every sale is tracked to the member who drove it",
+  "reports": "Bespoke data reporting on Auto-Pilot",
+  "mobileApp": null,
+  "bestFor": "DTC brands that turn customers into ambassadors with codes, missions and rewards",
+  "pros": [
+   "Unlimited ambassadors, missions and admin seats on every plan",
+   "Every member gets a discount code and link, with sales tracked",
+   "Pays rewards in cash, store gift cards or free products"
+  ],
+  "cons": [
+   "From $1,500 a month billed annually, on a 12-month contract",
+   "An 8% CPA and a 4.79% transaction cost apply"
+  ],
+  "quotes": {
+   "kind": "Club is the community-led growth platform: your customers and new creators post about you, drive sales and get rewarded for it.",
+   "how": "From then on your community drives revenue with their own discount codes, and you reward them with cash, gift cards for your store or free products.",
+   "recruit": "Every customer is invited to join your club right after they buy.",
+   "missions": "Start from 100+ ready-made missions, of two kinds:",
+   "content": "Stories, reels, posts, TikToks and reviews, ready to reuse in your ads.",
+   "codes": "Every member gets their own discount code and link to share. Every sale is tracked to the person who drove it, so you know exactly who sells.",
+   "approve": "Review every submission and approve it or not. Club then pays the reward automatically.",
+   "unlimited": "Unlimited ambassadors, missions and seats on every plan.",
+   "software": "From $1,500/mo billed annually",
+   "managed": "From $3,200/mo billed annually",
+   "coPilot": "Co-Pilot | $3,200 | 15 hrs/month hands-on",
+   "autoPilot": "Auto-Pilot | $3,950 | 30 hrs/month hands-on",
+   "terms": "12-month contract | 8% CPA on your own affiliates (in-app sales via discount codes) | 4.79% transaction cost",
+   "discounts": "Pay annually for 25% off, bi-annually for 15% off or quarterly for 10% off.",
+   "every": "Unlimited admin seats | Mission maker | Template missions | Discount codes | Auto recruit | Levels (loyalty)",
+   "users": "Trusted by 300+ DTC brands",
+   "vendorBestFor": "Club.co is built specifically for DTC and eCommerce brands"
+  },
+  "name": "Club",
+  "home": "https://club.co",
+  "pricing": "https://club.co/pricing/",
+  "domain": "club.co",
+  "captured": "December 2026",
+  "priceShort": "$1,500/mo",
+  "priceLine": "Software plans from $1,500 a month billed annually; managed Co-Pilot $3,200 and Auto-Pilot $3,950 a month billed annually",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "DTC and ecommerce brands",
+  "kind": "a community-led growth platform for DTC brands where customers and new creators post about you, drive sales with their own codes and get rewarded"
+ },
+ "duel": {
+  "id": "duel",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Book a demo; no prices shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "tiktok",
+   "instagram",
+   "youtube",
+   "pinterest",
+   "facebook"
+  ],
+  "ai": "AI-powered moderation, tagging and performance-based sorting of creator content",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "100+ metrics across filterable, exportable dashboards",
+  "reports": "Track, measure and report on the value of creator programs",
+  "mobileApp": null,
+  "bestFor": "enterprise consumer brands with large ambassador, creator and employee advocate programs",
+  "pros": [
+   "Programs for ambassadors, creators, employees and store staff",
+   "Manages promotions and codes across tens of thousands of creators",
+   "100+ metrics in exportable dashboards"
+  ],
+  "cons": [
+   "No prices on its site; you book a demo",
+   "Made for large brands, so it may be more than a small program needs"
+  ],
+  "quotes": {
+   "kind": "Duel gives the world’s most talked-about brands a single place to build, manage and scale their creator advocate communities, from social creators and brand ambassadors to store associates and industry professionals.",
+   "types": "Ambassador and affiliate programs for your pro and semi-pro creator community",
+   "employees": "Programs for employee advocates, store associates and public-facing teams",
+   "codes": "Manage and scale promotions and codes across tens of thousands of creators.",
+   "payments": "creator affiliate revenue: with fully managed affiliate payments or integration with major affiliate platforms",
+   "rights": "Effortless Rights management: reward and compensate creators for content licensing, whitelisting, and boosting.",
+   "ai": "Reduce content management overhead with AI-powered moderation, tagging and performance-based sorting.",
+   "tracking": "Track social posting on every major social platform, including TikTok, Instagram, YouTube, YT Shorts, Pinterest, Facebook",
+   "scale": "Scale from 1000 to 100,000 advocates seamlessly",
+   "metrics": "Track, measure, and report on the value your creator programs are generating with 100+ metrics across filterable, exportable dashboards.",
+   "security": "ISO 27001 certified, SOC 2 Type II coming Q4 2026, GDPR compliant",
+   "noPrices": "Book a personalized demo of Duel",
+   "vendorBestFor": "Duel is the market leader for enterprise brands building creator ecosystems"
+  },
+  "name": "Duel",
+  "home": "https://www.duel.tech",
+  "pricing": "https://www.duel.tech/book-your-demo-today",
+  "domain": "duel.tech",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; book a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Enterprise consumer brands",
+  "kind": "a brand advocacy platform where consumer brands build, manage and scale communities of creators, brand ambassadors, store associates and industry professionals"
+ },
+ "socialladder": {
+  "id": "socialladder",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Request a demo; no prices shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI-driven content review pre-screens ambassador submissions; AI Agents engage community members",
+  "mcp": null,
+  "approvals": "AI-driven content review pre-screens every ambassador submission against your brand criteria",
+  "inbox": null,
+  "analytics": "Ambassador impact, campaign ROI and benchmarks with real-time reporting",
+  "reports": "Real-time reporting on engagement, conversions and EMV",
+  "mobileApp": null,
+  "bestFor": "brands that run ambassador, campus rep and community programs with tasks and rewards",
+  "pros": [
+   "Recruiting, onboarding, tasks and rewards in one place",
+   "AI content review pre-screens ambassador posts",
+   "Templates for campus reps, field marketing and referrals"
+  ],
+  "cons": [
+   "No prices on its site; you request a demo",
+   "Its FAQ asks whether it has a creator database, so check before you buy"
+  ],
+  "quotes": {
+   "kind": "The only true end-to-end brand ambassador management platform that empowers your brand to identify, engage, and scale your community of brand advocates and ambassadors",
+   "manage": "Manage recruiting, onboarding, communication, tasking, and rewards in one centralized space",
+   "ai": "Our AI-driven content review pre-screens every ambassador submission against your brand criteria, cutting review times from days to seconds.",
+   "agents": "SocialLadder’s AI Agents engage your community based on who each member is and where they are in their journey with your brand",
+   "roi": "Measure what matters—from community engagement, conversions to EMV. Get full visibility into ambassador impact, campaign ROI, and performance benchmarks with real-time reporting.",
+   "useCases": "BRAND COMMUNITY | CAMPUS REPS | INFLUENCER MANAGEMENT | FIELD MARKETING | REFERRAL MARKETING",
+   "tasks": "Assign and track targeted tasks | Automate rewards and payments",
+   "all": "SocialLadder is an all-in-one platform that enables brands to track and and manage influencers, brand ambassadors, street teams, affiliates, college reps and advocates from one single platform.",
+   "community": "SocialLadder now powers a fully branded, mobile-first community layer",
+   "database": "Do you have a database of influencers or ambassadors?",
+   "noPrices": "Please fill out the form to request your free, tailored demo",
+   "vendorBestFor": "DTC & eCOMMERCE | RETAIL | STUDENT HOUSING | CONSUMER APPS | START-UPS | EVENTS"
+  },
+  "name": "SocialLadder",
+  "home": "https://www.socialladderapp.com",
+  "pricing": "https://www.socialladderapp.com/request-a-demo/",
+  "domain": "socialladderapp.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "DTC, retail, student housing, consumer apps, start-ups and events",
+  "kind": "a brand ambassador management platform to recruit, onboard, task and reward ambassadors, campus reps, creators and affiliates in one branded community"
+ },
+ "socialsnowball": {
+  "id": "socialsnowball",
+  "plans": [
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get a demo; no prices shown"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI-powered creator search and outreach",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Attribution and ROI data for influencer and creator partnerships",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "DTC brands that turn customers and creators into affiliates with codes and payouts",
+  "pros": [
+   "Referral programs that turn customers into affiliates",
+   "Safelinks make single-use discount codes to stop code leaks",
+   "Bulk cash, gift card and store credit payouts"
+  ],
+  "cons": [
+   "No prices on its site; you book a demo",
+   "Built around affiliate sales, so content tasks may feel light"
+  ],
+  "quotes": {
+   "kind": "Scale your affiliate revenue with creators & ambassadors",
+   "what": "Build and grow all of your word-of-mouth marketing programs from one place.",
+   "referral": "Create engaging referral programs that activate customers into affiliates and give them strong incentives to drive referrals.",
+   "creators": "Unlock attribution for influencers, automate product seeding, build branded sign-up pages, communicate over email and SMS, and send payouts across payment providers with one-click.",
+   "discover": "Discover, recruit, and activate verified creators with AI-powered search and outreach.",
+   "safelinks": "Meet Safelinks: An affiliate link that generates unique, single-use discount codes for every customer that clicks on it - eliminating coupon fraud and affiliate attribution errors.",
+   "payouts": "Bulk send cash, gift cards, and store credit payments directly to affiliates with 2 clicks.",
+   "gifting": "Send gifts from your product catalog in a few clicks, and let influencers redeem them self-serve from their affiliate dashboard.",
+   "tiers": "Segment affiliates into different programs and tiers automatically based on any targeting criteria.",
+   "tiktok": "Unify your DTC and TikTok Shop affiliate management.",
+   "listening": "Effortlessly save, analyze, and download your tagged posts and mentions.",
+   "users": "Powering affiliate & referral programs for over 3,500 brands",
+   "noPrices": "Ready to drive revenue through affiliates and referrals?",
+   "vendorBestFor": "Over 3,500 innovative DTC brands"
+  },
+  "name": "Social Snowball",
+  "home": "https://www.socialsnowball.io",
+  "pricing": "https://www.socialsnowball.io/book-demo",
+  "domain": "socialsnowball.io",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; book a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "DTC brands",
+  "kind": "an influencer, affiliate and referral platform where DTC brands grow word-of-mouth programs with creators, ambassadors and customers"
+ },
+ "influitive": {
+  "id": "influitive",
+  "plans": [
+   {
+    "name": "Customer Advocacy",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Talk with sales; activation and advocacy, personalization and targeting, loyalty and rewards, pre-built templates and campaigns, analytics and ROI reporting"
+   },
+   {
+    "name": "Digital Community",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Talk with sales; everything in Customer Advocacy plus discussions, moderation, knowledge base, ideation and Q&A"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Groovy, an AI agent for customer advocacy",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Analytics and ROI reporting",
+  "reports": "Analytics and ROI reporting",
+  "mobileApp": null,
+  "bestFor": "B2B companies that turn customers into advocates for referrals, reviews and references",
+  "pros": [
+   "Gamified campaigns with loyalty and rewards",
+   "Built for referrals, references and reviews",
+   "Employee advocacy listed next to customer advocacy"
+  ],
+  "cons": [
+   "No prices on its page; you talk with sales",
+   "Built for B2B customer advocacy more than creator content"
+  ],
+  "quotes": {
+   "kind": "The market-leading advocacy, community, and engagement platform of choice for the world’s most customer-obsessed brands.",
+   "what": "Turn your customers into loyal advocates",
+   "mobilize": "Implement a modern customer marketing program that expands your advocates and mobilizes them to increase referrals, references and reviews.",
+   "gamified": "Keep customers on the path to success through gamified campaigns that drive value",
+   "ai": "Unlock the full potential of your customer advocacy strategy with Groovy, our cutting-edge AI agent",
+   "plans": "Customer Advocacy | Activation & Advocacy | Personalization & Targeting | Loyalty & Rewards | Pre-built Templates & Campaigns | Analytics & ROI Reporting",
+   "community": "Digital Community | Everything in Customer Advocacy plus | Discussions | Moderation | Knowledge Base | Ideation",
+   "employee": "Employee Advocacy",
+   "social": "Amplify Social Media",
+   "noPrices": "Talk with Sales",
+   "roi": "Built’s ROI for closed-won opportunities was 363%",
+   "vendorBestFor": "From a single, scalable referral program to an advanced, multi-use case"
+  },
+  "name": "Influitive",
+  "home": "https://influitive.com",
+  "pricing": "https://influitive.com/pricing/",
+  "domain": "influitive.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; talk with sales for Customer Advocacy or Digital Community",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Customer-obsessed brands, often B2B",
+  "kind": "a customer advocacy, community and engagement platform that turns customers into loyal advocates for referrals, references and reviews"
+ },
+ "roster": {
+  "id": "roster",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": null,
+    "billing": "monthly",
+    "limits": "Flat monthly price, quote on a demo; 1 program, 2 campaigns, 10 actions; CRM and unlimited contacts, ambassador app, commissions and cash rewards, Venmo and PayPal payouts, leak-resistant codes, AI / MCP server"
+   },
+   {
+    "name": "Growth",
+    "price": null,
+    "billing": "monthly",
+    "limits": "3 programs, 6 campaigns, 30 actions; adds Instagram and TikTok creator discovery, full social listening, automated payments and tax documents, a dedicated strategist"
+   },
+   {
+    "name": "Pro",
+    "price": null,
+    "billing": "monthly",
+    "limits": "6 programs, 15 campaigns, 60 actions; adds Meta partnership ads and TikTok Spark Ads, multiple stores or regions"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Unlimited programs, campaigns and actions, managed program with a dedicated CSM, SSO"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube"
+  ],
+  "ai": "Connect Roster to Claude or ChatGPT for summaries, top ambassadors and campaign recaps",
+  "mcp": "MCP server on every plan, with read-only access to program data",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Revenue attributed to each person, link and code, with earned media value",
+  "reports": "Sales attribution and reporting on every plan",
+  "mobileApp": null,
+  "bestFor": "DTC brands that recruit customers as ambassadors and pay them for content and sales",
+  "pros": [
+   "Recruits ambassadors straight from your Shopify buyers",
+   "Unique links and codes, with commissions and cash rewards",
+   "Unlimited ambassadors and no cut of your sales"
+  ],
+  "cons": [
+   "Prices are shared on a demo, with no numbers on the page",
+   "Creator discovery and automated payouts start on Growth"
+  ],
+  "quotes": {
+   "kind": "One marketing platform to grow your ambassador, creator and affiliate programs on Facebook, Instagram, TikTok, YouTube and more. Built for DTC and ecommerce brands.",
+   "recruit": "Pull high-repeat buyers straight out of Shopify, put a branded application on your brand site, and use social listening to find the fans already posting about you.",
+   "engage": "Every ambassador and creator gets a branded portal with campaigns, briefs, actions and rewards on one screen.",
+   "reward": "Everyone gets a unique link and discount code tied back to the order.",
+   "payouts": "It all calculates itself, and payouts run in bulk through PayPal or Venmo.",
+   "leaderboards": "Points, milestone tiers, and leaderboards that show placement, never earnings",
+   "measure": "Revenue attributed to each person, link and code",
+   "ugc": "Instagram and TikTok UGC posts pulled in automatically, with rights and consent captured",
+   "ads": "Amplify the best UGC posts as Meta partnership ads and TikTok Spark Ads",
+   "mcp": "Connect Roster to the AI assistant you already use. | Included on every plan | Read-only access to your program data",
+   "flat": "One flat monthly price | We never take a cut of your sales | Unlimited ambassadors",
+   "price": "Every Roster plan is one flat monthly price, set by your program size. Book a demo and you will have real numbers on the call.",
+   "starter": "STARTER | 1 | PROGRAM | 2 | CAMPAIGNS | 10 | ACTIONS",
+   "starterList": "CRM & unlimited contacts | Ambassador app & community | Commissions & cash rewards | Points, milestones & leaderboards | Venmo & PayPal payouts | AI / MCP server",
+   "growth": "Creator Discovery | Automated Payments | Automated tax documents",
+   "users": "280K+ | Ambassadors",
+   "shopify": "4.8 | on Shopify",
+   "vendorBestFor": "Built for DTC and ecommerce brands."
+  },
+  "name": "Roster",
+  "home": "https://www.getroster.com",
+  "pricing": "https://www.getroster.com/pricing/",
+  "domain": "getroster.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "One flat monthly price set by program size; numbers given on a demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "DTC and ecommerce brands",
+  "kind": "an ambassador and creator marketing platform for DTC and ecommerce brands to recruit, engage, reward and measure ambassadors, creators and affiliates"
+ },
+ "brandchamp": {
+  "id": "brandchamp",
+  "plans": [
+   {
+    "name": "Launch",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Book a demo; points and reward catalog, activities and campaigns, community hub, referrals and commissions, reports and social metrics, branded mobile app"
+   },
+   {
+    "name": "Essential",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Adds leaderboards and rankings, multiple programs, segment activities and onboarding, cash activity rewards"
+   },
+   {
+    "name": "Pro",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Adds mobile push messaging, segment rewards, gifting and milestones, workflow automations, Zapier and webhooks"
+   },
+   {
+    "name": "Premium",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Adds API add-on access, custom referral sales, lead and multi-stage referrals, monthly coaching calls"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom quote"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Reports and social metrics on every plan",
+  "reports": "Reports and social metrics",
+  "mobileApp": null,
+  "bestFor": "brands that want an ambassador, referral and employee advocate program with points and rewards",
+  "pros": [
+   "Points, rewards and a branded mobile app on every plan",
+   "Ambassadors, affiliates, creators and employee advocates in one place",
+   "No hidden transaction or payment processing fees"
+  ],
+  "cons": [
+   "No prices on its page; you book a demo",
+   "Gifting and workflow automations start on Pro"
+  ],
+  "quotes": {
+   "kind": "The Ambassador Community Platform for brands people come back to",
+   "what": "Manage profitable ambassador, creator and referral programs on one platform.",
+   "types": "Ambassadors, affiliates, creators, employee advocates - set the tiers, rules, and rewards your way, with no rigid templates to work around.",
+   "engagement": "Activities, rewards, and gamification keep advocates active month after month",
+   "activities": "Improve outcomes by guiding participants on what to do, when to do it, and how to contribute.",
+   "referrals": "Equip participants, automate attribution, and reward performance for any type of referral.",
+   "app": "Offer a fully-branded mobile experience with one-click access to private program portals.",
+   "gamification": "Engage participants with rankings, milestones, community recognition, and contests.",
+   "fees": "No hidden transaction, storage, or payment processing fees.",
+   "unlimited": "Unlimited segments, referrals, missions, admins, and activity levels.",
+   "launch": "Points & Reward Catalog | Activities & Campaigns | Community Hub & Feed | Referrals/Commissions | Reports & Social Metrics | Branded Mobile App",
+   "pro": "Gifting & Milestones | Workflow Automations | Zapier & Webhooks",
+   "plans": "Launch | Essential | Pro | Premium",
+   "noPrices": "Book a Demo",
+   "users": "Study.com, Water Babies, Legion Athletics, and 100s more run their programs on BrandChamp",
+   "vendorBestFor": "Manage profitable ambassador, creator and referral programs on one platform."
+  },
+  "name": "BrandChamp",
+  "home": "https://brandchamp.io",
+  "pricing": "https://brandchamp.io/plans/",
+  "domain": "brandchamp.io",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; book a demo for Launch, Essential, Pro or Premium",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Brands running ambassador, creator and referral programs",
+  "kind": "an ambassador community platform to manage ambassador, creator, referral and employee advocate programs with activities, rewards and a branded app"
  }
 }
