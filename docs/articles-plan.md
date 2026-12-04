@@ -351,16 +351,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 211 | 11 Best Video Captioning Software Tools in 2027 | `video-captioning-software` | list | todo | `best-phone-call-transcription-software` |
-| 212 | 12 Best Content Pipeline Management Software (2027) | `content-pipeline-management-software` | list | todo | `best-pipeline-management-software` |
-| 213 | 11 Best Digital Asset Management Software for Social Teams (2027) | `digital-asset-management-software-for-social-teams` | list | todo | `best-private-equity-management-software` |
-| 214 | 12 Best Creator Relationship Management Software | `creator-relationship-management-software` | list | todo | `best-prm-software-review` |
-| 215 | 11 Best Ambassador Program Software of 2027 | `ambassador-program-software` | list | todo | `best-prm-software` |
-| 216 | 19 Best Design Tools for Social Media Agencies in 2027 | `design-tools-for-social-media-agencies` | list | todo | `best-productivity-tools-agencies` |
-| 217 | 12 Best Short-Form Video Analytics Tools (2027) | `short-form-video-analytics-tools` | list | todo | `best-sales-call-recording-and-analysis-tools` |
-| 218 | 12 Best LinkedIn Tools for Startup Founders in 2027 | `linkedin-tools-for-startup-founders` | list | todo | `best-sales-crm-for-startups` |
-| 219 | 11 Best Social Media Engagement Tools for Small Business (2027) | `social-media-engagement-tools-for-small-business` | list | todo | `best-sales-engagement-tools-for-small-business` |
-| 220 | Best Comment Management Software: 12 Top Tools (2027) | `comment-management-software` | list | todo | `best-sales-follow-up-software` |
+| 211 | 11 Best Video Captioning Software Tools in 2027 | `video-captioning-software` | list | scheduled 12-25 17:12 UTC | `best-phone-call-transcription-software` |
+| 212 | 12 Best Content Pipeline Management Software (2027) | `content-pipeline-management-software` | list | scheduled 12-25 08:56 UTC | `best-pipeline-management-software` |
+| 213 | 11 Best Digital Asset Management Software for Social Teams (2027) | `digital-asset-management-software-for-social-teams` | list | scheduled 12-25 15:36 UTC | `best-private-equity-management-software` |
+| 214 | 12 Best Creator Relationship Management Software | `creator-relationship-management-software` | list | scheduled 12-24 16:37 UTC | `best-prm-software-review` |
+| 215 | 11 Best Ambassador Program Software of 2027 | `ambassador-program-software` | list | scheduled 12-25 12:11 UTC | `best-prm-software` |
+| 216 | 19 Best Design Tools for Social Media Agencies in 2027 | `design-tools-for-social-media-agencies` | list | scheduled 12-24 13:37 UTC | `best-productivity-tools-agencies` |
+| 217 | 12 Best Short-Form Video Analytics Tools (2027) | `short-form-video-analytics-tools` | list | scheduled 12-24 06:20 UTC | `best-sales-call-recording-and-analysis-tools` |
+| 218 | 12 Best LinkedIn Tools for Startup Founders in 2027 | `linkedin-tools-for-startup-founders` | list | scheduled 12-24 12:24 UTC | `best-sales-crm-for-startups` |
+| 219 | 11 Best Social Media Engagement Tools for Small Business (2027) | `social-media-engagement-tools-for-small-business` | list | scheduled 12-24 09:42 UTC | `best-sales-engagement-tools-for-small-business` |
+| 220 | Best Comment Management Software: 12 Top Tools (2027) | `comment-management-software` | list | scheduled 12-25 07:21 UTC | `best-sales-follow-up-software` |
 
 ### Batch 23: Best Tools Listicles
 
