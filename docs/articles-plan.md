@@ -186,16 +186,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 101 | 11 Best Social Media Schedulers for Linktree Users | `social-media-scheduler-linktree-users` | list | todo | `best-crm-la-growth` |
-| 102 | 12 Best Social Media Tools for Lead Capture | `social-media-tool-lead-capture` | list | todo | `best-crm-lead-management` |
-| 103 | 11 Best Social Media Schedulers for Kit Users in 2027 | `social-media-schedulers-kit-users` | list | todo | `best-crm-lemlist-users` |
-| 104 | 12 Best LinkedIn Analytics Tools in 2027 | `linkedin-analytics-tools` | list | todo | `best-crm-linkedin-sales-navigator` |
-| 105 | 11 Best LinkedIn Schedulers in 2027 | `linkedin-schedulers` | list | todo | `best-crm-linkedin-users` |
-| 106 | 12 Best Lightweight Social Media Schedulers | `lightweight-social-media-scheduler` | list | todo | `best-crm-lite-options` |
-| 107 | 11 Best Social Media Schedulers for Lovable Users (2027) | `social-media-schedulers-lovable-users` | list | todo | `best-crm-lovable-users` |
-| 108 | 12 Best Low Cost Social Media Schedulers for Small Business | `low-cost-social-media-scheduler-small-business` | list | todo | `best-crm-low-cost` |
-| 109 | 11 Best Social Media Tools for Email Marketers in 2027 | `social-media-tools-email-marketers` | list | todo | `best-crm-mailchimp-users` |
-| 110 | 12 Best Social Media Tools for Membership Organizations | `social-media-tool-membership-organizations` | list | todo | `best-crm-membership-organizations` |
+| 101 | 11 Best Social Media Schedulers for Linktree Users | `social-media-scheduler-linktree-users` | list | scheduled 12-23 11:27 UTC | `best-crm-la-growth` |
+| 102 | 12 Best Social Media Tools for Lead Capture | `social-media-tool-lead-capture` | list | scheduled 12-22 07:39 UTC | `best-crm-lead-management` |
+| 103 | 11 Best Social Media Schedulers for Kit Users in 2027 | `social-media-schedulers-kit-users` | list | scheduled 12-22 13:12 UTC | `best-crm-lemlist-users` |
+| 104 | 12 Best LinkedIn Analytics Tools in 2027 | `linkedin-analytics-tools` | list | scheduled 12-23 17:13 UTC | `best-crm-linkedin-sales-navigator` |
+| 105 | 11 Best LinkedIn Schedulers in 2027 | `linkedin-schedulers` | list | scheduled 12-23 08:56 UTC | `best-crm-linkedin-users` |
+| 106 | 12 Best Lightweight Social Media Schedulers | `lightweight-social-media-scheduler` | list | scheduled 12-22 19:20 UTC | `best-crm-lite-options` |
+| 107 | 11 Best Social Media Schedulers for Lovable Users (2027) | `social-media-schedulers-lovable-users` | list | scheduled 12-23 19:13 UTC | `best-crm-lovable-users` |
+| 108 | 12 Best Low Cost Social Media Schedulers for Small Business | `low-cost-social-media-scheduler-small-business` | list | scheduled 12-23 21:19 UTC | `best-crm-low-cost` |
+| 109 | 11 Best Social Media Tools for Email Marketers in 2027 | `social-media-tools-email-marketers` | list | scheduled 12-22 06:11 UTC | `best-crm-mailchimp-users` |
+| 110 | 12 Best Social Media Tools for Membership Organizations | `social-media-tool-membership-organizations` | list | scheduled 12-22 09:44 UTC | `best-crm-membership-organizations` |
 
 ### Batch 12: Best Tools Listicles
 

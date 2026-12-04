@@ -146,5 +146,7 @@
   {"slug": "low-cost-social-media-scheduler-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "socialpilot.co", "socialbee.com", "zoho.com"]},
   {"slug": "social-media-tool-lead-capture", "type": "inbox", "networks": ["instagram", "facebook", "linkedin", "tiktok"]},
   {"slug": "linkedin-analytics-tools", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "metricool.com"]},
-  {"slug": "social-media-schedulers-lovable-users", "type": "list", "bg": "yolk", "tools": ["buffer.com", "zapier.com", "n8n.io", "publer.com"]}
+  {"slug": "social-media-schedulers-lovable-users", "type": "list", "bg": "yolk", "tools": ["buffer.com", "zapier.com", "n8n.io", "publer.com"]},
+  {"slug": "social-media-schedulers-kit-users", "type": "list", "bg": "yolk", "tools": ["linktr.ee", "zapier.com", "publer.com", "metricool.com"]},
+  {"slug": "social-media-tools-email-marketers", "type": "list", "bg": "yolk", "tools": ["mailchimp.com", "hubspot.com", "canva.com", "buffer.com"]}
 ]
