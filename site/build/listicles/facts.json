@@ -14560,5 +14560,110 @@
   "trialShort": "7 days",
   "vendorBestFor": "Creators who want to write, schedule and grow their following",
   "kind": "an AI writing and scheduling tool that turns your ideas into posts for X (Twitter), LinkedIn and Threads"
+ },
+ "respondio": {
+  "id": "respondio",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$79/month",
+    "billing": "yearly",
+    "limits": "Big wins for small teams; 5 users, additional users at $12/month; monthly active contacts start with 1,000; 5,000 AI credits; $948/yr billed yearly"
+   },
+   {
+    "name": "Growth",
+    "price": "$159/month",
+    "billing": "yearly",
+    "limits": "For growth-oriented teams; 10 users, additional users at $20/month; AI credits start with 10,000; $1,908/yr billed yearly"
+   },
+   {
+    "name": "Advanced",
+    "price": "$279/month",
+    "billing": "yearly",
+    "limits": "For tech-savvy teams; 10 users, additional users at $24/month; advanced integrations, multiple workspaces and enhanced security; $3,348/yr billed yearly"
+   },
+   {
+    "name": "Enterprise",
+    "price": "Custom",
+    "billing": "unclear",
+    "limits": "Unlimited users, more workspaces and higher API rate limits; talk to sales"
+   }
+  ],
+  "priceFrom": "$79/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "Free 7-day trial, no credit card needed",
+  "networks": [
+   "instagram",
+   "facebook",
+   "tiktok",
+   "whatsapp"
+  ],
+  "ai": "AI Agents reply first, qualify leads, book appointments and pass chats to the right agent with full history; AI Assist drafts replies",
+  "mcp": "Model Context Protocol (MCP) listed under integrations on the pricing page",
+  "approvals": null,
+  "inbox": "One team inbox for WhatsApp, Instagram, Facebook Messenger, TikTok, email and calls; each chat has one owner, with internal comments and collaborators",
+  "analytics": "Track response times, agent performance and campaign results; real time dashboard and reports",
+  "reports": "Basic and advanced reports listed on the pricing page",
+  "mobileApp": "iOS and Android app to reply, assign, snooze and close chats",
+  "bestFor": "mid-market B2C teams that sell and book through Instagram, WhatsApp and other chats",
+  "pros": [
+   "Instagram DMs, comments and Story interactions route into one shared inbox",
+   "Each chat has one owner, with internal comments, collaborators and an assignment log",
+   "Tracks response times and agent performance"
+  ],
+  "cons": [
+   "From $79 a month billed yearly, priced by monthly active contacts",
+   "Built for teams with 500+ chats a month; it says a basic shared inbox covers smaller volumes"
+  ],
+  "quotes": {
+   "plans": "Starter | Growth | Advanced | Enterprise",
+   "priceFrom": "79/month | $948/yr (billed yearly)",
+   "growth": "159/month | $1,908/yr (billed yearly)",
+   "advanced": "279/month | $3,348/yr (billed yearly)",
+   "monthly": "$1,188",
+   "yearly": "Yearly (Save up to 20%)",
+   "enterprise": "Tailored solutions for large teams: Double down on what works with unlimited users, more workspaces and higher API rate limits.",
+   "users": "Additional Users at $12/month | Additional Users at $20/month | Additional Users at $24/month",
+   "contacts": "Starts with 1,000",
+   "priced": "Pay only for the contacts you talk to",
+   "trial": "Enjoy a free 7-day trial | No credit card needed.",
+   "kind": "Respond.io is a customer conversation platform for mid-market B2C businesses whose customers chat before buying or booking.",
+   "inboxChannels": "It sorts, assigns and follows up on every chat from WhatsApp, Instagram, Facebook Messenger, TikTok, RCS and every call, so each one gets a reply, an owner and a next step",
+   "instagram": "Manage Instagram DMs, comments and ad inquiries at scale with a Meta Premier Partner",
+   "sharedInbox": "Once connected, DMs, comment replies and Story interactions all route into one shared inbox.",
+   "stories": "Control which Instagram Story interactions open conversations",
+   "businessAccount": "Your account must be an Instagram Business Account",
+   "multiAccounts": "You can connect multiple Instagram Business Accounts to a single workspace",
+   "owner": "Each chat has one owner. Teammates join as collaborators, leave internal comments customers never see and @mention each other.",
+   "managers": "Managers see every team's conversations in one workspace, check agent activity and the assignment log, and tag agents in comments on stale chats.",
+   "followUps": "Agents snooze chats for reminders and sort by longest open.",
+   "sentiment": "A sentiment label on each closed chat shows how the customer felt",
+   "routing": "Workflows send each chat to the customer's preferred branch and language, spreading chats evenly across online agents.",
+   "responseTimes": "Track response times, agent performance and campaign results to see exactly where conversations are converting",
+   "quality": "Monitor agent conversations and enforce quality standards",
+   "autoReply": "Auto-reply to DMs, comments and ad inquiries across posts, reels and live stories",
+   "ai": "AI Agents reply in 30+ languages, qualify leads and book appointments, then pass chats to the right agent with full history.",
+   "mobileApp": "Agents reply, assign, snooze and close chats, take VoIP, WhatsApp and Messenger calls, and draft replies with AI Assist from the iOS and Android app.",
+   "mcp": "Model Context Protocol (MCP)",
+   "crm": "Sync Instagram conversations and lead data to HubSpot, Salesforce, Zoho and Shopify",
+   "notFor": "You handle fewer than 500 conversations a month: a basic shared inbox will cover it.",
+   "singleAccount": "If you run a single Instagram account with occasional DMs, the Instagram app itself is sufficient.",
+   "whatsappFees": "WhatsApp fees are not included in any respond.io subscription.",
+   "bestFor": "You're a mid-market B2C business with several agents or teams handling 500+ customer chats a month.",
+   "vendorBestFor": "Respond.io is built for mid-market B2C businesses that drive revenue from high-volume conversations across Instagram and other channels."
+  },
+  "name": "respond.io",
+  "home": "https://respond.io",
+  "pricing": "https://respond.io/pricing",
+  "domain": "respond.io",
+  "captured": "December 2026",
+  "priceShort": "$79/mo",
+  "priceLine": "Starter $79, Growth $159 and Advanced $279 a month billed yearly; Enterprise custom",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7-day trial",
+  "vendorBestFor": "Mid-market B2C businesses with high-volume conversations",
+  "kind": "a customer conversation platform for B2C businesses that sorts, assigns and follows up on every chat from WhatsApp, Instagram, Facebook Messenger and TikTok in one team inbox"
  }
 }

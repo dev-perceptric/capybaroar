@@ -1,0 +1,344 @@
+https://zapier.com/apps/instagram-for-business/integrations
+captured 2026-12-04
+
+Skip to content
+Platform
+Connect
+Resources
+Plans and pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+Instagram for Business Integrations
+Facebook
+Build Instagram for Business automations with your AI agent. Run them on Zapier.
+Add Zapier to Claude, ChatGPT, Cursor, or another AI agent, and your agent can build automations across Instagram for Business and 10,000+ other apps.
+apps to connect
+10,000+
+ways to start a workflow
+2
+available app actions
+3
+Automate Instagram for Business with Zapier
+Start free with email
+Start free with Google
+Work in Claude, ChatGPT, or Cursor? Connect Zapier to it while you set up your account.
+Dependable AI workflows
+Full audit trails and controls
+Easy visual workflow manager
+Free tier available
+SOC 2 Type II, SOC 3, GDPR, and CCPA compliant
+Top teams trust Zapier to automate work
+Instagram for Business MCP server: connect Instagram for Business to your AI agent with Zapier
+Install Zapier once, then tell your agent what you want done. Behind the scenes, Zapier MCP finds the right triggers and actions to use with Instagram for Business and runs them—all with your credentials managed by Zapier and kept out of the model.
+Prompt
+MCP client
+Coding agent
+Terminal
+PASTE INTO ANY AI TOOL
+Copy
+Connect to Zapier MCP at https://mcp.zapier.com/api/v1/connect and help me sign in to Zapier or sign up. Then connect my Instagram for Business account and help me build a Zap with Instagram for Business: ask me what I want to automate. Read the setup steps at https://zapier.com/AGENTS.md if you can't connect.
+Paste this prompt into Claude, ChatGPT, Cursor, or your preferred AI agent to build Instagram for Business automations.
+Ask your AI agent to do it
+Tell Claude, ChatGPT, or your go-to AI agent to install Zapier MCP, and it’ll get you started with Zapier.
+Install Zapier MCP
+Wire it into your own code
+Connect your agent to Instagram for Business and 10,000+ more apps with the TypeScript SDK. Zapier handles OAuth and token refresh.
+Open the SDK docs
+Set it up from your terminal
+Tell your coding agent to run one command. It installs Zapier MCP so your agent can use Instagram for Business and other apps.
+View on GitHub
+Popular Instagram for Business integrations
+Use a premade Instagram for Business automation template to start building from anywhere: in your go-to agent interface, in code, or in Zapier.
+Post Instagram Videos to YouTube Channel
+Instagram for Business + YouTube
+Build with your AI tool
+Build in Zapier
+Share your new Instagram posts to your Facebook page
+Instagram for Business + Facebook Pages
+Build with your AI tool
+Build in Zapier
+Share new Instagram media to Google My Business.
+Instagram for Business + Google Business Profile
+Build with your AI tool
+Build in Zapier
+Share your new Instagram photos and videos in Slack
+Instagram for Business + Slack
+Build with your AI tool
+Build in Zapier
+Send Discord messages with new Instagram media
+Instagram for Business + Discord
+Build with your AI tool
+Build in Zapier
+Create LinkedIn company updates from new Instagram posts
+Instagram for Business + LinkedIn
+Build with your AI tool
+Build in Zapier
+Load more
+Connect Instagram for Business to the apps you already use
+Instagram for Business + Loomly
+Social Media Marketing
+Instagram for Business + Facebook Pages
+Facebook
+Instagram for Business + WordPress
+Website Builders
+Instagram for Business + LinkedIn
+Microsoft
+Instagram for Business + YouTube
+Google
+Instagram for Business + Google Business Profile
+Google
+Instagram for Business + Pinterest
+Social Media Accounts
+Instagram for Business + ChatGPT (OpenAI)
+AI Assistants
+Instagram for Business + Notion
+Task Management
+Instagram for Business + Airtable
+Databases
+Instagram for Business + Crowdfire
+Social Media Marketing
+Instagram for Business + Discord
+Team Chat
+Instagram for Business + Slack
+Team Chat
+Instagram for Business + ClickUp
+Project Management
+Instagram for Business + Gmail
+Email
+Show more
+Instagram for Business triggers and actions
+With Zapier MCP installed, your AI agent can build automations across 10,000+ apps and 90,000+ triggers and actions. Automations run reliably on Zapier from an app event, on a schedule (cron), or from a webhook. Here are the Instagram for Business triggers and actions your agent can build with right away.
+All
+Triggers
+Actions
+New Media Posted in my Account
+Triggers when a photo or video is posted to your selected account.
+Trigger
+Build with your AI tool
+Build in Zapier
+New Tagged Media
+Triggers when your selected account is tagged in a photo or video.
+Trigger
+Build with your AI tool
+Build in Zapier
+Publish Photo(s)
+Publish one or more photos to your feed as a single post or carousel. Note: This will only work for an Instagram Business Account and not a Personal or Creator Account.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Publish Video
+Publish a video to your Instagram feed as a Reel. Note: This will only work for an Instagram Business Account and not a Personal or Creator Account.
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+What your agent can do with Instagram for Business
+Your agent picks the right Instagram for Business action from what you ask. Connect Zapier once and it can use 6 Instagram for Business tools, each with typed inputs. Zapier handles Instagram for Business’s login, so you never paste an API key. The same actions run from TypeScript through the Zapier SDK.
+MCP tools
+API and SDK
+Set up Instagram for Business MCP in Claude, Claude Code, ChatGPT, Cursor, and Codex
+Zapier MCP works with any MCP client that supports Streamable HTTP. Connect or add Zapier in your AI tool, sign in when prompted, then ask for Instagram for Business.
+MCP SERVER · STREAMABLE HTTP · OAUTH
+Copy
+https://mcp.zapier.com/api/v1/connect
+Claude
+Connect Zapier in Claude and sign in when prompted. Claude setup guide
+Claude Code
+Install Zapier MCP in Claude Code, then sign in from the terminal. Claude Code setup guide
+claude mcp add --transport http zapier https://mcp.zapier.com/api/v1/connect
+ChatGPT
+Connect Zapier in ChatGPT and approve the sign-in. ChatGPT setup guide
+Cursor
+mcp.json
+Add Zapier to Cursor and sign in. Cursor setup guide
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+Codex
+Add Zapier to Codex and sign in. Codex setup guide
+VS Code and other clients
+mcp.json
+Add Zapier to any MCP client that supports Streamable HTTP.
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+OpenCode
+opencode.json
+Add Zapier to OpenCode.
+{ "type": "remote", "url": "https://mcp.zapier.com/api/v1/connect" }
+Terminal auto-installer
+Install Zapier MCP in whichever client you have.
+npx @zapier/install-zapier
+How your agent gets these tools
+Connect Zapier to your AI tool (pick yours above) and sign in once in the browser. Zapier sets up your MCP server, with no token to paste.
+Ask your agent to connect Instagram for Business. It calls discover_zapier_actions to find the Instagram for Business actions, then enable_zapier_action to add them.
+Approve the Instagram for Business sign-in when prompted. If Instagram for Business isn’t connected yet, the first call returns a sign-in link.
+Ask for what you want done in plain language. Each enabled action becomes its own tool, named as below. Until then, execute_zapier_read_action and execute_zapier_write_action run it.
+Use Instagram for Business in 35 AI tools with Zapier MCP
+Amazon Quick by AWS
+Antigravity by Google
+Antigravity CLI by Google
+ChatGPT by OpenAI
+Claude by Anthropic
+Claude Code by Anthropic
+Claude Cowork by Anthropic
+Claude Duet by Anthropic
+Claude for Small Business by Anthropic
+Copilot Studio by Microsoft
+Dots by OpenAI
+Figma Make by Figma
+Gemini by Google
+Gemini Enterprise by Google
+Grok by SpaceXAI
+Grok Bot by SpaceXAI
+Grok Build (Cursor) by Anysphere
+Julius AI by Caesar Labs
+Kiro by AWS
+Linear Agent by Linear
+Manus by Manus AI
+Muse by Meta
+OpenClaw by the OpenClaw Foundation
+OpenCode by Anomaly
+Pally
+Replit by Replit
+Slackbot by Slack
+Superhuman Go by Superhuman
+Toolhouse
+v0 by Vercel
+Vapi by Vapi
+Vibe by Mistral AI
+VS Code by Microsoft
+Warp by Denver Technologies
+Zed by Zed Industries
+6 Instagram for Business MCP tools
+All (6)
+Read-only (3)
+Writes data (3)
+Tool	MCP name	What it does
+New Media Posted in my Account	instagram_for_business_new_media_posted_in_my_acco
+Trigger · Read-only. Triggers when a photo or video is posted to your selected account.
+New Tagged Media	instagram_for_business_new_tagged_media
+Trigger · Read-only. Triggers when your selected account is tagged in a photo or video.
+Make API GET Request	instagram_for_business_make_api_get_request
+Action · Read-only. Make a GET HTTP request to Instagram for Business's API, without needing to handle authentication.
+Fixed parameters:
+- method: GET
+This integration requests the following OAuth scopes: email pages_show_list instagram_basic instagram_content_publish instagram_manage_comments business_management.
+Required: fail_on_errors (Stop on error), url
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+Publish Photo(s)	instagram_for_business_publish_photo_s
+Action · Writes data. Publish one or more photos to your feed as a single post or carousel. Note: This will only work for an Instagram Business Account and not a Personal or Creator Account.
+Required: media
+Optional: caption, tagged_users (Tagged User(s)), location
+Publish Video	instagram_for_business_publish_video
+Action · Writes data. Publish a video to your Instagram feed as a Reel. Note: This will only work for an Instagram Business Account and not a Personal or Creator Account.
+Required: video
+Optional: caption, tagged_users (Tagged User(s)), location
+Make API Mutating Request	instagram_for_business_make_api_mutating_request
+Action · Writes data. Make a mutating HTTP request (POST, PUT, PATCH, DELETE, etc.) to Instagram for Business's API, without needing to handle authentication.
+This integration requests the following OAuth scopes: email pages_show_list instagram_basic instagram_content_publish instagram_manage_comments business_management.
+Required: fail_on_errors (Stop on error), method (HTTP Method), url
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+Frequently asked questions about automating with Instagram for Business
+Which Instagram for Business events are supported?
+Can I publish videos, carousels, or Stories with this integration?
+What account setup is required to connect?
+Why don’t older Instagram posts trigger my Zap?
+How do I connect Instagram for Business to Claude?
+Can I use the Instagram for Business API without managing API keys?
+What can an AI agent do with Instagram for Business?
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+Point your AI agent to this page’s markdown file to build Instagram for Business automations. It covers how Instagram for Business connects, every trigger and action with its inputs, and how to run them with Zapier MCP, the SDK, or the CLI.
+Apps
+Instagram for Business
+About Instagram for Business
+Instagram for Business allows you to gain insights on your followers. Instagram keeps rolling out tools to help business owners succeed on the photo-sharing social media platform.
+Connect Instagram for Business to 10,000+ apps
+Learn more
+Help
+Related categories: Facebook, Social Media Accounts
+Start free with email
+Start free with Google
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

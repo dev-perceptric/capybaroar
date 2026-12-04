@@ -160,5 +160,7 @@
   {"slug": "creator-relationship-management-software", "type": "inbox", "networks": ["instagram", "tiktok", "youtube", "x"]},
   {"slug": "ambassador-program-software", "type": "calendar", "networks": ["instagram", "tiktok", "facebook", "youtube", "linkedin"]},
   {"slug": "social-media-management-platforms-compared", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "sprinklr.com", "agorapulse.com"]},
-  {"slug": "collaborative-social-media-tools", "type": "list", "bg": "yolk", "tools": ["canva.com", "slack.com", "notion.com", "planable.io"]}
+  {"slug": "collaborative-social-media-tools", "type": "list", "bg": "yolk", "tools": ["canva.com", "slack.com", "notion.com", "planable.io"]},
+  {"slug": "social-media-software-for-b2b-marketing", "type": "list", "bg": "yolk", "tools": ["hubspot.com", "lemlist.com", "everyonesocial.com", "sproutsocial.com"]},
+  {"slug": "social-media-tools-for-venture-capital-firms", "type": "list", "bg": "yolk", "tools": ["canva.com", "buffer.com", "beehiiv.com", "typefully.com"]}
 ]

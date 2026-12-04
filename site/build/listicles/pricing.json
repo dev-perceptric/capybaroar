@@ -1933,5 +1933,16 @@
     "start": "$37/month",
     "free": false,
     "note": "Captured from postwise.ai/pricing, which does not say whether prices are billed monthly or yearly. The homepage shows an older two-plan table (Basic $37 with 400 AI credits and 5 accounts; Unlimited $97 \"paid annually\"); the pricing page is used here. 7-day free trial on all plans, no credit card required. Tweet threading and the retweet scheduler come from postwise.ai/scheduler/twitter (postwise-x.txt)."
+  },
+  "respondio": {
+    "lines": [
+      "Starter: $79/month billed yearly ($948/year; 5 users, extra users $12/month)",
+      "Growth: $159/month billed yearly ($1,908/year; 10 users, extra users $20/month)",
+      "Advanced: $279/month billed yearly ($3,348/year; 10 users, extra users $24/month)",
+      "Enterprise: Custom pricing, talk to sales"
+    ],
+    "start": "$79/month (annual)",
+    "free": false,
+    "note": "Captured with Yearly (Save up to 20%) selected and 1,000 monthly active contacts; the struck-out yearly totals ($1,188, $2,388, $4,188) suggest $99, $199 and $349 a month billed monthly, but monthly prices were not captured directly. Prices rise with monthly active contacts. WhatsApp fees are not included. Free 7-day trial, no credit card needed; no free plan. The page also showed an \"Exclusive\" special-pricing note for American businesses (talk to sales); no offer price is used here."
   }
 }
