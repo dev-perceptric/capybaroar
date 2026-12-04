@@ -1,0 +1,340 @@
+https://zapier.com/apps/kit/integrations
+captured 2026-12-04
+
+Skip to content
+Platform
+Connect
+Resources
+Plans and pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+Kit Integrations
+Drip Emails
+Integrations
+Help
+Put Kit to work with AI and enterprise-grade automation
+
+Automate smarter with Kit and scale with confidence. Zapier is built for enterprise-grade security, compliance, and performance.
+
+Start free with email
+ Continue with Google
+No-code AI automation
+Full audit trails and controls
+SOC 2 and GDPR compliant
+Easy visual workflow builder
+10,000+ apps, 450+ AI tools
+Free tier available
+Or pick an app to pair with
+Typeform
+Forms & Surveys
+Stan
+App Builder
+Kajabi
+eCommerce
+Squarespace Forms
+Forms & Surveys
+Google Sheets
+Google, Spreadsheets
+Stripe
+Payment Processing
+Tally
+Forms & Surveys
+Facebook Lead Ads
+Ads & Conversion, Facebook
+Calendly
+Scheduling & Booking
+Loading
+Loading
+TOP COMPANIES TRUST ZAPIER TO AUTOMATE WORK AND FREE UP TIME
+Join millions worldwide who automate their work using Zapier
+Integrate for free
+ Sign up with Google
+Launch your first automated workflow
+Add tagged subscribers to ConverKit from new Calendly events
+Details
+Try it
+Calendly + Kit
+Add subscribers to a Kit form from new Jotform submissions
+Details
+Try it
+Jotform + Kit
+Add new leads from Facebook Lead Ads to Kit forms
+Premium
+Details
+Try it
+Facebook Lead Ads + Kit
+Add subscribers to sequences in Kit for new form submissions in Leadpages
+Details
+Try it
+Leadpages + Kit
+Add Kit subscribers from new Stan customers
+Details
+Try it
+Stan + Kit
+Add tags to Kit subscribers for new Leadpages form submissions
+Details
+Try it
+Leadpages + Kit
+Load more
+Kit integration details
+
+Expand your email marketing power by integrating Kit with Zapier to automate the process. Using Zapier with Kit allows you to connect your email marketing with thousands of other apps so you can grow your audience and track data without lifting a finger. As a creator, you need to spend your time on the creative side of your business. Let the Kit-Zapier integration take care of the tedious tasks so you can focus on what you do best.
+
+Connect Kit to 10,000+ apps
+Supported triggers and actions
+
+Zapier helps you create workflows that connect your apps to automate repetitive tasks. A trigger is an event that starts a workflow, and an action is an event a Zap performs.
+
+Triggers
+Actions
+Triggers & Actions
+New Form Subscriber
+
+Triggers when a subscription occurs on a specific form.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+New Sequence Subscriber
+
+Triggers when a subscriber is added to a sequence.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+Subscriber Added to Tag
+
+Triggers when a specific tag is added to a subscriber.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+New Unsubscribe
+
+Triggers when a subscriber unsubscribes from your emails.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+New Purchase
+
+Triggers when a new purchase is added to your account.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+New Subscriber
+
+Triggers when a new subscriber is confirmed within your account (has completed any applicable double opt-ins).
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+Tag Removed From Subscriber
+
+Triggers when a specific tag is removed from a subscriber.
+
+Trigger
+This is the start of your Zap
+Instant
+This event starts a Zap instantly.
+Try It
+Add Subscriber to Form
+
+Subscribe someone to a specific form.
+
+Action
+This is an event a Zap performs.
+Write
+Create a new record or update an existing record in your app.
+Load more
+
+FOR BUILDERS
+
+Let your AI safely access Kit
+
+Go beyond Zap workflows. Install Zapier in your AI to call Kit actions directly from your agents—with governance built in. Authenticate once. Revoke access anytime.
+
+No code
+Call actions in natural language with Zapier MCP
+
+Act in Kit from your AI—no exposed credentials, and you control which actions your AI can touch. One install covers 10,000+ other apps.
+
+Example actions on this page
+
+Add Subscriber to Form
+Create or Update Purchase
+
+Works with
+
+Claude · ChatGPT · Cursor · Any MCP-compatible AI
+
+Install Zapier MCP
+Code
+Work in code with the Zapier SDK
+
+Expose Kit actions from backend services, scripts, or agent code. Zapier handles the OAuth and scoped permissions. Access 10,000+ apps, plus thousands more with .fetch().
+
+Install
+
+npm install @zapier/zapier-sdk
+npm install -D @zapier/zapier-sdk-cli
+zapier-sdk login
+# create a Kit connection @ https://zapier.com/app/assets/connections
+
+Run an action
+
+// Typescript
+import { createZapierSdk } from "@zapier/zapier-sdk";
+
+const zapier = createZapierSdk();
+
+const { data: connection } = await zapier.findFirstConnection({ app: "kit", owner: "me" });
+
+await zapier.runAction({
+  app: 'kit',
+  action: 'formCreate',
+  connection: connection.id,
+  input: {
+    {inputKeyValuePairs}
+  },
+});
+Open the SDK docs
+
+Direct API calls to raw endpoints through fetch are not yet subject to org-level app and action restrictions.
+
+Frequently asked questions about automating with Kit
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+Apps
+Kit
+Integrations
+About Kit
+Kit is an email marketing platform for professional bloggers. Easily create email sequences, tag subscribers, grow your list, and automate your email marketing.
+Learn more
+Help
+Related categories
+Drip Emails
+Similar apps
+Mailchimp
+Marketing Automation
+Campaign Monitor
+Email Newsletters
+GetResponse
+Marketing Automation
+Load more
+Popular Kit Integrations
+Typeform
+Kajabi
+Stripe
+Calendly
+Google Forms
+ 
+Stan
+Squarespace Forms
+Tally
+Gmail
+Jotform
+ 
+Webhooks by Zapier
+Google Sheets
+Facebook Lead Ads
+ThriveCart
+Zoom
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

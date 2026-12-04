@@ -10922,5 +10922,96 @@
   "trialShort": null,
   "vendorBestFor": "Builders and developers",
   "kind": "a social media and marketing API for developers and AI agents: one integration to post, schedule, reply to comments and DMs, and pull analytics across many networks"
+ },
+ "mailchimp": {
+  "id": "mailchimp",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "monthly",
+    "limits": "Under 250 contacts; core features"
+   },
+   {
+    "name": "Essentials",
+    "price": "$13/month",
+    "billing": "monthly",
+    "limits": "Starting price; testing and scheduling features, 3 seats, 3 audiences, email sends 10X contacts, SMS add-on, up to 4 flow steps, popup forms, email scheduling"
+   },
+   {
+    "name": "Standard",
+    "price": "$20/month",
+    "billing": "monthly",
+    "limits": "Starting price; up to 6,000 emails a month at 0-500 contacts, 5 seats, 5 audiences, up to 200 flows, generative AI features, custom reports, branded templates, dynamic content"
+   },
+   {
+    "name": "Premium",
+    "price": "$350/month",
+    "billing": "monthly",
+    "limits": "Starting price; unlimited contacts, seats and audiences, phone and priority support, enterprise SSO, email sends 15X contacts"
+   }
+  ],
+  "priceFrom": "$13/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free plan for under 250 contacts",
+  "trial": "14-day free trial of Standard or Essentials; payment details needed at sign-up",
+  "networks": [],
+  "ai": "Generative AI features at no additional cost on Standard and Premium; Intuit Intelligence (beta) on paid plans",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Insights into audience growth and conversion funnels on Standard",
+  "reports": "Custom reports on Standard and Premium",
+  "mobileApp": "Mobile app linked from its site",
+  "bestFor": "businesses that grow an email and SMS list and want leads from Facebook, Instagram and LinkedIn forms synced in",
+  "pros": [
+   "Free plan for under 250 contacts",
+   "Meta Lead Ads and LinkedIn lead gen forms sync new leads into Mailchimp",
+   "300+ integrations, including Canva, Zapier, Make and Shopify"
+  ],
+  "cons": [
+   "Its pages show no social post scheduling; social comes in through lead ad and form integrations",
+   "Price grows with your contacts, and SMS is a paid add-on"
+  ],
+  "quotes": {
+   "kind": "Turn ideas into | emails & SMS that connect",
+   "plans": "Premium | Standard | Essentials",
+   "free": "Under 250 contacts? It's free.",
+   "essentials": "Send the right content at the right time with testing and scheduling features. | Then, starts at | $13",
+   "standard": "Send up to 6,000 emails each month. | Then, starts at $20/month",
+   "premium": "Our most advanced tools, unlimited contacts, and priority support; built for teams. | $350",
+   "trial": "Free for 14 days | Valid payment information must be provided at the time of enrollment.",
+   "ai": "Generative AI Features | No additional cost add-on | Use AI-powered content creation tools to craft on-brand headlines and designs in seconds",
+   "intuit": "Intuit Intelligence (beta) has limited availability to customers on paid plans.",
+   "analytics": "Actionable insights into audience growth and conversion funnels",
+   "reports": "Custom Reports",
+   "metaLeadAds": "Meta Lead Ads | Connect leads from Facebook, Messenger, or Instagram",
+   "linkedin": "Connect LinkedIn lead gen forms to Mailchimp",
+   "canva": "Create custom designs in Canva and seamlessly share them",
+   "zapier": "Connect to thousands of web services across use cases",
+   "integrations": "One marketing platform to unite 300+ apps",
+   "forms": "Customizable Popup forms | Grow your email list with a powerful form builder",
+   "automations": "Always-on marketing automations | Up to 200 flows",
+   "templates": "300+ templates for different seasons and industries | Intuitive drag-and-drop builder",
+   "sms": "SMS is available as an add-on to paid plans in select countries",
+   "seats": "Unlimited | 5 Seats | 3 Seats",
+   "payAsYouGo": "Instead of paying a monthly or annually recurring charge, you can buy email credits as needed through our Pay As You Go plan.",
+   "overages": "Overages apply if contact or email send limit is exceeded.",
+   "mobileApp": "Mobile App",
+   "users": "Discover why 11 million businesses choose Mailchimp.",
+   "bestFor": "Send effective, personalized messages that turn shoppers into buyers."
+  },
+  "name": "Mailchimp",
+  "home": "https://mailchimp.com",
+  "pricing": "https://mailchimp.com/pricing/marketing/",
+  "domain": "mailchimp.com",
+  "captured": "December 2026",
+  "priceShort": "$13/mo",
+  "priceLine": "Essentials from $13, Standard from $20 and Premium from $350 a month, rising with contacts; free plan under 250 contacts",
+  "freeShort": "Under 250 contacts",
+  "freeLine": "Free plan for under 250 contacts",
+  "trialShort": "14 days",
+  "vendorBestFor": "Businesses that sell with email and SMS",
+  "kind": "an email and SMS marketing platform with automations, templates, AI tools and 300+ app integrations"
  }
 }

@@ -1,0 +1,198 @@
+https://n8n.io/integrations/convertkit/
+captured 2026-12-04
+
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+213K
+SIGN IN
+GET STARTED
+
+See llms.txt for all machine-readable content.
+
+ConvertKit integrations | Workflow automation with n8n
+Back to integrations
+Integrate ConvertKit with 2,000+ apps and services
+
+Unlock ConvertKit’s full potential with n8n, connecting it to similar Marketing apps and over 2,000 other services. Streamline marketing workflows by automating tasks such as lead generation, email campaigns, and social media management. Create adaptable and scalable workflows between ConvertKit and your stack. All within a building experience you will love.
+
+GET STARTED
+SEE N8N IN ACTION
+Create workflows with ConvertKit integrations
+
+773 integrations
+
+Popularity
+Gmail
+SendGrid
+Google Sheets
+Slack
+Supabase
+HubSpot
+Baserow
+MongoDB
+HTTP Request
+OpenAI
+Telegram
+Airtable
+Google Drive
+Microsoft Excel (OneDrive)
+Notion
+Discord
+LOAD MORE
+Documentation
+READ CONVERTKIT NODE DOCS + EXAMPLES
+UNLOCK CONVERTKIT CREDENTIAL DOCS
+Popular ways to use the ConvertKit integration
+Manage subscribers in ConvertKit
+Subscribe new Mighty Networks members to a Kit onboarding drip sequence
+Supported actions
+Custom Field
+Form
+Sequence
+Tag
+Tag Subscriber
+Create	
+
+Create a field
+
+
+Delete	
+
+Delete a field
+
+
+Get Many	
+
+Get many fields
+
+
+Update	
+
+Update a field
+
+About ConvertKit
+
+ConvertKit is a marketing platform for creators, allowing them to grow their audience by offering landing pages and forms creation, email marketing, and much more. It is the best tool for your albums, podcasts, newsletters, collections, books, etc.
+
+RELATED CATEGORIES
+MARKETING
+SALES
+SIMILAR INTEGRATIONS
+HubSpot
+X (Formerly Twitter)
+Mautic
+SendGrid
+WooCommerce Trigger
+Pipedrive
+WooCommerce
+ActiveCampaign
+Stripe Trigger
+YouTube
+See all integrations
+
+Supercharge your CRM
+
+Need a more powerful integration with your CRM? n8n lets you go beyond standard integrations offered by popular CRMs!
+
+LEARN MORE
+
+Automate lead management
+
+Using too many marketing tools? n8n lets you orchestrate all your apps into one cohesive, automated workflow.
+
+LEARN MORE
+
+Trusted by teams building smarter workflows.
+
+Connect ConvertKit with your company’s tech stack and create automation workflows
+CONTACT SALES
+FAQ about ConvertKit integrations
+How can I set up ConvertKit integration in n8n?
+Do I need any special permissions or API keys to integrate ConvertKit with n8n?
+Can I combine ConvertKit with other apps in n8n workflows?
+What are some common use cases for ConvertKit integrations with n8n?
+How does n8n’s pricing model benefit me when integrating ConvertKit?
+
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+
+DANNY MELAMED
+
+I have found the holy grail of automation.
+
+LUISA VIDAL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+FELIX LEBER
+
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+
+RIC NEVES
+
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+
+ROBYN TINDALL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+NANBING
+
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+
+CHARLEY MANN
+
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+
+RAY FOURIE
+
+n8n is the glue that holds many of our systems together.
+
+PAUL COOK
+
+I can move fast, go deep when things get complex, and never feel boxed in.
+
+ALI MAZLOUM
+Simple enough to 
+understand + sophisticated 
+enough to ship
+START BUILDING
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+MERCH
+DOCS
+CHANGELOG
+STATUS
+EDUCATION
+AI AGENT REPORT
+EVENTS
+PARTNERS
+N8N ON SAP
+N8N ALTERNATIVES
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+This website uses cookies
+We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Read more
+Essential
+Functional
+Marketing
+Accept all
+Decline all
+Show details
