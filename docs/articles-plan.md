@@ -366,16 +366,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 221 | Best Social Media Management Tools in 2027: 11 Platforms Compared | `social-media-management-platforms-compared` | list | todo | `best-social-media-management-tools` |
-| 222 | 12 Best Social Media Software for B2B Marketing in 2027 | `social-media-software-for-b2b-marketing` | list | todo | `best-software-for-social-selling` |
-| 223 | 11 Best X (Twitter) Growth Tools for 2027 | `x-twitter-growth-tools` | list | todo | `best-twitter-lead-generation-tools` |
-| 224 | 12 Best Social Media Tools for Venture Capital Firms (2027 Reviews) | `social-media-tools-for-venture-capital-firms` | list | todo | `best-venture-capital-crm` |
-| 225 | 11 Best Instagram DM Management Tools of 2027 | `instagram-dm-management-tools` | list | todo | `best-whatsapp-crm` |
-| 226 | 12 Best Instagram Chrome Extensions and Integrations in 2027 | `instagram-chrome-extensions-and-integrations` | list | todo | `best-whatsapp-extension-for-seamless-communication` |
-| 227 | 11 Best Instagram Marketing Tools in 2027 | `instagram-marketing-tools` | list | todo | `best-whatsapp-marketing-tools` |
-| 228 | 12 Best ChatGPT Social Media Integrations (Guide 2027) | `chatgpt-social-media-integrations` | list | todo | `chatgpt-crm-integrations` |
-| 229 | 11 Collaborative Social Media Tools in 2027 | `collaborative-social-media-tools` | list | todo | `collaborative-crm` |
-| 230 | The 12 Best Community Management Software and Expert Strategies of 2027 | `community-management-software` | list | todo | `contact-management-software` |
+| 221 | Best Social Media Management Tools in 2027: 11 Platforms Compared | `social-media-management-platforms-compared` | list | scheduled 12-27 08:14 UTC | `best-social-media-management-tools` |
+| 222 | 12 Best Social Media Software for B2B Marketing in 2027 | `social-media-software-for-b2b-marketing` | list | scheduled 12-26 16:43 UTC | `best-software-for-social-selling` |
+| 223 | 11 Best X (Twitter) Growth Tools for 2027 | `x-twitter-growth-tools` | list | scheduled 12-26 20:08 UTC | `best-twitter-lead-generation-tools` |
+| 224 | 12 Best Social Media Tools for Venture Capital Firms (2027 Reviews) | `social-media-tools-for-venture-capital-firms` | list | scheduled 12-26 06:36 UTC | `best-venture-capital-crm` |
+| 225 | 11 Best Instagram DM Management Tools of 2027 | `instagram-dm-management-tools` | list | scheduled 12-27 19:02 UTC | `best-whatsapp-crm` |
+| 226 | 12 Best Instagram Chrome Extensions and Integrations in 2027 | `instagram-chrome-extensions-and-integrations` | list | scheduled 12-27 06:23 UTC | `best-whatsapp-extension-for-seamless-communication` |
+| 227 | 11 Best Instagram Marketing Tools in 2027 | `instagram-marketing-tools` | list | scheduled 12-26 21:08 UTC | `best-whatsapp-marketing-tools` |
+| 228 | 12 Best ChatGPT Social Media Integrations (Guide 2027) | `chatgpt-social-media-integrations` | list | scheduled 12-26 12:30 UTC | `chatgpt-crm-integrations` |
+| 229 | 11 Collaborative Social Media Tools in 2027 | `collaborative-social-media-tools` | list | scheduled 12-27 15:17 UTC | `collaborative-crm` |
+| 230 | The 12 Best Community Management Software and Expert Strategies of 2027 | `community-management-software` | list | scheduled 12-27 13:23 UTC | `contact-management-software` |
 
 ### Batch 24: Best Tools Listicles
 
