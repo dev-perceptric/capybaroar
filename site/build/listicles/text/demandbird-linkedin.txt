@@ -1,0 +1,500 @@
+https://demandbird.com/use-cases/analytics/
+captured 2026-12-04
+
+Social Media Analytics Tool | DemandBird
+Start Free Trial
+Sign in
+Platforms
+in
+LinkedIn
+𝕏
+Twitter (X)
+Instagram
+Facebook
+Substack
+YouTube
+Threads
+Bluesky
+Use Cases
+Content Production
+Scheduling
+Analytics
+Team Collaboration
+Public Feed
+Agencies
+Pricing
+Every platform's analytics
+in one dashboard
+Stop tab-hopping and exporting CSVs from five tools. See impressions, engagement, and growth across every network in one place, then let the data drive what you create next.
+Start Free Trial →
+See it in action
+Analytics
+Engagement on your posts, composed and imported.
+7 days
+30 days
+90 days
+Followers
+3,214
+↑ +312 this month
+Impressions
+84.2K
+↑ +31% vs last month
+Eng. Rate
+4.1%
+↑ +0.8 pts
+Follower Trend
+Feb
+Mar
+Apr
+Best Time to Post
+6a
+9a
+12p
+3p
+6p
+M
+T
+W
+T
+F
+S
+S
+Post
+Impressions
+Eng. Rate
+Comments
+𝕏
+Stop optimizing for likes. Your best customers never…
+12,830
+4.8%
+19
+in
+4 things I've learned serving hundreds of B2B clients:
+6,104
+5.1%
+41
+One dashboard, every platform
+Pull numbers from all of your social platforms into a single view. With brandable PDF reports.
+Analytics
+Engagement on your posts across every connected profile.
+Sync now
++ Add posts
+Platform
+X (Twitter)
+▾
+Account
+All profiles
+▾
+Period
+7 days
+30 days
+90 days
+Impressions
+162
+Last 7 days
+Engagements
+4
+Likes + RTs + replies + quotes
+Eng. Rate
+2.47%
+Engagements ÷ impressions
+Followers
+6,393
+↑ 3 this week
+Follower trend
+May 11
+May 13
+May 15
+May 18
+Engagement by format
+Posts published per day by platform
+X / Twitter
+LinkedIn
+Bluesky
+Substack
+Threads
+Tracks every major platform
+LinkedIn
+X
+Instagram
+Facebook
+Threads
+Bluesky
+Substack
+YouTube
+Mastodon
+Pinterest
+TikTok
+Google Business
+Know when your audience is listening
+DemandBird analyses your posting history to surface your personal best windows, then pre-fills them into your queue schedule so you're always posting at the right time.
+Content strategy
+LinkedIn · Personal profile
+☀
+You post most frequently on
+Tuesdays
+around
+9AM PDT
+. This is when you're most active on LinkedIn!
+Posting Patterns (Day & Hour, PDT)
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+Sun
+Mon
+Tue
+Wed
+Thu
+Fri
+Sat
+Darker cells indicate more posting activity at that time
+LinkedIn analytics that go deeper
+100% compliant LinkedIn analytics for personal profiles and Company Pages, pulled through the official LinkedIn API. No scraping, no chrome extensions. See how DemandBird compares with other
+LinkedIn analytics tools
+.
+Trends vs. prior period
+Cumulative
+Daily
+Current period
+Prior period
+Impressions
+▼
+16.9
+%
+vs prior
+89,103
+Members reached
+▼
+20.6
+%
+vs prior
+55,337
+Engagements
+▲
+26.7
+%
+vs prior
+3,348
+Engagement rate
+▲
+52.6
+%
+vs prior
+3.8%
+Reactions
+▲
+53.8
+%
+vs prior
+2,321
+Comments
+▼
+14.6
+%
+vs prior
+906
+Saves
+▲
+81.0
+%
+vs prior
+114
+New followers
+▲
+13.1
+%
+vs prior
+614
+Put a dollar value
+on your organic reach
+Earned media value shows what your LinkedIn results would have cost as ads. Every impression, comment, reaction and profile view is priced for where your audience lives. Open it to see the math, or plug in your own ad costs. It's the number to bring to your CFO or your client. Want a quick estimate first? Try the
+free calculator
+.
+Earned media value
+Last 30 days · what these results would have cost as LinkedIn ads
+United States
+$10,180
+▲ 18.4%
+vs prior
+Result
+Count
+Ad price
+Value
+Impressions
+168,400
+$35 per 1,000
+$5,894
+Comments
+812
+$2.50 each
+$2,030
+Reactions
+4,184
+$0.25 each
+$1,046
+Profile views
+484
+$2.50 each
+$1,210
+Priced at LinkedIn ad rates for your audience's countries. Switch to your own ad costs any time.
+Your themes, tagged for you.
+See which ones land.
+Tag a few posts with your own themes and DemandBird tags the new ones for you, using only the tags you already use. Then compare what a typical post in each theme does. We use medians, so one post that takes off can't stand in for the rest.
+By tag
+What a typical post carrying each tag did.
+Total
+Median per post
+Tag
+Posts
+Impressions
+Reached
+Engag.
+Comments
+Eng. rate
+How To Do Social
+28
+2,346
+1,539
+98
+32
+3.58
+%
+Building DemandBird
+Best median eng. rate
+16
+2,049
+1,296
+102
+31
+4.79
+%
+The Right Way To AI
+9
+2,013
+1,220
+70
+24
+3.86
+%
+Personal Life
+Best median reach
+Best median engagement
+5
+2,802
+1,930
+110
+33
+3.76
+%
+All posts
+50
+2,313
+1,541
+96
+32
+3.72%
+Reach × resonance
+Median impressions vs engagement rate per tag · bubble size = post volume.
+How To Do Social
+Building DemandBird
+The Right Way To AI
+Personal Life
+Your post history, explained
+Inform your strategy with insights on your historical posts. Every post is measured and explained with theme tags, Top 10% badges, and scores like lift that show why a post worked.
+All posts
+Overview
+Content type
+All posts
+Content
+Tag
+Impr. ↓
+Reached
+React.
+Comm.
+Lift
+›
+It's time for everyone to stop using AI commenting tools. AI vir…
+Jul 28, 9:10 AM
+· Personal
+Top 10% · Impressions
+How To Do Social
++ Tag
+55,792
+▲
+2319%
+38,570
+435
+539
+45
+▲
+1400%
+›
+What top creators do on LinkedIn that most don't: 1. They po…
+Aug 22, 9:00 AM
+· Personal
+How To Do Social
+auto
++ Tag
+5,837
+▲
+153%
+3,888
+142
+62
+37
+▲
+1133%
+›
+Wish I could just click a button that tells LinkedIn "Hey I am a…
+Aug 13, 4:33 PM
+· Personal
+How To Do Social
++ Tag
+5,623
+▲
+144%
+3,830
+80
+51
+2
+▼
+50%
+›
+I am glad to send you a lead/client/referral. You are so welcom…
+Aug 24, 8:51 AM
+· Personal
+Building DemandBird
++ Tag
+5,232
+▲
+127%
+3,618
+175
+37
+4
+▲
+33%
+›
+What could be worse for you than using AI to reply to…
+Aug 9, 9:06 AM
+· Personal
+The Right Way To AI
++ Tag
+3,475
+▲
+51%
+2,194
+57
+75
+3
+▼
+25%
+What B2B marketers say
+Buffer is great for social media managers in CPG. It's not built for identity-driven B2B marketing. That's where DemandBird does better.
+Evan Patterson
+B2B content strategist
+This product is fantastic I use it daily.
+Arie Van Gemeren, CFA
+Finance professional
+This feels so easy to navigate, thanks so much for the quick turnaround on my feedback!
+Connor Flynn
+B2B marketer
+Analytics is one part of the platform
+DemandBird also handles content production, scheduling, and team collaboration in the same tool.
+Content Production
+Scheduling
+Analytics
+Team Collaboration
+MCP & API
+LinkedIn
+2 profiles
+30D
+90D
+6M
+Trends vs. prior period
+Current
+Prior
+Impressions
+919,727
+▲
+56.4%
+Engagements
+14,261
+▲
+44.3%
+New followers
+3,784
+▲
+65.2%
+Top posts
+Impressions
+Comments
+The founder of a tiny startup spent $26.8k on AI usage in 30 days.
+190,450
+192
+The VC world amazes me:
+106,621
+154
+It's time for everyone to stop using
+55,861
+539
+Five years ago today, I went on a date with this beautiful woman.
+39,819
+37
+By tag
+Posts
+Eng. rate
+How To Do Social
+57
+3.19
+%
+Building DemandBird
+44
+3.96
+%
+The Right Way To AI
+23
+3.32
+%
+Personal Life
+11
+3.11
+%
+All posts
+140
+3.51
+%
+Common questions about analytics
+What is a social media analytics tool?
+A social media analytics tool tracks how your posts perform: impressions, engagement, follower growth, and which content lands. DemandBird does this across every connected network in one dashboard, then uses what it learns to shape what you publish next.
+Which platforms does the analytics cover?
+LinkedIn, X (Twitter), Bluesky, Substack, Instagram, Threads, Facebook, and more. Metrics from every connected account roll up into a single cross-platform view, so you stop exporting CSVs from five places.
+Can I see LinkedIn analytics specifically?
+Yes. You get per-platform breakdowns, including LinkedIn impressions, engagement rate, and follower trend, alongside the unified view. You can drill into any one network without losing the cross-platform picture.
+How does analytics actually improve my content?
+This is the part most tools miss. DemandBird feeds your top-performing posts back into its content engine, so the next ideas and drafts it surfaces lean toward what already works for your audience.
+See how content production works
+.
+Can I export or share reports?
+Yes. Pull a share-ready report for a stakeholder, client, or your own review in a few clicks. No manual screenshotting or spreadsheet assembly.
+Do I need a long posting history for this to be useful?
+No. You get insights on your historical posts from the start, and the content recommendations sharpen as more data comes in.
+What is earned media value?
+It is what your organic LinkedIn results would have cost if you had paid for them as ads. DemandBird prices your impressions, comments, reactions and profile views for where your audience lives, shows you the math, and lets you plug in your own ad costs. Want a quick estimate first? Try the
+free earned media value calculator
+.
+Do I have to tag every post by hand?
+No. Tag a few posts with your own themes and DemandBird tags new posts for you, using only tags you already use. Auto tags are marked, so you can change or remove any of them.
+The best social analytics in the game.
+Go deeper. Feed insights back into your content strategy automatically. Analyze and report beautifully. On our dashboard or via Claude.
+Start free trial
+7-day free trial. A card is needed to start, but nothing is due today.
