@@ -164,5 +164,9 @@
   {"slug": "social-media-software-for-b2b-marketing", "type": "list", "bg": "yolk", "tools": ["hubspot.com", "lemlist.com", "everyonesocial.com", "sproutsocial.com"]},
   {"slug": "social-media-tools-for-venture-capital-firms", "type": "list", "bg": "yolk", "tools": ["canva.com", "buffer.com", "beehiiv.com", "typefully.com"]},
   {"slug": "instagram-marketing-tools", "type": "list", "bg": "yolk", "network": "instagram", "tools": ["hootsuite.com", "sproutsocial.com", "linktr.ee", "canva.com"]},
-  {"slug": "community-management-software", "type": "inbox", "networks": ["instagram", "facebook", "youtube", "linkedin"]}
+  {"slug": "community-management-software", "type": "inbox", "networks": ["instagram", "facebook", "youtube", "linkedin"]},
+  {"slug": "instagram-dm-management-tools", "type": "inbox", "networks": ["instagram", "instagram", "instagram", "instagram"]},
+  {"slug": "instagram-chrome-extensions-and-integrations", "type": "channel", "network": "instagram", "photo": "loaf", "face": "rae"},
+  {"slug": "x-twitter-growth-tools", "type": "list", "network": "x", "bg": "yolk", "tools": ["tweethunter.io", "typefully.com", "sproutsocial.com", "circleboom.com"]},
+  {"slug": "chatgpt-social-media-integrations", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "n8n.io", "notion.com"]}
 ]
