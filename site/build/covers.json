@@ -150,5 +150,9 @@
   {"slug": "social-media-schedulers-kit-users", "type": "list", "bg": "yolk", "tools": ["linktr.ee", "zapier.com", "publer.com", "metricool.com"]},
   {"slug": "social-media-tools-email-marketers", "type": "list", "bg": "yolk", "tools": ["mailchimp.com", "hubspot.com", "canva.com", "buffer.com"]},
   {"slug": "design-tools-for-social-media-agencies", "type": "calendar", "networks": ["instagram", "tiktok", "linkedin", "pinterest", "youtube"]},
-  {"slug": "linkedin-tools-for-startup-founders", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "lemlist.com", "waalaxy.com", "authoredup.com"]}
+  {"slug": "linkedin-tools-for-startup-founders", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "lemlist.com", "waalaxy.com", "authoredup.com"]},
+  {"slug": "video-captioning-software", "type": "channel", "network": "youtube", "photo": "shape", "face": "jon"},
+  {"slug": "short-form-video-analytics-tools", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "metricool.com", "later.com"]},
+  {"slug": "social-media-engagement-tools-for-small-business", "type": "list", "bg": "yolk", "tools": ["metricool.com", "hootsuite.com", "zoho.com", "socialpilot.co"]},
+  {"slug": "comment-management-software", "type": "list", "bg": "yolk", "tools": ["napoleoncat.com", "sproutsocial.com", "agorapulse.com", "sendible.com"]}
 ]
