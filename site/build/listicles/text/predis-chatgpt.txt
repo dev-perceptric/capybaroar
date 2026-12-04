@@ -1,0 +1,231 @@
+https://predis.ai/mcp/
+captured 2026-12-04
+
+Use Cases
+Solutions
+Features
+API
+Pricing
+Demo
+Login
+Try Predis.ai
+★★★★★
+Rated 4.7/5 on G2
+Make Ads in Claude and ChatGPT with the Predis.ai MCP
+Connect Predis.ai once, then brief your assistant the way you'd brief a designer. Video ads, UGC, static ads and carousels come back in the same chat, made in your brand kit and ready to test.
+Connect Predis.ai MCP
+Try Predis.ai
+✓ Set up in 2 minutes
+✓ No API key to copy
+✓ Used by 6.4M businesses
+SEE IT IN A CHAT
+Ask for ads in a sentence. Get them back finished.
+Pick an example to see what you'd type and the ads that came back. Predis.ai writes the scripts, sets up the shots and makes the ads, so there's nothing to assemble yourself.
+UGC video ads
+→
+You type: “Make a UGC video ad for each of these 3 apps: Rep Count, a social media scheduler and Billbird.”
+Product videos
+→
+You type: “Make a studio product video for each of these 3 products: Solara perfume, Aeronic headphones and a USB studio mic.”
+Static ads
+→
+You type: “Make two square static ads for pet food.”
+You get: 3 UGC video ads
+Back in the same chat
+Ads made
+3
+Size
+9:16
+Hook lands within
+2s
+Rep Count
+Opens on: “Stop counting your reps in your head.”
+READY
+Social media scheduler
+Opens on: “It makes the reels, carousels, captions, and hashtags.”
+READY
+Billbird
+Opens on: “I just add the client, type the amount, and hit send.”
+READY
+Predis.ai wrote a script and cast an AI creator for each app. Next, ask for 15s cuts or different creators in the same chat.
+MADE WITH PREDIS.AI MCP
+Real ads, now one message away
+Each ad here started as a product link, a reference ad or a rough idea. With the MCP, you ask for the same thing from Claude, ChatGPT or Claude Code.
+Connect Predis.ai MCP
+CONNECT
+Add Predis.ai to Claude in under 2 minutes
+Sign in with your Predis.ai account. There's no API key to copy, and your brand kit and saved products come with you.
+Claude
+ChatGPT
+Claude Code
+No Predis.ai account yet? Make one first, then connect your assistant.
+Try Predis.ai
+Open Connectors
+In Claude on the web or Claude Desktop, go to Customize, then Connectors.
+Add a custom connector
+Select + Add, then Add custom connector. Name it Predis.ai and paste the MCP server URL below.
+Sign in and ask
+Click Connect, sign in with your Predis.ai account and start a new chat.
+Copy
+Then try: “Use Predis.ai to make 3 UGC video ads for [your product link].”
+Brief it, get the batch, scale the ones that sell
+The loop a good creative team runs, held in one chat.
+01 · BRIEF
+Start with a link, a reference ad or one line
+Predis.ai reads your product page, pulls in your brand kit and suggests angles before it makes anything, so you approve the direction first.
+Try: “Here's our Lean Fuel protein shake. Give me 3 angles for January gym season.”
+yourstore.com/product
+Product link
+Paste a product page and Predis.ai pulls the name, images and details for you.
+Reference ad
+Share an ad you like and get the same structure, rebuilt around your product.
+Brand kit
+Your logo, colors, fonts and voice are in place before the first frame is made.
+Angles first
+Pick from options like “26g protein, no prep” or “The post-gym fix” before anything renders.
+02 · MAKE
+Every format from one request
+Ask once and get video ads, UGC, statics and carousels back together, instead of one asset at a time. Try: “Make 6 statics, 2 product videos and a UGC review for the launch.”
+Video ads and UGC
+Product videos lit like a studio shoot, and creator-style ads with the hook up front.
+Statics and carousels
+Feed and Stories sizes, with the headline and CTA written for you.
+One kit per brand
+Each brand you work with keeps its own colors, fonts, logo and voice, so one brand's look never lands in another's ad.
+03 · ITERATE
+Turn your winner into the next round of tests
+Keep what's earning and change one thing at a time, so every variant is clean enough to split test. Try: “Same video, 5 new opening hooks. Keep everything else.”
+Connect Predis.ai MCP
+New hooks
+Swap the first 3 seconds 5 ways, from “I kept forgetting my vitamins” to “Stop swallowing horse pills.”
+New headlines
+Same visual, 6 headlines, so the headline is the only variable.
+New creator
+Recast the person on screen and keep the script that's earning.
+Fix one frame
+Change a single shot without remaking the rest of the video.
+Start from a preset
+Prompts for the ads you already make. Copy one into Claude and add your product.
+PAID ADS
+Link to ads
+Paste a product page and get 4 static ads in your brand style.
+/link-to-ads
+VIDEO
+UGC video ad
+A creator-style video from your product brief, with the hook up front.
+/ugc-ad
+VIDEO
+Product video
+A studio-style video of one product, in any format you need.
+/product-video
+PAID ADS
+Remake a reference ad
+Share an ad you like and get the same structure for your product.
+/reference-ad
+SOCIAL
+Carousel from a post
+Turn a blog post or an idea into a swipeable carousel in your brand kit.
+/carousel
+TESTING
+Hook variants
+Keep the video and swap the first 3 seconds, 5 different ways.
+/hook-variants
+TESTING
+Headline variants
+Same visual, 6 headlines, so the headline is the only variable.
+/headline-variants
+VIDEO
+Fix one frame
+Change a single shot in a video ad without remaking the rest.
+/fix-frame
+Set your brand up once. Every chat remembers it.
+Your brand kit and saved products live in your Predis.ai account, so every assistant you connect starts from the same place.
+Brand kit
+Your logo, colors, fonts and tone of voice go into every ad automatically, so you never re-explain your brand to your assistant.
+WHAT IT CARRIES
+Logo
+Colors
+Fonts
+Voice
+Products from a link
+Paste a product page once and Predis.ai saves the images and details. Next time, “make ads for the perfume” is enough.
+SAVED PRODUCTS
+Solara eau de parfum
+Aeronic headphones
+More from Predis.ai
+The same ads, outside the chat.
+Make ads in the Predis.ai app
+Prefer clicking to chatting? The Predis.ai app makes the same video, UGC and static ads from one product link, in your brand kit.
+See the AI ad generator →
+MAKE IT AS
+Video ads
+UGC ads
+Image ads
+Ecommerce ads
+Keep reading
+Research, the API and the rest of the platform.
+AI image generation MCP →
+AI video MCP →
+Claude AI image generator →
+ChatGPT video generator →
+MCP for ecommerce →
+Ad intelligence →
+Predis.ai API docs →
+All features →
+Pricing →
+Use a specific model
+Ask for a model by name in your prompt, or let your assistant pick one for the job.
+Nano Banana MCP
+Seedance MCP
+Kling MCP
+FLUX MCP
+Runway MCP
+Frequently Asked Questions
+What is the Predis.ai MCP server?
+It's a remote MCP server that connects Predis.ai to AI assistants like Claude and ChatGPT. You ask in plain language, and video ads, UGC, static ads and carousels come back in the same chat, made in your brand kit.
+What is MCP?
+Which assistants does it work with?
+How do I add the Predis.ai MCP server to Claude Code?
+How do I connect Predis.ai to ChatGPT?
+Do I need a Predis.ai account?
+Will I know what an ad costs before it's made?
+Will the ads use my brand kit?
+Can I use my own images or a reference ad?
+Can my assistant launch the ads for me?
+Is there a free trial?
+Predis.ai tools don't show up after I connect. What now?
+Make ads that are yours. Scale the ones that sell.
+Add Predis.ai to Claude, ChatGPT or Claude Code, and your next ad is one message away.
+Connect Predis.ai MCP
+Get started
+for free
+Make on-brand video, UGC, and static ads. Scale the ones that work in your category.
+Predis.ai - the AI ad platform used by 6.4M brands.
+Generate your first Ad
+Use Cases
+AI Ad Generator
+Instagram Reels Generator
+Text to Social Media Posts Maker
+Instagram Post Maker
+E-Commerce Product Videos
+Shopify Products to Posts
+Predis for Enterprise
+UGC Video Ad Maker
+Scheduling
+Scheduling and Publishing
+Social media Autopost
+Resources
+Blogs
+Privacy Policy
+Terms & Conditions
+API Documentation
+Company
+About Us
+Pricing
+Contact Us
+Become an Affiliate
+Success Stories
+LLM Info
+Predis.ai MCP
+AI Models
+©2026 EZML Technologies Pvt. Ltd. All Rights Reserved.
