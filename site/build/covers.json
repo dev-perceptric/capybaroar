@@ -141,5 +141,7 @@
   {"slug": "social-media-tools-investor-relations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "meltwater.com", "brandwatch.com"]},
   {"slug": "linkedin-schedulers", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["taplio.com", "authoredup.com", "hootsuite.com", "publer.com"]},
   {"slug": "lightweight-social-media-scheduler", "type": "list", "bg": "yolk", "tools": ["buffer.com", "typefully.com", "publer.com", "metricool.com"]},
-  {"slug": "social-media-tool-membership-organizations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "loomly.com"]}
+  {"slug": "social-media-tool-membership-organizations", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "canva.com", "loomly.com"]},
+  {"slug": "social-media-scheduler-linktree-users", "type": "list", "bg": "yolk", "tools": ["linktr.ee", "later.com", "buffer.com", "hootsuite.com"]},
+  {"slug": "low-cost-social-media-scheduler-small-business", "type": "list", "bg": "yolk", "tools": ["buffer.com", "socialpilot.co", "socialbee.com", "zoho.com"]}
 ]

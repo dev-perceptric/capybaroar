@@ -142,6 +142,5 @@
   {"id": "demandbird", "name": "DemandBird", "domain": "demandbird.com", "home": "https://demandbird.com", "pricing": "https://demandbird.com/pricing/"},
   {"id": "ayrshare", "name": "Ayrshare", "domain": "ayrshare.com", "home": "https://www.ayrshare.com", "pricing": "https://www.ayrshare.com/pricing/"},
   {"id": "zernio", "name": "Zernio", "domain": "zernio.com", "home": "https://zernio.com", "pricing": "https://zernio.com/pricing"},
-  {"id": "kit", "name": "Kit", "domain": "kit.com", "home": "https://kit.com", "pricing": "https://kit.com/pricing"},
   {"id": "mailchimp", "name": "Mailchimp", "domain": "mailchimp.com", "home": "https://mailchimp.com", "pricing": "https://mailchimp.com/pricing/marketing/"}
 ]
