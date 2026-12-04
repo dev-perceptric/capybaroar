@@ -9,7 +9,7 @@ POST = {
     'heroAlt': 'One inbox with a customer question and a reply ready, for the best social media engagement tools for small business in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['metricool.com', 'hootsuite.com', 'zoho.com', 'socialpilot.co']},
     'leaders': ['hootsuite', 'metricool'],
-    'intro': '''<p>A small business gets questions in many places at once. Someone asks about your hours in an Instagram comment, another person sends a Facebook DM about a price, and a third leaves a review. With a small team, it is easy to miss one, and a late reply can cost you a sale.</p>
+    'intro': '''<p>A small business gets questions in many places at once. Someone asks about your hours in an Instagram comment, and another person sends a Facebook DM about a price. With a small team, it is easy to miss one, and a late reply can cost you a sale.</p>
 <p>A social media engagement tool for small business brings those talks into one inbox. Many add saved replies for the questions you get every day, DMs that send a link when someone comments a word, and a count that tells you when something new comes in. Several do this for under $30 a month.</p>
 <p>The result is faster replies without hiring more help. Below are 11 tools, with what each one does for comments, DMs and reviews and their real prices, checked in November and December 2026. 💬</p>''',
     'whatH2': 'What Is a Social Media Engagement Tool for Small Business?',
@@ -62,7 +62,7 @@ POST = {
          'cons': ['No auto DMs or keyword replies', 'Messages come only from Instagram, Facebook and Mastodon']},
         {'id': 'metricool', 'shot': 'home', 'best': 'Saved replies and Flows',
          'overview': '<p>Metricool is a social media management tool with deep analytics, priced per brand. Its inbox keeps messages and comments in one place, and saved replies go out with one click. The Flows add-on handles DM automation: it turns comments and story replies into DMs and answers DMs that use a keyword, for $12 a month per 2,500 runs. A free plan covers 1 brand, and Starter costs from $20 a month billed yearly. That makes it a good fit for a small business that wants replies, DMs and reports on one small bill.</p>',
-         'pros': ['Inbox for messages and comments', 'Saved replies in one click', 'Flows turns comments into DMs', 'Free plan for 1 brand', 'Priced by brand, not by user'],
+         'pros': ['Inbox for messages and comments', 'Saved replies in one click', 'Flows turns comments into DMs', 'Free plan for 1 brand', 'Priced per brand'],
          'cons': ['Flows can cost extra each month', 'X in the inbox needs an add-on', 'Free plan may leave out LinkedIn and X']},
         {'id': 'zoho', 'shot': 'home', 'best': 'Comments into CRM leads',
          'overview': '<p>Zoho Social is the social media management tool in the Zoho suite, with a forever free plan. For a small business, its AI turns every comment into a CRM lead and spots engagement spikes before they peak. The inbox comes on Premium at US$40 a month billed yearly, with 3 team members, content approvals and links to Zoho CRM and Zoho Desk. Lower plans start at US$10 a month billed yearly and leave the inbox out. It fits shops that already sell with Zoho and want comments to become leads.</p>',

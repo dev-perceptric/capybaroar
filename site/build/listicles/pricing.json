@@ -1576,5 +1576,98 @@
     "start": "Price not shown",
     "free": false,
     "note": "The pricing page shows three plans with no prices, only Get a Demo. Every plan includes unlimited users; each brand is one social set (TikTok, Instagram, Facebook, Pinterest, LinkedIn, YouTube and Threads). The FAQ offers 14 days of free, no-commitment access. Creator Management, Premium Analytics and Social Listening are add-ons. TikTok video and account insights detail comes from dashsocial-video.txt (dashsocial.com/tiktok), which says these tools are \"Available in all Dash Social plans\"."
+  },
+  "asana": {
+    "lines": [
+      "Personal: $0, free forever (2 users)",
+      "Starter: $10.99/user/month billed annually",
+      "Advanced: $24.99/user/month billed annually",
+      "Enterprise: contact sales for pricing"
+    ],
+    "start": "$10.99/user/month (annual)",
+    "free": true,
+    "note": "Captured with yearly billing selected (\"Save up to 18%\"); monthly prices were not captured. AI requests are extra: $0.50 each prepaid or $0.60 pay as you go. Approvals and proofing are listed on Advanced. No trial length shown."
+  },
+  "monday": {
+    "lines": [
+      "Free: $0 forever (up to 2 seats, 3 boards)",
+      "Basic: $9/seat/month billed annually",
+      "Standard: $140/month for 10 seats billed annually (list price)",
+      "Pro: $220/month for 10 seats billed annually (list price)",
+      "Enterprise: custom price"
+    ],
+    "start": "$9/seat/month (annual)",
+    "free": true,
+    "note": "Captured for a 10-seat team with yearly billing (save 18%). Standard and Pro showed a limited \"Special offer\" ($20 and $30 off a month, $12 and $19 a seat); the offer prices are left out and the list totals ($140 and $220 for 10 seats) are used. Prices exclude tax and depend on billing country. The CRM plans on the same page are not used."
+  },
+  "canto": {
+    "lines": [
+      "DAM Essentials, DAM Plus, DAM Pro, DAM Retail Suite and DAM Brand Suite: get pricing (by quote)"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page is a request form with five illustrative plans and no prices; pricing scales with team size and storage. The footer lists a \"Free trial\" link, but no trial length is shown on the captured pages, so none is claimed."
+  },
+  "cloudinary": {
+    "lines": [
+      "Cloudinary Assets DAM: free 30-day trial (3 users, 25 GB)",
+      "DAM Enterprise: custom price, contact us",
+      "Image and Video APIs: Free $0, Plus $89/month, Advanced $224/month"
+    ],
+    "start": "DAM: custom price",
+    "free": false,
+    "note": "The pricing page has two tabs. The Digital Asset Management tab (cloudinary-dam.txt, captured by clicking the tab) shows only a 30-day trial and a custom Enterprise plan. The default Image and Video APIs tab shows Free, Plus $89 and Advanced $224 \"Per month\" with a Yearly/Monthly toggle; which billing was selected is not clear from the text, so no billing period is claimed."
+  },
+  "picsio": {
+    "lines": [
+      "Solo: $100/month (monthly plan only)",
+      "Micro: $225/month billed annually ($2,700/year)",
+      "Small: $680/month billed annually ($8,160/year)",
+      "Enterprise: let's talk"
+    ],
+    "start": "$100/month",
+    "free": false,
+    "note": "Captured with annual billing selected (save up to 15%); the struck-through $3,000 and $9,600 are the yearly cost at monthly rates, not a holiday sale. AI Kit add-on from $600 a year; CDN beta $1,200 a year. Free for 7 days, no credit card."
+  },
+  "acquiadam": {
+    "lines": [
+      "Workgroup (50 users, 1 TB): annual subscription, request a demo",
+      "Mid-Market (500 users, 5 TB): annual subscription, request a demo",
+      "Enterprise (unlimited users, 10 TB): annual subscription, request a demo"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page lists three tiers with users, storage, SSO and API limits but no prices: \"Annual SaaS subscriptions and upfront implementation based on your needs.\" Add-ons (Workflow, Templates, Portals+, Video Creator, Syndicate, Entries) are priced separately. A free trial FAQ is listed, but its answer was not captured."
+  },
+  "filecamp": {
+    "lines": [
+      "Basic: $29/month (20 GB, unlimited users)",
+      "Advanced: $59/month (50 GB, branded portals)",
+      "Professional: $89/month (100 GB, proofing and approval)"
+    ],
+    "start": "$29/month",
+    "free": false,
+    "note": "Annual billing is \"Same price, fewer invoices\", so monthly and yearly prices match. Extra storage from $10 a month for 10 GB. Every account starts with a 30-day free trial of Professional (with 10 GB), no credit card. Prices in USD."
+  },
+  "dash": {
+    "lines": [
+      "Start Up: $109/month (GBP 79), 10GB, 250 downloads a month",
+      "Small Team: $239/month (GBP 179), 50GB, 500 downloads a month",
+      "Growing Brand: $389/month (GBP 299), 100GB, 1000 downloads a month",
+      "Established Brand: $589/month (GBP 449), 200GB, unlimited downloads"
+    ],
+    "start": "$109/month",
+    "free": false,
+    "note": "The pricing table rendered in GBP, billed monthly (\"or save 10% by paying annually\"); the USD prices come from the FAQ on the same page. Unlimited users and every feature on every plan. Free 14-day trial, no credit card; no free plan. 30-day contract."
+  },
+  "lytho": {
+    "lines": [
+      "Standard (10 core users, 500 GB): get pricing",
+      "Professional (25 core users, 2 TB): get pricing",
+      "Enterprise (unlimited core users, 5 TB): get pricing"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page is a feature table with a \"Get pricing\" form and no prices. Stakeholders and reviewers appear as a row, but their limits did not come through in the captured text. No free plan or trial shown; book a demo."
   }
 }

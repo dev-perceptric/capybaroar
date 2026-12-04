@@ -11799,5 +11799,744 @@
   "trialShort": "14 days",
   "vendorBestFor": "Growing brands, leading social teams and large organizations",
   "kind": "a social media management platform for brands that brings content, creators, community, campaigns and performance together with brand-intelligent AI"
+ },
+ "asana": {
+  "id": "asana",
+  "plans": [
+   {
+    "name": "Personal",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Free forever; 2 users, unlimited tasks and projects, list, board and calendar views, status updates"
+   },
+   {
+    "name": "Starter",
+    "price": "$10.99/month per user",
+    "billing": "yearly",
+    "limits": "No user seat limits, timeline and Gantt views, reporting dashboards, unlimited automations, forms, custom templates and fields, unlimited free guests; AI Teammates, Asana Dash and AI Studio"
+   },
+   {
+    "name": "Advanced",
+    "price": "$24.99/month per user",
+    "billing": "yearly",
+    "limits": "Everything in Starter plus approvals and proofing, goals, unlimited portfolios, resource management, time tracking, AI Meetings"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Contact sales for pricing; SAML, SCIM, capacity planning, project admin controls"
+   }
+  ],
+  "priceFrom": "$10.99/month per user",
+  "priceFromBilling": "yearly",
+  "freePlan": "Personal: free forever for 2 users, with unlimited tasks and projects and list, board and calendar views",
+  "trial": null,
+  "networks": [],
+  "ai": "AI Teammates, Asana Dash and AI Studio on paid plans; AI requests cost $0.50 each prepaid or $0.60 pay as you go",
+  "mcp": "MCP and AI Connectors are part of Agentic Work Management",
+  "approvals": "Approvals and proofing on Advanced",
+  "inbox": null,
+  "analytics": "Reporting dashboards from Starter",
+  "reports": "Status updates on every plan; reporting dashboards from Starter",
+  "mobileApp": "iOS and Android apps",
+  "bestFor": "teams that plan content as projects with owners, due dates, boards and approvals",
+  "pros": [
+   "List, board and calendar views, even on the free Personal plan",
+   "Approvals and proofing on Advanced",
+   "Content calendar and creative production are listed use cases"
+  ],
+  "cons": [
+   "Priced per user, from $10.99 a month billed yearly",
+   "Approvals and proofing need Advanced at $24.99 per user a month billed yearly"
+  ],
+  "quotes": {
+   "kind": "AI that understands your work, keeps projects moving, and gets smarter over time",
+   "views": "List, board, and calendar views",
+   "freePlan": "Personal | For one or two people managing personal projects. | Free forever | 2 users | Unlimited tasks and projects",
+   "starter": "$10.99 | Per user, per month billed annually | No user seat limits | Timeline and Gantt views | Reporting dashboards | Unlimited automations",
+   "advanced": "$24.99 | Approvals and proofing | Resource management | Unlimited portfolios",
+   "enterprise": "Contact sales for pricing",
+   "yearly": "Save up to 18%",
+   "useCases": "Campaign management | Content calendar | Creative production | Project intake",
+   "ai": "AI Teammates and Asana Dash | AI Studio | Pre-paid AI requests are $0.50 per request | $0.60 per AI request, billed monthly",
+   "mcp": "Agentic Work Management brings together AI Teammates, AI Studio, Asana Dash, and MCP and AI Connectors",
+   "statusUpdates": "Status updates",
+   "mobile": "Download the Asana iOS app | Download the Asana Android app",
+   "users": "85% of Fortune 100 companies choose Asana",
+   "vendorBestFor": "For small teams and professionals that need to track their projects progress and hit deadlines."
+  },
+  "name": "Asana",
+  "home": "https://asana.com",
+  "pricing": "https://asana.com/pricing",
+  "domain": "asana.com",
+  "captured": "December 2026",
+  "priceShort": "$10.99/mo",
+  "priceLine": "Free Personal plan; Starter $10.99 and Advanced $24.99 per user a month billed yearly; Enterprise by quote",
+  "freeShort": "Yes",
+  "freeLine": "Personal is free forever for 2 users, with list, board and calendar views",
+  "trialShort": null,
+  "vendorBestFor": "Small teams up to organizations that scale work across departments",
+  "kind": "a work management platform where people and AI teammates plan projects and tasks in list, board and calendar views"
+ },
+ "monday": {
+  "id": "monday",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Free forever, up to 2 seats, up to 3 boards and 3 Docs, 200+ templates, iOS and Android apps"
+   },
+   {
+    "name": "Basic",
+    "price": "$9/month per seat",
+    "billing": "yearly",
+    "limits": "Total of $90 a month for 10 seats billed annually; unlimited items and free viewers; 1,000 AI credits a month"
+   },
+   {
+    "name": "Standard",
+    "price": "$140/month for 10 seats",
+    "billing": "yearly",
+    "limits": "List price before a limited special offer; calendar view, timeline and Gantt views, 3 workflows, 250 automation actions a month, guest access; 2,000 AI credits a month"
+   },
+   {
+    "name": "Pro",
+    "price": "$220/month for 10 seats",
+    "billing": "yearly",
+    "limits": "List price before a limited special offer; 20 workflows, private boards, advanced board views, time tracking; 3,000 AI credits a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Custom price; 250 workflows, portfolio and resource management, multi-level permissions"
+   }
+  ],
+  "priceFrom": "$9/month per seat",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free forever for up to 2 seats, with up to 3 boards",
+  "trial": "Try for free on paid plans; no credit card needed",
+  "networks": [],
+  "ai": "AI credits on paid plans for the AI agent workforce and Sidekick AI assistant; marketing agents write posts and run campaigns",
+  "mcp": null,
+  "approvals": null,
+  "inbox": null,
+  "analytics": null,
+  "reports": "Reporting agents automate status updates and performance reports",
+  "mobileApp": "iOS and Android apps",
+  "bestFor": "teams that want boards, calendar views and automated workflows for campaigns",
+  "pros": [
+   "Boards with Kanban, calendar, timeline and Gantt views",
+   "Workflows that move work between people and agents",
+   "Free plan for up to 2 seats"
+  ],
+  "cons": [
+   "Calendar view and workflows start on Standard",
+   "Priced per seat, sold in seat bundles"
+  ],
+  "quotes": {
+   "kind": "The AI workspace for people and agents",
+   "freePlan": "Up to 2 seats | Up to 3 boards | Up to 3 Docs | 200+ templates",
+   "basic": "Total of $90 / month, billed annually | Unlimited items | Unlimited free viewers",
+   "standard": "Total of $120 $140 / month, billed annually | Timeline & Gantt views | Calendar view | 3 workflows",
+   "pro": "Total of $190 $220 / month, billed annually | 20 workflows | Private boards and docs | Advanced board views",
+   "offer": "Special offer: | $20 off / month",
+   "yearly": "Yearly SAVE 18%",
+   "seats": "10 Seats",
+   "workflows": "Orchestrate workflows | Automate how work moves between people and agents",
+   "kanban": "Kanban",
+   "marketing": "Posts, campaigns and ads. Done. | Marketing agents write posts, run campaigns, and drive insights while your team can focus on strategy.",
+   "reports": "Automate status updates and performance reports on a set schedule.",
+   "noCard": "Start free, no credit card needed.",
+   "mobile": "iOS and Android apps",
+   "tax": "* Prices do not include tax. The price is determined by the user's billing country.",
+   "users": "Trusted by over 60% of the Fortune 500"
+  },
+  "name": "monday.com",
+  "home": "https://monday.com",
+  "pricing": "https://monday.com/pricing",
+  "domain": "monday.com",
+  "captured": "December 2026",
+  "priceShort": "$9/mo",
+  "priceLine": "Free for up to 2 seats; Basic $9 per seat a month billed yearly; Standard and Pro list $140 and $220 a month for 10 seats billed yearly",
+  "freeShort": "Yes",
+  "freeLine": "Free forever for up to 2 seats and up to 3 boards",
+  "trialShort": "Free trial",
+  "vendorBestFor": "Marketing, operations, IT, product, sales, HR and PMO teams",
+  "kind": "an AI work platform where people and AI agents run projects on boards and automated workflows"
+ },
+ "canto": {
+  "id": "canto",
+  "plans": [
+   {
+    "name": "DAM Essentials",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; AI Visual Search, AI Library Assistant, AI Quick Edit, digital rights management and expiration controls, unlimited Portals and Style Guides, unlimited end users"
+   },
+   {
+    "name": "DAM Plus",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; Global Assistant, AI Portals, API and MCP access, SSO"
+   },
+   {
+    "name": "DAM Pro",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; Media Publisher CDN, video embedding, extensive storage"
+   },
+   {
+    "name": "DAM Retail Suite",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; Product Hub, product catalogs, Shopify and Amazon integrations"
+   },
+   {
+    "name": "DAM Brand Suite",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; Approval Hub with proofing, Brand Studio templates, AI asset distribution"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "Canto AI tags and organizes uploads; Global Assistant fills metadata and alt text and fixes rights gaps; AI Visual Search on every plan",
+  "mcp": "Canto MCP brings assets into Claude, ChatGPT and Microsoft Copilot (DAM Plus and up)",
+  "approvals": "Approval Hub for enterprise-grade approval workflows with proofing on DAM Brand Suite",
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "brand teams that need one approved source for assets, with rights, versions and portals",
+  "pros": [
+   "Versions, rights and expiration dates on every asset",
+   "Unlimited Portals and Style Guides and unlimited end users on DAM Essentials",
+   "Canto MCP for Claude, ChatGPT and Microsoft Copilot"
+  ],
+  "cons": [
+   "No prices on its page; you fill in a form to get pricing",
+   "Approval Hub is listed on the DAM Brand Suite plan"
+  ],
+  "quotes": {
+   "kind": "Canto is a digital asset management platform for organizing, finding, approving, adapting and delivering every brand and product asset, all from one approved source.",
+   "library": "Images, video, documents and product content live in one library, with permissions, versions, rights and expiration dates. Everyone works from the current file.",
+   "ai": "Canto AI tags and organizes content as it arrives, runs bulk fixes across assets and products, and shows what’s ready to ship. You set the rules and approve.",
+   "globalAssistant": "Global Assistant fills metadata and alt text, fixes rights gaps and links images to products across your library, then waits for your approval.",
+   "visualSearch": "Search by what is in the picture, or the moment in a video. No tags required. Built into every Canto plan.",
+   "mcp": "Canto MCP brings your assets and product data into Claude, ChatGPT and Microsoft Copilot, with the permissions you already manage.",
+   "workflows": "Review, templates and delivery are built around the library, and Canto connects to the tools your team already uses. One approved file feeds them all.",
+   "distribute": "The places the approved version goes. | Content management systems | E-commerce | Social media platforms",
+   "plans": "DAM Essentials | DAM Plus | DAM Pro | DAM Retail Suite | DAM Brand Suite | Get pricing",
+   "essentials": "AI Quick Edit to resize, crop, and adapt assets without leaving Canto | Digital rights management and expiration controls to keep content compliant | Unlimited Portals and Style Guides to distribute assets and uphold brand standards | Unlimited end users to drive DAM adoption",
+   "plus": "Fully connected DAM with API and MCP access to bring Canto into your AI workflows and embed it in your tech stack",
+   "approvals": "Approval Hub for enterprise-grade approval workflows with built-in proofing capabilities",
+   "pricing": "Pricing scales based on your team size and storage needs",
+   "illustrative": "Plans shown are illustrative. Canto customizes every plan to fit your needs.",
+   "reviews": "4.4 out of 5 | 1,800+ reviews",
+   "vendorBestFor": "Brand Management | Content & Creative | Marketing | Sales"
+  },
+  "name": "Canto",
+  "home": "https://www.canto.com",
+  "pricing": "https://www.canto.com/pricing/",
+  "domain": "canto.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; five DAM plans, each by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Brand, content and creative, marketing and sales teams",
+  "kind": "an AI-powered digital asset management (DAM) platform for organizing, finding, approving, adapting and delivering brand and product assets from one approved source"
+ },
+ "cloudinary": {
+  "id": "cloudinary",
+  "plans": [
+   {
+    "name": "DAM Trial",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Try Cloudinary Assets DAM free for 30 days; 3 users, 1 account, 25 GB of storage"
+   },
+   {
+    "name": "DAM Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Full featured rich media DAM; custom plan, contact us"
+   },
+   {
+    "name": "Free (Image and Video APIs)",
+    "price": "$0",
+    "billing": "unclear",
+    "limits": "Free forever, 3 users, 1 account, 25 monthly credits"
+   },
+   {
+    "name": "Plus (Image and Video APIs)",
+    "price": "$89/month",
+    "billing": "unclear",
+    "limits": "3 users, 2 accounts, 225 monthly credits, auto-tagging based search, role-based multi-user administration"
+   },
+   {
+    "name": "Advanced (Image and Video APIs)",
+    "price": "$224/month",
+    "billing": "unclear",
+    "limits": "5 users, 3 accounts, 600 monthly credits"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "A free Image and Video APIs plan; the DAM itself is a 30-day trial, then a custom Enterprise plan",
+  "trial": "Cloudinary Assets DAM: free for 30 days, 3 users and 25 GB of storage",
+  "networks": [],
+  "ai": "AI-powered metadata and auto tagging; Workflow, Search, Taxonomy and Moderation agents; generative fill and background replace",
+  "mcp": "MCP server support so AI tools and agents can connect to your media",
+  "approvals": "Automates tagging, moderation, approvals and workflows at scale",
+  "inbox": null,
+  "analytics": null,
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "brands that want one media library that also resizes and delivers images and video to every channel",
+  "pros": [
+   "One file, many variations, so no duplicate crops clutter the library",
+   "Real-time transformations for web, mobile and social",
+   "Integrations include Hootsuite, Figma, Adobe and WordPress"
+  ],
+  "cons": [
+   "The DAM is a custom Enterprise plan after a 30-day trial",
+   "Built API-first, so non-technical teams may need help to set it up"
+  ],
+  "quotes": {
+   "kind": "Cloudinary Assets offers intelligent digital asset management for managing, transforming and delivering optimized images, videos and more",
+   "assetManagement": "Centralized asset management. | Organize, search, and control all media with AI-powered metadata and enterprise-grade governance.",
+   "mediaOps": "Automate tagging, moderation, approvals, and workflows at scale.",
+   "omnichannel": "Create once, adapt everywhere — real-time transformations for web, mobile, social, and beyond.",
+   "oneFile": "One-File Approach. | Leveraging a “one file, many variations’ approach means no duplicates, no clutter, and reduced storage cost",
+   "damTrial": "Start exploring Cloudinary Assets DAM. | Try for 30 days | 3 Users / 1 Account | 25 Gigabytes (GB) of Storage",
+   "damEnterprise": "Full featured rich media DAM. | Work directly with our expert team to",
+   "autoTagging": "AI-powered automatic keywording adds value to every asset",
+   "variations": "Access a large library of presets to transform, size, crop, and color your files for any project need",
+   "apiPlans": "Start exploring Image and Video APIs today. | Free forever | $89 | 3 Users / 2 Accounts | $224 | 5 Users / 3 Accounts",
+   "agents": "Workflow Agent | Search Agent | Taxonomy Agent | Moderation Agent",
+   "mcp": "Prebuilt integrations, APIs, and MCP server support so any application, AI tool, LLM, or agent can connect to your Cloudinary media stack.",
+   "integrations": "Hootsuite | Figma | Adobe | WordPress | Shutterstock | Getty Images",
+   "gartner": "Leader in the Gartner® Magic Quadrant™ for DAM platforms",
+   "users": "80 billion | assets under management | 4M | 14K",
+   "vendorBestFor": "DAM And Content Teams | Maintain control and consistency at scale."
+  },
+  "name": "Cloudinary",
+  "home": "https://cloudinary.com",
+  "pricing": "https://cloudinary.com/pricing",
+  "domain": "cloudinary.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "DAM: 30-day free trial, then a custom Enterprise plan; Image and Video API plans from free to $224 a month",
+  "freeShort": "API plan",
+  "freeLine": "A free Image and Video APIs plan; the DAM is a 30-day trial",
+  "trialShort": "30 days",
+  "vendorBestFor": "Developers, DAM and content teams, commerce teams and marketers",
+  "kind": "a visual media platform with a DAM, Cloudinary Assets, that manages, transforms and delivers images and video for every channel"
+ },
+ "picsio": {
+  "id": "picsio",
+  "plans": [
+   {
+    "name": "Solo",
+    "price": "$100/month",
+    "billing": "monthly",
+    "limits": "Monthly plan only; 1+ user, BYOS or 100GB+ Pics.io storage, 250 AI assets + 20 min a month, 10 sharing links"
+   },
+   {
+    "name": "Micro",
+    "price": "$225/month",
+    "billing": "yearly",
+    "limits": "$2,700 a year; 10+ users, BYOS or 1TB+ storage, sharing portals, inbox for uploads, version control, commenting, roles and permissions"
+   },
+   {
+    "name": "Small",
+    "price": "$680/month",
+    "billing": "yearly",
+    "limits": "$8,160 a year; 50+ users, BYOS or 3TB+ storage, branding, watermarking, API"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Let's talk; 100+ users, BYOS or 5TB+ storage, Okta SSO, advanced analytics"
+   }
+  ],
+  "priceFrom": "$100/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "Free for 7 days, no credit card required",
+  "networks": [],
+  "ai": "AI included in every plan: natural language search, tag and description generation, face recognition, OCR and transcription; AI Kit add-on from $600 a year",
+  "mcp": "MCP Server listed in the plan comparison",
+  "approvals": "Approval workflows with on-asset comments, mentions and Approve / Request changes statuses with due dates",
+  "inbox": null,
+  "analytics": "Basic analytics on Solo; advanced analytics on Enterprise",
+  "reports": null,
+  "mobileApp": "Mobile app",
+  "bestFor": "creative teams that want versions, approvals and rights expiry on top of Google Drive or Amazon S3",
+  "pros": [
+   "Version control that keeps share links pointing at the latest approved file",
+   "Rights expiry that turns off links, portals and CDN access automatically",
+   "Runs on your own Google Drive or Amazon S3 storage"
+  ],
+  "cons": [
+   "Starts at $100 a month, and Micro is $2,700 a year",
+   "Portals, version control and commenting start on Micro"
+  ],
+  "quotes": {
+   "kind": "World-class digital asset management platform",
+   "what": "Pics.io brings all your creative content—images, video, audio, and documents — together so you can find, share, and manage it with AI on a single DAM solution. It runs directly on Google Drive or Amazon S3",
+   "versions": "Updated a logo? Fixed a typo? Just upload the new version — existing links stay active and always show the latest approved assets. Nothing old slips through.",
+   "lock": "Lock approved brand assets and set expirations | Keep a full history with one-click rollback",
+   "approvals": "Centralize review where digital assets live. Comment on images or time-coded video frames, mention stakeholders, and move from a draft to “Approved” fast.",
+   "statuses": "Approve / Request changes to statuses & due dates",
+   "portals": "Give colleagues and partners self-serve, branded portals where they can find digital assets and download the exact format they need",
+   "convert": "Auto-convert on download (sizes & formats)",
+   "rights": "Set usage windows and let Pics.io handle digital rights management. When rights expire, access stops automatically across links, portals, and CDN — no manual action required.",
+   "inbox": "Upload via link — no account needed",
+   "solo": "$100/mo | monthly plan only | 1+ user included | 250 assets + 20 min/mo | 10 sharing links",
+   "micro": "$225/mo | $3,000$2,700/yr | 10+ users | Sharing portals | Inbox for uploads | Version control | Commenting | Roles and permissions",
+   "small": "$680/mo | $9,600$8,160/yr | 50+ users | Branding | Watermarking",
+   "yearly": "Save up to 15%",
+   "aiIncluded": "AI included in every plan — for images, video and audio. No add-on needed.",
+   "aiKit": "from $600/yr",
+   "mcp": "MCP Server",
+   "trial": "No credit card required | Free for 7 days",
+   "mobile": "Mobile app",
+   "socialQuote": "Pics.io helps us keep everything organized, so our social media manager can easily find specific images or features to highlight.",
+   "vendorBestFor": "Why do creative teams choose Pics.io?"
+  },
+  "name": "Pics.io",
+  "home": "https://pics.io",
+  "pricing": "https://pics.io/pricing",
+  "domain": "pics.io",
+  "captured": "December 2026",
+  "priceShort": "$100/mo",
+  "priceLine": "Solo $100 a month (monthly only); Micro $225 and Small $680 a month billed yearly; Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "7 days",
+  "vendorBestFor": "Creative teams",
+  "kind": "an AI-powered digital asset management (DAM) platform for uploading, organizing, searching and sharing big volumes of images, videos and documents"
+ },
+ "acquiadam": {
+  "id": "acquiadam",
+  "plans": [
+   {
+    "name": "Workgroup",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Annual subscription, price not shown; 50 users of any type, 1 TB of storage, SSO as an add-on, 500k API calls a month"
+   },
+   {
+    "name": "Mid-Market",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Annual subscription, price not shown; 500 users of any type, 5 TB of storage, SAML/SSO, 1M API calls a month"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "yearly",
+    "limits": "Annual subscription, price not shown; unlimited users of any type, 10 TB of storage"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI Search, AI Tagging and AI knowledge base in every tier; automatic tagging, alt text and duplicate detection at upload",
+  "mcp": "A native MCP Server connects Claude, Microsoft Copilot or your chosen AI assistant to find, fix and resize assets",
+  "approvals": "Workflow add-on for reviews and approvals with online proofing",
+  "inbox": null,
+  "analytics": "Insights: custom reports and dashboards to track content and DAM KPIs",
+  "reports": "Custom reports and dashboards in every tier",
+  "mobileApp": null,
+  "bestFor": "larger brands that need governed portals, rights management and many integrations",
+  "pros": [
+   "Rights, expiration and usage rules travel with every asset",
+   "Portals that auto-populate with the latest approved assets",
+   "Nearly 300 integrations and a native MCP Server"
+  ],
+  "cons": [
+   "No prices on its page; annual subscriptions by demo",
+   "Reviews and approvals with proofing come as the Workflow add-on"
+  ],
+  "quotes": {
+   "kind": "Acquia DAM uses AI to find and organize every asset across every team, tool, and AI, so your people spend less time searching and more time creating.",
+   "portals": "Portals auto-populate with the latest approved assets, and rights management stops anything going out that should not.",
+   "rights": "Rights, expiration, and usage rules travel with every asset, with role-based permissions and full audit trails.",
+   "workflows": "Streamline asset creation, approval, and release with reviews built into the content lifecycle.",
+   "workflowAddOn": "Streamline collaboration, reviews, and approvals with online proofing. Workflow connects the online proofing process to your DAM system.",
+   "publishing": "Publish web-optimized assets to every site and channel, then track exactly where each one is being used.",
+   "integrations": "Pre-built connectors across design, marketing, and e-commerce platforms, plus an open API for everything else.",
+   "nearly300": "Nearly 300 Integrations",
+   "mcp": "Connect Claude, Microsoft Copilot, or your chosen AI assistant to find, fix, and resize assets through a native MCP Server.",
+   "atUpload": "Automatic tagging, alt text, and duplicate detection keep the library clean without manual effort.",
+   "pricing": "Annual SaaS subscriptions and upfront implementation based on your needs.",
+   "tiers": "Workgroup | Mid-Market | Enterprise | 50 users of any type* | 500 users of any type* | Unlimited users of any type* | 1 TB of storage* | 5 TB of storage* | 10 TB of storage*",
+   "everyTier": "Every tier includes AI Search, AI Tagging, and AI knowledge base to accelerate your work.",
+   "insights": "Custom reports and dashboards to track your content and DAM KPIs.",
+   "sharing": "Standard portals empower you to share curated assets with non-users.",
+   "widen": "Built on Widen Technology Advanced by Acquia",
+   "demo": "Request a Demo",
+   "vendorBestFor": "Teams moving from shared drives to an AI-powered DAM to gain control of their library, automate tagging, and integrate with a few tools."
+  },
+  "name": "Acquia DAM",
+  "home": "https://www.acquia.com/products/acquia-dam",
+  "pricing": "https://www.acquia.com/products/acquia-dam/pricing-plans",
+  "domain": "acquia.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; Workgroup, Mid-Market and Enterprise annual subscriptions by demo",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Teams moving from shared drives up to large content operations replacing legacy DAMs",
+  "kind": "an enterprise digital asset management (DAM) platform, built on Widen, that uses AI to find and organize assets and share them through governed portals"
+ },
+ "filecamp": {
+  "id": "filecamp",
+  "plans": [
+   {
+    "name": "Basic",
+    "price": "$29/month",
+    "billing": "monthly",
+    "limits": "20 GB storage, unlimited users, free bandwidth, custom branding; same price billed annually"
+   },
+   {
+    "name": "Advanced",
+    "price": "$59/month",
+    "billing": "monthly",
+    "limits": "50 GB storage, custom-branded portals for clients and partners, multiple themes, pages, collections, auto tags"
+   },
+   {
+    "name": "Professional",
+    "price": "$89/month",
+    "billing": "monthly",
+    "limits": "100 GB storage, proofing and approval tools, commenting, bulk auto tags, access requests, custom domain, white label"
+   }
+  ],
+  "priceFrom": "$29/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "30-day free trial of the Professional plan, no credit card required",
+  "networks": [],
+  "ai": "Auto tags on Advanced; bulk auto tags on Professional",
+  "mcp": null,
+  "approvals": "Proofing and approval tools and commenting on Professional",
+  "inbox": null,
+  "analytics": "Analytics on every plan",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "small teams and agencies that want an affordable DAM with unlimited users and branded sharing",
+  "pros": [
+   "Unlimited users and free bandwidth on every plan",
+   "Online proofing and approval on Professional",
+   "Brand guidelines and custom-branded portals"
+  ],
+  "cons": [
+   "Storage can feel small at 20 GB on Basic",
+   "Commenting and approvals need Professional at $89 a month"
+  ],
+  "quotes": {
+   "kind": "Affordable DAM with unlimited users, custom branding, and no training required.",
+   "dam": "Make one quick stop for all of your company's images, stock photos, videos, creative files, documents, presentations and more. Powerful tagging and search features deliver exactly what you’re looking for.",
+   "what": "Filecamp helps marketing professionals get more value from their creative assets, such as images, logos, brand guidelines, and videos.",
+   "proofing": "Filecamp’s commenting and approval tools streamline the review and approval process for any type of creative asset.",
+   "renditions": "with functional on-the-fly renditions, users can easily download the right image in just the version they need.",
+   "brandGuidelines": "Ensure brand consistency with a simple online brand manual and provide your employees and partners with an interactive style guide to keep them updated on your brand's corporate identity guidelines.",
+   "branding": "With Filecamp you can share marketing files with clients and partners while reinforcing your brand!",
+   "plans": "All plans include unlimited users and free bandwidth.",
+   "annual": "Same price, fewer invoices",
+   "basic": "$29 | 20 GB Storage Included",
+   "advanced": "$59 | including the ability to create custom-branded portals for your clients and partners | 50 GB Storage Included | Auto Tags",
+   "professional": "$89 | Includes all the features of our Basic and Advanced plans, plus tools to manage your proofing and approval process in Filecamp. | 100 GB Storage Included | Bulk Auto Tags | Commenting | White Label",
+   "trial": "All accounts start with a 30-day free trial of Filecamp’s Professional plan. | NO CREDIT CARD REQUIRED!",
+   "usd": "ALL SUBSCRIPTIONS ARE BILLED IN US DOLLARS (USD)",
+   "users": "1,875+ | CUSTOMERS | 160,000+",
+   "noContract": "Filecamp is a pay-as-you-go service with no long-term contracts.",
+   "vendorBestFor": "Marketing Departments"
+  },
+  "name": "Filecamp",
+  "home": "https://filecamp.com",
+  "pricing": "https://filecamp.com/pricing-plans/",
+  "domain": "filecamp.com",
+  "captured": "December 2026",
+  "priceShort": "$29/mo",
+  "priceLine": "Basic $29, Advanced $59 and Professional $89 a month, with unlimited users; the same price billed annually",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "30 days",
+  "vendorBestFor": "Marketing professionals, agencies and growing businesses",
+  "kind": "an affordable digital asset management (DAM) platform with unlimited users, custom branding and online proofing"
+ },
+ "dash": {
+  "id": "dash",
+  "plans": [
+   {
+    "name": "Start Up",
+    "price": "$109/month",
+    "billing": "monthly",
+    "limits": "GBP 79 a month billed monthly; 250 downloads a month, 10GB storage, unlimited users, every feature"
+   },
+   {
+    "name": "Small Team",
+    "price": "$239/month",
+    "billing": "monthly",
+    "limits": "GBP 179; 500 downloads a month, 50GB storage, tailored onboarding"
+   },
+   {
+    "name": "Growing Brand",
+    "price": "$389/month",
+    "billing": "monthly",
+    "limits": "GBP 299; 1000 downloads a month, 100GB storage"
+   },
+   {
+    "name": "Established Brand",
+    "price": "$589/month",
+    "billing": "monthly",
+    "limits": "GBP 449; unlimited downloads, 200GB storage"
+   }
+  ],
+  "priceFrom": "$109/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "Free 14-day trial with every feature, no credit card",
+  "networks": [],
+  "ai": "AI search, smart tagging and similar images on every plan",
+  "mcp": "MCP server on every plan",
+  "approvals": "Guest upload links let creators upload, then you approve or reject what comes in; comments on assets in collections",
+  "inbox": null,
+  "analytics": "Usage analytics show what is downloaded and by whom",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "growing ecommerce and marketing teams that want every DAM feature and unlimited users at a published price",
+  "pros": [
+   "Every feature and unlimited users on every plan",
+   "Version control, expiry dates and usage windows",
+   "Integrations with Shopify, Canva and Hootsuite"
+  ],
+  "cons": [
+   "Plans are priced by storage and downloads, which can add up",
+   "No free plan, only a 14-day trial"
+  ],
+  "quotes": {
+   "kind": "Dash DAM, digital asset management for ambitious teams.",
+   "home": "Fast to search, easy to share, simple to use.",
+   "ai": "AI search, MCP server, smart tagging and full API access come with every plan.",
+   "guestUpload": "Let photographers, agencies and creators upload straight into Dash, then approve or reject what comes in.",
+   "versions": "Upload new versions without losing the old ones. Catch duplicates before they clutter your library.",
+   "expiry": "Stop expired or embargoed assets slipping out. Set when each asset can be used, and when it can't.",
+   "portals": "Give retailers and press a self-serve portal. They help themselves without having to trouble you.",
+   "comments": "Build collections with your team and comment on assets.",
+   "resize": "Bulk edit your assets. Set the right size and format for any channel, no designer needed.",
+   "video": "Trim and resize videos right in Dash, ready for reels, ads and product pages.",
+   "integrations": "integrations with Shopify, Canva and Hootsuite",
+   "downloads": "downloading images from Dash using integrations (like Canva or Hootsuite)",
+   "pricing": "Dash starts at $109 a month (£79) for the Start Up plan, with Small Team at $239/month, Growing Brand at $389/month and Established Brand at $589/month.",
+   "allFeatures": "All plans include unlimited users and every feature, including AI features. The difference between tiers is how much storage and how many monthly downloads you need. Paying annually saves 10%",
+   "tiers": "250 downloads each month | 500 downloads each month | 1000 downloads each month | Unlimited downloads each month",
+   "trial": "Dash offers a free 14-day trial with full access to every feature, and with no need for a credit card. We don't offer free plans",
+   "brandGuidelines": "Use our Corebook integration to create interactive brand guidelines.",
+   "analytics": "See what's being downloaded and by who, so you can track what's actually being used.",
+   "contract": "Dash publishes its pricing openly, includes unlimited users and every feature, runs on a 30-day contract rather than long commitments",
+   "vendorBestFor": "Dash helps the most ambitious creative teams in ecommerce get the most out of their assets."
+  },
+  "name": "Dash",
+  "home": "https://www.dash.app",
+  "pricing": "https://www.dash.app/pricing",
+  "domain": "dash.app",
+  "captured": "December 2026",
+  "priceShort": "$109/mo",
+  "priceLine": "Start Up $109, Small Team $239, Growing Brand $389 and Established Brand $589 a month; paying annually saves 10%",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Growing ecommerce, marketing and design teams",
+  "kind": "a digital asset management (DAM) platform for growing brands that stores, finds, shares and deploys creative assets"
+ },
+ "lytho": {
+  "id": "lytho",
+  "plans": [
+   {
+    "name": "Standard",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; 10 core users (creators and managers), 500 GB storage"
+   },
+   {
+    "name": "Professional",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; 25 core users, 2 TB storage, SSO / SAML"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Get pricing; unlimited core users, 5 TB storage, SSO / SAML"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "An AI-powered DAM; helps keep both human and AI-generated content compliant",
+  "mcp": null,
+  "approvals": "Online proofing and markup, workflow stages and templates, custom approval statuses and an audit history of every review and approval",
+  "inbox": null,
+  "analytics": "Performance reporting and intelligence",
+  "reports": "Output, speed and capacity by team and campaign",
+  "mobileApp": null,
+  "bestFor": "marketing teams that want a DAM, request intake and review and approval in one governed system",
+  "pros": [
+   "DAM, request intake and review and approval in one system",
+   "Workflow stages and custom approval statuses",
+   "A timestamped record of every review and approval"
+  ],
+  "cons": [
+   "No prices on its page; you book a demo",
+   "Core users are capped at 10 on Standard"
+  ],
+  "quotes": {
+   "kind": "Lytho gives marketing teams an AI-powered DAM, rapid review and approval capabilities, and a way to plan and manage content and creative work.",
+   "built": "We’ve built approval and brand standards into the work itself, so your team ships at speed and stays compliant automatically.",
+   "intake": "Briefs in inboxes, status in spreadsheets → structured intake, one-click approvals, full visibility.",
+   "govern": "Assets scattered, agencies using outdated files → one governed, searchable DAM; outdated assets retired automatically.",
+   "custody": "timestamped record of every review and approval; audit takes minutes.",
+   "whoApproved": "Who approved it, which version went live, and when. Minutes, not days.",
+   "workflow": "Request Intake | Project Templates | Campaigns | Online Proofing & Markup | Workflow Stages | Workflow Templates | Version Control | Custom Approval Statuses",
+   "dam": "Asset Upload & Download | Collections | Versioning | Digital Rights Management | Search & Filtering | Tagging | Custom Metadata & Taxonomy",
+   "tiers": "Standard | Professional | Enterprise | Core Users: Creators and Managers | 500 GB | 2 TB | 5 TB",
+   "pricing": "GET PRICING",
+   "aiCompliant": "LYTHO WORKS IN YOUR TOOLS AND HELPS KEEP BOTH HUMAN AND AI-GENERATED CONTENT COMPLIANT.",
+   "reporting": "Plus performance reporting and intelligence, so you can make more of what already works.",
+   "boardReport": "Output, speed and capacity by team and campaign, ready for planning.",
+   "users": "TRUSTED BY 500+ HIGH-VOLUME, ON-BRAND MARKETING TEAMS",
+   "demo": "BOOK A DEMO",
+   "vendorBestFor": "TRUSTED BY 500+ HIGH-VOLUME, ON-BRAND MARKETING TEAMS"
+  },
+  "name": "Lytho",
+  "home": "https://www.lytho.com",
+  "pricing": "https://www.lytho.com/pricing/",
+  "domain": "lytho.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; Standard, Professional and Enterprise by quote",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "High-volume, on-brand marketing teams",
+  "kind": "a marketing platform that combines an AI-powered DAM with review and approval and a way to plan and manage content and creative work"
  }
 }
