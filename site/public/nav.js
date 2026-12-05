@@ -143,3 +143,12 @@ nav.addEventListener('mouseleave',function(){pill.classList.remove('on')});
     if (d) d.querySelector('.dd-btn').focus();
   });
 })();
+
+/* Phone menu: Escape or a tap outside closes it; Escape puts focus back on the menu button. */
+(function(){
+  var m = document.querySelector('.nav-menu'); if (!m) return;
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && m.open){ m.open = false; m.querySelector('summary').focus(); }
+  });
+  document.addEventListener('click', function(e){ if (m.open && !m.contains(e.target)) m.open = false; });
+})();

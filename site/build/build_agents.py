@@ -15,7 +15,7 @@ Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import os, re, json, html as H
 
 AG = os.path.join(HERE, 'agents')
-AV = '1'  # bump when agents.css or agents.js change, so browsers fetch the new files
+AV = '2'  # bump when agents.css or agents.js change, so browsers fetch the new files
 ADATA = json.load(open(os.path.join(AG, 'agents.json')))
 ABODY = open(os.path.join(AG, 'body.html')).read()
 open(P + 'agents.css', 'w').write(open(os.path.join(AG, 'agents.css')).read())

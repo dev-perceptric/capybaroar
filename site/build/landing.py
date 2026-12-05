@@ -11,7 +11,7 @@ Behavior lives in site/public/landing.js and the look in site/public/landing.css
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import json as _json, os as _os, html as _H
 
-LV = '1'  # bump when landing.css or landing.js change
+LV = '3'  # bump when landing.css or landing.js change
 LANDING_CSS = f'<link rel="stylesheet" href="/landing.css?v={LV}">'
 LANDING_JS = f'<script src="/landing.js?v={LV}" defer></script>'
 _ALOGOS = _json.load(open(_os.path.join(_os.path.dirname(HOME_BASE), 'agents', 'agents.json')))['logos']

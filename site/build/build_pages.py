@@ -103,10 +103,13 @@ def sheet_group(title, items, logo=False, cols=1, img=False):
     return f'<div class="sh-g"><p class="sh-t">{title}</p><div class="sh-l cols{cols}">{links}</div></div>'
 
 
-SHEET = (sheet_group('Features', PLATFORM, cols=2) + sheet_group('Platforms', CHANNELS_NAV, logo=True, cols=2) + sheet_group('AI agents', AGENTS_NAV, img=True, cols=2)
-         + sheet_group('Resources', RESOURCES) + sheet_group('Utilities', UTILITIES, cols=2)
-         + '<div class="sh-g sh-end"><a href="/pricing">Pricing</a><a href="https://app.capybaroar.com/login">Log in</a></div>')
-FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM) + '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
+SHEET = ('<div class="sh-g sh-top"><a href="/pricing">Pricing</a><a href="https://app.capybaroar.com/login">Log in</a></div>'
+         + sheet_group('Features', PLATFORM, cols=2) + sheet_group('Platforms', CHANNELS_NAV, logo=True, cols=2) + sheet_group('AI agents', AGENTS_NAV, img=True, cols=2)
+         + sheet_group('Resources', RESOURCES) + sheet_group('Utilities', UTILITIES, cols=2))
+FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM)
+FOOT_RES = '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
+FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
+            f'<nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>{FOOT_RES}</ul></nav>')
 NAV_IDS = ['i-calendar', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
 
 
@@ -152,13 +155,13 @@ def with_promo(html, group):
 def renav(s):
     s, a = re.subn(r'<nav class="nav-links" aria-label="Main">.*?</nav>', lambda m: f'<nav class="nav-links" aria-label="Main">{NAV}</nav>', s, flags=re.S)
     s, b = re.subn(r'<nav class="nav-sheet" aria-label="Menu">.*?</nav>', lambda m: f'<nav class="nav-sheet" aria-label="Menu">{SHEET}</nav>', s, flags=re.S)
-    s, c = re.subn(r'(<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>).*?(</ul></nav>)', lambda m: m.group(1) + FOOT + m.group(2), s, flags=re.S)
+    s, c = re.subn(r'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>.*?</ul></nav>(<nav aria-labelledby="f-res">.*?</ul></nav>)?', lambda m: FOOT_NAV, s, flags=re.S)
     assert a == 1 and b == 1 and c == 1, (a, b, c)
     # Pages that don't carry the full sprite get the nav's icons and logos.
     if 'id="n-instagram"' not in s:
         s = s.replace('<body>\n', '<body>\n' + NAV_SPRITE, 1)
     if '/nav.js' not in s:
-        s = s.replace('</body>', '<script src="/nav.js?v=2" defer></script>\n</body>', 1)
+        s = s.replace('</body>', '<script src="/nav.js?v=3" defer></script>\n</body>', 1)
     if '/consent.js' not in s:
         s = s.replace('</body>', '<script src="/consent.js?v=2" defer></script>\n</body>', 1)
     return s
@@ -356,8 +359,8 @@ def page(slug, key, title, desc, body, faqs):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=3">
-<link rel="stylesheet" href="/home.css?v=8">
+<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/home.css?v=12">
 {lcss}<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
 <body>
@@ -373,20 +376,20 @@ def page(slug, key, title, desc, body, faqs):
 {footer}
 
 <script src="/site.js?v=2" defer></script>
-<script src="/nav.js?v=2" defer></script>
+<script src="/nav.js?v=3" defer></script>
 <script src="/consent.js?v=2" defer></script>
 {ljs}</body>
 </html>
 '''
 
 
-YES = '<span class="yes" title="Yes"></span>'
-NO = '<span class="no">&ndash;</span>'
+YES = '<span class="yes" title="Yes"><span class="sr">Yes</span></span>'
+NO = '<span class="no" title="No"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></span>'
 
 
 def table(head, rows, cap):
     th = ''.join(f'<th scope="col">{x}</th>' for x in head)
-    tr = ''.join('<tr>' + f'<th scope="row">{r[0]}</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rows)
+    tr = ''.join('<tr>' + f'<th scope="row">{r[0]}</th>' + ''.join(f'<td data-label="{head[k + 1]}">{c}</td>' for k, c in enumerate(r[1:])) + '</tr>' for r in rows)
     return f'<div class="scroll ftable"><table class="cmp"><caption class="sr">{cap}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 

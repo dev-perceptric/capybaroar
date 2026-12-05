@@ -20,6 +20,16 @@ open(HOME_BASE, 'w').write(idx)
 exec(open(os.path.join(HERE, 'build_channels.py')).read())
 
 T = {}
+
+
+def h1(t):
+    """The tool's title, then its gray second line. A line that is its own phrase gets a full stop before it."""
+    a, b = t["h1a"], t["h1b"]
+    if not re.match(r'(for|in|with|to|checker)\b', b):
+        a, b = a + '.', b[:1].upper() + b[1:]
+    return f'{a} <span class="dim">{b}</span>'
+
+
 for mod in ('tools_text', 'tools_plan', 'tools_media', 'tools_more'):
     ns = {'__file__': os.path.join(HERE, mod + '.py')}
     exec(open(os.path.join(HERE, mod + '.py')).read(), ns)
@@ -65,7 +75,7 @@ for k in ORDER:
 <div class="hero-bg dots" aria-hidden="true"></div>
 <div class="wrap hero-text">
 <p class="tag solid">{ico(t["icon"])}{t["tag"]}</p>
-<h1>{t["h1a"]} <span class="dim">{t["h1b"]}</span></h1>
+<h1>{h1(t)}</h1>
 <p class="lead">{t["lead"]}</p>
 </div>
 <div class="wrap">{t["tool"]}</div>
@@ -81,7 +91,7 @@ for k in ORDER:
         {"@type": "ListItem", "position": 3, "name": t['name'], "item": "https://capybaroar.com" + t['slug']}]}
     html = html.replace('</head>', '<script type="application/ld+json">' + json.dumps(app, separators=(',', ':')) + '</script>\n<script type="application/ld+json">' + json.dumps(crumbs, separators=(',', ':')) + '</script>\n</head>', 1)
     html = re.sub(r'<section class="related-band".*?</section>', lambda m: more_tools(k), html, count=1, flags=re.S)
-    html = html.replace('<script src="/nav.js?v=2" defer></script>', '<script src="/nav.js?v=2" defer></script>\n<script src="/tools/tools.js?v=1" defer></script>')
+    html = html.replace('<script src="/nav.js?v=3" defer></script>', '<script src="/nav.js?v=3" defer></script>\n<script src="/tools/tools.js?v=1" defer></script>')
     html = with_promo(html, t['group'])
     os.makedirs(P + 'tools', exist_ok=True)
     open(P + t['slug'][1:] + '.html', 'w').write(html)

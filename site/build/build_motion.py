@@ -12,7 +12,7 @@ build_home_v2.py runs this at the end. To run it on its own: python3 site/build/
 import os, re, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
-VER = '3'  # bump when motion.css or motion.js change, so browsers fetch the new files
+VER = '4'  # bump when motion.css or motion.js change, so browsers fetch the new files
 MARK = '<link rel="stylesheet" href="/motion.css?v=' + VER + '">'
 LANDING = """ai-social-media-agent ai-studio bluesky-scheduler brands-and-teams bulk-scheduling chatgpt claude-code
 claude-cowork claude client-reports codex cursor discord-message-scheduler facebook-post-scheduler gemini-cli
@@ -49,7 +49,7 @@ def closing(h2, p, cta, nets):
     fl = ['instagram', 'tiktok', 'linkedin', 'youtube'] if len(nets) > 1 else nets * 4  # floating logos
     cta = re.sub(r'(<a class="btn" [^>]*>[^<]*)(</a>)', r'\1<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>\2', cta, count=1)
     return ('<section class="closing" aria-labelledby="closing-title">\n<div class="wrap">\n<div class="closing-card cx">\n'
-     '<div class="cx-fx" aria-hidden="true"><span class="cx-blob b1"></span><span class="cx-blob b2"></span>'
+     '<div class="cx-fx" aria-hidden="true">'
      + ''.join(f'<span class="cx-fl f{i+1}"><svg><use href="#n-{n}"/></svg></span>' for i, n in enumerate(fl)) + '</div>\n'
      f'<div class="cx-text"><div><h2 id="closing-title">{h2}</h2><p>{p}</p></div><div class="cta">{cta}</div></div>\n'
      f'<div class="cx-cal" aria-hidden="true"><div class="cx-cal-h"><b>December 2026</b><span class="cx-agent"><svg class="ico"><use href="#i-spark"/></svg><span class="cx-cnt">{k}</span>&nbsp;posts planned</span></div>'

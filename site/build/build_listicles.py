@@ -327,11 +327,10 @@ def ready(p):
     nets = SPRITE_NETS
     chips = ''.join(f'<span class="lx-r-chip"><svg aria-hidden="true"><use href="#n-{n}"/></svg>{NET_NAMES[n]}</span>' for n in nets)
     return f'''<aside class="lx-ready" aria-labelledby="ready-h">
-<div class="lx-r-fx" aria-hidden="true"><span class="cx-blob b1"></span><span class="cx-blob b2"></span></div>
 <div class="lx-r-main">
 <span class="lx-r-logo"><img src="/icon.svg" alt="" width="56" height="56"><i aria-hidden="true"></i></span>
 <div class="lx-r-text"><h2 id="ready-h">Ready to use Capybaroar?</h2><p>{VALUE}. Plan, write and schedule posts to 14 networks. Try it free for 14 days, no card needed.</p></div>
-<a class="btn lx-shine" href="{SIGNUP_URL}">👉 Start free<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="btn lx-shine" href="{SIGNUP_URL}">Start free<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 <div class="lx-r-tick" aria-hidden="true"><div class="lx-r-track">{chips}{chips}</div></div>
 </aside>'''
@@ -485,7 +484,7 @@ for p in POSTS:
         {"@type": "ListItem", "position": 3, "name": p['title'], "item": "https://capybaroar.com" + slug}]}
     ld = ''.join('<script type="application/ld+json">' + json.dumps(x, separators=(',', ':')) + '</script>\n' for x in (art, lst, crumbs))
     html = html.replace('</head>', ld + '</head>', 1)
-    html = MO.add_assets(html.replace('/home.css?v=8', '/home.css?v=11'))
+    html = MO.add_assets(html.replace('/home.css?v=12', '/home.css?v=12'))
     html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + QUIZ_JS + '\n</body>', 1)
     os.makedirs(P + sec(p), exist_ok=True)
     open(P + sec(p) + '/' + p['slug'] + '.html', 'w').write(html)

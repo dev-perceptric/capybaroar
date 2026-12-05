@@ -317,3 +317,17 @@ footer{padding-block:28px 48px;color:var(--ag-muted);font-size:13px}
 .agp section{padding-block:72px}
 .agp .ag-demo-sec{margin-block:24px}
 .agp .ag-demo-sec h2{color:var(--ag-bg)}
+
+/* Same look as the rest of the site: the site's yellow, grays and lines, pill buttons with ring shadows, no dark frames */
+.agp{--ag-yellow:var(--y);--ag-yellow-ink:var(--y-ink);--ag-yellow-soft:var(--y-3);--ag-ink:var(--ink);--ag-line:var(--line);--ag-soft:var(--shell)}
+.agp :focus-visible{outline-color:var(--y-h)}
+.agp .ag-btn{height:44px;padding:0 20px;border:0;font-weight:500;transition:background-color var(--fast)}
+.agp .ag-btn.ag-dark{background:var(--brand);color:#fff;box-shadow:var(--sh-primary)}
+.agp .ag-btn.ag-dark:hover{background:var(--brand-h)}
+.agp .ag-btn.ag-ghost{background:var(--panel);color:var(--ink);box-shadow:var(--sh-pill)}
+.agp .ag-btn.ag-ghost:hover{background:var(--shell)}
+.agp .ag-hero ul{margin-top:32px}
+.agp .ag-hero li::before{border-color:var(--y-h)}
+.agp .ag-agents-grid a:hover{background:var(--canvas)}
+.agp .ag-agents-grid a[aria-current="true"]{border-color:var(--y-h);box-shadow:none;background:var(--y-1)}
+.agp .ag-demo-sec .ag-eyebrow{color:color-mix(in srgb,var(--ag-bg) 65%,transparent)}
