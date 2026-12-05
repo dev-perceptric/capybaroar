@@ -121,13 +121,14 @@ export function ChannelsView({ channels, ready, asks, error, brands = [] }: { ch
                 size="sm"
                 lead="Brand"
                 ariaLabel="Brand"
+                className="w-56 max-w-full"
                 value={brand}
                 onChange={setBrand}
                 options={[{ value: "all", label: "All" }, ...brands.map((b) => ({ value: b.id, label: b.name })), { value: "none", label: "No brand" }]}
               />
             </div>
           ) : null}
-          <div className="overflow-x-auto rounded-lg bg-panel shadow-card">
+          <div className="relative overflow-x-auto rounded-lg bg-panel shadow-card">
             <table className="w-full min-w-[720px] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-[12px] text-muted">
@@ -192,7 +193,7 @@ export function ChannelsView({ channels, ready, asks, error, brands = [] }: { ch
       ) : (
         <>
           <h2 className="text-[22px] leading-[1.15] font-medium tracking-[-0.025em] text-balance">
-            Connect a channel. <span className="text-faint">Post to it from the calendar.</span>
+            Connect a channel. <span className="text-muted">Post to it from the calendar.</span>
           </h2>
           <section className="flex flex-col gap-2">
             <p className="label-mono">Add</p>
@@ -245,7 +246,7 @@ function AskDialog({ network, ask, onClose, onDone }: { network: NetworkId; ask:
             <Input name={f.key} type={f.secret ? "password" : "text"} placeholder={f.placeholder} required autoComplete="off" autoFocus={i === 0} />
           </Field>
         ))}
-        {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+        <ErrorNote message={error} />
         <div className="flex justify-end">
           <Button type="submit" disabled={busy}>
             {busy ? <Loader /> : null}

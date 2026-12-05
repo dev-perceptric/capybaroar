@@ -96,6 +96,7 @@ export function DialogHost() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder={req.placeholder}
+              aria-label={req.title}
               maxLength={120}
               className={inputClass}
             />

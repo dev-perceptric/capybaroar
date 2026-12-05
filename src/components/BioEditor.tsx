@@ -197,7 +197,7 @@ export function BioEditor({
         <ToolIntro
           drawing="lists"
           title={"Link in bio\none page for every profile"}
-          lead="Links, posts and videos on one page at your own address, with every visit and click counted."
+          lead="Your links and posts on one page at your own address, with every visit and click counted."
           action={
             <>
               <Button onClick={create} disabled={busy || aiBusy}>

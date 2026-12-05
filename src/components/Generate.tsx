@@ -98,7 +98,7 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
         <span>
           Uses <span className="font-medium text-ink">{model.name}</span>, <span className="tabular-nums">{credits}</span> credits
         </span>
-        {model === auto.model && !chosen ? <span className="text-faint">because {auto.why}</span> : null}
+        {model === auto.model && !chosen ? <span className="text-muted">because {auto.why}</span> : null}
         <button type="button" onClick={() => setOthers(!others)} className="text-ink underline underline-offset-2">
           {others ? "Hide" : "Other models"}
         </button>

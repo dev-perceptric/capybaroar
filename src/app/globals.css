@@ -67,7 +67,8 @@
   --sh-pill: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08);
   --sh-picked: 0 0 0 1px #e6bd00;
   --sh-track: inset 0 0 0 1px #ebebeb;
-  --sh-focus: 0 0 0 1px #e6bd00, 0 1px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(255,210,2,.35);
+  /* Focus: a dark 2px ring that reads on white (3:1 and up), with the yellow as a soft halo outside it */
+  --sh-focus: 0 0 0 2px #171717, 0 0 0 5px rgba(255,210,2,.45);
   --sh-error: 0 0 0 1px rgba(220,38,38,.6), 0 1px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(220,38,38,.12);
   --shadow-light: var(--sh-chip);
   --shadow-strong: var(--sh-menu);
@@ -107,7 +108,7 @@
   --sh-pill: 0 1px 2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
   --sh-picked: 0 0 0 1px #ffd202;
   --sh-track: inset 0 0 0 1px #2c2c29;
-  --sh-focus: 0 0 0 1px #ffd202, 0 0 0 3px rgba(255,210,2,.3);
+  --sh-focus: 0 0 0 2px #e8e8e3, 0 0 0 5px rgba(255,210,2,.3);
   --sh-error: 0 0 0 1px rgba(248,113,113,.7), 0 0 0 3px rgba(248,113,113,.18);
   --shadow-underline: 0px 1px 0px 0px rgba(0, 0, 0, 0.32);
 }
@@ -300,9 +301,12 @@ body {
   a {
     transition: background 0.1s ease;
   }
+  /* Keyboard focus: a dark 2px ring set 2px off the edge, so it shows on white and on yellow alike (yellow alone is
+     under 2:1 on white). Boxes that draw their own ring use shadow-focus, which pairs the same dark ring with a
+     yellow halo. */
   :focus-visible {
-    outline: 2px solid var(--signal-10);
-    outline-offset: 1px;
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
   }
   ::placeholder {
     color: var(--text-tertiary);

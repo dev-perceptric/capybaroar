@@ -122,7 +122,7 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
             Best: <span className="font-medium text-ink">{DAYS[best.day]} at {hourLong(best.hour)}</span>
           </span>
         ) : (
-          <span className="text-faint">Fills in as your posts get results</span>
+          <span className="text-muted">Fills in as your posts get results</span>
         )}
       </figcaption>
       <div className="grid grid-cols-[32px_repeat(24,minmax(0,1fr))] gap-[2px]" onMouseLeave={() => setHover(null)}>
@@ -175,7 +175,7 @@ export function TopPosts({ top, channels, timezone }: { top: Analytics["top"]; c
   if (!top.length) return <NoResults />;
   const byId = new Map(channels.map((c) => [c.id, c]));
   return (
-    <div className={`overflow-x-auto ${CARD}`}>
+    <div className={`relative overflow-x-auto ${CARD}`}>
       <table className="w-full min-w-[720px] text-[13px] print:min-w-0">
         <thead>
           <tr className={HEAD}>
@@ -230,7 +230,7 @@ export function ChannelTable({ data, channels }: { data: Analytics; channels: Ch
   if (!channels.length) return <NoResults text="No channels yet" />;
   const by = new Map(data.byChannel.map((r) => [r.channelId, r]));
   return (
-    <div className={`overflow-x-auto ${CARD}`}>
+    <div className={`relative overflow-x-auto ${CARD}`}>
       <table className="w-full min-w-[820px] text-[13px] print:min-w-0">
         <thead>
           <tr className={HEAD}>

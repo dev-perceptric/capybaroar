@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { FileText, Image as ImageIcon, Sparkles, Trash2, Upload } from "lucide-react";
-import { Button, ErrorNote, IconButton, Input, Page } from "./ui";
+import { Button, Empty, ErrorNote, IconButton, Page, Search } from "./ui";
 import { Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
 import { Loader } from "./Loader";
@@ -69,7 +69,11 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
     const body = used ? `It's in ${used} post${used === 1 ? "" : "s"} still to go out. They'll go out without it.` : undefined;
     if (!(await askConfirm(`Delete ${f.name}?`, { ok: "Delete", danger: true, body }))) return;
     start(async () => {
-      await removeMedia(f.id);
+      try {
+        await removeMedia(f.id);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : `Couldn't delete ${f.name}`);
+      }
     });
   };
   const button = (
@@ -94,7 +98,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
         <ErrorNote message={error} className="mb-4" />
         {files.length > 8 ? (
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Input aria-label="Search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} className="w-56 max-w-full" />
+            <Search placeholder="Search" value={q} onChange={setQ} className="w-56" />
             <Select<"all" | "image" | "video" | "pdf">
               size="sm"
               lead="Type"
@@ -111,7 +115,9 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
             />
           </div>
         ) : null}
-        {shown ? (
+        {shown && !visible.length && !gens.pending.length ? (
+          <Empty compact drawing="nomatch" title="No matches" />
+        ) : shown ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {gens.pending.map((g) => (
               <PendingTile key={g.id} p={g} onDismiss={() => gens.dismiss(g.id)} className="aspect-square" />
@@ -134,7 +140,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={f.tile ?? f.thumb ?? ""} alt={f.name} loading="lazy" decoding="async" className="size-full object-cover" />
                   )}
-                  <span className="absolute top-2 right-2 hidden group-focus-within:block group-hover:block">
+                  <span className="absolute top-2 right-2 hidden group-focus-within:block group-hover:block pointer-coarse:block">
                     <IconButton label="Delete" variant="ghost" align="end" onClick={() => del(f)}>
                       <Trash2 />
                     </IconButton>

@@ -48,7 +48,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
   return (
     <Page icon={<FileText />} title="Reports" count={reports.length || undefined} actions={reports.length ? add : undefined}>
       {reports.length ? (
-        <div className="mx-auto w-full max-w-[960px] overflow-x-auto rounded-lg bg-panel shadow-card">
+        <div className="relative mx-auto w-full max-w-[960px] overflow-x-auto rounded-lg bg-panel shadow-card">
           <table className="w-full min-w-[760px] text-[13px]">
             <thead>
               <tr className={HEAD}>

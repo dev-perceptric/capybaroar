@@ -339,7 +339,13 @@ export function Loading({ shape = "rows" }: { shape?: "rows" | "table" | "record
 }
 
 export type ButtonVariant = "primary" | "ghost" | "plain" | "danger" | "destroy";
-export type ButtonSize = "sm" | "md";
+export type ButtonSize = "sm" | "md" | "lg";
+
+/** On a touch screen, a pill's tap area grows to 44px tall without changing how it looks. */
+const tapTall = "relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2 pointer-coarse:after:content-['']";
+/** The same for a round 32px icon button: 44px tall. It stays 32px wide, so icon buttons side by side (Rename,
+ *  Delete) never take each other's taps. */
+const tapRound = "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:content-['']";
 
 /** The look of a button, for a link that acts as one (`LinkButton`). */
 function buttonLook(variant: ButtonVariant, size: ButtonSize) {
@@ -353,8 +359,9 @@ function buttonLook(variant: ButtonVariant, size: ButtonSize) {
           : variant === "destroy"
             ? "bg-danger text-white shadow-primary hover:brightness-110"
             : "text-body hover:bg-hover hover:text-ink";
-  const box = size === "sm" ? "h-7 px-3 text-[12px] [&_svg]:size-3.5" : "h-[34px] px-4 text-[13px] [&_svg]:size-4";
-  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full leading-none font-medium whitespace-nowrap transition-[background-color,box-shadow,color,opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${box} ${look}`;
+  // lg: a full-size tap target (44px), for the one action on a signed-out card or a phone screen.
+  const box = { sm: "h-7 px-3 text-[12px] [&_svg]:size-3.5", md: "h-[34px] px-4 text-[13px] [&_svg]:size-4", lg: "h-11 px-5 text-[14px] [&_svg]:size-4" }[size];
+  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full leading-none font-medium whitespace-nowrap transition-[background-color,box-shadow,color,opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${tapTall} ${box} ${look}`;
 }
 
 /** Buttons are pills: primary is the one dark gray action on a view, ghost is secondary (a soft ring), plain is
@@ -453,7 +460,7 @@ export function TabNav<T extends string>({ value, tabs, onChange, label }: { val
             type="button"
             aria-current={on ? "page" : undefined}
             onClick={() => onChange(t.value)}
-            className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] [&_svg]:size-3.5 ${on ? "bg-signal-soft text-ink shadow-picked" : "bg-panel text-body shadow-chip hover:text-ink hover:shadow-pill"}`}
+            className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] max-md:h-9 [&_svg]:size-3.5 ${on ? "bg-signal-soft text-ink shadow-picked" : "bg-panel text-body shadow-chip hover:text-ink hover:shadow-pill"}`}
           >
             {t.icon}
             {t.label}
@@ -504,7 +511,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
             aria-checked={on}
             disabled={o.disabled}
             onClick={() => onChange(o.value)}
-            className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
+            className={`${tapTall} inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
           >
             {o.icon}
             {o.label}
@@ -520,7 +527,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
  * A chip that can be picked: channel filters, channels to post to, a suggested time. A pill on a soft ring; picked,
  * it takes the soft yellow with a yellow ring and ink on it. `lg` fits a channel's picture.
  */
-export function Chip({ on, size = "md", dashed = false, className = "", children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { on?: boolean; size?: "sm" | "md" | "lg"; dashed?: boolean }) {
+export function Chip({ on, size = "md", dashed = false, className = "", children, ...props }: React.ComponentProps<"button"> & { on?: boolean; size?: "sm" | "md" | "lg"; dashed?: boolean }) {
   const box = size === "sm" ? "h-7 gap-1.5 px-2.5 text-[12px]" : size === "lg" ? "h-10 gap-2 pr-3.5 pl-1.5 text-[13px]" : "h-8 gap-1.5 px-3 text-[12.5px]";
   const look = dashed
     ? "border border-dashed border-line-strong text-muted hover:border-ink/40 hover:text-ink"
@@ -532,7 +539,7 @@ export function Chip({ on, size = "md", dashed = false, className = "", children
       type="button"
       aria-pressed={props.role || props["aria-expanded"] !== undefined || on == null ? undefined : on}
       {...props}
-      className={`inline-flex max-w-full shrink-0 items-center rounded-full whitespace-nowrap transition-[background-color,box-shadow,color,opacity] duration-[var(--duration-fast)] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0 ${box} ${look} ${className}`}
+      className={`inline-flex max-w-full shrink-0 items-center rounded-full whitespace-nowrap transition-[background-color,box-shadow,color,opacity] duration-[var(--duration-fast)] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0 ${tapTall} ${box} ${look} ${className}`}
     >
       {children}
     </button>
@@ -589,8 +596,9 @@ export function IconButton({
   className = "",
   children,
   on: picked = false,
+  ref: outer,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; variant?: "primary" | "ghost" | "plain"; tip?: "top" | "bottom"; align?: "center" | "start" | "end"; on?: boolean }) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement>; label: string; variant?: "primary" | "ghost" | "plain"; tip?: "top" | "bottom"; align?: "center" | "start" | "end"; on?: boolean }) {
   const look = picked
     ? "bg-signal-soft text-ink shadow-picked"
     : variant === "primary"
@@ -606,18 +614,24 @@ export function IconButton({
     (hover.handlers[k] as (e: unknown) => void)(e);
     (props[k] as ((e: unknown) => void) | undefined)?.(e);
   };
+  // The tooltip needs the button, and so may the caller (a menu that opens under it).
+  const both = (el: HTMLButtonElement | null) => {
+    ref.current = el;
+    if (typeof outer === "function") outer(el);
+    else if (outer) outer.current = el;
+  };
   return (
     <button
       type="button"
       {...props}
-      ref={ref}
+      ref={both}
       onPointerEnter={on("onPointerEnter")}
       onPointerLeave={on("onPointerLeave")}
       onPointerDown={on("onPointerDown")}
       onFocus={on("onFocus")}
       onBlur={on("onBlur")}
       aria-label={label}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${look} ${className}`}>
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${tapRound} ${look} ${className}`}>
       {children}
       {hover.on && !props.disabled ? <Tip anchor={ref} text={label} placement={at} /> : null}
     </button>
@@ -636,7 +650,7 @@ export function IconLink({ href, label, children, className = "" }: { href: stri
       rel="noreferrer"
       aria-label={label}
       {...hover.handlers}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-[var(--duration-fast)] hover:bg-hover hover:text-ink [&_svg]:size-4 ${className}`}
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-[var(--duration-fast)] hover:bg-hover hover:text-ink [&_svg]:size-4 ${tapRound} ${className}`}
     >
       {children}
       {hover.on ? <Tip anchor={ref} text={label} placement="bottom" /> : null}
@@ -654,8 +668,9 @@ export const areaClass = "w-full rounded-md bg-panel px-3 py-2 text-[13px] text-
 export const boxClass = "overflow-hidden rounded-lg bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus";
 export const bareArea = "block w-full resize-none bg-transparent px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-faint disabled:text-muted";
 
-export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> }) {
-  return <input {...props} className={`${inputClass} ${className}`} />;
+/** `touch` makes the box 44px tall on a phone (signed-out forms, where it is the main thing on screen). */
+export function Input({ className = "", touch = false, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement>; touch?: boolean }) {
+  return <input {...props} className={`${inputClass} ${touch ? "max-sm:h-11" : ""} ${className}`} />;
 }
 
 export function TextArea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { ref?: React.Ref<HTMLTextAreaElement> }) {
@@ -685,7 +700,7 @@ export function Field({ label, aside, row = false, children }: { label: string; 
 /** An on/off switch: a pill with a thumb, yellow when on. */
 export function Switch({ on, label, disabled, onChange }: { on: boolean; label: string; disabled?: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-[var(--duration-normal)] disabled:cursor-not-allowed disabled:opacity-45 ${on ? "bg-signal" : "bg-line-strong"}`}>
+    <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className={`relative h-5 w-9 shrink-0 rounded-full transition-colors pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-[''] duration-[var(--duration-normal)] disabled:cursor-not-allowed disabled:opacity-45 ${on ? "bg-signal" : "bg-line-strong"}`}>
       <span className={`absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-chip transition-transform duration-[var(--duration-normal)] ease-[var(--ease-spring)] ${on ? "translate-x-4" : ""}`} />
     </button>
   );

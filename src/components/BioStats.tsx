@@ -33,7 +33,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
     <div className="mx-auto w-full max-w-[1120px] pb-6">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
-          Last {days} days {since ? <span className="text-faint">since {fmtParts(`${since}T12:00:00`, { month: "short", day: "numeric" })}</span> : null}
+          Last {days} days {since ? <span className="text-muted">since {fmtParts(`${since}T12:00:00`, { month: "short", day: "numeric" })}</span> : null}
         </h2>
         <span className="flex-1" />
         <Segmented

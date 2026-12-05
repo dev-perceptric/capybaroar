@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { Check, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Field, IconButton, Input, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
+import { Badge, Button, Chip, Field, IconButton, Input, LinkButton, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -647,9 +646,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       options={channels.map((c) => ({ value: c.id, label: c.name, icon: <ChannelFace channel={c} size={22} badge={10} />, hint: c.status === "reconnect" ? "Reconnect" : networkOf(c.network).name }))}
                     />
                   ) : (
-                    <Link href="/channels" className="inline-flex h-9 w-fit items-center rounded-full border border-dashed border-line-strong px-4 text-[13px] text-muted transition-colors hover:border-ink/40 hover:text-ink">
+                    <LinkButton href="/channels" variant="ghost" className="w-fit">
                       Connect a channel
-                    </Link>
+                    </LinkButton>
                   )}
                 </Field>
                 {!locked && (usable.length || pickedIds.length > 1) ? (
@@ -677,9 +676,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     ) : null}
                     {usable.length ? (
                       <>
-                        <button ref={groupMenuBtn} type="button" aria-label="Manage groups" title="Manage groups" aria-expanded={groupMenu} onClick={() => setGroupMenu(!groupMenu)} className="flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink">
+                        <IconButton ref={groupMenuBtn} label="Manage groups" aria-expanded={groupMenu} onClick={() => setGroupMenu(!groupMenu)}>
                           <MoreHorizontal size={14} />
-                        </button>
+                        </IconButton>
                         {groupMenu ? (
                           <Floating anchor={groupMenuBtn} placement="bottom-start" onClose={() => setGroupMenu(false)} role="menu" className="min-w-56 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
                             <p className="px-2.5 pt-1 pb-1.5 text-[11.5px] font-medium text-faint">Groups</p>
@@ -1071,6 +1070,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               size="sm"
               lead="Campaign"
               ariaLabel="Campaign"
+              className="w-56 max-w-full"
               value={campaignId ?? ""}
               onChange={(v) => void pickCampaign(v)}
               options={[

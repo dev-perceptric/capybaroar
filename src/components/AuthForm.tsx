@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Badge, Button, Checkbox, Field, Input } from "./ui";
+import { Badge, Button, Checkbox, Field, Input, LinkButton } from "./ui";
 import { Loader } from "./Loader";
-import { Logo } from "./Logo";
+import { CardNote, PublicCard, TOUCH, TOUCH_LINK } from "./PublicCard";
 import { requestReset, resendSignup, sendLink, setPassword, signIn, signInWithGoogle, signOut, signUp, verifyLink, type AuthState } from "@/app/login/actions";
 import { verifyMfa } from "@/app/mfa/actions";
 import { policiesPublished } from "@/lib/policyRules";
@@ -17,8 +17,22 @@ import { Turnstile } from "./Turnstile";
 // reset sets the new password after that link; mfa asks for the code from the authenticator app (or a backup code)
 // after a password, a link or Google (/mfa).
 type Mode = "login" | "signup" | "link" | "forgot" | "reset" | "mfa";
-const ACTIONS = { login: signIn, signup: signUp, link: sendLink, forgot: requestReset, reset: setPassword, mfa: verifyMfa };
-const SUBMIT = { login: "Sign in", signup: "Create account", link: "Email me a sign-in link", forgot: "Send reset link", reset: "Save password", mfa: "Verify" };
+const ACTIONS = {
+  login: signIn,
+  signup: signUp,
+  link: sendLink,
+  forgot: requestReset,
+  reset: setPassword,
+  mfa: verifyMfa,
+};
+const SUBMIT = {
+  login: "Sign in",
+  signup: "Create account",
+  link: "Email me a sign-in link",
+  forgot: "Send reset link",
+  reset: "Save password",
+  mfa: "Verify",
+};
 const TITLES: Record<Exclude<Mode, "mfa">, [string, string]> = {
   login: ["Welcome back.", "Sign in to your calendar."],
   signup: ["Create your account.", "Free plan, no card needed."],
@@ -78,7 +92,7 @@ function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
       label={mode === "reset" ? "New password" : "Password"}
       aside={
         mode === "login" ? (
-          <Link href="/reset" className="text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
+          <Link href="/reset" className="-my-1 py-1 text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
             Forgot password?
           </Link>
         ) : null
@@ -99,7 +113,7 @@ function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
           onKeyDown={checkCaps}
           onKeyUp={checkCaps}
           onBlur={() => setCaps(false)}
-          className="pr-10"
+          className={`pr-11 ${TOUCH}`}
         />
         <button
           type="button"
@@ -111,7 +125,7 @@ function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
           aria-label={shown ? "Hide password" : "Show password"}
           aria-pressed={shown}
           title={shown ? "Hide password" : "Show password"}
-          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted hover:text-ink"
+          className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-muted hover:text-ink"
         >
           {shown ? <EyeOff size={15} /> : <Eye size={15} />}
         </button>
@@ -154,17 +168,10 @@ function CheckInbox({ email, next, siteKey }: { email: string; next?: string; si
   }, [wait]);
   return (
     <div className="mt-6 flex flex-col gap-4">
-      <p role="status" className="rounded-lg bg-signal-soft px-3.5 py-3 text-[13px] text-ink shadow-picked">
-        We sent a link to <span className="font-medium break-all">{email}</span>. Click it to finish signing up.
-      </p>
-      <div className="grid grid-cols-2 gap-2">
-        <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noreferrer" className="flex h-9 items-center justify-center rounded-full bg-panel px-3 text-[13px] font-medium text-ink shadow-outline hover:bg-hover">
-          Open Gmail
-        </a>
-        <a href="https://outlook.office.com/mail/" target="_blank" rel="noreferrer" className="flex h-9 items-center justify-center rounded-full bg-panel px-3 text-[13px] font-medium text-ink shadow-outline hover:bg-hover">
-          Open Outlook
-        </a>
-      </div>
+      <CardNote>
+        We sent a link to <span className="font-medium break-all text-ink">{email}</span>. Click it to finish signing up.
+      </CardNote>
+      <MailLinks />
       <form action={action} className="flex flex-col gap-3">
         <input type="hidden" name="email" value={email} />
         {next ? <input type="hidden" name="next" value={next} /> : null}
@@ -174,11 +181,11 @@ function CheckInbox({ email, next, siteKey }: { email: string; next?: string; si
             {state.error}
           </p>
         ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-          <Link href={`/signup${next ? `?${new URLSearchParams({ next })}` : ""}`} className="text-muted underline-offset-2 hover:text-ink hover:underline">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[12px]">
+          <Link href={`/signup${next ? `?${new URLSearchParams({ next })}` : ""}`} className={`text-muted underline-offset-2 hover:text-ink hover:underline ${TOUCH_LINK}`}>
             Use a different email
           </Link>
-          <button type="submit" disabled={busy || wait > 0} className="font-medium text-ink underline-offset-2 hover:underline disabled:text-muted disabled:no-underline">
+          <button type="submit" disabled={busy || wait > 0} className={`font-medium text-ink underline-offset-2 hover:underline disabled:text-muted disabled:no-underline ${TOUCH_LINK}`}>
             {busy ? "Sending" : wait > 0 ? `Send again in ${wait}s` : "Send again"}
           </button>
         </div>
@@ -187,7 +194,19 @@ function CheckInbox({ email, next, siteKey }: { email: string; next?: string; si
   );
 }
 
-const mailLink = "flex h-9 items-center justify-center rounded-full bg-panel px-3 text-[13px] font-medium text-ink shadow-outline hover:bg-hover";
+/** Shortcuts to the two inboxes most people use. */
+function MailLinks() {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <LinkButton href="https://mail.google.com/mail/u/0/#inbox" external variant="ghost" className={TOUCH}>
+        Open Gmail
+      </LinkButton>
+      <LinkButton href="https://outlook.office.com/mail/" external variant="ghost" className={TOUCH}>
+        Open Outlook
+      </LinkButton>
+    </div>
+  );
+}
 
 /** After "Email me a sign-in link": the code from the email (for a link opened on another device), the inbox, and
  *  sending again after 30 seconds. */
@@ -210,9 +229,9 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
   const keep = next ? `?${new URLSearchParams({ next })}` : "";
   return (
     <div className="mt-6 flex flex-col gap-4">
-      <p role="status" className="rounded-lg bg-signal-soft px-3.5 py-3 text-[13px] text-ink shadow-picked">
-        If <span className="font-medium break-all">{email}</span> has an account, a sign-in link and code are on the way. Click the link, or enter the code.
-      </p>
+      <CardNote>
+        If <span className="font-medium break-all text-ink">{email}</span> has an account, a sign-in link and code are on the way. Click the link, or enter the code.
+      </CardNote>
       <form action={check} className="flex flex-col gap-3">
         <input type="hidden" name="email" value={email} />
         {next ? <input type="hidden" name="next" value={next} /> : null}
@@ -228,7 +247,7 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
             placeholder="123456"
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))}
-            className="font-mono tracking-[0.12em]"
+            className={`font-mono tracking-[0.12em] ${TOUCH}`}
           />
         </Field>
         {checked.error ? (
@@ -236,19 +255,12 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
             {checked.error}
           </p>
         ) : null}
-        <Button type="submit" disabled={checking || code.replace(/\s/g, "").length < 6} className="w-full justify-center">
+        <Button type="submit" disabled={checking || code.replace(/\s/g, "").length < 6} className={`w-full justify-center ${TOUCH}`}>
           {checking ? <Loader /> : null}
           Sign in
         </Button>
       </form>
-      <div className="grid grid-cols-2 gap-2">
-        <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noreferrer" className={mailLink}>
-          Open Gmail
-        </a>
-        <a href="https://outlook.office.com/mail/" target="_blank" rel="noreferrer" className={mailLink}>
-          Open Outlook
-        </a>
-      </div>
+      <MailLinks />
       <form action={resend} className="flex flex-col gap-3">
         <input type="hidden" name="email" value={email} />
         {next ? <input type="hidden" name="next" value={next} /> : null}
@@ -258,11 +270,11 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
             {again.error}
           </p>
         ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-          <Link href={`/login/link${keep}`} className="text-muted underline-offset-2 hover:text-ink hover:underline">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[12px]">
+          <Link href={`/login/link${keep}`} className={`text-muted underline-offset-2 hover:text-ink hover:underline ${TOUCH_LINK}`}>
             Use a different email
           </Link>
-          <button type="submit" disabled={sending || wait > 0} className="font-medium text-ink underline-offset-2 hover:underline disabled:text-muted disabled:no-underline">
+          <button type="submit" disabled={sending || wait > 0} className={`font-medium text-ink underline-offset-2 hover:underline disabled:text-muted disabled:no-underline ${TOUCH_LINK}`}>
             {sending ? "Sending" : wait > 0 ? `Send again in ${wait}s` : "Send again"}
           </button>
         </div>
@@ -300,173 +312,162 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setRound((r) => r + 1);
   }, [state]);
-  const title = mode === "mfa" ? null : TITLES[mode];
+  // Once the email is on its way, the title says what to do next; the note under it says where it went.
+  const [title, sub] = state.sent ? ["Check your email.", undefined] : mode === "mfa" ? ["Two-factor sign-in.", backup ? "Enter a backup code." : "Enter the code from your app."] : TITLES[mode];
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-shell px-4 py-10">
-      <div className="w-full max-w-[400px] rounded-2xl bg-panel p-7 shadow-hover">
-        <div className="flex flex-col items-center text-center">
-          <Logo className="h-9 w-auto" />
-          <h1 className="mt-6 text-[22px] leading-[1.15] font-medium tracking-[-0.025em] text-balance">
+    <PublicCard title={title} sub={sub}>
+      {state.sent && mode === "signup" ? (
+        <CheckInbox email={typed.trim()} next={next} siteKey={key} />
+      ) : state.sent && mode === "link" ? (
+        <LinkSent email={typed.trim()} next={next} siteKey={key} />
+      ) : state.sent ? (
+        <CardNote className="mt-6">
+          If <span className="font-medium break-all text-ink">{typed.trim()}</span> has an account, a link to set a new password is on the way.
+        </CardNote>
+      ) : (
+        <>
+          {google ? (
+            <>
+              <form action={signInWithGoogle} onSubmit={() => saveLast("google")} className="mt-6">
+                {next ? <input type="hidden" name="next" value={next} /> : null}
+                <Button type="submit" variant="ghost" className={`relative w-full justify-center gap-2.5 ${TOUCH}`}>
+                  <GoogleLogo />
+                  Continue with Google
+                  {lastTag("google")}
+                </Button>
+              </form>
+              <div className="my-3 flex items-center gap-2 text-[12px] text-muted">
+                <span className="h-px flex-1 bg-line" />
+                or
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            </>
+          ) : (
+            <div className="mt-6" />
+          )}
+          {notice ? (
+            <CardNote alert className="mb-4">
+              {notice}
+            </CardNote>
+          ) : null}
+          <form action={action} onSubmit={() => mode === "login" && saveLast("email")} className="flex flex-col gap-4">
+            {next ? <input type="hidden" name="next" value={next} /> : null}
+            {mode === "signup" ? (
+              <>
+                <Field label="Name">
+                  <Input name="name" autoComplete="name" required className={TOUCH} />
+                </Field>
+                <Field label="Company" aside={<span className="text-[12px] text-muted">Optional</span>}>
+                  <Input name="company" autoComplete="organization" className={TOUCH} />
+                </Field>
+              </>
+            ) : null}
             {mode === "mfa" ? (
-              <>
-                Two-factor sign-in. <span className="text-faint">{backup ? "Enter a backup code." : "Enter the code from your app."}</span>
-              </>
-            ) : (
-              <>
-                {title![0]} <span className="text-faint">{title![1]}</span>
-              </>
-            )}
-          </h1>
-        </div>
-        {state.sent && mode === "signup" ? (
-          <CheckInbox email={typed.trim()} next={next} siteKey={key} />
-        ) : state.sent && mode === "link" ? (
-          <LinkSent email={typed.trim()} next={next} siteKey={key} />
-        ) : state.sent ? (
-          <p role="status" className="mt-6 rounded-lg bg-signal-soft px-3.5 py-3 text-[13px] text-ink shadow-picked">
-            Check your email for a link to set a new password.
-          </p>
-        ) : (
-          <>
-            {google ? (
-              <>
-                <form action={signInWithGoogle} onSubmit={() => saveLast("google")} className="mt-6">
-                  {next ? <input type="hidden" name="next" value={next} /> : null}
-                  <Button type="submit" variant="ghost" className="relative w-full justify-center gap-2.5">
-                    <GoogleLogo />
-                    Continue with Google
-                    {lastTag("google")}
-                  </Button>
-                </form>
-                <div className="my-3 flex items-center gap-2 text-[11px] text-faint">
-                  <span className="h-px flex-1 bg-line" />
-                  or
-                  <span className="h-px flex-1 bg-line" />
-                </div>
-              </>
-            ) : (
-              <div className="mt-6" />
-            )}
-            {notice ? (
-              <p role="alert" className="mb-4 rounded-lg bg-signal-soft px-3.5 py-3 text-[13px] text-ink shadow-picked">
-                {notice}
+              <Field
+                label={backup ? "Backup code" : "Code"}
+                aside={
+                  <button type="button" onClick={() => setBackup(!backup)} className="-my-1 py-1 text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
+                    {backup ? "Use your app" : "Use a backup code"}
+                  </button>
+                }
+              >
+                <Input
+                  key={backup ? "backup" : "app"}
+                  name="code"
+                  autoFocus
+                  required
+                  autoComplete="one-time-code"
+                  inputMode={backup ? "text" : "numeric"}
+                  pattern={backup ? undefined : "[0-9 ]{6,7}"}
+                  maxLength={backup ? 14 : 7}
+                  placeholder={backup ? "xxxxx-xxxxx" : "123456"}
+                  className={`font-mono tracking-[0.12em] ${TOUCH}`}
+                />
+              </Field>
+            ) : mode !== "reset" ? (
+              <Field label="Email">
+                <Input name="email" type="email" autoComplete={mode === "signup" ? "email" : "username"} autoCapitalize="none" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} required className={TOUCH} />
+                {typo ? (
+                  <p className="text-[12px] text-muted">
+                    Did you mean{" "}
+                    <button type="button" onClick={() => setTyped(typo)} className="font-medium break-all text-ink underline-offset-2 hover:underline">
+                      {typo}
+                    </button>
+                    ?
+                  </p>
+                ) : null}
+              </Field>
+            ) : null}
+            {mode === "login" || mode === "signup" || mode === "reset" ? <PasswordField mode={mode} /> : null}
+            {mode === "signup" && policiesPublished() ? (
+              <label className="flex items-start gap-2 text-[12px] leading-relaxed text-muted">
+                <Checkbox checked={agree} onChange={setAgree} label="I agree to the Terms, Privacy Policy and Data Processing Agreement" className="mt-0.5" />
+                <input type="hidden" name="agree" value={agree ? "yes" : ""} />
+                <span>
+                  I agree to the{" "}
+                  <a href="https://capybaroar.com/terms" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
+                    Terms
+                  </a>
+                  ,{" "}
+                  <a href="https://capybaroar.com/privacy" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a href="https://capybaroar.com/dpa" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
+                    Data Processing Agreement
+                  </a>
+                </span>
+              </label>
+            ) : null}
+            {siteKey ? <Turnstile siteKey={siteKey} round={round} /> : null}
+            {state.error ? (
+              <p role="alert" className="text-[12px] text-danger">
+                {state.error}
               </p>
             ) : null}
-            <form action={action} onSubmit={() => mode === "login" && saveLast("email")} className="flex flex-col gap-4">
-              {next ? <input type="hidden" name="next" value={next} /> : null}
-              {mode === "signup" ? (
-                <>
-                  <Field label="Name">
-                    <Input name="name" autoComplete="name" required />
-                  </Field>
-                  <Field label="Company">
-                    <Input name="company" autoComplete="organization" />
-                  </Field>
-                </>
-              ) : null}
-              {mode === "mfa" ? (
-                <Field
-                  label={backup ? "Backup code" : "Code"}
-                  aside={
-                    <button type="button" onClick={() => setBackup(!backup)} className="text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
-                      {backup ? "Use your app" : "Use a backup code"}
-                    </button>
-                  }
-                >
-                  <Input
-                    key={backup ? "backup" : "app"}
-                    name="code"
-                    autoFocus
-                    required
-                    autoComplete="one-time-code"
-                    inputMode={backup ? "text" : "numeric"}
-                    pattern={backup ? undefined : "[0-9 ]{6,7}"}
-                    maxLength={backup ? 14 : 7}
-                    placeholder={backup ? "xxxxx-xxxxx" : "123456"}
-                    className="font-mono tracking-[0.12em]"
-                  />
-                </Field>
-              ) : mode !== "reset" ? (
-                <Field label="Email">
-                  <Input name="email" type="email" autoComplete={mode === "signup" ? "email" : "username"} autoCapitalize="none" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} required />
-                  {typo ? (
-                    <p className="text-[12px] text-muted">
-                      Did you mean{" "}
-                      <button type="button" onClick={() => setTyped(typo)} className="font-medium break-all text-ink underline-offset-2 hover:underline">
-                        {typo}
-                      </button>
-                      ?
-                    </p>
-                  ) : null}
-                </Field>
-              ) : null}
-              {mode === "login" || mode === "signup" || mode === "reset" ? <PasswordField mode={mode} /> : null}
-              {mode === "signup" && policiesPublished() ? (
-                <label className="flex items-start gap-2 text-[12px] leading-relaxed text-muted">
-                  <Checkbox checked={agree} onChange={setAgree} label="I agree to the Terms, Privacy Policy and Data Processing Agreement" className="mt-0.5" />
-                  <input type="hidden" name="agree" value={agree ? "yes" : ""} />
-                  <span>
-                    I agree to the{" "}
-                    <a href="https://capybaroar.com/terms" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
-                      Terms
-                    </a>
-                    ,{" "}
-                    <a href="https://capybaroar.com/privacy" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
-                      Privacy Policy
-                    </a>{" "}
-                    and{" "}
-                    <a href="https://capybaroar.com/dpa" target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">
-                      Data Processing Agreement
-                    </a>
-                  </span>
-                </label>
-              ) : null}
-              {siteKey ? <Turnstile siteKey={siteKey} round={round} /> : null}
-              {state.error ? (
-                <p role="alert" className="text-[12px] text-danger">
-                  {state.error}
-                </p>
-              ) : null}
-              <Button type="submit" disabled={busy || (mode === "signup" && policiesPublished() && !agree)} className="relative mt-1 w-full justify-center">
-                {busy ? <Loader /> : null}
-                {SUBMIT[mode]}
-                {lastTag("email")}
-              </Button>
-            </form>
-          </>
-        )}
-        <p className="mt-4 text-center text-[12px] text-muted">
+            <Button type="submit" disabled={busy || (mode === "signup" && policiesPublished() && !agree)} className={`relative mt-1 w-full justify-center ${TOUCH}`}>
+              {busy ? <Loader /> : null}
+              {SUBMIT[mode]}
+              {lastTag("email")}
+            </Button>
+          </form>
+        </>
+      )}
+      {mode === "reset" ? null : (
+        <p className="mt-4 text-center text-[12px] text-muted max-sm:mt-2">
           {mode === "mfa" ? (
-            <button type="submit" form="mfa-sign-out" className="font-medium text-ink underline underline-offset-2">
+            <button type="submit" form="mfa-sign-out" className={`${footLink} ${TOUCH_LINK}`}>
               Sign out
             </button>
-          ) : mode === "reset" ? null : mode === "login" ? (
-            <span className="flex flex-col items-center gap-2">
-              <Link href={`/login/link${keep}`} className="font-medium text-ink underline underline-offset-2">
+          ) : mode === "login" ? (
+            <span className="flex flex-col items-center gap-2 max-sm:gap-0">
+              <Link href={`/login/link${keep}`} className={`${footLink} ${TOUCH_LINK}`}>
                 Email me a sign-in link
               </Link>
               <span>
                 New here?{" "}
-                <Link href={`/signup${keep}`} className="font-medium text-ink underline underline-offset-2">
+                <Link href={`/signup${keep}`} className={`${footLink} ${TOUCH_LINK}`}>
                   Create an account
                 </Link>
               </span>
             </span>
           ) : mode === "link" ? (
-            <Link href={`/login${keep}`} className="font-medium text-ink underline underline-offset-2">
+            <Link href={`/login${keep}`} className={`${footLink} ${TOUCH_LINK}`}>
               Sign in with a password
             </Link>
           ) : (
             <>
               Have an account?{" "}
-              <Link href={`/login${keep}`} className="font-medium text-ink underline underline-offset-2">
+              <Link href={`/login${keep}`} className={`${footLink} ${TOUCH_LINK}`}>
                 Sign in
               </Link>
             </>
           )}
         </p>
-        {mode === "mfa" ? <form id="mfa-sign-out" action={signOut} /> : null}
-      </div>
-    </div>
+      )}
+      {mode === "mfa" ? <form id="mfa-sign-out" action={signOut} /> : null}
+    </PublicCard>
   );
 }
+
+const footLink = "font-medium text-ink underline underline-offset-2";

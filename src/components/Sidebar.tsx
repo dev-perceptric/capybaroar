@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, use, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname } from "next/navigation";
 import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings } from "lucide-react";
-import { Avatar, Dot, Input } from "./ui";
+import { Avatar, Dot, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
 import { Logo } from "./Logo";
@@ -30,7 +30,7 @@ const ITEMS = [
 // with a medium label and its icon on a small yellow square. Settings is at the bottom, above the account.
 // On a computer the sidebar collapses to icons (`rail:` classes, set by data-rail on <html>): RailScript in the app
 // layout sets it from localStorage before the first paint, so a collapsed sidebar never opens wide first.
-const item = "group relative flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-instant)] rail:w-9 rail:justify-center rail:self-center rail:px-0 [&_svg]:size-4";
+const item = "group relative flex h-8 shrink-0 items-center max-md:h-11 gap-2 rounded-md px-2 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-instant)] rail:w-9 rail:justify-center rail:self-center rail:px-0 [&_svg]:size-4";
 const itemOn = "bg-panel font-medium text-ink shadow-chip";
 const itemOff = "text-body hover:bg-hover hover:text-ink";
 
@@ -111,7 +111,6 @@ function NavLink({ href, label, icon, count }: { href: string; label: string; ic
 export type Switcher = { role: Role; brands: Brand[]; brand: string | null; workspaces: { id: string; name: string }[]; workspaceId: string };
 
 export function Sidebar({ name, email, workspace, switcher, inbox = 0 }: { name: string; email: string; workspace: string; switcher: Switcher; inbox?: number | Promise<number> }) {
-  const settings = switcher.role === "owner" || switcher.role === "admin";
   const rail = useRail();
   return (
     <aside className="flex shrink-0 flex-col gap-2 border-b border-line px-3 pt-2.5 pb-2 md:w-[240px] md:gap-3 md:border-b-0 md:pt-4 md:pb-3 rail:w-[60px] rail:px-2">
@@ -131,14 +130,14 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0 }: { name:
             {n.href === "/agents" ? <SidebarChats /> : null}
           </span>
         ))}
-        {settings ? (
-          <span className="contents md:hidden">
-            <NavLink href="/settings" label="Settings" icon={<Settings />} />
-          </span>
-        ) : null}
+        {/* Everyone has Settings: people who don't run the workspace get their own account there (two-step sign-in,
+            devices, their data, sign out). */}
+        <span className="contents md:hidden">
+          <NavLink href="/settings" label="Settings" icon={<Settings />} />
+        </span>
       </nav>
       <div className="hidden flex-col gap-2 md:flex">
-        {settings ? <NavLink href="/settings" label="Settings" icon={<Settings />} /> : null}
+        <NavLink href="/settings" label="Settings" icon={<Settings />} />
         <div className="flex items-center gap-2 border-t border-line px-1 pt-3 rail:flex-col rail:px-0">
           <span title={rail ? `${name}, ${email}` : undefined} className="flex">
             <Avatar label={name} size={28} />
@@ -148,9 +147,9 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0 }: { name:
             <p className="truncate text-[11px] text-faint">{email}</p>
           </div>
           <form action={signOut}>
-            <button type="submit" className="flex size-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink" title="Sign out" aria-label="Sign out">
+            <IconButton type="submit" label="Sign out" tip="top" align="end">
               <LogOut size={15} />
-            </button>
+            </IconButton>
           </form>
         </div>
         <button type="button" onClick={toggleRail} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className={`${item} ${itemOff} w-full`}>

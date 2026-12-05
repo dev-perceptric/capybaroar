@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Badge, Button, CardHead, CopyButton, ErrorNote, Field, Input, Loading, Panel, Row, Rows, useLoad } from "./ui";
+import { Badge, Button, CardHead, CopyButton, ErrorNote, Field, Input, Loading, Panel, Row, useLoad } from "./ui";
 import { Loader } from "./Loader";
 import { Select } from "./Select";
 import { askText } from "./Dialogs";
@@ -183,7 +183,8 @@ export function OpenWorkspace({ workspaces }: { workspaces: { id: string; name: 
   const [busy, start] = useTransition();
   if (!workspaces.length) return null;
   return (
-    <Rows>
+    <Panel className="overflow-hidden">
+      <CardHead label="Open another workspace" />
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <Select value={id} options={workspaces.map((w) => ({ value: w.id, label: w.name }))} onChange={setId} ariaLabel="Workspace" className="min-w-[12rem] flex-1" />
         <Button
@@ -201,6 +202,6 @@ export function OpenWorkspace({ workspaces }: { workspaces: { id: string; name: 
         </Button>
       </div>
       {error ? <ErrorNote message={error} className="mx-4 mb-3" /> : null}
-    </Rows>
+    </Panel>
   );
 }

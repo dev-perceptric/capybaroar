@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { NetworkLogo } from "@/components/NetworkLogo";
-import { LinkButton } from "@/components/ui";
+import { ErrorNote, LinkButton } from "@/components/ui";
 import { listChannels } from "@/lib/channels";
 import { teamCtx } from "@/lib/session";
 import { getBrandCtx } from "@/lib/brands";
@@ -48,11 +48,7 @@ export default async function WelcomePage() {
                 </a>
               ))}
             </div>
-            {!ready.length ? (
-              <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
-                No networks are set up yet
-              </p>
-            ) : null}
+            {!ready.length ? <ErrorNote message="No networks are set up yet" /> : null}
           </section>
         ) : (
           <section className="flex flex-col items-start gap-5">

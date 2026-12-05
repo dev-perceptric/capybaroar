@@ -20,6 +20,7 @@ import { knownTab, settingsGroups, type SettingsTab } from "@/app/(app)/settings
 import { bestQueue, deleteMyAccount, deleteWorkspace, loadTips, saveQueue, saveTips, saveWorkspace } from "@/app/(app)/settings/actions";
 import { QUEUE_PRESETS, type QueuePreset } from "@/lib/queue";
 import { fmtTime } from "@/lib/format";
+import { signOut } from "@/app/login/actions";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 /** The queue's days in the order they show: Monday first. Values are `DAYS` indexes, as saved. */
@@ -185,7 +186,14 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
 function Account({ email, exports }: { email: string; exports: Exports }) {
   return (
     <>
-      <PaneHead title="Your account" line={email} />
+      <PaneHead title="Your account" line={email}>
+        {/* The sidebar's sign out is hidden on a phone, so it's here too. */}
+        <form action={signOut}>
+          <Button type="submit" variant="ghost">
+            Sign out
+          </Button>
+        </form>
+      </PaneHead>
       <TwoFactor />
       <Devices />
       <Tips />

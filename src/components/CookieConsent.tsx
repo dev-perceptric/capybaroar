@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button, Switch } from "./ui";
 import { consentCookie, consentHidden, readConsent } from "@/lib/consentRules";
 
@@ -20,6 +20,7 @@ export function CookieConsent() {
   const [reopened, setReopened] = useState(false);
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
+  const box = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const reopen = () => {
@@ -32,7 +33,25 @@ export function CookieConsent() {
   }, []);
 
   const open = saved === "no" || reopened;
-  if (!open || consentHidden(path)) return null;
+  const shown = open && !consentHidden(path);
+
+  // While the banner is up, --consent-space on <html> is its height plus its gap, so the signed-out cards
+  // (PublicCard.tsx) can scroll their buttons out from under it on a phone.
+  useEffect(() => {
+    const el = box.current;
+    if (!shown || !el) return;
+    const root = document.documentElement;
+    const fit = () => root.style.setProperty("--consent-space", `${Math.ceil(el.getBoundingClientRect().height) + 16}px`);
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => {
+      watch.disconnect();
+      root.style.removeProperty("--consent-space");
+    };
+  }, [shown, details]);
+
+  if (!shown) return null;
 
   const save = (a: boolean) => {
     document.cookie = consentCookie({ analytics: a }, location.hostname, location.protocol === "https:");
@@ -41,7 +60,7 @@ export function CookieConsent() {
   };
 
   return (
-    <section role="dialog" aria-labelledby="cc-title" className="fixed right-4 bottom-4 left-4 z-[60] rounded-2xl bg-panel p-5 text-[13px] shadow-modal sm:right-auto sm:w-[380px]">
+    <section ref={box} role="dialog" aria-labelledby="cc-title" className="fixed right-4 bottom-4 left-4 z-[60] rounded-2xl bg-panel p-5 text-[13px] shadow-modal sm:right-auto sm:w-[380px]">
       <h2 id="cc-title" className="text-[14px] font-semibold text-ink">
         Cookies
       </h2>
@@ -71,13 +90,11 @@ export function CookieConsent() {
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button onClick={() => save(true)} className="!bg-signal !text-on-signal hover:!bg-signal-strong">
-            Accept all
-          </Button>
+          <Button onClick={() => save(true)}>Accept all</Button>
           <Button variant="ghost" onClick={() => save(false)}>
             Reject all
           </Button>
-          <button type="button" onClick={() => setDetails(true)} className="ml-auto px-1 font-medium text-ink underline underline-offset-2">
+          <button type="button" onClick={() => setDetails(true)} className="ml-auto min-h-[34px] px-1 font-medium text-ink underline underline-offset-2">
             Choose
           </button>
         </div>

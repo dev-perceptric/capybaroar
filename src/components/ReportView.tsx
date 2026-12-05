@@ -43,17 +43,17 @@ export function ReportView({ report: r }: { report: Report }) {
         style={accent ? ({ "--chart": accent } as React.CSSProperties) : undefined}
       >
         {accent ? <div aria-hidden className="mb-6 h-1 rounded-xs" style={{ background: accent }} /> : null}
-        <header className="flex items-start gap-4">
+        <header className="flex flex-col-reverse items-start gap-4 sm:flex-row">
           <div className="min-w-0 flex-1">
             <p className="label-mono">{r.name}</p>
             <h1 className="mt-2 text-[30px] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
-              {r.title} <span className="text-faint">{r.period}</span>
+              {r.title} <span className="text-muted">{r.period}</span>
             </h1>
             <p className="mt-2 text-[12px] text-muted">Prepared by {r.workspace}</p>
           </div>
           {r.white?.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={r.white.logo} alt={r.workspace} className="max-h-14 max-w-40 shrink-0 object-contain" />
+            <img src={r.white.logo} alt={r.workspace} className="max-h-14 max-w-40 shrink-0 object-contain sm:ml-auto" />
           ) : !r.white ? (
             <Logo className="mt-1 h-6 w-auto" />
           ) : null}
@@ -64,7 +64,7 @@ export function ReportView({ report: r }: { report: Report }) {
           </Section>
         ))}
         {r.white ? null : (
-          <footer className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-[11px] text-faint">
+          <footer className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-[11px] text-muted">
             <Logo variant="icon" small title="" className="size-4" />
             Made with Capybaroar
           </footer>

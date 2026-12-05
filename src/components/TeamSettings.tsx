@@ -123,7 +123,7 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
           <Plus /> Add a brand
         </Button>
       </PaneHead>
-      <div className={`overflow-x-auto ${CARD}`}>
+      <div className={`relative overflow-x-auto ${CARD}`}>
         <table className={`w-full text-[13px] ${credits ? "min-w-[760px]" : "min-w-[600px]"}`}>
           <thead>
             <tr className={HEAD}>
@@ -370,7 +370,7 @@ export function MembersSection({ team }: { team: MembersInfo }) {
           <UserPlus /> Invite
         </Button>
       </PaneHead>
-      <div className={`overflow-x-auto ${CARD}`}>
+      <div className={`relative overflow-x-auto ${CARD}`}>
         <table className="w-full min-w-[680px] text-[13px]">
           <thead>
             <tr className={HEAD}>

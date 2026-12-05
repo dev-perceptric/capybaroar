@@ -79,8 +79,16 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     const from = mode === "week" ? startOfWeek(anchor) : startOfWeek(new Date(anchor.getFullYear(), anchor.getMonth(), 1));
     return { from, to: new Date(from.getTime() + (mode === "week" ? 7 : 42) * DAY) };
   }, [mode, anchor]);
+  // A failed load keeps what's on screen and says so, instead of showing an empty week.
+  const [loadError, setLoadError] = useState("");
   const reload = useCallback(() => {
-    read("loadPosts", range.from.toISOString(), range.to.toISOString()).then(setPosts, () => setPosts([]));
+    read("loadPosts", range.from.toISOString(), range.to.toISOString()).then(
+      (p) => {
+        setPosts(p);
+        setLoadError("");
+      },
+      (e: unknown) => setLoadError(e instanceof Error ? e.message : "Couldn't load the posts"),
+    );
   }, [range]);
   // The first range comes with the page when the server's covers it; after that, load on every change.
   const seeded = useRef(initial ? { key: initial.from, from: Date.parse(initial.from), to: Date.parse(initial.to) } : null);
@@ -213,7 +221,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
         <div ref={head} data-cal-sticky className="sticky top-0 left-0 z-30 border-b border-line bg-panel">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pt-4 pb-3">
             <h2 className="min-w-0 text-[22px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
-              {lead} <span className="text-faint">{tail}</span>
+              {lead} <span className="text-muted">{tail}</span>
             </h2>
             <div className="flex h-[34px] items-stretch overflow-hidden rounded-full bg-panel shadow-outline">
               <button type="button" onClick={() => step(-1)} aria-label="Previous" className="flex w-9 items-center justify-center pl-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
@@ -251,10 +259,21 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
                 size="sm"
                 lead="Campaign"
                 ariaLabel="Campaign"
+                className="w-52 max-w-full"
                 value={campaign}
                 onChange={setCampaign}
                 options={[{ value: "all", label: "All" }, ...campaigns.map((c) => ({ value: c.id, label: c.name, dot: `var(--color-tone-${c.tone})` })), { value: "none", label: "No campaign" }]}
               />
+            ) : null}
+            {loadError ? (
+              <span className="flex items-center gap-2">
+                <span role="alert" title={loadError} className="text-[12px] text-danger">
+                  Couldn&apos;t load posts
+                </span>
+                <Button size="sm" variant="ghost" onClick={reload}>
+                  Try again
+                </Button>
+              </span>
             ) : null}
             <Segmented<Mode>
               label="View"
@@ -622,7 +641,7 @@ function List({ posts, byId, onOpen }: { posts: PostRow[]; byId: Map<string, Cha
         return (
           <section key={day} className="mb-8">
             <h3 className="mb-2.5 text-[16px] font-semibold tracking-[-0.02em]">
-              {d.toLocaleDateString("en-US", { weekday: "long" })} <span className="text-faint">{d.toLocaleDateString("en-US", { month: "long", day: "numeric" })}</span>
+              {d.toLocaleDateString("en-US", { weekday: "long" })} <span className="text-muted">{d.toLocaleDateString("en-US", { month: "long", day: "numeric" })}</span>
             </h3>
             <div className="divide-y divide-line overflow-hidden rounded-lg bg-panel shadow-card">
               {list.map((p) => (
@@ -674,7 +693,7 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
         </Button>
       </div>
       {campaigns.length ? (
-        <div className="overflow-x-auto rounded-lg bg-panel shadow-card">
+        <div className="relative overflow-x-auto rounded-lg bg-panel shadow-card">
           <table className="w-full min-w-[560px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-[12px] text-muted">
@@ -720,7 +739,9 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
             </tbody>
           </table>
         </div>
-      ) : null}
+      ) : (
+        <Empty compact drawing="campaigns" title="No campaigns yet" />
+      )}
     </div>
   );
 }

@@ -19,7 +19,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <ToolIntro
           drawing="dashboards"
           title="See how your posts do"
-          lead="Reach, engagement and followers for every channel, and the best times to post."
+          lead="How each channel is growing, and the best times to post."
           action={<LinkButton href="/channels">Connect a channel</LinkButton>}
         />
       </Page>

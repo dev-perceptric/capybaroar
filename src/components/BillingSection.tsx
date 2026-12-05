@@ -190,11 +190,12 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
             <span className="text-[13px]">Automatic top-up</span>
             {auto.pack != null ? (
               <>
-                <Select size="sm" ariaLabel="Pack" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
+                <Select size="sm" ariaLabel="Pack" className="w-52 max-w-full" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
                 <Select
                   size="sm"
                   ariaLabel="Most a month"
                   lead="Most a month"
+                  className="w-44 max-w-full"
                   disabled={saving}
                   value={auto.max}
                   onChange={(v) => save({ ...auto, max: v })}
@@ -227,7 +228,7 @@ function History({ rows }: { rows: BillingInfo["history"] }) {
           CSV
         </LinkButton>
       </CardHead>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[600px] text-[13px]">
           <thead>
             <tr className={HEAD}>

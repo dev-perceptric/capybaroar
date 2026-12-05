@@ -85,7 +85,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
         </Panel>
       ) : (
         <Panel className="overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[760px] text-[13px]">
               <thead>
                 <tr className={HEAD}>

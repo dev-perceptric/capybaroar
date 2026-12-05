@@ -25,7 +25,7 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
     <div className="mx-auto w-full max-w-[1200px] p-4 pb-10 md:p-6 md:pb-12">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
-          Last {data.days} days <span className="text-faint">since {fmtParts(`${data.since}T12:00:00`, { month: "short", day: "numeric" })}</span>
+          Last {data.days} days <span className="text-muted">since {fmtParts(`${data.since}T12:00:00`, { month: "short", day: "numeric" })}</span>
         </h2>
         <span className="flex-1" />
         <Segmented

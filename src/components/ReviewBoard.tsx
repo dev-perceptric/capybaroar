@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Badge, Button, Empty } from "./ui";
+import { Badge, Button, Empty, ErrorNote } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { Logo } from "./Logo";
@@ -19,12 +19,17 @@ export function ReviewBoard({ token, brand, posts }: { token: string; brand: str
     <div className="min-h-dvh bg-paper">
       <header className="sticky top-0 z-10 flex min-h-[52px] items-center gap-2.5 border-b border-line bg-panel px-4 py-2">
         <Logo variant="icon" small className="size-6" />
-        <h1 className="min-w-0 flex-1 truncate text-[15px] font-medium tracking-[-0.01em]">
-          {brand} <span className="text-faint tabular-nums">{posts.length ? `${posts.length} to review` : ""}</span>
-        </h1>
+        <h1 className="min-w-0 flex-1 truncate text-[15px] font-medium tracking-[-0.01em]">{brand}</h1>
+        {posts.length ? <span className="shrink-0 text-[13px] text-muted tabular-nums">{posts.length} to review</span> : null}
       </header>
       <main className="mx-auto flex w-full max-w-[960px] flex-col gap-6 px-4 py-6 md:py-8">
-        {posts.length ? posts.map((p) => <ReviewItem key={p.id} token={token} post={p} />) : <Empty title="Nothing to review" drawing="search" />}
+        {posts.length ? (
+          posts.map((p) => <ReviewItem key={p.id} token={token} post={p} />)
+        ) : (
+          <Empty title="Nothing to review" drawing="search">
+            Posts show up here when they&rsquo;re ready for you.
+          </Empty>
+        )}
       </main>
     </div>
   );
@@ -50,14 +55,10 @@ function ReviewItem({ token, post }: { token: string; post: ReviewPost }) {
           <Badge tone="violet">In review</Badge>
           {post.when ? <span className="text-[13px] font-medium">{post.when}</span> : null}
         </div>
-        <p className="text-[13px] leading-relaxed whitespace-pre-line">{t?.text}</p>
+        <p className="text-[13px] leading-relaxed wrap-anywhere whitespace-pre-line">{t?.text}</p>
         <span className="flex-1" />
-        {error ? (
-          <p role="alert" className="text-[12px] text-danger">
-            {error}
-          </p>
-        ) : null}
-        <div className="flex gap-2">
+        <ErrorNote message={error} />
+        <div className="flex gap-2 max-sm:[&>*]:h-11 max-sm:[&>*]:flex-1">
           <Button variant="ghost" disabled={busy} onClick={() => run(false)}>
             Reject
           </Button>
@@ -67,7 +68,7 @@ function ReviewItem({ token, post }: { token: string; post: ReviewPost }) {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col items-center gap-3 border-t border-line bg-paper p-4 md:border-t-0 md:border-l">
+      <div className="flex min-w-0 flex-col items-center gap-3 overflow-hidden border-t border-line bg-paper p-4 md:border-t-0 md:border-l">
         {post.targets.length > 1 ? (
           <Select<string>
             size="sm"

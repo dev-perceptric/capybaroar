@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
-import { IconButton, Page } from "./ui";
+import { Chip, IconButton, Page } from "./ui";
 import { Loader } from "./Loader";
 import { Logo } from "./Logo";
 import { Drawing } from "./Drawing";
@@ -170,9 +170,9 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
           {credits.toLocaleString("en-US")} credits
         </span>
       ) : null}
-      <button ref={historyBtn} type="button" aria-label="Chats" title="Chats" aria-expanded={history} onClick={() => setHistory(!history)} className="flex size-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink md:hidden">
+      <IconButton ref={historyBtn} label="Chats" align="end" aria-expanded={history} onClick={() => setHistory(!history)} className="md:hidden">
         <History size={16} />
-      </button>
+      </IconButton>
       {history ? <ChatsMenu anchor={historyBtn} onClose={() => setHistory(false)} /> : null}
     </div>
   );
@@ -185,7 +185,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
             <div className="rise mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
               <Drawing kind="agent" size={200} />
               <h2 className="mt-5 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
-              <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent plans, writes and schedules posts, and Capy makes what they need." : "The agent plans, writes and schedules posts for your channels."}</p>
+              <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
               {box}
               <div className={`mt-4 grid w-full gap-2.5 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
                 {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((s) => (
@@ -269,7 +269,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
         e.preventDefault();
         onSend();
       }}
-      className="mx-auto w-full max-w-[760px] rounded-[22px] bg-panel shadow-[0_0_0_1px_rgba(0,0,0,.08),0_2px_6px_rgba(0,0,0,.06),0_12px_32px_-12px_rgba(0,0,0,.12)] transition-shadow focus-within:shadow-focus"
+      className="mx-auto w-full max-w-[760px] rounded-2xl bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus"
     >
       {files.length ? (
         <div className="flex flex-wrap gap-1.5 px-3 pt-3">
@@ -298,50 +298,37 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
             onSend();
           }
         }}
-        placeholder={ai ? "Ask the agent to plan, write, make or schedule" : "Ask the agent to plan, write or schedule"}
-        className="block max-h-[220px] w-full resize-none bg-transparent px-[18px] pt-3.5 pb-1 text-[14px] leading-normal text-ink outline-none placeholder:text-faint"
+        placeholder="Message the agent"
+        className="block max-h-[220px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[14px] leading-normal text-ink outline-none placeholder:text-faint"
       />
-      <div className="flex items-center gap-1.5 px-2 pt-1 pb-2 pl-2.5">
-        <button ref={plus} type="button" aria-label="Add files from Media" title="Add files from Media" aria-expanded={open === "files"} onClick={() => setOpen(open === "files" ? null : "files")} className="flex size-8 items-center justify-center rounded-full text-muted shadow-chip transition-colors hover:bg-hover hover:text-ink">
-          <Plus size={16} />
-        </button>
-        {ai ? (
-          <button
-            ref={makeBtn}
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded={open === "make"}
-            onClick={() => setOpen(open === "make" ? null : "make")}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-2.5 text-[13px] font-medium whitespace-nowrap text-ink transition-shadow [&_svg]:size-3.5 ${make === "auto" ? "shadow-chip hover:shadow-pill" : "bg-signal-soft shadow-picked"}`}
-          >
-            {MAKE_ICON[make]}
-            {current.label}
-            <ChevronDown size={12} className="text-faint" />
-          </button>
-        ) : null}
-        {ai && make !== "auto" ? (
-          <button
-            ref={modelBtn}
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded={open === "model"}
-            aria-label="Model"
-            onClick={() => setOpen(open === "model" ? null : "model")}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-3 text-[13px] font-medium whitespace-nowrap text-ink transition-shadow ${model ? "bg-signal-soft shadow-picked" : "shadow-chip hover:shadow-pill"}`}
-          >
-            {model ? (modelOf(model)?.name ?? "Capy picks") : "Capy picks"}
-            <ChevronDown size={12} className="text-faint" />
-          </button>
-        ) : null}
-        {error ? (
-          <p role="alert" className="min-w-0 pl-1 text-[12px] text-danger">
-            {error}
-          </p>
-        ) : null}
-        <span className="flex-1" />
-        <button type="submit" aria-label="Send" disabled={!text.trim() || busy} className="flex size-[34px] items-center justify-center rounded-full bg-brand text-white shadow-primary transition-opacity hover:bg-brand-hover disabled:opacity-30">
+      <div className="flex items-end gap-1.5 px-2 pt-1 pb-2">
+        {/* The tools wrap onto a second line on a phone; send keeps its place on the right. */}
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          <IconButton ref={plus} variant="ghost" tip="top" align="start" label="Add files from Media" aria-expanded={open === "files"} onClick={() => setOpen(open === "files" ? null : "files")}>
+            <Plus size={16} />
+          </IconButton>
+          {ai ? (
+            <Chip ref={makeBtn} on={make !== "auto"} aria-haspopup="listbox" aria-expanded={open === "make"} onClick={() => setOpen(open === "make" ? null : "make")} className="font-medium [&_svg]:size-3.5">
+              {MAKE_ICON[make]}
+              {current.label}
+              <ChevronDown size={12} className="text-faint" />
+            </Chip>
+          ) : null}
+          {ai && make !== "auto" ? (
+            <Chip ref={modelBtn} on={!!model} aria-haspopup="listbox" aria-expanded={open === "model"} aria-label={`Model: ${model ? (modelOf(model)?.name ?? "Capy picks") : "Capy picks"}`} onClick={() => setOpen(open === "model" ? null : "model")} className="font-medium">
+              <span className="truncate">{model ? (modelOf(model)?.name ?? "Capy picks") : "Capy picks"}</span>
+              <ChevronDown size={12} className="text-faint" />
+            </Chip>
+          ) : null}
+          {error ? (
+            <p role="alert" className="min-w-0 pl-1 text-[12px] text-danger">
+              {error}
+            </p>
+          ) : null}
+        </div>
+        <IconButton type="submit" variant="primary" tip="top" align="end" label="Send" disabled={!text.trim() || busy}>
           {busy ? <Loader /> : <ArrowUp size={16} />}
-        </button>
+        </IconButton>
       </div>
       {open === "make" ? (
         <Floating anchor={makeBtn} placement="top-start" gap={8} onClose={() => setOpen(null)} role="listbox" className="w-[340px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-1.5 shadow-menu">
@@ -447,7 +434,7 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
 }
 
 function Bubble({ m, first, last, onRetry }: { m: Shown; first: boolean; last: boolean; onRetry?: () => void }) {
-  if (m.role === "user") return <p className="ml-auto max-w-[78%] rounded-[18px] bg-paper-deep px-3.5 py-2 text-[14px] leading-normal whitespace-pre-wrap text-ink">{m.text}</p>;
+  if (m.role === "user") return <p className="ml-auto max-w-[78%] rounded-2xl bg-paper-deep px-3.5 py-2 text-[14px] leading-normal whitespace-pre-wrap text-ink">{m.text}</p>;
   if (m.role === "files")
     return (
       <div className="-mt-3 ml-auto flex max-w-[78%] flex-wrap justify-end gap-1.5">
