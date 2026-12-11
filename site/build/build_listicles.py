@@ -488,14 +488,15 @@ for p in POSTS:
     html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + QUIZ_JS + '\n</body>', 1)
     os.makedirs(P + sec(p), exist_ok=True)
     open(P + sec(p) + '/' + p['slug'] + '.html', 'w').write(html)
-    cards[sec(p)].append(f'<li><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy"><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></a></li>')
+    # Newest first: scheduled posts by publish time, then the launch posts (no 'publish') in plan order.
+    cards[sec(p)].append(((publish_at(p) or datetime.min.replace(tzinfo=timezone.utc)), -p.get('order', 99), f'<li><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy"><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></a></li>'))
 
 # ---------- the blog and articles indexes ----------
 for k, cs in cards.items():
     if not cs:
         continue
     bp = open(P + k + '.html').read()
-    grid = f'<div class="wrap"><ul class="lx-cards">{"".join(cs)}</ul></div>'
+    grid = f'<div class="wrap"><ul class="lx-cards">{"".join(c for _, _, c in sorted(cs, key=lambda x: (x[0], x[1]), reverse=True))}</ul></div>'
     bp = re.sub(r'<div class="wrap"><div class="soon">.*?</div></div>|<div class="wrap"><ul class="lx-cards">.*?</ul></div>', lambda m: grid, bp, count=1, flags=re.S)
     assert 'lx-cards' in bp
     open(P + k + '.html', 'w').write(bp)
