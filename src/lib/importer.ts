@@ -1,13 +1,12 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
 import { listChannels } from "./channels";
-import { ALLOWED, MAX_BYTES, makeThumb } from "./media";
 import { savePost, type Actor, type PostStatus } from "./posts";
-import { MAX_CSV, parseBulk, queueTimes, dailyTimes, settingsFor } from "./bulk";
+import { MAX_CSV, parseBulk, queueTimes, dailyTimes, settingsFor, type BulkChoices } from "./bulk";
 import { splitThread } from "./thread";
 import { createCampaign, listCampaigns } from "./campaigns";
 import { assertCanScheduleMany } from "./billing";
-import { safeGet, sniffMedia } from "./safefetch";
+import { linkToMedia } from "./api/upload";
 import type { Slot } from "./queue";
 
 // Bulk upload: rows of a CSV file and stacks of uploaded files become posts, each saved by savePost with the person's
@@ -15,23 +14,10 @@ import type { Slot } from "./queue";
 
 export type BulkResult = { key: string; status?: PostStatus; error?: string };
 
-/** Download a picture or video from a link into the media library. Same types and size as uploads. */
-export async function importMediaUrl(workspaceId: string, userId: string, url: string): Promise<string> {
-  const got = await safeGet(url, { maxBytes: MAX_BYTES, timeoutMs: 120000, accept: "image/*,video/*" });
-  const mime = sniffMedia(got.body);
-  if (!mime || !ALLOWED.test(mime)) throw new Error("The media URL isn't a JPG, PNG, GIF, WebP, MP4, MOV or PDF");
-  const base = decodeURIComponent(new URL(got.url).pathname.split("/").pop() || "file").replace(/[^\w.-]+/g, "-").slice(-80) || "file";
-  const path = `${workspaceId}/${crypto.randomUUID()}-${base}`;
-  const db = adminClient();
-  const up = await db.storage.from("media").upload(path, got.body, { contentType: mime });
-  if (up.error) throw new Error(up.error.message);
-  const { data, error } = await db.from("media").insert({ workspace_id: workspaceId, path, name: base.slice(0, 200), mime, size: got.body.length, created_by: userId }).select("id").single();
-  if (error) {
-    await db.storage.from("media").remove([path]);
-    throw new Error(error.message);
-  }
-  await makeThumb(workspaceId, data.id as string, path, mime, got.body.length, got.body);
-  return data.id as string;
+/** Download a picture or video from a link in a file into the media library, through fetchSafe (public internet only). */
+async function importMediaUrl(workspaceId: string, userId: string, url: string, alt: string | null): Promise<string> {
+  if (!URL.canParse(url)) throw new Error("The media URL must start with http:// or https://");
+  return linkToMedia(workspaceId, userId, new URL(url), { alt });
 }
 
 async function workspaceZone(workspaceId: string) {
@@ -46,14 +32,14 @@ export async function checkRoom(workspaceId: string, n: number) {
 
 /**
  * Save some rows of a CSV file, by line (the browser sends a few at a time so it can show progress, and never sends a
- * saved row again). The file is read again here with the same rules as the preview. Rows needing a setting only the
- * composer has stay drafts.
+ * saved row again). The file is read again here with the same rules and the same picks (date order, channels for
+ * unknown labels) as the preview. Rows needing a setting only the composer has stay drafts.
  */
-export async function saveCsvRows(workspaceId: string, userId: string, actor: Actor, scope: string[] | null, csv: string, lines: number[], mode: "draft" | "schedule"): Promise<BulkResult[]> {
+export async function saveCsvRows(workspaceId: string, userId: string, actor: Actor, scope: string[] | null, csv: string, lines: number[], mode: "draft" | "schedule", choices: BulkChoices = {}): Promise<BulkResult[]> {
   if (lines.length > 25) throw new Error("Up to 25 rows per request");
   if (csv.length > MAX_CSV) throw new Error("CSV files are up to 900 KB");
   const [channels, { timeZone }] = await Promise.all([listChannels(workspaceId, scope), workspaceZone(workspaceId)]);
-  const { rows, error } = parseBulk(csv, channels, timeZone);
+  const { rows, error } = parseBulk(csv, channels, timeZone, new Date(), choices);
   if (error) throw new Error(error);
   const fetched = new Map<string, string>();
   const out: BulkResult[] = [];
@@ -84,7 +70,7 @@ export async function saveCsvRows(workspaceId: string, userId: string, actor: Ac
     try {
       let mediaIds: string[] = [];
       if (row.mediaUrl) {
-        const id = fetched.get(row.mediaUrl) ?? (await importMediaUrl(workspaceId, userId, row.mediaUrl));
+        const id = fetched.get(row.mediaUrl) ?? (await importMediaUrl(workspaceId, userId, row.mediaUrl, row.mediaAlt));
         fetched.set(row.mediaUrl, id);
         mediaIds = [id];
       }
@@ -99,7 +85,8 @@ export async function saveCsvRows(workspaceId: string, userId: string, actor: Ac
           mediaIds,
           targets: row.channelIds.map((id) => ({ channelId: id, text: null, settings: settingsFor(byId.get(id)!.network, row) })),
           publishAt: row.at,
-          mode: mode === "schedule" && !row.holds.length ? "schedule" : "draft",
+          // A row with no time (Buffer's blank Posting Time) takes the next free queue slot, as it would in Buffer.
+          mode: mode === "schedule" && !row.holds.length ? (row.queue ? "queue" : "schedule") : "draft",
         },
         actor,
       );
