@@ -153,20 +153,28 @@ export async function saveAlt(id: string, alt: string): Promise<{ error?: string
  * null when it failed. */
 export async function composerData() {
   const ctx = await getCtx();
-  const [{ suggestedTimes, popularTimes }, { listCampaigns }, { aiReady }, { brandKits }] = await Promise.all([import("@/lib/analytics"), import("@/lib/campaigns"), import("@/lib/generations"), import("@/lib/brands")]);
+  const [{ suggestedTimes, popularTimes }, { listCampaigns }, { aiReady }, { brandKits }, { listSignatures }] = await Promise.all([
+    import("@/lib/analytics"),
+    import("@/lib/campaigns"),
+    import("@/lib/generations"),
+    import("@/lib/brands"),
+    import("@/lib/signatures"),
+  ]);
   // Everything at once. Popular hours across Capybaroar (for a workspace without enough results of its own) are cached
   // per time zone for a day, so starting them alongside costs nothing when they turn out not to be needed.
-  const [best, media, campaigns, popularAll, kitsAll] = await Promise.allSettled([
+  const [best, media, campaigns, popularAll, kitsAll, signatures] = await Promise.allSettled([
     suggestedTimes(ctx.workspaceId, ctx.timezone),
     listMedia(ctx.workspaceId, { brandIds: ctx.brandIds, userId: ctx.userId }),
     listCampaigns(ctx.workspaceId, ctx.brandIds),
     popularTimes(ctx.timezone),
     brandKits(ctx.workspaceId),
+    // Empty until migration 053 is in.
+    listSignatures(ctx.workspaceId, ctx.brandIds),
   ]);
   const own = best.status === "fulfilled" ? best.value : [];
   const popular = own.length || popularAll.status !== "fulfilled" ? {} : popularAll.value;
   const kits = kitsAll.status === "fulfilled" ? Object.fromEntries(Object.entries(kitsAll.value).filter(([id]) => !ctx.brandIds || ctx.brandIds.includes(id))) : {};
-  return { best: best.status === "fulfilled" ? best.value : null, popular, kits, media: media.status === "fulfilled" ? media.value : null, campaigns: campaigns.status === "fulfilled" ? campaigns.value : [], ai: aiReady() };
+  return { best: best.status === "fulfilled" ? best.value : null, popular, kits, media: media.status === "fulfilled" ? media.value : null, campaigns: campaigns.status === "fulfilled" ? campaigns.value : [], signatures: signatures.status === "fulfilled" ? signatures.value : [], ai: aiReady() };
 }
 
 /** The workspace's 3 best slots, from its own results (empty until there's enough data). */

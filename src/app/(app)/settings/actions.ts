@@ -123,6 +123,19 @@ export async function saveBrandKitFor(id: string, kit: { voice: string; avoid: s
   const { saveBrandKit } = await import("@/lib/brands");
   return manage((ctx) => saveBrandKit(ctx.workspaceId, id, kit));
 }
+// Signatures (053): whoever edits the brand kit (owners and admins) edits them.
+export async function saveSignatureFor(input: { id?: string; brandId: string | null; name: string; text: string; isDefault: boolean }) {
+  const { saveSignature } = await import("@/lib/signatures");
+  return manage((ctx) => saveSignature(ctx.workspaceId, ctx.userId, input));
+}
+export async function saveDefaultSignature(id: string, on: boolean) {
+  const { setDefaultSignature } = await import("@/lib/signatures");
+  return manage((ctx) => setDefaultSignature(ctx.workspaceId, id, on));
+}
+export async function removeSignatureFrom(id: string) {
+  const { deleteSignature } = await import("@/lib/signatures");
+  return manage((ctx) => deleteSignature(ctx.workspaceId, id));
+}
 /** The brand's look for CapyInfographic (041): its website and the style read from it. */
 export async function loadBrandStyle(id: string) {
   const ctx = await managerCtx();
