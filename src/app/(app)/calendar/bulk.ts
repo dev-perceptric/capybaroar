@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { getBrandCtx, homeBrand } from "@/lib/brands";
 import type { BulkResult } from "@/lib/importer";
+import type { BulkChoices } from "@/lib/bulk";
 
 // Bulk upload on the calendar: a CSV file or a stack of pictures and videos. Saving goes through savePost.
 
@@ -17,6 +18,24 @@ const writer = async () => {
   if (b.role === "client") throw new Error("Clients can only approve or reject posts");
   return { b, actor: { role: b.role, brandIds: b.brandIds, brandId: homeBrand(b) } };
 };
+
+/**
+ * The sheet's picks, as sent by the browser: only a known date order, and channel ids as strings (parseBulk keeps only
+ * ids among the channels this person can use).
+ */
+function cleanChoices(c: unknown): BulkChoices {
+  const raw = (c && typeof c === "object" ? c : {}) as { dateOrder?: unknown; channelMap?: unknown };
+  const map = raw.channelMap && typeof raw.channelMap === "object" ? Object.entries(raw.channelMap as Record<string, unknown>) : [];
+  return {
+    dateOrder: raw.dateOrder === "dmy" || raw.dateOrder === "mdy" ? raw.dateOrder : undefined,
+    channelMap: Object.fromEntries(
+      map
+        .slice(0, 500)
+        .filter(([k, v]) => k.length <= 500 && Array.isArray(v))
+        .map(([k, v]) => [k, (v as unknown[]).filter((id): id is string => typeof id === "string").slice(0, 100)]),
+    ),
+  };
+}
 
 /** The workspace time zone, which CSV dates are read in. */
 export async function bulkZone(): Promise<string> {
@@ -36,11 +55,11 @@ export async function bulkCheck(n: number): Promise<{ error?: string }> {
   }
 }
 
-export async function bulkCsv(csv: string, lines: number[], mode: "draft" | "schedule"): Promise<{ error?: string; results?: BulkResult[] }> {
+export async function bulkCsv(csv: string, lines: number[], mode: "draft" | "schedule", choices: BulkChoices = {}): Promise<{ error?: string; results?: BulkResult[] }> {
   const { saveCsvRows } = await import("@/lib/importer");
   try {
     const { b, actor } = await writer();
-    const results = await saveCsvRows(b.workspaceId, b.userId, actor, b.scope, csv, lines, mode === "schedule" ? "schedule" : "draft");
+    const results = await saveCsvRows(b.workspaceId, b.userId, actor, b.scope, csv, lines, mode === "schedule" ? "schedule" : "draft", cleanChoices(choices));
     revalidatePath("/media");
     return { results };
   } catch (e) {

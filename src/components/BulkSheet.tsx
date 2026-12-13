@@ -10,7 +10,8 @@ import { MultiSelect } from "./Select";
 import { askConfirm, tell } from "./Dialogs";
 import { dialogIn, fadeIn } from "@/lib/motion";
 import { fmtDateTime } from "@/lib/format";
-import { MAX_CSV, parseBulk, TEMPLATE, type BulkRow } from "@/lib/bulk";
+import { MAX_CSV, parseBulk, TEMPLATE, type BulkChoices, type BulkRow } from "@/lib/bulk";
+import { norm, SOURCE_NAME, type YearLast } from "@/lib/importFormats";
 import type { Channel } from "@/lib/channels";
 import type { PostStatus } from "@/lib/posts";
 import { bulkCaption, bulkCheck, bulkCsv, bulkMedia, bulkTimes, bulkZone } from "@/app/(app)/calendar/bulk";
@@ -126,17 +127,23 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
   const [results, setResults] = useState<Record<number, Result>>({});
   const [progress, setProgress] = useState("");
   const [fileError, setFileError] = useState("");
+  // How year-last dates are written, when the file can't tell, and channels for labels that match none.
+  const [dateOrder, setDateOrder] = useState<YearLast | "">("");
+  const [channelMap, setChannelMap] = useState<Record<string, string[]>>({});
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     bulkZone().then(setZone, () => setZone("UTC"));
   }, []);
-  const parsed = useMemo(() => (file && zone ? parseBulk(file.text, channels, zone) : null), [file, zone, channels]);
+  const choices = useMemo<BulkChoices>(() => ({ dateOrder: dateOrder || undefined, channelMap }), [dateOrder, channelMap]);
+  const parsed = useMemo(() => (file && zone ? parseBulk(file.text, channels, zone, undefined, choices) : null), [file, zone, channels, choices]);
   const byId = useMemo(() => new Map(channels.map((c) => [c.id, c])), [channels]);
   const open = async (f: File | undefined) => {
     if (!f) return;
     setFileError("");
     if (f.size > MAX_CSV) return setFileError("CSV files are up to 900 KB");
     setResults({});
+    setDateOrder("");
+    setChannelMap({});
     setFile({ name: f.name, text: await f.text() });
   };
   const template = () => {
@@ -161,7 +168,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
       for (let i = 0; i < todo.length; i += CHUNK) {
         const part = todo.slice(i, i + CHUNK);
         setProgress(`Saving ${Math.min(i + CHUNK, todo.length)} of ${todo.length}`);
-        const r = await bulkCsv(file.text, part.map((x) => x.line), mode);
+        const r = await bulkCsv(file.text, part.map((x) => x.line), mode, choices);
         if (r.error) {
           await tell("Couldn't save the posts", r.error);
           break;
@@ -189,7 +196,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
         <ToolIntro
           drawing="records"
           title={"Import posts\nfrom a CSV file"}
-          lead="One row is one post, with the columns date, time, channels, text, media URL and first comment."
+          lead="One row is one post, with the columns date, time, channels, text, media URL and first comment. Files from Buffer and Hootsuite work as they are."
           action={
             <>
               <Button onClick={() => input.current?.click()}>
@@ -214,16 +221,52 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
       {picker}
       <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-3 border-b border-line px-5 py-2">
         <span className="min-w-0 truncate text-[13px] font-medium">{file.name}</span>
+        {parsed && parsed.source !== "capybaroar" ? <Badge>{SOURCE_NAME[parsed.source]}</Badge> : null}
         <span className="text-[12px] text-muted tabular-nums">{rows.length} rows</span>
+        {parsed?.skipped ? <span className="text-[12px] text-muted tabular-nums">{parsed.skipped} already published, skipped</span> : null}
         {errors ? <Badge tone="red">{errors} with errors</Badge> : null}
         <span className="flex-1" />
         <Button variant="ghost" size="sm" onClick={replace} disabled={busy}>
           <FileUp /> Choose another file
         </Button>
       </div>
+      {parsed && !parsed.error && (parsed.askDateOrder || parsed.unmatched.length) ? (
+        <div className="flex max-h-[40%] shrink-0 flex-col gap-3 overflow-y-auto border-b border-line bg-paper px-5 py-3">
+          {parsed.askDateOrder ? (
+            <Field row label="Dates">
+              <Segmented<YearLast | "">
+                label="Dates"
+                size="sm"
+                value={dateOrder}
+                onChange={(v) => !busy && setDateOrder(v)}
+                options={[
+                  { value: "dmy", label: "Day/month/year" },
+                  { value: "mdy", label: "Month/day/year" },
+                ]}
+              />
+            </Field>
+          ) : null}
+          {parsed.unmatched.map((u) => (
+            <Field row key={norm(u.label)} label={`${u.label || "No channel in the file"} (${u.rows})`}>
+              <MultiSelect<string>
+                ariaLabel={`Channels for ${u.label || "rows with no channel"}`}
+                noun={["channel", "channels"]}
+                placeholder="Pick channels"
+                allowAll={false}
+                disabled={busy}
+                values={channelMap[norm(u.label)] ?? []}
+                onChange={(ids) => setChannelMap((m) => ({ ...m, [norm(u.label)]: ids }))}
+                options={channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))}
+              />
+            </Field>
+          ))}
+        </div>
+      ) : null}
       <div className="min-h-0 flex-1 overflow-auto">
         {parsed?.error ? (
           <p className="px-6 py-16 text-center text-[13px] text-danger">{parsed.error}</p>
+        ) : parsed && !rows.length && parsed.skipped ? (
+          <p className="px-6 py-16 text-center text-[13px] text-muted">Every post in this file was already published</p>
         ) : (
           <table className="w-full min-w-[880px] border-collapse text-left">
             <thead>
@@ -257,7 +300,7 @@ function CsvRow({ row, byId, result }: { row: BulkRow; byId: Map<string, Channel
   return (
     <tr className="border-b border-line-light align-top text-[13px]">
       <td className="px-3 py-2 text-faint tabular-nums">{row.line}</td>
-      <td className="px-3 py-2 whitespace-nowrap tabular-nums">{row.at ? fmtDateTime(row.at) : "—"}</td>
+      <td className="px-3 py-2 whitespace-nowrap tabular-nums">{row.at ? fmtDateTime(row.at) : row.queue ? "Queue" : "—"}</td>
       <td className="px-3 py-2">
         <span className="flex flex-wrap gap-1">
           {row.channelIds.map((id) => byId.get(id)).filter((c): c is Channel => !!c).map((c) => (
