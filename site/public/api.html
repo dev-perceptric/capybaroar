@@ -53,12 +53,15 @@
 <tr><th><code>list_posts</code></th><td>Posts in a time range, up to 92 days</td></tr>
 <tr><th><code>get_post</code></th><td>One post, with its status and link on each channel</td></tr>
 <tr><th><code>create_posts</code></th><td>Up to 25 posts at once, as drafts unless asked to schedule</td></tr>
+<tr><th><code>bulk_create_posts</code></th><td>The same as <code>create_posts</code> for up to 50 posts, with a result for each</td></tr>
 <tr><th><code>update_post</code></th><td>Change a post that hasn't gone out</td></tr>
+<tr><th><code>retry_failed_post</code></th><td>Send a post's failed channels again now (all, or <code>channel_ids</code>)</td></tr>
 <tr><th><code>delete_post</code></th><td>Delete a post from Capybaroar. With <code>everywhere: true</code>, delete it on the networks too (all its channels, or <code>channel_ids</code>)</td></tr>
 <tr><th><code>list_media</code></th><td>Files in the media library, to attach by id</td></tr>
 <tr><th><code>upload_media</code></th><td>Add a picture or video from a public link</td></tr>
 <tr><th><code>next_queue_slot</code></th><td>The next free time in the posting queue</td></tr>
 <tr><th><code>get_analytics</code></th><td>Reach, engagement, best times to post and top posts</td></tr>
+<tr><th><code>list_notifications</code></th><td>Recent events, newest first: published, failed with the reason, waiting for approval, approved or rejected, channels to reconnect</td></tr>
 <tr><th><code>list_webhooks</code>, <code>create_webhook</code>, <code>set_webhook</code>, <code>test_webhook</code>, <code>delete_webhook</code></th><td>Manage webhooks (owners and admins)</td></tr>
 </tbody></table></div>
 <p>Try asking: <em>"Write a week of LinkedIn posts about our launch, one each weekday at 9 AM, as drafts."</em></p>
@@ -72,14 +75,17 @@
 <tr><th><code>GET /channels?brand_id=</code></th><td>Channels, with limits and settings</td></tr>
 <tr><th><code>GET /posts?from=&amp;to=&amp;brand_id=</code></th><td>Posts in a range (the next 30 days without from and to)</td></tr>
 <tr><th><code>POST /posts</code></th><td>Make a post</td></tr>
+<tr><th><code>POST /posts/bulk</code></th><td>Make up to 50 posts: <code>{"posts": [...]}</code>, one result each</td></tr>
 <tr><th><code>GET /posts/{id}</code></th><td>One post</td></tr>
 <tr><th><code>PATCH /posts/{id}</code></th><td>Change the fields you send</td></tr>
+<tr><th><code>POST /posts/{id}/retry</code></th><td>Send the failed channels again now: all, or <code>{"channel_ids": [...]}</code></td></tr>
 <tr><th><code>DELETE /posts/{id}</code></th><td>Delete a post from Capybaroar</td></tr>
 <tr><th><code>DELETE /posts/{id}?everywhere=true&amp;channels=</code></th><td>Delete a post on the networks it went out on (all, or the channel ids in <code>channels</code>, comma-separated)</td></tr>
 <tr><th><code>GET /media</code></th><td>Media library</td></tr>
 <tr><th><code>POST /media</code></th><td>Add a file from a link</td></tr>
 <tr><th><code>GET /queue</code></th><td>Next free queue time</td></tr>
 <tr><th><code>GET /analytics?days=30&amp;channel_id=</code></th><td>Results for 7, 30 or 90 days</td></tr>
+<tr><th><code>GET /notifications?limit=&amp;cursor=&amp;types=&amp;brand_id=</code></th><td>Recent events, newest first, up to 100 a page. Send <code>next_cursor</code> as <code>cursor</code> for the next page</td></tr>
 <tr><th><code>GET /webhooks</code></th><td>Webhooks</td></tr>
 <tr><th><code>POST /webhooks</code></th><td>Add a webhook</td></tr>
 <tr><th><code>PATCH /webhooks/{id}</code></th><td>Turn it on or off: <code>{"enabled": false}</code></td></tr>

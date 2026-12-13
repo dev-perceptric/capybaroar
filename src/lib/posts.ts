@@ -13,6 +13,7 @@ import { sendReviewMail } from "./alerts";
 import { sendsToReview } from "./publisher";
 import { assertCampaign } from "./campaigns";
 import { emit } from "./webhooks";
+import { retryChannels } from "./retryRules";
 import type { Role } from "./session";
 
 /** "deleted": deleted on every channel it went out on (Delete everywhere). Kept for Analytics, off the calendar. */
@@ -70,6 +71,9 @@ export type SaveInput = {
   thread?: ThreadPart[];
   /** The campaign it belongs to. Leaving it out keeps the post's campaign; null takes it out. */
   campaignId?: string | null;
+  /** Send only these failed channels of a saved post again (retryPost). The post's other channels stay as they are,
+   *  and a post that partly went out can be retried. */
+  retry?: boolean;
 };
 
 const EDITABLE: PostStatus[] = ["draft", "review", "scheduled", "failed"];
@@ -147,8 +151,8 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
     const { data } = await db.from("posts").select("status, brand_id, campaign_id").eq("id", input.id).eq("workspace_id", workspaceId).maybeSingle();
     if (!data || (actor && !mayUseBrand(actor, data.brand_id as string | null))) throw new Error("Post not found");
     cur = data as Cur;
-    if (!EDITABLE.includes(cur.status)) throw new Error("This post already went out");
-  }
+    if (!EDITABLE.includes(cur.status) && !(input.retry && cur.status === "partial")) throw new Error("This post already went out");
+  } else if (input.retry) throw new Error("Post not found");
   const channels = await listChannels(workspaceId);
   // Every channel and file must be this workspace's, drafts too (the API checks the same in ops.ts).
   if (input.targets.some((t) => !channels.some((c) => c.id === t.channelId))) throw new Error("Channel not found");
@@ -177,7 +181,9 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
     await cancelPostJobs(id);
     const { error } = await db.from("posts").update(row).eq("id", id);
     if (error) throw new Error(error.message);
-    await db.from("post_targets").delete().eq("post_id", id).neq("status", "published");
+    // A retry replaces only the failed channels it sends again; saving replaces every channel that didn't go out.
+    if (input.retry) await db.from("post_targets").delete().eq("post_id", id).eq("status", "failed").in("channel_id", input.targets.map((t) => t.channelId));
+    else await db.from("post_targets").delete().eq("post_id", id).neq("status", "published");
   } else {
     const { data, error } = await db.from("posts").insert({ ...row, created_by: userId }).select("id").single();
     if (error) throw new Error(error.message);
@@ -199,6 +205,33 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
     await emit(workspaceId, "post.in_review", { post_id: id, brand_id: brandId, publish_at: row.publish_at, text: row.text });
   }
   return { id: id!, publishAt: at?.toISOString() ?? null, status };
+}
+
+/**
+ * Send a post's failed channels again, right away: all of them, or the picked ones. It's the calendar's own way to
+ * retry (save the post again with mode now), so the plan, settings, brand and approval checks are the same, and an
+ * editor's retry to a brand that needs approval waits in review. Channels that went out are never sent twice.
+ */
+export async function retryPost(workspaceId: string, userId: string, id: string, channelIds: string[] | null, actor?: Actor) {
+  const p = await getPost(workspaceId, id);
+  if (!p || (actor && !mayUseBrand(actor, p.brand_id))) throw new Error("Post not found");
+  const send = new Set(retryChannels(p, channelIds));
+  return savePost(
+    workspaceId,
+    userId,
+    {
+      id: p.id,
+      text: p.text,
+      mediaIds: p.media_ids ?? [],
+      thread: threadOf(p.thread),
+      campaignId: p.campaign_id,
+      targets: p.post_targets.filter((t) => send.has(t.channel_id)).map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} })),
+      publishAt: null,
+      mode: "now",
+      retry: true,
+    },
+    actor,
+  );
 }
 
 export type TargetResult = {

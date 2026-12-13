@@ -30,8 +30,9 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   // Native modules that draw slides: loaded by Node as they are, not bundled.
   serverExternalPackages: ["@resvg/resvg-js", "sharp", "playwright-core", "@remotion/renderer", "remotion"],
-  // Remotion starts its own encoder binary, which file tracing can't see.
-  outputFileTracingIncludes: { "/**": ["./node_modules/@remotion/compositor-linux-x64-gnu/**"] },
+  // Remotion starts its own encoder binary, which file tracing can't see. The Claude plugin's skills are served at
+  // /.well-known/agent-skills (src/lib/agentSkills.ts reads them from disk).
+  outputFileTracingIncludes: { "/**": ["./node_modules/@remotion/compositor-linux-x64-gnu/**", "./claude-plugin/skills/**/*"] },
   // Which build this is. Open tabs compare it with /api/version and reload after an update.
   // Tabs you just visited open from the browser's cache; saving anything refreshes them.
   experimental: { staleTimes: { dynamic: 30, static: 300 } },

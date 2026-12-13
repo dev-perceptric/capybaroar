@@ -58,6 +58,10 @@ export class Capybaroar {
   async post(id) { return (await this.request("GET", `/posts/${encodeURIComponent(id)}`)).post; }
   /** Creates a post: channel_ids, text, mode (draft, schedule, now, queue), publish_at ("best" works too), thread, campaign_id... */
   async createPost(fields) { return (await this.request("POST", "/posts", { body: fields })).post; }
+  /** Creates up to 50 posts, each like createPost. One result per post, in order: { ok, post } or { ok: false, error }. */
+  async bulkCreatePosts(posts) { return (await this.request("POST", "/posts/bulk", { body: { posts } })).results; }
+  /** Sends a post's failed channels again now: every failed one, or only channelIds. */
+  async retryPost(id, { channelIds } = {}) { return (await this.request("POST", `/posts/${encodeURIComponent(id)}/retry`, { body: channelIds ? { channel_ids: channelIds } : {} })).post; }
   async updatePost(id, fields) { return (await this.request("PATCH", `/posts/${encodeURIComponent(id)}`, { body: fields })).post; }
   /** Deletes here, or with everywhere: true on the networks too. */
   async deletePost(id, { everywhere = false, channelIds } = {}) { return this.request("DELETE", `/posts/${encodeURIComponent(id)}`, { query: { everywhere, channel_ids: channelIds } }); }
@@ -68,6 +72,8 @@ export class Capybaroar {
   async analytics({ days = 30, channelId } = {}) { return (await this.request("GET", "/analytics", { query: { days, channel_id: channelId } })).analytics; }
   async credits() { return this.request("GET", "/credits"); }
   async webhooks() { return (await this.request("GET", "/webhooks")).webhooks; }
+  /** Recent events, newest first: { notifications, next_cursor }. Send next_cursor back as cursor for the next page. */
+  async notifications({ limit, cursor, types, brandId } = {}) { return this.request("GET", "/notifications", { query: { limit, cursor, types, brand_id: brandId } }); }
 }
 
 export default Capybaroar;

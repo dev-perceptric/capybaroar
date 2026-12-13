@@ -30,6 +30,25 @@ export type Post = {
 };
 export type Channel = { id: string; network: string; network_name: string; name: string; username: string | null; status: string; brand_id: string | null; character_limit: number; needs_media: boolean; thread: boolean; settings: unknown[] };
 
+export type NotificationType = "post.published" | "post.failed" | "post.in_review" | "post.approved" | "post.rejected" | "channel.reconnect";
+export type Notification = {
+  id: string;
+  type: NotificationType;
+  at: string;
+  brand_id: string | null;
+  post_id: string | null;
+  channel_id: string | null;
+  channel_name: string | null;
+  network: string | null;
+  text: string | null;
+  url: string | null;
+  /** Why a post failed, or what a rejection asked to change. */
+  reason: string | null;
+  /** Who approved or rejected it. */
+  by: string | null;
+};
+export type BulkResult = { ok: true; post: Post } | { ok: false; error: string };
+
 export class Capybaroar {
   constructor(opts?: { apiKey?: string; accessToken?: string; baseUrl?: string; fetch?: typeof fetch; retries?: number });
   request<T = unknown>(method: string, path: string, opts?: { query?: Record<string, unknown>; body?: unknown }): Promise<T>;
@@ -40,6 +59,8 @@ export class Capybaroar {
   posts(opts?: { from?: string; to?: string; brandId?: string }): Promise<Post[]>;
   post(id: string): Promise<Post>;
   createPost(fields: PostFields & { channel_ids: string[] }): Promise<Post>;
+  bulkCreatePosts(posts: (PostFields & { channel_ids: string[] })[]): Promise<BulkResult[]>;
+  retryPost(id: string, opts?: { channelIds?: string[] }): Promise<Post>;
   updatePost(id: string, fields: PostFields): Promise<Post>;
   deletePost(id: string, opts?: { everywhere?: boolean; channelIds?: string[] }): Promise<unknown>;
   nextQueueSlot(): Promise<string>;
@@ -48,5 +69,6 @@ export class Capybaroar {
   analytics(opts?: { days?: 7 | 30 | 90; channelId?: string }): Promise<unknown>;
   credits(): Promise<unknown>;
   webhooks(): Promise<unknown[]>;
+  notifications(opts?: { limit?: number; cursor?: string; types?: NotificationType[]; brandId?: string }): Promise<{ notifications: Notification[]; next_cursor: string | null }>;
 }
 export default Capybaroar;

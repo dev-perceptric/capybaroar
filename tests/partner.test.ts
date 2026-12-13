@@ -576,6 +576,14 @@ function leakyOps(writes: { op: string; ids: string[] }[]): Ops {
     },
     deleteWebhook: async () => void log("deleteWebhook"),
     testWebhook: async () => void log("testWebhook"),
+    retry: async (id, channelIds) => {
+      log("retry", id, ...(channelIds ?? []));
+      return post(id, brandOf.get(id) ?? BRAND_B, [id === pA ? chA : chB]);
+    },
+    notifications: async () => ({
+      notifications: [pA, pB].map((id, i) => ({ id: `failed:${id}`, type: "post.failed" as const, at: "2030-01-01T00:00:00.000Z", brand_id: i ? BRAND_B : BRAND_A, post_id: id, channel_id: i ? chB : chA, channel_name: null, network: "x", text: "hi", url: null, reason: "No", by: null })),
+      next_cursor: null,
+    }),
   };
 }
 
@@ -599,6 +607,9 @@ const ATTACKS: Record<string, Record<string, unknown>[]> = {
     { posts: [{ channel_ids: [chA], text: "hi", publish_at: AT, settings: { [chA]: { cover: mB } } }] },
     { posts: [{ channel_ids: [chA], text: "hi", publish_at: AT, campaign_id: cB }] },
   ],
+  bulk_create_posts: [{ posts: [{ channel_ids: [chB], text: "hi", publish_at: AT }, { channel_ids: [chA], text: "hi", publish_at: AT, media_ids: [mB] }] }],
+  retry_failed_post: [{ id: pB }, { id: pB, channel_ids: [chB] }],
+  list_notifications: [{}, { brand_id: BRAND_B }, { types: ["post.failed"] }],
   update_post: [{ id: pB, text: "x" }, { id: pA, channel_ids: [chB] }, { id: pA, media_ids: [mB] }, { id: pA, campaign_id: cB }],
   delete_post: [{ id: pB }, { id: pB, everywhere: true }],
   list_media: [{}],
@@ -629,9 +640,10 @@ test("a brand key can't see or touch another brand, its channels, posts, files o
       }
       const text = JSON.stringify(out);
       const failed = typeof out === "object" && out !== null && "error" in out;
-      if (!failed && tool !== "create_posts") for (const b of B_IDS) assert.ok(!text.includes(b), `${tool} ${JSON.stringify(args)} showed ${b}: ${text}`);
+      const batch = tool === "create_posts" || tool === "bulk_create_posts";
+      if (!failed && !batch) for (const b of B_IDS) assert.ok(!text.includes(b), `${tool} ${JSON.stringify(args)} showed ${b}: ${text}`);
       // A refused create still answers per post, never with another brand's post.
-      if (tool === "create_posts") for (const r of (out as { results?: { ok: boolean }[] }).results ?? []) assert.equal(r.ok, false, `${tool} ${JSON.stringify(args)}`);
+      if (batch) for (const r of (out as { results?: { ok: boolean }[] }).results ?? []) assert.equal(r.ok, false, `${tool} ${JSON.stringify(args)}`);
     }
   }
   for (const w of writes) for (const b of B_IDS) assert.ok(!w.ids.includes(b), `${w.op} reached ${b}`);
@@ -656,12 +668,14 @@ test("a brand key still works on its own brand", async () => {
   await ops.update(pA, { text: "new", settings: { [chA]: { cover: mA } } });
   await ops.remove(pA);
   await ops.unpublish(pA, null);
+  assert.equal((await ops.retry(pA, [chA])).id, pA);
+  assert.deepEqual((await ops.notifications({ limit: 50, cursor: null, types: null, brandId: null })).notifications.map((n) => n.post_id), [pA]);
   assert.equal((await ops.generation(genA)).id, genA);
   assert.equal((await ops.generate({ kind: "image", model: "m", prompt: "p", aspect: "1:1", seconds: 5, sourceMediaId: mA, credits: 1, why: "" })).id, genA);
   const a = await ops.analytics(30, null);
   assert.deepEqual(a.top_posts.map((p) => p.channel_id), [chA]);
   assert.equal((await ops.analytics(7, chA)).days, 7);
-  assert.deepEqual(writes.map((w) => w.op), ["create", "update", "remove", "unpublish", "generate"]);
+  assert.deepEqual(writes.map((w) => w.op), ["create", "update", "remove", "unpublish", "retry", "generate"]);
 });
 
 test("the brand guard covers every action", () => {

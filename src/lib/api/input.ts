@@ -40,6 +40,8 @@ export const MAX_TEXT = 70000;
 export const MAX_CHANNELS = 30;
 export const MAX_MEDIA = 20;
 export const MAX_BATCH = 25;
+/** bulk_create_posts: the same posts as create_posts, up to 50 in one call. */
+export const MAX_BULK = 50;
 export const MAX_RANGE_DAYS = 92;
 export const MAX_THREAD = 24;
 
@@ -149,6 +151,39 @@ export function postFields(body: unknown, partial: boolean): PostFields {
     for (const k of Object.keys(out.settings ?? {})) if (!picked.has(k)) throw bad(`settings has a channel that isn't in channel_ids: ${k}`);
   }
   return out;
+}
+
+/** The list of posts to create in one call: at least one, at most `max`. Each post is checked on its own later. */
+export function postList(v: unknown, max: number): unknown[] {
+  if (!Array.isArray(v) || !v.length) throw bad("posts must be a list with at least one post");
+  if (v.length > max) throw bad(`Send up to ${max} posts at a time`);
+  return v;
+}
+
+/** A REST body for many posts at once: { posts: [...] }, up to MAX_BULK. */
+export function bulkBody(body: unknown): unknown[] {
+  if (!isObject(body)) throw bad("Send a JSON object with posts");
+  for (const k of Object.keys(body)) if (k !== "posts") throw bad(`Unknown field "${k}"`);
+  return postList(body.posts, MAX_BULK);
+}
+
+/**
+ * Which failed channels of a post to send again: all of them when channel_ids is left out, or only these (a list, or
+ * the REST query's comma-separated ids).
+ */
+export function retryArgs(channelsV: unknown): { channelIds: string[] | null } {
+  if (channelsV == null || channelsV === "") return { channelIds: null };
+  const list = typeof channelsV === "string" ? channelsV.split(",").map((x) => x.trim()).filter(Boolean) : channelsV;
+  const out = ids(list, "channel_ids", MAX_CHANNELS);
+  if (!out.length) throw bad("Pick at least one channel");
+  return { channelIds: out };
+}
+
+/** A REST body for retrying: nothing, or { channel_ids }. */
+export function retryBody(body: unknown): { channelIds: string[] | null } {
+  if (!isObject(body)) throw bad("Send a JSON object");
+  for (const k of Object.keys(body)) if (k !== "channel_ids") throw bad(`Unknown field "${k}"`);
+  return retryArgs(body.channel_ids);
 }
 
 /** A time range for listing posts: both ends given, in order, at most 92 days apart. */

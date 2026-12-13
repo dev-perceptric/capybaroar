@@ -1,11 +1,12 @@
 // The MCP server: JSON-RPC over plain HTTP POST (MCP's Streamable HTTP, without sessions or streams). Every request is
 // answered on its own, so any server can take it and a restart loses nothing. Pure: it runs the tools through Ops,
 // so tests drive it with fake actions.
-import { ApiError, MAX_BATCH, days, deleteArgs, generationInput, id, mediaLink, optionalId, postFields, range, webhookInput } from "./input";
+import { ApiError, MAX_BATCH, MAX_BULK, days, deleteArgs, generationInput, id, mediaLink, optionalId, postFields, postList, range, retryArgs, webhookInput } from "./input";
+import { MAX_NOTIFICATIONS, NOTIFICATION_TYPES, notificationQuery } from "./notifications";
 import { ALL_ASPECTS, CAPY, KINDS, MAX_SCRIPT, MODELS, SECONDS, modelsFor } from "../genRules";
 import { EVENTS } from "./hookRules";
 import { MAX_RPC_BATCH } from "./limit";
-import type { Ops } from "./types";
+import type { ApiPost, Ops } from "./types";
 
 export const SERVER = { name: "capybaroar", title: "Capybaroar", version: "1.0.0" };
 // Newest first. A client asking for one of these gets it back; any other gets the newest.
@@ -88,6 +89,17 @@ export const TOOLS: Tool[] = [
     annotations: write,
   },
   {
+    name: "bulk_create_posts",
+    title: "Create many posts",
+    description: `The same as create_posts for up to ${MAX_BULK} posts in one call, like a month of posts or a spreadsheet's rows. Each post takes the same fields as in create_posts and is checked on its own: the answer has one result per post, in order, ok with the post or the error, and one bad post doesn't stop the rest.`,
+    inputSchema: {
+      type: "object",
+      properties: { posts: { type: "array", maxItems: MAX_BULK, items: { type: "object", properties: POST_PROPS, required: ["channel_ids", "text"] } } },
+      required: ["posts"],
+    },
+    annotations: write,
+  },
+  {
     name: "update_post",
     title: "Change a post",
     description: "Change a post that hasn't gone out. Send only the fields to change. Without mode, a draft stays a draft and a scheduled post is scheduled again.",
@@ -109,6 +121,33 @@ export const TOOLS: Tool[] = [
       required: ["id"],
     },
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
+  },
+  {
+    name: "retry_failed_post",
+    title: "Retry a failed post",
+    description:
+      "Send a post's failed channels again, right away. Works on a post that failed or partly went out; get_post shows each channel's status and error. Without channel_ids every failed channel goes again; channels that went out are never sent twice. It runs the same checks as saving the post, so fix the cause first (reconnect a channel, change the text with update_post on a failed post). A brand that needs approval keeps an editor's retry in review.",
+    inputSchema: {
+      type: "object",
+      properties: { id: { type: "string" }, channel_ids: { type: "array", items: { type: "string" }, description: "Only these failed channels. Default: every failed channel." } },
+      required: ["id"],
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  },
+  {
+    name: "list_notifications",
+    title: "List notifications",
+    description: `Recent events, newest first: posts published (with the link), posts failed (with the reason), posts waiting for approval, approved or rejected (with the comment), and channels that need reconnecting. Up to ${MAX_NOTIFICATIONS} a page; send next_cursor as cursor for the next page.`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "number", minimum: 1, maximum: MAX_NOTIFICATIONS, description: `How many, 1 to ${MAX_NOTIFICATIONS}. Default 50.` },
+        cursor: { type: "string", description: "next_cursor from the page before" },
+        types: { type: "array", items: { type: "string", enum: [...NOTIFICATION_TYPES] }, description: "Only these kinds of events" },
+        brand_id: { type: "string", description: "Only this brand's events" },
+      },
+    },
+    annotations: read,
   },
   { name: "list_media", title: "List media", description: "The newest files in the media library, with ids to attach to posts.", inputSchema: { type: "object", properties: {} }, annotations: read },
   {
@@ -188,6 +227,20 @@ export function instructions(timezone: string) {
 const err = (code: number, message: string) => ({ code, message });
 const reply = (msgId: unknown, body: { result: unknown } | { error: { code: number; message: string } }) => ({ jsonrpc: "2.0", id: msgId, ...body });
 
+/** create_posts and bulk_create_posts: each post checked and saved on its own, in order, one result per post. */
+export async function createPosts(ops: Ops, list: unknown[]): Promise<{ results: ({ ok: true; post: ApiPost } | { ok: false; error: string })[] }> {
+  const results: ({ ok: true; post: ApiPost } | { ok: false; error: string })[] = [];
+  for (const p of list) {
+    try {
+      const f = postFields(p, false);
+      results.push({ ok: true, post: await ops.create(f as Parameters<Ops["create"]>[0]) });
+    } catch (e) {
+      results.push({ ok: false, error: e instanceof Error ? e.message : String(e) });
+    }
+  }
+  return { results };
+}
+
 /** Runs one tool. Errors in what the caller sent come back as a tool error the model can read and fix. */
 export async function callTool(ops: Ops, name: string, args: Json): Promise<unknown> {
   switch (name) {
@@ -205,21 +258,10 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
     }
     case "get_post":
       return { post: await ops.post(id(args.id)) };
-    case "create_posts": {
-      const list = args.posts;
-      if (!Array.isArray(list) || !list.length) throw new ApiError(400, "invalid_request", "posts must be a list with at least one post");
-      if (list.length > MAX_BATCH) throw new ApiError(400, "invalid_request", `Send up to ${MAX_BATCH} posts at a time`);
-      const results = [];
-      for (const p of list) {
-        try {
-          const f = postFields(p, false);
-          results.push({ ok: true, post: await ops.create(f as Parameters<Ops["create"]>[0]) });
-        } catch (e) {
-          results.push({ ok: false, error: e instanceof Error ? e.message : String(e) });
-        }
-      }
-      return { results };
-    }
+    case "create_posts":
+      return createPosts(ops, postList(args.posts, MAX_BATCH));
+    case "bulk_create_posts":
+      return createPosts(ops, postList(args.posts, MAX_BULK));
     case "update_post": {
       const { id: postId, ...rest } = args;
       return { post: await ops.update(id(postId), postFields(rest, true)) };
@@ -231,6 +273,10 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
       await ops.remove(postId);
       return { deleted: true };
     }
+    case "retry_failed_post":
+      return { post: await ops.retry(id(args.id), retryArgs(args.channel_ids).channelIds) };
+    case "list_notifications":
+      return await ops.notifications({ ...notificationQuery(args), brandId: optionalId(args.brand_id, "brand_id") });
     case "list_media":
       return { media: await ops.media() };
     case "upload_media": {

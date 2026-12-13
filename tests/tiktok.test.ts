@@ -13,7 +13,7 @@ const post = (settings: Record<string, string>): Publishable => ({ text: "Fresh 
 
 async function initBody(p: Publishable, creator: Record<string, unknown> = {}) {
   const real = globalThis.fetch;
-  let body: Record<string, any> | null = null;
+  let body: { post_info: Record<string, unknown> } | null = null;
   globalThis.fetch = (async (u: string | URL | Request, init: RequestInit = {}) => {
     const url = String(u);
     if (url.includes("creator_info")) return Response.json({ data: { privacy_level_options: ["PUBLIC_TO_EVERYONE", "SELF_ONLY"], ...creator }, error: { code: "ok" } });
