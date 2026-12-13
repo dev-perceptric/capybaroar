@@ -2,6 +2,8 @@ node_modules
 .next
 .git
 *.md
+# The Claude plugin's skills are served at /.well-known/agent-skills.
+!claude-plugin/skills/**/SKILL.md
 .env*
 capy/previews
 motion-bundle

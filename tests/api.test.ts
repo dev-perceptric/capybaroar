@@ -5,7 +5,8 @@
 // can't go over its rate limit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ApiError, MAX_BATCH, days, deleteArgs, postFields, range } from "../src/lib/api/input";
+import { ApiError, MAX_BATCH, MAX_BULK, bulkBody, days, deleteArgs, postFields, postList, range, retryArgs, retryBody } from "../src/lib/api/input";
+import { RetryError, retryChannels } from "../src/lib/retryRules";
 import { RateLimit } from "../src/lib/api/limit";
 import { TOOLS, VERSIONS, handleMcp } from "../src/lib/api/mcp";
 import type { ApiPost, Ops } from "../src/lib/api/types";
@@ -122,6 +123,14 @@ function fakeOps(over: Partial<Ops> = {}): Ops & { created: string[]; calls: str
     setWebhook: async (id, enabled) => ({ id, url: "https://x.test/", events: [], enabled, failures: 0, last_status: null, last_error: null, last_delivered_at: null, created_at: AT }),
     deleteWebhook: async () => undefined,
     testWebhook: async () => undefined,
+    retry: async (id, channelIds) => {
+      calls.push(`retry:${id}:${channelIds ? channelIds.join(",") : "all"}`);
+      return post(id);
+    },
+    notifications: async (q) => {
+      calls.push(`notifications:${q.limit}:${q.cursor ? q.cursor.id : "-"}:${q.types ? q.types.join(",") : "all"}:${q.brandId ?? "-"}`);
+      return { notifications: [], next_cursor: null };
+    },
     ...over,
   };
 }
@@ -236,4 +245,78 @@ test("MCP: delete_post keeps removing only the record unless everywhere is true,
   assert.deepEqual(ops.calls, [`remove:${A}`, `unpublish:${A}:all`, `unpublish:${A}:${B}`]);
   const tool = TOOLS.find((t) => t.name === "delete_post")!;
   assert.deepEqual(Object.keys((tool.inputSchema as { properties: object }).properties).sort(), ["channel_ids", "everywhere", "id"]);
+});
+
+test("bulk: a list of 1 to 50 posts, the REST body only has posts", () => {
+  throwsBad(() => postList(undefined, MAX_BULK), /posts must be a list/);
+  throwsBad(() => postList([], MAX_BULK), /at least one post/);
+  throwsBad(() => postList(Array.from({ length: MAX_BULK + 1 }, () => ({})), MAX_BULK), /up to 50 posts/);
+  assert.equal(postList(Array.from({ length: MAX_BULK }, () => ({})), MAX_BULK).length, MAX_BULK);
+  throwsBad(() => bulkBody([{ channel_ids: [A] }]), /JSON object with posts/);
+  throwsBad(() => bulkBody({ posts: [{}], mode: "now" }), /Unknown field "mode"/);
+  assert.equal(bulkBody({ posts: [{}, {}] }).length, 2);
+  assert.equal(MAX_BULK, 50);
+  assert.ok(MAX_BULK > MAX_BATCH);
+});
+
+test("MCP: bulk_create_posts takes 50 posts, answers one result per post in order, and a bad one doesn't stop the rest", async () => {
+  const ops = fakeOps();
+  const posts = Array.from({ length: MAX_BULK }, (_, i) => (i === 3 ? { channel_ids: [A], text: "no time" } : { channel_ids: [A], text: `post ${i}`, publish_at: AT }));
+  const r = await call(ops, "bulk_create_posts", { posts });
+  assert.equal(r.result.isError, false);
+  const { results } = JSON.parse(r.result.content[0].text) as { results: { ok: boolean; error?: string; post?: { id: string } }[] };
+  assert.equal(results.length, MAX_BULK);
+  assert.deepEqual(results[3], { ok: false, error: "publish_at is required when mode is draft" });
+  assert.equal(results.filter((x) => x.ok).length, MAX_BULK - 1);
+  assert.equal(ops.created.length, MAX_BULK - 1);
+  assert.equal(ops.created[3], "p4:post 4");
+  // create_posts keeps its own cap of 25; bulk refuses 51 before saving any.
+  assert.equal((await call(ops, "create_posts", { posts })).result.isError, true);
+  const over = await call(ops, "bulk_create_posts", { posts: [...posts, posts[0]] });
+  assert.equal(over.result.isError, true);
+  assert.equal(ops.created.length, MAX_BULK - 1);
+  const tool = TOOLS.find((t) => t.name === "bulk_create_posts")!;
+  const create = TOOLS.find((t) => t.name === "create_posts")!;
+  const items = (s: object) => (s as { properties: { posts: { items: object; maxItems: number } } }).properties.posts;
+  assert.deepEqual(items(tool.inputSchema).items, items(create.inputSchema).items);
+  assert.equal(items(tool.inputSchema).maxItems, MAX_BULK);
+});
+
+test("retrying: every failed channel, or picked ones that are in the post and failed", () => {
+  const p = { status: "partial", post_targets: [{ channel_id: A, status: "published" }, { channel_id: B, status: "failed" }, { channel_id: "c", status: "failed" }] };
+  assert.deepEqual(retryChannels(p, null), [B, "c"]);
+  assert.deepEqual(retryChannels(p, [B, B]), [B]);
+  assert.deepEqual(retryChannels({ ...p, status: "failed" }, ["c"]), ["c"]);
+  const refused = (fn: () => unknown, code: string, re: RegExp) => assert.throws(fn, (e: unknown) => e instanceof RetryError && e.code === code && re.test(e.message));
+  refused(() => retryChannels(p, [A]), "conflict", /didn't fail/);
+  refused(() => retryChannels(p, ["other"]), "invalid_request", /isn't in this post/);
+  for (const status of ["draft", "review", "scheduled", "publishing", "published", "deleted"]) refused(() => retryChannels({ ...p, status }, null), "conflict", /Only a post that failed/);
+  refused(() => retryChannels({ status: "failed", post_targets: [{ channel_id: A, status: "pending" }] }, null), "conflict", /no failed channels/);
+  assert.deepEqual(retryArgs(undefined), { channelIds: null });
+  assert.deepEqual(retryArgs(`${A},${B}`), { channelIds: [A, B] });
+  throwsBad(() => retryArgs([]), /at least one channel/);
+  throwsBad(() => retryArgs(["abc"]), /channel_ids must be an id/);
+  assert.deepEqual(retryBody({}), { channelIds: null });
+  assert.deepEqual(retryBody({ channel_ids: [B] }), { channelIds: [B] });
+  throwsBad(() => retryBody({ channel_ids: [B], mode: "now" }), /Unknown field "mode"/);
+  throwsBad(() => retryBody("x"), /JSON object/);
+});
+
+test("MCP: retry_failed_post checks the id and channels before it reaches the actions", async () => {
+  const ops = fakeOps();
+  const all = await call(ops, "retry_failed_post", { id: A });
+  assert.equal(all.result.isError, false);
+  assert.equal((JSON.parse(all.result.content[0].text) as { post: ApiPost }).post.id, A);
+  await call(ops, "retry_failed_post", { id: A, channel_ids: [B] });
+  assert.equal((await call(ops, "retry_failed_post", { id: "nope" })).result.isError, true);
+  assert.equal((await call(ops, "retry_failed_post", { id: A, channel_ids: ["x"] })).result.isError, true);
+  assert.deepEqual(ops.calls, [`retry:${A}:all`, `retry:${A}:${B}`]);
+});
+
+test("MCP: list_notifications checks limit, cursor, types and brand before it reaches the actions", async () => {
+  const ops = fakeOps();
+  assert.equal((await call(ops, "list_notifications", {})).result.isError, false);
+  await call(ops, "list_notifications", { limit: 100, types: ["post.failed", "post.failed", "channel.reconnect"], brand_id: A });
+  for (const bad of [{ limit: 0 }, { limit: 101 }, { limit: 2.5 }, { cursor: "nope" }, { types: ["post.deleted"] }, { types: [] }, { brand_id: "x" }]) assert.equal((await call(ops, "list_notifications", bad)).result.isError, true, JSON.stringify(bad));
+  assert.deepEqual(ops.calls, ["notifications:50:-:all:-", `notifications:100:-:post.failed,channel.reconnect:${A}`]);
 });

@@ -28,6 +28,29 @@ test("SDK: sends the key, the query and the body, and returns the field", async 
   assert.equal(two.calls[0].url, "https://example.com/api/v1/posts/p1?everywhere=true&channel_ids=a%2Cb");
 });
 
+test("SDK: retries failed channels, creates many posts and pages through notifications", async () => {
+  const { f, calls } = fakeFetch([
+    () => Response.json({ post: { id: "p1", status: "scheduled" } }),
+    () => Response.json({ post: { id: "p1", status: "scheduled" } }),
+    () => Response.json({ results: [{ ok: true, post: { id: "p2" } }, { ok: false, error: "Pick a channel" }] }),
+    () => Response.json({ notifications: [{ id: "failed:t1", type: "post.failed" }], next_cursor: "c2" }),
+  ]);
+  const capy = new Capybaroar({ apiKey: "k", fetch: f, baseUrl: "https://example.com" });
+  assert.equal((await capy.retryPost("p1")).status, "scheduled");
+  assert.equal(calls[0].url, "https://example.com/api/v1/posts/p1/retry");
+  assert.equal(calls[0].init.method, "POST");
+  assert.deepEqual(JSON.parse(String(calls[0].init.body)), {});
+  await capy.retryPost("p1", { channelIds: ["c1"] });
+  assert.deepEqual(JSON.parse(String(calls[1].init.body)), { channel_ids: ["c1"] });
+  const results = await capy.bulkCreatePosts([{ channel_ids: ["c1"], text: "a", mode: "now" }, { channel_ids: [], text: "b" }]);
+  assert.equal(calls[2].url, "https://example.com/api/v1/posts/bulk");
+  assert.equal(JSON.parse(String(calls[2].init.body)).posts.length, 2);
+  assert.deepEqual(results.map((r) => r.ok), [true, false]);
+  const page = await capy.notifications({ limit: 20, cursor: "c1", types: ["post.failed", "channel.reconnect"] });
+  assert.equal(calls[3].url, "https://example.com/api/v1/notifications?limit=20&cursor=c1&types=post.failed%2Cchannel.reconnect");
+  assert.equal(page.next_cursor, "c2");
+});
+
 test("SDK: retries a busy server, then gives the API's own error", async () => {
   const busy = fakeFetch([() => new Response("", { status: 503 }), () => Response.json({ channels: [{ id: "c" }] })]);
   assert.equal((await new Capybaroar({ apiKey: "k", fetch: busy.f, retries: 2 }).channels()).length, 1);

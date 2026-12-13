@@ -16,6 +16,8 @@ const HELP = `capybaroar <command> [options]
        [--thread <text>]...     A thread's next posts, in order
        [--campaign <id>] [--media <id>]...
   delete <post id> [--everywhere]
+  retry <post id> [--channel <id>]...  Send a post's failed channels again now
+  notifications [--limit n]     Recent events, newest first
   queue                         The next free queue time
   campaigns                     Campaigns with their counts
   analytics [--days 7|30|90]    Results for a period
@@ -38,6 +40,8 @@ const { values: o, positionals: args } = parseArgs({
     campaign: { type: "string" },
     everywhere: { type: "boolean" },
     days: { type: "string" },
+    channel: { type: "string", multiple: true },
+    limit: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -77,6 +81,11 @@ async function main() {
     if (!rest[0]) throw new Error("Usage: capybaroar delete <post id> [--everywhere]");
     return out(await capy.deletePost(rest[0], { everywhere: !!o.everywhere }), () => "Deleted");
   }
+  if (cmd === "retry") {
+    if (!rest[0]) throw new Error("Usage: capybaroar retry <post id> [--channel <id>]...");
+    return out(await capy.retryPost(rest[0], { channelIds: o.channel?.length ? o.channel : undefined }), (p) => `Sending ${p.id} again: ${p.status}`);
+  }
+  if (cmd === "notifications") return out(await capy.notifications({ limit: o.limit ? Number(o.limit) : undefined }), (r) => r.notifications.map((n) => `${n.at.slice(0, 16).replace("T", " ")}  ${n.type.padEnd(17)} ${n.channel_name ?? ""}${n.reason ? `  ${n.reason}` : ""}${n.text ? `  ${n.text.slice(0, 50)}` : ""}`).join("\n") || "Nothing yet");
   if (cmd === "queue") return out({ publish_at: await capy.nextQueueSlot() }, (x) => x.publish_at);
   if (cmd === "campaigns") return out(await capy.campaigns(), (cs) => cs.map((c) => `${c.id}  ${c.name}  ${c.scheduled} scheduled, ${c.published} published, ${c.engagements} engagements`).join("\n") || "No campaigns yet");
   if (cmd === "analytics") return out(await capy.analytics({ days: Number(o.days ?? 30) }), (a) => JSON.stringify(a, null, 2));

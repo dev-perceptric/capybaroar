@@ -89,6 +89,15 @@ export function brandOnly(ops: Ops, brandId: string, deps: GuardDeps): Ops {
       await ownPost(id);
       return ops.unpublish(id, channelIds);
     },
+    async retry(id, channelIds) {
+      await ownPost(id);
+      return ownResult(await ops.retry(id, channelIds));
+    },
+    async notifications(q) {
+      sameBrand(q.brandId);
+      const page = await ops.notifications({ ...q, brandId });
+      return { ...page, notifications: page.notifications.filter((n) => n.brand_id === brandId) };
+    },
     async media() {
       return (await ops.media()).filter((m) => m.brand_id === brandId);
     },

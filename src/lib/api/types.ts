@@ -2,6 +2,7 @@
 // tools are two doors to the same actions, so they can't drift apart.
 import type { Mode, PostFields } from "./input";
 import type { GenRequest } from "../genRules";
+import type { Cursor, NotificationPage, NotificationType } from "./notifications";
 
 export type ApiBrand = { id: string; name: string; needs_approval: boolean; website?: string | null; has_style?: boolean };
 
@@ -85,6 +86,10 @@ export interface Ops {
   remove(id: string): Promise<void>;
   /** Delete a published post on its channels (null: every channel it went out on). The record stays. */
   unpublish(id: string, channelIds: string[] | null): Promise<ApiUnpublish>;
+  /** Send a post's failed channels again now (null: every failed channel), through savePost like the calendar. */
+  retry(id: string, channelIds: string[] | null): Promise<ApiPost>;
+  /** Recent events of the brands the key may use, newest first, a page at a time. */
+  notifications(q: { limit: number; cursor: Cursor | null; types: NotificationType[] | null; brandId: string | null }): Promise<NotificationPage>;
   media(): Promise<ApiMedia[]>;
   nextSlot(): Promise<string>;
   analytics(days: 7 | 30 | 90, channelId: string | null): Promise<ApiAnalytics>;

@@ -5,7 +5,9 @@ import { networkOf } from "../networks";
 import { threadOf } from "../thread";
 import { campaignCounts, listCampaigns } from "../campaigns";
 import { nextBestTime } from "../queue";
-import { assertPostAccess, deletePost, getPost, postsBetween, queueTime, savePost, type PostRow, type SaveInput } from "../posts";
+import { assertPostAccess, deletePost, getPost, postsBetween, queueTime, retryPost, savePost, type PostRow, type SaveInput } from "../posts";
+import { RetryError } from "../retryRules";
+import { listNotifications } from "../notifications";
 import { listMedia, mediaThumbs, type MediaScope } from "../media";
 import { mediaFilter } from "../uploadRules";
 import { brandOnly } from "./brandGuard";
@@ -291,6 +293,19 @@ function opsFor(ctx: ApiCtx): Ops {
         if (e instanceof UnpublishError) throw new ApiError(e.code === "not_found" ? 404 : e.code === "forbidden" ? 403 : 409, e.code, e.message);
         throw e;
       }
+    },
+    async retry(id, channelIds) {
+      await load(id);
+      try {
+        await retryPost(ctx.workspaceId, ctx.userId, id, channelIds, actor);
+      } catch (e) {
+        if (e instanceof RetryError) throw new ApiError(e.code === "conflict" ? 409 : 400, e.code, e.message);
+        throw e;
+      }
+      return toPost(await load(id));
+    },
+    async notifications(q) {
+      return listNotifications(ctx.workspaceId, scopeFor(q.brandId), q);
     },
     async media() {
       return (await listMedia(ctx.workspaceId, mediaScope)).map((m) => ({ id: m.id, name: m.name, mime: m.mime, size: m.size, alt: m.alt, created_at: m.created_at, preview_url: m.thumb, brand_id: m.brand_id ?? null }));
