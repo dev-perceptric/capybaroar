@@ -3,7 +3,7 @@ import { getBrandCtx, mayUseBrand } from "@/lib/brands";
 import { adminClient } from "@/lib/supabase/server";
 import { readSecret, writeSecret } from "@/lib/channels";
 import { AuthError } from "@/lib/providers/types";
-import { creatorInfo, tiktok } from "@/lib/providers/tiktok";
+import { creatorInfo, inboxOn, tiktok } from "@/lib/providers/tiktok";
 
 // What TikTok lets this channel post right now: the account's name and picture, who can watch, and whether comments,
 // Duet and Stitch are allowed. TikTok's content sharing rules ask the composer to show these before posting.
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
       await writeSecret(id, next);
       s = { ...s, accessToken: next.accessToken };
     }
-    return NextResponse.json(await creatorInfo(s.accessToken));
+    return NextResponse.json({ ...(await creatorInfo(s.accessToken)), inbox: inboxOn() });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: e instanceof AuthError ? "Reconnect this TikTok channel" : msg }, { status: e instanceof AuthError ? 401 : 502 });

@@ -243,7 +243,7 @@ function AskDialog({ network, ask, onClose, onDone }: { network: NetworkId; ask:
       <form action={submit} className="flex flex-col gap-4">
         {ask.fields.map((f, i) => (
           <Field key={f.key} label={f.label}>
-            <Input name={f.key} type={f.secret ? "password" : "text"} placeholder={f.placeholder} required autoComplete="off" autoFocus={i === 0} />
+            <Input name={f.key} type={f.secret ? "password" : "text"} placeholder={f.placeholder} required={!("optional" in f && f.optional)} autoComplete="off" autoFocus={i === 0} />
           </Field>
         ))}
         <ErrorNote message={error} />

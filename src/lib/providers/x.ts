@@ -92,15 +92,54 @@ export function xProblem(p: Pick<Publishable, "media" | "settings">): string | n
   return null;
 }
 
-/** The body for POST /2/tweets: text, files, the poll, who can reply, labels and the post it answers. */
+/** Why the quote or Community link can't be used. */
+export function xLinkProblem(settings: Record<string, string>): string | null {
+  if (settings.quote?.trim() && !statusId(settings.quote)) return "Paste the link of the X post to quote";
+  if (settings.community?.trim() && !communityId(settings.community)) return "Paste the X Community's link, like x.com/i/communities/123";
+  return null;
+}
+
+// Verify: X's help pages give Premium and Premium+ posts up to 25,000 characters; the API doc only says "at most 280
+// characters unless the account has X Premium". subscription_type values per the doc: Basic, Premium, PremiumPlus, None.
+export const PREMIUM_LIMIT = 25000;
+export const premiumLimit = (subscription?: string | null) => (subscription === "Premium" || subscription === "PremiumPlus" ? PREMIUM_LIMIT : null);
+
+/** A post's id from its link (x.com or twitter.com …/status/<id>) or the id itself. Null when it's neither. */
+export function statusId(v: string | undefined): string | null {
+  const s = (v ?? "").trim();
+  if (/^\d{1,19}$/.test(s)) return s;
+  return s.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^/\s]+\/status(?:es)?\/(\d{1,19})/i)?.[1] ?? null;
+}
+
+/** A Community's id from its link (x.com/i/communities/<id>) or the id itself. Null when it's neither. */
+export function communityId(v: string | undefined): string | null {
+  const s = (v ?? "").trim();
+  if (/^\d{1,19}$/.test(s)) return s;
+  return s.match(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/i\/communities\/(\d{1,19})/i)?.[1] ?? null;
+}
+
+/**
+ * The text X gets. A quoted post's link goes at the end, which X shows as a quote on every plan; the API's own
+ * quote_tweet_id needs X's Enterprise plan ("not available on self-serve tiers", POST /2/tweets).
+ */
+export function xText(p: Pick<Publishable, "text" | "settings">): string {
+  const id = statusId(p.settings.quote);
+  if (!id) return p.text;
+  const link = `https://x.com/i/status/${id}`;
+  return p.text.trim() ? `${p.text.trimEnd()} ${link}` : link;
+}
+
+/** The body for POST /2/tweets: text, files, the poll, who can reply, labels, the Community and the post it answers. */
 export function xBody(p: Publishable, mediaIds: string[]): Record<string, unknown> {
-  const body: Record<string, unknown> = { text: p.text };
+  const body: Record<string, unknown> = { text: xText(p) };
   if (mediaIds.length) body.media = { media_ids: mediaIds };
   const opts = pollOptions(p.settings);
   if (opts.length) body.poll = { options: opts, duration_minutes: Number(POLL_MINUTES.has(p.settings.poll_length) ? p.settings.poll_length : "1440") };
   if (REPLY.has(p.settings.reply_settings)) body.reply_settings = p.settings.reply_settings;
   if (p.settings.made_with_ai === "yes") body.made_with_ai = true;
   if (p.settings.paid_partnership === "yes") body.paid_partnership = true;
+  const community = communityId(p.settings.community);
+  if (community && !p.reply) body.community_id = community;
   if (p.reply) body.reply = { in_reply_to_tweet_id: p.reply.parent };
   return body;
 }
@@ -122,8 +161,8 @@ export const x: Provider = {
       })}`,
     exchange: async ({ code, redirect, verifier }): Promise<Account[]> => {
       const t = await token({ grant_type: "authorization_code", code, redirect_uri: redirect, code_verifier: verifier, client_id: clientId() }, "X sign-in");
-      const me = await call<{ data: { id: string; name: string; username: string; profile_image_url?: string } }>(
-        `${API}/users/me?${qs({ "user.fields": "profile_image_url" })}`,
+      const me = await call<{ data: { id: string; name: string; username: string; profile_image_url?: string; subscription_type?: string } }>(
+        `${API}/users/me?${qs({ "user.fields": "profile_image_url,subscription_type" })}`,
         { headers: bearer(t.access_token) },
         { what: "X profile" },
       );
@@ -136,6 +175,8 @@ export const x: Provider = {
           accessToken: t.access_token,
           refreshToken: t.refresh_token ?? null,
           expiresAt: new Date(Date.now() + t.expires_in * 1000),
+          // Premium posts are longer; read again on each reconnect.
+          textLimit: premiumLimit(me.data.subscription_type),
         },
       ];
     },
@@ -157,19 +198,18 @@ export const x: Provider = {
     if (failed) throw failed;
   },
   check: (p) => {
-    // Verify: X counts URLs as 23 and some scripts as 2; code points is the simple approximation.
-    if ([...p.text].length > 280) return "X posts are up to 280 characters";
+    // The length is checked against the channel's own limit when saving (280, or 25,000 with Premium).
     const moving = p.media.filter(chunked);
     if (moving.length > 1 || (moving.length && p.media.length > 1)) return "X takes up to 4 pictures, or one video or GIF";
     if (p.media.length > 4) return "X takes up to 4 pictures";
     if (p.media.some((m) => !chunked(m) && m.size > 5 * 1024 * 1024)) return "X pictures must be under 5 MB";
     if (p.media.some((m) => isGif(m) && m.size > 15 * 1024 * 1024)) return "X GIFs must be under 15 MB";
     if (p.media.some((m) => isVideo(m) && m.size > 512 * 1024 * 1024)) return "X videos must be under 512 MB";
-    if (!p.text.trim() && !p.media.length) return "X posts need text or media";
-    return xProblem(p);
+    if (!p.text.trim() && !p.media.length && !statusId(p.settings.quote)) return "X posts need text or media";
+    return xProblem(p) ?? xLinkProblem(p.settings);
   },
   publish: async (s, _accountId, p) => {
-    const problem = xProblem(p);
+    const problem = xProblem(p) ?? xLinkProblem(p.settings);
     if (problem) throw new PostError(problem);
     const tok = s.accessToken;
     const ids: string[] = [];

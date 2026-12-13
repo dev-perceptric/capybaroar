@@ -5,6 +5,12 @@ import { AuthError, PostError, call, isVideo, qs, sleep, type Account, type Medi
 // until TikTok audits the app.
 // Who can watch is the person's choice (TikTok requires it); until TikTok audits the app only "Only me" is offered.
 const API = "https://open.tiktokapis.com/v2";
+// Sending to the TikTok inbox (a draft finished in the app) needs the video.upload scope, which the app must be
+// approved for in the TikTok developer portal first. Asking for a scope the app doesn't have breaks every sign-in,
+// so it is asked for only once TIKTOK_INBOX=1 is set.
+export const inboxOn = () => process.env.TIKTOK_INBOX === "1";
+const scopes = () => ["user.info.basic", "user.info.profile", "video.publish", ...(inboxOn() ? ["video.upload"] : [])].join(",");
+const toInbox = (p: Pick<Publishable, "settings">) => p.settings.mode === "inbox";
 const key = () => process.env.TIKTOK_CLIENT_ID ?? "";
 const secret = () => process.env.TIKTOK_CLIENT_SECRET ?? "";
 const json = (token: string) => ({ Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8" });
@@ -18,6 +24,7 @@ const PLAIN: Record<string, string> = {
   spam_risk_user_banned_from_posting: "TikTok has blocked this account from posting for now",
   reached_active_user_cap: "TikTok's daily limit for apps like Capybaroar is reached. Try again later",
   url_ownership_unverified: "TikTok needs the media website verified first",
+  spam_risk_too_many_pending_share: "This TikTok account has 5 drafts waiting in its inbox. Post or delete them in the app first",
 };
 async function tt<T>(url: string, init: RequestInit, what: string): Promise<T> {
   const r = await call<TT<T>>(url, init, { what });
@@ -42,6 +49,8 @@ export type CreatorInfo = {
   duetOff: boolean;
   stitchOff: boolean;
   maxSeconds: number | null;
+  /** Whether "Send to TikTok as a draft" is switched on (the creator route adds it). */
+  inbox?: boolean;
 };
 export async function creatorInfo(token: string): Promise<CreatorInfo> {
   const c = await tt<{
@@ -82,7 +91,7 @@ export const tiktok: Provider = {
   oauth: {
     configured: () => Boolean(key() && secret()),
     authUrl: ({ state, redirect }) =>
-      `https://www.tiktok.com/v2/auth/authorize/?${qs({ client_key: key(), response_type: "code", scope: "user.info.basic,user.info.profile,video.publish", redirect_uri: redirect, state, disable_auto_auth: "1" })}`,
+      `https://www.tiktok.com/v2/auth/authorize/?${qs({ client_key: key(), response_type: "code", scope: scopes(), redirect_uri: redirect, state, disable_auto_auth: "1" })}`,
     exchange: async ({ code, redirect }): Promise<Account[]> => {
       const t = await call<{ access_token?: string; expires_in: number; refresh_token: string; open_id: string; error?: string; error_description?: string }>(
         `${API}/oauth/token/`,
@@ -128,6 +137,20 @@ export const tiktok: Provider = {
     if (problem) throw new PostError(problem);
     const token = s.accessToken;
     const video = p.media[0];
+    if (toInbox(p)) {
+      if (!inboxOn()) throw new PostError("Sending to the TikTok inbox isn't switched on yet");
+      if (!isVideo(video)) return publishPhotos(token, p, null, null);
+      // POST /post/publish/inbox/video/init/ takes only the file: the caption and settings are chosen in the app.
+      const bytes = await video.bytes();
+      const [chunk, count] = chunking(bytes.length);
+      const init = await tt<{ publish_id: string; upload_url: string }>(
+        `${API}/post/publish/inbox/video/init/`,
+        { method: "POST", headers: json(token), body: JSON.stringify({ source_info: { source: "FILE_UPLOAD", video_size: bytes.length, chunk_size: chunk, total_chunk_count: count } }) },
+        "TikTok upload",
+      );
+      await putChunks(init.upload_url, video.mime, bytes, chunk, count);
+      return waitPublished(token, init.publish_id, true);
+    }
     const creator = await creatorInfo(token);
     const privacy = p.settings.privacy;
     if (!privacy) throw new PostError("Choose who can watch this TikTok");
@@ -135,8 +158,7 @@ export const tiktok: Provider = {
     if (!isVideo(video)) return publishPhotos(token, p, privacy, creator);
     const bytes = await video.bytes();
     const size = bytes.length;
-    const chunk = size <= CHUNK * 2 ? size : CHUNK;
-    const count = Math.floor(size / chunk);
+    const [chunk, count] = chunking(size);
     const init = await tt<{ publish_id: string; upload_url: string }>(
       `${API}/post/publish/video/init/`,
       {
@@ -158,23 +180,40 @@ export const tiktok: Provider = {
       },
       "TikTok upload",
     );
-    for (let i = 0; i < count; i++) {
-      const start = i * chunk;
-      const end = i === count - 1 ? size : start + chunk;
-      const put = await fetch(init.upload_url, {
-        method: "PUT",
-        headers: { "Content-Type": video.mime, "Content-Length": String(end - start), "Content-Range": `bytes ${start}-${end - 1}/${size}` },
-        body: new Uint8Array(bytes.subarray(start, end)),
-        signal: AbortSignal.timeout(300000),
-      });
-      if (!put.ok) throw new Error(`TikTok upload: ${put.status}`);
-    }
+    await putChunks(init.upload_url, video.mime, bytes, chunk, count);
     return waitPublished(token, init.publish_id);
   },
 };
 
-/** Polls the publish status. Once TikTok has the post it finishes on its side, so a slow one is never sent again. */
-async function waitPublished(token: string, publishId: string) {
+/** TikTok's chunk size and count: one chunk up to 20 MB, else 10 MB chunks with the rest in the last one. */
+const chunking = (size: number): [number, number] => {
+  const chunk = size <= CHUNK * 2 ? size : CHUNK;
+  return [chunk, Math.floor(size / chunk)];
+};
+
+async function putChunks(url: string, mime: string, bytes: Buffer, chunk: number, count: number) {
+  const size = bytes.length;
+  for (let i = 0; i < count; i++) {
+    const start = i * chunk;
+    const end = i === count - 1 ? size : start + chunk;
+    const put = await fetch(url, {
+      method: "PUT",
+      headers: { "Content-Type": mime, "Content-Length": String(end - start), "Content-Range": `bytes ${start}-${end - 1}/${size}` },
+      body: new Uint8Array(bytes.subarray(start, end)),
+      signal: AbortSignal.timeout(300000),
+    });
+    if (!put.ok) throw new Error(`TikTok upload: ${put.status}`);
+  }
+}
+
+/** What the person sees after a draft reaches their TikTok inbox. */
+export const INBOX_NOTE = "Sent to TikTok. Open the notification in the TikTok app to finish the post.";
+
+/**
+ * Polls the publish status. Once TikTok has the post it finishes on its side, so a slow one is never sent again. A
+ * draft is done once it is in the person's inbox (SEND_TO_USER_INBOX): TikTok gives a post id only if they post it.
+ */
+async function waitPublished(token: string, publishId: string, inbox = false) {
   for (let i = 0; i < STATUS_TRIES; i++) {
     const st = await tt<{ status: string; fail_reason?: string; publicaly_available_post_id?: (string | number)[] }>(
       `${API}/post/publish/status/fetch/`,
@@ -185,10 +224,11 @@ async function waitPublished(token: string, publishId: string) {
       const postId = st.publicaly_available_post_id?.[0];
       return { id: postId ? String(postId) : publishId, url: await postLink(token, postId ? String(postId) : null) };
     }
+    if (inbox && st.status === "SEND_TO_USER_INBOX") return { id: publishId, url: await postLink(token, null), note: INBOX_NOTE };
     if (st.status === "FAILED") throw new PostError(`TikTok: ${PLAIN_FAIL[st.fail_reason ?? ""] ?? st.fail_reason ?? "publish failed"}`);
     await sleep(STATUS_WAIT_MS);
   }
-  return { id: publishId, url: await postLink(token, null) };
+  return { id: publishId, url: await postLink(token, null), ...(inbox ? { note: INBOX_NOTE } : {}) };
 }
 
 let STATUS_TRIES = 60;
@@ -218,13 +258,22 @@ export function tiktokProblem(p: Pick<Publishable, "media" | "text" | "settings"
     if ([...(p.settings.title ?? "")].length > 90) return "TikTok photo titles are up to 90 characters";
   }
   if (p.text.length > 2200) return "TikTok captions are up to 2,200 characters";
+  if (toInbox(p)) return inboxOn() ? null : "Sending to the TikTok inbox isn't switched on yet";
   if (p.settings.brand === "branded" && p.settings.privacy === "SELF_ONLY") return "Branded content can't be set to Only me on TikTok";
   return null;
 }
 
 /** The photo post TikTok gets: it pulls each picture from its link, which must be on a verified domain. */
-export function photoBody(p: Pick<Publishable, "text" | "settings">, media: Pick<MediaFile, "url">[], privacy: string, creator: Pick<CreatorInfo, "commentOff">) {
+export function photoBody(p: Pick<Publishable, "text" | "settings">, media: Pick<MediaFile, "url">[], privacy: string | null, creator: Pick<CreatorInfo, "commentOff"> | null) {
   const title = p.settings.title?.trim();
+  // A draft (MEDIA_UPLOAD) carries the title and caption only: who can watch and the rest are chosen in the app.
+  if (!privacy || !creator)
+    return {
+      post_info: { ...(title ? { title } : {}), description: p.text },
+      source_info: { source: "PULL_FROM_URL", photo_cover_index: 0, photo_images: media.map((m) => m.url) },
+      post_mode: "MEDIA_UPLOAD",
+      media_type: "PHOTO",
+    };
   return {
     post_info: {
       ...(title ? { title } : {}),
@@ -241,7 +290,7 @@ export function photoBody(p: Pick<Publishable, "text" | "settings">, media: Pick
   };
 }
 
-async function publishPhotos(token: string, p: Publishable, privacy: string, creator: CreatorInfo) {
+async function publishPhotos(token: string, p: Publishable, privacy: string | null, creator: CreatorInfo | null) {
   const init = await tt<{ publish_id: string }>(`${API}/post/publish/content/init/`, { method: "POST", headers: json(token), body: JSON.stringify(photoBody(p, p.media, privacy, creator)) }, "TikTok photo post");
-  return waitPublished(token, init.publish_id);
+  return waitPublished(token, init.publish_id, !privacy);
 }

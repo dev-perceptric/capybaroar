@@ -6,6 +6,29 @@ const HOOK = /^https:\/\/(?:discord\.com|discordapp\.com)\/api\/(?:v\d+\/)?webho
 const MAX_FILE = 10 * 1024 * 1024;
 const MAX_FILES = 10;
 
+/**
+ * The name and picture a message posts as: the post's own, else the channel's, else the webhook's. Discord refuses
+ * webhook names with "clyde" or "discord" in them, and names are up to 80 characters (execute-webhook username and
+ * avatar_url; create-webhook name rules).
+ */
+export function postAs(settings: Record<string, string>, extra: Record<string, unknown>): { username?: string; avatar_url?: string } {
+  const pick = (k: string) => (settings[k] ?? "").trim() || (typeof extra[k] === "string" ? (extra[k] as string).trim() : "");
+  const username = pick("username");
+  const avatar = pick("avatar_url");
+  return { ...(username ? { username } : {}), ...(avatar ? { avatar_url: avatar } : {}) };
+}
+
+/** Why this name, picture or forum title can't be used on Discord. */
+export function nameProblem(v: { username?: string; avatar_url?: string; thread_name?: string }): string | null {
+  if (v.username !== undefined) {
+    if ([...v.username].length > 80) return "Discord names are up to 80 characters";
+    if (/clyde|discord/i.test(v.username)) return "Discord names can't contain \"discord\" or \"clyde\"";
+  }
+  if (v.avatar_url && !/^https:\/\/\S+$/i.test(v.avatar_url)) return "The Discord picture link must start with https://";
+  if (v.thread_name !== undefined && [...v.thread_name].length > 100) return "Discord forum post titles are up to 100 characters";
+  return null;
+}
+
 type Webhook = { id: string; name?: string | null; channel_id?: string; guild_id?: string | null };
 type Message = { id: string; channel_id: string; guild_id?: string };
 
@@ -33,10 +56,17 @@ export const discord: Provider = {
   network: "discord",
   form: {
     configured: () => true,
-    fields: [{ key: "webhook", label: "Webhook URL", placeholder: "https://discord.com/api/webhooks/...", secret: true }],
+    fields: [
+      { key: "webhook", label: "Webhook URL", placeholder: "https://discord.com/api/webhooks/...", secret: true },
+      { key: "username", label: "Post as", placeholder: "Leave empty to use the webhook's name", optional: true },
+      { key: "avatar_url", label: "Picture link", placeholder: "https://... (leave empty for the webhook's)", optional: true },
+    ],
     connect: async (values): Promise<Account[]> => {
       const url = (values.webhook ?? "").trim().split(/[?#]/)[0];
       if (!HOOK.test(url)) throw new PostError("Enter a Discord webhook URL, like https://discord.com/api/webhooks/...");
+      const as = postAs({ username: values.username ?? "", avatar_url: values.avatar_url ?? "" }, {});
+      const wrong = nameProblem(as);
+      if (wrong) throw new PostError(wrong);
       const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
       if (res.status === 401 || res.status === 403 || res.status === 404) throw new PostError("This Discord webhook doesn't exist or was deleted");
       if (!res.ok) throw new Error(await errorOf(res, "Discord webhook"));
@@ -46,7 +76,7 @@ export const discord: Provider = {
           accountId: w.id,
           name: w.name || "Discord webhook",
           accessToken: url,
-          extra: { channel_id: w.channel_id ?? null, guild_id: w.guild_id ?? null },
+          extra: { channel_id: w.channel_id ?? null, guild_id: w.guild_id ?? null, ...as },
         },
       ];
     },
@@ -56,13 +86,19 @@ export const discord: Provider = {
     if (p.media.length > MAX_FILES) return "Discord takes up to 10 files";
     if (p.media.some((m) => m.size > MAX_FILE)) return "Discord files must be under 10 MB";
     if (!p.text.trim() && !p.media.length) return "Discord messages need text or files";
-    return null;
+    const thread = (p.settings.thread_name ?? "").trim();
+    return nameProblem({ ...postAs(p.settings, {}), ...(thread ? { thread_name: thread } : {}) });
   },
   publish: async (s, _accountId, p) => {
     const files = p.media.slice(0, MAX_FILES);
     const fd = new FormData();
     const attachments = files.map((m, i) => ({ id: i, filename: m.name, ...(m.alt?.trim() ? { description: m.alt.trim().slice(0, 1024) } : {}) }));
-    fd.append("payload_json", JSON.stringify({ content: p.text, attachments }));
+    const as = postAs(p.settings, s.extra ?? {});
+    const thread = (p.settings.thread_name ?? "").trim();
+    const wrong = nameProblem({ ...as, ...(thread ? { thread_name: thread } : {}) });
+    if (wrong) throw new PostError(wrong);
+    // thread_name starts a forum post (the webhook's channel must be a forum or media channel).
+    fd.append("payload_json", JSON.stringify({ content: p.text, attachments, ...as, ...(thread ? { thread_name: thread } : {}) }));
     for (const [i, m] of files.entries()) {
       const bytes = await m.bytes();
       if (bytes.length > MAX_FILE) throw new PostError(`Discord files must be under 10 MB (${m.name})`);

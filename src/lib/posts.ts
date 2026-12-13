@@ -4,7 +4,7 @@ import { cancelPostJobs, enqueue } from "./jobs";
 import { mediaInfo } from "./media";
 import { listChannels } from "./channels";
 import { providerOf } from "./providers";
-import { isPdfMime, networkOf, type NetworkId, type ThreadPart } from "./networks";
+import { fieldShown, isPdfMime, limitOf, networkOf, type NetworkId, type ThreadPart } from "./networks";
 import { cleanThread, partProblem, partSettings, storedThread, threadOf, type StoredPart } from "./thread";
 import { nextQueueSlot, type Slot } from "./queue";
 import { assertCanSchedule } from "./billing";
@@ -107,14 +107,15 @@ async function validate(workspaceId: string, input: SaveInput, publishAt: Date, 
     if (!n.documents && [...media, ...partMedia.flat()].some((m) => isPdfMime(m.mime))) throw new Error(`${c.name}: PDFs can only go to LinkedIn`);
     const text = (t.text ?? input.text).trim();
     if (!text && !media.length) throw new Error(`${c.name}: write something or add media`);
-    if ([...text].length > n.limit) throw new Error(`${c.name}: ${n.name} posts are up to ${n.limit.toLocaleString("en-US")} characters`);
-    for (const f of n.fields ?? []) if (f.required && !t.settings[f.key]?.trim()) throw new Error(`${c.name}: ${f.label} is required`);
+    const limit = limitOf(c);
+    if ([...text].length > limit) throw new Error(`${c.name}: ${n.name} posts are up to ${limit.toLocaleString("en-US")} characters`);
+    for (const f of n.fields ?? []) if (f.required && fieldShown(f, t.settings, n.fields) && !t.settings[f.key]?.trim()) throw new Error(`${c.name}: ${f.label} is required`);
     const cover = t.settings.cover ? (all.find((m) => m.id === t.settings.cover) ?? null) : null;
     const reason = providerOf(c.network)?.check?.({ text, media, settings: t.settings, cover });
     if (reason) throw new Error(`${c.name}: ${reason}`);
     if (!n.thread) continue;
     for (const [i, part] of thread.entries()) {
-      const why = partProblem(part, i + 2, n.limit, n.name) ?? providerOf(c.network)?.check?.({ text: part.text, media: partMedia[i], settings: partSettings(t.settings) });
+      const why = partProblem(part, i + 2, limit, n.name) ?? providerOf(c.network)?.check?.({ text: part.text, media: partMedia[i], settings: partSettings(t.settings) });
       if (why) throw new Error(`${c.name}: ${why.startsWith("Post ") ? why : `post ${i + 2} of the thread: ${why}`}`);
     }
   }

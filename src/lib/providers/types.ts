@@ -10,6 +10,8 @@ export type Account = {
   refreshToken?: string | null;
   expiresAt?: Date | null;
   extra?: Record<string, unknown>;
+  /** Characters this account may post when it's more than its network allows (X Premium). */
+  textLimit?: number | null;
 };
 
 /** The stored tokens for one channel, already decrypted. */
@@ -122,7 +124,7 @@ export type Provider = {
   /** Connected with a form instead of sign-in (Bluesky app password, Telegram channel, Discord webhook). */
   form?: {
     configured: () => boolean;
-    fields: { key: string; label: string; placeholder?: string; secret?: boolean }[];
+    fields: { key: string; label: string; placeholder?: string; secret?: boolean; optional?: boolean }[];
     connect: (values: Record<string, string>) => Promise<Account[]>;
   };
   refresh?: (s: Secret) => Promise<Pick<Account, "accessToken" | "refreshToken" | "expiresAt">>;

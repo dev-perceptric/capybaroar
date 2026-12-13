@@ -27,9 +27,17 @@ export type NetworkField = {
   placeholder?: string;
   /** Default value when the person leaves it alone. */
   initial?: string;
-  /** Show only when another setting has this value (a Reel cover only for Reels). */
-  when?: { key: string; value: string };
+  /** Show only when another setting has this value, or one of these values (a Reel cover only for Reels). */
+  when?: { key: string; value: string | string[] };
 };
+
+/** Whether a field shows for these settings (its `when` holds, or it has none). */
+export function fieldShown(f: Pick<NetworkField, "when" | "initial">, settings: Record<string, string>, fields: NetworkField[] = []): boolean {
+  if (!f.when) return true;
+  const other = fields.find((x) => x.key === f.when!.key);
+  const v = settings[f.when.key] ?? other?.initial ?? "";
+  return Array.isArray(f.when.value) ? f.when.value.includes(v) : v === f.when.value;
+}
 
 export type Network = {
   id: NetworkId;
@@ -52,12 +60,18 @@ export type Network = {
   edit?: { text: boolean; settings: string[] };
 };
 
+/** A channel's character limit: its own when higher (an X account with Premium), else its network's. */
+export const limitOf = (c: { network: NetworkId; text_limit?: number | null }) => Math.max(networkOf(c.network).limit, c.text_limit ?? 0);
+
 export const isPdfMime = (mime: string) => mime === "application/pdf";
 
 /** A thread's parts after the first: each its own text and files. */
 export type ThreadPart = { text: string; mediaIds: string[] };
 /** Parts after the first that one post may have (25 in all). */
 export const THREAD_MAX = 24;
+
+/** TikTok settings that apply only when posting directly (a draft gets them in the app). */
+const DIRECT = { key: "mode", value: "direct" };
 
 const FIRST_COMMENT: NetworkField = { key: "first_comment", label: "First comment", kind: "textarea", placeholder: "Posted as a comment right after" };
 const RESHARE: NetworkField = { key: "reshare", label: "Resharing", kind: "select", initial: "on", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] };
@@ -109,11 +123,13 @@ export const NETWORKS: Network[] = [
     limit: 2200,
     needsMedia: true,
     fields: [
+      { key: "mode", label: "How to post", kind: "select", initial: "direct", options: [{ value: "direct", label: "Post it" }, { value: "inbox", label: "Send to TikTok as a draft" }] },
       {
         key: "privacy",
         label: "Who can watch",
         kind: "select",
         required: true,
+        when: DIRECT,
         options: [
           { value: "PUBLIC_TO_EVERYONE", label: "Everyone" },
           { value: "MUTUAL_FOLLOW_FRIENDS", label: "Friends" },
@@ -122,15 +138,16 @@ export const NETWORKS: Network[] = [
         ],
       },
       // TikTok's content sharing rules: comments, Duet and Stitch start off and the person turns them on.
-      { key: "comments", label: "Allow comments", kind: "select", initial: "off", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
-      { key: "duet", label: "Allow Duet", kind: "select", initial: "off", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
-      { key: "stitch", label: "Allow Stitch", kind: "select", initial: "off", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
+      { key: "comments", label: "Allow comments", kind: "select", initial: "off", when: DIRECT, options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
+      { key: "duet", label: "Allow Duet", kind: "select", initial: "off", when: DIRECT, options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
+      { key: "stitch", label: "Allow Stitch", kind: "select", initial: "off", when: DIRECT, options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] },
       { key: "title", label: "Photo title", kind: "text", placeholder: "For photo posts, up to 90 characters" },
       {
         key: "brand",
         label: "Promotional content",
         kind: "select",
         initial: "off",
+        when: DIRECT,
         options: [
           { value: "off", label: "No" },
           { value: "own", label: "Your brand" },
@@ -212,6 +229,8 @@ export const NETWORKS: Network[] = [
           { value: "10080", label: "7 days" },
         ],
       },
+      { key: "quote", label: "Quote a post", kind: "text", placeholder: "Link of the X post to quote" },
+      { key: "community", label: "Community", kind: "text", placeholder: "Link of the X Community to post in" },
       { key: "made_with_ai", label: "Made with AI", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
       { key: "paid_partnership", label: "Paid partnership", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
     ],
@@ -236,6 +255,12 @@ export const NETWORKS: Network[] = [
     fields: [
       { key: "subreddit", label: "Subreddit", kind: "text", required: true, placeholder: "r/yoursubreddit" },
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "Up to 300 characters" },
+      { key: "flair", label: "Flair", kind: "text", placeholder: "The flair's name, as the subreddit shows it" },
+      { key: "link", label: "Link", kind: "text", placeholder: "https:// (makes it a link post)" },
+      { key: "cover", label: "Video cover", kind: "cover" },
+      { key: "nsfw", label: "NSFW", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "spoiler", label: "Spoiler", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "replies", label: "Reply notifications", kind: "select", initial: "yes", options: [{ value: "yes", label: "On" }, { value: "no", label: "Off" }] },
     ],
     edit: { text: true, settings: [] },
   },
@@ -253,8 +278,49 @@ export const NETWORKS: Network[] = [
     edit: { text: true, settings: ["spoiler"] },
   },
   { id: "telegram", name: "Telegram", limit: 4096, edit: { text: true, settings: [] } },
-  { id: "discord", name: "Discord", limit: 2000, edit: { text: true, settings: [] } },
-  { id: "gbp", name: "Google Business", limit: 1500, edit: { text: true, settings: [] } },
+  {
+    id: "discord",
+    name: "Discord",
+    limit: 2000,
+    fields: [
+      { key: "username", label: "Post as", kind: "text", placeholder: "The channel's name when empty" },
+      { key: "avatar_url", label: "Picture link", kind: "text", placeholder: "https:// (the channel's picture when empty)" },
+      { key: "thread_name", label: "Forum post title", kind: "text", placeholder: "For forum channels only" },
+    ],
+    edit: { text: true, settings: [] },
+  },
+  {
+    id: "gbp",
+    name: "Google Business",
+    limit: 1500,
+    fields: [
+      { key: "post_type", label: "Post type", kind: "select", initial: "STANDARD", options: [{ value: "STANDARD", label: "Update" }, { value: "EVENT", label: "Event" }, { value: "OFFER", label: "Offer" }] },
+      { key: "event_title", label: "Title", kind: "text", placeholder: "Up to 58 characters", when: { key: "post_type", value: ["EVENT", "OFFER"] } },
+      { key: "event_start", label: "Starts", kind: "text", placeholder: "2027-01-15 18:00", when: { key: "post_type", value: ["EVENT", "OFFER"] } },
+      { key: "event_end", label: "Ends", kind: "text", placeholder: "2027-01-15 21:00", when: { key: "post_type", value: ["EVENT", "OFFER"] } },
+      { key: "coupon_code", label: "Coupon code", kind: "text", when: { key: "post_type", value: "OFFER" } },
+      { key: "redeem_url", label: "Link to redeem", kind: "text", placeholder: "https://", when: { key: "post_type", value: "OFFER" } },
+      { key: "terms", label: "Terms", kind: "textarea", when: { key: "post_type", value: "OFFER" } },
+      {
+        key: "button",
+        label: "Button",
+        kind: "select",
+        initial: "none",
+        when: { key: "post_type", value: ["STANDARD", "EVENT"] },
+        options: [
+          { value: "none", label: "None" },
+          { value: "BOOK", label: "Book" },
+          { value: "ORDER", label: "Order online" },
+          { value: "SHOP", label: "Buy" },
+          { value: "LEARN_MORE", label: "Learn more" },
+          { value: "SIGN_UP", label: "Sign up" },
+          { value: "CALL", label: "Call now" },
+        ],
+      },
+      { key: "button_url", label: "Button link", kind: "text", placeholder: "https://", when: { key: "button", value: ["BOOK", "ORDER", "SHOP", "LEARN_MORE", "SIGN_UP"] } },
+    ],
+    edit: { text: true, settings: [] },
+  },
   {
     id: "wordpress",
     name: "WordPress",

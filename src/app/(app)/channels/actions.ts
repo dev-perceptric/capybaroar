@@ -17,9 +17,9 @@ export async function connectWithForm(network: string, values: Record<string, st
   if (ctx.role === "client") return { error: "Clients can't connect channels" };
   const p = providerOf(network);
   if (!p?.form?.configured() || isPaused(network)) return { error: "This network isn't set up" };
-  for (const f of p.form.fields) if (!values[f.key]?.trim()) return { error: `Enter ${f.label.toLowerCase()}` };
+  for (const f of p.form.fields) if (!f.optional && !values[f.key]?.trim()) return { error: `Enter ${f.label.toLowerCase()}` };
   try {
-    const accounts = await p.form.connect(Object.fromEntries(p.form.fields.map((f) => [f.key, values[f.key].trim()])));
+    const accounts = await p.form.connect(Object.fromEntries(p.form.fields.map((f) => [f.key, (values[f.key] ?? "").trim()])));
     await saveAccounts(ctx.workspaceId, network as NetworkId, accounts, homeBrand(ctx));
   } catch (e) {
     unstable_rethrow(e);

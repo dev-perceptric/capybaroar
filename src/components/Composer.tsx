@@ -14,7 +14,7 @@ import { PublishedView, editableTarget } from "./PublishedView";
 import { Thumb } from "./MediaThumb";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
 import { creditGate } from "./creditGate";
-import { THREAD_MAX, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
+import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
 import { threadOf } from "@/lib/thread";
 import { toUploadable } from "@/lib/imageConvert";
 import { avoidedIn, type BrandKit } from "@/lib/brandKit";
@@ -249,8 +249,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const fieldsFor = (c: Channel): NetworkField[] => {
     const fs = networkOf(c.network).fields ?? [];
     const info = c.network === "tiktok" ? tiktokInfo[c.id] : undefined;
-    if (!info || "error" in info) return fs;
-    return fs.map((f) => {
+    if (c.network !== "tiktok") return fs;
+    // The draft option shows only once the server has it switched on.
+    if (!info || "error" in info) return fs.filter((f) => f.key !== "mode");
+    return fs.filter((f) => f.key !== "mode" || info.inbox).map((f) => {
       if (f.key === "privacy") return { ...f, options: (f.options ?? []).filter((o) => info.privacy.includes(o.value)) };
       const off = (f.key === "comments" && info.commentOff) || (f.key === "duet" && info.duetOff) || (f.key === "stitch" && info.stitchOff);
       return off ? { ...f, label: `${f.label} (off in TikTok)`, options: (f.options ?? []).filter((o) => o.value === "off") } : f;
@@ -269,7 +271,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   };
   // Channels that post the thread's later parts; the rest post the first only.
   const threaded = picked.filter((c) => takesThread(c.network));
-  const threadLimit = threaded.length ? Math.min(...threaded.map((c) => networkOf(c.network).limit)) : null;
+  const threadLimit = threaded.length ? Math.min(...threaded.map((c) => limitOf(c))) : null;
   // The brand kit's words to avoid, anywhere in the post: the text each channel gets and the thread.
   const kit = picked[0]?.brand_id ? kits[picked[0].brand_id] : undefined;
   const avoided = kit?.avoid.length ? avoidedIn([text, ...picked.map((c) => targets[c.id]?.text ?? ""), ...thread.map((p) => p.text)].join("\n"), kit.avoid) : [];
@@ -279,10 +281,11 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     () =>
       picked.flatMap((c) => {
         const n = networkOf(c.network);
+        const limit = limitOf(c);
         const out: string[] = [];
-        if (count(textOf(c)) > n.limit) out.push(`${c.name}: over ${n.limit.toLocaleString("en-US")} characters`);
-        for (const f of n.fields ?? []) if (f.required && !targets[c.id]?.settings[f.key]?.trim()) out.push(`${c.name}: ${f.label} is required`);
-        if (n.thread) thread.forEach((p, i) => count(p.text) > n.limit && out.push(`${c.name}: post ${i + 2} is over ${n.limit.toLocaleString("en-US")} characters`));
+        if (count(textOf(c)) > limit) out.push(`${c.name}: over ${limit.toLocaleString("en-US")} characters`);
+        for (const f of n.fields ?? []) if (f.required && fieldShown(f, targets[c.id]?.settings ?? {}, n.fields) && !targets[c.id]?.settings[f.key]?.trim()) out.push(`${c.name}: ${f.label} is required`);
+        if (n.thread) thread.forEach((p, i) => count(p.text) > limit && out.push(`${c.name}: post ${i + 2} is over ${limit.toLocaleString("en-US")} characters`));
         return out;
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -762,7 +765,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       <div className="flex flex-wrap gap-x-4 gap-y-1">
                         {/* One counter per network: the longest text among its channels, so over-limit still shows. */}
                         {[...new Set(picked.map((c) => c.network))].map((net) => {
-                          const longest = picked.filter((c) => c.network === net).reduce((a, b) => (count(textOf(b)) > count(textOf(a)) ? b : a));
+                          const longest = picked.filter((c) => c.network === net).reduce((a, b) => (count(textOf(b)) - limitOf(b) > count(textOf(a)) - limitOf(a) ? b : a));
                           return <Counter key={net} c={longest} text={textOf(longest)} />;
                         })}
                       </div>
@@ -955,7 +958,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
                 {active
                   ? fieldsFor(active)
-                      .filter((f) => !f.when || targets[active.id].settings[f.when.key] === f.when.value)
+                      .filter((f, _i, all) => fieldShown(f, targets[active.id].settings, all))
                       .map((f) => (
                         <SettingField
                           key={f.key}
@@ -1127,12 +1130,12 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 }
 
 function Counter({ c, text }: { c: Channel; text: string }) {
-  const n = networkOf(c.network);
+  const limit = limitOf(c);
   const len = count(text);
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[12px] tabular-nums ${len > n.limit ? "text-danger" : "text-muted"}`}>
+    <span className={`inline-flex items-center gap-1.5 text-[12px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>
       <NetworkLogo id={c.network} size={12} />
-      {len} / {n.limit}
+      {len} / {limit}
     </span>
   );
 }

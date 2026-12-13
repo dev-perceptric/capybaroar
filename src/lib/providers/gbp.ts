@@ -1,4 +1,4 @@
-import { PostError, call, form, isVideo, qs, type Account, type Provider } from "./types";
+import { PostError, call, form, isVideo, qs, type Account, type Provider, type Publishable } from "./types";
 import { googleRefresh, googleRevoke } from "./youtube";
 
 // Google Business Profile: Google sign-in + Account Management / Business Information APIs to list locations,
@@ -22,6 +22,67 @@ async function all<K extends string, T>(base: string, key: K, token: string, par
 
 /** A post's name as publish keeps it: "accounts/{a}/locations/{l}/localPosts/{p}". */
 const POST_NAME = /^accounts\/[^/]+\/locations\/[^/]+\/localPosts\/[^/]+$/;
+
+// Post types (v4 accounts.locations.localPosts): STANDARD, EVENT and OFFER. EVENT and OFFER need `event` (a title and
+// a full TimeInterval); `offer` (coupon, link, terms) goes on OFFER only; callToAction is ignored on OFFER, and CALL
+// takes no url. https://developers.google.com/my-business/reference/rest/v4/accounts.locations.localPosts
+const TYPES = new Set(["STANDARD", "EVENT", "OFFER"]);
+const BUTTONS = new Set(["BOOK", "ORDER", "SHOP", "LEARN_MORE", "SIGN_UP", "CALL"]);
+const typeOf = (st: Record<string, string>) => (TYPES.has(st.post_type) ? st.post_type : "STANDARD");
+const https = (u: string) => /^https?:\/\/\S+$/i.test(u);
+
+/** "2027-01-15 18:00" (or with a T) as Google's Date and TimeOfDay, in the location's own time. Null when it isn't one. */
+export function gbpWhen(v: string | undefined): { date: { year: number; month: number; day: number }; time: { hours: number; minutes: number; seconds: number; nanos: number } } | null {
+  const m = (v ?? "").trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/);
+  if (!m) return null;
+  const [year, month, day, hours, minutes] = [+m[1], +m[2], +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0];
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day || hours > 23 || minutes > 59) return null;
+  return { date: { year, month, day }, time: { hours, minutes, seconds: 0, nanos: 0 } };
+}
+
+const order = (w: NonNullable<ReturnType<typeof gbpWhen>>) => Date.UTC(w.date.year, w.date.month - 1, w.date.day, w.time.hours, w.time.minutes);
+
+/** Why these settings can't make a Google Business post. */
+export function gbpProblem(st: Record<string, string>): string | null {
+  const type = typeOf(st);
+  if (type !== "STANDARD") {
+    const kind = type === "EVENT" ? "An event" : "An offer";
+    if (!(st.event_title ?? "").trim()) return `${kind} needs a title`;
+    if ((st.event_title ?? "").trim().length > 58) return "Google Business titles are up to 58 characters";
+    const start = gbpWhen(st.event_start);
+    const end = gbpWhen(st.event_end);
+    if (!start || !end) return `${kind} needs a start and end, like 2027-01-15 18:00`;
+    if (order(end) <= order(start)) return `${kind} must end after it starts`;
+  }
+  if (type === "OFFER" && st.redeem_url?.trim() && !https(st.redeem_url.trim())) return "The link to redeem must start with https://";
+  const button = st.button ?? "none";
+  if (type !== "OFFER" && BUTTONS.has(button) && button !== "CALL" && !https((st.button_url ?? "").trim())) return "The button needs a link that starts with https://";
+  return null;
+}
+
+/** The localPosts body for this post's type, text and picture. */
+export function gbpBody(p: Pick<Publishable, "text" | "settings">, imageUrl: string | null): Record<string, unknown> {
+  const st = p.settings;
+  const type = typeOf(st);
+  const body: Record<string, unknown> = { languageCode: "en", summary: p.text, topicType: type };
+  if (imageUrl) body.media = [{ mediaFormat: "PHOTO", sourceUrl: imageUrl }];
+  if (type !== "STANDARD") {
+    const start = gbpWhen(st.event_start)!;
+    const end = gbpWhen(st.event_end)!;
+    body.event = { title: st.event_title.trim(), schedule: { startDate: start.date, startTime: start.time, endDate: end.date, endTime: end.time } };
+  }
+  if (type === "OFFER") {
+    const offer: Record<string, string> = {};
+    if (st.coupon_code?.trim()) offer.couponCode = st.coupon_code.trim();
+    if (st.redeem_url?.trim()) offer.redeemOnlineUrl = st.redeem_url.trim();
+    if (st.terms?.trim()) offer.termsConditions = st.terms.trim();
+    body.offer = offer;
+  } else if (BUTTONS.has(st.button ?? "")) {
+    body.callToAction = st.button === "CALL" ? { actionType: "CALL" } : { actionType: st.button, url: st.button_url.trim() };
+  }
+  return body;
+}
 
 export const gbp: Provider = {
   network: "gbp",
@@ -76,8 +137,10 @@ export const gbp: Provider = {
   },
   refresh: (s) => googleRefresh(s, id(), secret(), "Google Business"),
   revoke: (s) => googleRevoke(s, "Google Business"),
-  check: (p) => (p.text.length > 1500 ? "Google Business posts are up to 1,500 characters" : p.media.some(isVideo) ? "Google Business posts take pictures only" : null),
+  check: (p) => (p.text.length > 1500 ? "Google Business posts are up to 1,500 characters" : p.media.some(isVideo) ? "Google Business posts take pictures only" : gbpProblem(p.settings)),
   publish: async (s, accountId, p) => {
+    const problem = gbpProblem(p.settings);
+    if (problem) throw new PostError(problem);
     const image = p.media.find((m) => !isVideo(m));
     // Google fetches sourceUrl when the post is created, so the 1-hour signed link is enough.
     const r = await call<{ name: string; searchUrl?: string }>(
@@ -85,12 +148,7 @@ export const gbp: Provider = {
       {
         method: "POST",
         headers: { ...auth(s.accessToken), "Content-Type": "application/json" },
-        body: JSON.stringify({
-          languageCode: "en",
-          summary: p.text,
-          topicType: "STANDARD",
-          ...(image ? { media: [{ mediaFormat: "PHOTO", sourceUrl: image.url }] } : {}),
-        }),
+        body: JSON.stringify(gbpBody(p, image?.url ?? null)),
       },
       { what: "Google Business post" },
     );

@@ -6,7 +6,7 @@ import type { GenRequest } from "../genRules";
 export type ApiBrand = { id: string; name: string; needs_approval: boolean; website?: string | null; has_style?: boolean };
 
 /** A network setting a post can carry. kind "cover" takes a media id; "tags" takes words split by commas. */
-export type ApiSetting = { key: string; label: string; kind: "text" | "textarea" | "select" | "tags" | "cover"; required: boolean; options?: string[]; only_when?: { key: string; value: string } };
+export type ApiSetting = { key: string; label: string; kind: "text" | "textarea" | "select" | "tags" | "cover"; required: boolean; options?: string[]; only_when?: { key: string; value: string | string[] } };
 
 export type ApiChannel = {
   id: string;

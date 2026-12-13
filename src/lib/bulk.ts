@@ -2,7 +2,7 @@
 // one planned post per row (with every problem found per row before anything is saved), and the times a stack of
 // uploaded files is spread over. The server reads the same file again with the same rules before it saves.
 import { parseCsv } from "./csv";
-import { networkOf, NETWORKS, type NetworkId } from "./networks";
+import { fieldShown, networkOf, NETWORKS, type NetworkId } from "./networks";
 import { nextQueueSlot, todayIn, zonedInstant, type Slot } from "./queue";
 import { splitThread } from "./thread";
 
@@ -136,7 +136,7 @@ export function parseBulk(csv: string, channels: BulkChannel[], timeZone: string
       if (n.thread) parts.thread.forEach((p, k) => [...p.text].length > n.limit && errors.push(`${c.name}: post ${k + 2} of the thread is over ${n.limit.toLocaleString("en-US")} characters`));
       if (n.needsMedia && !mediaUrl) errors.push(`${c.name}: ${n.name} needs a picture or video`);
       const settings = settingsFor(c.network, { firstComment, title });
-      for (const f of n.fields ?? []) if (f.required && !settings[f.key]?.trim()) holds.push(`${c.name}: ${f.label} is required`);
+      for (const f of n.fields ?? []) if (f.required && fieldShown(f, settings, n.fields) && !settings[f.key]?.trim()) holds.push(`${c.name}: ${f.label} is required`);
     }
     return { line: i + 2, at: when?.toISOString() ?? null, channelIds: ids, text, mediaUrl, firstComment, title, campaign, errors, holds };
   });
