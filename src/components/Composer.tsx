@@ -18,6 +18,7 @@ import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkFi
 import { threadOf } from "@/lib/thread";
 import { toUploadable } from "@/lib/imageConvert";
 import { avoidedIn, type BrandKit } from "@/lib/brandKit";
+import { defaultSignature, endsWithSignature, overLimits, signatureIn, signaturesFor, swapSignature, type Signature } from "@/lib/signatureRules";
 import type { Channel } from "@/lib/channels";
 import type { CreatorInfo } from "@/lib/providers/tiktok";
 import type { Comment, PostRow, TargetResult } from "@/lib/posts";
@@ -118,6 +119,12 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [thread, setThread] = useState<ThreadPart[]>(() => threadOf(post?.thread));
   const [campaignId, setCampaignId] = useState<string | null>(post?.campaign_id ?? null);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
+  // Saved sign-offs (signatureRules.ts), null until they load.
+  const [signatures, setSignatures] = useState<Signature[] | null>(null);
+  // A new post follows its brand's default signature until someone picks one or edits it away: `sig` is the one it
+  // has on its own, `key` what it was picked for. `autoText` is the text right after, which isn't a change to save.
+  const [sigFollow, setSigFollow] = useState<{ key: string; sig: string | null } | null>(post ? null : { key: "", sig: null });
+  const [autoText, setAutoText] = useState<string | null>(null);
   const [when, setWhen] = useState(() => localValue(post?.publish_at ? new Date(post.publish_at) : (at ?? nextHour())));
   const [tab, setTab] = useState<string>("all");
   const [view, setView] = useState<string>("");
@@ -143,7 +150,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const snap: Snapshot = { text, targets, mediaIds, when, thread, campaignId };
   const snapJson = JSON.stringify(snap);
   const [first] = useState(snapJson);
-  const dirty = snapJson !== first;
+  // The default signature a new post starts with is not a change.
+  const dirty = (text === autoText ? JSON.stringify({ ...snap, text: post?.text ?? "" }) : snapJson) !== first;
   // Read once when the composer opens, so the bar never shows the autosave of what is being typed now.
   const stored = useSyncExternalStore(noSub, () => openedWith(draftKey), () => null);
   useEffect(() => () => void opened.delete(draftKey), [draftKey]);
@@ -170,6 +178,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     setThread(restorable.thread ?? []);
     if (restorable.campaignId !== undefined) setCampaignId(restorable.campaignId);
     setWhen(restorable.when);
+    setSigFollow(null);
     setRestoreSeen(true);
   };
   const discardLocal = () => {
@@ -217,17 +226,43 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         setKits(d.kits ?? {});
         setLibrary((d.media ?? []) as Media[]);
         setCampaigns(d.campaigns ?? []);
+        setSignatures(d.signatures ?? []);
         setAi(!!d.ai);
       },
       () => {
         setBest([]);
         setLibrary([]);
+        setSignatures([]);
       },
     );
   }, []);
 
   const picked = channels.filter((c) => targets[c.id]);
   const active = picked.find((c) => c.id === tab) ?? null;
+
+  // Signatures: the post's brand's and the workspace's. The picked one is the one the shared text ends with.
+  const sigBrand = picked[0]?.brand_id ?? null;
+  const sigOptions = signaturesFor(signatures ?? [], sigBrand);
+  const sigNow = signatureIn(text, sigOptions);
+  // A new post takes its brand's default once signatures load, and swaps it when channels of another brand are picked,
+  // while the text still has the one it got on its own. Adjusted during render, so the text never shows without it.
+  const sigKey = `${signatures ? "loaded" : ""}:${sigBrand ?? ""}`;
+  if (sigFollow && signatures && sigFollow.key !== sigKey && !locked) {
+    const next = defaultSignature(signatures, sigBrand)?.text ?? null;
+    // Nothing added on its own yet, or the one added is still at the end.
+    const untouched = !sigFollow.sig || endsWithSignature(text, sigFollow.sig);
+    if (untouched) {
+      const t = swapSignature(text, sigFollow.sig, next);
+      setText(t);
+      if (text === autoText || !text.trim()) setAutoText(t);
+      setSigFollow({ key: sigKey, sig: next });
+    } else setSigFollow(null);
+  }
+  const pickSignature = (id: string) => {
+    const to = sigOptions.find((s) => s.id === id)?.text ?? null;
+    setSigFollow(null);
+    setText(swapSignature(text, sigNow?.text ?? null, to));
+  };
   // TikTok: what the account may post right now (who can watch, comments, Duet, Stitch), loaded from TikTok.
   const [tiktokInfo, setTiktokInfo] = useState<Record<string, CreatorInfo | { error: string }>>({});
   const tiktokAsked = useRef(new Set<string>());
@@ -761,13 +796,14 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       />
                       </div>
                     </Field>
-                    {picked.length ? (
-                      <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    {picked.length || (!locked && sigOptions.length) ? (
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         {/* One counter per network: the longest text among its channels, so over-limit still shows. */}
                         {[...new Set(picked.map((c) => c.network))].map((net) => {
                           const longest = picked.filter((c) => c.network === net).reduce((a, b) => (count(textOf(b)) - limitOf(b) > count(textOf(a)) - limitOf(a) ? b : a));
                           return <Counter key={net} c={longest} text={textOf(longest)} />;
                         })}
+                        {!locked && sigOptions.length ? <SignaturePick text={text} now={sigNow} options={sigOptions} channels={picked.filter((c) => targets[c.id].text == null)} onPick={pickSignature} /> : null}
                       </div>
                     ) : null}
                   </>
@@ -1126,6 +1162,31 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         ) : null}
       </div>
     </div>
+  );
+}
+
+/** The signature at the end of the shared text. A signature that would take a network over its limit says so; picked,
+ *  that network's counter turns red like any text over the limit. */
+function SignaturePick({ text, now, options, channels, onPick }: { text: string; now: Signature | null; options: Signature[]; channels: Channel[]; onPick: (id: string) => void }) {
+  const limits = [...new Set(channels.map((c) => c.network))].map((id) => ({ id, limit: networkOf(id).limit }));
+  const overNow = new Set(overLimits(text, limits));
+  const tooLong = (s: Signature) => overLimits(swapSignature(text, now?.text ?? null, s.text), limits).find((id) => !overNow.has(id));
+  return (
+    <Select<string>
+      size="sm"
+      lead="Signature"
+      ariaLabel="Signature"
+      className="ml-auto w-56 max-w-full"
+      value={now?.id ?? ""}
+      onChange={onPick}
+      options={[
+        { value: "", label: "None" },
+        ...options.map((s) => {
+          const over = s.id === now?.id ? undefined : tooLong(s);
+          return { value: s.id, label: s.name, hint: over ? `Over ${networkOf(over).name} limit` : undefined };
+        }),
+      ]}
+    />
   );
 }
 

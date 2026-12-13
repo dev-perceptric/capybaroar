@@ -16,6 +16,7 @@ import { listInvites, listMembers } from "@/lib/team";
 import { listApiKeys } from "@/lib/api/keys";
 import { listConnectedApps } from "@/lib/oauth/store";
 import { listWebhooks } from "@/lib/webhooks";
+import { listSignatures } from "@/lib/signatures";
 import { appUrl } from "@/lib/channels";
 import { lastExports } from "@/lib/exports";
 import { openTab, type SettingsTab } from "./tabs";
@@ -65,7 +66,7 @@ async function load(ctx: Ctx, tab: SettingsTab): Promise<SettingsData> {
 /** Each brand with its channels and review link, and its credit use and limit when the plan has brand limits. */
 async function brandsTab(ctx: Ctx): Promise<BrandsInfo> {
   const db = adminClient();
-  const [ws, brands, links, counts, credits] = await Promise.all([
+  const [ws, brands, links, counts, credits, signatures] = await Promise.all([
     getBilling(ctx.workspaceId),
     // The layout already read the brands (owners and admins see all of them): reused, not read again.
     getBrandCtx().then((b) => b.brands),
@@ -73,6 +74,8 @@ async function brandsTab(ctx: Ctx): Promise<BrandsInfo> {
     db.from("channels").select("brand_id").eq("workspace_id", ctx.workspaceId),
     // Until migration 025 is in, the Brands table shows without credits.
     creditsOf(ctx.workspaceId).catch(() => null),
+    // Until migration 053 is in, the Brands tab shows without signatures.
+    listSignatures(ctx.workspaceId, ctx.brandIds).catch(() => null),
   ]);
   const [used, limits] =
     PLANS[effectivePlan(ws)].brandLimits && credits
@@ -86,6 +89,7 @@ async function brandsTab(ctx: Ctx): Promise<BrandsInfo> {
   return {
     brands: brands.map((b) => ({ ...b, channels: perBrand.get(b.id) ?? 0, reviewLink: links[b.id] ?? null, ...(creditLimits ? { creditsUsed: used?.[b.id] ?? 0, creditLimit: limitOf(b.id) } : {}) })),
     creditLimits,
+    signatures,
   };
 }
 

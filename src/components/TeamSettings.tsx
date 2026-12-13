@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Link2, MoreHorizontal, Palette, Pencil, Plus, Trash2, Unlink, UserPlus, Users } from "lucide-react";
+import { Link2, MoreHorizontal, Palette, Pencil, Plus, Star, StarOff, Trash2, Unlink, UserPlus, Users } from "lucide-react";
 import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Field, IconButton, Input, PaneHead, Switch, TextArea } from "./ui";
 import { Modal } from "./Overlay";
 import { FloatingHere, HoverTip } from "./Floating";
@@ -10,6 +10,7 @@ import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { askConfirm, askText, tell } from "./Dialogs";
 import type { Brand } from "@/lib/brands";
+import { MAX_SIGNATURE_NAME, MAX_SIGNATURE_TEXT, type Signature } from "@/lib/signatureRules";
 import { FONTS, type BrandStyle } from "@/lib/capy/styleRules";
 import type { Invite, Member } from "@/lib/team";
 import type { Role } from "@/lib/session";
@@ -32,6 +33,9 @@ import {
   readBrandStyleFor,
   clearBrandStyle,
   saveBrandKitFor,
+  saveSignatureFor,
+  saveDefaultSignature,
+  removeSignatureFrom,
 } from "@/app/(app)/settings/actions";
 
 /** A brand row in Settings. creditsUsed and creditLimit are set when the plan has brand credit limits. */
@@ -42,6 +46,8 @@ export type BrandsInfo = {
   brands: TeamBrand[];
   /** The plan has a credit limit for each brand: the Brands table shows Credits used and Credit limit. */
   creditLimits: boolean;
+  /** Saved sign-offs for the composer (053), or null until that migration is in. */
+  signatures: Signature[] | null;
 };
 
 /** The Members tab: who is in the workspace, open invites, and the brands to give people. */
@@ -190,7 +196,145 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
         </table>
       </div>
       {kitFor ? <BrandKitModal brand={kitFor} onClose={() => setKitFor(null)} /> : null}
+      {team.signatures ? <SignaturesSection signatures={team.signatures} brands={team.brands} /> : null}
     </>
+  );
+}
+
+/** Saved sign-offs the composer adds to the end of a post: for one brand or the whole workspace, one default each. */
+function SignaturesSection({ signatures, brands }: { signatures: Signature[]; brands: Brand[] }) {
+  const { run, busy } = useRun();
+  const [editing, setEditing] = useState<Signature | "new" | null>(null);
+  const brandOf = (id: string | null) => brands.find((b) => b.id === id) ?? null;
+  const del = async (s: Signature) => {
+    if (await askConfirm(`Delete the signature ${s.name}?`, { body: "Posts that already have it keep their text.", ok: "Delete", danger: true })) run(() => removeSignatureFrom(s.id), "Couldn't delete the signature");
+  };
+  return (
+    <section className="mt-4 flex flex-col gap-5">
+      <PaneHead title="Signatures">
+        <Button variant="ghost" size="sm" disabled={busy} onClick={() => setEditing("new")}>
+          <Plus /> Add a signature
+        </Button>
+      </PaneHead>
+      {signatures.length ? (
+        <div className={`relative overflow-x-auto ${CARD}`}>
+          <table className="w-full min-w-[600px] text-[13px]">
+            <thead>
+              <tr className={HEAD}>
+                <th className={TH}>Signature</th>
+                <th className={TH}>Brand</th>
+                <th className={TH}>Text</th>
+                <th className={TH}>
+                  <span className="sr-only">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {signatures.map((s) => {
+                const b = brandOf(s.brand_id);
+                return (
+                  <tr key={s.id} className={TR}>
+                    <td className={TD}>
+                      <span className="flex min-w-0 items-center gap-2 font-medium">
+                        <span className="min-w-0 wrap-break-word">{s.name}</span>
+                        {s.is_default ? <Badge tone="gray">Default</Badge> : null}
+                      </span>
+                    </td>
+                    <td className={TD}>
+                      {b ? (
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Dot tone={b.color} />
+                          <span className="min-w-0 wrap-break-word">{b.name}</span>
+                        </span>
+                      ) : (
+                        <span className="text-muted">All brands</span>
+                      )}
+                    </td>
+                    <td className={`${TD} max-w-72`}>
+                      <span className="line-clamp-2 whitespace-pre-line text-muted">{s.text}</span>
+                    </td>
+                    <td className={`${TD} w-12 text-right`}>
+                      <RowMenu label={`More for ${s.name}`}>
+                        {(close) => (
+                          <>
+                            <button type="button" role="menuitem" className={ITEM} onClick={() => (close(), setEditing(s))}>
+                              <Pencil /> Edit
+                            </button>
+                            <button type="button" role="menuitem" className={ITEM} disabled={busy} onClick={() => (close(), run(() => saveDefaultSignature(s.id, !s.is_default), "Couldn't save"))}>
+                              {s.is_default ? <StarOff /> : <Star />} {s.is_default ? "Remove as default" : "Make default"}
+                            </button>
+                            <button type="button" role="menuitem" className={`${ITEM} text-danger hover:bg-danger-soft [&_svg]:text-danger`} disabled={busy} onClick={() => (close(), void del(s))}>
+                              <Trash2 /> Delete
+                            </button>
+                          </>
+                        )}
+                      </RowMenu>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {editing ? <SignatureModal signature={editing === "new" ? null : editing} brands={brands} onClose={() => setEditing(null)} /> : null}
+    </section>
+  );
+}
+
+/** Add or change a signature: its name, its brand (or all brands), its text and whether new posts start with it. */
+function SignatureModal({ signature, brands, onClose }: { signature: Signature | null; brands: Brand[]; onClose: () => void }) {
+  const router = useRouter();
+  const [name, setName] = useState(signature?.name ?? "");
+  const [brandId, setBrandId] = useState(signature?.brand_id ?? "");
+  const [text, setText] = useState(signature?.text ?? "");
+  const [isDefault, setIsDefault] = useState(signature?.is_default ?? false);
+  const [error, setError] = useState("");
+  const [busy, start] = useTransition();
+  const save = () =>
+    start(async () => {
+      const r = await saveSignatureFor({ id: signature?.id, brandId: brandId || null, name, text, isDefault });
+      if (r.error) return setError(r.error);
+      router.refresh();
+      onClose();
+    });
+  return (
+    <Modal
+      title={signature ? "Edit signature" : "New signature"}
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button disabled={busy || !name.trim() || !text.trim()} onClick={save}>
+            {busy ? <Loader /> : null}
+            Save
+          </Button>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <Field label="Name">
+          <Input value={name} maxLength={MAX_SIGNATURE_NAME} placeholder="Team sign-off" onChange={(e) => setName(e.target.value)} />
+        </Field>
+        <Field label="Brand">
+          <Select<string>
+            ariaLabel="Brand"
+            value={brandId}
+            onChange={setBrandId}
+            options={[{ value: "", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name, dot: `var(--color-tone-${b.color})` }))]}
+          />
+        </Field>
+        <Field label="Text" aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
+          <TextArea rows={4} value={text} maxLength={MAX_SIGNATURE_TEXT} placeholder="Thanks for reading. The Crumb & Co team" onChange={(e) => setText(e.target.value)} />
+        </Field>
+        <Field label="New posts start with it" row>
+          <Switch on={isDefault} label="New posts start with it" onChange={setIsDefault} />
+        </Field>
+        {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
+      </div>
+    </Modal>
   );
 }
 
