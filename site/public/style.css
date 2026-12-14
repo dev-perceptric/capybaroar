@@ -1,8 +1,11 @@
 /* Capybaroar's site, shared by every page: the calm style of the app (Omniscient and Claritia's look), with Zite's
    yellows as the one accent. White pages, raised white cards with a soft ring, pill buttons and chips, 12px cards, 16px big
    frames, a dark gray primary. Yellow is always a fill with ink on it. Homepage sections live in home.css. */
+/* Inter, served from this site so every visitor sees it (variable: weights 100-900 and optical size). SIL OFL, fonts/LICENSE-Inter.txt */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --ink:#171717;--ink-2:#525252;--gray:#737373;--faint:#a3a3a3;--head-2:#8a8a8a;--line:#dcdcdc;--frame:#d4d4d4;--canvas:#fafafa;--shell:#f5f5f5;--panel:#fff;
+  --ink:#171717;--ink-2:#3d3d3d;--gray:#5e5e5e;--faint:#8f8f8f;--head-2:#7a7a7a;--line:#dcdcdc;--frame:#d4d4d4;--canvas:#fafafa;--shell:#f5f5f5;--panel:#fff;
   --brand:#333;--brand-h:#1f1f1f;--code:#171717;--code-ink:#f5f5f0;--code-dim:#8f8f8a;
   --y:#ffd202;--y-h:#e6bd00;--y-1:#fffced;--y-3:#fff6c7;--y-6:#fbe07a;--y-ink:#262209;
   --green-3:#e3f4ec;--green-11:#086444;--violet-3:#e9e3fd;--violet-11:#5429d6;
@@ -21,7 +24,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
-body{font:16px/1.6 var(--font);color:var(--ink);background:var(--panel);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font:16px/1.6 var(--font);color:var(--ink);background:var(--panel);text-rendering:optimizeLegibility;font-optical-sizing:auto}
 img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:inherit}
@@ -116,7 +119,7 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
 
 /* Text pages: terms, privacy, data deletion, API, 404 */
 .doc{max-width:808px;padding-top:56px;padding-bottom:16px}
-.doc h1{font-size:44px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin-bottom:20px}
+.doc h1{font-size:44px;line-height:1.08;letter-spacing:-.03em;font-weight:700;margin-bottom:20px}
 .doc h2{font-size:19px;line-height:1.35;letter-spacing:-.01em;font-weight:600;margin:36px 0 8px}
 .doc p,.doc li{margin-bottom:12px}
 .doc ul{padding-left:20px}

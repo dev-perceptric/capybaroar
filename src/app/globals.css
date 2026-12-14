@@ -35,7 +35,7 @@
   --bg-primary: #ffffff; --bg-secondary: #fafafa; --bg-tertiary: #f5f5f5; --bg-quaternary: #ededed; --bg-shell: #f5f5f5;
   --bg-inverted: #333333; --bg-danger: #fde8e8; --overlay: rgba(15, 15, 15, 0.28); --hover: rgba(15, 15, 15, 0.04);
   /* Text */
-  --text-primary: #171717; --text-body: #333333; --text-secondary: #737373; --text-tertiary: #a3a3a3; --text-light: #c4c4c4;
+  --text-primary: #171717; --text-body: #262626; --text-secondary: #5e5e5e; --text-tertiary: #8f8f8f; --text-light: #c4c4c4;
   --text-extra-light: #dcdcdc; --text-inverted: #ffffff; --text-on-accent: #ffffff; --text-danger: #b91c1c;
   /* Lines: a soft ring around panels, gray hairlines inside them */
   --border-frame: #e5e5e5; --border-strong: #d4d4d4; --border-medium: #ebebeb; --border-light: #f2f2f2; --border-blue: #e6bd00; --border-danger: #f5c2c2;
@@ -52,7 +52,7 @@
   --blue-3: #e2effd; --blue-9: #2563eb; --blue-11: #1e4f9a;
   --purple-3: #e9e3fd; --purple-9: #6d45e6; --purple-11: #5429d6;
   --pink-3: #fde8f0; --pink-9: #e0457f; --pink-11: #a61e55;
-  --gray-3: #ededed; --gray-9: #a3a3a3; --gray-11: #525252;
+  --gray-3: #ededed; --gray-9: #8f8f8f; --gray-11: #3d3d3d;
   /* Shadows: a 1px ring plus soft layers. Raised things lean on these, never a dark border. */
   --sh-rest: 0 4px 4px -12px rgba(0,0,0,.02), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.02), 0 3px 3px -1.5px rgba(0,0,0,.02), 0 1px 1px -.5px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.06);
   --sh-hover: 0 24px 24px -12px rgba(0,0,0,.04), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.04), 0 3px 3px -1.5px rgba(0,0,0,.08), 0 1px 1px -.5px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.08);
@@ -126,6 +126,8 @@
 /* Tailwind names on the tokens. `inline` keeps the var() so dark mode swaps at runtime. */
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Inter is variable, so every weight is one step heavier than the stock scale: text reads firmer. */
+  --font-weight-normal: 450; --font-weight-medium: 550; --font-weight-semibold: 650; --font-weight-bold: 700;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 4px grid in pixels, whatever the root size. The root is Twenty's 13px, so Tailwind's rem-based widths and type
@@ -282,21 +284,21 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  font-weight: 450;
 }
 
 @layer base {
   h1,
   h2,
   h3 {
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-feature-settings: "ss07" 1, "ss08" 1, "liga" 0;
   }
   b,
   strong {
-    font-weight: 600;
+    font-weight: 650;
   }
   a {
     transition: background 0.1s ease;
@@ -335,14 +337,14 @@ body {
   .label-mono {
     font-family: var(--font-sans);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 550;
     line-height: 1.5;
     color: var(--text-secondary);
   }
   /* Small metadata captions */
   .fig {
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 450;
     line-height: 1.5;
     color: var(--text-tertiary);
   }
@@ -355,7 +357,7 @@ body {
     padding: 0 var(--space-3);
     border-bottom: 1px solid var(--border-medium);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 550;
     color: var(--text-primary);
   }
   /* A section header inside a page */
@@ -364,7 +366,7 @@ body {
     align-items: center;
     gap: var(--space-2);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--text-primary);
   }
   /* Framed blocks are cards now: the old corner marks are gone. */
@@ -550,7 +552,7 @@ tr.row-sel > td {
 .legal h2 {
   margin: 2.25rem 0 0.75rem;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
 }
 .legal p,
 .legal li {
@@ -595,7 +597,7 @@ tr.row-sel > td {
 }
 .legal th {
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 550;
   border-bottom-color: var(--border-medium);
 }
 
