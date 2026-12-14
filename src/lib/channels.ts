@@ -13,14 +13,22 @@ export type Channel = { id: string; network: NetworkId; account_id: string; name
 export const appUrl = () => (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 export const redirectFor = (network: string) => `${appUrl()}/integrations/social/${network}`;
 
+const COLUMNS = "id, network, account_id, name, username, avatar, status, brand_id";
+/** Postgres "undefined column": text_limit before migration 055 runs. Channels then use their network's limit. */
+const missingColumn = (e: { code?: string } | null) => e?.code === "42703";
+
 /** The workspace's channels; `scope` keeps only these brands' (null: every channel). */
 export async function listChannels(workspaceId: string, scope: string[] | null = null): Promise<Channel[]> {
   if (scope && !scope.length) return [];
-  let q = adminClient().from("channels").select("id, network, account_id, name, username, avatar, status, brand_id, text_limit").eq("workspace_id", workspaceId);
-  if (scope) q = q.in("brand_id", scope);
-  const { data, error } = await q.order("created_at");
+  const read = (cols: string) => {
+    let q = adminClient().from("channels").select(cols).eq("workspace_id", workspaceId);
+    if (scope) q = q.in("brand_id", scope);
+    return q.order("created_at");
+  };
+  let { data, error } = await read(`${COLUMNS}, text_limit`);
+  if (missingColumn(error)) ({ data, error } = await read(COLUMNS));
   if (error) throw new Error(error.message);
-  return (data ?? []) as Channel[];
+  return (data ?? []) as unknown as Channel[];
 }
 
 /** Save connected accounts into a brand. Reconnecting the same account updates it in place and keeps its brand.
@@ -34,12 +42,11 @@ export async function saveAccounts(workspaceId: string, network: NetworkId, acco
   const known = new Set((had ?? []).map((r) => r.account_id as string));
   const connected: { id: string; workspace_id: string; brand_id: string | null; network: string; name: string }[] = [];
   for (const a of accounts) {
-    const { data: ch, error } = await db
-      .from("channels")
-      .upsert({ workspace_id: workspaceId, network, account_id: a.accountId, name: a.name, username: a.username ?? null, avatar: a.avatar ?? null, status: "active", text_limit: a.textLimit ?? null }, { onConflict: "workspace_id,network,account_id" })
-      .select("id, brand_id")
-      .single();
-    if (error) throw new Error(error.message);
+    const row = { workspace_id: workspaceId, network, account_id: a.accountId, name: a.name, username: a.username ?? null, avatar: a.avatar ?? null, status: "active" };
+    const save = (r: Record<string, unknown>) => db.from("channels").upsert(r, { onConflict: "workspace_id,network,account_id" }).select("id, brand_id").single();
+    let { data: ch, error } = await save({ ...row, text_limit: a.textLimit ?? null });
+    if (missingColumn(error)) ({ data: ch, error } = await save(row));
+    if (error || !ch) throw new Error(error?.message ?? "The channel wasn't saved");
     if (!ch.brand_id && brandId) await db.from("channels").update({ brand_id: brandId }).eq("id", ch.id).is("brand_id", null);
     connected.push({ id: ch.id as string, workspace_id: workspaceId, brand_id: (ch.brand_id as string | null) ?? brandId, network, name: a.name });
     const { error: e2 } = await db.from("channel_secrets").upsert({
