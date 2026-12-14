@@ -407,6 +407,31 @@ def wordcount(html):
     return len(re.sub(r'<[^>]+>', ' ', html).split())
 
 
+def card(p, slug, n):
+    """One card on the blog index: cover, date, read time, title, summary and how many tools it compares."""
+    day = publish_at(p) or datetime.fromisoformat(UPDATED)
+    mins = max(1, round(p['_words'] / 230))
+    noun = 'people' if p.get('people') else p.get('noun', 'tools')
+    tag = f'<span class="lx-tag">{n} {esc(noun)}</span>' if n else ''
+    q = esc((p['title'] + ' ' + p['desc'] + ' ' + p.get('keyword', '')).lower())
+    return (f'<li data-q="{q}"><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy">'
+            f'<div class="lx-ct"><p class="lx-cm"><time datetime="{day.strftime("%Y-%m-%d")}">{day.strftime("%b %-d, %Y")}</time><span aria-hidden="true">·</span><span>{mins} min read</span></p>'
+            f'<h2>{esc(p["title"])}</h2><p class="lx-cd">{esc(p["desc"])}</p>{tag}</div></a></li>')
+
+
+# The search box, "show more" and the featured newest post on the index. Without JavaScript every card shows.
+INDEX_JS = """<script>
+(()=>{const box=document.querySelector('.lx-index');if(!box)return;
+const items=[...box.querySelectorAll('.lx-cards>li')],q=box.querySelector('input'),more=box.querySelector('.lx-loadmore'),none=box.querySelector('.lx-none'),count=box.querySelector('.lx-count');
+const STEP=12;let shown=STEP+1;
+const draw=()=>{const t=q.value.trim().toLowerCase();let hits=0;
+items.forEach(li=>{const hit=!t||li.dataset.q.includes(t);if(hit)hits++;li.hidden=!(hit&&(t||hits<=shown));});
+box.classList.toggle('lx-searching',!!t);more.hidden=!!t||shown>=items.length;none.hidden=hits>0;
+count.textContent=t?hits+' of '+items.length+' guides':items.length+' guides';};
+more.addEventListener('click',()=>{shown+=STEP;draw();});q.addEventListener('input',draw);draw();})();
+</script>"""
+
+
 cards = {k: [] for k in SECTIONS}
 for p in POSTS:
     slug = f'/{sec(p)}/' + p['slug']
@@ -472,7 +497,7 @@ for p in POSTS:
     html = html.replace('content="https://capybaroar.com/img/og.jpg"', f'content="https://capybaroar.com/img/blog/{p["slug"]}.jpg"')
     html = html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
     art = {"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'], "image": f"https://capybaroar.com/img/blog/{p['slug']}.jpg",
-           "dateModified": publish_at(p).strftime('%Y-%m-%d') if publish_at(p) else UPDATED, "author": {"@type": "Organization", "name": "Capybaroar Team", "url": "https://capybaroar.com"}, "publisher": {"@type": "Organization", "name": "Capybaroar", "url": "https://capybaroar.com"},
+           "datePublished": publish_at(p).strftime('%Y-%m-%d') if publish_at(p) else UPDATED, "dateModified": publish_at(p).strftime('%Y-%m-%d') if publish_at(p) else UPDATED, "author": {"@type": "Organization", "name": "Capybaroar Team", "url": "https://capybaroar.com"}, "publisher": {"@type": "Organization", "name": "Capybaroar", "url": "https://capybaroar.com"},
            "mainEntityOfPage": "https://capybaroar.com" + slug}
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": k, "name": FACTS[it['id']]['name'], "url": f"https://capybaroar.com{slug}#{it['id']}"} for k, it in enumerate(p['items'], 1)]}
@@ -489,16 +514,25 @@ for p in POSTS:
     os.makedirs(P + sec(p), exist_ok=True)
     open(P + sec(p) + '/' + p['slug'] + '.html', 'w').write(html)
     # Newest first: scheduled posts by publish time, then the launch posts (no 'publish') in plan order.
-    cards[sec(p)].append(((publish_at(p) or datetime.min.replace(tzinfo=timezone.utc)), -p.get('order', 99), f'<li><a href="{slug}"><img src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="" loading="lazy"><h2>{esc(p["title"])}</h2><p>{esc(p["desc"])}</p></a></li>'))
+    cards[sec(p)].append(((publish_at(p) or datetime.min.replace(tzinfo=timezone.utc)), -p.get('order', 99), card(p, slug, n)))
 
 # ---------- the blog and articles indexes ----------
 for k, cs in cards.items():
     if not cs:
         continue
     bp = open(P + k + '.html').read()
-    grid = f'<div class="wrap"><ul class="lx-cards">{"".join(c for _, _, c in sorted(cs, key=lambda x: (x[0], x[1]), reverse=True))}</ul></div>'
-    bp = re.sub(r'<div class="wrap"><div class="soon">.*?</div></div>|<div class="wrap"><ul class="lx-cards">.*?</ul></div>', lambda m: grid, bp, count=1, flags=re.S)
-    assert 'lx-cards' in bp
+    ordered = [c for _, _, c in sorted(cs, key=lambda x: (x[0], x[1]), reverse=True)]
+    ordered[0] = ordered[0].replace('<li ', '<li class="lx-top" ', 1).replace('<p class="lx-cm">', '<p class="lx-cm"><span class="lx-new">Latest</span>', 1)
+    grid = (f'<div class="wrap lx-index"><div class="lx-tools"><p class="lx-count">{len(ordered)} guides</p>'
+            f'<label class="lx-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+            f'<span class="sr-only">Search guides</span><input type="search" placeholder="Search guides" autocomplete="off"></label></div>'
+            f'<ul class="lx-cards">{"".join(ordered)}</ul>'
+            f'<p class="lx-none" hidden>No guides match that search.</p>'
+            f'<div class="lx-morebar"><button class="btn ghost lx-loadmore" type="button" hidden>Show more guides</button></div></div>{INDEX_JS}')
+    bp = re.sub(r'<div class="wrap"><div class="soon">.*?</div></div>|<div class="wrap"><ul class="lx-cards">.*?</ul></div>|<div class="wrap lx-index">.*?</div></div><script>.*?</script>', lambda m: grid, bp, count=1, flags=re.S)
+    assert 'lx-index' in bp
+    if '/blog.css' not in bp:
+        bp = bp.replace('<link rel="stylesheet" href="/home.css?v=12">', '<link rel="stylesheet" href="/home.css?v=12">\n<link rel="stylesheet" href="/blog.css?v=1">', 1)
     open(P + k + '.html', 'w').write(bp)
 
 # ---------- covers and sitemap ----------
