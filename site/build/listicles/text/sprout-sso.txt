@@ -1,0 +1,455 @@
+https://support.sproutsocial.com/hc/en-us/articles/360025655491
+captured 2026-12-14
+
+Skip to main content
+Sprout Social Help Center
+Toggle mobile search
+Toggle mobile menu
+Search 
+Quick start 
+Getting started
+Configuring your account
+Understanding billing
+Release Notes
+Platforms & Solutions 
+Publishing
+Analytics & Reporting
+Engagement
+AI and Automation
+Social Listening
+Employee Advocacy
+Customer Care
+Integrations
+Tagging
+Salesforce Service Cloud
+Influencer Marketing
+Network 
+Instagram
+Facebook
+X (formerly Twitter)
+TikTok
+Threads
+LinkedIn
+WhatsApp
+Youtube
+Pinterest
+Bluesky
+Contact Us
+Need help?
+Platform
+Solutions
+Pricing
+Resources
+Search
+Need help?
+Schedule a demo
+Try for free
+Close menu
+Platform
+Quick Start
+Release Notes
+Platform & Solutions
+Networks
+Search 
+Browse Categories 
+ Getting Started
+ Configuring Your Account
+ Understand Billing
+ Publishing
+ Analytics & Reporting
+ Engagement
+ AI and Automation
+ Social Listening
+ Sprout Integrations
+ Tagging
+ Customer Care
+ Salesforce Service Cloud
+ Instagram
+ Facebook
+ X
+ Tiktok
+ Threads
+ WhatsApp
+ LinkedIn
+ YouTube
+ Pinterest
+ Bluesky
+ Getting Started
+ Configuring Your Account
+ Understand Billing
+ Publishing
+ Analytics & Reporting
+ Engagement
+ AI and Automation
+ Social Listening
+ Sprout Integrations
+ Tagging
+ Customer Care
+ Salesforce Service Cloud
+ Instagram
+ Facebook
+ X
+ Tiktok
+ Threads
+ WhatsApp
+ LinkedIn
+ YouTube
+ Pinterest
+ Bluesky
+Single Sign-on (SSO)
+Table of Contents
+
+Sprout Social offers SAML 2.0 Single Sign-on (SSO) support to our customers across web and mobile. SSO enables an employee to use a single set of managed login credentials (e.g., name and password) to access multiple applications.
+
+Note: Sprout does not support OpenID Connect (OIDC) or Web Service Federation (WS-Fed).
+
+Sprout's Support and Engineering teams can't consult on the best way to configure SSO or answer SSO questions 1:1. Instead, work with your internal IT teams or IDP provider to talk through SSO configuration and ask questions.
+
+Benefits of SSO
+
+The main benefit of implementing SSO is account security. If an employee’s permissions, access or employment status changes, their network administrator can easily disable all accounts that are associated with that user with minimal effort. Additionally, SSO creates a more seamless user login experience as it eliminates the need for employees to remember or keep track of several passwords.
+
+Supported SSO Providers
+
+Single Sign-on for Sprout Social is directly supported by the following IdPs:
+
+OneLogin
+Google
+Okta
+Azure AD
+
+Sprout Social supports SAML (Security Assertion Markup Language) 2.0 for SSO, so even if your IdP isn’t listed, you should still be compatible as long as your IdP supports SAML 2.0.
+
+Technical Specifications
+
+Collaborate with your IT/Security teams to get the required technical information to plan Sprout’s custom SSO integration. Here is some technical information your IT team may need to get the process started:
+
+Sprout supports IdP and SP initiated SSO via SAML 2.0
+Sprout AuthnRequests have an Issuer value/Entity ID that is unique to each Sprout instance. This enables you to set up separate SSO configuration for multiple Sprout instances within the same IdP. The Entity ID is provided to you when you generate the Service Provided metadata file during SSO setup (see further details in the following section)
+Sprout's Assertion Consumer Service (ASC) URL is https://app.sproutsocial.com/auth/sso/consumption
+Sprout requires that IdPs use emailAddress as their Response's Subject's NameIDPolicy or use an unspecified field to use flexible NameIDs such as EmployeeID or other unique identifier. If using unspecified NameID, an email attribute also needs to be provided.
+Sprout uses HTTP REDIRECT or POST bindings
+Sprout requires a signing certificate from you
+
+To obtain the necessary technical details and XML file, your IT/Security team needs to:
+
+Navigate to Settings > Account > Authentication Settings.
+Click Generate SP Metatdata in the SAML Sign-on Configuration section. This generates the XML file needed to set up SSO for Sprout in your organizations IdP. 
+
+On the screen, you’ll see the information that will be required by your IT/Security team to configure SSO in the IdP:
+
+Assertion Consumer Service (ACS) URL
+Issuer (this will be unique to your Sprout instance)
+And Sprout’s NameID requirements.
+
+Your IT/Security team must configure Single Sign-On for Sprout in the IdP and provide an XML file that they can upload into Sprout. 
+
+Next Steps
+
+Once the XML file is uploaded and SSO is enabled, you can configure your SSO settings
+
+ 
+
+Was this article helpful?
+
+Yes No
+
+7 out of 15 found this helpful
+Table of Contents
+Sprout Social
+Contact us
+131 S. Dearborn St Ste. 700 Chicago, IL 60603 1-866-878-3231
+Resources
+Sprout Blog
+Community
+Sprout Academy
+Resource Center
+Support
+Help center
+FAQs
+System status
+Change your language:
+Select Language
+Abkhaz
+Acehnese
+Acholi
+Afar
+Afrikaans
+Albanian
+Alur
+Amharic
+Arabic
+Armenian
+Assamese
+Avar
+Awadhi
+Aymara
+Azerbaijani
+Balinese
+Baluchi
+Bambara
+Baoulé
+Bashkir
+Basque
+Batak Karo
+Batak Simalungun
+Batak Toba
+Belarusian
+Bemba
+Bengali
+Betawi
+Bhojpuri
+Bikol
+Bosnian
+Breton
+Bulgarian
+Buryat
+Cantonese
+Catalan
+Cebuano
+Chamorro
+Chechen
+Chichewa
+Chinese (Simplified)
+Chinese (Traditional)
+Chuukese
+Chuvash
+Corsican
+Crimean Tatar (Cyrillic)
+Crimean Tatar (Latin)
+Croatian
+Czech
+Danish
+Dari
+Dhivehi
+Dinka
+Dogri
+Dombe
+Dutch
+Dyula
+Dzongkha
+Esperanto
+Estonian
+Ewe
+Faroese
+Fijian
+Filipino
+Finnish
+Fon
+French
+French (Canada)
+Frisian
+Friulian
+Fulani
+Ga
+Galician
+Georgian
+German
+Greek
+Guarani
+Gujarati
+Haitian Creole
+Hakha Chin
+Hausa
+Hawaiian
+Hebrew
+Hiligaynon
+Hindi
+Hmong
+Hungarian
+Hunsrik
+Iban
+Icelandic
+Igbo
+Ilocano
+Indonesian
+Inuktut (Latin)
+Inuktut (Syllabics)
+Irish
+Italian
+Jamaican Patois
+Japanese
+Javanese
+Jingpo
+Kalaallisut
+Kannada
+Kanuri
+Kapampangan
+Kazakh
+Khasi
+Khmer
+Kiga
+Kikongo
+Kinyarwanda
+Kituba
+Kokborok
+Komi
+Konkani
+Korean
+Krio
+Kurdish (Kurmanji)
+Kurdish (Sorani)
+Kyrgyz
+Lao
+Latgalian
+Latin
+Latvian
+Ligurian
+Limburgish
+Lingala
+Lithuanian
+Lombard
+Luganda
+Luo
+Luxembourgish
+Macedonian
+Madurese
+Maithili
+Makassar
+Malagasy
+Malay
+Malay (Jawi)
+Malayalam
+Maltese
+Mam
+Manx
+Maori
+Marathi
+Marshallese
+Marwadi
+Mauritian Creole
+Meadow Mari
+Meiteilon (Manipuri)
+Minang
+Mizo
+Mongolian
+Myanmar (Burmese)
+Nahuatl (Eastern Huasteca)
+Ndau
+Ndebele (South)
+Nepalbhasa (Newari)
+Nepali
+NKo
+Norwegian
+Nuer
+Occitan
+Odia (Oriya)
+Oromo
+Ossetian
+Pangasinan
+Papiamento
+Pashto
+Persian
+Polish
+Portuguese (Brazil)
+Portuguese (Portugal)
+Punjabi (Gurmukhi)
+Punjabi (Shahmukhi)
+Quechua
+Qʼeqchiʼ
+Romani
+Romanian
+Rundi
+Russian
+Sami (North)
+Samoan
+Sango
+Sanskrit
+Santali (Latin)
+Santali (Ol Chiki)
+Scots Gaelic
+Sepedi
+Serbian
+Sesotho
+Seychellois Creole
+Shan
+Shona
+Sicilian
+Silesian
+Sindhi
+Sinhala
+Slovak
+Slovenian
+Somali
+Spanish
+Sundanese
+Susu
+Swahili
+Swati
+Swedish
+Tahitian
+Tajik
+Tamazight
+Tamazight (Tifinagh)
+Tamil
+Tatar
+Telugu
+Tetum
+Thai
+Tibetan
+Tigrinya
+Tiv
+Tok Pisin
+Tongan
+Tshiluba
+Tsonga
+Tswana
+Tulu
+Tumbuka
+Turkish
+Turkmen
+Tuvan
+Twi
+Udmurt
+Ukrainian
+Urdu
+Uyghur
+Uzbek
+Venda
+Venetian
+Vietnamese
+Waray
+Welsh
+Wolof
+Xhosa
+Yakut
+Yiddish
+Yoruba
+Yucatec Maya
+Zapotec
+Zulu
+  Powered by Translate
+
+Download the Sprout Social app for IOS Devices in the Apple App store.Download the Sprout Social app for Android in the Google Play Store.
+
+© Copyright 2025 Sprout Social, Inc. All Rights Reserved.
+
+Privacy
+Terms of Service
+Website Terms
+Disclosure Policy
+Cookies
+Do Not Sell or Share My Personal Information
+Contact us
+
+We’re ready to help with any of your questions!
+
+Call
+
+Talk to use over the phone for additional help.
+
+1-866-878-3231
+Submit a Request
+
+Detail your request and someone will follow up.
+
+Reach out on Social
+
+Sprout Social's linkedin
+Sprout Social's instagram
+Sprout Social's youtube
+Sprout Social's tiktok
+Sprout Social's pinterest
+Sprout Social's x
+Sprout Social's facebook
+ Powered by Zendesk

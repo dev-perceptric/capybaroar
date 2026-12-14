@@ -1,0 +1,421 @@
+https://claude.com/marketplace/connectors-plugins
+captured 2026-12-14
+
+Skip to main content
+Product
+Developers
+Enterprise
+Resources
+Pricing
+Login
+Contact sales
+Try Claude
+
+Claude Marketplace
+
+Home
+Connectors and plugins
+Agents and products
+Service partners
+Connectors and plugins
+
+Bring the tools you already use into every Claude conversation.
+
+Submit a connector
+(opens in new tab)
+Submit a plugin
+(opens in new tab)
+Filter
+Category
+Commerce & shopping
+Communication
+Consumer health
+Creative
+Data & analytics
+Developer tools
+Education
+Financial services
+Health & life sciences
+Legal
+Media & entertainment
+Nonprofit
+Other
+Productivity
+Sales & marketing
+Travel
+Healthcare
+Type
+Sort
+Recommended
+Most popular
+Trending
+Newest
+A–Z
+Top connectors
+Show all 1303
+Google Drive
+
+Search, read, and upload files instantly
+
+Add Google Drive in Claude (opens in new tab)
+Gmail
+
+Draft replies, summarize threads, & search your inbox
+
+Add Gmail in Claude (opens in new tab)
+Google Calendar
+
+Manage your schedule and coordinate meetings effortlessly
+
+Add Google Calendar in Claude (opens in new tab)
+Canva
+
+Search, create, autofill, and export Canva designs
+
+Add Canva in Claude (opens in new tab)
+Notion
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+Add Notion in Claude (opens in new tab)
+Slack
+
+Send messages, create canvases, and fetch Slack data
+
+Add Slack in Claude (opens in new tab)
+Figma
+
+Generate diagrams and better code from Figma context
+
+Add Figma in Claude (opens in new tab)
+Microsoft 365
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+Add Microsoft 365 in Claude (opens in new tab)
+Atlassian
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+Add Atlassian in Claude (opens in new tab)
+Asana
+
+Connect to Asana to coordinate tasks, projects, and goals
+
+Add Asana in Claude (opens in new tab)
+HubSpot
+
+CRM context for every answer, insight, and action
+
+Add HubSpot in Claude (opens in new tab)
+Linear
+
+Manage issues, projects & team workflows in Linear
+
+Add Linear in Claude (opens in new tab)
+Top plugins
+Show all 690
+Frontend Design
+
+Frontend design skill for UI/UX implementation
+
+Superpowers
+
+Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
+
+Code Review
+
+Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+
+Context7
+
+Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+
+Code Simplifier
+
+Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+
+Playwright
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+Trending connectors
+Show all 7
+Intuit Accountant Suite
+Trending
+
+Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+
+Add Intuit Accountant Suite in Claude (opens in new tab)
+Shopping by Supraise
+Trending
+
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+
+Add Shopping by Supraise in Claude (opens in new tab)
+Subtotal: For Shoppers
+Trending
+
+Link your retail accounts, ask about your own purchases at Walmart, Target, Amazon and more, and choose which brands receive them.
+
+Add Subtotal: For Shoppers in Claude (opens in new tab)
+RailCore
+Trending
+
+Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
+
+Add RailCore in Claude (opens in new tab)
+Zoho People
+Trending
+
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+
+Add Zoho People in Claude (opens in new tab)
+Taskaid
+Trending
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+Add Taskaid in Claude (opens in new tab)
+Rampify
+Trending
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+Add Rampify in Claude (opens in new tab)
+All connectors
+
+1303 connectors
+
+Google Calendar
+
+Manage your schedule and coordinate meetings effortlessly
+
+Add Google Calendar in Claude (opens in new tab)
+Gmail
+
+Draft replies, summarize threads, & search your inbox
+
+Add Gmail in Claude (opens in new tab)
+Google Drive
+
+Search, read, and upload files instantly
+
+Add Google Drive in Claude (opens in new tab)
+Notion
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+Add Notion in Claude (opens in new tab)
+Canva
+
+Search, create, autofill, and export Canva designs
+
+Add Canva in Claude (opens in new tab)
+Slack
+
+Send messages, create canvases, and fetch Slack data
+
+Add Slack in Claude (opens in new tab)
+Microsoft 365
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+Add Microsoft 365 in Claude (opens in new tab)
+Shopping by Supraise
+Trending
+
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+
+Add Shopping by Supraise in Claude (opens in new tab)
+Atlassian
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+Add Atlassian in Claude (opens in new tab)
+Figma
+
+Generate diagrams and better code from Figma context
+
+Add Figma in Claude (opens in new tab)
+Asana
+
+Connect to Asana to coordinate tasks, projects, and goals
+
+Add Asana in Claude (opens in new tab)
+HubSpot
+
+CRM context for every answer, insight, and action
+
+Add HubSpot in Claude (opens in new tab)
+Zoho People
+Trending
+
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+
+Add Zoho People in Claude (opens in new tab)
+Linear
+
+Manage issues, projects & team workflows in Linear
+
+Add Linear in Claude (opens in new tab)
+Taskaid
+Trending
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+Add Taskaid in Claude (opens in new tab)
+monday.com
+
+monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio status, and critical paths.
+
+Add monday.com in Claude (opens in new tab)
+Zoom for Claude
+
+Search, recap, and act on your Zoom meetings
+
+Add Zoom for Claude in Claude (opens in new tab)
+Supabase
+
+Manage databases, authentication, and storage
+
+Add Supabase in Claude (opens in new tab)
+Box
+
+Search, edit and get insights on your Box content
+
+Add Box in Claude (opens in new tab)
+Rampify
+Trending
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+Add Rampify in Claude (opens in new tab)
+Shopify
+
+Build, manage, and analyze your Shopify store
+
+Add Shopify in Claude (opens in new tab)
+PubMed
+
+Search biomedical literature from PubMed
+
+Add PubMed in Claude (opens in new tab)
+Granola
+
+The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
+
+Add Granola in Claude (opens in new tab)
+ElevenLabs
+
+Manage your ElevenAgents voice agents in your chat
+
+Add ElevenLabs in Claude (opens in new tab)
+View more
+
+© 2026 Anthropic PBC
+
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Tag
+Claude Science
+Claude Security
+Claude Ship
+Code Review
+Download app
+Pricing
+Log in
+Capabilities
+Artifacts
+Design
+Connectors
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Enterprise
+Overview
+Claude Code for Enterprise
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Small business
+Programs
+Campus
+Frontier Academy
+Scientists
+Startups
+Developers
+Developer docs
+Developer blog
+Community
+Console
+Engineering at Anthropic
+Platform
+Overview
+Marketplace
+Claude on AWS
+Google Cloud
+Microsoft Foundry
+Managed Agents
+Resources
+Overview
+Articles
+Webinars
+Changelog
+Claude partner network
+Claude Academy
+Customer stories
+Events
+Powered by Claude
+Service partners
+Help and security
+Availability
+Check files
+Regional compliance
+Report abuse
+Security and compliance
+Status
+Support center
+Company
+Anthropic
+Careers
+Policy
+Research
+Anthropic news
+Policy on the AI Exponential
+Responsible Scaling Policy
+Transparency
+Terms and policies
+Privacy choices
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Terms of Service: US K-12
+Data Processing Agreement: US K-12
+Usage Policy
+Add to Preferred Sources
+English

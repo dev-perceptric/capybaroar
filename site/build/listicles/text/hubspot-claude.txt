@@ -1,0 +1,384 @@
+https://www.hubspot.com/claude/connector
+captured 2026-12-14
+
+___
+Skip to content
+English
+Select a language
+High Contrast
+Customer Support
+Contact Sales
+Log in
+About
+About
+Products
+Products
+Solutions
+Solutions
+Pricing
+Resources
+Resources
+Start free or get a demo
+The HubSpot Connector for Claude
+
+Get personalized insights from your HubSpot business context and take action, right in Claude.
+
+Get the connector
+
+The HubSpot connector for Claude is available on web, mobile, and desktop versions of Claude.
+
+Actionable insights in Claude, backed by HubSpot
+
+Without knowledge about your business, every AI conversation starts from zero: no memory of past customers, decisions, or what's already worked. The HubSpot connector for Claude fixes that.
+
+
+
+A new way to work with HubSpot in Claude
+
+Start in the Claude sidebar. Open HubSpot to see what needs your attention first, from a lead waiting on a reply to your tasks and setup steps.Start a follow-up chat, and Claude drafts the email from your HubSpot context. Make any changes you want, then send it through HubSpot. You can add tasks and import your contacts too — all without leaving Claude.
+
+Built for every team
+Sales
+
+Close more deals without leaving the conversation
+
+Pull deal stages and recent activity on any company or contact
+Find leads that have gone cold and need reengagement
+Log call notes and create follow-up tasks
+Marketing
+
+Find out what’s working, then act on it
+
+Pull campaign performance
+Ask Claude to show which segments are converting the best
+Import a list of event registrants and create follow-up emails
+Customer Success
+Show up to every customer conversation with the full picture
+
+Surface churn signals
+Flag renewal risk across your book of business
+Pull complete account history
+Support
+Clear your queue faster
+
+Pull open tickets by priority
+Spot patterns across support channels
+Log notes on open tickets and summarize resolutions
+How to set up the HubSpot connector for Claude
+
+Ensure your Super Admin or a user with App Marketplace Permissions completes the HubSpot setup first. Once it’s enabled, others in your organization can connect by following the same steps.
+
+Step 1 - Start on Claude web, desktop, or mobile
+Go to Settings, and select Customize. Click Browse and search for HubSpot.
+Step 2 - Connect HubSpot to Claude
+
+You'll be directed to create a HubSpot account or sign into an existing one.
+
+Step 3 - Confirm permissions and access
+ Finish the connection by selecting what the connector can access in your HubSpot account.
+Step 4 - Start using HubSpot in Claude
+Open HubSpot from Claude’s sidebar, see who’s waiting on a reply, and send your first follow-up. Or start a new chat and ask Claude for help with your sales, marketing, customer success, or support tasks.
+
+
+Get HubSpot in Claude today
+
+Get the HubSpot connector for Claude to turn what HubSpot knows about your customers into answers you can act on. 
+
+Get the connector
+Features by tier
+
+Works on all HubSpot tiers. You need a paid Anthropic subscription (Pro, Max, Team, or Enterprise). Some capabilities require specific HubSpot hubs.
+
+	HUBSPOT FREE	STARTER	PRO	ENTERPRISE	REQUIRES
+
+Read: contacts, companies, deals, tickets
+
+	
+	
+	
+	
+	
+—
+
+
+Read: engagement history (emails, calls, meetings, notes, tasks)
+
+
+	
+	
+	
+	
+	
+—
+
+
+Read: users, line items, quotes, invoices, orders, carts, products, subscriptions, object lists
+
+	
+	
+	
+	
+	
+—
+
+
+Write: create/update contacts, companies, deals, tickets, line items, products
+
+
+	
+	
+	
+	
+	
+—
+
+
+
+Write: log notes, calls, meetings, tasks, and emails as engagements
+
+
+	
+	
+	
+	
+	
+—
+
+
+Campaign management and attribution
+
+
+	
+—
+	
+—
+	
+	
+	
+Marketing Hub Pro & Enterprise
+
+
+Landing page and website page creation, content analytics
+
+
+	
+	
+	
+	
+	
+Marketing Hub Pro & Enterprise
+
+
+
+Conversations inbox (read)
+
+
+	
+	
+	
+	
+	
+Any paid hub
+
+
+Help Desk (read)
+
+
+	
+	
+	
+	
+	
+Service Hub Starter, Pro, & Enterprise
+
+
+Quotes and revenue objects
+
+
+	
+—
+	
+—
+	
+	
+	
+Revenue Hub Pro & Enterprise
+
+
+
+Leads record access
+
+
+	
+	
+	
+	
+	
+—
+
+
+Data visualization (Claude artifacts)
+
+
+	
+	
+	
+	
+	
+—
+
+
+AEO tools
+
+	
+—
+	
+—
+	
+	
+	
+—
+
+
+Data model configuration
+
+	
+	
+	
+	
+	
+—
+
+ Click to enlarge
+From buyer intent to live campaign, in one Claude conversation.
+Watch Claude use the HubSpot connector to find companies showing high buying intent, build a contact list, draft an email, and create a landing page. Everything is added to one HubSpot campaign, and you review each asset before anything goes out.
+Watch the demo
+Frequently Asked Questions
+What is the HubSpot connector for Claude?
+Is the HubSpot connector for Claude free?
+How do I use the HubSpot connector for Claude to manage my sales pipeline?
+How do I use the HubSpot connector for Claude to improve marketing campaigns?
+How does the connector handle user permissions?
+What can I do when I open HubSpot in Claude?
+Popular Features
+All Products and Features
+All Products and Features
+HubSpot AEO
+HubSpot AEO
+Free Meeting Scheduler App
+Free Meeting Scheduler App
+Email Tracking Software
+Email Tracking Software
+AI Content Writer
+AI Content Writer
+AI Website Generator
+AI Website Generator
+Email Marketing Software
+Email Marketing Software
+Lead Management Software
+Lead Management Software
+AI Prospecting Agent
+AI Prospecting Agent
+Free Website Builder
+Free Website Builder
+Free Landing Page Builder
+Free Landing Page Builder
+Free Online Form Builder
+Free Online Form Builder
+Free Chatbot Builder
+Free Chatbot Builder
+Free Live Chat Software
+Free Live Chat Software
+Marketing Analytics
+Marketing Analytics
+Breeze Assistant
+Breeze Assistant
+Free Web Hosting
+Free Web Hosting
+Free Tools
+See All Free Business Tools
+See All Free Business Tools
+AI Search Grader
+opens in a new tab
+AI Search Grader
+AI Search Sensor
+opens in a new tab
+AI Search Sensor
+Make My Persona
+opens in a new tab
+Make My Persona
+Email Signature Generator
+Email Signature Generator
+Free Business Templates
+Free Business Templates
+Software Comparisons Library
+Software Comparisons Library
+Website Templates
+Website Templates
+Connector for Claude
+Connector for Claude
+Company
+About Us
+About Us
+Careers
+Careers
+Management Team
+Management Team
+Board of Directors
+Board of Directors
+Investor Relations
+opens in a new tab
+Investor Relations
+Blog
+opens in a new tab
+Blog
+Sustainability
+Sustainability
+AI Instructions
+AI Instructions
+Contact Us
+Contact Us
+Customers
+Customer Support
+opens in a new tab
+Customer Support
+Join a Local User Group
+Join a Local User Group
+Partners
+All Partner Programs
+All Partner Programs
+Solutions Partner Program
+Solutions Partner Program
+Technology Partner Program
+Technology Partner Program
+HubSpot for Startups
+opens in a new tab
+HubSpot for Startups
+Affiliate Program
+Affiliate Program
+Facebook
+Instagram
+Youtube
+Twitter
+Linkedin
+Reddit
+Tiktok
+
+Copyright © 2026 HubSpot, Inc.
+
+Legal Center
+ 
+Privacy Policy
+ 
+Security
+ 
+Website Accessibility
+ 
+Manage Cookies
+Your Privacy Choices
+
+We use cookies to improve HubSpot’s site. Some cookies are necessary for our website and services to function properly. Other cookies are optional and help personalize your experience, including advertising and analytics. You can consent to all cookies, decline all optional cookies, or manage optional cookies. Without a selection, our default cookie settings will apply. You can change your preferences at any time. To learn more, check out our Cookie Policy.
+
+Accept All
+Decline All
+Manage Cookies

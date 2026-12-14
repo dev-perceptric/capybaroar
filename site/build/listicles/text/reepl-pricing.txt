@@ -1,0 +1,541 @@
+https://reepl.io/pricing
+captured 2026-12-14
+
+Try everything in Premium for 7 days.
+Reepl
+Product
+Solutions
+Resources
+Pricing
+Login
+Sign up
+
+Per seat, monthly or yearly
+
+Pricing
+
+Every paid plan writes in your voice, schedules to LinkedIn®, X and Reddit, and works from Claude and ChatGPT. Try Premium for 7 days with 1,000 AI credits.
+
+Personal
+Agency
+2 months free yearly
+Monthly
+Yearly
+
+Free
+
+For trying Reepl on LinkedIn® and Reddit.
+
+$0
+forever
+
+Start free
+Channels
+X and Reddit accounts
+1
+Brands
+AI posts a month
+~8
+Scheduling
+Post now
+Carousels
+AI images a month
+Own key
+Andy, AI agent
+Claude, ChatGPT
+AI credits a month
+100
+
+Also included:
+
+Composer and 5 drafts
+Reddit listening: 5 keywords, 3 subreddits
+Chrome extension: draft comments with AI
+
+Pro
+
+For founders who want Andy writing with them, every week.
+
+$20
+$17
+/seat/month
+
+Get started
+Channels
+X and Reddit accounts
+1
+Brands
+1
+AI posts a month
+~330
+Scheduling
+Unlimited
+Carousels
+Unlimited
+AI images a month
+~40
+Andy, AI agent
+Claude, ChatGPT
+AI credits a month
+4,000
+
+Also included:
+
+Writing style trained on your posts
+Post Grader: buyer fit before you post
+Ideas from Notion, Google Docs, Airtable and call notes
+Approvals, analytics, API, Zapier and Make
+Reddit listening: 20 keywords, 10 subreddits
+
+Premium
+
+7-day trial
+
+For founders who sell on LinkedIn®, X and Reddit.
+
+$30
+$25
+/seat/month
+
+Start 7-day trial
+Channels
+X and Reddit accounts
+3
+Brands
+3
+AI posts a month
+~830
+Scheduling
+Unlimited
+Carousels
+Unlimited
+AI images a month
+~100
+Andy, AI agent
+Claude, ChatGPT
+AI credits a month
+10,000
+
+Everything in Pro, and:
+
+Signals: topics rising in your niche
+X mentions feed and X DM inbox
+Articles to WordPress, Ghost and X
+Claude Sonnet and GPT Sol models
+Reddit listening: 100 keywords, 25 subreddits
+
+Max
+
+For daily posters who want the most room.
+
+$80
+$67
+/seat/month
+
+Get started
+Channels
+X and Reddit accounts
+10
+Brands
+10
+AI posts a month
+~2,000
+Scheduling
+Unlimited
+Carousels
+Unlimited
+AI images a month
+~250
+Andy, AI agent
+Claude, ChatGPT
+AI credits a month
+25,000
+
+Everything in Premium, and:
+
+Claude Sonnet for Andy's routines
+Links inside X posts
+The most AI credits for daily posting
+
+Post and image counts are what the monthly AI credits cover. Writing, scheduling and editing your own posts never use credits. Bring your own AI key on any plan.
+
+Compare plans
+
+What's in each plan
+Create
+
+Composer and drafts
+	5 drafts	Unlimited	Unlimited	Unlimited
+
+Writing style trained on your posts
+	
+	
+	
+	
+
+
+Carousel generator
+	
+	
+	
+	
+
+
+AI images in the composer
+	Your own key	
+	
+	
+
+
+Post Grader: buyer, platform and voice fit
+	
+	
+	
+	
+
+
+Templates
+	
+	
+	
+	
+
+Andy
+
+Andy, AI agent and content coach
+	
+	
+	
+	
+
+
+Plan a content calendar with Andy
+	Plan only	
+	
+	
+
+
+Claude Sonnet for Andy's scheduled routines
+	
+	
+	
+	
+
+Publish
+
+Post now on LinkedIn® and Reddit
+	
+	
+	
+	
+
+
+X and Reddit accounts per channel
+	1	1	3	10
+
+Schedule and queue
+	
+	
+	
+	
+
+
+Post on X
+	
+	
+	
+	
+
+
+Links inside X posts
+	
+	
+	
+	
+
+
+X Articles
+	
+	
+	
+	
+
+
+Write long-form articles
+	
+	
+	
+	
+
+
+Publish articles to WordPress and Ghost
+	
+	
+	
+	
+
+Engage
+
+Reddit listening (keywords, subreddits)
+	5, 3	20, 10	100, 25	100, 25
+
+X mentions and following feed
+	
+	
+	
+	
+
+
+X DM inbox
+	
+	
+	
+	
+
+Ideas
+
+Idea Feed from your posts, comments and docs
+	
+	
+	
+	
+
+
+Collections of saved posts
+	2 collections	Unlimited	Unlimited	Unlimited
+
+Notion, Google Docs, Airtable and call notes
+	
+	
+	
+	
+
+
+YouTube video to post
+	
+	
+	
+	
+
+
+Signals: topics rising in your niche
+	
+	
+	
+	
+
+Teams
+
+Shared workspace and teammates
+	
+	
+	
+	
+
+
+Approval before anything goes out
+	
+	
+	
+	
+
+
+Brands: group channels by brand
+	
+	1	3	10
+Analytics
+
+Post analytics
+	
+	
+	
+	
+
+
+X analytics
+	
+	
+	
+	
+
+Everywhere you work
+
+Chrome extension: draft comments with AI
+	
+	
+	
+	
+
+
+Claude and ChatGPT, through MCP
+	
+	
+	
+	
+
+
+Reepl CLI in your terminal
+	
+	
+	
+	
+
+
+Slack
+	
+	
+	
+	
+
+
+Developer API, Zapier and Make
+	
+	
+	
+	
+
+
+Webhooks
+	
+	
+	
+	
+
+AI models and credits
+
+Built-in models in Andy chat
+	Gemma 4, GPT-OSS, Kimi K2.6	+ GPT Terra, GPT Luna	+ GPT Sol, Claude Sonnet	Same as Premium
+
+Bring your own AI key
+	
+	
+	
+	
+
+
+Custom model training on your content
+	
+	
+	
+	
+
+
+AI credits a month
+	100	4,000	10,000	25,000
+
+Add-on credits, valid 12 months
+	
+	
+	
+	
+
+Team plans are the same plans with seats. Agency plans include client workspaces and do not post to X.
+
+Add-on credits
+Need more than your monthly quota?
+
+Grab additional credits anytime, without changing your subscription. Slide to the amount you need and check out in a click.
+
+All purchased credits come with one-year validity. They are automatically added to your monthly quota, and any unused credits roll over to the next month.
+2,500credits
+$25
+Min. 500
+$5 per 500 credits
+Max. 5,000
+Add 2,500 credits · $25
+
+Plans
+
+What do the plans include?
+
+Pro adds Andy, scheduling to LinkedIn®, X and Reddit, a writing style trained on your posts, carousels, the Post Grader and ideas from Notion, Google Docs, Airtable and call notes. Premium adds Signals, the X mentions feed and DM inbox and article publishing. Max adds Claude Sonnet for Andy's routines, links inside X posts and the most credits.
+
+How does the Premium trial work?
+
+Try Premium for 7 days for a small fee, about $1 in the US (the amount is set for your region at checkout). You get 1,000 AI credits to use. After 7 days it continues as Premium monthly, and you can cancel anytime in Settings. One trial per person.
+
+What can I do on the Free plan?
+
+Write in the composer, post now to LinkedIn® and Reddit, keep five drafts, track five keywords across three subreddits with Reddit listening and use 100 AI credits a month.
+
+Credits
+
+What are credits, and when are they used?
+
+Credits meter AI work. Generating a draft, a carousel, an image, a reply or an Andy task uses credits when it completes. Browsing, scheduling and editing never do. Each paid plan includes a monthly amount: 4,000 on Pro, 10,000 on Premium and 25,000 on Max.
+
+Can I use my own AI key?
+
+Yes, on every plan, Free included. Connect your own OpenAI, Anthropic, Gemini or OpenRouter key in settings. Those generations are billed by your AI provider, and each still uses one Reepl credit. Claude Opus is included on Max; on other paid plans it needs your own Anthropic key.
+
+Do credits reset or expire?
+
+Plan credits refresh at the start of each billing period. Purchased add-on credits are valid for one year and stack on top of your plan credits.
+
+What happens if I run out of credits?
+
+Everything that doesn't need AI keeps working. You can top up with add-on credits at any time or move to a bigger plan.
+
+Billing
+
+Can I cancel my subscription?
+
+Yes. There is no contract. Cancel from settings at any time and your access continues until the end of the current billing period.
+
+Does Reepl offer refunds?
+
+Yes. Yearly plans can be refunded within 14 days of purchase. If your Premium trial renews and you change your mind, you can get back the unused days of that first month, less the payment processing fee, within 14 days, as long as you've used fewer than 2,000 AI credits. Ask in Settings or email hello@reepl.io.
+
+Ask AI about us
+Create content that gets leads, not likes.
+
+Reepl learns what you sell, finds what your buyers are deciding on, and checks every post before it goes out.
+
+Get started free
+Add to Claude
+Reepl
+
+Plan, write, schedule and reply on LinkedIn®, X and Reddit, with an AI coach that knows what you sell.
+
+Apps
+
+Product
+Content Scheduler
+AI Co-Pilot
+Claude / ChatGPT MCP
+Chrome Extension
+Inbox
+LinkedIn® analytics
+CLI
+Integrations
+Solutions
+Solo Founders
+Teams
+Agencies
+Sales Reps
+Coaches
+Free Tools
+LinkedIn® Video Downloader
+X Video Downloader
+Image Metadata Remover
+Free Virality Checker
+Profile Optimisation
+Free Best Time Finder
+Explore All
+Resources
+Blog
+Help Docs
+Changelog
+API & Developers
+All comparisons
+Viral Template Library
+Download
+Company
+About
+Wall of Love
+Affiliate Program
+Partner Deals
+Responsible AI
+Contact Us
+
+Reepl is not affiliated with, endorsed by, or sponsored by LinkedIn® Corporation. LinkedIn® is the registered trademark of LinkedIn® Corporation or its affiliates. The use of the LinkedIn® trademark in connection with this product does not signify any affiliation with or endorsement by LinkedIn® Corporation or its affiliates.

@@ -1,0 +1,96 @@
+https://www.dashsocial.com/security
+captured 2026-12-14
+
+Platform
+Vision AI
+Pricing
+Resources
+Log In
+Get a Demo
+About Security
+PRODUCT SECURITY
+Permissions - Dash Social enables permission levels within the app to be set for your teammates. Permissions can be set to include app settings, billing, and user data.
+SSO - Dash Social enforces Single Sign-on (SSO) which allows brands to authenticate users in their own systems without requiring them to enter additional login credentials.
+Password and Credential Storage - Along with SSO, Dash Social enforces a password complexity standard. Credentials are stored using secure hash algorithms.
+Uptime - As outlined in Dash Social's Service Level Agreement.
+NETWORK AND APPLICATION SECURITY
+Data Hosting and Storage - Dash Social services and data are hosted in Amazon Web Services (AWS) facilities in the USA.
+Virtual Private Cloud - All of our servers are within our own virtual private cloud (VPC) with network access control lists that prevent unauthorized requests.
+Encryption - All data sent to or from Dash Social is encrypted in transit using 256 bit encryption. Our API and application endpoints are TLS/SSL only and score an “A” rating on Qualys SSL Labs‘ tests.
+Failover and DR - Dash Social infrastructure and data is spread across two AWS availability zones, built with disaster recovery in mind.
+Back Ups and Monitoring - Dash Social uses Amazon RDS daily backup solution for databases that contain customer data.
+Permissions and Authentication - Dash Social is served 100% over https. Access to customer data is limited to authorized employees who require it for their job. Dash Social runs a zero-trust corporate network. There are no corporate resources or additional privileges that come from being on Dash Social’s network. We have Single Sign-on (SSO), 2-factor authentication (2FA) and strong password policies on GitHub, Google, AWS, MongoDB, and Dash Social to ensure access to cloud services are protected.
+Incident Response - Dash Social implements a protocol for handling security events which includes escalation procedures, rapid mitigation and post mortems. All employees are informed of our policies.
+Additional Security Features
+Confidentiality - All Dash Social employment contracts include a confidentiality agreement that must be signed and returned prior to commencing employment.
+Training - Annual Security and Awareness training is completed by all Dash Social employees.
+Policies - Dash Social has developed, and frequently update, a comprehensive set of security policies. These policies cover a wide-range of topics and are shared with all employees.
+PCI Obligations - All credit card payments made to Dash Social are administered through our partner, Stripe. Details about their security setup and PCI compliance can be found at Stripe’s security page. As a merchant of Stripe, Dash Social is also PCI Compliant.
+
+See Dash Social's Responsible Disclosure Program.
+
+Platform
+Listen
+Create
+Distribute
+Engage
+Measure
+Perform
+
+View More
+
+Integrations
+API
+AI
+Vision AI
+Agents
+MCP
+Industries
+Beauty
+CPG, Food and Beverage
+Fashion and Luxury
+Home
+Media and Publishing
+Retail
+
+View More
+
+Resources
+Case Studies
+Guides
+Benchmarks
+Blog
+State of Creative AI Report
+Social Media Trends
+Webinars
+Templates
+
+View More
+
+Compare
+Dash Social vs. Emplifi
+Dash Social vs. Sprinklr
+Dash Social vs. Sprout Social
+Dash Social vs. Hootsuite
+
+View More
+
+Company
+About
+Careers We're Hiring!
+Diversity, Equity, and Inclusion
+Life at Dash Social
+Newsroom
+Trust Center
+Contact
+Hey AI, meet Dash
+© 2026 DASH SOCIAL
+Terms of Service
+Privacy Policy
+Security
+Sitemap
+1-844-200-DASH
+
+Social Media Benchmark Reports
+
+Know where you stand next to the brands setting the bar on social.

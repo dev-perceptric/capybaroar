@@ -192,5 +192,9 @@
   {"id": "sparktoro", "name": "SparkToro", "domain": "sparktoro.com", "home": "https://sparktoro.com", "pricing": "https://sparktoro.com/pricing"},
   {"id": "audiense", "name": "Audiense", "domain": "audiense.com", "home": "https://www.audiense.com", "pricing": "https://www.audiense.com/try-audiense/"},
   {"id": "birdeye", "name": "Birdeye", "domain": "birdeye.com", "home": "https://birdeye.com", "pricing": "https://birdeye.com/pricing/"},
-  {"id": "klaviyo", "name": "Klaviyo", "domain": "klaviyo.com", "home": "https://www.klaviyo.com", "pricing": "https://www.klaviyo.com/pricing"}
+  {"id": "klaviyo", "name": "Klaviyo", "domain": "klaviyo.com", "home": "https://www.klaviyo.com", "pricing": "https://www.klaviyo.com/pricing"},
+  {"id": "meetedgar", "name": "MeetEdgar", "domain": "meetedgar.com", "home": "https://meetedgar.com", "pricing": "https://meetedgar.com/pricing"},
+  {"id": "recurpost", "name": "RecurPost", "domain": "recurpost.com", "home": "https://recurpost.com", "pricing": "https://recurpost.com/plans-and-pricing/"},
+  {"id": "perfectpost", "name": "PerfectPost", "domain": "perfectpost.social", "home": "https://perfectpost.social", "pricing": "https://perfectpost.social/#pricing"},
+  {"id": "reepl", "name": "Reepl", "domain": "reepl.io", "home": "https://reepl.io", "pricing": "https://reepl.io/pricing"}
 ]

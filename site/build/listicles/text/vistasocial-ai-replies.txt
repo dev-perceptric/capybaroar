@@ -1,0 +1,438 @@
+https://support.vistasocial.com/hc/en-us/articles/11761321250331
+captured 2026-12-14
+
+Skip to main content
+Submit a request Sign in
+Vista Social  AI & Automations  AI Assistant
+Articles in this section
+Brain (formerly AI Training & Knowledge): Getting Started
+How to set up your brand voice for AI Studio
+Crafting social posts with AI Assistant on mobile
+How to craft social posts with AI Studio
+How to reply to messages and comments with AI Studio
+How to respond to reviews with AI Studio
+How to generate images with AI on Vista Social
+How to generate videos with AI in Vista Social
+Smart Publishing with AI
+How to reply to messages and comments with AI Studio
+ Matthew A
+Follow
+Not yet followed by anyone
+Plan	✓ Professional   ✓ Advanced   ✓ Scale   ✓ Enterprise
+
+ 
+
+AI Studio helps you write replies to comments, direct messages and mentions right from the Inbox. It starts from the message you're replying to and suggests a few versions in your brand voice, so you can pick one, edit it and send.
+
+ 
+
+How to reply with AI Studio
+Go to Inbox and open the conversation. Click the message you want to answer, so it shows next to Replying to.
+Click the AI Studio icon (the sparkle) in the reply toolbar.
+
+ 
+
+AI Studio opens on the Text tab and writes 3 versions right away, starting from "Reply to" and the message.
+Change the options if you need to, then click Generate 3 versions. Use the arrow next to it to get 1 to 5 versions.
+Click Use this on the version you like. It goes into the reply box, where you can edit it before you send.
+
+ 
+
+ 	
+
+Note
+
+AI Studio never sends a reply on its own. You always review the text and click send yourself.
+
+
+ 
+
+ 
+
+Guided and Custom
+
+Use the toggle at the top of the Text tab to choose how you want to work.
+
+Guided
+
+Guided improves the draft in the Starting from your draft box. You can set:
+
+Brand voice: the voice saved for the profile group, for example warm and calm for a yoga studio
+Brain: a knowledge base the AI can use, so replies include the right details about your products, services or policies
+Tone: for example Friendly, Formal or Empathetic
+Format: for example Shorten, Rephrase or Summarize
+Goal: for example Engage, Build trust or Get clicks
+Call to action: for example DM, Book call or Follow
+
+Click + more under any option to see the full list.
+
+ 
+
+Custom
+
+Custom lets you describe the reply in your own words. For example:
+
+"Thank them for the kind words, say we'd love them to repost and ask them to tag @asoulfulspace_. Keep it to two short sentences."
+
+The more detail you give about tone, length and what to mention, the closer the result will be.
+
+ 
+
+Options for each version
+Use this: adds the version to the reply box
+Copy: copies the text
+⋯ → Replace the reply: replaces any text already in the reply box
+⋯ → Save as snippet: saves the version as a saved reply. Choose a reply group or create a new one, then click Continue
+⋯ → Remove: removes the version from the list
+
+ 
+
+Need more back and forth? Click Continue in Ask Vista at the bottom of AI Studio to keep working on the reply in a chat.
+
+ 
+
+Best practices
+Pick a Brain when the reply needs facts, like class times, prices or return policies
+Save common answers with Save as snippet, so your team can reuse them without generating again
+Keep replies short for comments, and use the Shorten format if a version runs long
+Always review names, dates and links before you send
+
+ 
+
+Frequently Asked Questions
+
+Q: Can AI Studio reply in another language?
+
+A: Yes. AI Studio writes in English by default. Switch to Custom and say which language to use, for example "Reply in Spanish".
+
+ 
+
+Q: Where did AI Assistant go?
+
+A: AI Assistant is now AI Studio. Click the same sparkle icon in the reply toolbar to open it.
+
+ 
+
+Q: Does AI Studio use credits?
+
+A: Yes. Generating replies uses AI credits from your plan. The bottom of AI Studio shows how many credits you have left.
+
+ 
+
+Need help?
+
+Reach out to our support team, and we are happy to help.
+
+ 
+
+Related Reading:
+
+How to craft social posts with AI Studio
+
+How to set up your brand voice for AI Studio
+
+How to save replies to reuse in the Inbox
+
+ 
+
+Sign up now and try Vista Social for 14 days, free!
+
+ 
+ 
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Related articles
+How to reply to conversations in the Inbox
+How to respond to reviews with AI Studio
+Inbox message options
+Getting started with the Social Inbox
+How to allow access to messages in Instagram
+
+Table of contents
+
+How to reply with AI Studio
+Guided and Custom
+Options for each version
+Best practices
+Frequently Asked Questions
+Vista Social
+English (United States) 
+
+---
+
+https://support.vistasocial.com/hc/en-us/articles/49115170173339
+captured 2026-12-14
+
+Skip to main content
+Submit a request
+Sign in
+Vista Social
+AI & Automations
+Ask Vista
+  Articles in this section
+Getting started with Ask Vista
+How to set up Vista Social with the implementation workbook and Ask Vista
+Introducing Ask Vista
+Ask Vista document generation
+Ask Vista preferences and memory
+Ask Vista skills
+How to attach files to Ask Vista
+Ask Vista agents
+How to create an agent that runs other agents
+Ask Vista in Microsoft Teams: get answers from Vista Social without leaving Teams
+See more
+Getting started with Ask Vista
+ 
+Vie
+Follow
+Not yet followed by anyone
+Plan	✓ Professional   ✓ Advanced   ✓ Scale   ✓ Enterprise
+
+ 
+
+Ask Vista is the AI assistant built into Vista Social. Ask it a question, hand it a job or put an agent on a schedule, and it works from the profiles, posts, inbox and reports already in your account. There is nothing to install.
+
+Follow these six steps in your first week. For a full tour of what Ask Vista can do, see Introducing Ask Vista.
+
+ 
+
+Step 1: Open Ask Vista and ask your first question
+
+Press X on your keyboard from any page in Vista Social. Ask Vista opens in a panel on the right with a chat box, a few suggested asks and your recent chats. Click Open full Ask Vista for more room. You can also click the Ask Vista icon at the top of the left menu to open the full page, type in the What would you like to do today? box at the top of your dashboard, or use the Vista Social mobile app.
+
+Type your request, or click the microphone to say it. Use the profile selector in the chat box to choose which profiles Ask Vista looks at. Then keep the conversation going with follow-ups like "make it shorter" or "do the same for Instagram."
+
+Try asking:
+
+"How did my profiles perform last week? Keep it to 5 bullet points."
+"What should I post about today?"
+"Who in the inbox should I reply to first?"
+	
+
+Tip
+
+If you want Ask Vista to be the first thing you see, turn on Open Ask Vista first in Ask Vista settings.
+
+ 
+
+Step 2: Tell Ask Vista about you
+
+Preferences are a few lines about you and how you like answers: your role, the brands you manage, caption length, whether you want numbers in a table. Ask Vista reads them in every chat, so you never have to repeat yourself. Preferences are personal, so your teammates don't see them.
+
+There are three ways to add them:
+
+Open Ask Vista settings and click Add under Preferences.
+Say "remember that..." in any chat, for example "Remember that I always want last week next to this week."
+Click Import to bring over what ChatGPT or Claude already knows about you.
+
+Learn more in Ask Vista preferences and memory.
+
+Ask Vista can also find your earlier chats. Say "find the chat where we planned the November content" and it tells you which chat it used. You can turn this off with the Memory switch in Ask Vista settings.
+
+ 
+
+Step 3: Teach Ask Vista your brand in Brain
+
+Brain is where your team keeps the facts and rules for each brand or client: products and prices, FAQs, policies, brand voice and when to hand a conversation to a person. Ask Vista, your agents and your inbox replies all use Brain, so everyone works from the same source.
+
+Add documents, web pages or a Zendesk help center, or write guidance directly. You can also ask Vista to do it for you: paste the content, name the profile group and say it should go to Brain, not brand voice (see how). Each knowledge base belongs to a profile group, so each client gets their own. When you open Brain from Ask Vista, it only shows knowledge for the profile groups you've selected. Use the Test tab to ask a question and see how Ask Vista answers before customers do.
+
+Good things to add first:
+
+Your FAQ page or help center
+Your brand voice and words to avoid
+Product, menu or price lists
+Rules for what to escalate, such as refunds, complaints or allergy questions
+
+Learn more in Brain: Getting Started.
+
+	
+
+Preferences or Brain?
+
+Preferences are about you and only you see them. Brain is about a brand or client and the whole team shares it. When the two disagree, Brain wins.
+
+ 
+
+Step 4: Put your first agent on duty
+
+An agent is a job Ask Vista runs for you on a schedule. Pick one from the library of prebuilt agents, or describe the job in one sentence and Ask Vista sets it up. Agents report back in Ask Vista, by email, or in Slack or Teams, and you can pause or change them at any time.
+
+Agents to start with:
+
+Start every day knowing what matters (Daily): "Every weekday at 8 AM, summarize my inbox, today's scheduled posts and yesterday's performance."
+Never miss a slow reply (Hourly): "Every hour, flag inbox messages that have waited longer than 2 hours."
+Catch posts that take off (Daily): "Every morning, find posts from the last 7 days that did much better or worse than usual and tell me why."
+Send clients a weekly recap (Weekly): "Every Friday at 3 PM, draft a recap email for each client with wins and what's coming next."
+Keep the calendar full (Weekly): "Every Monday, check the next 7 days for empty days and suggest posts to fill them."
+Close the month in minutes (Monthly): "On the 1st of every month, build last month's report for each client."
+
+Agents are available on the Advanced, Scale and Enterprise plans. Learn more in Ask Vista agents.
+
+Running employee advocacy? The library has three Employee advocacy agents: Catarina, Kabir and Femi. Click Agents, then + New agent and scroll to the Employee advocacy category.
+
+ 
+
+Step 5: Save a task you repeat as a skill
+
+A skill is a saved recipe for a task you do often, like writing in a client's voice, formatting a weekly report or running a content audit. Instead of typing the same long instructions every time, type / in the chat box and pick the skill. You can also just describe the task: if one of your skills fits, Ask Vista picks it for you. To stop this, turn off Pick skills for me in Ask Vista settings. See Ask Vista skills.
+
+You don't need to write a skill yourself. After a chat goes well, ask: "Save what we just did as a skill called weekly-recap." Ask Vista drafts the skill for you to review.
+
+Built-in skills are ready to use. For example, /advocacy-coach helps you run employee advocacy: open Skills in the sidebar to find it. Learn more in Ask Vista skills.
+
+Skills are available on the Advanced, Scale and Enterprise plans.
+
+ 
+
+Step 6: Connect Slack, Teams and your other tools
+
+Add Ask Vista to Slack or Microsoft Teams so your team can mention it in a channel and get answers without opening Vista Social. Agents can post their results to a channel, too. Connect tools like HubSpot, ClickUp and Notion so Ask Vista can act in them, for example adding a lead from your inbox to HubSpot.
+
+Ask Vista in Slack
+Ask Vista in Microsoft Teams
+How to add connectors to Ask Vista
+
+Slack and Microsoft Teams are available on the Advanced plan and up.
+
+ 
+
+Attach files and create documents
+
+Ask Vista can work with your own files and turn its answers into files you can share.
+
+Attach a file: drag a spreadsheet, export or document onto the chat box, or click Add attachment. Then ask about it, for example "Which 10 posts in this export had the most engagement?" Learn more in How to attach files to Ask Vista.
+Create a document: ask Vista to turn an answer into a PDF, Word, Excel, PowerPoint, Markdown, CSV or web page, then download it or share it as a link. Learn more in Ask Vista document generation.
+
+ 
+
+Prompts to try in your first week
+Understand performance: "Why did our Instagram reach drop last week? Show me the posts that pulled it down."
+Plan content: "Our goal this quarter is to grow TikTok followers by 20%. Look at the last 90 days and suggest a content plan."
+Write posts: "Turn this blog post into 5 LinkedIn posts in our brand voice."
+Repurpose winners: "Take our top 3 Instagram posts from last month and turn them into TikTok ideas."
+Work the inbox: "Go through unanswered messages since Friday. Answer simple questions from our FAQ and flag leads and complaints."
+Report to a client: "Build a September report for the Acme profile group and share it as a link."
+Use your own data: Attach a spreadsheet, then ask "Schedule the posts in this file for next week."
+Learn the product: "How do I connect a TikTok profile?"
+
+ 
+
+Tips for great results
+Say what good looks like. "Write 3 posts under 150 characters, with one question each" works better than "write some posts."
+Name the profiles or group. "For Ruby's Cafe" or "across all client profiles" keeps answers focused.
+Follow up instead of starting over. Ask Vista remembers the whole chat, so "make the second one funnier" just works.
+Review before you approve. Posts and replies follow your approval workflows, so read what Ask Vista prepared before it goes live.
+Save what works. When you find yourself repeating a request, turn it into a skill or an agent.
+
+ 
+
+Important notes
+Ask Vista is AI, so it can occasionally get things wrong. Check its answers, numbers and drafts before you act on them or publish.
+Ask Vista works with your permissions. It only sees the profiles you can access and only takes actions your role allows.
+Ask Vista and agents use AI credits from your plan. If your credits run out, active agents pause until you add more. See How to track your AI usage and credits.
+Admins can turn AI features on or off for each profile group. See How to manage your AI features per profile group.
+
+ 
+
+Frequently Asked Questions
+
+Q: How do I open Ask Vista?
+
+A: Press X on your keyboard from any page in Vista Social, or click the Ask Vista icon at the top of the left menu. You can also use the What would you like to do today? box at the top of your dashboard or the mobile app.
+
+ 
+
+Q: Do I need to set anything up before I use Ask Vista?
+
+A: No. Ask Vista already has access to the profiles, posts, inbox and reports you can see. Adding Preferences and Brain makes the answers more personal and on brand, but it isn't required.
+
+ 
+
+Q: What can I ask Vista?
+
+A: Anything about your social media work: performance questions, content ideas, drafting and scheduling posts, inbox replies, reports, tasks and how to use Vista Social. You can also ask it to do the work, not just answer.
+
+ 
+
+Q: Can Ask Vista take actions in my account?
+
+A: Yes. Depending on your role, it can create and schedule posts, reply to, tag and like inbox messages, create tasks, build reports, add posts to employee advocacy and set up agents. Posts and replies follow your approval workflows.
+
+ 
+
+Q: Can I talk to Ask Vista instead of typing?
+
+A: Yes. Click the microphone in the chat box and say your request.
+
+ 
+
+Q: What is the difference between Preferences and Brain?
+
+A: Preferences are personal notes about you and how you like answers, and only you see them. Brain holds the facts and rules for a brand or client, and your whole team shares it.
+
+ 
+
+Q: What is the difference between a skill and an agent?
+
+A: A skill is a saved recipe you run yourself by typing / in a chat. An agent runs a job on its own on a schedule and reports back.
+
+ 
+
+Q: What does the purple dot next to a chat mean?
+
+A: The chat has a new reply or update you haven't seen yet, for example a task Ask Vista finished while you were on another page.
+
+ 
+
+Q: Which plans include Ask Vista?
+
+A: Ask Vista is available on the Professional, Advanced, Scale and Enterprise plans. Agents are available on Advanced, Scale and Enterprise. Slack and Microsoft Teams are available on the Advanced plan and up. Skills are also available on Advanced, Scale and Enterprise only.
+
+ 
+
+Need help?
+
+Reach out to our support team, and we are happy to help.
+
+ 
+
+Related Reading:
+
+Introducing Ask Vista
+
+Ask Vista agents
+
+Ask Vista document generation
+
+Sign up now and try Vista Social for 14 days, free!
+
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Return to top 
+Related articles
+Ask Vista agents
+Getting Started with Inbox & Review Automations
+How to add connectors to Ask Vista
+Optimal Time Suggestions: Find the best times to publish on your socials
+Ask Vista on mobile
+
+Table of contents
+
+Step 1: Open Ask Vista and ask your first question
+Step 2: Tell Ask Vista about you
+Step 3: Teach Ask Vista your brand in Brain
+Step 4: Put your first agent on duty
+Step 5: Save a task you repeat as a skill
+Step 6: Connect Slack, Teams and your other tools
+Attach files and create documents
+Prompts to try in your first week
+Tips for great results
+Important notes
+Frequently Asked Questions
+Vista Social
+English (United States)  Español Português do Brasil Русский

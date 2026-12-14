@@ -1,0 +1,294 @@
+https://statusbrew.com/help/articles/team-activity-logs
+captured 2026-12-14
+
+help center
+Free Trial
+Request Demo
+Account Security
+
+Learn to enable SSO/SAML sign-in, monitor team activity logs, and use magic link sign-in to keep your account and data secure
+
+Getting Started
+Admin
+Publish
+Engage
+Product Updates
+Reports
+Integrations
+Related Articles
+Account Security Checklist
+Team Activity Logs
+Enabling SSO/SAML Sign-In
+Setting Up Two Factor Authentication (2FA)
+Changing Your Password
+Magic Link Sign-in On Statusbrew
+Ways To Sign In To Statusbrew
+Help CenterAdminAccount Security
+Team Activity Logs
+
+The Team Activity Logs in Statusbrew give you a central record of what the people in your space do. You can see who did what, when they did it and from which IP address, so you can keep your social media operations accountable and secure.
+
+Logs update in real time. Primary Owners, Owners and Admins can use them to review activity across posts, conversations, channels and team changes, and to spot anything unusual early.
+
+Team Activity Logs are included in the Enterprise plan. On the Premium plan, you can add them for $100 per month. See full pricing details.
+
+Who Can See Team Activity Logs?
+How Do I Open Team Activity Logs?
+How Do I Filter Team Activity Logs?
+How Do I Filter By Date Range?
+How Do I Filter By Actor?
+How Do I Filter By Story Type?
+How Do I Combine Actor And Story Type Filters?
+What Types Of Activities Are Logged?
+How Long Does Statusbrew Keep My Activity History?
+How Do I Add Team Activity Logs To My Plan?
+FAQs
+Why Can't I See Older Activity?
+Are Comments And Status Updates Ever Removed?
+Why Does Some Activity Have No IP Address?
+How Do I Get Details About A Specific Type Of Activity?
+Can I Export Team Activity Logs?
+Who Can See Team Activity Logs?
+
+Primary Owners, Owners and Admins can open Team Activity Logs. Other team members cannot see them. To learn how roles work, read Access Management Practices.
+
+How Do I Open Team Activity Logs?
+
+Go to  Settings in Statusbrew.
+
+Select  Team activity logs.
+
+The Team activity logs window shows the actions taken by all users in your space in the last 7 days. Each entry has:
+
+Summary: What the activity was.
+
+Date: The date and time it happened.
+
+IP Address: The IP address the activity came from. System activity has no IP address.
+
+Select any entry to open its detail view. There, you can take actions depending on the activity and your permissions.
+
+How Do I Filter Team Activity Logs?
+
+You can filter the logs by date range,  Actor or  Story Type, and combine them.
+
+How Do I Filter By Date Range?
+
+The date range is at the top right of the window, next to the calendar icon. By default, it shows the last 7 days, including today.  Add filter sits on the left.
+
+In the Team activity logs window, click the date range at the top right. A calendar opens.
+
+Click the first day of the range, then the last day. Use the month list or the arrows to move between months.
+
+The list reloads and shows only the activity in that range.
+
+There are no preset ranges such as "Last 30 days". Pick the days on the calendar.
+
+How Do I Filter By Actor?
+
+The Actor filter sorts the logs by users or user groups. Include or exclude specific people or groups to focus on what matters.
+
+Department-level tracking: To review your Marketing team, set the actor to Marketers (User Group).
+
+Location-based tracking: If you manage teams across regions, create location-based user groups, such as JP Team, and filter by that group.
+
+In the Team activity logs window, select  Add filter and then  Actor.
+
+To see specific people, choose In (=). To leave them out, choose Not in (≠).
+
+Select the users or user groups. Choose Select all to include everyone in one click.
+
+To see only system activity, choose Actor and then Is null. To see only activity by people, choose Is not null. System activity does not show an IP address.
+
+How Do I Filter By Story Type?
+
+The Story Type filter sorts the logs by the kind of activity, such as publishing activity or permission changes.
+
+Select  Add filter and then  Story Type.
+
+Choose In (=) to include activity types, or Not in (≠) to exclude them.
+
+Select the activity types you want.
+
+How Do I Combine Actor And Story Type Filters?
+
+Use both filters together for more precise results. For example:
+
+Set Actor to your Marketing team and Story Type to Post Published to see only the team's publishing activity.
+
+Set Actor to your Customer Success team and Story Type to Permission Changed to see when they updated access settings.
+
+What Types Of Activities Are Logged?
+
+A new entry is added when someone in your space does any of the following:
+
+Category
+
+	
+
+Activities
+
+
+
+
+Content Publishing
+
+	
+
+Post Created, Post Published, Post Updated, Post Deleted, Post Step Approved, Post Fully Approved, Post Rejected, Post Recalled, Post Failed, Post Notification Sent, Post Approval Expired
+
+
+
+
+Community Engagement
+
+	
+
+Conversation Replied, Conversation Assigned, Conversation Unassigned, Conversation Closed, Conversation Snoozed, Conversation Reopened, Conversation Added to Inbox, Comment Added
+
+
+
+
+Admin
+
+	
+
+Channel Added, Channel Updated, Channel Removed, Channel Reauthenticated, Channel Disconnected, Channel Group Created, Channel Group Deleted, Competitor Channel Added, Competitor Channel Deleted, User Logged In, User Logged Out, User Group Created, User Group Deleted, Member Updated, Member Invited, Member Archived, Member Reactivated
+
+
+
+
+General
+
+	
+
+Tag Changed, Watchers Changed, Asset Created, Asset Updated, Asset Deleted, Message Hidden, Message Deleted, Message Purged, Task Created, Task Updated, Task Deleted, Task Completed, Task Marked As Incomplete, Calendar Created, Calendar Updated, Calendar Deleted, Calendar Event Created, Calendar Event Updated, Calendar Event Deleted, Calendar Event Imported
+
+
+
+
+Other
+
+	
+
+conversationPurged, contactPurged
+
+How Long Does Statusbrew Keep My Activity History?
+
+Statusbrew keeps a record of what happens on your posts, conversations, tasks and other items. How long an entry is kept depends on the type of activity.
+
+Type Of Activity
+
+	
+
+What's Included
+
+	
+
+How Long It's Kept
+
+
+
+
+Comments and status updates
+
+	
+
+Comments and status updates on an item
+
+	
+
+As long as the item exists
+
+
+
+
+Audit activity
+
+	
+
+Approvals and rejections, deleted posts, hidden or deleted messages, channels added or removed, and team member or user group changes
+
+	
+
+3 years
+
+
+
+
+All other activity
+
+	
+
+Published posts, edits, and task or calendar activity
+
+	
+
+1 year
+
+Audit activity is kept the longest because it records changes to your content and your team that you may need to review later.
+
+How Do I Add Team Activity Logs To My Plan?
+
+Team Activity Logs come with the Enterprise plan. On the Premium plan, you can add them for $100 per month. Contact us and we will enable the add-on and update your billing.
+
+FAQs
+Why Can't I See Older Activity?
+
+The list shows the last 7 days by default. To see older activity, change the date range.
+
+Activity that is older than its retention period is removed over time. For example, an edit made more than 1 year ago no longer appears, while an approval made 2 years ago still does. Older activity started being removed from around 14 November 2026 and is cleared gradually through mid-December 2026. After that, activity is removed as it reaches 1 or 3 years.
+
+Are Comments And Status Updates Ever Removed?
+
+No. Comments and status updates are kept for as long as the item they belong to exists.
+
+Why Does Some Activity Have No IP Address?
+
+Activity that Statusbrew performs automatically, such as a system update, is not tied to a person, so it has no IP address. Use the Actor filter with Is null to see only this activity.
+
+How Do I Get Details About A Specific Type Of Activity?
+
+If you need to know how long a particular type of activity is kept, contact the Statusbrew support team.
+
+Can I Export Team Activity Logs?
+
+Not yet. You can filter the logs by date range, Actor and Story Type, but you cannot download them.
+
+Footer
+Product
+Publish
+Report
+Engage
+MCP
+Solutions
+For Small Business
+For Agencies
+For Enterprise
+For Franchise
+Ad Comment Management
+Support
+Contact
+Help Center
+Video Tutorials
+Privacy & Security
+System Status
+Resources
+Blog
+Developers
+Product Changelog
+Extra
+Companion App
+BrewLink in Bio
+Integrations
+Become a partner
+X
+Facebook
+Instagram
+YouTube
+English
+Terms of Service
+Privacy Policy
+
+Made with 
+ in London, Prague, Tokyo and Amritsar

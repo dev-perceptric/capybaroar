@@ -1,0 +1,121 @@
+https://support.vistasocial.com/hc/en-us/articles/25923207230235-How-to-run-reports-by-tag-for-campaigns
+captured 2026-12-14
+
+Skip to main content
+Submit a request
+Sign in
+Vista Social
+Analytics
+Managing Reports
+  Articles in this section
+Custom dashboards
+How to customize scheduled report emails
+How to customize your reports
+How to find your top engaging posts using tags
+How to run reports by tag for campaigns
+How to schedule reports
+How to share interactive report links
+How to view your post's stats
+How to run reports by tag for campaigns
+ 
+Vie
+Follow
+Not yet followed by anyone
+Plan	✓ Professional   ✓ Advanced   ✓ Scale   ✓ Enterprise
+
+ 
+
+Running a post performance report by tag (formerly post label) shows you how a specific campaign, content pillar, or strategy is performing. You can run it instantly or schedule it for later.
+
+Show interactive guide
+
+ 
+
+What are tags?
+
+Tags help you organize your content and analyze it more effectively, for example by campaign, content pillar, or marketing strategy. Learn how to add tags to your posts in How to add tags to posts.
+
+ 
+
+How to run a report by tag
+
+1. Go to Reports.
+
+ 
+
+2. For an instant report, select Post performance.
+
+ 
+
+3. Click the filter icon at the top right, then choose the tag you want to report on under Tags, or the tags to leave out under Exclude tags. To see only the boosted posts in a campaign, also set Boosted to Yes. Set it to No to see organic posts only. Filtering by a parent tag also includes posts tagged only with one of its nested tags. Then click Apply.
+
+ 
+
+4. To schedule a report for a future date, click Schedule report and choose Post performance under Report type. Use Post tags to pick the tags to report on, or Exclude tags to leave some out. To report on boosted or organic posts only, set Boosted to Yes or No.
+
+ 
+
+5. Customize the rest of the scheduled report settings, then click Schedule.
+
+ 
+
+	
+
+Note
+
+Reports that have already been generated show a Download button so you can get a copy any time.
+
+ 
+
+ 
+
+Best practices
+Merge duplicate tags in Settings → Tags before reporting, so posts tagged "Promo" and "Promotions" are counted together
+Use nested tags for campaigns (for example, "Campaigns / Black Friday") to keep your report dropdown easy to scan. Pick the parent tag to report on every campaign at once, or a nested tag to report on one campaign
+Archive old campaign tags instead of deleting them, so historical reports stay accurate
+
+ 
+
+	
+
+Note
+
+Labels are now tags. Your existing post labels carried over as tags, so any report you ran by label works the same way with tags. Learn more in How to create and manage tags.
+
+ 
+
+Need help?
+
+Reach out to our support team, and we are happy to help.
+
+ 
+
+Related Reading:
+
+How to schedule reports
+
+Post performance report
+
+How to create and manage tags
+
+Sign up now and try Vista Social for 14 days, free!
+
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Return to top 
+Related articles
+Post Performance Report
+How to add tags to posts
+Getting started with Reports
+How to find and review posts pending for approval (internal reviewers)
+How to schedule reports
+
+Table of contents
+
+What are tags?
+How to run a report by tag
+Best practices
+Vista Social
+English (United States)  Español Português do Brasil Русский

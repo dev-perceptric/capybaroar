@@ -1,0 +1,79 @@
+https://help.planable.io/hc/en-us/articles/21715393225500-Enterprise-Plan-Pricing-and-Options
+captured 2026-12-14
+
+Enterprise Plan Pricing and Options
+Planable's Enterprise plan is a fully customizable plan for larger organizations and agencies, with pricing starting from $2,500/year.
+→
+How much does the Enterprise plan cost?
+→
+What's included in the Enterprise plan?
+→
+Enterprise compared with Basic and Pro
+→
+How to get the Enterprise plan
+→
+Frequently asked questions
+If you are considering an Enterprise plan for your organization, this article covers how it is priced, what it includes and how to get started.
+How much does the Enterprise plan cost?
+Enterprise plans start at
+$2,500/year
+and are fully customizable.
+The price depends on team size, contract length and requirements. It typically scales with factors like multi-year commitments, security assessments, SSO, dedicated support SLAs and vendor onboarding requirements.
+To compare plans, see the
+pricing page
+or
+Questions on pricing
+.
+What's included in the Enterprise plan?
+Enterprise includes everything in Pro, plus:
+Unlimited social media platforms
+All 4 views: Feed, Calendar, Grid, and List
+Unlimited labels
+Starting at 100GB media storage
+All 4 approval workflows: None, Optional, Required, and
+Multi-level approvals
+No monthly post limit
+Up to 365 days of version history
+Dedicated customer support
+Enterprise compared with Basic and Pro
+Feature
+Basic
+Pro
+Enterprise
+Price
+$39/workspace/month
+$59/workspace/month
+From $2,500/year
+Posts per workspace
+60/month
+150/month
+Unlimited
+Views
+Feed, Calendar
+Feed, Calendar, Grid
+Feed, Calendar, Grid, List
+Approval workflows
+None, Optional
+None, Optional, Required
+None, Optional, Required, Multi-level
+Version history
+1 week
+30 days
+365 days
+How to get the Enterprise plan
+To find out which plan fits your organization best,
+book a demo
+with our team. They will help you put together a custom Enterprise plan.
+Frequently asked questions
+How much does Planable Enterprise cost?
+Enterprise plans start at $2,500/year. The final price is custom and depends on team size, contract length and requirements such as security reviews and SSO.
+What does Enterprise include that Pro doesn't?
+Enterprise adds List view, Multi-level approvals, unlimited labels, no monthly post limit, longer version history and dedicated customer support.
+Can I customize an Enterprise plan?
+Yes. Enterprise plans are fully customizable to your organization's needs. Book a demo to discuss your requirements.
+How do I upgrade to Enterprise?
+Book a demo or contact the Planable team, and they will set up a custom Enterprise plan for you.
+Start testing Planable 👇
+Go to your dashboard
+Don't have an account?
+Sign up, it's free →

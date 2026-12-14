@@ -1,0 +1,95 @@
+https://community.khoros.com/t5/Khoros-Marketing-Blog/Now-Available-User-Activity-Logs-amp-Activity-Exports-Auth/ba-p/748684
+captured 2026-12-14
+
+Skip to content
+Learn
+Discover
+Help & Support
+Developers
+Register
+Sign In
+Atlas
+Learn
+Release Notes & Updates
+Blog Post
+RELEASE NOTES & UPDATES
+2 MIN READ
+Now Available: User Activity Logs & Activity Exports (Auth, Labels, Approvals, User)
+NeerajH
+Khoros Alumni (Retired)
+3 years ago
+
+User Activity Logs
+
+We have improved governance in Marketing by adding User Activity Logs to track actions taken by users inside Marketing.
+
+Under Settings > User Management > We have a new section called User Activity Logs
+
+Here you can see actions taken by a user on another user, on initiatives and account sets.
+
+Note: The scope of actions logged are covered in this Atlas article. 
+
+More details on the Users Page
+
+You can now view which approval teams a colleague belongs to and whether they have access to Talkwalker (if Talkwalker is enabled on that instance). Hover on the numbers indicating counts of initiatives, account sets or approval teams to view a pop-up that displays the names of the details.
+
+The associated CSV export will have this extra information too.
+
+CSV Exports
+
+You can now export activity logs in csv formats across multiple feature areas:
+
+Approvals Activity Logs
+Settings > Approvals > Activity Logs > Export 
+Read more here
+Labels Activity & History
+Labels Activity: Settings > General > Labels > Click on a Label Set to expand it > Click on the Pencil icon to Edit > Activity Tab
+Labels History: Settings > General > Labels > Click on a Label Set to expand it > Click on the Pencil icon to Edit > History Tab
+Read more here
+Authentication History
+Organic Social: Settings > Account Management > Social Accounts > Click on an Account Set > Click on the ellipsis ("...") on the top right > Export CSV of Activity Logs
+Paid Social: Settings > Account Management > Ad Accounts > Click on Ad Account of interest > Click on "Export" (button on the top right of screen)
+Read more here and here
+User Activity Logs:
+Settings > User Management > We have a new section called User Activity Logs > Click on "Export" (button on the top right of screen)
+Read more here
+
+All these features are Generally Available to all our customers immediately from today.
+
+ 
+
+ 
+
+ 
+
+ 
+
+Updated 2 years ago
+VERSION 3.0
+MARKETING
+PRODUCT UPDATES
+146
+Views
+React
+Sign in to react to this post
+1
+Comment
+NeerajH
+Khoros Alumni (Retired)
+Joined March 01, 2021
+View Profile
+Release Notes & Updates
+Review release notes and updates for all of our products! Select a tag to browse by product or resource type.
+Sign in to reply
+Community Home
+Top of Page
+Privacy Policy
+Help
+This website uses cookies to improve user experience, track anonymous website use, store authorization tokens or codes, and permit sharing on social media or other linked networks. By continuing to browse and use this website, you accept the use of cookies. To read more about our use of cookies, click on our cookie settings.
+Opt out
+
+Quick security check
+
+Confirm you're human to continue.
+
+Cancel

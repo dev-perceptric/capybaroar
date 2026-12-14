@@ -7,7 +7,7 @@ POST = {
     'title': '12 Best Social Media Schedulers for Microsoft Teams Users (2027)',
     'desc': 'Compare 12 social media schedulers for Microsoft Teams users in 2027, from Teams alerts to advocacy apps and Zapier links, with real prices.',
     'heroAlt': 'Alerts about published posts and review requests arriving in a Microsoft Teams channel, for the best social media schedulers for Microsoft Teams users in 2027',
-    'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'loomly.com', 'zapier.com']},
+    'cover': {'type': 'inbox', 'networks': ['linkedin', 'facebook', 'instagram']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Social Media Schedulers for Microsoft Teams Users in 2027',
     'recapH2': 'Social Media Schedulers for Microsoft Teams Users: Recap Table',

@@ -1,0 +1,159 @@
+https://www.sprinklr.com/help/articles/introduction-to-rule-engine/audit-trail-of-rules/6454f56b0d27fc559bbeb567
+captured 2026-12-14
+
+Login
+Support
+Sprinklr
+Home
+Sprinklr Social
+Rule Engine
+Introduction to Rule engine
+Audit Trail of Rules
+Table of Contents
+To View the Audit Trail of a Rule
+In a Rule's Audit Trail
+Audit Trail of Rules
+
+Updated 
+
+14 days ago
+
+Sprinklr supports an audit trail for rules. In the Rule Engine, the audit trail of a rule will contain a log of changes made to the rule, the Sprinklr user who made the changes, and the time when the changes were made. Use this feature for additional insights and tracking the changes that have been made to rules.
+
+To View the Audit Trail of a Rule
+
+Click the New Tab icon . Under Governance Console, click Manage Rules within Platform Setup.
+
+Hover over the desired Rule's Options icon  and select Edit.
+
+​
+
+ On the Rule Builder window, click the Options icon  in the top right corner and select Workflow.
+
+​
+
+In the workflow of a rule, you will see the users who have made changes to the rule, the type of change that was made, the object of the change, a display of exact changes, and the date on which the changes were made.
+
+​
+
+In a Rule's Audit Trail
+
+The audit trail for any rule contains a detailed log of confirmed changes. A confirmed change can occur even when changes to the rule have not yet been saved. When you create, edit, or delete a condition or an action within a rule, you are asked to confirm your changes. The audit trail captures these updates to conditions and actions and displays the following information:
+
+Updated - This type of change occurs when an existing condition is edited and saved. The audit trail will contain the condition or action's state prior to and after the update.
+
+Created - When a condition or action is added to a rule, the audit trail will include a summary of the condition or action that was added.
+
+Deleted - When a condition or action is deleted, the audit trail will display the summary of the condition or action prior to its deletion.
+
+Not included in the audit trail are the changes that do not require confirmation. You will not find the following types of changes in a rule's audit trail:
+
+Removal or creation of rule branches
+
+Connection or disconnection of target endpoints
+
+Layout or placement changes         
+
+Note
+
+When you edit an original post of a Brand, Sprinklr logs all native edits made on inbound posts in the Sprinklr audit trail and the brand automatically receives an alert on this change. This change is applicable for these channels - Facebook, Trustpilot, LinkedIn, Google Play Store, Google Business, Pinterest, YouTube, and Lithium.
+
+Was this article helpful?
+NOYES
+Related Articles
+
+RCS for Business Use Cases in the Travel Industry
+
+RCS for Business Use Cases in Retail
+
+Engage Customers Through RCS for Business Search Entry Points
+
+How can we help you?
+
+CONTACT US
+
+Products
+
+Sprinklr Service
+Sprinklr Insights
+Sprinklr Marketing
+Sprinklr Social
+Unified-CXM Platform
+
+SPRINKLR AI
+
+Overview
+Sprinklr AI+
+Sprinklr AI Agents
+AI+ Studio
+
+Solutions
+
+INDUSTRIES
+
+CPG
+Financial Services
+Government
+Retail
+Technology
+Telecommunication
+Travel & Hospitality
+
+TEAMS
+
+Marketing
+Customer Service
+CX Teams
+
+Company
+
+Our Story
+Newsroom
+Partners
+Careers
+Investor Relations
+Security & Privacy
+Customer Stories
+
+SUPPORT
+
+Developer Portal
+Integrations
+Help Center
+Contact Us
+
+Resources
+
+Analyst Reports
+Demo Center
+Podcasts
+Blog
+Videos
+eBooks
+Events & Webinars
+Masterclass
+Services
+Training
+
+Trending Topics
+
+Agentic AI
+Voice of the Customer
+Social Listening
+Contact Center as a Service
+Social Media Management
+Contact Center Intelligence
+Customer Feedback Management
+AI in Content Marketing
+Campaign Management
+Sprinklr Website Home
+Supplier Code of Conduct
+Privacy
+Legal
+Do Not Sell or Share My Info
+Cookies
+Modern Slavery Statement
+Index Egalité
+Terms
+Website Accessibility
+©2026, Sprinklr Inc.

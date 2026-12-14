@@ -174,9 +174,19 @@
   {"slug": "social-media-tools-for-bloggers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "tailwindapp.com", "linktr.ee"]},
   {"slug": "social-media-tool-for-independent-artists", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "behance.net", "linktr.ee"]},
   {"slug": "client-approval-tool-for-digital-marketing-agencies", "type": "list", "bg": "yolk", "tools": ["planable.io", "hootsuite.com", "sproutsocial.com", "loomly.com"]},
-  {"slug": "social-media-schedulers-for-microsoft-teams-users", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "loomly.com", "zapier.com"]},
-  {"slug": "social-media-audience-research-tools", "type": "list", "bg": "yolk", "tools": ["sparktoro.com", "brandwatch.com", "sproutsocial.com", "brand24.com"]},
+  {"slug": "social-media-schedulers-for-microsoft-teams-users", "type": "inbox", "networks": ["linkedin", "facebook", "instagram"]},
+  {"slug": "social-media-audience-research-tools", "type": "analytics", "networks": ["instagram", "x", "linkedin"]},
   {"slug": "social-media-tools-for-multi-location-businesses", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "birdeye.com", "agorapulse.com"]},
   {"slug": "social-media-tools-for-klaviyo-users", "type": "list", "bg": "yolk", "tools": ["klaviyo.com", "shopify.com", "zapier.com", "linktr.ee"]},
-  {"slug": "social-media-integrations-for-your-business", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "slack.com", "notion.com"]}
+  {"slug": "social-media-integrations-for-your-business", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "slack.com", "notion.com"]},
+  {"slug": "social-media-and-email-marketing-tools-for-small-business", "type": "list", "bg": "yolk", "tools": ["mailchimp.com", "klaviyo.com", "buffer.com", "canva.com"]},
+  {"slug": "social-media-tools-with-ai-reply-assistant", "type": "list", "bg": "yolk", "tools": ["sproutsocial.com", "hootsuite.com", "agorapulse.com", "napoleoncat.com"]},
+  {"slug": "social-media-tools-with-ai-performance-summaries", "type": "analytics", "networks": ["linkedin", "instagram", "facebook"]},
+  {"slug": "social-media-tools-with-scheduled-client-reports", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "agorapulse.com", "metricool.com", "sendible.com"]},
+  {"slug": "linkedin-tools-for-professional-services-firms", "type": "list", "network": "linkedin", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "taplio.com", "canva.com"]},
+  {"slug": "social-media-tools-with-team-performance-reporting", "type": "analytics", "networks": ["instagram", "facebook", "linkedin"]},
+  {"slug": "social-media-integrations-for-claude-ai", "type": "list", "bg": "yolk", "tools": ["claude.com", "canva.com", "zapier.com", "notion.com"]},
+  {"slug": "social-media-tools-with-sso-and-audit-logs", "type": "inbox", "networks": ["linkedin", "x", "instagram"]},
+  {"slug": "social-media-tools-with-campaigns-and-evergreen-queues", "type": "list", "bg": "yolk", "tools": ["socialbee.com", "coschedule.com", "meetedgar.com", "sendible.com"]},
+  {"slug": "linkedin-scheduling-chrome-extensions", "type": "channel", "network": "linkedin", "photo": "croissant", "face": "maya"}
 ]

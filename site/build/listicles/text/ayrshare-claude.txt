@@ -1,0 +1,134 @@
+https://www.ayrshare.com/docs/additional/mcp-action-server
+captured 2026-12-14
+
+Documentation Index
+
+Fetch the complete documentation index at: /docs/llms.txt
+
+Use this file to discover all available pages before exploring further.
+
+Skip to main content
+Ayrshare Docs home page
+English
+Search...
+Ctrl K
+Ask Assistant
+Ctrl+I
+Blog
+Dashboard
+Documentation
+Help Center
+Get Started
+Ayrshare Social Media API
+Quick Start Guide
+MCP Server
+Overview
+Connect & Setup
+Tool Catalog
+Claude Code Plugin
+n8n
+Client Onboarding
+Documentation MCP
+API Endpoints
+Ayrshare API Overview
+GraphQL
+Ads
+Analytics
+Auto Schedule
+Automations
+BETA
+Brand
+Comments
+Feed
+Generate
+Hashtags
+History
+Links
+Listening
+Media
+Messages
+Post
+Profiles
+Reviews
+User
+Utils
+Validate
+Webhooks
+Multiple Users
+Launch Plan: entry-level multi-user Business plan
+Business Plan Overview
+User Integration
+API Integration for Business
+Ayrshare Connect Widget
+Build Your Own Linking Popup
+Link Completion Events
+Manage Multiple User Profiles
+Dashboard
+Ayrshare Dashboard Overview: Manage Social Media Posting
+Connect Social Accounts
+How to Publish a Social Media Post
+View JSON
+Revoke Access to Social Media
+RSS
+Additional
+What's New At Ayrshare
+Errors
+Max Pack
+Media Guidelines
+Packages & Guides
+System Status
+Testing & Verification
+ISO Codes
+On this page
+How it works
+Who it’s for
+Endpoint and transport
+Relationship to the REST API and Documentation MCP
+Next steps
+MCP Server
+Ayrshare MCP Server: Drive the API with AI Agents
+Copy page
+
+Let AI agents drive the Ayrshare API through the Model Context Protocol (MCP) Server.
+
+Looking for the read-only docs-search MCP? See Documentation MCP. This page documents the Action MCP that lets an AI agent drive the Ayrshare API.
+The Ayrshare MCP Server lets AI agents drive the Ayrshare API through Model Context Protocol (MCP) tools. Instead of writing REST calls by hand, an agent connects to the MCP Server and calls Ayrshare tools to publish posts, fetch history and analytics, manage comments and direct messages, create profiles, and more.
+How it works
+Each MCP tool call is dispatched in-process through the same Ayrshare API chain that powers the REST API:
+Authentication of your API key.
+Rate limiting for your plan tier.
+Quota and usage enforcement.
+OpenAPI request validation.
+The same controllers that serve the REST endpoints.
+Because tools run through the real API chain, the MCP Server returns the same data and enforces the same rules as the REST API. There is no separate behavior to learn or maintain.
+Who it’s for
+Agent builders connecting an LLM agent to the Ayrshare API to publish and analyze content.
+Claude Code users who want to post, fetch history, and manage profiles from their editor (see the Claude Code Plugin).
+Integrators onboarding clients’ social accounts under sub-profiles (see Client Onboarding).
+Working with profiles and sub-profiles requires a Business plan (or Enterprise). See the Business Plan Overview.
+Endpoint and transport
+The production MCP Server is available at:
+https://api.ayrshare.com/mcp
+It uses Streamable HTTP transport and is stateless — there is no session to maintain between calls. See Connect & Setup for the full connection and authentication details.
+Relationship to the REST API and Documentation MCP
+REST API — the Ayrshare API is the underlying interface. The MCP Server dispatches each tool call through that same API chain, so behavior, rules, and data match.
+Documentation MCP — the separate Documentation MCP is a read-only server that searches Ayrshare’s API documentation. It does not perform actions. Use the MCP Server (this page) to actually drive the API.
+Next steps
+Connect & Setup
+Transport, endpoint, and authentication for any MCP client.
+Tool Catalog
+The 35 tools grouped by domain, with scope and purpose.
+Claude Code Plugin
+Install the Ayrshare plugin for Claude Code.
+Client Onboarding
+Mint social-linking URLs for client sub-profiles.
+Quick Start Guide
+Connect & Setup
+github
+x
+bluesky
+facebook
+linkedin
+youtube
+Powered by
+This documentation is built and hosted on Mintlify, a developer documentation platform

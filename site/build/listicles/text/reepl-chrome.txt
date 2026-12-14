@@ -1,0 +1,340 @@
+https://chromewebstore.google.com/detail/reepl-ai-comment-reply-as/dkfmadebibibgfogainfmieipbgffomp?hl=en
+captured 2026-12-14
+
+chrome web store
+Sign in
+Discover
+Extensions
+Themes
+Reepl - AI Comment & Reply Assistant for LinkedIn® and X
+AUTODEUS TECHNOLOGIES PRIVATE LIMITED
+Featured
+4.8
+112 ratings
+3K
+users
+2026
+latest update
+Add to Chrome
+Extension
+Social Networking
+Share
+Overview
+
+Write posts, generate smart comments and replies, track your streak, and manage your professional presence on LinkedIn® and X.
+
+Reepl™ is an AI-powered writing assistant for professionals who want to engage consistently on LinkedIn® and X without spending hours writing comments, replies, and messages from scratch.
+
+Generate context-aware comment drafts. Write better LinkedIn DMs. Stay active in your network without burning out.
+
+Every draft is reviewed and sent by you. Reepl does not automate any actions on LinkedIn or X.
+
+THE PROBLEM WITH LINKEDIN ENGAGEMENT
+
+Most professionals know they should comment on posts, reply to DMs, and engage consistently on LinkedIn. The research is clear: consistent engagement drives profile views, connection requests, and inbound leads.
+
+But most professionals do not do it. Because writing something worth saying — every day, across dozens of posts and conversations — is genuinely hard.
+
+Generic comments ("Great post!") do more harm than good. Writing something thoughtful from scratch takes longer than it should. Blank message boxes stop momentum.
+
+Reepl gives you a starting point. A draft that fits the context, sounds like you, and takes seconds to review and send.
+
+HOW REEPL WORKS
+
+Reepl is not an automation tool. It does not post comments on your behalf, send messages automatically, or perform any action on LinkedIn or X without your explicit approval.
+
+Here is how it works:
+
+1. You browse LinkedIn or X normally.
+2. When you want to write a comment, reply, or message, you open Reepl.
+3. Reepl reads the content on your current page to generate a draft.
+4. You review the draft, edit it, and send it yourself.
+
+That is the entire flow. You remain in control at every step. Nothing leaves your keyboard without your action.
+
+This matters because LinkedIn's algorithm is known to deprioritize engagement patterns associated with automation tools. Because you send every comment yourself, Reepl does not create the automated behavioral patterns that LinkedIn's systems flag. Your engagement comes from you.
+
+WHAT THE EXTENSION DOES
+
+Comment Assistant: Write better LinkedIn comments, faster
+
+When you are reading a LinkedIn post, Reepl appears as a sidebar panel alongside the comment box.
+
+Select your intent: networking, sales, recruiting, partnerships, thought leadership, or job seeking. Choose your tone and length. Reepl generates a comment draft based on the post content, the author, and the context of the conversation.
+
+The draft is a starting point. You read it, adjust it to sound like you, and post it yourself.
+
+- Free plan: 5 AI comment drafts per day
+- Pro and Premium: unlimited comment drafts
+
+Good comments drive profile visits, connection requests, and replies from people who matter to you. Reepl makes it practical to comment consistently without treating every comment as a writing project.
+
+Message and Reply Assistant: LinkedIn DMs that get responses
+
+Generic LinkedIn DMs are widely known for low response rates. Reepl drafts personalized messages based on the conversation context — so your outreach reads like it came from a person who actually read the thread, not from a template.
+
+Works in regular LinkedIn DMs, LinkedIn InMail, and Sales Navigator messaging.
+
+Select your intent (networking, sales, recruiting, partnerships), customize tone and length, and send the draft yourself. Nothing is sent automatically.
+
+- Free plan: 5 AI message drafts per day
+- Pro and Premium: unlimited message drafts
+
+Slash Commands — Inline AI writing in any comment text box
+
+Type "/" in any LinkedIn comment box, reply thread, or message thread to open pre-configured prompts for engagmeent.
+
+Real-time generation, no copy-paste required. Works wherever LinkedIn lets you type.
+
+Post Grader — Score your LinkedIn posts before you publish
+
+Paste your LinkedIn draft into the Post Grader and get a score on three dimensions: readability, conciseness, and engagement potential.
+
+The Post Grader flags weak hooks, overly long sentences, passive voice, and structural problems that tend to reduce reach. You get a score and specific suggestions — not just a number.
+
+Use it as a final check before posting, or use it to compare two versions of the same post.
+
+Post Ideas — AI-generated LinkedIn content ideas
+
+When you do not know what to post or comment about, Post Ideas generates personalized ideas based on your LinkedIn profile and professional background.
+
+Browse ideas organized by topic and format. Use them as prompts for your own writing, as angles for comments on others' posts, or as starting points for full posts.
+
+Available on Premium plan.
+
+Content Manager — Your Reepl drafts and scheduled posts, in the extension
+
+View and manage your Reepl drafts and scheduled LinkedIn posts without switching to the web app. Quick access to anything you have been working on — so you can pick up where you left off while you are actively on LinkedIn.
+
+Streak Tracker — Build a LinkedIn engagement habit
+
+The Streak Tracker logs your daily LinkedIn activity — comments posted, messages sent, posts published — and shows you how many consecutive days you have been active.
+
+Consistency is what drives LinkedIn growth. The algorithm rewards profiles that engage regularly. The Streak Tracker gives you a simple visual signal to stay on track.
+
+X / Twitter Analytics — Monitor your X growth at a glance
+
+Track your X (formerly Twitter) follower growth, post reach, and engagement trends without leaving the extension. See what is working, identify your best-performing posts, and monitor growth over time.
+
+Prospect Finder — Boolean search strings for LinkedIn and Sales Navigator
+
+Finding the right people on LinkedIn Sales Navigator requires precise Boolean search queries. Most people find Boolean syntax tedious to write by hand.
+
+Describe who you are looking for in plain English — "senior marketing managers at B2B SaaS companies in Europe with over 500 connections" — and Reepl builds the Boolean search string for you. Paste it directly into LinkedIn or Sales Navigator.
+
+This is not a contact scraper. Reepl generates search queries. You run the search yourself on LinkedIn.
+
+AI Chat History — Your past conversations, organized
+
+Browse, rename, search, and manage your past AI conversations with Reepl. Reference a draft you wrote last week, continue a conversation, or find a message template you generated before.
+
+VOICE AND TONE CUSTOMIZATION
+
+Every feature in Reepl lets you customize:
+
+- Intent: Networking, sales, recruiting, partnerships, thought leadership, job seeking
+- Tone: Professional, casual, friendly, direct
+- Length: Minimal, concise, detailed
+
+These settings ensure Reepl drafts match the context of each interaction — not just the content. A comment for a sales conversation should sound different from a comment for a thought leadership discussion. Reepl applies the right register every time you set it.
+
+WHY REEPL INSTEAD OF LINKEDIN AUTOMATION TOOLS
+
+LinkedIn's algorithm is known to deprioritize engagement patterns associated with automation tools. Extensions that post comments or send messages on your behalf — without you reviewing and clicking send — produce engagement that can be classified as automated.
+
+Reepl was built around a different model from the start: AI drafts, human sends.
+
+The practical difference:
+
+- Automation tools send comments without your review, creating behavioral patterns that platform systems associate with bots.
+- Reepl drafts comments for you to review and send. The comment comes from your account because you sent it. Because you initiate every action, your engagement does not match the patterns that automated tools produce.
+
+Reepl is not a "set it and forget it" growth tool. It is for professionals who want to engage more thoughtfully and efficiently — not for people who want LinkedIn to run on autopilot.
+
+If you want a tool that comments for you automatically, Reepl is the wrong product.
+
+If you want to write better comments faster, draft personalized DMs in seconds, and stay active on LinkedIn without treating every interaction as a writing task, Reepl is built for you.
+
+WHO USES REEPL
+
+Sales professionals, SDRs, and account executives
+
+LinkedIn is your primary prospecting channel, but generic outreach is ignored. Reepl drafts messages that fit the conversation context — prospect's recent post, shared connection, mutual interest — so your outreach reads like genuine outreach, not a template sequence.
+
+Use the Comment Assistant to engage with prospects' content before sending a connection request. Use the Message Assistant to draft follow-ups that move conversations forward.
+
+Founders and CEOs
+
+Engaging consistently on LinkedIn builds inbound pipeline. Every thoughtful comment on a potential customer's post, every reply to a follower's comment, every personalized DM is an opportunity — but most founders cannot justify the time it takes to write these well.
+
+Reepl compresses the time required. You still write the message. Reepl gives you a draft in seconds instead of minutes.
+
+Content creators and thought leaders
+
+Your comment section is as important as your posts. Creators who reply to comments on their posts, engage with other creators' content, and show up consistently in their network's feed grow faster than creators who only post and disappear.
+
+Reepl helps you stay in the conversation without making comments a second job.
+
+Business coaches and consultants
+
+Discovery call bookings come from relationship-building on LinkedIn. Reepl helps you comment on your ideal clients' posts, reply to DMs from new leads, and engage with your existing network — consistently, without it taking an hour a day.
+
+Recruiters and talent acquisition professionals
+
+Personalized outreach to candidates works. Generic InMail does not. Reepl drafts personalized messages based on a candidate's profile and the conversation context. Respond to inbound interest faster. Write better outreach with less effort.
+
+Job seekers and career changers
+
+Commenting on posts from hiring managers, industry leaders, and people working at your target companies is one of the most effective job search strategies on LinkedIn — and almost nobody does it well because writing something worth saying is hard.
+
+Reepl helps you write comments that start real conversations. Not "Great post!" Not generic affirmations. Comments that make people want to check your profile.
+
+Marketers and marketing teams
+
+Consistent LinkedIn engagement is part of a modern B2B content strategy. Reepl helps marketing teams engage with industry conversations, respond to comments on company posts, and build thought leadership without making every comment a committee decision.
+
+FREQUENTLY ASKED QUESTIONS
+
+Does Reepl post comments automatically?
+
+No. Reepl generates a draft. You review it and send it yourself. Nothing is posted, sent, or submitted on your behalf without your explicit action.
+
+Does Reepl store my LinkedIn messages or conversations?
+
+Reepl does not store or log your LinkedIn messages or conversations. Content you submit for AI processing is sent to our AI provider to generate a response and is subject to their data handling policy. We do not retain this content on our servers. See our privacy policy at reepl.io/privacy-policy for full details.
+
+Will using Reepl get my LinkedIn account restricted?
+
+Reepl does not automate any LinkedIn actions. All engagement comes from your account because you sent it. Because you initiate every action, your engagement does not match the behavioral patterns that automated tools produce.
+
+Does Reepl work with Sales Navigator?
+
+Yes. The Message Assistant works in both regular LinkedIn DMs and Sales Navigator messaging threads.
+
+What languages does Reepl support?
+
+The extension is available in 10 locales: English, German, French, Spanish (Spain), Spanish (Latin America), Portuguese (Portugal), Portuguese (Brazil), Japanese, Russian, and Chinese.
+
+Is Reepl affiliated with LinkedIn® or X?
+
+No. Reepl is an independent product built by Autodeus Technologies. See the compliance section below.
+
+THE REEPL WEB PLATFORM — APP.REEPL.IO
+
+The extension is part of a broader platform available at app.reepl.io. The web platform includes:
+
+- AI content creation from ideas, articles, YouTube videos, or PDFs
+- LinkedIn carousel generator with professional themes
+- LinkedIn and X post scheduling and queue management
+- Post virality scoring and engagement analytics
+- AI voice training on your writing style (Premium)
+- 20+ professional LinkedIn writing and productivity tools
+- Content calendar planning
+- Template and prompt library
+- Twitter/X cross-posting and thread composition
+- Multi-language support (7 languages)
+- Agency workspaces with per-client voice profiles
+
+PRICING
+
+Free — 100 AI credits included. 5 AI comment drafts per day and 5 AI message drafts per day in the extension. Access to creation tools on the web app.
+
+Pro — $20/month. 4,000 credits per month. Unlimited comment drafts and message drafts in the extension. Full template library. Content scheduling and queue management.
+
+Premium — $30/month. 10,000 credits per month. AI training on your writing style. AI ghostwriter agent. Advanced analytics. Full web platform.
+
+No credit card required to start.
+14-day Pro trial — no credit card required.
+Cancel anytime.
+
+Credit packs available as one-time purchases if you need more credits without upgrading plans.
+
+- Website: reepl.io
+- Support: hello@reepl.io
+- Web app: app.reepl.io
+- Help and documentation: help.reepl.io
+
+COMPLIANCE AND PRIVACY
+
+Reepl™ is an independent product developed by Autodeus Technologies Pvt Ltd. Reepl is not affiliated with, endorsed by, or sponsored by LinkedIn Corporation, X Corp, or any other third-party platform.
+
+This extension accesses page content only when explicitly requested by the user, solely to generate AI-powered writing suggestions. It does not automate any actions on LinkedIn® or X. No browsing data is collected, stored, or transmitted beyond what you actively submit for AI processing.
+
+LinkedIn® is a registered trademark of LinkedIn Corporation. Sales Navigator is a product of LinkedIn Corporation. The use of the LinkedIn® trademark in connection with this product does not signify any affiliation with or endorsement by LinkedIn Corporation or its affiliates.
+
+X® and Twitter® are registered trademarks of X Corp. The use of these trademarks in connection with this product does not signify any affiliation with or endorsement by X Corp or its affiliates.
+
+See more
+4.8 out of 5
+112 ratings
+
+Learn more about results and reviews.
+
+See all reviews
+Details
+Version
+1.52
+Updated
+August 10, 2026
+Features
+Offers in-app purchases
+Flag concern
+Size
+2.28MiB
+Languages
+8 languages
+Developer
+AUTODEUS TECHNOLOGIES PRIVATE LIMITED
+C, Flat No 103, Sarovar Apartment, Mallinath Park B/h Vasna-Pirana Bridge Ahmedabad, Gujarat 380007 IN
+Website
+Email
+Phone
+Trader
+This developer has identified itself as a trader per the definition from the European Union and committed to only offer products or services that comply with EU laws.
+D-U-N-S
+675473541
+Privacy
+
+Reepl - AI Comment & Reply Assistant for LinkedIn® and X has disclosed the following information regarding the collection and usage of your data. More detailed information can be found in the developer's privacy policy.
+
+Reepl - AI Comment & Reply Assistant for LinkedIn® and X handles the following:
+Personally identifiable information
+Personal communications
+See details
+This developer declares that your data is
+Not being sold to third parties, outside of the approved use cases
+Not being used or transferred for purposes that are unrelated to the item's core functionality
+Not being used or transferred to determine creditworthiness or for lending purposes
+Support
+Visit support hub
+Related
+
+AuthoredUp – No. 1 LinkedIn ™ Content Tool
+
+4.7
+
+Boost your LinkedIn ™ growth with the secure platform designed for creators. Create and analyze your content in clicks, not hours.
+
+EngageGPT - AI for LinkedIn
+
+4.3
+
+Comment | Post | Message on Linkedin using AI
+
+ChatGPT AI assistant for LinkedIn™
+
+4.2
+
+Use AI to craft or reply to LinkedIn™ messages, posts, and comments.
+
+Careerflow AI Job Application Tracker, ATS Resume Checker, Autofill & more
+
+4.3
+
+Career Copilot: Profile optimization for LinkedIn, AI Cover Letters, Job Application Tracker and Autofill, ATS Resume Checker & more
+
+About Chrome Web Store
+Developer Dashboard
+Privacy Policy
+Terms of Service
+Help

@@ -1,0 +1,508 @@
+https://help.planable.io/hc/en-us/articles/22872429761692-Single-Sign-On-SSO-set-up-guide
+captured 2026-12-14
+
+Help Center
+Start free trial
+Getting Started
+Get started with Planable
+Onboarding checklist
+Planable for agencies
+Planable for clients
+Video tutorials
+Documentation
+Features
+Creating & scheduling
+Views & organizing posts
+Collaboration workflow
+Engagement features
+Company & workspaces
+Channels
+Documentation
+Getting Started
+FAQs
+Account settings
+Billing
+Mobile App
+Analytics
+Resources
+Education
+Blog Practical tips and trends for social media teams
+Free tools AI generators for no-inspo days
+Freebies Reports, books, and guides for marketers
+Other
+Request demo See Planable in action
+Latest features The newest product updates
+Status Live system status and updates
+Sign in Start free trial
+Planable
+Account settings
+Integrations
+  Articles in this section
+How to connect and use the Planable Public API
+How to connect Planable MCP to your AI tools
+How to create an iCal link to import into your Planable calendar
+Zapier Integration
+Planable Zapier Integration API
+Single Sign-On (SSO) set up guide
+Single Sign-On (SSO) set up guide
+ 
+Noa Lupu
+16 days ago Updated
+
+Single Sign-On (SSO) lets your company manage access to Planable through a SAML 2.0 identity provider such as Okta, Microsoft Entra ID, OneLogin or Google Workspace, so users sign in once with their company credentials.
+
+→ Which identity providers Planable supports
+→ How to plan your SSO setup
+→ SSO implementation recommendations
+→ How to set up SSO in Planable
+→ How users activate SSO the first time
+→ What changes for users after SSO is enabled
+→ How user management works with SSO
+→ Frequently asked questions
+
+With SSO, users (employees, vendors, partners) authenticate once with your identity provider and get access to Planable without a separate Planable password.
+
+Good to know: SSO is available on the Enterprise plan. If you're an Enterprise client and don't see the SSO option, reach out to your assigned Customer Success Manager or to customer support.
+
+Which identity providers Planable supports
+
+Planable supports any SAML 2.0-compliant identity provider (IdP), including:
+
+Okta
+Microsoft Entra ID (formerly Azure AD)
+OneLogin
+Google Workspace (formerly G Suite)
+
+For provider-specific help with SAML metadata and setup, see these resources:
+
+Okta SAML
+Microsoft Entra ID SAML
+OneLogin
+How to plan your SSO setup
+
+Before you enable SSO, decide how users will get access to Planable. There are 2 approaches.
+
+Option 1: SSO-first approach
+
+Invite users directly through your identity provider when they have never logged into Planable before. New SSO users get these default settings:
+
+Read-only access by default (all permissions except editing and admin)
+Automatic access to all workspaces
+
+With this approach, the company owner adjusts workspace access and customizes permissions after users are created through SSO.
+
+Option 2: Traditional setup first
+
+Users first create accounts in Planable the usual way, and the company owner assigns their permissions and workspace access. SSO is enabled afterwards.
+
+Enabling SSO doesn't change any user's permissions or workspace allocation. Everything stays exactly as it was configured.
+
+SSO implementation recommendations
+Make sure you have Company owner permission for your Planable company account.
+Prepare internal communications. Tell your team the login process is changing.
+Test with a single user first. Have one assigned user log in through your identity provider before rolling out to the whole team.
+Use application groups. Assign groups rather than individual users for cleaner management.
+Avoid shared accounts. Each user needs a personal account; generic emails aren't supported.
+How to set up SSO in Planable
+Step 1: Get Planable's SAML details
+
+Open your Planable dashboard and go to your company settings.
+
+Then open the SSO section.
+
+Copy these 2 values from the SSO section. Your identity provider asks for them when you create the Planable app:
+
+Single Sign-On URL (also called Reply URL or Assertion Consumer Service URL)
+Audience URI (also called Identifier or Entity ID): https://app.planable.io/sso-saml/login/id
+Step 2: Create the Planable application in your identity provider
+
+The exact steps for creating and configuring a SAML application differ between Okta and Microsoft Entra ID. Your assigned Customer Success Manager sends you step-by-step setup instructions for your identity provider.
+
+How users activate SSO the first time
+
+Before users can log into Planable with SSO, SSO has to be activated with a one-time sign-in:
+
+Go to Company settings > SSO.
+Copy your company's SSO link and paste it into your browser.
+Complete the sign-in process.
+
+Only company owners have access to Company settings.
+
+After activation, users choose the SSO login option on Planable's login page for every future sign-in.
+
+What changes for users after SSO is enabled
+
+Once SSO is enabled, regular users (everyone except company owners) lose access to:
+
+Email/password, Google and Facebook login. Previous login credentials are disabled.
+Password reset. "Forgot password" is unavailable.
+The Planable mobile app. The mobile apps don't support SSO login.
+
+Good to know: Company owners keep every alternative login method and password reset as a security safeguard.
+
+How user management works with SSO
+Authentication and provisioning are managed by your identity provider.
+Permissions are managed directly in Planable. 
+Removing a user from your identity provider doesn't remove them from Planable. To fully revoke access, remove the user from both your identity provider and Planable.
+Users removed from identity provider assignments keep access to Planable for 7 days. After 7 days, their authentication expires and access is blocked.
+
+For help with your SSO setup, contact your Customer Success Manager or our support team.
+
+Frequently asked questions
+Which identity providers work with Planable SSO?
+
+Any SAML 2.0-compliant identity provider works with Planable, including Okta, Microsoft Entra ID (Azure AD), OneLogin and Google Workspace.
+
+Can users still log in with email and password after SSO is enabled?
+
+No. Once SSO is enabled, regular users can only sign in through SSO. Company owners keep email/password, Google and Facebook login and password reset as a safeguard.
+
+What access do new users created through SSO get?
+
+New SSO users get read-only access (all permissions except editing and admin) and access to all workspaces. The company owner adjusts workspace access and permissions in Planable afterwards.
+
+Does removing a user from my identity provider remove them from Planable?
+
+No. Remove the user from both your identity provider and Planable. A user removed only from the identity provider keeps access for 7 days, then their authentication expires.
+
+Can SSO users log into the Planable mobile app?
+
+No. The Planable mobile apps don't support SSO login, so users who sign in with SSO use Planable in the browser.
+
+Start testing Planable 👇
+
+Go to your dashboard
+
+Don't have an account? Sign up, it's free →
+
+Was this article helpful?
+Yes No
+0 out of 1 found this helpful
+Have more questions? Submit a request
+Return to top 
+ 
+
+The command center for modern marketing teams
+
+     
+Company
+
+About Us
+
+Careers
+
+Ambassadors
+
+Media Kit
+
+Product
+
+Pricing
+
+Changelog
+
+Help Center
+
+Status
+
+SE Ranking
+
+SE Visible
+
+Industries
+
+For agencies
+
+Multi-location brands
+
+Multi-brand companies
+
+Use Cases
+
+Multi-channel
+content calendar
+
+Agency workflow
+management
+
+Centralized campaign
+management
+
+Social media
+collaboration
+
+Features
+
+Create
+
+Plan
+
+Collaborate
+
+Approve
+
+Schedule
+
+Analyze
+
+Engage
+
+Resources
+
+Blog
+
+Free tools
+
+Freebies
+
+SM Fun Quiz
+
+SM Pricing Calculator
+
+Agency profit margins
+report 2025
+
+Compare
+
+Hootsuite alternatives
+
+Sprout Social alternatives
+
+Zoho Social alternatives
+
+CoSchedule alternatives
+
+Agorapulse alternatives
+
+Sendible alternatives
+
+Loomly alternatives
+
+Later alternatives
+
+Planoly alternatives
+
+Buffer alternatives
+
+Platforms & Formats
+
+Schedule Social Media Posts
+
+Schedule Instagram Posts
+
+Schedule Instagram Stories
+
+Schedule Instagram Reels
+
+Schedule Facebook Posts
+
+Schedule Tweets
+
+Schedule GMB Posts
+
+Schedule Youtube Videos
+
+Schedule TikTok Posts
+
+Schedule LinkedIn Posts
+
+Schedule Pinterest Posts
+
+Schedule Threads Posts
+
+Free AI Caption Generators
+
+Instagram Caption Generator
+
+Facebook Caption Generator
+
+LinkedIn Caption Generator
+
+TikTok Caption Generator
+
+Twitter Caption Generator
+
+Pinterest Caption Generator
+
+Google My Business Caption Generator
+
+Free AI Hashtag Generators
+
+Instagram Hashtag Generator
+
+Facebook Hashtag Generator
+
+LinkedIn Hashtag Generator
+
+TikTok Hashtag Generator
+
+Twitter Hashtag Generator
+
+Pinterest Hashtag Generator
+
+Youtube Hashtag Generator
+
+Company
+
+About Us
+
+Careers
+
+Ambassadors
+
+Media Kit
+
+Industries
+
+For agencies
+
+Multi-location brands
+
+Multi-brand companies
+
+Use Cases
+
+Multi-channel
+content calendar
+
+Agency workflow
+management
+
+Centralized campaign
+management
+
+Social media
+collaboration
+
+Features
+
+Create
+
+Plan
+
+Collaborate
+
+Approve
+
+Schedule
+
+Analyze
+
+Engage
+
+Product
+
+Pricing
+
+Changelog
+
+Help Center
+
+Status
+
+Resources
+
+Blog
+
+Free tools
+
+Freebies
+
+SM Fun Quiz
+
+SM Pricing Calculator
+
+Agency profit margins report 2025
+
+Compare
+
+Hootsuite
+
+Sprout Social
+
+Zoho Social
+
+CoSchedule
+
+Agorapulse
+
+Sendible
+
+Loomly
+
+Later
+
+Planoly
+
+Buffer
+
+Platforms & Formats
+
+Schedule Social Media Posts
+
+Schedule Instagram Posts
+
+Schedule Instagram Stories
+
+Schedule Instagram Reels
+
+Schedule Facebook Posts
+
+Schedule Tweets
+
+Schedule GMB Posts
+
+Schedule Youtube Videos
+
+Schedule TikTok Posts
+
+Schedule LinkedIn Posts
+
+Schedule Pinterest Posts
+
+Free AI Caption Generators
+
+Instagram Caption Generator
+
+Facebook Caption Generator
+
+LinkedIn Caption Generator
+
+TikTok Caption Generator
+
+Twitter Caption Generator
+
+Pinterest Caption Generator
+
+Google My Business Caption Generator
+
+Free AI Hashtag Generators
+
+Instagram Hashtag Generator
+
+Facebook Hashtag Generator
+
+LinkedIn Hashtag Generator
+
+TikTok Hashtag Generator
+
+Twitter Hashtag Generator
+
+Pinterest Hashtag Generator
+
+Youtube Hashtag Generator
+
+ 
+ 
+
+Terms
+
+Privacy policy
+
+Cookie policy
+
+Manage cookies
+
+Processors
+
+© Planable . All rights reserved.

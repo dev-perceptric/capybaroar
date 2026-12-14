@@ -1,0 +1,85 @@
+https://community.khoros.com/t5/Audit-Log/Using-the-Audit-Log/ta-p/725604
+captured 2026-12-14
+
+Skip to content
+Learn
+Discover
+Help & Support
+Developers
+Register
+Sign In
+Atlas
+Learn
+Khoros Communities - Aurora Docs
+Knowledge Base Article
+Getting Started
+General Community Management
+Site Structure
+Roles and Permissions
+General Feature Settings
+Media
+Tags
+Audit Log
+Aurora: Using the Audit Log
+Audit Read, Update, and Delete (CRUD) actions
+Email
+Content Management
+Interactions and Engagement
+Site Design and Theming
+Integrations
+Moderation
+Managing Member Accounts
+Security and Privacy
+Analytics
+Single Sign-On
+Search and SEO
+Inbox and Notifications
+Profile, Preferences, and Subscriptions
+Aurora: Using the Audit Log
+
+The Audit Log enables admins to see who has taken what kinds of actions—and when—across the community. These are typically initiated by admins and other community members, but they may also come from the system itself. Some of the actions captured in the audit log are deleted or moved posts, added or changed roles, added or changed custom content, settings changes, and much more.
+
+Sign in to the community as an admin.
+Go to Settings > System > Audit Log.
+View the Date, User, Action/Comment, and IP of admin actions taken in the community. The number of entries is displayed at the top right above the table.
+
+Note: If the Switch Member feature was used to complete an action, the Audit Log gives the name of the member who switched to another member, the name of the member they switched to, and the actions they took while acting as another member.
+
+Note: If a Khoros Support user logs in, the Audit Log User column says SYSTEM, but the Action/Comment explains that a Khoros Support user logged in to review a case.
+
+
+(Optional) Use the arrow buttons at the bottom of the page or use the following filters to find specific actions:
+Date Range
+Last 24 Hours
+Last 7 Days
+Custom Date Range(enter a date range and click Set Date Range on the window that opens)
+User: Enter a username in the field. 
+(Optional) Click Export to the Audit Log to CSV. If you’ve selected specific filters, these are applied in the export.
+Updated 7 months ago
+View Contributors
+VERSION 8.0
+AUDIT LOG
+COMMUNITIES AURORA
+COMMUNITY MANAGEMENT
+546
+Views
+React
+Sign in to react to this post
+Comment
+Previous
+Aurora: Remove community tags
+Next
+Audit Read, Update, and Delete (CRUD) actions
+Sign in to reply
+Community Home
+Top of Page
+Privacy Policy
+Help
+This website uses cookies to improve user experience, track anonymous website use, store authorization tokens or codes, and permit sharing on social media or other linked networks. By continuing to browse and use this website, you accept the use of cookies. To read more about our use of cookies, click on our cookie settings.
+Opt out
+
+Quick security check
+
+Confirm you're human to continue.
+
+Cancel

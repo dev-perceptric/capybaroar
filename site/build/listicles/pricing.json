@@ -1986,5 +1986,45 @@
     "start": "$20/month",
     "free": true,
     "note": "Prices shown per month for 500 active profiles and rise with the active profile count; no yearly price shown. A limited-time $1 first month on the Marketing plan and the special introductory pricing on the social marketing page are left out. The social marketing page is saved as klaviyo-social.txt."
+  },
+  "meetedgar": {
+    "lines": [
+      "Eddie: $24.91/month billed annually ($299/year; 5 social accounts, 4 content categories)",
+      "Edgar: $41.58/month billed annually ($499/year; 25 social accounts, unlimited content categories)"
+    ],
+    "start": "$24.91/month (annual)",
+    "free": false,
+    "note": "Captured with Annual selected; monthly prices were not captured. Every plan includes 20 team members, unlimited scheduled posts and a 30-day free trial. No free plan. Prices in USD, before taxes."
+  },
+  "recurpost": {
+    "lines": [
+      "Starter: $9/month billed monthly (2 social accounts, 1 user)",
+      "Personal: $25/month billed monthly (5 social accounts, 1 user)",
+      "Agency: $79/month billed monthly (20 social accounts, 3 users)",
+      "Enterprise: Custom pricing (100+ social accounts)"
+    ],
+    "start": "$9/month",
+    "free": false,
+    "note": "Captured with Monthly and USD selected; yearly billing gives two months free (about 17% off), and yearly prices were not captured as amounts. 14-day free trial with no card, 30-day money-back guarantee. No free plan shown. Extra social accounts $4/mo, teammates $20/mo, recurring time slots $20/mo per block of 10 daily slots. Posting a link on X costs $0.20 per tweet, charged by X."
+  },
+  "perfectpost": {
+    "lines": [
+      "Free: $0 forever (unlimited drafts, post preview, 1 scheduled post per week, 1 month of analytics)",
+      "Premium: $19/month (unlimited scheduling, full analytics, company pages)"
+    ],
+    "start": "$19/month",
+    "free": true,
+    "note": "Captured with the Monthly toggle; the Annually price was not captured. 14-day free trial with no credit card. No per-seat charge for teams; Premium is individual."
+  },
+  "reepl": {
+    "lines": [
+      "Free: $0 forever (composer, 5 drafts, post now, 100 AI credits a month)",
+      "Pro: $17/seat/month billed yearly, or $20 billed monthly",
+      "Premium: $25/seat/month billed yearly, or $30 billed monthly (7-day trial for about $1)",
+      "Max: $67/seat/month billed yearly, or $80 billed monthly"
+    ],
+    "start": "$17/seat/month (yearly)",
+    "free": true,
+    "note": "Personal plans, captured with the Yearly toggle (2 months free yearly) and monthly prices shown struck through. Agency plans were not captured. AI credits meter AI work; scheduling and editing never use credits."
   }
 }

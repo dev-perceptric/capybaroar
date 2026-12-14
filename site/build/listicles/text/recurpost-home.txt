@@ -1,0 +1,348 @@
+https://recurpost.com
+captured 2026-12-14
+
+Skip to content
+Features
+Platforms
+Resources
+Compare
+Pricing
+Search RecurPost
+Log in
+Book a Demo
+Sign Up For Free
+
+“Social media marketing made a breeze”
+
+“Love the software love the support”
+
+“Most advanced features of all”
+
+RECURPOST: SOCIAL MEDIA MANAGEMENT SOFTWARE & SCHEDULER
+Social media management for people who manage many accounts, not one.
+
+RecurPost is a social media scheduler and management tool for agencies, freelancers, and teams managing multiple accounts. Plan campaigns, tailor posts for each network, collect approvals with a shareable link, publish on schedule, manage conversations, and report results from one workspace, without sharing client passwords.
+
+Start 14-day free trial
+Book a demo
+No credit card required
+See how RecurPost works
+Content calendar
+All client accounts
+N
+Northwind
+L
+Lumen Co
+B
+Bloom
++9
+MON 8
+TUE 9
+WED 10
+THU 11
+9:00 · Northwind
+Product teaser reel
+2:00 · Bloom
+Blog repost
+11:00 · Lumen
+Customer story
+10:30 · Northwind
+Carousel: tips
++
+Add post
+8:00 · Lumen
+Weekly newsletter
+4:00 · Bloom
+Event promo
+Client approval
+via shareable link
+APPROVED
+
+"Looks great — approved for Thursday. Love the hook. ?"
+
+— Dana, Lumen Co
+recurpost.com/approve/lumen-9f2
+Published to 4 accounts
+per-platform variants sent
+ILLUSTRATIVE PRODUCT WORKFLOW
+Watch how it works1:35
+
+Trusted by 100,000+ brands and agencies in 163+ countries for 10 years, since 2016.
+
+FEATURED IN
+Manage every social account without stitching together five workflows
+One workspace replaces the spreadsheet-and-inbox pile.
+
+RecurPost centralizes calendars, drafts, approvals, publishing status, and reports for every account, brand, or client. Instead of moving work between spreadsheets, email, chat, and separate reporting tools, teams manage one calendar, one approval path, one publishing queue, and one reporting cadence.
+
+BEFORE
+Content scattered across spreadsheets and docs
+Approvals chased over email and chat
+Posting one account at a time, tab by tab
+Reports rebuilt by hand every month
+WITH RECURPOST
+One shared content calendar
+One publishing queue with visible failures
+One approval path per client
+One reporting cadence
+How RecurPost takes a campaign from idea to report
+
+Here is how that shared workflow moves a campaign from idea to report — four stages, one continuous flow: plan → approve → publish → measure.
+
+01
+Plan & create
+
+Draft on a content calendar with AI-assisted composition, post previews, and per-platform tailoring.
+
+Output: campaign-ready drafts tailored for every selected network.
+
+Planning & AI tools
+02
+Approve & schedule
+
+Share the calendar, collect client comments and approvals, then bulk-schedule at the best times.
+
+Output: an approved queue with owners, dates, and account context visible.
+
+Approval workflow
+03
+Publish & engage
+
+Publish directly where APIs permit, with visible failure handling, a unified inbox, and DM automation where supported.
+
+Output: published posts, visible exceptions, and conversations ready for assignment.
+
+Scheduling & publishing
+04
+Analyze & report
+
+Track per-platform analytics and send white-label reports on a recurring schedule.
+
+Output: scheduled, client-ready reports for the current reporting period.
+
+Reports & analytics
+Start 14-day free trial
+Explore every RecurPost feature and workflow
+SOCIAL MEDIA SCHEDULER
+Schedule posts across multiple platforms from one calendar
+
+RecurPost’s social media scheduler lets teams plan and schedule posts weeks or months ahead across multiple client and brand accounts. Build campaigns in a visual content calendar, import posts in bulk from CSV, tailor each network’s version, and keep approved evergreen content publishing on schedule.
+
+Visual content calendar
+Bulk & CSV scheduling
+Recurring content libraries
+Per-network customization
+Best-time scheduling
+Failure visibility & retries
+See scheduling on features
+See supported platforms
+QUESTIONS BUYERS ASK US
+Can I schedule weeks or months ahead?
+
+Yes. Plan a full campaign calendar and queue it in advance.
+
+Can I manage multiple client calendars?
+
+Teams can manage separate account and client calendars inside one shared workspace, keeping campaigns, approvals, and publishing status organized by account or client.
+
+Can each network get a tailored version?
+
+Yes. Start with one source post, then adjust its text and supported native fields for each network before publishing.
+
+Can stakeholders approve before publishing?
+
+Yes. Teams and clients can review scheduled content, comment, and approve it before it enters the publishing queue.
+
+What happens when a post fails?
+
+RecurPost keeps it visible in the publishing queue, shows the error reason, and provides a retry path once the issue is corrected.
+
+BEYOND SCHEDULING
+RecurPost connects scheduling with approvals, engagement, and reporting
+
+RecurPost extends social media scheduling into management software by connecting team and client approvals, engagement workflows, analytics, and reporting in the same workspace.
+
+Collaborate with teams & clients
+
+Workspaces, roles, approvals, and shareable calendars keep client work separated and reviewable. Clients connect their own accounts, so teams can request access without storing passwords.
+
+Manage engagement
+
+The unified inbox brings supported comments and messages into one place for replies and assignments. It supports operational engagement workflows, not enterprise social listening or broad brand monitoring.
+
+Measure performance
+
+Per-platform analytics feed white-label reports that can be scheduled for recurring delivery, branded as yours. For agencies that need approvals, inbox workflows, and recurring client reports, RecurPost functions as a social media management tool, not only a publishing calendar.
+
+Publish to 10 social networks with platform-specific controls
+
+Create one source post, then tailor its text and supported native fields for each network before publishing. Facebook Groups publish through a mobile push notification, and other publishing modes vary by platform and account type.
+
+Facebook
+
+Publish to pages, groups, and personal profiles from one calendar.
+
+LinkedIn
+
+Schedule to company pages and personal profiles.
+
+X (Twitter)
+
+Post tweets and threads; link posts carry X’s $0.20 API fee, paid from a prepaid wallet.
+
+Instagram
+
+Schedule feed posts, Reels, and Stories, with trending audio.
+
+Google Business Profile
+
+Schedule posts and manage local listing updates.
+
+Pinterest
+
+Schedule pins across boards from one queue.
+
+TikTok
+
+Schedule short-form video directly to TikTok.
+
+YouTube
+
+Schedule video uploads and track performance in one dashboard.
+
+Threads
+
+Publish to Threads alongside your other Meta accounts.
+
+Bluesky
+
+Schedule posts to Bluesky as the network grows.
+
+See every supported social platform, native field, and publishing mode
+AUTOMATION & AI
+Schedule posts from AI assistants, n8n or your own code
+
+RecurPost connects to the tools your team already works in. An AI assistant can schedule posts through the RecurPost MCP server, an n8n workflow can end at the RecurPost node, and developers can call the RecurPost API directly. Posts from all three land in the same calendars, libraries, and workspaces your team reviews in RecurPost.
+
+MCP Server for AI assistants
+
+Ask Claude, Codex, or another AI assistant to schedule a week of posts, fill a recurring library, or pull posting history, and it does the work in your RecurPost account. The RecurPost MCP server has 48 tools and works with Claude Desktop, Claude Code, OpenAI Codex, and any other assistant that supports the Model Context Protocol. Your API key stays on your machine.
+
+See the RecurPost MCP server
+n8n node for automated publishing
+
+Make RecurPost the last step of an n8n workflow, so an RSS item, a webhook, or a Google Sheet row ends as a scheduled post. The free, open-source RecurPost node covers 302 operations across 27 resources, with separate captions and settings for each network.
+
+See the RecurPost n8n node
+API for custom integrations
+
+Build your own integration on the RecurPost API. Its 301 endpoints cover posting, the queue, libraries, approvals, reports, and AI content, and every call uses the API key from Account Settings > Developers.
+
+Read the API docs
+BUYER FIT
+Who RecurPost is for
+
+Network coverage matters differently depending on who manages the accounts.
+
+Agencies managing multiple clients
+
+Separate client workspaces, approval paths, password-free account connection, and white-label reports help agencies keep each client’s content and reporting workflow distinct. See how scheduling for agencies with client approvals works.
+
+RecurPost for agencies
+Freelance social media managers
+
+A multi-account calendar, bulk scheduling, and recurring content help one freelancer manage publishing for several clients without switching between separate calendars and tools.
+
+See how freelancers scale
+Small & multi-location businesses
+
+Shared calendars, profile-level publishing, and team visibility help businesses coordinate consistent content across brands or locations. See how scheduling for small businesses running their own accounts works.
+
+Explore business use
+Not the best fit when…
+
+You need only one or two Meta accounts and a free native tool is enough
+
+You require enterprise-grade social listening
+
+You want a done-for-you service. RecurPost is software your team operates
+
+If one of these describes your team, our shortlist of social media management tools names a better fit for each job. For teams that match these workflows, four mechanisms distinguish RecurPost from a basic calendar.
+
+Why teams choose RecurPost over a basic scheduling tool
+
+1. Platform-specific post controls. Tailor each network’s post from one composer instead of copying and pasting between platforms.
+
+2. Password-free client onboarding. Clients connect their own accounts, so agencies can onboard them and collect approvals without storing passwords.
+
+3. Visible post-failure handling. Failed posts remain visible with actionable reasons, such as expired tokens or image-spec rejections, so teams can correct and retry them.
+
+4. Recurring content libraries. Approved evergreen posts stay in circulation, while white-label reports support recurring client updates.
+
+Compare RecurPost with other social media schedulers
+Proof from teams using RecurPost
+50%  MORE SOCIAL MEDIA INTERACTIONS
+
+Honni Hayton Counselling centralized content scheduling in RecurPost, reducing the time Honni spent on manual posting and returning more time to client sessions. Social media interactions rose 50% and consultation bookings doubled after the switch.
+
+Honni Hayton
+Honni Hayton Counselling
+
+Read Honni's case study
+
+“RecurPost didn’t just streamline our processes—it rejuvenated our team’s enthusiasm and capacity for innovation. Our audience engagement increased noticeably.”
+
+Nick Chi
+Brand Content Marketing Manager, Flippa
+
+Read customer stories
+PRICING
+Start with the plan that matches your account and client load
+
+The next decision is how many profiles, clients, and team workflows your plan must support. Choose a plan based on the number of social profiles, client workspaces, users, and approval/reporting workflows you need.
+
+Plans currently start at $9/month (as of July 2026). 14-day free trial, no credit card required.
+
+Starter
+
+Individuals and non-business use.
+
+A FEW PROFILES
+Personal
+
+Small businesses managing several profiles.
+
+SEVERAL PROFILES
+FOR AGENCIES
+Agency
+
+Client workspaces, approvals, password-free onboarding, white-label reports.
+
+MANY CLIENTS
+Enterprise
+
+100+ accounts or custom requirements.
+
+100+ ACCOUNTS
+
+Capabilities shown across this page represent the RecurPost product overall; availability varies by plan. Compare current plans and pricing for exact inclusions and the 30-day money-back guarantee.
+
+Start 14-day free trial
+Compare RecurPost plans and current pricing
+Social media management and scheduling FAQs
+Is RecurPost a social media management tool or a social media scheduler?
+Which social networks can I schedule with RecurPost?
+Can clients approve posts without sharing passwords?
+What happens if a scheduled post fails?
+How much does RecurPost cost, and is there a free trial?
+Is there a free social media scheduler?
+Which social media scheduler fits a small business or an agency?
+Run your complete social media workflow in RecurPost
+
+Plan and tailor posts, collect approvals, publish on schedule, manage conversations, and report results across multiple client accounts from one workspace. Start a 14-day free trial with no credit card, or book a demo for your team.
+
+Start 14-day free trial
+Book a demo
+See how RecurPost works
+
+No credit card required.

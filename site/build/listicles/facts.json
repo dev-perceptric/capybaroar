@@ -14970,5 +14970,341 @@
   "trialShort": null,
   "vendorBestFor": "B2C brands that sell online",
   "kind": "an autonomous B2C CRM for email, SMS, WhatsApp and social marketing, with Composer, an AI marketing agent"
+ },
+ "meetedgar": {
+  "id": "meetedgar",
+  "plans": [
+   {
+    "name": "Eddie",
+    "price": "$24.91/month",
+    "billing": "yearly",
+    "limits": "$299 billed annually; 5 social accounts, unlimited scheduled posts, 10 weekly automations, 4 content categories, 20 team members, no social inbox, extra account $3.99, 15 Inky (AI) credits"
+   },
+   {
+    "name": "Edgar",
+    "price": "$41.58/month",
+    "billing": "yearly",
+    "limits": "$499 billed annually; 25 social accounts, unlimited scheduled posts, 1,000 weekly automations, unlimited content categories, 20 team members, social inbox, extra account $1.99, 50 Inky (AI) credits"
+   }
+  ],
+  "priceFrom": "$24.91/month",
+  "priceFromBilling": "yearly",
+  "freePlan": null,
+  "trial": "30-day free trial with full access to every feature",
+  "networks": [
+   "tiktok",
+   "facebook",
+   "instagram",
+   "linkedin",
+   "pinterest",
+   "google business",
+   "x",
+   "threads",
+   "youtube",
+   "bluesky"
+  ],
+  "ai": "Inky, the AI sidekick, writes captions and suggests hashtags in the composer; 15 credits a month on Eddie, 50 on Edgar",
+  "mcp": null,
+  "approvals": null,
+  "inbox": "Social inbox on the Edgar plan",
+  "analytics": "Edgar's insights track performance",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "entrepreneurs and small teams that want evergreen posts reshared from a content library by category",
+  "pros": [
+   "A limitless content library that reshares evergreen posts on your schedule",
+   "Weekly time slots for each content category",
+   "Every plan includes 20 team members and unlimited scheduled posts"
+  ],
+  "cons": [
+   "Eddie has 4 content categories and no social inbox",
+   "No free plan, only a 30-day trial"
+  ],
+  "quotes": {
+   "kind": "MeetEdgar is the no-fluff, time-saving social media scheduling tool built for busy entrepreneurs, freelancers, small teams and content creators.",
+   "library": "Build a reusable content library and let Edgar automatically reshare your evergreen posts according to your schedule.",
+   "keep": "It stores your content in a limitless library, allowing you to draw from it and repurpose older posts with content resharing.",
+   "automations": "This means that you will set up weekly time slots for different content categories, and Edgar will automatically post your content for you based on these time slots each week.",
+   "categories": "Content Categories | 4 | Unlimited",
+   "plans": "$299 billed annually | $ 24.91 | $499 billed annually | $41.58",
+   "priceFrom": "$ 24.91",
+   "team": "Every plan includes 20 team members, unlimited scheduled posts, and a 30-day free trial.",
+   "trial": "No, MeetEdgar doesn't have a free plan but we offer a 30-day free trial, with full access to every feature.",
+   "ai": "He writes your copy and suggests hashtags for you, right inside the content composer in Edgar.",
+   "networks": "TikTok | Instagram | X/Twitter | Threads | LinkedIn | Facebook | Pinterest | Google Business Profile | BlueSky",
+   "insights": "Understand what content works best with Edgar's insights.",
+   "bestFor": "Best for freelancers and entrepreneurs | Best for small businesses & social media teams",
+   "nonprofit": "We offer a permanent 10% discount to non-profits and charities, and the same 10% to military and veteran families."
+  },
+  "name": "MeetEdgar",
+  "home": "https://meetedgar.com",
+  "pricing": "https://meetedgar.com/pricing",
+  "domain": "meetedgar.com",
+  "captured": "December 2026",
+  "priceShort": "$24.91/mo",
+  "priceLine": "Eddie $24.91 and Edgar $41.58 a month billed yearly ($299 and $499 a year)",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "30 days",
+  "vendorBestFor": "Freelancers, entrepreneurs, small businesses and social media teams",
+  "kind": "a social media scheduling tool for entrepreneurs, freelancers, small teams and content creators, built around a reusable content library"
+ },
+ "recurpost": {
+  "id": "recurpost",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": "$9/month",
+    "billing": "monthly",
+    "limits": "2 social accounts, 1 user, 10 posts per account per day, recurring and one-off scheduling, best-time scheduler; extra accounts $4/mo each"
+   },
+   {
+    "name": "Personal",
+    "price": "$25/month",
+    "billing": "monthly",
+    "limits": "5 social accounts, 1 user, 20 posts per account per day, post variations and seasonal libraries, 2 shareable content calendars, Chrome extension"
+   },
+   {
+    "name": "Agency",
+    "price": "$79/month",
+    "billing": "monthly",
+    "limits": "20 social accounts, 3 users, 80 posts per account per day, roles and permissions, a workspace per client, internal and external approval workflow, white-label analytics reports; extra teammates $20/mo"
+   },
+   {
+    "name": "Enterprise",
+    "price": null,
+    "billing": "unclear",
+    "limits": "100+ social accounts, custom users and workspaces; custom pricing"
+   }
+  ],
+  "priceFrom": "$9/month",
+  "priceFromBilling": "monthly",
+  "freePlan": null,
+  "trial": "14-day free trial, no credit card required",
+  "networks": [
+   "facebook",
+   "linkedin",
+   "x",
+   "instagram",
+   "google business",
+   "pinterest",
+   "tiktok",
+   "youtube",
+   "threads",
+   "bluesky"
+  ],
+  "ai": "10+ AI features across composer, inbox and reports on Agency; AI posts and AI images sold in blocks",
+  "mcp": "RecurPost MCP server with 48 tools for Claude, Codex and other assistants",
+  "approvals": "Internal and external approval workflow on Agency",
+  "inbox": "Unified inbox for supported comments and messages",
+  "analytics": "Per-platform analytics",
+  "reports": "White-label analytics reports on Agency, scheduled for recurring delivery",
+  "mobileApp": null,
+  "bestFor": "agencies and freelancers that keep evergreen posts in recurring content libraries",
+  "pros": [
+   "Recurring content libraries keep approved evergreen posts in circulation",
+   "MCP server, n8n node and API",
+   "Priced per social account, not per user seat"
+  ],
+  "cons": [
+   "Client workspaces and approvals need the Agency plan",
+   "Extra recurring time slots cost $20 a month per block"
+  ],
+  "quotes": {
+   "kind": "RecurPost is a social media scheduler and management tool for agencies, freelancers, and teams managing multiple accounts.",
+   "campaigns": "Build campaigns in a visual content calendar, import posts in bulk from CSV, tailor each network’s version, and keep approved evergreen content publishing on schedule.",
+   "libraries": "Recurring content libraries. Approved evergreen posts stay in circulation, while white-label reports support recurring client updates.",
+   "seasonal": "Post variations and seasonal libraries",
+   "recurring": "Recurring and one-off scheduling",
+   "slots": "Each block adds 10 daily posting slots.",
+   "plans": "$9 | $25 | $79 | Custom pricing",
+   "priceFrom": "Monthly plans start at $9",
+   "trial": "every self-serve plan includes a 14-day free trial with no credit card required.",
+   "yearly": "Pay monthly, or pay yearly and get two months free, about 17% off the monthly rate.",
+   "mcp": "The RecurPost MCP server has 48 tools and works with Claude Desktop, Claude Code, OpenAI Codex, and any other assistant that supports the Model Context Protocol.",
+   "approvals": "Internal and external approval workflow",
+   "inbox": "The unified inbox brings supported comments and messages into one place for replies and assignments.",
+   "reports": "White-label analytics reports",
+   "seats": "RecurPost bills per social account, not per user seat.",
+   "networks": "Facebook | LinkedIn | X (Twitter) | Instagram | Google Business Profile | Pinterest | TikTok | YouTube | Threads | Bluesky",
+   "bestFor": "For agencies and teams running many client accounts with approvals."
+  },
+  "name": "RecurPost",
+  "home": "https://recurpost.com",
+  "pricing": "https://recurpost.com/plans-and-pricing/",
+  "domain": "recurpost.com",
+  "captured": "December 2026",
+  "priceShort": "$9/mo",
+  "priceLine": "Starter $9, Personal $25 and Agency $79 a month billed monthly; yearly billing gives two months free",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": "14 days",
+  "vendorBestFor": "Agencies, freelancers and teams managing multiple accounts",
+  "kind": "a social media scheduler and management tool for agencies, freelancers and teams that manage many accounts, with recurring content libraries"
+ },
+ "perfectpost": {
+  "id": "perfectpost",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Unlimited post drafts, post preview, 1 scheduled post per week, 1 month of analytics history, 1 custom feed, AI writing assistant of about 2 posts a week"
+   },
+   {
+    "name": "Premium",
+    "price": "$19/mo",
+    "billing": "monthly",
+    "limits": "Unlimited post scheduling, full analytics, unlimited custom feeds, AI writing assistant enough to post every day, company pages, Claude and ChatGPT with no limits"
+   }
+  ],
+  "priceFrom": "$19/mo",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free forever: unlimited post drafts, post preview and 1 scheduled post per week",
+  "trial": "14-day free trial, no credit card needed",
+  "networks": [
+   "linkedin"
+  ],
+  "ai": "AI writing assistant that reads your text, suggests rewrites and applies them in the editor",
+  "mcp": "Connect Claude, ChatGPT, Canva and your calendar; limited on Free, no limits on Premium",
+  "approvals": null,
+  "inbox": "Unreplied comments tracker on Premium",
+  "analytics": "Full analytics on Premium; 1 month of analytics history on Free",
+  "reports": null,
+  "mobileApp": "PerfectPost mobile app for saving ideas from your phone",
+  "bestFor": "LinkedIn creators who want to write, schedule and track posts inside LinkedIn",
+  "pros": [
+   "Its Chrome extension adds drafts, an AI assistant, formatting and scheduling around the LinkedIn composer",
+   "Free plan with unlimited drafts, post preview and 1 scheduled post a week",
+   "Custom feeds and an unreplied comments tracker"
+  ],
+  "cons": [
+   "LinkedIn only",
+   "Unlimited scheduling and full analytics need Premium at $19 a month"
+  ],
+  "quotes": {
+   "kind": "PerfectPost gives you a proven workflow to find the right posts, engage with the right people, and publish content that drives results, all in one place.",
+   "extension": "Write, schedule and track posts inside the real LinkedIn composer: drafts, AI assistant, formatting, custom feeds, stats.",
+   "extensionEditor": "Create impactful posts directly on LinkedIn with bold, italics, emojis, and an integrated writing assistant that boosts clarity and engagement. Draft, schedule, and preview your post (including mobile view and “see more…” cutoff) so you publish with precision every time.",
+   "ai": "An AI assistant that reads your text, suggests rewrites and applies them in the editor. A library of hooks and calls to action.",
+   "canva": "Canva import: your design becomes a PDF carousel inside the publication.",
+   "automation": "Nothing is done on your behalf: no automatic likes, comments or messages.",
+   "extensionFree": "Drafts, preview, one custom feed and scheduling, with limits. Premium, sold on our website, lifts the limits when you need it.",
+   "account": "A free PerfectPost account is required: you sign in from the side panel.",
+   "freePlan": "$0forever | Save unlimited post drafts | Post preview before publishing | 1 scheduled post per week | 1 month of analytics history | 1 custom feed | AI writing assistant: 150k tokens ≈ 2 posts/week",
+   "priceFrom": "$19/month | Unlimited post scheduling | Full analytics | Unlimited custom feeds | AI writing assistant: 5M tokens, enough to post every day",
+   "billing": "Monthly | Annually",
+   "trial": "Start My 14-Day Free Trial, No Credit Card Needed",
+   "companyPages": "Publish, schedule and analyze your company pages",
+   "mcp": "Connect Claude, ChatGPT, Canva and your calendar | All integrations, Notion included, plus Claude and ChatGPT with no limits",
+   "inbox": "Unreplied comments tracker | Top commenter insights",
+   "team": "No. A team can be created and joined on any plan, and PerfectPost does not charge per seat.",
+   "mobileApp": "Your phone using the PerfectPost mobile app.",
+   "users": "36 K+ | active users",
+   "bestFor": "Your LinkedIn Best Friend"
+  },
+  "name": "PerfectPost",
+  "home": "https://perfectpost.social",
+  "pricing": "https://perfectpost.social/#pricing",
+  "domain": "perfectpost.social",
+  "captured": "December 2026",
+  "priceShort": "$19/mo",
+  "priceLine": "Free plan; Premium $19 a month (monthly price shown); 14-day free trial with no card",
+  "freeShort": "Yes",
+  "freeLine": "Unlimited drafts, post preview and 1 scheduled post per week",
+  "trialShort": "14 days",
+  "vendorBestFor": "LinkedIn creators and professionals",
+  "kind": "a LinkedIn growth tool with a web app and a browser extension to write, schedule and track posts and engage with the right people"
+ },
+ "reepl": {
+  "id": "reepl",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "Free",
+    "billing": "unclear",
+    "limits": "Composer and 5 drafts, post now to LinkedIn and Reddit, 100 AI credits a month, Chrome extension to draft comments with AI"
+   },
+   {
+    "name": "Pro",
+    "price": "$17/mo per seat",
+    "billing": "yearly",
+    "limits": "$20 billed monthly; Andy AI agent, unlimited scheduling and carousels, 4,000 AI credits, approvals, analytics, API, Zapier and Make"
+   },
+   {
+    "name": "Premium",
+    "price": "$25/mo per seat",
+    "billing": "yearly",
+    "limits": "$30 billed monthly; 3 brands, 10,000 AI credits, Signals, X mentions feed and X DM inbox"
+   },
+   {
+    "name": "Max",
+    "price": "$67/mo per seat",
+    "billing": "yearly",
+    "limits": "$80 billed monthly; 10 brands, 25,000 AI credits"
+   }
+  ],
+  "priceFrom": "$17/mo per seat",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free forever: composer and 5 drafts, post now to LinkedIn and Reddit, 100 AI credits a month",
+  "trial": "7-day Premium trial for a small fee, about $1 in the US",
+  "networks": [
+   "linkedin",
+   "x",
+   "reddit"
+  ],
+  "ai": "Andy, an AI agent and content coach that drafts posts; a writing style trained on your posts and a Post Grader on paid plans",
+  "mcp": "Claude and ChatGPT, through MCP",
+  "approvals": "Approvals on paid plans",
+  "inbox": "X DM inbox on Premium",
+  "analytics": "Post analytics on paid plans",
+  "reports": null,
+  "mobileApp": "Android app on Google Play, plus Mac and Windows apps",
+  "bestFor": "founders who sell on LinkedIn, X and Reddit",
+  "pros": [
+   "Its Chrome extension writes posts, grades drafts and drafts comments on LinkedIn",
+   "Free plan with the composer, 5 drafts and 100 AI credits a month",
+   "Works from Claude and ChatGPT through MCP"
+  ],
+  "cons": [
+   "Scheduling needs a paid plan; Free can only post now",
+   "Priced per seat"
+  ],
+  "quotes": {
+   "kind": "Reepl is a social media co-pilot for business owners. You plan, write and publish on LinkedIn®, X and Reddit with an AI coach, Andy, that knows your positioning, suggests what your buyers want to read, and checks every post before it goes out. It also has a calendar and scheduler, carousels, analytics and a Chrome extension.",
+   "extension": "Write posts, generate smart comments and replies, track your streak, and manage your professional presence on LinkedIn® and X.",
+   "postGrader": "Paste your LinkedIn draft into the Post Grader and get a score on three dimensions: readability, conciseness, and engagement potential.",
+   "contentManager": "Content Manager — Your Reepl drafts and scheduled posts, in the extension",
+   "automation": "Every draft is reviewed and sent by you. Reepl does not automate any actions on LinkedIn or X.",
+   "extensionPlan": "Chrome extension: draft comments with AI",
+   "pricing": "Every paid plan writes in your voice, schedules to LinkedIn®, X and Reddit, and works from Claude and ChatGPT.",
+   "plans": "Free | Pro | Premium | Max",
+   "priceFrom": "$20 | $17 | /seat/month",
+   "premium": "$30 | $25 | /seat/month",
+   "max": "$80 | $67 | /seat/month",
+   "billing": "Per seat, monthly or yearly | 2 months free yearly",
+   "freePlan": "Write in the composer, post now to LinkedIn® and Reddit, keep five drafts, track five keywords across three subreddits with Reddit listening and use 100 AI credits a month.",
+   "trial": "Try Premium for 7 days for a small fee, about $1 in the US (the amount is set for your region at checkout).",
+   "ai": "Andy, your AI agent and content coach | Writing style trained on your posts",
+   "proIncludes": "Approvals, analytics, API, Zapier and Make",
+   "mcp": "Claude and ChatGPT, through MCP",
+   "inbox": "X mentions feed and X DM inbox",
+   "mobileApp": "Get it on Google Play | Download for Mac | Download for Windows",
+   "users": "3,800+ | founders and professionals",
+   "bestFor": "For founders who sell on LinkedIn®, X and Reddit.",
+   "vendorBestFor": "For founders, teams and agencies"
+  },
+  "name": "Reepl",
+  "home": "https://reepl.io",
+  "pricing": "https://reepl.io/pricing",
+  "domain": "reepl.io",
+  "captured": "December 2026",
+  "priceShort": "$17/mo",
+  "priceLine": "Free plan; Pro $17, Premium $25 and Max $67 per seat a month billed yearly ($20, $30 and $80 billed monthly)",
+  "freeShort": "Yes",
+  "freeLine": "Composer, 5 drafts, post now to LinkedIn and Reddit, 100 AI credits a month",
+  "trialShort": "7 days",
+  "vendorBestFor": "Founders, teams and agencies",
+  "kind": "a social media co-pilot for LinkedIn, X and Reddit, with an AI coach, a scheduler and a Chrome extension"
  }
 }

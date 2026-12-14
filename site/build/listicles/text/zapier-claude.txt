@@ -1,0 +1,185 @@
+https://docs.zapier.com/mcp/get-started/connect/claude
+captured 2026-12-14
+
+Documentation Index
+
+Fetch the complete documentation index at: /llms.txt
+
+Use this file to discover all available pages before exploring further.
+
+Skip to main content
+Zapier home page
+documentation
+Search...
+Ctrl K
+Ask Assistant
+Ctrl+I
+Install Zapier
+Home
+Zaps
+MCP
+SDK
+Account
+Integrations
+Embed
+API
+Contact support
+Overview
+What is Zapier MCP
+How servers work
+How connections work
+How tools work
+Usage and billing
+Get started
+Quickstart
+Roll out to multiple users
+Connect your MCP client
+Amazon Quick Suite
+Anthropic API
+Antigravity
+ChatGPT
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude for Small Business
+Codex
+Grok Build (Cursor)
+Databricks
+Figma Make
+Gamma
+Gemini
+Gemini Enterprise
+Grok
+Grok Bot
+Julius
+Kiro
+Linear
+Manus
+Microsoft Copilot Studio
+Mistral
+Muse
+Notion
+OpenAI Agent Builder
+OpenAI API
+OpenAI dots
+OpenClaw
+OpenCode
+Pally
+Python
+Ravenala
+Replit
+Rillet
+Slack
+Superhuman Go
+Toolhouse
+Town
+TypeScript
+v0
+Vapi
+VS Code
+Warp
+Windsurf
+Zed
+Other
+Tool bundles
+Manage
+Add multiple clients
+Configure your actions
+Switch modes
+Skills
+Server access
+Security
+Embed
+Get started
+Embed code
+SDK connection guide
+Troubleshoot
+Auth error
+Sign-in issue
+Connection timeout
+404 errors
+Missing tools
+Tools fail
+No error message
+App not working
+On this page
+Before you begin
+Connect Zapier MCP to Claude
+Next steps
+Connect your MCP client
+Zapier MCP for Claude: setup with the Zapier connector
+Copy page
+
+Connect Claude to Zapier MCP by asking Claude to add the Zapier connector, then granting access. Covers the authorization screen and Team plan Owner approval.
+
+This page shows how to connect Claude to Zapier MCP using the Zapier connector.
+Setting up Zapier for your whole organization? An Owner can add it for everyone at once.
+Before you begin
+A Zapier account. You can create one during sign-in.
+A Claude account on any plan, including Free.
+On Team and Enterprise plans, an Owner must enable Zapier in Organization settings first. Each member still signs in separately. Learn more in Anthropic’s connector documentation.
+One Zapier connection covers Claude chat, Claude Desktop, Claude Cowork, and Claude Duet. These steps use Claude in your browser, and Claude Desktop works the same way. Cowork needs a paid plan: check Connect Claude Cowork to Zapier MCP.
+Connect Zapier MCP to Claude
+1
+
+Ask Claude to connect
+
+Paste this into the message box:
+Connect to Zapier MCP for me. If I haven't already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill then run it to set me up in a flash!
+
+Claude searches its connectors and shows a Zapier card.
+2
+
+Start the connection
+
+Click Connect on the Zapier card.
+Zapier’s authorization screen opens.
+3
+
+Copy the setup prompt
+
+Click the  Copy prompt button. Continue stays disabled until you do.
+Click Continue.
+Keep the copied text. You paste it in the last step.
+4
+
+Grant access
+
+Review the access Claude is requesting.
+If you belong to more than one Zapier account, select the one to connect in the Account field.
+Click Allow.
+5
+
+Return to Claude
+
+You land back in Claude, with Zapier connected. In Claude Desktop, your browser asks first: click Open Claude.
+Paste the prompt you copied as your next message. It runs Zapier’s onboarding.
+You’ve now connected Zapier MCP to Claude.
+In Claude Desktop, if the Zapier tools do not appear, close and reopen the app to force a sync.
+Next steps
+Run your first action
+The prompt you pasted runs Zapier’s onboarding. Once it finishes, ask your agent to do something with one of your apps.
+Usage and billing
+Until January 5, 2027, at 12 pm ET, successful tool calls use no tasks from your Zapier plan, including the ones onboarding runs. Check how tasks are counted and what happens at your limit.
+Last modified on November 30, 2026
+
+Was this page helpful?
+
+Yes
+No
+ChatGPT
+Claude Code
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Templates
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Legal
+Privacy

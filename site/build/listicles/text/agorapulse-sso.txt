@@ -1,0 +1,91 @@
+https://support.agorapulse.com/en/articles/8762699-agorapulse-and-sso-single-sign-on
+captured 2026-12-14
+
+Skip to main content
+Agorapulse Blog
+English
+Français
+Deutsch
+English
+Search for articles...
+All Collections
+Settings and Subscription
+Manage Account
+Agorapulse and SSO (Single Sign On)
+Agorapulse and SSO (Single Sign On)
+August 19, 2026
+
+Single Sign On (SSO) allows you to securely log in to Agorapulse with the click of a button! Whether you log on with a Google account or an account associated with your company's domain, SSO removes the hassle of managing multiple passwords across different platforms. 
+
+ 
+
+ 
+
+In this article, we will cover:
+
+Key benefits for your organization
+
+Is your organization eligible for Agorapulse's SSO?
+
+How to set up SSO for your organization?
+
+ 
+
+Please Note: Logging in via SSO is available for users on a Custom subscription plan. If you would like to change your plan to access this feature, feel free reach out to us here.
+
+ 
+
+
+Key benefits for your organization
+
+Account security: if an employee’s permissions, access or employment status changes, your network administrator can easily disable all accounts that are associated with that user.
+
+Better user experience for your employees: no need to memorize dozen of different passwords as they have only one to remember.
+
+ 
+
+Is your organization eligible for Agorapulse's SSO?
+
+Agorapulse SSO is currently only supporting OpenID Connect compatible Identity Providers.
+
+ 
+
+To know if you are eligible for Agorapulse SSO, you need to check if your Identity Provider (IdP) is compatible with OpenID Connect.
+​
+
+If the answer is "yes", then we can set up SSO for your organization.
+
+Note: Your IT team can confirm the compatibility of your Identity Provider (IdP) with OpenID. 
+
+ 
+
+How to set up SSO for your organization?
+
+If you want to set up SSO you can do this by reaching out to your Customer Success Manager or our support team if you do not have access to their details.
+
+ 
+
+Where can you log in with SSO?
+
+You can find the SSO login option on our login page:
+
+https://app.agorapulse.com/auth/login
+
+ 
+
+ 
+
+Or you can directly go to this URL: https://app.agorapulse.com/auth/sso-login
+
+Did this answer your question?
+Disappointed Reaction
+😞
+Neutral Reaction
+😐
+Smiley Reaction
+😃
+Key benefits for your organization
+Is your organization eligible for Agorapulse's SSO?
+How to set up SSO for your organization?
+Where can you log in with SSO?
+Agorapulse - Help Centre

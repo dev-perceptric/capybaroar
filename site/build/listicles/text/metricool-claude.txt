@@ -1,0 +1,223 @@
+https://metricool.com/claude-ai-carousel-generator-metricool-mcp/
+captured 2026-12-14
+
+Blog
+Guides
+Social Media Platforms
+Marketing Strategies
+Studies
+News
+Sign up
+
+Home / Use Claude as an AI Carousel Generator with the Metricool MCP
+
+Use Claude as an AI Carousel Generator with the Metricool MCP
+Gretchen Oestreicher
+14 MAY 2026
+AI Marketing
+Metricool
+Why the Claude AI Carousel Generator Is Useful
+How the AI Carousel Generator Works
+How to Get Started with Claude AI and Metricool MCP
+Who This Is For
+
+Carousels tend to perform well on Instagram and LinkedIn, but putting one together is one of the slower jobs in a social media manager’s week. The copy needs writing, the slides need designing, the images need sourcing, and then you have to schedule the post. By the time you’re done, you’ve moved through four or five different tools.
+
+The Metricool Carousel Agent brings those steps into one place. It’s a Claude skills package that turns Claude Code into an AI carousel generator and connects to your Metricool account through the Metricool MCP. You go from idea to scheduled carousel without leaving Claude.
+
+Here is how it works and how to set it up.
+
+All About MCPs for Social Media
+Why the Claude AI Carousel Generator Is Useful
+
+A few things change once you have it running:
+
+Less tool switching. Writing, design, image sourcing, and scheduling all happen inside Claude Code instead of across several tabs.
+Faster turnaround. A carousel that used to take close to an hour now takes minutes, since the agent handles the manual steps in the background.
+You stay in control. The agent shows you a preview before rendering and a caption before scheduling. Nothing publishes without your approval.
+Multi-brand friendly. If you manage several clients, you can connect each brand during setup and switch between them when generating posts.
+No separate design tool needed. Slides render at 1080 x 1350, ready to publish, without opening a third-party design tool.
+What’s New in This Release
+Direct carousel publishing to Instagram and LinkedIn. You can now send a carousel to either platform straight from the agent.
+Improved Metricool MCP integration. The connection between Claude and Metricool is smoother, with fewer steps from idea to scheduled post.
+15-day Metricool Premium trial included, with MCP access, so you can try the full workflow before deciding anything.
+Get the Package with Metricool Premium Trial
+How the AI Carousel Generator Works
+
+Claude designs the slides, finds the images, renders them at 1080 x 1350, and schedules the post in Metricool. The two tools talk to each other directly through the Metricool MCP, so you do not have to copy files back and forth.
+
+The workflow runs on three commands:
+
+/configure: Connect your brand or brands, your Metricool account, and your image sources. This takes about five minutes, and you only run it once.
+/generate-carousel: Give the agent a topic. It writes the copy, designs the slides, finds the images, and shows you a preview at 1080 x 1350. If you would like changes, just ask. When everything looks right, it renders the final slides.
+/publish-carousel: Review the caption, pick a time, and the agent uploads the slides and schedules the post on Metricool for you to review.
+
+You can publish directly to Instagram and LinkedIn thanks to Metricool, and the setup works across multiple brands and networks.
+
+How to Get Started with Claude AI and Metricool MCP
+
+You will need two things installed:
+
+Metricool account (Free or paid)
+Claude (Desktop or CLI, both work): claude.com/claude-code
+Node.js 18 or higher: nodejs.org
+
+Then pick whichever installation method feels easier. Both end up in the same place.
+
+Option A: Claude Desktop (No Terminal Needed)
+
+This is the simpler route if you are not used to terminals.
+
+Open Claude Desktop and click the Code tab at the top, next to Chat and Cowork.
+Set the unzipped folder as your working folder.
+Type /configure in the prompt and press Enter.
+Option B: Terminal
+Open a terminal in the unzipped folder.
+Run claude.
+Type /configure.
+
+Either way, the setup wizard walks you through Metricool, Playwright, Pexels, and your first brand. The whole thing takes about five minutes.
+
+Register for Metricool
+Who This Is For
+
+The Metricool Carousel Agent is built for social media managers, freelancers, and creators who already work with Claude and want a simpler way to handle carousels. If you have been moving between Claude, a design tool, and Metricool every time you put one together, this brings the whole process into one place.
+
+Once you have installed it and run /configure, you have a working setup ready for your next carousel. If you do not have a Metricool account yet, the package includes a 15-day Premium trial with MCP access, so you can try the full workflow first.
+
+Bring Carousels, Scheduling, and Analytics Together
+
+Your social media work belongs in one place. Start with 15 days of Premium, MCP access included.
+
+Get The MCP Agent Now
+
+AI in Social Media, by the Numbers
+
+2026 Report
+
+We asked 700+ social media professionals how they’re really using AI. 95% use it, most of them every day, and 65% save up to six hours a week.
+
+Get the Full Report
+
+Share this article with anyone who might be interested!
+
+Get Smart About Social with Metricool!
+
+AI-powered Social Media Management
+
+Stay ahead of the curve with smarter social media management from Metricool. Analyze data, plan content and report results, all with AI assistance.
+
+Create your Metricool account
+
+Leave your comment
+
+Your email address will not be published. Required fields are marked *
+
+Email *
+
+Name *
+
+Comment
+
+Metricool Software, S.L. is the data controller of your data, with the purpose of moderating and publishing your comment with your name (in no case will your email address be published). You have the right of access, rectification, deletion, limitation, opposition to treatment and portability. You can exercise your rights at legal@metricool.com. More information in Metricool Privacy Policy
+
+I have read and accepted the Legal Notice
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+Send comment
+
+Related articles
+
+Metricool
+TikTok
+
+How to Use Metricool’s TikTok Hashtag Generator
+
+Metricool's TikTok hashtag generator can help you find the best tags for your TikTok videos with a single keyword. Discover popular hashtags and the number of views for each, so your brand can reach a wider audience.
+Read more
+Metricool
+YouTube
+
+How to Generate Custom YouTube Reports
+
+If you’ve found yourself reading this article, allow me to make an assumption about you: you’re sick of manually creating YouTube reports every week, right? Well, your Groundhog Day nightmare is now officially over. To build a sustainable social media video reporting strategy, you need a flexible YouTube analytics tool that centralizes performance tracking and […]
+Read more
+Metricool
+Twitter
+
+How to Set Up X (Twitter) DM and Reply Automation
+
+X (formerly Twitter) moves faster than almost any other social network. On a platform built around real-time updates, breaking news, and rapid public conversations, response time directly affects how effectively you capture your audience’s attention. When a user asks a question on your post, requests product details, or expresses interest in a resource you shared, […]
+Read more
+Metricool
+
+How to Use Metricool’s Image and Video Banks
+
+Introducing Metricool's own video library, thanks to Pexels. Learn about Metricool's Video Bank and how you can save time scheduling content.
+Read more
+
+Product
+
+Best time to post on social networks
+Schedule Instagram
+Schedule X (Twitter) posts
+Schedule TikTok videos
+Schedule Facebook posts
+Schedule YouTube Videos
+Product updates
+Integrations
+Claude connector
+ChatGPT connector
+
+Resources
+
+Metricool: Mega tutorial
+Free social media tools
+2027 US Calendar for SMM
+2027 UK Calendar for SMM
+Newsroom
+Integrators
+White Label
+Autolists
+Resource center
+Newsletter
+Comparison Metricool
+
+Studies
+
+2027 Social Media Study
+2026 Social Media & Ecommerce Report
+2026 Social Ads Study
+2026 Short-Form Video Study
+2026 YouTube Study
+2026 Instagram Study
+2026 TikTok Study
+2026 LinkedIn Study
+2026 Well-Being in Social Media
+2026 Use of AI in Social Media
+
+Company
+
+Contact
+Affiliate Program
+Reviews
+Careers
+About us
+Terms & Conditions
+Privacy Policy
+Cookies Policy
+Legal Notice
+Whistleblower Channel
+×
+Cookies
+
+In Metricool we use own and third party cookies for technical purposes and, with your consent, measurement and “marketing (personalized ads)", as specified in the cookie policy.
+
+You can freely give, refuse or withdraw your consent at any time by accessing the preferences panel. Refusal of consent may make some functions unavailable.
+
+Use the “Accept” button to give your consent. Use the “Reject” button to continue without giving your consent. Use the “Settings” button to configure the cookies you want to install.
+
+Settings
+Reject
+Accept

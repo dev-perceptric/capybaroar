@@ -1,0 +1,565 @@
+https://docs.emplifi.io/platform/latest/home/agents-performance-agent-efficiency
+captured 2026-12-14
+
+Skip to main content
+Go to homepage
+Learning
+Support
+Emplifi.io
+Get a demo
+Main
+Fuel AI
+Dashboard
+Unified Analytics
+Unified Analytics Transition Best Practices
+Working with boards in Unified Analytics
+Unified Analytics preset boards
+Social profiles — Unified Analytics preset boards
+Campaigns & labels — Unified Analytics preset boards
+Listening — Unified Analytics preset boards
+Care — Unified Analytics preset boards
+Agents performance — Unified Analytics preset boards
+Agents performance — Agent availability
+Agents performance — Agent activity
+Agents performance — Agent efficiency
+Case management — Unified Analytics preset boards
+Service level agreement — Unified Analytics preset boards
+Paid — Unified Analytics preset boards
+Live Commerce — Unified Analytics preset boards
+Ratings & Reviews — Unified Analytics preset boards
+UGC — Unified Analytics preset boards
+Working with widgets in Unified Analytics preset boards
+Unified Analytics - List of Boards
+Using Unified Analytics
+Comparing Data in Unified Analytics
+Share Your Analysis
+Customizing Unified Analytics
+Publisher
+Community
+Care
+Content
+UGC
+Influencers
+Ratings & Reviews
+Listening
+Settings
+Flow Automations
+User Guides
+Librarian
+Emplifi Bot
+Emplifi Agent
+Release Notes
+Deprecated Features and Components
+Share Your Feedback and Ideas with Emplifi
+Breadcrumb
+Unified Analytics  
+  Agents performance — Unified Analytics preset boards
+Use with AI
+On this Page
+Board path
+Why use this board
+Board controls
+Metrics on this board
+Widgets
+Total assignments vs Total resolutions
+List of agents
+List of agents
+Assign to resolution time
+Resolved cases
+Unresolved cases by agent by case status
+Assigned cases
+Handling time
+Resolved cases by agent by language
+Resolved cases by agent by profile
+Resolved cases by agent by priority
+Resolved cases by agent by case field
+Resolved cases by agent by platform
+Resolved cases by agent by sentiment
+Agents performance — Agent efficiency
+Board path
+
+Care > Agents performance > Agent efficiency
+
+Why use this board
+
+Use this board to compare agent efficiency metrics; find coaching opportunities and top performers on handle time and resolution.
+
+Board controls
+
+Agents&Agent groups: Select values from the toolbar. In order to switch from Agents to Agent Groups, please delete the current selection and switch to another data source type.
+
+Adaptive filters: Open Filter in the toolbar to narrow posts by Channel, Case Field, Platform, Sentiment, Language, or Priority. Active filters appear as chips below the toolbar; remove a chip to clear that filter.
+
+Skill: Select skill.
+
+Date range: Defaults to the last 30 days. The board subtitle shows the active range when available.
+
+Aggregated by: Day, Week, Month, Quarter, Year.
+
+Business Hours Variant: Profile business hours, Agent business hours, Calendar hours (24/7).
+
+Sort: Agent, Assigned cases, Done cases, Cases replied to, One touch cases, Reopened cases, Total assignments, Total resolutions.
+
+Sort: Descending, Ascending. Default: Ascending.
+
+Aggregation: Average, Median.
+
+Sort: Agent, Handling time, Assign to first response time, Response time, Assign to resolution time, Interaction handling time.
+
+Case field breakdown: Select a value from the toolbar.
+
+Export: Export the table to XLSX, including the selected date range when available.
+
+Metrics on this board
+
+Total assignments — Total assignments vs Total resolutions
+
+Total resolutions — Total assignments vs Total resolutions
+
+Handling time — List of agents
+
+Assign to first response time — List of agents
+
+Response time — List of agents
+
+Assign to resolution time — List of agents
+
+Interaction handling time — List of agents
+
+Agent name — List of agents
+
+Assigned cases — List of agents
+
+Resolved cases — List of agents
+
+Cases replied to — List of agents
+
+One-touch cases — List of agents
+
+Reopened cases — List of agents
+
+Total assignments — List of agents
+
+Total resolutions — List of agents
+
+Assign to resolution time — Assign to resolution time
+
+Resolved cases — Resolved cases
+
+Unresolved cases — Unresolved cases by agent by case status
+
+Assigned cases — Assigned cases
+
+Handling time — Handling time
+
+Resolved cases — Resolved cases by agent by language
+
+Resolved cases — Resolved cases by agent by profile
+
+Resolved cases — Resolved cases by agent by priority
+
+Resolved cases — Resolved cases by agent by case field
+
+Resolved cases — Resolved cases by agent by platform
+
+Resolved cases — Resolved cases by agent by sentiment
+
+
+
+
+
+
+
+Widgets
+Total assignments vs Total resolutions
+
+What it measures: This chart compares the flow of assignment and resolution actions within the selected timeframe. It shows:The total number of case assignments to the selected agents during the selected periodThe total number of case resolutions by the selected agents during the selected period The data is based on the total actions. If a case is assigned or resolved multiple times, it is counted multiple times within this chart. A significantly higher number of assignments than resolutions may indicate frequent reassignments without resolution. Shown as vertical bars — compare categories side by side to see which drives the most volume.
+
+Metrics: Total assignments, Total resolutions
+
+Visualization: Bar chart
+
+List of agents
+
+What it measures: The table provides a detailed breakdown of metrics to help estimate case processing times for each agent. Metrics in the table can be aggregated using either the average or the median. Metric definitions for each column in the table are available on hover. Shown in a sortable table — use it for exact values per row and to compare individual items (for example agents, profiles, or authors).
+
+Metrics: Handling time, Assign to first response time, Response time, Assign to resolution time, Interaction handling time
+
+Visualization: Table
+
+List of agents
+
+What it measures: The table provides a detailed breakdown of metrics allowing to estimate the volume of cases processed by specific agent. Metric definitions for each column in the table are available on hover. Shown in a sortable table — use it for exact values per row and to compare individual items (for example agents, profiles, or authors).
+
+Metrics: Assigned cases, Resolved cases, Cases replied to, One-touch cases, Reopened cases, Total assignments, Total resolutions
+
+Visualization: Table
+
+Assign to resolution time
+
+What it measures: Average time from case assignment to a specific agent to the latest case resolution during the selected period. This metric helps assess each agent's individual contribution to resolving a case. Assign to Resolution Time is measured from the moment a case is assigned to an agent and excludes any periods when the case is not assigned to that agent. If an agent resolves the same case more than once, time is accumulated across all resolutions within the selected date range and is attributed to the date of latest resolution within selected period. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Assign to resolution time
+
+Visualization: Value with change
+
+Resolved cases
+
+What it measures: Total number of cases resolved (marked Done or Spam) by the selected agents during the selected period. Cases resolved and reopened at the end of reporting period are still counted as resolved within this metric. Note: If a case is resolved multiple times, it is counted only once. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Resolved cases
+
+Visualization: Value with change
+
+Unresolved cases by agent by case status
+
+What it measures: The distribution of cases in Open, Pending, or On Hold status (awaiting resolution) assigned to each agent at the end of the selected timeframe This may include cases created before the selected timeframe, as well as cases that were created, resolved, and reopened before the end of the selected period. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Unresolved cases
+
+Visualization: Stacked bar chart
+
+Assigned cases
+
+What it measures: Total number of cases assigned to the selected agents during the selected period. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Assigned cases
+
+Visualization: Value with change
+
+Handling time
+
+What it measures: Average time an agent actively works on a case until resolution.Time is counted only when a case is in Open status and assigned to the agent. If multiple agents were resolving a case, each one's time is counted when they are assigned. The following periods are excluded from the calculation:The time a case is not assigned The time a case is in Pending, On Hold, Done, or Spam status Handling time is calculated each time a case is resolved. If the case is reopened and resolved again, the handling time is accumulated across all instances of active work. The metric is based on the cases resolved within the specified date range. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Handling time
+
+Visualization: Value with change
+
+Resolved cases by agent by language
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and language. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Resolved cases by agent by profile
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and profile. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Resolved cases by agent by priority
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and priority. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Resolved cases by agent by case field
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and the values of the selected case field. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Use the dropdown above to select case field. Note: Only single-select and multi-select case fields are supported. Text, number and date fields are not available. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Resolved cases by agent by platform
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and platform. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Resolved cases by agent by sentiment
+
+What it measures: Total number of cases resolved during the selected date range, segregated by agent and sentiment. Cases resolved by multiple agents are counted for each agent involved. If case was resolved by the same agent multiple times, the case is counted only once for this specific agent. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Resolved cases
+
+Visualization: Stacked bar chart
+
+Pagination
+Previous page
+Agents performance — Agent activity
+Next page
+Case management — Unified Analytics preset boards
+Privacy Policy
+Terms of Use
+Copyright © 2026 Emplifi Inc. All rights reserved. Emplifi™ and Empathy, amplified.™ are trademarks of Emplifi Inc. Powered by Scroll Sites & Atlassian Confluence Manage cookie preferences
+
+---
+
+https://docs.emplifi.io/platform/latest/home/agents-performance-agent-activity
+captured 2026-12-14
+
+Skip to main content
+Go to homepage
+Learning
+Support
+Emplifi.io
+Get a demo
+Main
+Fuel AI
+Dashboard
+Unified Analytics
+Unified Analytics Transition Best Practices
+Working with boards in Unified Analytics
+Unified Analytics preset boards
+Social profiles — Unified Analytics preset boards
+Campaigns & labels — Unified Analytics preset boards
+Listening — Unified Analytics preset boards
+Care — Unified Analytics preset boards
+Agents performance — Unified Analytics preset boards
+Agents performance — Agent availability
+Agents performance — Agent activity
+Agents performance — Agent efficiency
+Case management — Unified Analytics preset boards
+Service level agreement — Unified Analytics preset boards
+Paid — Unified Analytics preset boards
+Live Commerce — Unified Analytics preset boards
+Ratings & Reviews — Unified Analytics preset boards
+UGC — Unified Analytics preset boards
+Working with widgets in Unified Analytics preset boards
+Unified Analytics - List of Boards
+Using Unified Analytics
+Comparing Data in Unified Analytics
+Share Your Analysis
+Customizing Unified Analytics
+Publisher
+Community
+Care
+Content
+UGC
+Influencers
+Ratings & Reviews
+Listening
+Settings
+Flow Automations
+User Guides
+Librarian
+Emplifi Bot
+Emplifi Agent
+Release Notes
+Deprecated Features and Components
+Share Your Feedback and Ideas with Emplifi
+Breadcrumb
+Unified Analytics  
+  Agents performance — Unified Analytics preset boards
+Use with AI
+On this Page
+Board path
+Why use this board
+Board controls
+Metrics on this board
+Widgets
+Replies sent
+Actions by action type
+Average replies by hour of the day
+Replies by agent by profile
+Total direct conversation replies sent
+Total public replies sent
+Total internal notes created
+List of agents
+Replies sent per profile
+Replies sent per platform
+Replies by reply type
+Actions by agent by action type
+Replies by agent by reply type
+Replies by agent by platform
+Agents performance — Agent activity
+Board path
+
+Care > Agents performance > Agent activity
+
+Why use this board
+
+Use this board to review agent activity levels across the team; support capacity planning, coaching, and workload balance.
+
+Board controls
+
+Agents&Agent groups: Select values from the toolbar. In order to switch from Agents to Agent Groups, please delete the current selection and switch to another data source type.
+
+Adaptive filters: Open Filter in the toolbar to narrow posts by Channel, Case Field, Platform, Sentiment, Language, or Priority. Active filters appear as chips below the toolbar; remove a chip to clear that filter.
+
+Skill: Select skill.
+
+Date range: Defaults to the last 30 days. The board subtitle shows the active range when available.
+
+Aggregated by: Day, Week, Month, Quarter, Year.
+
+Sort: Agent, Replies sent, DC replies, Public replies, Avg replies per case, Internal notes sent, Reactions sent, Other actions.
+
+Sort: Descending, Ascending. Default: Ascending.
+
+Export: Export the table to XLSX, including the selected date range when available.
+
+Metrics on this board
+
+Replies sent — Replies sent
+
+Number of actions — Actions by action type
+
+Number of replies — Average replies by hour of the day
+
+Number of replies — Replies by agent by profile
+
+Direct conversation replies — Total direct conversation replies sent
+
+Public replies — Total public replies sent
+
+Internal notes — Total internal notes created
+
+Agent name — List of agents
+
+Replies sent — List of agents
+
+DC replies — List of agents
+
+Public replies — List of agents
+
+Avg replies per case — List of agents
+
+Internal notes — List of agents
+
+Reactions — List of agents
+
+Other actions — List of agents
+
+Number of replies — Replies sent per profile
+
+Number of replies — Replies sent per platform
+
+Number of replies — Replies by reply type
+
+Number of actions — Actions by agent by action type
+
+Number of replies — Replies by agent by reply type
+
+Number of replies — Replies by agent by platform
+
+Widgets
+Replies sent
+
+What it measures: This chart shows the total number of replies sent by selected agents over time. The number also includes replies that were deleted. Shown as a trend over time — use it to spot spikes, drops, and seasonality across the selected period.
+
+Metrics: Replies sent
+
+Visualization: Line chart
+
+Actions by action type
+
+What it measures: This chart breaks down the actions performed by the selected agents based on actions type. The following actions are supported within this chart: Message hidden / unhiddenMessage deletedUser banned (for YouTube only). Shown as a breakdown by category — use it when share of the total matters more than exact values.
+
+Metrics: Number of actions
+
+Visualization: Pie / breakdown
+
+Average replies by hour of the day
+
+What it measures: The average number of replies sent per hour for each weekday during the selected date range. The heatmap highlights peak periods with the highest replies volumes. The number also includes replies that were deleted. Note: For longer date ranges, the number of replies is averaged per hour and rounded. For example, if analyzing a four-week period where no replies were sent in the first three weeks and 16 replies were sent in the last week, the average would be 16/4 = 4.
+
+Metrics: Number of replies
+
+Visualization: Heatmap
+
+Replies by agent by profile
+
+What it measures: This chart shows the number of replies sent by each selected agent, broken down by profile. The number also includes replies that were deleted. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Number of replies
+
+Visualization: Stacked bar chart
+
+Total direct conversation replies sent
+
+What it measures: Total number of direct conversation replies sent by selected agents during the selected date range. The number also includes replies that were deleted. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Direct conversation replies
+
+Visualization: Value with change
+
+Total public replies sent
+
+What it measures: Total number of public replies sent by selected agents during the selected date range. The number also includes replies that were deleted. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Public replies
+
+Visualization: Value with change
+
+Total internal notes created
+
+What it measures: Total number of internal notes created by selected agents during the selected date range. Shown as a KPI with period-over-period change — use it to see whether the metric is rising or falling.
+
+Metrics: Internal notes
+
+Visualization: Value with change
+
+List of agents
+
+What it measures: The table provides a detailed breakdown of metrics allowing to estimate the each agent activity. Metric definitions for each column in the table are available on hover. Shown in a sortable table — use it for exact values per row and to compare individual items (for example agents, profiles, or authors).
+
+Metrics: Agent name, Replies sent, DC replies, Public replies, Avg replies per case, Internal notes, Reactions, Other actions
+
+Visualization: Table
+
+Replies sent per profile
+
+What it measures: This chart breaks down the replies sent by the selected agents based on profile. The number also includes replies that were deleted. Shown as a breakdown by category — use it when share of the total matters more than exact values.
+
+Metrics: Number of replies
+
+Visualization: Pie / breakdown
+
+Replies sent per platform
+
+What it measures: This chart breaks down the replies sent by the selected agents based on platform. The number also includes replies that were deleted. Shown as a breakdown by category — use it when share of the total matters more than exact values.
+
+Metrics: Number of replies
+
+Visualization: Pie / breakdown
+
+Replies by reply type
+
+What it measures: This chart breaks down the replies sent by the selected agents based on reply type. The number also includes replies that were deleted. Shown as a breakdown by category — use it when share of the total matters more than exact values.
+
+Metrics: Number of replies
+
+Visualization: Pie / breakdown
+
+Actions by agent by action type
+
+What it measures: This chart shows the number of replies sent by each selected agent, broken down by action type. The following actions are supported within this chart: Message hidden / unhiddenMessage deletedUser banned (for YouTube only). Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Number of actions
+
+Visualization: Stacked bar chart
+
+Replies by agent by reply type
+
+What it measures: This chart shows the number of replies sent by each selected agent, broken down by reply type. The number also includes replies that were deleted. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Number of replies
+
+Visualization: Stacked bar chart
+
+Replies by agent by platform
+
+What it measures: This chart shows the number of replies sent by each selected agent, broken down by platform. The number also includes replies that were deleted. Shown as stacked bars — each segment shows a category's share of the total; use it to see composition, not just the headline number.
+
+Metrics: Number of replies
+
+Visualization: Stacked bar chart
+
+Pagination
+Previous page
+Agents performance — Agent availability
+Next page
+Agents performance — Agent efficiency
+Privacy Policy
+Terms of Use
+Copyright © 2026 Emplifi Inc. All rights reserved. Emplifi™ and Empathy, amplified.™ are trademarks of Emplifi Inc. Powered by Scroll Sites & Atlassian Confluence Manage cookie preferences

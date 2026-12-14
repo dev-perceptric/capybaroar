@@ -1,0 +1,116 @@
+https://community.khoros.com/kb/khoros-communities-aurora-docs/about-khoros-aurora-single-sign-on-sso/739878
+captured 2026-12-14
+
+Skip to content
+Learn
+Discover
+Help & Support
+Developers
+Register
+Sign In
+Atlas
+Learn
+Khoros Communities - Aurora Docs
+Knowledge Base Article
+Getting Started
+General Community Management
+Content Management
+Interactions and Engagement
+Site Design and Theming
+Integrations
+Moderation
+Managing Member Accounts
+Security and Privacy
+Analytics
+Single Sign-On
+About Khoros Aurora Single Sign-On (SSO)
+Aurora: Configure SSO settings for the community
+Khoros Aurora SSO auto-sign in
+About Aurora Security Assertion Markup Language (SAML) Single Sign-On (SSO)
+About Aurora SAML settings
+Aurora: Configure SAML for the community
+Aurora: Multi-Auth SSO
+About Aurora OIDC/OAuth2.0 SSO
+Aurora OpenID Connect/OAuth 2.0 setting descriptions
+Search and SEO
+Inbox and Notifications
+Profile, Preferences, and Subscriptions
+About Khoros Aurora Single Sign-On (SSO)
+
+Khoros Single Sign-on (SSO) enables you to integrate your sign-in and registration system with your Khoros community member system. To create a seamless sign-in experience for community members, the Khoros SSO solution enables your user system to:
+
+Create a new member account in your community 
+Sign in a member to the Khoros system
+Change a member's personal profile parameters in the Khoros system by assigning a role
+Change a member's permission levels in the Khoros system
+
+Members sign in as usual through your main site. After they sign in, they are forwarded to the Khoros site and are automatically signed in or registered in the Khoros system. 
+
+To integrate with Khoros SSO, the client system must:
+
+Be able to create Khoros SSO tokens from its user system
+Have the Khoros SSO libraries installed
+Have a client-specific C encryption key installed
+SSO workflow diagrams
+
+Khoros supports cookie-based and parameter-based workflows.
+
+Cookie-based Khoros SSO
+
+Parameter-based Khoros SSO
+
+SSO Sign-Out Flow
+
+The flowchart below shows where members are directed upon sign-out.
+
+Khoros (Lithium) SSO libraries
+
+Khoros issues the Khoros SSO libraries (Java, .NET, or PHP) and a unique encryption key for each deployment.
+
+Information for all three versions is provided in the attached SSO Guide. Additionally, you can refer to the attached flowchart for a diagram that explains how SSO works with the Khoros Platform. 
+
+Note: When using the .NET library, you must have the .NET Framework, not just .NET Core available for all requests to operate properly.
+
+Related topics:
+
+Khoros Aurora auto-sign in
+Configure SSO settings for the community
+Updated 2 years ago
+View Contributors
+VERSION 6.0
+SSO_login.pdf
+197 KB
+SSO_Guide_19_5.pdf
+832 KB
+SSOClient.JAVA_1.5.8.zip
+4.9 MB
+SSOClient.NET_1.57.zip
+793 KB
+SSOClient.PHP_1.5.8.zip
+6 KB
+COMMUNITIES AURORA
+MODERATION
+SSO
+1.7K
+Views
+React
+Sign in to react to this post
+3
+Comment
+Previous
+Aurora Analytics: Breakup of Ideas in different Status Sets and Statuses
+Next
+Aurora: Configure SSO settings for the community
+Sign in to reply
+Community Home
+Top of Page
+Privacy Policy
+Help
+This website uses cookies to improve user experience, track anonymous website use, store authorization tokens or codes, and permit sharing on social media or other linked networks. By continuing to browse and use this website, you accept the use of cookies. To read more about our use of cookies, click on our cookie settings.
+Opt out
+
+Quick security check
+
+Confirm you're human to continue.
+
+Cancel

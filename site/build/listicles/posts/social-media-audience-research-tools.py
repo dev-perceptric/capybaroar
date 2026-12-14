@@ -7,7 +7,7 @@ POST = {
     'title': '11 Best Social Media Audience Research Tools in 2027',
     'desc': 'Compare 11 social media audience research tools in 2027 on demographics, interests and where your audience spends time online, with prices checked.',
     'heroAlt': 'Audience charts with the social networks, interests and demographics of a target audience, for the best social media audience research tools in 2027',
-    'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sparktoro.com', 'brandwatch.com', 'sproutsocial.com', 'brand24.com']},
+    'cover': {'type': 'analytics', 'networks': ['instagram', 'x', 'linkedin']},
     'leaders': ['sprout', 'brandwatch'],
     'listH2': 'The 11 Best Social Media Audience Research Tools in 2027',
     'recapH2': 'Social Media Audience Research Tools: Recap Table',

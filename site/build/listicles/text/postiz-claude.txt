@@ -1,0 +1,334 @@
+https://postiz.com/claude
+captured 2026-12-14
+
+AI Agents
+Dev Docs
+Channels
+News
+Blog
+Pricing
+Log In
+Start for $0
+Claude + Postiz
+Post to Social Media from Claude
+Add the official Postiz connector from the Claude directory
+Draft, schedule and publish to 30+ platforms by asking
+Works in Claude on the web, desktop and mobile
+Add to Claude
+Start for $0
+
+Postiz is the agentic social media scheduling platform that Claude drives through an MCP connector. Please make sure there is always a human in the loop. Part of the Postiz AI agents guide. Looking for the terminal agent or the desktop agent instead? See Claude Code or Claude Cowork.
+
+How to post to social media from Claude in 3 steps
+
+Connect, approve, ask. Add the official Postiz connector from the Claude directory in one click, or paste the Postiz MCP link as a custom connector for the full toolset, approve access with your Postiz account, then ask Claude to draft and schedule. The whole setup takes under a minute and needs no installs or API keys.
+
+1
+Connect
+under a minute
+Add Postiz as a custom connector
+
+Paste the Postiz MCP link in Claude settings > Connectors > Add custom connector. This is the full toolset, including images, videos and clipping.
+
+Postiz MCP link (custom connector)
+Copy
+https://mcp.postiz.com/mcp-oauth-dynamic
+
+No API key needed. Sign in to Postiz when Claude asks you to approve access. Custom connectors are available on Claude Free, Pro, Max, Team, and Enterprise plans. Details on the Postiz MCP page.
+
+Prefer one click? Add the official Postiz connector from the Claude directory. It covers posting, scheduling and analytics, but not image or video generation.
+
+2
+Ask
+live in Postiz
+Ask Claude to post for you
+
+Once connected, Claude calls Postiz tools. Posts publish at the scheduled time even after you close the chat.
+
+Schedule a post to X and LinkedIn for tomorrow at 9am announcing our new feature. Keep it short and upbeat.
+
+Done! I found your X and LinkedIn accounts and scheduled both posts for 9:00 AM tomorrow. Want me to add an image too?
+
+via Postiz
+
+Also try
+
+List my connected channels
+Plan a week of posts
+Save this as a draft instead
+1
+Connect: open Postiz in the Claude directory and click Connect, or paste the Postiz MCP link (https://mcp.postiz.com/mcp-oauth-dynamic) under Settings > Connectors > Add custom connector for the full toolset
+2
+Approve: sign in to your Postiz account when Claude asks and approve access. No API key or install is needed
+3
+Ask: tell Claude what to post, where and when. Claude drafts and schedules, and Postiz publishes at the chosen time
+
+Postiz numbers, as of September 2026: 36K+ GitHub stars, 30+ channels, plans from $29/month with a 7-day free trial.
+
+One connector powers every channel you run
+
+Connect your accounts in Postiz once. From then on Claude can post to any of them, and Postiz publishes at the time you set.
+
+Official connector vs custom MCP link: what is the difference?
+
+The official directory connector and the custom MCP link talk to the same Postiz account. The only difference is that the directory version leaves out image generation, video generation, and clipping, because Anthropic's directory terms do not allow media-generation tools.
+
+Capability	Official directory connector	Custom MCP link
+Where you add it	Claude directory (claude.ai/directory/postiz)	Claude settings > Connectors > Add custom connector
+Setup	One click, then approve access	Paste the MCP link, then approve access
+Sign-in	OAuth with your Postiz account, no API key	OAuth with your Postiz account, no API key
+List connected channels and platform settings	Yes	Yes
+Draft, schedule, and publish posts	Yes	Yes
+Threads, comments, and analytics	Yes	Yes
+Generate images	No (Anthropic directory terms)	Yes
+Generate videos	No (Anthropic directory terms)	Yes
+Clip long videos into shorts	No (Anthropic directory terms)	Yes
+Works in Claude web, desktop, and mobile	Yes	Yes
+Works in Claude Code	Yes, when signed in with the same account	Yes, via claude mcp add
+
+Recommendation: start with the official connector. Switch to the custom link when you want Claude to create media for your posts.
+
+What can Claude do with Postiz?
+
+Claude can write, schedule, and publish posts for every channel connected to your Postiz account, plan content ahead, and, with the custom MCP link, create the images and videos that go with them.
+
+Just Ask in Plain English
+
+Tell Claude what to post and when. It writes it, schedules it, and publishes it through Postiz. No menus, no forms.
+
+30+ Platforms
+
+Post to X, LinkedIn, Reddit, Instagram, YouTube, TikTok, and more, all from a single conversation with Claude.
+
+Official Connector, One Click
+
+No installs or technical setup. Add Postiz from the Claude directory and you're ready to go in Claude.ai and Claude Code.
+
+Plan & Schedule Ahead
+
+Ask Claude to plan a week of content and pick the times. It schedules everything in Postiz so it goes out automatically, even after you close the chat.
+
+Generate Images & Videos
+
+With the custom MCP connector, Claude can generate images and videos through Postiz, clip long videos, and attach them to your posts, all in the same request.
+
+Stays in Your Account
+
+The connector signs in with your own Postiz account through OAuth, so Claude only touches the channels you've already connected.
+
+What is the Postiz MCP?
+
+The Postiz MCP is a Model Context Protocol server that exposes your Postiz social media accounts to Claude as tools. MCP is the standard way AI assistants plug into the apps you use, so Claude can post, schedule, and report without you opening a dashboard. Both the official connector and the custom link are built on it.
+
+How Claude Uses Postiz
+
+Once the Postiz connector is added, Claude discovers the Postiz tools automatically and calls them on your behalf when you ask it to post.
+
+Add the official Postiz connector (or your MCP link) in Claude
+Claude discovers your connected accounts and platform rules
+It composes posts with the right format for each platform
+It schedules, drafts, or publishes, exactly as you asked
+Works alongside Claude's other tools and connectors
+Claude connector
+Official (Claude directory):
+  claude.ai/directory/postiz
+  # - list connected accounts
+  # - schedule / publish a post
+  # - platform settings & analytics
+
+Custom (MCP link, full toolset):
+  https://mcp.postiz.com/mcp-oauth-dynamic
+  # everything above, plus:
+  # - generate image
+  # - generate video
+  # - clip long videos into shorts
+
+Read more on the Postiz MCP server page or in the MCP docs.
+
+What can I ask Claude to post?
+
+Anything you would ask a teammate. Once connected, you don't need any commands: name the channels, the timing, and the tone, and Claude handles the rest through Postiz.
+
+Announcement
+Ship a launch post
+
+Schedule a post to X and LinkedIn for tomorrow at 9am announcing our new feature. Keep it short and upbeat.
+
+Content calendar
+Plan a whole week
+
+Plan a week of posts about our launch and space them out across my channels at the best times.
+
+Visual post (custom MCP link)
+Post with a generated image
+
+Generate a square image for this announcement, then post it to Instagram and LinkedIn at 10am on Thursday.
+
+Clipping (custom MCP link)
+Turn a long video into shorts
+
+Clip the highlights from our latest YouTube video into three shorts and schedule them to TikTok and YouTube this week.
+
+Which platforms can Claude post to?
+
+Claude can post to every platform Postiz supports, 30+ in total. Connect your accounts in Postiz once, then post to any of them just by asking Claude.
+
+X
+LinkedIn
+Instagram
+Facebook
+Threads
+Reddit
+YouTube
+TikTok
+Pinterest
+Bluesky
+Discord
+Slack
+Google Business
+Telegram
+Mastodon
+Dribbble
+WordPress
+Medium
+Hashnode
+Dev.to
+Twitch
+Kick
+Warpcast
+Nostr
+Lemmy
+VK
+MeWe
+Whop
+Skool
+Listmonk
+
+Want platform-by-platform settings and prompts? The Claude Code guide has a page for each platform, and the same settings apply here.
+
+Claude vs Claude Code vs Claude Cowork: which guide do I need?
+
+They are three different Anthropic products, and Postiz works with all of them. This page is for Claude, the chat assistant. Pick the guide that matches where you type your prompts.
+
+Claude (this page)
+
+The chat assistant at claude.ai, on desktop, and on mobile. Add Postiz as a connector and ask in the chat. No terminal, no code.
+
+Claude Code
+
+Anthropic's agentic coding tool in the terminal. Add Postiz with one claude mcp add command or the Postiz skill, and run it headless in scripts, cron jobs, or CI.
+
+Claude Cowork
+
+Anthropic's desktop agent. Tell Cowork what to post and it runs the Postiz CLI and MCP tools for you while you work.
+
+Want a proactive agent that keeps working while you are away? Claude Duet uses this same Postiz connector: see the Claude Duet guide. Using ChatGPT, Codex, Cursor, or another agent? See the Postiz Agent page for every supported agent.
+
+Pricing, security, and troubleshooting
+How much does it cost?
+
+The Claude connector has no separate charge. Postiz starts with a 7-day free trial, then plans run from $29 per month for 5 channels to $99 per month for 100 channels. Every plan includes AI video and clipping minutes, and AI images are included from the Team plan up.
+
+Compare Postiz plans
+
+How is access secured?
+
+Claude connects through OAuth: you sign in to Postiz and approve access, and no API key or password is stored in the chat. Claude only reaches the channels already connected in your Postiz account. Disconnect any time from Connectors in your Claude settings.
+
+Something not working?
+Claude can't see any channels: connect your social accounts in Postiz first, then ask Claude to list connected channels.
+Claude says it can't generate images or videos: you are on the official directory connector. Add the custom MCP link instead.
+Claude asks you to sign in again: approve access once more; the OAuth session is renewed without an API key.
+Frequently Asked Questions
+How do I connect Postiz to Claude?
+Open Postiz in the Claude directory at claude.ai/directory/postiz, click Connect, then sign in to your Postiz account and approve access. No API key is needed. If you want image generation, video generation, or clipping, open Connectors in your Claude settings, choose Add custom connector, and paste https://mcp.postiz.com/mcp-oauth-dynamic instead.
+What can Claude do with Postiz?
+Why doesn't the official Postiz connector generate images or videos?
+Is Claude the same as Claude Code or Claude Cowork?
+Does the Postiz connector work in Claude Code too?
+Which social media platforms can Claude post to through Postiz?
+Is it free to use Postiz with Claude?
+Is it safe to let Claude post to my social accounts?
+Can Claude post automatically on a schedule?
+
+Related: Postiz Agent for any AI agent, Postiz MCP server, Claude Code, Claude Cowork, Pricing.
+
+Let Claude run your social media
+
+Connect Postiz to Claude and start posting everywhere just by asking.
+
+Add to Claude
+Start for $0
+Ready to get started?
+
+Grow your social media presence with Postiz.
+Schedule, analyze, and engage with your audience.
+
+Start for $0
+
+Agentic social media scheduler (cloud / open-source)
+
+Tools
+
+API
+N8N Custom Node
+Make.com integration
+Free Marketing Tools
+
+AI Agents
+
+ChatGPT
+OpenAI dots
+Claude
+Claude Duet
+Claude Cowork
+Claude Code
+Codex
+Cursor
+Gemini
+OpenClaw
+Hermes Agent
+Grok Bot
+Grok Build
+DeepSeek
+Kimi K3
+Muse
+Manus
+Cue
+Rakazo
+Perplexity Computer
+nanoclaw
+Paperclip
+MCP Server
+AI Agents CLI
+
+Resources
+
+Blog
+GitHub
+Docs
+Channels
+Compare
+Alternatives
+Reviews
+Roadmap
+Discord
+Affiliate
+
+Company
+
+About
+Contact
+Enterprise
+Pricing
+Terms of service
+Privacy Policy
+Data Processor
+Uptime Monitor
+We are hiring
+
+© Postiz, 2026. All rights reserved.
+
+Designed by
+
+Hosted cloud + open-source ❤️

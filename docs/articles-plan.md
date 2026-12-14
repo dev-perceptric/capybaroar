@@ -396,16 +396,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 241 | 11 Best Social Media and Email Marketing Tools for Small Business | `social-media-and-email-marketing-tools-for-small-business` | list | todo | `crm-marketing-automation-smb` |
-| 242 | 12 Best Social Media Integrations for Claude AI (2027) | `social-media-integrations-for-claude-ai` | list | todo | `crm-software-integrations-for-claude-ai` |
-| 243 | 11 Best Social Media Tools With an AI Reply Assistant in 2027 | `social-media-tools-with-ai-reply-assistant` | list | todo | `crm-with-ai-follow-up-assistant` |
-| 244 | 12 Best Social Media Tools With AI Performance Summaries | `social-media-tools-with-ai-performance-summaries` | list | todo | `crm-with-ai-meeting-recap-and-notes` |
-| 245 | 11 Best Social Media Tools With Scheduled Client Reports in 2027 | `social-media-tools-with-scheduled-client-reports` | list | todo | `crm-with-custom-kpi-dashboards` |
-| 246 | 12 Best Social Media Tools With SSO and Audit Logs in 2027 | `social-media-tools-with-sso-and-audit-logs` | list | todo | `crm-with-eu-data-residency` |
-| 247 | 11 Best Social Media Tools With Team Performance Reporting | `social-media-tools-with-team-performance-reporting` | list | todo | `crm-with-per-rep-performance-reporting` |
-| 248 | 12 Best Social Media Tools With Campaigns and Evergreen Queues in 2027 | `social-media-tools-with-campaigns-and-evergreen-queues` | list | todo | `crm-with-sequences-and-email-campaigns` |
-| 249 | 11 Best LinkedIn Tools for Professional Services Firms | `linkedin-tools-for-professional-services-firms` | list | todo | `crms-professional-services` |
-| 250 | 12 Best LinkedIn Scheduling Chrome Extensions (2027) | `linkedin-scheduling-chrome-extensions` | list | todo | `crms-with-a-linkedin-chrome-extension` |
+| 241 | 11 Best Social Media and Email Marketing Tools for Small Business | `social-media-and-email-marketing-tools-for-small-business` | list | scheduled 12-31 15:48 UTC | `crm-marketing-automation-smb` |
+| 242 | 12 Best Social Media Integrations for Claude AI (2027) | `social-media-integrations-for-claude-ai` | list | scheduled 12-30 18:27 UTC | `crm-software-integrations-for-claude-ai` |
+| 243 | 11 Best Social Media Tools With an AI Reply Assistant in 2027 | `social-media-tools-with-ai-reply-assistant` | list | scheduled 12-30 11:22 UTC | `crm-with-ai-follow-up-assistant` |
+| 244 | 12 Best Social Media Tools With AI Performance Summaries | `social-media-tools-with-ai-performance-summaries` | list | scheduled 12-31 21:58 UTC | `crm-with-ai-meeting-recap-and-notes` |
+| 245 | 11 Best Social Media Tools With Scheduled Client Reports in 2027 | `social-media-tools-with-scheduled-client-reports` | list | scheduled 12-30 19:46 UTC | `crm-with-custom-kpi-dashboards` |
+| 246 | 12 Best Social Media Tools With SSO and Audit Logs in 2027 | `social-media-tools-with-sso-and-audit-logs` | list | scheduled 12-30 20:22 UTC | `crm-with-eu-data-residency` |
+| 247 | 11 Best Social Media Tools With Team Performance Reporting | `social-media-tools-with-team-performance-reporting` | list | scheduled 12-31 16:39 UTC | `crm-with-per-rep-performance-reporting` |
+| 248 | 12 Best Social Media Tools With Campaigns and Evergreen Queues in 2027 | `social-media-tools-with-campaigns-and-evergreen-queues` | list | scheduled 12-30 07:13 UTC | `crm-with-sequences-and-email-campaigns` |
+| 249 | 11 Best LinkedIn Tools for Professional Services Firms | `linkedin-tools-for-professional-services-firms` | list | scheduled 12-31 15:01 UTC | `crms-professional-services` |
+| 250 | 12 Best LinkedIn Scheduling Chrome Extensions (2027) | `linkedin-scheduling-chrome-extensions` | list | scheduled 12-31 13:40 UTC | `crms-with-a-linkedin-chrome-extension` |
 
 ### Batch 26: Best Tools Listicles
 

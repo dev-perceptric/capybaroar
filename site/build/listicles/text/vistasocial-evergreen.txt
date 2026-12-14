@@ -1,0 +1,259 @@
+https://support.vistasocial.com/hc/en-us/articles/40740183689115-Evergreen-Auto-Repurposing
+captured 2026-12-14
+
+Skip to main content
+Submit a request
+Sign in
+Vista Social
+Scheduling & Publishing
+Scheduling Features
+  Articles in this section
+Automatically delete posts after publishing
+How do I schedule posts for multiple social channels at the same time?
+How to change the date and time of a scheduled post
+How to pause publishing and add a publish delay (Publishing Safety)
+How to schedule a post to multiple times
+How to set posting defaults
+How to stagger publishing times
+Optimal Time Suggestions: Find the best times to publish on your socials
+Smart Publishing
+Bulk Publishing
+See more
+Evergreen Auto-Repurposing
+ 
+Vie
+Follow
+Not yet followed by anyone
+Plan	✓ Professional   ✓ Advanced   ✓ Scale   ✓ Enterprise
+
+ 
+
+Evergreen lets Vista Social reuse your best posts automatically. Mark a post as evergreen, set how long and how often it can repeat, and Vista Social places it into open evergreen slots in your publishing queue.
+
+ 
+
+What evergreen content is
+
+Evergreen content is a post you choose to republish over time. It helps you:
+
+Get more reach and value from your best content
+Keep your queue filled during slower periods
+Save time on rescheduling posts by hand
+Keep your social presence consistent
+
+Evergreen posts are recycled into your queue based on the limits and expiration date you set. You can spot them by the leaf icon.
+
+ 
+
+How to mark a post as evergreen
+
+You can mark a post as evergreen in three ways.
+
+While scheduling a new post
+
+Create your post, choose Schedule at the bottom of the window and click Next.
+
+ 
+
+On the schedule screen, click Evergreen settings under the date and time.
+
+ 
+
+Set the expiration date, number of posts and repeating interval (see Setting rules for your evergreen content below), then click Save.
+
+ 
+
+After publishing
+
+Go to Calendar and click the published post to open it.
+
+Click the three-dot menu at the top right of the post and choose Evergreen.
+
+ 
+
+Set your evergreen settings and click Save.
+
+ 
+
+From the Evergreen page
+
+Go to Create → Evergreen in the left menu.
+
+ 
+
+Click Add evergreen at the top right.
+
+ 
+
+Check the boxes next to the published posts you want to add, then click Add to evergreen. Use the tag filter and date range at the top to find posts faster.
+
+ 
+
+Set your evergreen settings and click Save.
+
+ 	
+
+Note
+
+Only posts published through Vista Social can be marked as evergreen. Posts published natively on a social network aren’t eligible.
+
+ 
+
+Setting rules for your evergreen content
+
+Every evergreen post has three required settings:
+
+Expiration date: the last date the post can be reused. After this date, it won’t be recycled into your queue.
+Number of posts: the maximum number of times the post can be reused, up to 25.
+Repeating interval: how often the post can repeat, from 3 to 100 days. For example, with 14 days the post won’t republish until at least two weeks after it last went out.
+
+When you edit an existing evergreen post, you’ll also see an Evergreen enabled toggle. Use it to turn evergreen on or off for that post.
+
+If the numbers don’t fit together, the window shows a warning, for example when the expiration date doesn’t leave room for all the reuses you set. Move the expiration date further out, or lower the number of posts or the repeating interval.
+
+ 	
+
+Note
+
+Evergreen posts only go into open queue slots marked as evergreen. They never replace content you’ve already scheduled.
+The same content can’t repeat more than once every 72 hours.
+Evergreen slots are filled up to 24 hours in advance, so there’s still room for new posts you schedule in that window.
+
+ 
+
+Managing evergreen slots in your queue
+
+Evergreen posts only publish into evergreen slots in your queue. To set them up:
+
+Go to Settings → Publishing Settings → Publishing Queues, then select the profile group and the social profile.
+
+ 
+
+In the queue, hover over a time slot and click the pencil icon.
+
+ 
+
+In Edit a time slot, turn on Mark slot as evergreen and click Save.
+
+ 
+
+Evergreen slots show a leaf icon next to the time.
+
+ 
+
+Monitoring evergreen status
+
+Go to Create → Evergreen and click Evergreen status for an overview by profile:
+
+Evergreen queue: how many evergreen slots the profile has.
+Active evergreen posts: how many evergreen posts are active.
+Next possible time: the next date and time an evergreen post can go out.
+No available posts: shown when there’s no evergreen post available for the next slot.
+
+For a single post, click the three-dot menu on its card on the Evergreen page and choose Evergreen.
+
+ 
+
+Each evergreen post shows a status at the top of Evergreen details:
+
+Active: still eligible for reuse
+Limit reached: the maximum number of reuses has been met
+Expired: the post has passed its expiration date
+
+ 
+
+Tracking evergreen performance and ROI
+
+The Performance tab in Evergreen details shows what the reposts added:
+
+Posts: how many times the content has been published (original plus repeats)
+Impressions: total views across all publishes
+Engagement: likes, comments, shares and other interactions
+ROI: the extra performance gained compared to the original post
+
+Below the summary, the publish history shows the status, date and time, impressions and engagement for each publish. The Settings tab shows the last published date, expiration date and repeating interval. Click Edit evergreen settings to change them, or View post to open the original post.
+
+ 	
+
+Note
+
+Learn how evergreen ROI is calculated in this guide.
+
+ 
+
+Best practices for your evergreen content
+Use evergreen for timeless, reusable content, like tips, testimonials, class highlights and FAQs.
+Avoid time-sensitive posts, like sale deadlines or event promos.
+Reuse your top-performing posts and spread the repeats out, so your feed doesn’t feel repetitive.
+Check the Evergreen page regularly to keep your content fresh.
+
+ 
+
+Frequently Asked Questions
+
+Q: What happens if my queue has no evergreen slots?
+
+A: Evergreen posts only publish into time slots marked as evergreen, so nothing is reused until you turn on Mark slot as evergreen for at least one slot in Settings → Publishing Settings → Publishing Queues. On the Evergreen page, Evergreen status shows No available posts when there's no evergreen post for the next slot.
+
+ 
+
+Q: Will an evergreen post replace a post I already scheduled?
+
+A: No. Evergreen posts only fill open evergreen slots. They never replace content you've already scheduled.
+
+ 
+
+Q: How often can the same post be reused?
+
+A: You choose a repeating interval from 3 to 100 days and up to 25 reuses. The same content also can't repeat more than once every 72 hours.
+
+ 
+
+Q: Can I make a post evergreen if it was published directly on the social network?
+
+A: No. Only posts published through Vista Social can be marked as evergreen.
+
+ 
+
+Need help?
+
+Reach out to our support team, and we are happy to help.
+
+ 
+
+Related Reading:
+
+How to repurpose posts in Vista Social
+
+How do we calculate the ROI of your evergreen content?
+
+Finding great social media content
+
+ 
+
+Sign up now and try Vista Social for 14 days, free!
+
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Return to top 
+Related articles
+Getting Started with Inbox & Review Automations
+How to repurpose posts in Vista Social
+Bulk Publishing
+Connect Your AI Assistant to Vista Social (MCP integration)
+Video specs and guidelines per social network
+
+Table of contents
+
+What evergreen content is
+How to mark a post as evergreen
+Setting rules for your evergreen content
+Managing evergreen slots in your queue
+Monitoring evergreen status
+Tracking evergreen performance and ROI
+Best practices for your evergreen content
+Frequently Asked Questions
+Vista Social
+English (United States)  Español Português do Brasil Русский

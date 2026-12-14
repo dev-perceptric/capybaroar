@@ -1,0 +1,148 @@
+https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/
+captured 2026-12-14
+
+Skip to main content
+Guides
+Reference
+Samples
+Tools
+Changelog
+Dev Program
+Ctrl+K
+MANAGE APPS
+Quickstart
+Resources
+Slack platform concepts
+AI in Slack
+Slack agents
+Build with AI
+Slackbot skills
+MCP
+Use Slackbot as an MCP client
+Use Slack as an MCP server
+Connect to Cursor
+Connect to Claude
+Connect to agent harnesses
+Developing a sample app with the Slack MCP Server
+AI integrations
+APIs
+App management
+App manifests
+Admin resources
+Authentication
+Block Kit
+Enterprise
+Enterprise Search for apps
+GovSlack
+Interactivity
+Messaging
+Slack Marketplace
+Surfaces
+Workflows
+Legacy
+日本語のドキュメント
+AI in SlackMCPUse Slack as an MCP serverCONNECT TO CLAUDE
+Connect to Claude
+
+Use the following instructions to connect the Slack MCP server to Claude Code or Claude Desktop.
+
+Prerequisites​
+
+Before setting up connection to the Slack MCP server, ensure you have:
+
+Claude Code CLI installed
+Access to a Slack workspace with the MCP integration approved by your workspace admin
+Connect to Claude Code via plugin​
+
+You connect the Slack MCP server to Claude Code using the Slack MCP and Skills Plugin. If you haven't installed the plugin, run the following slash command within a Claude Code session:
+
+/plugin install slack
+
+
+Alternatively, run this command from the command line:
+
+claude plugin install slack
+
+
+The Slack MCP server will be automatically configured when the plugin loads. You will be prompted to authenticate into your Slack workspace via OAuth.
+
+The Claude plugin uses the following MCP configuration (.mcp.json):
+
+{
+
+  "mcpServers": {
+
+    "slack": {
+
+      "type": "http",
+
+      "url": "https://mcp.slack.com/mcp",
+
+      "oauth": {
+
+        "clientId": "1601185624273.8899143856786",
+
+        "callbackPort": 3118
+
+      }
+
+    }
+
+  }
+
+}
+
+Connect to Claude Desktop​
+
+Use the following instructions to connect the Slack MCP server to Claude Desktop.
+
+Step 1: Open settings
+
+Open the sidebar to get to the Customize page.
+
+Step 2: Add connector
+
+On the Customize page, click Connectors, then click + to add a connector. Find Slack and add it.
+
+Step 3: Complete flow
+
+Complete the OAuth flow to connect to your Slack workspace.
+
+Copy as markdown
+Prerequisites
+Connect to Claude Code via plugin
+Connect to Claude Desktop
+TOOLS
+Slack CLI
+Bolt frameworks
+Slack SDKs
+Block Kit Builder
+Developer program
+Code samples & tutorials
+LLM? Read llms.txt
+All tools
+LEARN
+Learning paths
+Workshops
+Slack certifications
+Trailhead
+Resource library
+All learning resources
+COMMUNITY
+Slack community
+Slack events
+RESOURCES
+Docs
+Blog
+Slack marketplace
+Developer newsletter
+MANAGE APPS
+Your apps
+Status
+Privacy
+Terms
+Cookie Preferences
+Support
+Changelog
+Your Privacy Choices
+© 2026 Slack Technologies, LLC, a Salesforce company. All rights reserved. Various trademarks held by their respective owners.

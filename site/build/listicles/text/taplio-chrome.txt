@@ -1,0 +1,207 @@
+https://intercom.help/taplio/en/articles/17173540-taplio-boost-user-manual
+captured 2026-12-14
+
+Skip to main content
+Taplio Help Center
+Taplio
+Search
+⌘
+K
+Getting Started
+Writing & Publishing Posts
+Analytics
+Engage & Networking
+Contacts & CRM
+Integrations
+Team & Account Management
+Billing & Subscription
+Troubleshooting & Errors
+FAQ
+Taplio Boost User Manual
+Custom Support: How to get in Touch
+Ask Taplio (formerly Chat Assist)
+Which free tools does Taplio offer?
+Using Taplio in another language
+Can I use Taplio on a mobile device?
+Exporting your posts
+Does scheduling posts with Taplio hurt engagement?
+How to use the Video Downloader?
+AI Context Center: what Taplio's AI knows about you
+Viewing Your Company Page Stats
+How do I get the profiles on my engagement feeds in Aware?
+Can I post on team member’s account?
+Can Taplio track my posts or statistics before I signed up?
+Deleting a scheduled post
+How can I manage my personal LinkedIn profile and LinkedIn Company Pages using Taplio?
+How do I reconnect or refresh my LinkedIn connection in Taplio?
+Can I edit information on a past invoice?
+All Collections
+FAQ
+Taplio Boost User Manual
+Taplio Boost User Manual
+
+Learn everything you need to know about the Taplio Boost Chrome extension (formerly Taplio X)
+
+October 27, 2026
+Copy for LLM
+
+💡 The Taplio X extension has been deprecated and replaced by Taplio Boost. This manual covers Taplio Boost.
+
+If you are not interested in reading the documentation and would rather experience Taplio Boost immediately 👉 Visit LinkedIn in your laptop browser and give the extension a few seconds to load.
+
+Thank you for installing the Taplio Boost Chrome Extension!
+
+This document covers all the basics about the extension:
+
+What it is
+
+How to use it
+
+Troubleshooting
+
+Frequently asked questions
+
+—
+
+🤔 What is the Taplio Boost extension?
+
+🧿 This section is relevant for all users of the Taplio Boost extension, whether they are free users or subscribers of Taplio.
+
+The Taplio Boost Chrome extension is a free tool that provides you with relevant information while navigating through LinkedIn.
+
+It is also a “companion app” (or add-on) to the main Taplio product that adds Taplio features directly on LinkedIn (more about that later).
+
+Taplio Boost vs. Taplio Connect: the extension that is required to use Taplio is Taplio Connect, which connects your LinkedIn account to Taplio. Taplio Boost is optional and adds features on LinkedIn itself. Taplio Boost requires Taplio Connect to be installed, but Taplio Connect works without Taplio Boost.
+
+The extension was made for people who have a productive approach. The goal is to provide you with more actionable information about yourself and about other accounts so that you can have an improved experience.
+
+We designed everything so that it would not interrupt your experience or feel like there’s something out of place.
+
+ 
+
+🎁 Free features accessible to everyone
+
+This section is relevant for all users of the Taplio Boost extension, whether they are free users or subscribers of Taplio. We cover features which anyone can access.
+
+You can achieve 2 main things while using Taplio Boost:
+
+See your statistics at a glance
+
+Find your top performing content for inspiration
+
+Let’s cover how to do both those things.
+
+ 
+
+Your statistics at a glance
+
+Taplio provides a full set of KPIs which you can analyze in depth. The Taplio Boost Chrome extension provides a summary of those indicators such as followers, impressions, engagements and profile views over the last 30 days.
+
+You will see all of those upon opening your profile and waiting a couple seconds for the extension to load.
+
+This is really helpful to see the progress you’ve made over the past few weeks, without having to navigate through endless pages across the platform to find the information.
+
+ 
+
+Identify your top performing content
+
+Scroll down a bit inside the extension or visit your profile and you will see another section called “Your Best Posts”.
+
+This is where we show you the top performing posts you have published over the last 90 days.
+
+This is super helpful when you’re trying to figure out what you could post. Instead of thinking about it forever, you can simply find what has worked for you in the past and try to write something similar.
+
+ 
+
+Find top performing content of specific people
+
+There’s a lot of people on the platform, and knowing what kind of content they publish is both useful for:
+
+Getting post inspirations from people in your niche or industry
+
+Finding out whether or not someone is worth following or letting inside your network
+
+Whenever you visit someone’s profile, the Taplio Boost extension will show you their top performing posts.
+
+ 
+
+Find top performing posts in your network
+
+Whenever you’re using the extension, you can use the tabs at the top to access different sections of Taplio Boost. One of those tabs is Recent Hits.
+
+This is where you’ll find the top performing recent posts in your network. That includes posts by 1st-degree connections, but also posts that they have interacted with by people you are not necessarily connected to.
+
+In short, this is a way to retrieve the best performing content that would have appeared in your feed if you had been scrolling for hours. Again, this serves the purpose of saving you time and providing you with inspiration.
+
+ 
+
+Using Taplio Boost as a Taplio customer
+
+This section is relevant for Taplio customers (or free trialers) or people who are considering trying out the full version of the tool.
+
+When connected to your Taplio account, Taplio Boost also lets you use Taplio features directly on LinkedIn, such as smart reply suggestions, saving posts to Taplio and exporting leads to your Taplio contacts. Smart replies use your AI credits (one generated reply = one credit) and can be turned on or off with a toggle in the extension settings – see Credits Explained.
+
+In this section, we’ll cover:
+
+How to properly set up Taplio Boost to be used in pair with your Taplio subscription
+
+Troubleshooting when you have issues
+
+Connecting Taplio Boost with your Taplio account
+
+If you’re seeing this page, it’s likely you have already installed Taplio Boost on your browser. If not, you can go on this page and hit the “Add to Chrome” button. Make sure Taplio Connect is installed as well.
+
+Once you have added Taplio Boost to your Chrome-based browser, visit the LinkedIn feed in order to set it up with your Taplio subscription. Upon visiting LinkedIn, the Taplio extension should load on the right side of the screen after just a few seconds.
+
+While doing that, the extension will try to identify if you are also connected to a Taplio account on the same browser and device. If it does find an account, your Taplio Boost extension should show you connected status in the settings menu.
+
+This is a good thing, it means it found your account and you can now enjoy the full set of Taplio’s features included in your subscription plan.
+
+ 
+
+⚡ Smart Reply icon not showing in a LinkedIn comment box?
+
+⚠️ Known issue: after LinkedIn's recent changes to its comment section, the Taplio Smart Reply icon is currently not displayed in LinkedIn comment boxes. Our team is aware of it. You don't need to reinstall or reconnect anything: this isn't caused by your setup.
+
+In the meantime, you can still use Smart Reply directly in Taplio, under Engagement feeds:
+
+Comments: reply to comments on your own posts.
+
+Niche feeds and Custom lists: comment on other people's posts.
+
+Reinstalling the extension
+
+To remove the extension:
+
+Click on the 🧩 icon at the top-right of your Chrome browser
+
+Locate the Taplio Boost extension and click the “…” dropdown menu
+
+Click “Remove from Chrome” and confirm
+
+Then you can proceed to reinstall Taplio Boost and attempt to configure it the same exact way you first did.
+
+If you are still having issues, send us a message in the chat (the bubble in the bottom right corner of Taplio) and our team will help you.
+
+Did this answer your question?
+Disappointed Reaction
+Neutral Reaction
+Smiley Reaction
+Related Articles
+How to use Networking in Taplio
+Taplio plans and pricing: Starter, Growth and Pro compared
+AI Context Center: what Taplio's AI knows about you
+Extension: I installed the extension but Taplio can’t detect it.
+Getting started with the Taplio MCP
+On this page
+🤔 What is the Taplio Boost extension?
+🎁 Free features accessible to everyone
+Your statistics at a glance
+Identify your top performing content
+Find top performing content of specific people
+Find top performing posts in your network
+Using Taplio Boost as a Taplio customer
+Connecting Taplio Boost with your Taplio account
+⚡ Smart Reply icon not showing in a LinkedIn comment box?
+Reinstalling the extension
+Taplio Help Center
