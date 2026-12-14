@@ -1,0 +1,44 @@
+https://loomly.zendesk.com/hc/en-us/articles/38829463297819-Does-Loomly-integrate-with-Microsoft-Teams
+captured 2026-12-14
+
+Skip to main content
+ Loomly Help Center
+Submit a request
+Sign in
+Submit a request
+Loomly Help Center
+Account and billing
+Notifications
+  Articles in this section
+How can I update my email and push notification settings?
+Does Loomly integrate with Slack?
+Does Loomly integrate with Microsoft Teams?
+Does Loomly integrate with Microsoft Teams?
+7 months ago Updated
+
+Yes, is does! Our Microsoft Teams integration allows you to get notified in your Microsoft Teams workspace:
+
+To enable Microsoft Teams notifications, simply connect Loomly to Microsoft Teams from the Notifications tab:
+ 
+ 
+How to connect Loomly to Microsoft Teams?
+Go to your Account > Notifications
+Open the panel corresponding to the calendar for which you want to activate Teams notifications.
+Under the section Connected Notifications Provider, click on Connect.
+You are redirected to Microsoft’s website to authorize Loomly to connect to your Microsoft account.
+Once you accept all necessary permissions, you are redirected back to Loomly, where you can select in which Microsoft Teams channel you want to receive Loomly notifications.
+Upon successful connection, you will have the option to select which Loomly notifications you want to receive in Microsoft Teams, by checking/unchecking the boxes on the far-right of your calendar notifications panel.
+
+ 
+
+ 
+
+Have more questions? Submit a request
+Return to top 
+Related articles
+Does Loomly integrate with Slack?
+How to respond to messages, comments, replies, and mentions with Loomly
+How do I approve a post?
+Posting Limitations When Using Loomly vs. Native Social Media Apps
+How can I update my email and push notification settings?
+Loomly Help Center

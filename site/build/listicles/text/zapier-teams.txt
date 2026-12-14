@@ -1,0 +1,682 @@
+https://zapier.com/apps/microsoft-teams/integrations
+captured 2026-12-14
+
+Skip to content
+Platform
+Connect
+Resources
+Plans and pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+Microsoft Teams Integrations
+
+Microsoft
+
+Build Microsoft Teams automations with your AI agent. Run them on Zapier.
+Add Zapier to Claude, ChatGPT, Cursor, or another AI agent, and your agent can build automations across Microsoft Teams and 10,000+ other apps.
+apps to connect
+10,000+
+ways to start a workflow
+7
+available app actions
+22
+Automate Microsoft Teams with Zapier
+Start free with email
+Start free with Google
+
+Work in Claude, ChatGPT, or Cursor? Connect Zapier to it while you set up your account.
+
+Dependable AI workflows
+Full audit trails and controls
+Easy visual workflow manager
+Free tier available
+SOC 2 Type II, SOC 3, GDPR, and CCPA compliant
+
+Top teams trust Zapier to automate work
+
+Microsoft Teams MCP server: connect Microsoft Teams to your AI agent with Zapier
+
+Install Zapier once, then tell your agent what you want done. Behind the scenes, Zapier MCP finds the right triggers and actions to use with Microsoft Teams and runs them—all with your credentials managed by Zapier and kept out of the model.
+
+Prompt
+MCP client
+Coding agent
+Terminal
+PASTE INTO ANY AI TOOL
+Copy
+Connect to Zapier MCP at https://mcp.zapier.com/api/v1/connect and help me sign in to Zapier or sign up. Then connect my Microsoft Teams account and help me build a Zap with Microsoft Teams: ask me what I want to automate. Read the setup steps at https://zapier.com/AGENTS.md if you can't connect.
+
+Paste this prompt into Claude, ChatGPT, Cursor, or your preferred AI agent to build Microsoft Teams automations.
+
+Ask your AI agent to do it
+
+Tell Claude, ChatGPT, or your go-to AI agent to install Zapier MCP, and it’ll get you started with Zapier.
+
+Install Zapier MCP
+Wire it into your own code
+
+Connect your agent to Microsoft Teams and 10,000+ more apps with the TypeScript SDK. Zapier handles OAuth and token refresh.
+
+Open the SDK docs
+Set it up from your terminal
+
+Tell your coding agent to run one command. It installs Zapier MCP so your agent can use Microsoft Teams and other apps.
+
+View on GitHub
+Popular Microsoft Teams integrations
+
+Use a premade Microsoft Teams automation template to start building from anywhere: in your go-to agent interface, in code, or in Zapier.
+
+Send chat messages in Microsoft Teams for new tickets created in Atera
+
+Atera + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+
+Send channel messages in Microsoft Teams for new tickets created in Atera
+
+Atera + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+
+Send channel messages in Microsoft Teams for new alerts created in Atera
+
+Atera + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+
+Send chat messages in Microsoft Teams for new pending absence requests in BrightHR
+
+BrightHR + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+
+Send Microsoft Teams channel messages for new Google My Business reviews
+
+Google Business Profile + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+
+Post to Microsoft Teams channels when new Google Calendar events start
+
+Google Calendar + Microsoft Teams
+
+Build with your AI tool
+Build in Zapier
+Load more
+Connect Microsoft Teams to the apps you already use
+Microsoft Teams + Microsoft Outlook
+Calendar
+Microsoft Teams + Slack
+Team Chat
+Microsoft Teams + HubSpot
+Marketing Automation
+Microsoft Teams + Atera
+IT Operations
+Microsoft Teams + Notion
+Task Management
+Microsoft Teams + Typeform
+Forms & Surveys
+Microsoft Teams + Plaud
+AI Assistants
+Microsoft Teams + Google Calendar
+Calendar
+Microsoft Teams + Microsoft Excel
+Microsoft
+Microsoft Teams + Gmail
+Email
+Microsoft Teams + Facebook Lead Ads
+Ads & Conversion
+Microsoft Teams + Salesforce
+CRM (Customer Relationship Management)
+Microsoft Teams + ClickUp
+Project Management
+Microsoft Teams + Google Forms
+Forms & Surveys
+Microsoft Teams + ChatGPT (OpenAI)
+AI Assistants
+Show more
+Microsoft Teams triggers and actions
+
+With Zapier MCP installed, your AI agent can build automations across 10,000+ apps and 90,000+ triggers and actions. Automations run reliably on Zapier from an app event, on a schedule (cron), or from a webhook. Here are the Microsoft Teams triggers and actions your agent can build with right away.
+
+All
+Triggers
+Actions
+New Channel
+
+Triggers when a new channel is created within a team.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Channel Mention
+
+Triggers when a member or highlight word is mentioned in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Chat Message
+
+Triggers when a new message is received in a chat.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Chat
+
+Triggers when a new chat is created.
+
+Trigger
+Build with your AI tool
+Build in Zapier
+New Team Member
+
+Triggers when a new member is added to a team. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Channel Message
+
+Triggers when a new message is posted in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Reply to Message
+
+Triggers when a new reply is added to a message in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+Create Channel
+
+Creates a new channel within a team. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Load more
+What your agent can do with Microsoft Teams
+
+Your agent picks the right Microsoft Teams action from what you ask. Connect Zapier once and it can use 30 Microsoft Teams tools, each with typed inputs. Zapier handles Microsoft Teams’s login, so you never paste an API key. The same actions run from TypeScript through the Zapier SDK.
+
+MCP tools
+API and SDK
+Set up Microsoft Teams MCP in Claude, Claude Code, ChatGPT, Cursor, and Codex
+
+Zapier MCP works with any MCP client that supports Streamable HTTP. Connect or add Zapier in your AI tool, sign in when prompted, then ask for Microsoft Teams.
+
+MCP SERVER · STREAMABLE HTTP · OAUTH
+Copy
+https://mcp.zapier.com/api/v1/connect
+Claude
+
+Connect Zapier in Claude and sign in when prompted. Claude setup guide
+
+Claude Code
+
+Install Zapier MCP in Claude Code, then sign in from the terminal. Claude Code setup guide
+
+claude mcp add --transport http zapier https://mcp.zapier.com/api/v1/connect
+ChatGPT
+
+Connect Zapier in ChatGPT and approve the sign-in. ChatGPT setup guide
+
+Cursor
+mcp.json
+
+Add Zapier to Cursor and sign in. Cursor setup guide
+
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+Codex
+
+Add Zapier to Codex and sign in. Codex setup guide
+
+VS Code and other clients
+mcp.json
+
+Add Zapier to any MCP client that supports Streamable HTTP.
+
+{ "type": "http", "url": "https://mcp.zapier.com/api/v1/connect" }
+OpenCode
+opencode.json
+
+Add Zapier to OpenCode.
+
+{ "type": "remote", "url": "https://mcp.zapier.com/api/v1/connect" }
+Terminal auto-installer
+
+Install Zapier MCP in whichever client you have.
+
+npx @zapier/install-zapier
+How your agent gets these tools
+Connect Zapier to your AI tool (pick yours above) and sign in once in the browser. Zapier sets up your MCP server, with no token to paste.
+Ask your agent to connect Microsoft Teams. It calls discover_zapier_actions to find the Microsoft Teams actions, then enable_zapier_action to add them.
+Approve the Microsoft Teams sign-in when prompted. If Microsoft Teams isn’t connected yet, the first call returns a sign-in link.
+Ask for what you want done in plain language. Each enabled action becomes its own tool, named as below. Until then, execute_zapier_read_action and execute_zapier_write_action run it.
+Use Microsoft Teams in 36 AI tools with Zapier MCP
+Amazon Quick by AWS
+Antigravity by Google
+Antigravity CLI by Google
+ChatGPT by OpenAI
+Claude by Anthropic
+Claude Code by Anthropic
+Claude Cowork by Anthropic
+Claude Duet by Anthropic
+Claude for Small Business by Anthropic
+Copilot Studio by Microsoft
+Dots by OpenAI
+Figma Make by Figma
+Gemini by Google
+Gemini Enterprise by Google
+Grok by SpaceXAI
+Grok Bot by SpaceXAI
+Grok Build (Cursor) by Anysphere
+Julius AI by Caesar Labs
+Kiro by AWS
+Linear Agent by Linear
+Manus by Manus AI
+Muse by Meta
+OpenClaw by the OpenClaw Foundation
+OpenCode by Anomaly
+Pally
+Replit by Replit
+Slackbot by Slack
+Superhuman Go by Superhuman
+Toolhouse
+Town by Town
+v0 by Vercel
+Vapi by Vapi
+Vibe by Mistral AI
+VS Code by Microsoft
+Warp by Denver Technologies
+Zed by Zed Industries
+30 Microsoft Teams MCP tools
+All (30)
+Read-only (14)
+Writes data (16)
+Tool	MCP name	What it does
+New Channel	microsoft_teams_new_channel	
+
+Trigger · Read-only. Triggers when a new channel is created within a team.
+
+Required: teams (Team)
+
+
+New Channel Mention	microsoft_teams_new_channel_mention	
+
+Trigger · Read-only. Triggers when a member or highlight word is mentioned in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), channel
+
+Optional: member, word (Highlight Word)
+
+
+New Chat Message	microsoft_teams_new_chat_message	
+
+Trigger · Read-only. Triggers when a new message is received in a chat.
+
+Required: chatId (Chat)
+
+Optional: excludeUserMessages (Exclude messages by you?)
+
+
+New Chat	microsoft_teams_new_chat	
+
+Trigger · Read-only. Triggers when a new chat is created.
+
+
+New Team Member	microsoft_teams_new_team_member	
+
+Trigger · Read-only. Triggers when a new member is added to a team. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team)
+
+
+New Channel Message	microsoft_teams_new_channel_message	
+
+Trigger · Read-only. Triggers when a new message is posted in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), channels (Channel)
+
+
+New Reply to Message	microsoft_teams_new_reply_to_message	
+
+Trigger · Read-only. Triggers when a new reply is added to a message in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), channels (Channel)
+
+
+Get Channel by ID	microsoft_teams_get_channel_by_id	
+
+Search · Read-only. Finds a channel by its ID within a specified team and returns the channel details.
+
+Required: team_id (Team), channel_id (Channel ID)
+
+
+Get Channel Message	microsoft_teams_get_channel_message	
+
+Search · Read-only. Finds a channel message by its ID within a specified team and channel and returns the message details including any attachments.
+
+Required: team_id (Team), channel_id (Channel), message_id (Message ID)
+
+
+Get Chat by ID	microsoft_teams_get_chat_by_id	
+
+Search · Read-only. Finds a chat by its ID and returns the chat details including the member list.
+
+Required: chat_id (Chat ID)
+
+
+Get Chat Message	microsoft_teams_get_chat_message	
+
+Search · Read-only. Finds a chat message by its ID within a specified chat and returns the message details including any attachments.
+
+Required: chat_id (Chat ID), message_id (Message ID)
+
+
+Find Team Member	microsoft_teams_find_team_member	
+
+Search · Read-only. Finds a team member by name or email.
+
+Required: search_by (Search by)
+
+
+Find Public Channels	microsoft_teams_find_public_channels	
+
+Search · Read-only. Finds public channels by name within a team.
+
+Required: teams (Team), channel_name (Channel Name)
+
+Optional: include_archived (Include Archived Channels)
+
+
+Make API GET Request	microsoft_teams_make_api_get_request	
+
+Action · Read-only. Make a GET HTTP request to Microsoft Teams's API, without needing to handle authentication.
+
+Fixed parameters:
+- method: GET
+
+This integration requests the following OAuth scopes: offline_access User.Read User.ReadBasic.All Chat.ReadWrite Team.ReadBasic.All Channel.ReadBasic.All TeamsAppInstallation.ReadForUser ChannelMessage.Send Presence.ReadWrite Files.Read.All User.ReadWrite.
+
+Required: fail_on_errors (Stop on error), url
+
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+
+
+Create Channel	microsoft_teams_create_channel	
+
+Action · Writes data. Creates a new channel within a team. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), displayName (Channel Name)
+
+Optional: description, isFavoriteByDefault (Favorite for All?)
+
+
+Create One-on-One Chat	microsoft_teams_create_one-on-one_chat	
+
+Action · Writes data. Creates a new one-on-one chat between you and a team member.
+
+Required: member (Team Member)
+
+
+Create Chat and Send Message	microsoft_teams_create_chat_and_send_message	
+
+Action · Writes data. Creates a new chat (one-on-one or group) and sends an initial message. If you select only yourself, no chat is created — the message is sent to your own Teams chat (shown as "(You)" in the Chat dropdown).
+
+Required: members (Team Member(s)), message (Message Text)
+
+Optional: format (Message Text Format)
+
+
+Edit Chat Message	microsoft_teams_edit_chat_message	
+
+Action · Writes data. Edit an existing message in a chat.
+
+Required: chat, message_id (Message), content (Message Text)
+
+Optional: format (Message Text Format)
+
+
+Create Private Channel	microsoft_teams_create_private_channel	
+
+Action · Writes data. Creates a new private channel within a team. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), displayName (Channel Name)
+
+Optional: description
+
+
+Reply to Channel Message	microsoft_teams_reply_to_channel_message	
+
+Action · Writes data. Creates a reply to a channel message.
+
+Required: team_id (Team), channel_id (Channel), message_id (Message ID), reply (Reply Content)
+
+Optional: format (Message Text Format)
+
+
+Send Approval Request and Wait	microsoft_teams_send_approval_request_and_wait	
+
+Action · Writes data. Posts an approval card to a chat or public channel and waits for someone to approve or decline it. Returns the decision, who responded, and any form inputs they filled in. Requires installation of the Zapier app from the Teams Store.
+
+Required: target_type (Send To), card_content (Adaptive Card JSON)
+
+Optional: approver, approve_label (Approve Button Label), decline_label (Decline Button Label), approval_id (Approval ID)
+
+
+Send Bot Message	microsoft_teams_send_bot_message	
+
+Action · Writes data. Sends a message to a public channel from the Zapier bot. Requires installation of the Zapier app from the Teams Store.
+
+Required: teams (Team), channel (Public Channel), message (Message Text)
+
+Optional: format (Message Text Format)
+
+
+Send Channel Message	microsoft_teams_send_channel_message	
+
+Action · Writes data. Sends a message to an existing channel.
+
+Required: team_id (Team), channel, message (Message Text)
+
+Optional: format (Message Text Format), importance
+
+
+Send Chat Message	microsoft_teams_send_chat_message	
+
+Action · Writes data. Sends a message to an existing chat.
+
+Required: chat, content (Message Text)
+
+Optional: format (Message Text Format)
+
+
+Send Message with Card	microsoft_teams_send_message_with_card	
+
+Action · Writes data. Sends a message with an adaptive card to a Teams chat or channel. Cards can include rich content, buttons, and interactive elements.
+
+Required: target_type (Send To), card_type (Card Type)
+
+Optional: message_text (Message Text (Optional)), append_message_context (Add Message Context to Buttons)
+
+
+Set Status	microsoft_teams_set_status	
+
+Action · Writes data. Sets your availability status.
+
+Required: availability
+
+Optional: expirationDuration (Duration (Minutes))
+
+
+Delete Chat Message	microsoft_teams_delete_chat_message	
+
+Action · Writes data. Soft-deletes a message in a chat. You can only delete messages you sent.
+
+Required: chat, message_id (Message ID)
+
+
+Update Message with Card	microsoft_teams_update_message_with_card	
+
+Action · Writes data. Updates an existing chat message that contains an adaptive card. You can replace the card, or disable its buttons to mark a decision (for example, after an approval).
+
+Required: chat, message_id (Message), card_type (Card Type)
+
+Optional: message_text (Message Text), disable_buttons (Disable Buttons), status_text (Status Text)
+
+
+Update My Profile	microsoft_teams_update_my_profile	
+
+Action · Writes data. Updates your profile information including name, phone numbers, about me, and birthday. Note: Phone fields require admin-approved User-Phone.ReadWrite.All permission.
+
+Optional: displayName (Display Name), givenName (First Name), surname (Last Name), mobilePhone (Mobile Phone), businessPhones (Business Phone), aboutMe (About Me), birthday
+
+
+Make API Mutating Request	microsoft_teams_make_api_mutating_request	
+
+Action · Writes data. Make a mutating HTTP request (POST, PUT, PATCH, DELETE, etc.) to Microsoft Teams's API, without needing to handle authentication.
+
+This integration requests the following OAuth scopes: offline_access User.Read User.ReadBasic.All Chat.ReadWrite Team.ReadBasic.All Channel.ReadBasic.All TeamsAppInstallation.ReadForUser ChannelMessage.Send Presence.ReadWrite Files.Read.All User.ReadWrite.
+
+Required: fail_on_errors (Stop on error), method (HTTP Method), url
+
+Optional: querystring (Query string parameters), headers (Additional request headers), body
+
+Frequently asked questions about automating with Microsoft Teams
+How do I connect Microsoft Teams to Claude?
+Can I use the Microsoft Teams API without managing API keys?
+What can an AI agent do with Microsoft Teams?
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+
+Point your AI agent to this page’s markdown file to build Microsoft Teams automations. It covers how Microsoft Teams connects, every trigger and action with its inputs, and how to run them with Zapier MCP, the SDK, or the CLI. To start from a ready-made Zap instead, have it search zapier.sh.
+
+Apps
+Microsoft Teams
+About Microsoft Teams
+
+Microsoft Teams is the hub for teamwork in Office 365 that integrates all the people, content, and tools your team needs to be more engaged and effective.
+
+Connect Microsoft Teams to 10,000+ apps
+Learn more
+Help
+
+Related categories: Microsoft, Team Chat
+
+Similar apps
+
+Slack
+
+Team Chat
+
+Chatwork
+
+Team Chat
+
+Rocket.Chat
+
+Team Chat
+
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

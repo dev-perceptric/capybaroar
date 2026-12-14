@@ -1944,5 +1944,47 @@
     "start": "$79/month (annual)",
     "free": false,
     "note": "Captured with Yearly (Save up to 20%) selected and 1,000 monthly active contacts; the struck-out yearly totals ($1,188, $2,388, $4,188) suggest $99, $199 and $349 a month billed monthly, but monthly prices were not captured directly. Prices rise with monthly active contacts. WhatsApp fees are not included. Free 7-day trial, no credit card needed; no free plan. The page also showed an \"Exclusive\" special-pricing note for American businesses (talk to sales); no offer price is used here."
+  },
+  "sparktoro": {
+    "lines": [
+      "Spark: $112/month billed yearly ($1,344 a year): 10 reports a month, 1 user, MCP access",
+      "Torch: $225/month billed yearly ($2,700 a year): 25 reports a month, 10 users, Persona Builder",
+      "Beacon: $450/month billed yearly ($5,400 a year): 250 reports a month, 100 users, SSO",
+      "Free audience preview with an account, no credit card needed"
+    ],
+    "start": "$112/month (annual)",
+    "free": false,
+    "note": "Only the annual billing view was captured; monthly prices not shown. Free audience previews with an account, no card needed; no free plan. The SparkToro API is a separate pay-as-you-go product."
+  },
+  "audiense": {
+    "lines": [
+      "No prices shown; request a free trial or a walkthrough",
+      "Audiense Action (AI campaign companion): free account"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The site has no pricing page; the captured \"pricing\" file is the Try Audiense request form, which routes you to a trial, demo or specialist. Free trials are offered for products that have one. Audiense Action is a separate free campaign companion. Discover features come from audiense-discover.txt."
+  },
+  "birdeye": {
+    "lines": [
+      "Starter: priced per location per month (reviews, AI search, listings, messaging, chatbot)",
+      "Growth: priced per location per month",
+      "Dominate: priced per location per month (adds Social)",
+      "Prices show after you enter a business email"
+    ],
+    "start": "Price not shown",
+    "free": false,
+    "note": "The pricing page is a Pricing Configurator: the three plans show \"$ /location/month\" and the amounts appear only after you enter a business email. Social is listed only under Dominate. Add-ons: marketing automation, referrals, surveys, insights, competitors, ticketing, mass texting, payments. No free plan or trial shown. Social features come from birdeye-social.txt."
+  },
+  "klaviyo": {
+    "lines": [
+      "Free: $0 (up to 250 active profiles and 500 emails a month, social marketing for 250 active profiles)",
+      "Email: $20/month for 500 active profiles (up to 5,000 email sends a month)",
+      "Marketing: $25/month for 500 active profiles (adds social marketing for 500 active profiles, reviews and Customer Hub)",
+      "Custom: talk to sales (over 150,000 active profiles)"
+    ],
+    "start": "$20/month",
+    "free": true,
+    "note": "Prices shown per month for 500 active profiles and rise with the active profile count; no yearly price shown. A limited-time $1 first month on the Marketing plan and the special introductory pricing on the social marketing page are left out. The social marketing page is saved as klaviyo-social.txt."
   }
 }

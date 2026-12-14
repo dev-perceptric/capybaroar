@@ -1,0 +1,101 @@
+https://advocacysupport.sproutsocial.com/hc/en-us/articles/38404233211149
+captured 2026-12-14
+
+Skip to main content
+Need help?
+Schedule a demo
+Try for free
+Platform
+Search
+Admins, Managers and Contributors
+Readers
+Zapier Integration
+How do I broadcast to Microsoft Teams with Employee Advocacy?
+
+Broadcast your content with your company on Microsoft Teams. Search for and select Advocacy Stories without leaving Teams.
+
+If you don't have an Advocacy account, create one here or contact your administrator to be added to your program.
+
+Setting up the integration in Microsoft Teams
+
+To use the integration, add the app to your account:
+
+Note: Depending on your organization’s policies, a Teams Admin might need to allow the app for use in the Teams Admin Center. If this is the case, you'll see a Request button instead of an Add button.
+
+Click Apps.
+Search for Employee Advocacy.
+
+Select Employee Advocacy and click Add. Employee Advocacy is now available for you to use.
+
+Sharing content in Teams
+
+You need to log in with your Advocacy credentials the first time you share content using Advocacy. To log in:
+
+Click the + icon.
+Select Employee Advocacy.
+Click Sign into Employee Advocacy. Enter your credentials.
+
+Once you’re logged in, you can see and search for Advocacy content.
+
+After you share a Story, all users in the channel or chat can see Story details and action buttons to read more or share the Story in Advocacy.
+
+The Teams integration is available for the desktop and mobile app.
+
+Was this article helpful?
+
+Yes No
+
+4 out of 4 found this helpful
+Table of Contents
+Sprout Social
+Contact us
+131 S. Dearborn St Ste. 700
+Chicago, IL 60603
+1-866-878-3231
+Resources
+Sprout Blog
+Community
+Sprout Academy
+Resource Center
+Support
+Help center
+FAQs
+System status
+Change your language:
+Select Language
+  Powered by Translate
+
+Download the Sprout Social app for IOS Devices in the Apple App store.
+Download the Sprout Social app for Android in the Google Play Store.
+
+© Copyright 2025 Sprout Social, Inc. All Rights Reserved.
+
+Privacy
+Terms of Service
+Website Terms
+Disclosure Policy
+Cookies
+Do Not Sell or Share My Personal Information
+Contact us
+
+We’re ready to help with any of your questions!
+
+Call
+
+Talk to use over the phone for additional help.
+
+1-866-878-3231
+Submit a Request
+
+Detail your request and someone will follow up.
+
+Reach out on Social
+
+Sprout Social's linkedin
+Sprout Social's instagram
+Sprout Social's youtube
+Sprout Social's tiktok
+Sprout Social's pinterest
+Sprout Social's x
+Sprout Social's facebook
+ Powered by Zendesk

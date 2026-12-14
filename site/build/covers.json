@@ -168,5 +168,15 @@
   {"slug": "instagram-dm-management-tools", "type": "inbox", "networks": ["instagram", "instagram", "instagram", "instagram"]},
   {"slug": "instagram-chrome-extensions-and-integrations", "type": "channel", "network": "instagram", "photo": "loaf", "face": "rae"},
   {"slug": "x-twitter-growth-tools", "type": "list", "network": "x", "bg": "yolk", "tools": ["tweethunter.io", "typefully.com", "sproutsocial.com", "circleboom.com"]},
-  {"slug": "chatgpt-social-media-integrations", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "n8n.io", "notion.com"]}
+  {"slug": "chatgpt-social-media-integrations", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "n8n.io", "notion.com"]},
+  {"slug": "social-media-tools-for-product-hunt-launches", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "slack.com", "notion.com"]},
+  {"slug": "social-media-tools-for-sustainability-brands", "type": "list", "bg": "yolk", "tools": ["canva.com", "later.com", "sproutsocial.com", "linktr.ee"]},
+  {"slug": "social-media-tools-for-bloggers", "type": "list", "bg": "yolk", "tools": ["buffer.com", "canva.com", "tailwindapp.com", "linktr.ee"]},
+  {"slug": "social-media-tool-for-independent-artists", "type": "list", "bg": "yolk", "tools": ["canva.com", "capcut.com", "behance.net", "linktr.ee"]},
+  {"slug": "client-approval-tool-for-digital-marketing-agencies", "type": "list", "bg": "yolk", "tools": ["planable.io", "hootsuite.com", "sproutsocial.com", "loomly.com"]},
+  {"slug": "social-media-schedulers-for-microsoft-teams-users", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "loomly.com", "zapier.com"]},
+  {"slug": "social-media-audience-research-tools", "type": "list", "bg": "yolk", "tools": ["sparktoro.com", "brandwatch.com", "sproutsocial.com", "brand24.com"]},
+  {"slug": "social-media-tools-for-multi-location-businesses", "type": "list", "bg": "yolk", "tools": ["hootsuite.com", "sproutsocial.com", "birdeye.com", "agorapulse.com"]},
+  {"slug": "social-media-tools-for-klaviyo-users", "type": "list", "bg": "yolk", "tools": ["klaviyo.com", "shopify.com", "zapier.com", "linktr.ee"]},
+  {"slug": "social-media-integrations-for-your-business", "type": "list", "bg": "yolk", "tools": ["zapier.com", "canva.com", "slack.com", "notion.com"]}
 ]

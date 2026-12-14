@@ -188,5 +188,9 @@
   {"id": "tweethunter", "name": "Tweet Hunter", "domain": "tweethunter.io", "home": "https://tweethunter.io", "pricing": "https://tweethunter.io/pricing"},
   {"id": "circleboom", "name": "Circleboom", "domain": "circleboom.com", "home": "https://circleboom.com", "pricing": "https://circleboom.com/twitter-management-tool/pricing"},
   {"id": "postwise", "name": "Postwise", "domain": "postwise.ai", "home": "https://postwise.ai", "pricing": "https://postwise.ai/pricing"},
-  {"id": "respondio", "name": "respond.io", "domain": "respond.io", "home": "https://respond.io", "pricing": "https://respond.io/pricing"}
+  {"id": "respondio", "name": "respond.io", "domain": "respond.io", "home": "https://respond.io", "pricing": "https://respond.io/pricing"},
+  {"id": "sparktoro", "name": "SparkToro", "domain": "sparktoro.com", "home": "https://sparktoro.com", "pricing": "https://sparktoro.com/pricing"},
+  {"id": "audiense", "name": "Audiense", "domain": "audiense.com", "home": "https://www.audiense.com", "pricing": "https://www.audiense.com/try-audiense/"},
+  {"id": "birdeye", "name": "Birdeye", "domain": "birdeye.com", "home": "https://birdeye.com", "pricing": "https://birdeye.com/pricing/"},
+  {"id": "klaviyo", "name": "Klaviyo", "domain": "klaviyo.com", "home": "https://www.klaviyo.com", "pricing": "https://www.klaviyo.com/pricing"}
 ]

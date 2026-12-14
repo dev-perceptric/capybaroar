@@ -1,0 +1,602 @@
+https://help.socialsnowball.io/en/articles/5325087-integrating-klaviyo-with-social-snowball
+captured 2026-12-14
+
+Skip to main content
+Search for articles...
+All Collections
+Tutorials
+The Klaviyo Integration
+Integrating Klaviyo with Social Snowball
+Integrating Klaviyo with Social Snowball
+Written by Ani Gupta
+March 9, 2026
+
+ 
+
+Klaviyo is a cloud-based email marketing platform for online businesses that features email marketing combined with campaigns through social media. It allows for the efficient targeting, personalization, monitoring, and optimization of marketing campaigns.
+
+ 
+
+This article will go over how to integrate your Klaviyo account with Social Snowball so that you can include properties from Social Snowball (such as custom discount codes) in your emails.
+
+ 
+
+Step 1 : Integrating Klaviyo with Social Snowball
+Step 2 : Request Prebuilt Flow Templates
+Step 3 : Klaviyo - Social Snowball Trigger Events & Custom Properties
+Step 4 : Testing/Troubleshooting Your Integration
+Step 5 : Automate Email and SMS Consent for Affiliates
+
+ 
+
+
+Integrating Klaviyo with Social Snowball
+
+First, navigate to the Integrations tab of your Social Snowball dashboard and click Connect inside the Klaviyo integration tile.
+
+ 
+
+ 
+
+Click Allow on the authorization popup that appears.
+
+ 
+
+ 
+
+Once you approve the authorization, your integration is configured. You can click Request Templates to have us add pre-built flow templates to your Klaviyo account. You can also toggle on Send SMS data for Klaviyo SMS if you plan to use Klaviyo SMS for your affiliate communication.
+
+ 
+
+ 
+
+Once you've done this, click Save. You can check the status in your Integrations tab to see if your Klaviyo integration is connected.
+
+ 
+
+ 
+
+NOTE: 
+
+By activating the Klaviyo integration, you gain access to three pre-designed flows that you can start working on immediately in Klaviyo. Simply edit the templates or flows as needed and set them live. Here are more details on the different triggers you can use to set up flows.
+
+Social Snowball's post-purchase email sequence will be disabled automatically once the Klaviyo integration is connected. You may manually turn those emails back on.
+
+To test whether the integration went through successfully, go back to your Klaviyo dashboard and click on the Profiles tab on the left. If it did, you will see a new profile called "snowballbot@socialsnowball.io".
+
+ 
+
+ 
+
+Now that your integration is live, let's go over an example email you can set up using properties from Social Snowball.
+
+ 
+
+Klaviyo - Social Snowball Trigger Events & Custom Properties
+
+First, go to the Flows section of your Klaviyo dashboard and identify the flow(s) to which you will be adding referral properties (like the 'Customer Thank you flow', for example).
+
+ 
+
+Social Snowball creates eight trigger events that you can now use in your Klaviyo flows:
+
+ 
+
+Trigger events
+
+Trigger
+
+	
+
+Definition
+
+
+
+
+Social Snowball - Signed up as an affiliate via manual creation
+
+	
+
+Triggers when an affiliate is added to a program via manual creation
+
+
+
+
+Social Snowball - Signed up as an affiliate via manual upload
+
+	
+
+Triggers when an affiliate is added to a program via CSV upload
+
+
+
+
+Social Snowball - Signed up as an affiliate via sign up form
+
+	
+
+Triggers when an affiliate signs up for a program via a sign-up form with auto-approval
+
+
+
+
+Enrolled in Social Snowball through purchase
+
+	
+
+Triggers when an affiliate is added to a program from completing a purchase on your store
+
+
+
+
+Social Snowball - Affiliate changed program
+
+	
+
+Triggers when an affiliate changes programs or the program settings are updated 
+
+
+
+
+Social Snowball - New referral sale
+
+	
+
+Triggers when an affiliate drives a successful referral and any fraud filters are cleared
+
+
+
+
+Social Snowball - Payout sent
+
+	
+
+Triggers when a payout is sent to an affiliate
+
+
+
+
+Social Snowball - Discount code changed
+
+	
+
+Triggers when an affiliate's discount code is manually changed
+
+
+
+
+Social Snowball - Pending affiliate application
+
+	
+
+Triggers when a new application is submitted for a sign-up form with manual approval; pending approval
+
+
+
+
+Social Snowball - Approved affiliate application
+
+	
+
+Triggers when the applicant is approved as an affiliate and joins the respective program
+
+
+
+
+Social Snowball - Rejected affiliate application
+
+	
+
+Triggers when the applicant is rejected
+
+ 
+
+
+
+
+Social Snowball - New Instagram Post added by affiliate
+
+	
+
+Triggers when you have Instagram integration active and an affiliate that has connected their Instagram in their affiliate dashboard tags you in one of their Instagram posts.
+
+
+
+
+Social Snowball - New Instagram Reel added by affiliate
+
+	
+
+Triggers when you have Instagram integration active and an affiliate that has connected their Instagram in their affiliate dashboard tags you in one of their Instagram Reel.
+
+
+
+
+Social Snowball - New Instagram Story added by affiliate
+
+	
+
+Triggers when you have Instagram integration active and an affiliate that has connected their Instagram in their affiliate dashboard tags you in one of their Instagram Stories.
+
+
+
+
+Social Snowball - Welcome Gift Claimed
+
+	
+
+Triggers when an affiliate redeems their free gift
+
+ You can use these trigger events when setting up flows targeting your affiliates.
+
+ 
+
+Insert the Social Snowball properties by editing the content of your chosen email and selecting the Add personalization option at the bottom of the content editor.
+
+ 
+
+There are 10 custom properties from Social Snowball that you can add to your emails and SMS:
+
+ 
+
+Custom properties
+
+Property
+
+	
+
+Definition
+
+	
+
+Example value
+
+	
+
+Syntax
+
+
+
+
+Referral Reward - SocialSnowball
+
+	
+
+The commission value of the program the recipient affiliate is in
+
+	
+
+10%
+
+	
+
+{{ person|lookup:"Referral Reward - SocialSnowball"|default:'' }}
+
+
+
+
+Referral Currency - SocialSnowball
+
+	
+
+The currency of the affiliate program
+
+	
+
+$
+
+	
+
+{{ person|lookup:"Referral Currency - SocialSnowball"|default:'' }}
+
+
+
+
+Referral Code - SocialSnowball
+
+	
+
+The affiliate's discount code
+
+	
+
+Jon33121
+
+	
+
+{{ person|lookup:"Referral Code - SocialSnowball"|default:'' }}
+
+
+
+
+Referral Friend Offer - SocialSnowball
+
+	
+
+The value of the affiliate's discount code
+
+	
+
+15%
+
+	
+
+{{ person|lookup:"Referral Friend Offer - SocialSnowball"|default:'' }}
+
+
+
+
+Gift Card Code - Social Snowball
+
+	
+
+The Shopify gift card code generated for a store credit payout
+
+	
+
+xqfwhckqyq7k6w9h
+
+	
+
+{{ person|lookup:"Gift card code - Social Snowball"|default:'' }}
+
+
+
+
+Social Snowball: Affiliate Order Value
+
+	
+
+The value of the order referred by the recipient affiliate
+
+	
+
+$34.99
+
+	
+
+{{ person|lookup:"Social Snowball: Affiliate Order Value"|default:'' }}
+
+
+
+
+Social Snowball: Payout amount
+
+	
+
+The value of the payout sent to the affiliate
+
+	
+
+$10
+
+	
+
+{{ person|lookup:"Social Snowball: Payout amount"|default:'' }}
+
+
+
+
+Program - Social Snowball
+
+	
+
+The program name that the recipient affiliate is currently in
+
+	
+
+VIP Affiliates Program 
+
+	
+
+{{ person|lookup:"Program - Social Snowball"|default:'' }}
+
+
+
+
+Previous Program - Social Snowball
+
+	
+
+The immediate preceding program name that the recipient affiliate was a part of
+
+	
+
+Default Program
+
+	
+
+{{ person|lookup:"Previous Program - Social Snowball"|default:'' }}
+
+
+
+
+Referral Code Type - Social Snowball
+
+	
+
+The affiliate's tracking method (tracking link or discount code)
+
+	
+
+Tracking link
+
+	
+
+{{ person|lookup:"Referral Code Type - SocialSnowball"|default:'' }}
+
+
+
+
+Referral Link - SocialSnowball
+
+	
+
+The recipient affiliate's tracking link (Either a UTM link or discount link)
+
+	
+
+Yoursite.com/collections/socks?snowball=Jon33121
+
+	
+
+{{ person|lookup:"Referral Link - SocialSnowball"|default:'' }}
+
+
+
+
+Social Snowball - Affiliate's most recent welcome gift status
+
+	
+
+Redemption status of the most recent free gift that was sent to the affiliate
+
+	
+
+"Claimed" or "Unclaimed"
+
+	
+
+{{ person|lookup:"Social Snowball - Affiliate's most recent welcome gift status"|default:'' }}
+
+
+
+
+Social Snowball - Affiliate Status
+
+	
+
+The affiliate's profile status. Mainly used for creating segments of 'active' affiliates.
+
+	
+
+- Banned if affiliate is banned
+
+- Deleted if affiliate is deleted
+
+- Active otherwise
+
+	
+
+{{ person|lookup:"Social Snowball - Affiliate Status"|default:'' }}
+
+
+
+
+Discount Payout Code 
+
+	
+
+The most recent discount code issued as a commission payout method.
+
+	
+
+Jon39853
+
+	
+
+{{ event|lookup:'Discount Payout Code - Social Snowball'|default:'' }}
+
+If you wish to add Discount Code as a property in your Klaviyo email, you need to use the following syntax : 
+
+{{ person|lookup:"Referral Code - SocialSnowball"|default:"" }}
+
+If you wish to add the Referral Link as a property in your Klaviyo email, you need to use the following syntax:
+
+{{ person|lookup:"Referral Link - SocialSnowball"|default:"" }}
+
+ 
+
+Here is an example of how you can add these to your post-purchase emails:
+
+ 
+
+ 
+
+This is what that email would look like when sent to an actual customer:
+
+ 
+
+ 
+
+With this integration live, you can fully customize your email flows with Social Snowball properties. The possibilities are endless!
+
+ 
+
+Testing/Troubleshooting:
+
+It’s essential to test that everything is working correctly. After integrating and adding your chosen Social Snowball properties into your email flows, we recommend that you also make a test purchase to check that they are being shown as you intended. 
+
+ 
+
+Please note that the Social Snowball properties and events will only be created/triggered for new customers AFTER integrating the post-purchase event feature.
+
+Tip: 
+​
+To ensure deliverability, it is recommended that you turn off Smart Sending when creating flows and campaigns for your affiliates. Keeping Smart Sending on may result in some affiliates not receiving the emails as intended.
+
+ 
+
+Important note:
+​ 
+
+There can be a short delay between a purchase on your store and when Social Snowball can create and send that information (from the event) to Klaviyo. This can be mitigated by setting a delay between when a purchase is made and when the first email in your flow is sent.
+
+ 
+
+ 
+
+Automate Email and SMS Consent for Affiliates
+
+You can now capture Email and SMS marketing consent from affiliates and automatically mark them as subscribed in Klaviyo. This works for:
+
+Customers added as affiliates post-purchase
+
+Affiliates who join via your sign-up forms
+
+(1) Update your sign-up form
+
+Go to Customize > Sign-up forms.
+
+Open the sign-up form editor, then click on the Text tab.
+
+Scroll down to the Email and SMS marketing consent section.
+
+Enter your consent checkbox text and toggle Require acceptance of marketing consent on or off, depending on your preference.
+
+ 
+
+(2) Enable Shopify marketing consent
+
+In your Shopify Admin, go to Settings > Checkout > Marketing options.
+
+Enable SMS and Email consent.
+
+ 
+
+Once this is set up, every affiliate who joins through your sign-up form or is added post-purchase will automatically be marked as subscribed in Klaviyo.
+
+ 
+
+ 
+
+Note: 
+
+To successfully capture SMS consent (if you’re collecting phone numbers in your sign-up forms), make sure all eligible countries are enabled in your Klaviyo account. You can do this by going to Settings > SMS > Sender Information in your Klaviyo.
+
+ 
+
+Check here (https://www.klaviyo.com/settings/account/api-keys) and ensure that the Default op-tin settings is marked as "Single opt-in" instead of "Double opt-in".
+
+ 
+
+Have more questions? Shoot us a message; our tech team will gladly help you!
+
+Did this answer your question?
+Disappointed Reaction
+😞
+Neutral Reaction
+😐
+Smiley Reaction
+😃
+Start free trialBook a demo

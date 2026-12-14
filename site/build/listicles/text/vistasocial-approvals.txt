@@ -1,0 +1,143 @@
+https://support.vistasocial.com/hc/en-us/articles/46361005152283
+captured 2026-12-14
+
+Skip to main content
+Submit a request Sign in
+Vista Social  AI & Automations  Collaboration & Approvals
+Articles in this section
+Approval workflows in Vista Social
+Creating approval workflows (single-step and multi-step)
+How to duplicate approval workflows
+How to invite post contributors (users whose posts always require approval)
+How to find and review posts pending for approval (internal reviewers)
+Submitting posts for approval
+Share anything with a link and get feedback
+Shared Calendar
+Using shared calendars for external/client approvals (no login)
+How to use post comments for team collaboration
+Creating approval workflows (single-step and multi-step)
+ Vie
+Follow
+Not yet followed by anyone
+
+Vista Social's approval workflow feature allows you to define who needs to review and approve a post before it can be published. They can include one or multiple steps, depending on your review process.
+
+ 
+
+Single-step post approval
+Plan	✓ Professional    ✓ Advanced    ✓ Scale    ✓ Enterprise
+
+This approval type allows you to assign a post for internal review to one specific team member with admin or publishing manager permissions.
+
+Start by creating your post. Go to Create → New post.
+
+After creating your post, select a scheduling type and click Next.
+
+Click the Assign button.
+
+
+Then, select Assign to user and choose the user you want to assign the post to.
+
+Optional: add a Note to reviewer with anything the approver should know. Click Assign, then Send for approval.
+
+Your post can be viewed in the content calendar, awaiting your admin/manager's approval.
+
+And that's it! 
+
+ 
+
+Multi-step post approval
+Plan	× Professional    ✓ Advanced    ✓ Scale    ✓ Enterprise
+
+Approvals that involve multiple steps require additional setup in the settings before they can be selected from the publisher assignment screen.
+
+Show interactive guide
+
+Head to Settings → Publishing Settings → Approval Workflows.
+
+Click Add approval workflow.
+
+Create your workflow by adding and naming your steps, and choosing which team member (or client) should approve at each step. 
+
+ 
+
+Multi-step approval types
+
+
+Internal approval
+
+Select approvers: Assign specific team members or user groups to review the post. 
+
+Anyone can approve: Allow any team member within the profile group to review the post 
+
+
+
+External approval 
+
+Shared calendar: Allow non-logged-in clients/users to review posts easily through a shared calendar link (external approval). Learn more here
+
+You can combine internal and external approvals in a multi-step workflow. For example, the first 1-2 steps can be completed internally by your team, with final approval handled by your client through a shared calendar link.
+To use the multi-step approval workflow, click the Assign button after creating your post. 
+Then, select Assign to workflow and choose the workflow you created. Optional: add a Note to reviewer.
+Click Assign, then Schedule
+
+
+
+ 	
+
+Important
+
+Only admins or publishing managers can approve posts internally. Learn more about user permissions here.
+
+
+
+Frequently Asked Questions
+
+Q: Can I change the assigned approval workflow for a post that’s already in review?
+
+A: No. You cannot change the workflow for a post that is already in review. Approval workflows can only be assigned to new posts or to posts that have exited the approval stage.
+
+Q: What happens if a team member who is part of an approval workflow is removed?
+
+A: If a team member who is assigned to an approval workflow is removed, the workflow will become invalid. To use the workflow again, you’ll need to assign a new reviewer to replace the removed team member.
+
+ 
+
+Need further help?
+
+If you have any questions or need additional help, feel free to contact our awesome support team. We are here to assist you! 💙
+
+ 
+
+Related Reading:
+
+Approval workflows in Vista Social
+
+Using shared calendars for external/client approvals (no login)
+
+Sign up now and try Vista Social for 14 days, free!
+
+ 
+
+
+ 
+
+ 
+ 
+Was this article helpful?
+Yes No
+0 out of 0 found this helpful
+Have more questions? Submit a request
+Related articles
+Using shared calendars for external/client approvals (no login)
+Approval workflows in Vista Social
+Shared Calendar
+How to run reports by tag for campaigns
+Competitor Analysis Report
+
+Table of contents
+
+Single-step post approval
+Multi-step post approval
+Vista Social
+English (United States) 

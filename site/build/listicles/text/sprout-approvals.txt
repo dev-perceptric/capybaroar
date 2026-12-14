@@ -1,0 +1,732 @@
+https://support.sproutsocial.com/hc/en-us/articles/205974715
+captured 2026-12-14
+
+Skip to main content
+Sprout Social Help Center
+Toggle mobile search
+Toggle mobile menu
+Search 
+Quick start 
+Getting started
+Configuring your account
+Understanding billing
+Release Notes
+Platforms & Solutions 
+Publishing
+Analytics & Reporting
+Engagement
+AI and Automation
+Social Listening
+Employee Advocacy
+Customer Care
+Integrations
+Tagging
+Salesforce Service Cloud
+Influencer Marketing
+Network 
+Instagram
+Facebook
+X (formerly Twitter)
+TikTok
+Threads
+LinkedIn
+WhatsApp
+Youtube
+Pinterest
+Bluesky
+Contact Us
+Need help?
+Platform
+Solutions
+Pricing
+Resources
+Search
+Need help?
+Schedule a demo
+Try for free
+Close menu
+Platform
+Quick Start
+Release Notes
+Platform & Solutions
+Networks
+Search 
+Browse Categories 
+ Getting Started
+ Configuring Your Account
+ Understand Billing
+ Publishing
+ Analytics & Reporting
+ Engagement
+ AI and Automation
+ Social Listening
+ Sprout Integrations
+ Tagging
+ Customer Care
+ Salesforce Service Cloud
+ Instagram
+ Facebook
+ X
+ Tiktok
+ Threads
+ WhatsApp
+ LinkedIn
+ YouTube
+ Pinterest
+ Bluesky
+ Getting Started
+ Configuring Your Account
+ Understand Billing
+ Publishing
+ Analytics & Reporting
+ Engagement
+ AI and Automation
+ Social Listening
+ Sprout Integrations
+ Tagging
+ Customer Care
+ Salesforce Service Cloud
+ Instagram
+ Facebook
+ X
+ Tiktok
+ Threads
+ WhatsApp
+ LinkedIn
+ YouTube
+ Pinterest
+ Bluesky
+Message Approval Workflows
+Table of Contents
+
+Sprout's Message Approval Workflows help teams collaborate effectively by creating multiple step and multiple user workflows that enable submitting, reviewing and approving or rejecting outgoing messages.
+
+Whether you want to mitigate errant social posts, avoid grammatical errors or bolster an agency-to-client relationship, approving messages provides a great collaborative opportunity within the platform. 
+
+Note: Message Approval Workflows are available on Professional and Advanced plans. Only users with the Administration Permissions Company permission can create Message Approval Workflows.
+
+Note: This article covers Message Approval Workflows for Sprout users publishing outgoing posts. Check out this article for External Approver Workflows and this article for Reply Approvals.
+
+Permissions
+
+Define who has specific publishing abilities to specific profiles, as well as assign members of your team to approve messages for publication. You can manage these permissions as you invite each team member, or by selecting a team member in Users & Social Profiles.
+
+Remember, you must have the Administration Permissions Company permission to create workflows.
+
+To set up Approvers for Approval Workflows:
+
+Navigate to Roles.
+Give at least Read Only access to the Group.
+Select Approve Others. 
+
+If the Approve Others box isn't selected, users need Full Publishing permissions to approve posts. 
+
+All users with access to a profile can be an Approver on steps in the workflow that aren't the final step.
+
+Note on the "Approve Others" permission: The Approve Others toggle applies to publishing approval workflows only. It controls whether a user can approve outgoing posts submitted by other team members. This permission has no effect on inbox reply approvals. To become an approver for reply approvals, a user must have Can Reply permissions or higher on the relevant profile - the Approve Others toggle is not required and does not apply.
+
+Settings
+
+You have flexibility when it comes to building your workflows. You can build simple workflows with a single step and user, or complex workflows containing multiple steps with several users approving each step. 
+
+To create a workflow:
+
+Navigate to Account & Settings> Settings > Global Features > Approval Workflows  
+Click Create New Workflow.
+Enter a name for your workflow. For example, Marketing Workflow.
+Add a step by entering a Name, and then adding Approvers from the dropdown.
+Choose Any or All for approval sign off during the workflow step.
+(Optional) Create an additional step by clicking Add Another Step, and repeat steps 3-5. If you need to delete a step, click .
+Click the Save button once you've added all the steps in your workflow.
+
+Note: If you want users with Full Publishing permission to bypass steps in an Approval Workflow, enable the toggle under Workflow settings prior to saving.
+
+You can duplicate completed workflows by clicking  and deleted by clicking . You can edit a workflow by clicking .
+
+Submitting for Approval
+
+Collaborate more effectively with your team on tone and content. Submit messages for approval if you need more eyes on your copy. Work effectively with clients and get the sign-off on important messages.
+
+To submit a message for approval:
+
+Create your post in Compose including your targeting options, adding media and updated metadata.
+Navigate to the Publishing Workflows section in Compose.
+Select the Approval Workflow you want to use from the dropdown.
+Click Submit.
+
+Note: You can save the message as a draft without submitting it for approval. To do this, enable the This is a Draft toggle without selecting approvers.
+
+Team members in the Approval Workflow selected receive email and in-app notification when you submit your message.
+
+Note: Users with the Publish permission for a profile aren't required to submit the message for approval, but they can if they'd like to have it reviewed by someone. Users with the Needs Approval or Can Reply permission are required to submit the message for approval.
+
+Approving or Editing a Message
+
+You can find messages awaiting approval in the Publishing section. These messages appear in the appear in the Calendar, Drafts and Needs Approval tabs.
+
+Needs Approval
+
+The Needs Approval section contains all of the messages waiting on review. Toggle visibility of messages across groups, specific Approval Filters, Authors, Workflows Asset Authors or Post Types with the Filter Menu.
+
+Hover over a message to see available options for that message. As an approver, you can delete, duplicate, review Approval Activity, preview or edit any message.
+
+As an author, you can see any message you submitted and edit or delete it.
+
+Editing a Submitted Message
+
+Click  to open a Compose window.
+
+As the original author, you can edit message content and select a different Approval Workflow, update schedule dates and times and the queue priority. You can't change the profiles selected in the Profile Picker and delivery method.
+
+Keep in mind that a message submitted as a draft has to change to a queued or scheduled message before it can receive approval.
+
+Note: If a submitted message isn't approved before its originally scheduled time, the post will not be published but it remains in the Needs Approval tab. The author receives an expired approval notification. To publish it, open the post, set a new scheduled time, and resubmit for approval. Posts that remain in the Needs Approval workflow for 90 days without being approved or rejected are automatically rejected and moved to the Rejected tab.
+
+Approval Activity
+
+While a message is awaiting approval, the original author and anyone with the permission to approve the message can click  on a message to view Approval Activity.
+
+Approval Activity provides an additional layer of collaboration and visibility into the Approval Workflow by displaying when changes are made to a message, as well as any internal comments added by other team members. On the right, you can see which step of the Approval Workflow the message is currently on. 
+
+You can approve, reject, duplicate or edit messages from this view. As changes are made, Approval Activity shows who made the changes. Adding internal comments from this view, notifies the post author. You can also tag other team members in these comments, and they receive an email notification.
+
+If you choose to reject a message, you can add an optional note as to why, which is added to Approval Activity and emailed to the original author. All rejected messages move to the Rejected section in the left navigation bar. These messages can get edited and re-submitted for approval. 
+
+Filter Approval Activity using the left panel. Choose to see all Approval Activity, only Message Updates, or only Internal Comments.
+
+Note: This screen is only accessible up until the point when a message is finally approved. Once a message is approved and scheduled or queued, the Approval Activity view isn't visible.
+
+Approval notifications
+
+To keep things running smoothly and ensure messages are approved in time, Sprout automatically notifies message approvers and message authors of approvals requiring attention. These in-app notifications include:
+
+A daily notification that is sent each morning to message approvers if there are posts to approve. This notification includes a count of all the posts needing review in the next 24 hours. If all posts are approved, no notification is sent.
+A just-in-time notification that is sent each hour to message approvers if they have posts to approve.
+
+Additionally, message authors also receive a new notification alerting them to expired approvals. This notification gets sent to a message author when a post wasn't fully approved in time for publishing. 
+
+FAQs
+Q: Why do I see an error that I'm not able to save an edit for a Needs Approval post when working from my main Sprout Group?
+
+A: Sprout requires a post, its social profiles, and its approval workflow to all belong to the same Group whenever you create or edit a post in Compose.
+
+If you are viewing Needs Approval posts from other Sprout Groups (ie by toggling on the Posts from all groups filter under Post Types), Sprout will block editing certain posts from other Groups to ensure the post doesn't accidentally move into the wrong Group or show up on the wrong approval queue. 
+
+What you can do:
+
+To approve without changes: Click Approve directly on the post card in your list. You do not need to switch Groups.
+To edit a post needing approval: Switch to the group where the post was originally created, then open Compose to make your edits, save, or approve it.
+Q: Why can't I see the "Approval Workflows" option in my settings? Who can use Approval Workflows?
+
+A: Approval Workflows are available on Sprout’s Professional and Advanced plans. To create or manage Approval Workflows, a user must have the Company-level "Administration Permissions" enabled. If they don't have Administration Permissions, they can't see the Approval Workflows option in their settings. 
+
+Q: Why can't I skip the approval workflow step?
+
+A: Even if you have Full Publishing permissions, you can't skip an approval step unless the workflow allows it. To enable this option, go to your Approval Workflow settings and make sure "Allow users with Full Publishing permissions to skip steps on this workflow" is turned on.
+
+Q: Can I add someone who doesn't have a Sprout Social account as an approver?
+
+A: Yes. On Sprout’s Advanced Plan, you can add up to 3 external approvers (people without a Sprout account) at no additional cost. To learn how to set up external approvers, check out this step-by-step guide: How do I enable the External Approvers Workflow?
+
+Q: How does a team member submit a post for approval?
+
+A: To submit a post for approval:
+
+Create your message in Compose—add your text, media, targeting options, and any metadata.
+Scroll to the Publishing Workflows section.
+Select the appropriate Approval Workflow from the dropdown menu.
+Click Submit.
+
+Once submitted, all approvers in the selected workflow will receive an email and in-app notification to review the message.
+
+Q: What happens after a post is submitted for approval?
+
+A: After a post is submitted for approval in Sprout Social, it moves to "Needs Approval" status. Once approved, the post appears on the calendar as a scheduled message.
+
+Q: What happens when a post is rejected in the approval workflow?
+
+A: When a post is rejected in Sprout’s approval workflow:
+
+The approver can add an optional note explaining the reason for rejection.
+This note is recorded in the Approval Activity and sent via email to the original author.
+The post automatically moves to the Rejected section in the left navigation menu.
+Rejected messages can be edited and re-submitted for approval at any time.
+
+ Rejected posts are not lost. They remain accessible for revision and resubmission.
+
+Q: Can I edit a post that is pending approval?
+
+A: As the original author, you can:
+
+Edit the message content
+Change the Approval Workflow
+Update the scheduled date and time
+Adjust the queue priority
+
+However, you can't change the selected profiles in the Profile Picker or the delivery method (e.g., scheduled vs. queued).
+
+Q: Can I approve posts from the Sprout mobile app?
+
+A: Yes! Mobile approvals make it easy to manage workflows on the go. If you're assigned as an approver, you can see the post in the Sprout mobile app. From there, you can:
+
+Approve or reject the post
+Edit the caption
+Leave internal comments for your team
+Q: How can I see the status of all posts in an Approval Workflow?
+
+A: To view all posts awaiting review, go to the Needs Approval section. Use the Filter menu to quickly track the status of all posts in the approval process across your team. You can narrow results by:
+
+Approval workflow
+Author
+Workflow asset author
+Post type
+Tags
+Q: Is there reporting available for Approval Workflows?
+
+A: We currently don't have any reports available for Approval Workflows. 
+
+Q: Why am I not receiving approval notifications?
+
+A: If you're not receiving approval notifications, try these troubleshooting steps:
+
+Check your notification settings. Go to Settings > Notification Settings > Publishing > Approvals and make sure notifications are enabled.
+Review your email filters. Ensure that emails from help@sproutsocial.com aren't being blocked or sent to your spam/junk folder.
+Contact Support. If the issue persists, reach out to our Support Team to check if your email address is blocked or suppressed on Sprout’s end.
+Q: A user is having trouble submitting a post for approval. What should I check?
+
+A: If a user can’t submit a post for approval, review the following:
+
+Post status: Ensure the post is either saved as a draft or scheduled; not both. Only posts in one of these states can enter the approval workflow.
+Errors or formatting issues: Check for any error messages, especially when posting to multiple networks or using media. Network-specific requirements may block submission. Review error details for guidance.
+Workflow Settings: Ensure that the workflow is still enabled by going to your Settings > Approval Workflows and checking the enabled button.
+Q: A user is having trouble approving a post. What should I check?
+
+A: If a user can’t approve a post, review the following:
+
+Approval permissions:  Ensure the user has the correct permissions to approve posts for the specific profile or group. Admins manage these settings per user and profile.
+Post status: The post must be in a “Needs Approval” state. Posts that are already approved or scheduled can’t be approved again.
+Scheduling timing: If the scheduled time has already passed, the post can still be approved, but it will need a new scheduled time before it can publish. Open the post, update the date and time, and resubmit.
+Approval step order: Check where the post is in the workflow. Users can only approve once all prior steps are completed. For example, if the user is assigned to step 2, step 1 must be completed first.
+Q: An external approver isn't receiving email notifications. What can I do?
+
+A: If an external approver isn't receiving emails, try the following steps:
+
+Check the email address. Confirm the address entered in the Approval Workflow settings is correct.
+Ask their IT team to allowlist Sprout’s email. Ensure emails from help@sproutsocial.com aren't being blocked or sent to spam.
+Contact Sprout Support. Reach out to our Support Team to check if the email address is blocked or suppressed on Sprout’s end.
+Q: A post wasn't approved on time. Where can I find it?
+
+A: If a submitted message isn't approved before its scheduled time, the post will not be published but it is not rejected. It remains in the Needs Approval tab. The message author receives an expired approval notification. 
+
+To move forward, open the post, set a new scheduled time, and resubmit for approval. Posts that remain in the Needs Approval workflow for 90 days without action are automatically rejected and moved to the Rejected tab.
+
+Q: Is it possible to have a "no approval needed" option for certain users?
+
+A: Yes. To allow a user to bypass the approval process:
+
+Grant them Full Publishing permissions for the relevant social profile(s).
+In your Approval Workflow settings, enable the option:
+“Allow users with Full Publishing permissions to skip steps on this workflow.”
+
+This lets approved users publish directly without going through the approval workflow.
+
+Q: Can I have an optional approver in a workflow step?
+
+A: Yes. You can add multiple users as approvers within a single workflow step.
+After adding additional users, choose one of the following approval settings:
+
+Any approver can approve – approval is complete once one approver takes action.
+All approvers must approve – the post won’t move forward until everyone in that step approves it.
+
+This gives you flexibility to tailor the workflow based on your team’s needs.
+
+Q: How can I see a history of the changes made to a post during the approval process?
+
+A: While a post is in the Needs Approval stage, the original author and any approvers can click the Approval Activity icon to view its full history.
+
+Approval Activity shows:
+
+All edits made to the message, including who made them
+Internal comments added by team members
+The current step in the Approval Workflow
+Options to approve, reject, edit, or duplicate the message
+
+You can also:
+
+Add internal comments and tag teammates—authors receive email notifications
+Reject a message with an optional note, which is recorded in Approval Activity and emailed to the author
+Filter activity by message updates, internal comments, or view all
+Q: What happens to a scheduled post if the Approval Workflow is edited before it's approved?
+
+A: If the Approval Workflow is updated before a post is approved, the post automatically follows the new workflow steps. This ensures the post reflects the most current approval process before being published.
+
+Q: Can I see which posts were approved by a specific person?
+
+A: Currently, Sprout doesn't offer a direct filter to view posts by approver. However, there are a few workarounds:
+
+Use tags: Ask approvers to apply a tag with their name when approving posts. You can then filter the calendar by that tag to see which posts they approved.
+Download the Customer Audit Trail: Export the Customer Audit Trail CSV, then filter by:
+Username
+Event type: PUB_APPROVED_POST
+Check individual post activity: Open the post and view the Approval Activity to see who approved it.
+Q: Is there a way to bulk-approve multiple posts at once?
+
+A: No, we currently don't have a way to bulk-approve multiple posts at once. 
+
+Q: What happens if a social network connection is lost for a profile with pending posts?
+
+A: If a social profile becomes disconnected while a post is pending approval, you can still approve the post, but it will fail to publish at the scheduled time due to the lost connection. To publish the post after reconnecting the profile:
+
+Go to the Failed Posts folder.
+Resend the post.
+Q: Can I schedule a post to be published immediately after it's approved?
+
+A: No, posts submitted for approval must be scheduled, queued, or saved as drafts. You cannot set a post to publish immediately upon approval. The post must be approved by 5 minutes before the posts scheduled time, or a new scheduled time will be required. 
+
+Q: How are link previews handled in the Approval Workflow?
+
+A: Link previews are generated during post creation in Sprout and display as expected in the Compose window and Approval Workflow.
+
+However, after publishing, the preview may appear differently depending on the social network’s metadata and how it renders link content. This means the preview seen during approval may not exactly match the final published version.
+
+For more details, see:  Why did my link preview change after publishing?
+
+Q: How are Instagram Stories and Reels handled in Approval Workflows?
+
+A: Reels can be submitted for approval like any other post type. Instagram Stories follow a similar approval process, with one key difference:
+
+Choose an Approval Workflow and assign a Mobile Publisher when composing the Story.
+After approval, the Mobile Publisher will receive reminders and instructions via the Sprout mobile app to manually publish the Story to Instagram at the scheduled time.
+Q: What happens if the original Approver is no longer part of the Sprout account?
+
+A: If the original approver has been removed from the Sprout account before approving a post, the post will remain in the Needs Approval status. To move it forward, a user with permission to edit Approval Workflows needs to update the workflow and assign a new approver.
+
+Q: What happens if the Workflow’s original creator is no longer part of the Sprout account?
+
+A: If the original creator of an Approval Workflow is removed from the Sprout account, the workflow remains active. Admin users can still access and edit the workflow as needed from the Approval Workflow settings.
+
+Q: Can I revoke an approval that has already been given?
+
+A: Currently, you can't revoke an approval once it's been given. As a workaround, you can locate the post in the Publishing Calendar and either edit or delete it as needed. This enables you to make changes or prevent it from publishing, even after approval.
+
+Q: Can a user be an approver for one social profile but need approval for another?
+
+A: Yes. Sprout enables flexible workflows where a user can approve posts for one profile while still requiring approval on another.This is managed through:
+
+User permissions
+Approval Workflow settings
+Group/profile assignments 
+
+Admins can assign users to specific profiles and define approval roles per profile, enabling tailored collaboration across teams.
+
+Q:How long can a post stay in Needs Approval before it's auto-rejected?
+
+A: Posts that remain in the Needs Approval workflow for 90 days without being approved or rejected are automatically rejected and moved to the Rejected tab. Rejected posts can be edited and resubmitted for approval at any time.
+
+Back to Top 
+
+Managing publishing across a growing team? Take Master Your Social Publishing Lifecycle at Scale in Sprout Academy to learn how to plan, execute, and optimize your publishing workflow.
+
+Was this article helpful?
+
+Yes No
+
+11 out of 22 found this helpful
+Table of Contents
+Sprout Social
+Contact us
+131 S. Dearborn St Ste. 700 Chicago, IL 60603 1-866-878-3231
+Resources
+Sprout Blog
+Community
+Sprout Academy
+Resource Center
+Support
+Help center
+FAQs
+System status
+Change your language:
+Select Language
+Abkhaz
+Acehnese
+Acholi
+Afar
+Afrikaans
+Albanian
+Alur
+Amharic
+Arabic
+Armenian
+Assamese
+Avar
+Awadhi
+Aymara
+Azerbaijani
+Balinese
+Baluchi
+Bambara
+Baoulé
+Bashkir
+Basque
+Batak Karo
+Batak Simalungun
+Batak Toba
+Belarusian
+Bemba
+Bengali
+Betawi
+Bhojpuri
+Bikol
+Bosnian
+Breton
+Bulgarian
+Buryat
+Cantonese
+Catalan
+Cebuano
+Chamorro
+Chechen
+Chichewa
+Chinese (Simplified)
+Chinese (Traditional)
+Chuukese
+Chuvash
+Corsican
+Crimean Tatar (Cyrillic)
+Crimean Tatar (Latin)
+Croatian
+Czech
+Danish
+Dari
+Dhivehi
+Dinka
+Dogri
+Dombe
+Dutch
+Dyula
+Dzongkha
+Esperanto
+Estonian
+Ewe
+Faroese
+Fijian
+Filipino
+Finnish
+Fon
+French
+French (Canada)
+Frisian
+Friulian
+Fulani
+Ga
+Galician
+Georgian
+German
+Greek
+Guarani
+Gujarati
+Haitian Creole
+Hakha Chin
+Hausa
+Hawaiian
+Hebrew
+Hiligaynon
+Hindi
+Hmong
+Hungarian
+Hunsrik
+Iban
+Icelandic
+Igbo
+Ilocano
+Indonesian
+Inuktut (Latin)
+Inuktut (Syllabics)
+Irish
+Italian
+Jamaican Patois
+Japanese
+Javanese
+Jingpo
+Kalaallisut
+Kannada
+Kanuri
+Kapampangan
+Kazakh
+Khasi
+Khmer
+Kiga
+Kikongo
+Kinyarwanda
+Kituba
+Kokborok
+Komi
+Konkani
+Korean
+Krio
+Kurdish (Kurmanji)
+Kurdish (Sorani)
+Kyrgyz
+Lao
+Latgalian
+Latin
+Latvian
+Ligurian
+Limburgish
+Lingala
+Lithuanian
+Lombard
+Luganda
+Luo
+Luxembourgish
+Macedonian
+Madurese
+Maithili
+Makassar
+Malagasy
+Malay
+Malay (Jawi)
+Malayalam
+Maltese
+Mam
+Manx
+Maori
+Marathi
+Marshallese
+Marwadi
+Mauritian Creole
+Meadow Mari
+Meiteilon (Manipuri)
+Minang
+Mizo
+Mongolian
+Myanmar (Burmese)
+Nahuatl (Eastern Huasteca)
+Ndau
+Ndebele (South)
+Nepalbhasa (Newari)
+Nepali
+NKo
+Norwegian
+Nuer
+Occitan
+Odia (Oriya)
+Oromo
+Ossetian
+Pangasinan
+Papiamento
+Pashto
+Persian
+Polish
+Portuguese (Brazil)
+Portuguese (Portugal)
+Punjabi (Gurmukhi)
+Punjabi (Shahmukhi)
+Quechua
+Qʼeqchiʼ
+Romani
+Romanian
+Rundi
+Russian
+Sami (North)
+Samoan
+Sango
+Sanskrit
+Santali (Latin)
+Santali (Ol Chiki)
+Scots Gaelic
+Sepedi
+Serbian
+Sesotho
+Seychellois Creole
+Shan
+Shona
+Sicilian
+Silesian
+Sindhi
+Sinhala
+Slovak
+Slovenian
+Somali
+Spanish
+Sundanese
+Susu
+Swahili
+Swati
+Swedish
+Tahitian
+Tajik
+Tamazight
+Tamazight (Tifinagh)
+Tamil
+Tatar
+Telugu
+Tetum
+Thai
+Tibetan
+Tigrinya
+Tiv
+Tok Pisin
+Tongan
+Tshiluba
+Tsonga
+Tswana
+Tulu
+Tumbuka
+Turkish
+Turkmen
+Tuvan
+Twi
+Udmurt
+Ukrainian
+Urdu
+Uyghur
+Uzbek
+Venda
+Venetian
+Vietnamese
+Waray
+Welsh
+Wolof
+Xhosa
+Yakut
+Yiddish
+Yoruba
+Yucatec Maya
+Zapotec
+Zulu
+  Powered by Translate
+
+Download the Sprout Social app for IOS Devices in the Apple App store.Download the Sprout Social app for Android in the Google Play Store.
+
+© Copyright 2025 Sprout Social, Inc. All Rights Reserved.
+
+Privacy
+Terms of Service
+Website Terms
+Disclosure Policy
+Cookies
+Do Not Sell or Share My Personal Information
+Contact us
+
+We’re ready to help with any of your questions!
+
+Call
+
+Talk to use over the phone for additional help.
+
+1-866-878-3231
+Submit a Request
+
+Detail your request and someone will follow up.
+
+Reach out on Social
+
+Sprout Social's linkedin
+Sprout Social's instagram
+Sprout Social's youtube
+Sprout Social's tiktok
+Sprout Social's pinterest
+Sprout Social's x
+Sprout Social's facebook
+ Powered by Zendesk

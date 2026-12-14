@@ -1,0 +1,242 @@
+https://statusbrew.com/help/articles/microsoft-teams-integration
+captured 2026-12-14
+
+help center
+Free Trial
+Request Demo
+Internal Communication and Workflow Tools
+
+Integrate Slack and Microsoft Teams to receive notifications for posts, engagement, and internal notes
+
+Getting Started
+Admin
+Publish
+Engage
+Product Updates
+Reports
+Integrations
+Related Articles
+Slack Integration
+Microsoft Teams Integration
+Statusbrew MCP
+Help CenterIntegrationsInternal Communication and Workflow Tools
+Microsoft Teams Integration
+
+Get Statusbrew alerts in a Microsoft Teams channel, including a link to each post once it is live on the network.
+
+Who Can Do This?
+How Does The Microsoft Teams Integration Work?
+How Do I Create A Webhook In Teams?
+How Do I Add The Connector In Statusbrew?
+How Do I Create A Rule That Sends Teams Alerts?
+What Does The Alert Show For Published Posts?
+How Do I Manage Teams Alerts And Connectors?
+FAQs
+Why Does My Teams Alert Not Show A Link To The Post?
+Can I Send Alerts To More Than One Teams Channel?
+Which Events Can Send A Teams Alert?
+Can I Get Alerts In Japanese?
+Who Can Do This?
+
+Plan: Standard and above. See pricing.
+
+Who adds a Teams connector and creates alert rules: Owners and Admins.
+
+You also need: a work or school Microsoft Teams account to create the webhook.
+
+How Does The Microsoft Teams Integration Work?
+
+You connect a Teams channel once, by adding a connector. Then you add a  Microsoft Teams Alerts action to a rule, and the rule sends an alert to that channel when its trigger happens. You can use this action on all three tabs of  Settings →  Rule Engine:
+
+Engage: messages and conversations.
+
+Publish: posts.
+
+Profiles: channel events.
+
+Teams alerts are useful to:
+
+Keep people who do not use Statusbrew in the loop on what gets published.
+
+Share approval requests with a client in a shared Teams channel.
+
+Get notified about new messages and conversations so your team replies faster.
+
+How Do I Create A Webhook In Teams?
+
+Teams gives you a webhook URL that Statusbrew posts to. Microsoft now creates these with Workflows, and webhook URLs from the old Connectors option no longer work.
+
+In Microsoft Teams, open the channel for the alerts, or create a new channel just for Statusbrew.
+
+Click More options (three dots) next to the channel name and select Workflows.
+
+Search for the template Send webhook alerts to a channel and select it.
+
+Choose the team and channel the alerts post to.
+
+Click Save.
+
+On the workflow's details page, copy the webhook URL.
+
+For Microsoft's own steps, see their guide: Create incoming webhooks with Workflows for Microsoft Teams.
+
+How Do I Add The Connector In Statusbrew?
+
+Go to  Settings →  Integrations.
+
+Click Manage beside  Microsoft Teams Connectors.
+
+Click  Add Connector. The Add Microsoft Teams Connector dialog opens with a Follow this guide link.
+
+In the dialog:
+
+Enter a Connector Name.
+
+Pick the Language for the alerts.
+
+Paste the webhook URL you copied from Teams into Webhook URL (to be added from Microsoft Teams).
+
+Click Save.
+
+The connector appears in the list with its created time and an Active status.
+
+Incoming webhook URLs no longer work. Use the webhook URL from a Teams workflow, created with the Send webhook alerts to a channel template.
+
+How Do I Create A Rule That Sends Teams Alerts?
+
+Open the tab for the alert you want:
+
+Channel events, such as a profile disconnecting:  Settings →  Rule Engine → Profiles. You can also click Manage notification rules on the Teams connectors page.
+
+Messages and conversations:  Settings →  Rule Engine → Engage.
+
+Posts:  Settings →  Rule Engine → Publish.
+
+Click  Add new rule.
+
+Enter a Name.
+
+In Data sources, pick the profiles.
+
+In Trigger type, pick what should send an alert. A rule uses triggers of one type only.
+
+In the case, under DO, click Add a new action and choose  Microsoft Teams Alerts.
+
+In the dialog:
+
+Under Select a connector, choose your connector.
+
+Click Add.
+
+Click Save.
+
+To limit when a rule acts, open Additional options and set the Time zone, the hours it works in (Add hours) or an Active period. Outside those times the rule stays active but sends no alerts.
+
+To send alerts to different Teams channels, add a connector for each channel and create a rule for each one.
+
+What Does The Alert Show For Published Posts?
+
+With the Post published trigger, the alert includes a link that opens the live post on the network, labelled by network, for example View on LinkedIn. Your team can open the post from Teams and start engaging.
+
+The link appears only when the network gives Statusbrew a link to the live post. If not, the alert is still sent, without the link.
+
+How Do I Manage Teams Alerts And Connectors?
+
+See your connectors:
+
+Go to  Settings →  Integrations and click Manage beside  Microsoft Teams Connectors.
+
+The table lists each connector with its name, created time and status.
+
+Edit a connector:
+
+Click  More (three dots) beside the connector and select Edit.
+
+Change its name, language or webhook URL.
+
+Remove a connector:
+
+Click  More (three dots) beside the connector and select Remove.
+
+Pause a channel alert rule:
+
+Click Manage notification rules.
+
+Click  More (three dots) beside the rule and select Edit rule.
+
+Click Pause in the bottom bar at the bottom left.
+
+Click Confirm in the Pause rule dialog. The rule moves to the Paused section.
+
+Edit, duplicate or delete a channel alert rule:
+
+Click Manage notification rules. It opens  Settings →  Rule Engine → Profiles.
+
+Click  More (three dots) beside a rule and select Edit rule, Duplicate rule or Delete.
+
+Rules for messages, conversations and posts are managed on the Engage and Publish tabs.
+
+Removing a connector stops every alert that uses it.
+
+FAQs
+Why Does My Teams Alert Not Show A Link To The Post?
+
+The link only appears for posts that are already published and that the network returned a link for. Alerts about posts that are not published yet, such as approval requests, never include it.
+
+Can I Send Alerts To More Than One Teams Channel?
+
+Yes. Add a connector for each channel, then create a rule for each connector.
+
+Which Events Can Send A Teams Alert?
+
+Any rule trigger, and a rule uses triggers of one type only:
+
+Engage tab: messages and conversations, for example Message replied, Conversation assigned or Conversation closed.
+
+Publish tab: posts, for example Post published or Post failed.
+
+Profiles tab: channels, for example Channel disconnected or Channel disconnect warning.
+
+See Slack Integration for the full lists.
+
+Can I Get Alerts In Japanese?
+
+Yes. Pick Japanese in the connector's Language field.
+
+Footer
+Product
+Publish
+Report
+Engage
+MCP
+Solutions
+For Small Business
+For Agencies
+For Enterprise
+For Franchise
+Ad Comment Management
+Support
+Contact
+Help Center
+Video Tutorials
+Privacy & Security
+System Status
+Resources
+Blog
+Developers
+Product Changelog
+Extra
+Companion App
+BrewLink in Bio
+Integrations
+Become a partner
+X
+Facebook
+Instagram
+YouTube
+English
+Terms of Service
+Privacy Policy
+
+Made with 
+ in London, Prague, Tokyo and Amritsar

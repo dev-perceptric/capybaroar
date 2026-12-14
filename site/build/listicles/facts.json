@@ -14665,5 +14665,310 @@
   "trialShort": "7-day trial",
   "vendorBestFor": "Mid-market B2C businesses with high-volume conversations",
   "kind": "a customer conversation platform for B2C businesses that sorts, assigns and follows up on every chat from WhatsApp, Instagram, Facebook Messenger and TikTok in one team inbox"
+ },
+ "sparktoro": {
+  "id": "sparktoro",
+  "plans": [
+   {
+    "name": "Spark",
+    "price": "$112/month",
+    "billing": "yearly",
+    "limits": "$1,344 billed yearly; 10 reports a month, single user, all data types, custom logo on reports, MCP access"
+   },
+   {
+    "name": "Torch",
+    "price": "$225/month",
+    "billing": "yearly",
+    "limits": "$2,700 billed yearly; 25 reports a month, 10 users, Take Action, Persona Builder"
+   },
+   {
+    "name": "Beacon",
+    "price": "$450/month",
+    "billing": "yearly",
+    "limits": "$5,400 billed yearly; 250 reports a month, 100 users, SSO, SCIM provisioning, pay by ACH or wire, personalized onboarding"
+   }
+  ],
+  "priceFrom": "$112/month",
+  "priceFromBilling": "yearly",
+  "freePlan": "Free audience previews with an account; no credit card needed",
+  "trial": null,
+  "networks": [],
+  "ai": null,
+  "mcp": "MCP access on every plan",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Audience reports: demographics, social networks used, social accounts followed, websites, podcasts, YouTube channels, subreddits, search keywords, bio keywords and AI prompts",
+  "reports": "Custom logo on reports on every plan",
+  "mobileApp": null,
+  "bestFor": "marketers who want to learn where an audience spends time online before they pick channels",
+  "pros": [
+   "Shows the social networks, social accounts, podcasts, YouTube channels and subreddits an audience uses",
+   "Builds an audience from one sentence that describes the people you want to reach",
+   "MCP access and a custom logo on reports on every plan"
+  ],
+  "cons": [
+   "Starts at $112 a month billed yearly, with 10 reports a month and 1 user",
+   "It researches audiences; it does not schedule or publish posts"
+  ],
+  "quotes": {
+   "kind": "OUR AUDIENCE RESEARCH SOFTWARE SHOWS YOUR CUSTOMERS:",
+   "dataTypes": "Preferred Social Networks | Demographics | Search & AI tool usage | Website visitation | Search keywords | Media consumption | Reddit subscriptions | Social accounts followed | Topics of interest",
+   "hero": "YOUR CUSTOMERS WON'T TELL YOU WHERE THEY GO ONLINE. | SparkToro will.",
+   "free": "Free audience previews with an account. No credit card needed.",
+   "priceFrom": "SPARK | $ 112 /mo | $1,344 billed yearly",
+   "spark": "10 reports/month | Single user only | All data types | Custom logo on reports | MCP Access",
+   "torch": "TORCH | $ 225 /mo | $2,700 billed yearly | 25 reports/month | 10 users | Take Action | Persona Builder",
+   "beacon": "BEACON | $ 450 /mo | $5,400 billed yearly | 250 reports/month | 100 users | Single Sign-On (SSO) | SCIM provisioning",
+   "audienceSearch": "BUILD AN AUDIENCE FROM A SENTENCE. | \"Vegan home cooks who follow plant-based nutrition creators.\" That's all it takes to run a full audience report and explore every data type below.",
+   "demographics": "Age, gender, seniority, company size, salary, location.",
+   "socialAccounts": "The creators and brands your audience follows and engages with.",
+   "socialNetworks": "Where they actually spend time: LinkedIn, X, TikTok, or somewhere quieter.",
+   "affinity": "Surface the websites, podcasts, YouTube channels, and social accounts your audience engages with far more than average, ranked by affinity so you know exactly where to show up.",
+   "youtube": "YouTube channels, podcasts, & subreddits",
+   "bioKeywords": "How your audience describes themselves. The exact language for your messaging.",
+   "aiPrompts": "How your audience talks to AI. A new frontier for content and product positioning.",
+   "mcp": "MCP access",
+   "api": "Looking for the SparkToro API? It's a separate product with its own pay-as-you-go credit bundles, no subscription required.",
+   "cancel": "End your subscription anytime, online, no phone call required",
+   "bestFor": "Social networks your audience uses | Optimize your social media strategy & activities"
+  },
+  "name": "SparkToro",
+  "home": "https://sparktoro.com",
+  "pricing": "https://sparktoro.com/pricing",
+  "domain": "sparktoro.com",
+  "captured": "December 2026",
+  "priceShort": "$112/mo",
+  "priceLine": "Spark $112, Torch $225 and Beacon $450 a month, billed yearly",
+  "freeShort": "Free preview",
+  "freeLine": "Free audience previews with an account, no credit card needed",
+  "trialShort": null,
+  "vendorBestFor": null,
+  "kind": "an audience research tool that shows where your customers spend time online, from the social networks they use to the accounts, sites and podcasts they follow"
+ },
+ "audiense": {
+  "id": "audiense",
+  "plans": [],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": "Audiense Action is a free campaign companion for marketers (a separate product from Discover)",
+  "trial": "Free trials on request for products that have one",
+  "networks": [],
+  "ai": "Audiense Action, an AI campaign companion that helps shape campaign ideas, validate targeting and build messaging",
+  "mcp": "Audiense Data Services offers its data outside its platforms via APIs or MCPs",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Audiense Discover covers demographics, social activity, digital relationships, psychographics and interests, and tracks hashtags, keywords, sentiment, engagement and influencers in near real time",
+  "reports": "Audience segments, Persona ID Cards and targeting packs",
+  "mobileApp": null,
+  "bestFor": "analysts, strategists and agencies that segment audiences by interests and affinities",
+  "pros": [
+   "Segments audiences by interests, affinities, motivations, media habits, creators and brands",
+   "Covers demographics and psychographics across Google, YouTube, TikTok, Instagram, X and LinkedIn",
+   "Persona ID Cards and targeting packs to share with clients and teams"
+  ],
+  "cons": [
+   "No prices on its site; you request a free trial or a walkthrough",
+   "Built for deep research; it does not schedule or publish posts"
+  ],
+  "quotes": {
+   "kind": "Audiense Discover is a range of audience analytics solution that gives you stronger audience intelligence by tracking consumer social activity, demand signals, and digital behavior across multiple social platforms.",
+   "home": "Behind every transaction is a person. Audiense shows you who they are and helps you attract others just like them.",
+   "platforms": "Analyze patterns across Google, YouTube, TikTok, Instagram, X, LinkedIn, and more",
+   "upload": "Upload data from owned sources (web traffic, newsletters, CRM lists, and more)",
+   "track": "Track hashtags, keywords, sentiment, engagement, and influencers in near real time",
+   "dataTypes": "Demographics | Age, gender, location, language | Social activity | Channels, posts, shares | Digital relationships | Followers, connections, communities | Psychographics | Values, mindset, personality traits | Interests & affinities | Brands, media, entertainment",
+   "segments": "Audience Segments: Organized by shared interests, affinities, motivations, behaviors, media habits, creators, brands, and cultural signals",
+   "personas": "Persona ID Cards: Snapshot profiles that translate segment data into audience traits, behaviors, and messaging cues",
+   "targeting": "Targeting packs: Packaged audience recommendations for media planning, campaign activation, and stakeholder handoff",
+   "compare": "Compare segments by behavior, relevance, reach, and distinctiveness",
+   "scale": "5.5 billion | social media accounts fuelling insight | 145 | proprietary consumer segments",
+   "whoFor": "Audiense Discover helps analysts, researchers, agencies, strategists, and business intelligence teams study audiences in detail.",
+   "legacy": "Audiense Discover is the new home for our legacy brands including: Insights, Affinio, Soprism, Connect, and Demand.",
+   "action": "Audiense Action is a free campaign companion for marketers.",
+   "actionAi": "With Audiense Action, marketers can put audience intelligence to work fast, use AI to shape campaign ideas, validate targeting, and build messaging around what consumers care about.",
+   "mcp": "Augment your internal data with our deep audience intelligence, or access our data outside our platforms via APIs or MCPs.",
+   "trial": "Free trials available: If a product has a free trial, we’ll get you set up.",
+   "freeTrial": "Request a free trial",
+   "noPrices": "Leave with a clear idea of cost and time-to-implementation",
+   "merger": "The all-new Audiense is the powerful combination of three leading businesses, Elevar, Buxton and the original Audiense."
+  },
+  "name": "Audiense",
+  "home": "https://www.audiense.com",
+  "pricing": "https://www.audiense.com/try-audiense/",
+  "domain": "audiense.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "No prices shown; request a free trial or a walkthrough",
+  "freeShort": "Free Action account",
+  "freeLine": "Audiense Action, its AI campaign companion, has a free account",
+  "trialShort": "On request",
+  "vendorBestFor": "Analysts, researchers, agencies, strategists and business intelligence teams",
+  "kind": "an audience intelligence platform whose Discover product tracks consumer social activity, demand signals and digital behavior across social platforms to build audience segments and personas"
+ },
+ "birdeye": {
+  "id": "birdeye",
+  "plans": [
+   {
+    "name": "Starter",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Priced per location per month, shown after you enter a business email; reviews, AI search, listings, messaging, chatbot"
+   },
+   {
+    "name": "Growth",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Priced per location per month, shown after you enter a business email; reviews, AI search, listings, messaging, chatbot"
+   },
+   {
+    "name": "Dominate",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Priced per location per month, shown after you enter a business email; reviews, AI search, listings, messaging, chatbot and social"
+   }
+  ],
+  "priceFrom": null,
+  "priceFromBilling": null,
+  "freePlan": null,
+  "trial": null,
+  "networks": [],
+  "ai": "AI coworkers; Jay runs a Social Publishing Agent that builds and schedules posts and a Social Engagement Agent that replies to comments and DMs",
+  "mcp": null,
+  "approvals": "Auto-publish routine posts and replies and hold sensitive ones for review, set by location and by post type",
+  "inbox": "The Social Engagement Agent replies to every comment and DM in your brand voice, filters spam and escalates real issues",
+  "analytics": "Ask the Reporting Agent in plain language, such as which locations get the most engagement",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "multi-location brands that want posts and replies handled for every location under one set of brand rules",
+  "pros": [
+   "Corporate sets tone, banned phrases and approval thresholds once, and every location inherits them",
+   "Agents build and schedule posts and reply to comments and DMs for each location",
+   "Reviews, listings and AI search sit in the same platform"
+  ],
+  "cons": [
+   "Prices show only after you enter a business email, and they are per location each month",
+   "Social is listed only on the top plan, Dominate"
+  ],
+  "quotes": {
+   "kind": "AI Coworkers for | Multi-location Brands | Win AI visibility, book appointments, and | drive consistent CX at every location.",
+   "social": "Jay is the social media manager for every location",
+   "publishing": "A calendar that fills itself - on brand, by location | Content themes, trends, and your brand voice - turned into a ready-to-publish calendar, automatically.",
+   "approvals": "Runs on your cadence - approve one by one, in bulk, or let it publish",
+   "approvalsByLocation": "Auto-publish the routine posts and replies. Hold anything sensitive for review. You set the line, by location, by post type.",
+   "engagement": "Every comment and DM, answered in your voice | Filters spam automatically, drafts a reply in your brand voice",
+   "brandRules": "Corporate sets the rules once - tone, banned phrases, approval thresholds. Every location's posts and replies inherit them.",
+   "perLocation": "Posting cadence, approval thresholds, and tone guardrails can all be configured by location, while staying inside the same corporate brand rules.",
+   "scale": "The mechanics are the same at any scale - each location's calendar and engagement queue run independently, so growth doesn't mean more manual review work.",
+   "closure": "Posts the closure at corporate and that one location.",
+   "reporting": "\"Which locations' posts are getting the most engagement?\" | Ask in plain language, and the Reporting Agent answers on the spot.",
+   "platforms": "Your active social channels - posts are drafted, scheduled, and published to the accounts you connect, by location.",
+   "customer": "Birdeye Social allows us to post across locations while still connecting with our communities.",
+   "pricing": "Pricing Configurator | Provide a few details to see your customized pricing | /location/month",
+   "plans": "Starter | Improve reputation and rank at the top of local search | Growth | Boost sales with tools to engage and convert customers | Dominate | Get everything you need to dominate in your local market",
+   "planFeatures": "Reviews | AI Search | Listings | Messaging | Chatbot | Social",
+   "addons": "Marketing Automation | Referrals | Surveys | Insights | Competitors | Ticketing | Mass Texting | Payments",
+   "otherJobs": "Generate, respond, and market reviews across every location. | Track and win visibility on Google, ChatGPT, and Perplexity at every location.",
+   "security": "Birdeye is SOC 2 Type II certified, GDPR compliant, and HIPAA compliant.",
+   "g2": "Birdeye is rated a Leader in Social Media Management on G2.",
+   "industries": "Healthcare | Real Estate | Self Storage | Finance | Dental | Restaurants | Legal | Auto | Retail"
+  },
+  "name": "Birdeye",
+  "home": "https://birdeye.com",
+  "pricing": "https://birdeye.com/pricing/",
+  "domain": "birdeye.com",
+  "captured": "December 2026",
+  "priceShort": null,
+  "priceLine": "Starter, Growth and Dominate, priced per location each month; prices show after you enter a business email",
+  "freeShort": null,
+  "freeLine": null,
+  "trialShort": null,
+  "vendorBestFor": "Multi-location brands",
+  "kind": "an AI platform for multi-location brands, with AI coworkers that handle reviews, listings, AI search, messaging and social media for every location"
+ },
+ "klaviyo": {
+  "id": "klaviyo",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "billing": "free",
+    "limits": "Up to 250 active profiles and 500 emails a month; social marketing for 250 active profiles, $10 of Composer usage and $5 of mobile messages a month"
+   },
+   {
+    "name": "Email",
+    "price": "$20/month",
+    "billing": "monthly",
+    "limits": "Price shown for 500 active profiles and up to 5,000 email sends a month; the price grows with active profiles"
+   },
+   {
+    "name": "Marketing",
+    "price": "$25/month",
+    "billing": "monthly",
+    "limits": "Price shown for 500 active profiles; everything in Email plus social marketing for 500 active profiles, reviews with no order limit and Customer Hub"
+   },
+   {
+    "name": "Custom",
+    "price": null,
+    "billing": "unclear",
+    "limits": "Over 150,000 active profiles or several brands; talk to sales"
+   }
+  ],
+  "priceFrom": "$20/month",
+  "priceFromBilling": "monthly",
+  "freePlan": "Free plan for up to 250 active profiles and 500 emails a month, with social marketing for 250 active profiles",
+  "trial": null,
+  "networks": [
+   "instagram"
+  ],
+  "ai": "Composer, an AI marketing agent that plans and launches campaigns you approve; Customer Agent for service",
+  "mcp": "MCP Server listed among its AI tools",
+  "approvals": null,
+  "inbox": null,
+  "analytics": "Analytics and benchmarks; social data feeds customer profiles",
+  "reports": null,
+  "mobileApp": null,
+  "bestFor": "online brands that want email, SMS and social sign-ups on one customer profile",
+  "pros": [
+   "Turns Instagram DMs, comments and tags into email, SMS and WhatsApp subscribers",
+   "Syncs segments to Meta, TikTok and Google for ads and lookalike audiences",
+   "Free plan includes social marketing for 250 active profiles"
+  ],
+  "cons": [
+   "Prices grow with your number of active profiles",
+   "Its pages do not list post scheduling, so a scheduler may still be needed"
+  ],
+  "quotes": {
+   "kind": "THE AUTONOMOUS B2C CRM",
+   "brands": "Powering 200,000+ relationship-driven brands across 100 countries",
+   "composer": "Composer, your AI marketing agent",
+   "ai": "Composer | Customer Agent | Remix | MCP Server",
+   "channels": "Email marketing | SMS marketing | WhatsApp marketing | Social marketing",
+   "freePlan": "Klaviyo free plan | Up to 250 active profiles and 500 emails per month",
+   "freeSocial": "Social marketing for 250 active profiles",
+   "email": "Grow with email. Automate campaigns and build subscribers. | $20",
+   "emailSends": "500 profiles, Up to 5,000 email sends / mo",
+   "marketing": "Scale across channels. Turn traffic into repeat customers. | $25",
+   "marketingSocial": "Everything included in Email | 500 active profiles",
+   "custom": "Running at scale, or several brands? Talk to sales to build your custom plan.",
+   "profiles": "Email, Personalization, and Social marketing are also based on active profiles.",
+   "socialSubscribers": "Turn Instagram DMs, comments, and tags into email, SMS, and WhatsApp subscribers—then enrich their profiles by capturing every post, message, and @mention.",
+   "socialLists": "Turn followers into subscribers with automated replies, and trigger personalized flows from comments, tags, and DMs.",
+   "audiences": "Sync your VIP segments to platforms like Meta, TikTok, or Google to let your data do the targeting and find your next best customers.",
+   "ugc": "Reward customers who tag your brand or post user-generated content (UGC), then repurpose top-performing content across every channel.",
+   "adSync": "Target with precision thanks to simplified, real-time syncing between Klaviyo and platforms like Meta, Google, TikTok, Pinterest, and more.",
+   "contentLibrary": "There’s a social content library, featuring owned and user-generated content, to easily source and use customer content in your campaigns."
+  },
+  "name": "Klaviyo",
+  "home": "https://www.klaviyo.com",
+  "pricing": "https://www.klaviyo.com/pricing",
+  "domain": "klaviyo.com",
+  "captured": "December 2026",
+  "priceShort": "$20/mo",
+  "priceLine": "Free for 250 active profiles; Email from $20 and Marketing from $25 a month for 500 active profiles, rising with profiles",
+  "freeShort": "250 profiles",
+  "freeLine": "Free plan for up to 250 active profiles and 500 emails a month",
+  "trialShort": null,
+  "vendorBestFor": "B2C brands that sell online",
+  "kind": "an autonomous B2C CRM for email, SMS, WhatsApp and social marketing, with Composer, an AI marketing agent"
  }
 }

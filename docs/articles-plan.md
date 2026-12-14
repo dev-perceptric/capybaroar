@@ -4,7 +4,7 @@
 
 ## How to work it
 
-- Take the next batch, write its posts, give each a random `publish` time (about 5 a day), then set each row's status to `scheduled <date time> UTC`. The publish workflow (`.github/workflows/publish-posts.yml`) puts each post live when it runs. GitHub's own timer for it is unreliable in this repo (it has not fired), so each publish time also gets a one-off scheduled task (`send_later` in the Claude Code session) that starts the workflow by hand a couple of minutes after the time and checks the post is live.
+- Take the next batch, write its posts, give each a random `publish` time (about 5 a day), then set each row's status to `scheduled <date time> UTC`. The publish workflow (`.github/workflows/publish-posts.yml`) puts each post live when it runs. GitHub's timer for it runs late, so a post can go live a few hours after its time. No one-off tasks or reports per post.
 - Lists, alternatives and versus posts use the listicle build (`docs/blog-listicles.md`): every price and feature comes from captured vendor text in `site/build/listicles/text/`. Tools not yet in `site/build/listicles/tools.json` need a capture first (`node site/build/shots.mjs`).
 - Guides, tutorials, templates, definitions and stats need the long-form post format.
 - Every list and alternatives post recommends more than 10 tools (11 or more), and its title says so. The only exceptions are the brand, creator, trend and agency roundups.
@@ -381,16 +381,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 231 | 11 Best Social Media Tools for Audience Insights in 2027 | `social-media-tools-for-audience-insights` | list | todo | `crm-data-enrichment` |
-| 232 | The 12 Best Client Approval Tools for Digital Marketing Agencies | `client-approval-tool-for-digital-marketing-agencies` | list | todo | `crm-digital-marketing-agencies` |
-| 233 | Top 11 Social Media Tools for Product Hunt Launches in 2027 | `social-media-tools-for-product-hunt-launches` | list | todo | `crm-for-dealflow` |
-| 234 | 12 Best Social Media Tools for Klaviyo Users (2027) | `social-media-tools-for-klaviyo-users` | list | todo | `crm-for-klaviyo-users` |
-| 235 | 11 Best Social Media Tools for Multi-Location Businesses in 2027 | `social-media-tools-for-multi-location-businesses` | list | todo | `crm-for-multiple-businesses` |
-| 236 | 12 Best Social Media Schedulers for Microsoft Teams Users (2027) | `social-media-schedulers-for-microsoft-teams-users` | list | todo | `crm-for-outlook-users` |
-| 237 | 11 Best Social Media Tools for Sustainability Brands in 2027 | `social-media-tools-for-sustainability-brands` | list | todo | `crm-for-sustainability-consulting-firms` |
-| 238 | 12 Best Social Media Tools for Bloggers (2027) | `social-media-tools-for-bloggers` | list | todo | `crm-for-wordpress-users` |
-| 239 | 11 Best Social Media Tools for Independent Artists | `social-media-tool-for-independent-artists` | list | todo | `crm-independent-sales-reps` |
-| 240 | 12 Best Social Media Integrations for Your Business (2027) | `social-media-integrations-for-your-business` | list | todo | `crm-integrations` |
+| 231 | 11 Best Social Media Audience Research Tools in 2027 | `social-media-audience-research-tools` | list | scheduled 12-28 08:22 UTC | `crm-data-enrichment` |
+| 232 | The 12 Best Client Approval Tools for Digital Marketing Agencies | `client-approval-tool-for-digital-marketing-agencies` | list | scheduled 12-29 20:17 UTC | `crm-digital-marketing-agencies` |
+| 233 | Top 11 Social Media Tools for Product Hunt Launches in 2027 | `social-media-tools-for-product-hunt-launches` | list | scheduled 12-28 20:24 UTC | `crm-for-dealflow` |
+| 234 | 12 Best Social Media Tools for Klaviyo Users (2027) | `social-media-tools-for-klaviyo-users` | list | scheduled 12-29 14:00 UTC | `crm-for-klaviyo-users` |
+| 235 | 11 Best Social Media Tools for Multi-Location Businesses in 2027 | `social-media-tools-for-multi-location-businesses` | list | scheduled 12-28 07:35 UTC | `crm-for-multiple-businesses` |
+| 236 | 12 Best Social Media Schedulers for Microsoft Teams Users (2027) | `social-media-schedulers-for-microsoft-teams-users` | list | scheduled 12-29 20:42 UTC | `crm-for-outlook-users` |
+| 237 | 11 Best Social Media Tools for Sustainability Brands in 2027 | `social-media-tools-for-sustainability-brands` | list | scheduled 12-28 09:30 UTC | `crm-for-sustainability-consulting-firms` |
+| 238 | 12 Best Social Media Tools for Bloggers (2027) | `social-media-tools-for-bloggers` | list | scheduled 12-29 07:25 UTC | `crm-for-wordpress-users` |
+| 239 | 11 Best Social Media Tools for Independent Artists | `social-media-tool-for-independent-artists` | list | scheduled 12-29 18:43 UTC | `crm-independent-sales-reps` |
+| 240 | 12 Best Social Media Integrations for Your Business (2027) | `social-media-integrations-for-your-business` | list | scheduled 12-28 17:26 UTC | `crm-integrations` |
 
 ### Batch 25: Best Tools Listicles
 

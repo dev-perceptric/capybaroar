@@ -1,0 +1,260 @@
+https://zapier.com/apps/microsoft-teams/integrations/planable
+captured 2026-12-14
+
+Skip to content
+Platform
+Connect
+Resources
+Plans and pricing
+Enterprise
+Contact sales
+Log in
+Sign up
+Microsoft Teams + Planable Integrations
+
+Microsoft, Social Media Marketing
+
+Build Microsoft Teams and Planable automations with your AI agent. Run them on Zapier.
+Add Zapier to Claude, ChatGPT, Cursor, or another AI agent, and your agent can build automations across Microsoft Teams, Planable, and 10,000+ other apps.
+Start free with email
+Start free with Google
+apps to connect
+10,000+
+ways to start a workflow
+9
+available app actions
+26
+Dependable AI workflows
+Full audit trails and controls
+Easy visual workflow manager
+Free tier available
+SOC 2 Type II, SOC 3, GDPR, and CCPA compliant
+
+Top teams trust Zapier to automate work
+
+Connect Microsoft Teams and Planable to your AI agent with Zapier MCP
+
+Install Zapier once, then tell your agent what you want done. Behind the scenes, Zapier MCP finds the right triggers and actions to use with Microsoft Teams and Planable and runs them—all with your credentials managed by Zapier and kept out of the model.
+
+Prompt
+MCP client
+Coding agent
+Terminal
+PASTE INTO ANY AI TOOL
+Copy
+Connect to Zapier MCP at https://mcp.zapier.com/api/v1/connect and help me sign in to Zapier or sign up. Then connect my Microsoft Teams and Planable accounts and help me build a Zap with Microsoft Teams and Planable: ask me what I want to automate. Read the setup steps at https://zapier.com/AGENTS.md if you can't connect.
+
+Paste this prompt into Claude, ChatGPT, Cursor, or your preferred AI agent to build Microsoft Teams and Planable automations.
+
+Ask your AI agent to do it
+
+Tell Claude, ChatGPT, or your go-to AI agent to install Zapier MCP, and it’ll get you started with Zapier.
+
+Install Zapier MCP
+Wire it into your own code
+
+Connect your agent to Microsoft Teams, Planable, and 10,000+ more apps with the TypeScript SDK. Zapier handles OAuth and token refresh.
+
+Open the SDK docs
+Set it up from your terminal
+
+Tell your coding agent to run one command. It installs Zapier MCP so your agent can use Microsoft Teams, Planable, and other apps.
+
+View on GitHub
+Microsoft Teams and Planable triggers and actions
+
+With Zapier MCP installed, your AI agent can build automations across 10,000+ apps and 90,000+ triggers and actions. Automations run reliably on Zapier from an app event, on a schedule (cron), or from a webhook. Here are the Microsoft Teams and Planable triggers and actions you can build with right away.
+
+All
+Triggers
+Actions
+New Channel
+
+Triggers when a new channel is created within a team.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Channel Mention
+
+Triggers when a member or highlight word is mentioned in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Chat Message
+
+Triggers when a new message is received in a chat.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Chat
+
+Triggers when a new chat is created.
+
+Trigger
+Build with your AI tool
+Build in Zapier
+New Team Member
+
+Triggers when a new member is added to a team. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Channel Message
+
+Triggers when a new message is posted in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+New Reply to Message
+
+Triggers when a new reply is added to a message in a channel. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Trigger
+Build with your AI tool
+Build in Zapier
+Create Channel
+
+Creates a new channel within a team. Requires installation of the Zapier app from the Teams Store.
+
+Fields
+Action
+Build with your AI tool
+Build in Zapier
+Load more
+Frequently asked questions about automating with Microsoft Teams and Planable
+My AI agent already connects to my apps. Why add Zapier?
+Can’t my AI agent already run tasks on a schedule?
+Why not have my AI agent write me a script?
+
+Point your AI agent to this page’s markdown file to build Microsoft Teams and Planable automations. It covers how each app connects, every trigger and action with its inputs, and how to run them with Zapier MCP, the SDK, or the CLI. To start from a ready-made Zap instead, have it search zapier.sh.
+
+Apps
+Microsoft Teams
+Planable
+Microsoft Teams + Planable
+About Microsoft Teams
+
+Microsoft Teams is the hub for teamwork in Office 365 that integrates all the people, content, and tools your team needs to be more engaged and effective.
+
+Connect Microsoft Teams to 10,000+ apps
+Learn more
+Help
+
+Related categories: Microsoft, Team Chat
+
+Similar apps
+
+Slack
+
+Team Chat
+
+Chatwork
+
+Team Chat
+
+Rocket.Chat
+
+Team Chat
+
+About Planable
+
+Planable is a social media management tool where agencies, brands, and teams collaborate to plan, approve, and publish all types of content.
+
+Connect Planable to 10,000+ apps
+Help
+
+Related categories: Social Media Marketing
+
+Apps by title
+0-9
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Top searches
+Slack integrations
+Salesforce integrations
+HubSpot CRM integrations
+PayPal integrations
+Asana integrations
+Show more
+Popular apps
+Dropbox
+Google Sheets
+DocuSign
+WordPress
+Office 365
+Show more
+Trending apps
+Twitch
+Calendly
+Microsoft To-Do
+Microsoft Outlook
+Unbounce
+Show more
+Top apps by category
+Project management
+Calendar
+Email
+CRM
+Marketing
+Show more
+Our best content
+Best Video Conferencing Apps
+Best Email Apps
+Best CRM Apps
+Best Note Taking Apps
+Best Calendar Apps
+Show more
+For agents
+llms.txt
+AGENTS.md
+Automations index (zapier.sh)
+Developer docs (llms.txt)
+Follow us
+Pricing
+Help
+Developer Platform
+Press
+Jobs
+Enterprise
+Industry Comparisons
+App Integrations
+Partners Program
+© 2026 Zapier Inc.
+Your Privacy Choices
+Legal
+Privacy

@@ -1,0 +1,178 @@
+https://n8n.io/integrations/klaviyo/
+captured 2026-12-14
+
+n8n.io
+PRODUCT
+USE CASES
+COMMUNITY
+ENTERPRISE
+PRICING
+214K
+SIGN IN
+GET STARTED
+
+See llms.txt for all machine-readable content.
+
+Klaviyo integrations | Workflow automation with n8n
+Back to integrations
+Integrate Klaviyo with 2,000+ apps and services
+
+Unlock Klaviyo's full potential with n8n, connecting it to similar Marketing apps and over 2,000 other services. Streamline marketing workflows by automating tasks such as lead generation, email campaigns, and social media management. Use n8n's HTTP request node to construct adaptable and scalable workflows between Klaviyo and your stack. All with a building experience you will love.
+
+GET STARTED
+SEE N8N IN ACTION
+Create workflows with Klaviyo integrations
+
+772 integrations
+
+Popularity
+Google Sheets
+HTTP Request
+Gmail
+OpenAI
+Slack
+Telegram
+Airtable
+Google Drive
+Microsoft Excel (OneDrive)
+Notion
+Supabase
+Discord
+Postgres
+MySQL
+GitHub
+Google Calendar
+LOAD MORE
+Documentation
+USING GENERIC AUTHENTICATION
+Supported methods for Klaviyo
+Delete	
+Get	
+Head	
+Options	
+Patch	
+Post	
+Put	
+
+To set up Klaviyo integration, add the HTTP Request node to your workflow canvas and authenticate it using a generic authentication method. The HTTP Request node makes custom API calls to Klaviyo to query the data you need using the API endpoint URLs you provide.
+
+SEE THE EXAMPLE HERE
+
+Requires additional credentials set up
+
+Use n8n's HTTP Request node with a predefined or generic credential type to make custom API calls.
+About Klaviyo
+
+Klaviyo is an advanced email marketing and automation platform that helps businesses effectively engage with their customers. It offers personalized email campaigns, data-driven insights, and seamless integration with other e-commerce platforms, enabling businesses to boost their sales and drive customer loyalty.
+
+RELATED CATEGORIES
+MARKETING
+SIMILAR INTEGRATIONS
+X (Formerly Twitter)
+Mautic
+SendGrid
+ActiveCampaign
+YouTube
+Mailchimp
+Wordpress
+Mautic Trigger
+Webflow Trigger
+APITemplate.io
+See all integrations
+
+Automate lead management
+
+Using too many marketing tools? n8n lets you orchestrate all your apps into one cohesive, automated workflow.
+
+LEARN MORE
+
+Trusted by teams building smarter workflows.
+
+Connect Klaviyo with your company’s tech stack and create automation workflows
+CONTACT SALES
+FAQ about Klaviyo integrations
+How can I set up Klaviyo integration in n8n?
+Do I need any special permissions or API keys to integrate Klaviyo with n8n?
+Can I combine Klaviyo with other apps in n8n workflows?
+What are some common use cases for Klaviyo integrations with n8n?
+How does n8n’s pricing model benefit me when integrating Klaviyo?
+
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+
+DANNY MELAMED
+
+I have found the holy grail of automation.
+
+LUISA VIDAL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+FELIX LEBER
+
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+
+RIC NEVES
+
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+
+ROBYN TINDALL
+
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+
+NANBING
+
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+
+CHARLEY MANN
+
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+
+RAY FOURIE
+
+n8n is the glue that holds many of our systems together.
+
+PAUL COOK
+
+I can move fast, go deep when things get complex, and never feel boxed in.
+
+ALI MAZLOUM
+Simple enough to 
+understand + sophisticated 
+enough to ship
+START BUILDING
+n8n.io
+CAREERS
+Hiring
+CONTACT
+PRESS
+BRAND GUIDELINES
+MERCH
+DOCS
+CHANGELOG
+STATUS
+EDUCATION
+AI AGENT REPORT
+EVENTS
+PARTNERS
+N8N ON SAP
+N8N ALTERNATIVES
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n
+All rights reserved.
+This website uses cookies
+We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Read more
+Essential
+Functional
+Marketing
+Accept all
+Decline all
+Show details

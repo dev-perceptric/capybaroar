@@ -1,0 +1,286 @@
+https://www.dashsocial.com/integrations
+captured 2026-12-14
+
+Platform
+Vision AI
+Pricing
+Resources
+Log In
+Get a Demo
+
+DASH SOCIAL INTEGRATIONS
+
+Connect Dash Social to the Tools Your Teams Already Use
+Request a Demo
+Built to fit into your workflow
+
+Dash Social integrates with the tools your team relies on every day, from social networks and CRMs to BI platforms, DAM systems, and creative tools.
+
+INTEGRATION TYPES
+All Integrations
+Social Network Integrations
+Customer Experience (CX) Tools
+Social Commerce
+Business Intelligence (BI) and Databases
+Email Tools
+Creative Tools
+Digital Asset Management
+Dash Social APIs and MCP
+Social Network Integrations:
+
+Instagram
+
+Publish, measure, and optimize Instagram performance with the insights and workflow tools your team needs to move faster.
+
+Learn more
+
+Facebook
+
+Manage publishing, community engagement, and performance reporting for Facebook in one connected workflow.
+
+Learn more
+
+TikTok
+
+Plan content, measure performance, and uncover the insights you need to build a smarter TikTok strategy.
+
+Learn more
+
+YouTube
+
+Simplify YouTube publishing and improve your strategy with video performance insights.
+
+Learn more
+
+Pinterest
+
+Publish content, track performance, and uncover Pinterest insights that help your brand reach high-intent audiences.
+
+Learn more
+
+LinkedIn
+
+Measure performance and streamline publishing on LinkedIn with tools built for efficient team workflows.
+
+Learn more
+
+Threads
+
+Track performance and benchmark your Threads content with insights that help your team understand what’s gaining traction.
+
+Learn more
+
+Snapchat
+
+Plan, publish, and report on Snapchat content with tools designed to support social teams at scale.
+
+Learn more
+
+Bluesky
+
+Plan and schedule your Bluesky content in one place, so your team can stay consistent and move faster.
+
+Customer Experience (CX) Tools:
+
+Salesforce
+
+Connect Dash Social with Salesforce to streamline handoffs, improve visibility across teams, and support more connected customer interactions.
+
+Zendesk
+
+Integrate Dash Social with Zendesk to route conversations more efficiently and help social and support teams stay aligned.
+
+Social Commerce:
+
+Bitly
+
+Track clicks and support clearer attribution with Bitly link management built into your social and creator workflows.
+
+Shopify
+
+Manage gifting workflows, product fulfillment, and creator campaign logistics without leaving Dash Social.
+
+Google Analytics
+
+Connect social activity to site traffic and revenue with Google Analytics, so your team can better understand social ROI.
+
+Business Intelligence (BI) and Databases:
+
+Google Sheets
+
+Automatically export and centralize your social data in Google Sheets for flexible analysis, reporting, and team sharing.
+
+BigQuery
+
+Send Dash Social data to BigQuery to support deeper analysis, centralized reporting, and broader business intelligence workflows.
+
+Power BI
+
+Bring Dash Social data into Power BI to visualize performance trends, unify reporting, and make faster, data-backed decisions.
+
+Coming Soon
+
+AWS S3
+
+Export Dash Social data to AWS S3 to support secure storage, downstream analysis, and enterprise data workflows.
+
+Coming Soon
+
+Airtable
+
+Sync Dash Social data to Airtable for flexible tracking, collaboration, and lightweight workflow management.
+
+Coming Soon
+
+Tableau
+
+Connect Dash Social data to Tableau to build custom visualizations and share clearer performance insights across teams.
+
+Coming Soon
+
+Looker
+
+Use Dash Social data in Looker to create scalable reporting views and connect social performance to broader business reporting
+
+Coming Soon
+
+Google Looker Studio
+
+Bring Dash Social data into Looker Studio to build shareable reports that make social performance easier to understand.
+
+Coming Soon
+
+Email Tools:
+
+Mailchimp
+
+Automatically sync LikeShop email submissions to Mailchimp so your team can move leads into nurture flows without manual uploads.
+
+Klaviyo
+
+Sync LikeShop email submissions to Klaviyo automatically to support faster segmentation and lifecycle marketing.
+
+Creative Tools:
+
+Canva
+
+Edit, draft, and publish your content faster with a more connected creative workflow.
+
+Adobe Express
+
+Speed up content creation and publishing with Adobe Express workflows connected to Dash Social.
+
+Digital Asset Management:
+
+Opal
+
+Connect planning and execution by pairing Opal’s marketing calendar and project workflows with Dash Social publishing and reporting.
+
+Google Drive
+
+Sync approved assets from Google Drive to Dash Social’s Library so your team can access and publish content more efficiently.
+
+Coming Soon
+
+Dropbox
+
+Keep approved content moving by syncing Dropbox assets directly into Dash Social’s Library.
+
+Coming Soon
+
+Dash Social APIs and MCP:
+
+Dash Social MCP
+
+Bring your brand’s intelligence into the AI platforms you’re already working with, so you can surface insights and build custom workflows.
+
+Learn more
+
+Dash Social Dashboards API
+
+Access dashboard metrics and reporting data across brands and channels through the Dash Social Dashboards API.
+
+Learn more
+
+Dash Social Community API
+
+Programmatically access community interactions across channels to support custom workflows and response management.
+
+Learn more
+
+Dash Social Post-Level Stats API
+
+Retrieve daily post-level performance data across channels to power custom analysis, reporting, and internal dashboards.
+
+Learn more
+Talk to our team about integrations
+
+See how Dash Social connects with the tools your teams already rely on. Request a Demo.
+
+Smarter social starts here
+Get a Demo
+Platform
+Listen
+Create
+Distribute
+Engage
+Measure
+Perform
+
+View More
+
+Integrations
+API
+AI
+Vision AI
+Agents
+MCP
+Industries
+Beauty
+CPG, Food and Beverage
+Fashion and Luxury
+Home
+Media and Publishing
+Retail
+
+View More
+
+Resources
+Case Studies
+Guides
+Benchmarks
+Blog
+State of Creative AI Report
+Social Media Trends
+Webinars
+Templates
+
+View More
+
+Compare
+Dash Social vs. Emplifi
+Dash Social vs. Sprinklr
+Dash Social vs. Sprout Social
+Dash Social vs. Hootsuite
+
+View More
+
+Company
+About
+Careers We're Hiring!
+Diversity, Equity, and Inclusion
+Life at Dash Social
+Newsroom
+Trust Center
+Contact
+Hey AI, meet Dash
+© 2026 DASH SOCIAL
+Terms of Service
+Privacy Policy
+Security
+Sitemap
+1-844-200-DASH
+
+Social Media Benchmark Reports
+
+Know where you stand next to the brands setting the bar on social.
