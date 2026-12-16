@@ -241,7 +241,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
   );
 }
 
-function Avatar() {
+export function Avatar() {
   return (
     <span className="flex size-7 items-center justify-center overflow-hidden rounded-md">
       <Logo variant="icon" title="" className="size-7" />
@@ -433,7 +433,7 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
   );
 }
 
-function Bubble({ m, first, last, onRetry }: { m: Shown; first: boolean; last: boolean; onRetry?: () => void }) {
+export function Bubble({ m, first, last, onRetry }: { m: Shown; first: boolean; last: boolean; onRetry?: () => void }) {
   if (m.role === "user") return <p className="ml-auto max-w-[78%] rounded-2xl bg-paper-deep px-3.5 py-2 text-[14px] leading-normal whitespace-pre-wrap text-ink">{m.text}</p>;
   if (m.role === "files")
     return (

@@ -14,6 +14,7 @@ import { kitPrompt } from "./brandKit";
 import { callTool } from "./api/mcp";
 import { realOps } from "./api/ops";
 import { ApiError, id as checkId } from "./api/input";
+import { hereText, touchedPosts, type Here } from "./agentHere";
 import type { ApiCtx } from "./api/types";
 
 // The agent: Claude with every action of the REST API and the MCP server (agentTools.ts), run through the same Ops
@@ -56,7 +57,7 @@ async function runTool(ctx: Ctx, brandId: string | null, name: string, input: Re
 export type ChatMessage = { role: "user" | "assistant"; content: Anthropic.MessageParam["content"] };
 
 /** Send one user message and run the agent until it answers. Every message is saved, append-only. */
-export async function agentTurn(ctx: Ctx, brandId: string | null, chatId: string | null, text: string, capy: CapyChoice = "auto", files: { id: string; name: string }[] = [], model: string | null = null): Promise<{ chatId: string }> {
+export async function agentTurn(ctx: Ctx, brandId: string | null, chatId: string | null, text: string, capy: CapyChoice = "auto", files: { id: string; name: string }[] = [], model: string | null = null, here: Here | null = null): Promise<{ chatId: string; posts: string[] }> {
   await assertCanUseAi(ctx.workspaceId);
   const sp = { workspaceId: ctx.workspaceId, userId: ctx.userId, brandId };
   const key = `agent:${randomUUID()}`;
@@ -69,7 +70,7 @@ export async function agentTurn(ctx: Ctx, brandId: string | null, chatId: string
   let used = 0;
   let seq = 1;
   try {
-    return await converse(ctx, brandId, chatId, text, capy, files, model, {
+    return await converse(ctx, brandId, chatId, text, capy, files, model, here, {
       spent: (n) => void (used += n),
       // Before each round: hold more when this message has used what it holds. False when none is left.
       async room() {
@@ -88,7 +89,7 @@ export async function agentTurn(ctx: Ctx, brandId: string | null, chatId: string
 
 type Meter = { spent: (credits: number) => void; room: () => Promise<boolean> };
 
-async function converse(ctx: Ctx, brandId: string | null, chatId: string | null, text: string, capy: CapyChoice, files: { id: string; name: string }[], model: string | null, meter: Meter): Promise<{ chatId: string }> {
+async function converse(ctx: Ctx, brandId: string | null, chatId: string | null, text: string, capy: CapyChoice, files: { id: string; name: string }[], model: string | null, here: Here | null, meter: Meter): Promise<{ chatId: string; posts: string[] }> {
   const db = adminClient();
   let id = chatId;
   if (!id) {
@@ -107,7 +108,17 @@ async function converse(ctx: Ctx, brandId: string | null, chatId: string | null,
     if (error) throw new Error(error.message);
   };
   // Files added with + ride along as a second text block, so the chat shows them as chips and the agent gets their ids.
-  await add({ role: "user", content: [{ type: "text", text }, ...(files.length ? [{ type: "text" as const, text: `${ATTACHED}${files.map((f) => `${f.name} (media id ${f.id})`).join(", ")}` }] : [])] });
+  // A question from the dock adds a note naming what's on screen (agentHere.ts), which the thread doesn't show.
+  await add({
+    role: "user",
+    content: [
+      { type: "text", text },
+      ...(files.length ? [{ type: "text" as const, text: `${ATTACHED}${files.map((f) => `${f.name} (media id ${f.id})`).join(", ")}` }] : []),
+      ...(here ? [{ type: "text" as const, text: hereText(here) }] : []),
+    ],
+  });
+  // Posts this message saved or changed, so the dock can tell open screens to load them again.
+  const touched = new Set<string>();
 
   const client = new Anthropic();
   const ai = aiReady();
@@ -145,12 +156,14 @@ async function converse(ctx: Ctx, brandId: string | null, chatId: string | null,
     const results: Anthropic.ToolResultBlockParam[] = [];
     for (const c of calls) {
       try {
-        results.push({ type: "tool_result", tool_use_id: c.id, content: await runTool(ctx, brandId, c.name, c.input as Record<string, unknown>, model) });
+        const out = await runTool(ctx, brandId, c.name, c.input as Record<string, unknown>, model);
+        for (const p of touchedPosts(c.name, out)) touched.add(p);
+        results.push({ type: "tool_result", tool_use_id: c.id, content: out });
       } catch (e) {
         results.push({ type: "tool_result", tool_use_id: c.id, content: e instanceof Error ? e.message : String(e), is_error: true });
       }
     }
     await add({ role: "user", content: results });
   }
-  return { chatId: id };
+  return { chatId: id, posts: [...touched] };
 }
