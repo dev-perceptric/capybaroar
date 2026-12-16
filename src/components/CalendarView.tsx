@@ -19,6 +19,7 @@ import { askConfirm, askText, tell } from "@/components/Dialogs";
 import type { Campaign, CampaignCounts } from "@/lib/campaignRules";
 import { fmtNum } from "@/lib/format";
 import { read } from "@/lib/read";
+import { AGENT_DONE_EVENT, showHere } from "@/lib/agentHere";
 
 // The composer (previews, text tools, uploads) loads after the calendar shows, and is fetched while the browser is
 // idle so it opens at once.
@@ -46,6 +47,12 @@ const MOVABLE: PostRow["status"][] = ["draft", "review", "scheduled", "failed"];
 /** What this person may do: write posts (team) and approve them (owners, admins, clients). */
 export type Access = { write: boolean; approve: boolean };
 const postText = (p: PostRow) => p.text || p.post_targets.find((t) => t.text)?.text || "No text";
+/** How many words of a post name it on the agent's chip. */
+const CHIP_WORDS = 6;
+// Any run of spaces or line breaks between words: splits "Grand opening\nSaturday" into three words.
+// https://regex101.com/?regex=%5Cs%2B&flags=g&testString=Grand%20opening%0ASaturday
+const GAPS = /\s+/;
+const chipName = (p: PostRow) => postText(p).split(GAPS).slice(0, CHIP_WORDS).join(" ");
 
 /** Posts the server already loaded for the opening week (a range wide enough for any time zone). */
 type Initial = { from: string; to: string; posts: PostRow[] };
@@ -56,7 +63,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
   const startNew = useSearchParams().has("new") && access.write;
   const [mode, setMode] = useState<Mode>("week");
   const [anchor, setAnchor] = useState(() => new Date());
-  const [compose, setCompose] = useState<{ at?: Date; post?: PostRow; stepped?: boolean } | null>(() => (startNew ? {} : null));
+  const [compose, setCompose] = useState<{ at?: Date; post?: PostRow; stepped?: boolean; v?: number } | null>(() => (startNew ? {} : null));
   const [bulk, setBulk] = useState(false);
   const [channel, setChannel] = useState<string>("all");
   const [campaign, setCampaign] = useState<string>("all");
@@ -196,6 +203,34 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     return [sameMonth ? `${md(s)} to ${e.getDate()}` : `${md(s)} to ${md(e)}`, String(e.getFullYear())];
   }, [mode, anchor]);
 
+  // The agent's chip names the range on screen, or the post open in the editor.
+  useEffect(() => {
+    showHere("page", { page: "calendar", label: `${lead}, ${tail}`, from: range.from.toISOString(), to: range.to.toISOString() });
+  }, [lead, tail, range]);
+  useEffect(() => () => showHere("page", null), []);
+  const openPost = compose ? (compose.post ?? null) : undefined;
+  useEffect(() => {
+    if (openPost === undefined) return;
+    showHere("post", openPost ? { page: "post", label: chipName(openPost), postId: openPost.id } : { page: "post", label: "New post" });
+    return () => showHere("post", null);
+  }, [openPost]);
+  // When the agent saves or changes posts, load the range again, and the open post when it was one of them.
+  useEffect(() => {
+    const done = async (e: Event) => {
+      const touched = (e as CustomEvent<{ posts: string[] }>).detail?.posts ?? [];
+      const fresh = await read("loadPosts", range.from.toISOString(), range.to.toISOString()).catch(() => null);
+      if (!fresh) return;
+      setPosts(fresh);
+      setCompose((c) => {
+        const id = c?.post?.id;
+        const now = id && touched.includes(id) ? fresh.find((p) => p.id === id) : undefined;
+        return c && now ? { ...c, post: now, v: (c.v ?? 0) + 1 } : c;
+      });
+    };
+    window.addEventListener(AGENT_DONE_EVENT, done);
+    return () => window.removeEventListener(AGENT_DONE_EVENT, done);
+  }, [range]);
+
   return (
     <Page
       icon={<CalendarDays />}
@@ -323,7 +358,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
       ) : null}
       {compose ? (
         <Composer
-          key={compose.post?.id ?? "new"}
+          key={`${compose.post?.id ?? "new"}:${compose.v ?? 0}`}
           channels={channels}
           at={compose.at}
           post={compose.post}

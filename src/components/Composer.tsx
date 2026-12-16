@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { Check, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { Bot, Check, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { Badge, Button, Chip, Field, IconButton, Input, LinkButton, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
@@ -34,6 +34,7 @@ import { GenerateForm, PendingTile, useGenerations } from "./Generate";
 import { dialogIn, fadeIn } from "@/lib/motion";
 import { read } from "@/lib/read";
 import { keepsArrows } from "@/lib/postNav";
+import { AGENT_OPEN_EVENT } from "@/lib/agentHere";
 
 // Crop and trim load when first used.
 const MediaEdit = dynamic(() => import("./MediaEdit").then((m) => m.MediaEdit), { ssr: false });
@@ -542,7 +543,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   });
 
   return (
-    <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
+    <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:right-[var(--agent-dock,0px)] md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
       <div
         ref={card}
         className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal"
@@ -586,6 +587,11 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
             </span>
           ) : null}
           <span className="flex-1" />
+          {access.write ? (
+            <IconButton label="Ask the agent" className="max-md:hidden" onClick={() => window.dispatchEvent(new Event(AGENT_OPEN_EVENT))}>
+              <Bot size={16} />
+            </IconButton>
+          ) : null}
           {inReview && access.approve ? (
             <>
               <Button variant="ghost" disabled={busy} onClick={() => decide(false)}>
