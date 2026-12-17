@@ -208,3 +208,7 @@ These are the reasons the problems went unseen. Each one ships on its own.
 2. **Board names are checked only at publish time.** `pinterest.check` tests that the board is not empty. Add a board check when the post is saved (look up `boardId` once per save and cache board names per channel for 10 minutes), and turn the board field into a `Select` of the account's boards.
 3. **The reconnect email is wrong.** It says "Scheduled posts to it wait until you reconnect," but `publishTarget` throws `AuthError`, which is final, so those posts fail. Either hold due posts while the channel is in `reconnect` and send them after the fix, or change the email to say they fail.
 4. **No reconnect notice before Dec 17.** The disconnect on Dec 7 vanished from the feed once fixed. Task 2 fixes that.
+
+## Running cost
+
+No new service. Database load is one `bellFeed` per page load plus one every 120 seconds per visible tab, each about 6 small indexed reads. Beta (50 teams): $0 added. Growth (500 teams): $0 added at the current Supabase plan, check compute use after launch.
