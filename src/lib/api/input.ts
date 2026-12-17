@@ -3,6 +3,8 @@
 import { isIP } from "node:net";
 import { isPublicAddress } from "./net";
 import { genRequest, type GenRequest } from "../genRules";
+import type { InboxStatus } from "../inbox";
+import type { InboxKind } from "../providers/types";
 
 export class ApiError extends Error {
   constructor(
@@ -385,4 +387,69 @@ export function generationInput(body: unknown): GenRequest {
   } catch (e) {
     throw bad(e instanceof Error ? e.message : String(e));
   }
+}
+
+// The Inbox: comments, replies, mentions and messages on the channels a key may use.
+
+export const INBOX_STATUSES: readonly InboxStatus[] = ["open", "done"];
+export const INBOX_KINDS: readonly InboxKind[] = ["comment", "reply", "mention", "dm"];
+/** A network's own thread id (a top-level comment or a conversation). Not a uuid: any text up to this long. */
+export const MAX_THREAD_ID = 500;
+
+export function inboxStatus(v: unknown, fallback: InboxStatus | null = null): InboxStatus {
+  if ((v == null || v === "") && fallback) return fallback;
+  if (!INBOX_STATUSES.includes(v as InboxStatus)) throw bad("status must be open or done");
+  return v as InboxStatus;
+}
+
+export function threadId(v: unknown): string {
+  if (typeof v !== "string" || !v.trim()) throw bad("thread_id is required: use a thread_id from the inbox");
+  if (v.length > MAX_THREAD_ID) throw bad("thread_id is too long");
+  return v;
+}
+
+/** Which threads to list: open (the default) or done, from one channel and of one kind if asked. */
+export function inboxQuery(a: { status?: unknown; channel_id?: unknown; kind?: unknown }): { status: InboxStatus; channelId: string | null; kind: InboxKind | null } {
+  const kind = a.kind == null || a.kind === "" ? null : a.kind;
+  if (kind !== null && !INBOX_KINDS.includes(kind as InboxKind)) throw bad(`kind must be one of ${INBOX_KINDS.join(", ")}`);
+  return { status: inboxStatus(a.status, "open"), channelId: optionalId(a.channel_id, "channel_id"), kind: kind as InboxKind | null };
+}
+
+/** One thread: its channel and the network's thread id. */
+export function inboxThreadArgs(a: { channel_id?: unknown; thread_id?: unknown }): { channelId: string; threadId: string } {
+  return { channelId: id(a.channel_id, "channel_id"), threadId: threadId(a.thread_id) };
+}
+
+const only = (body: Record<string, unknown>, keys: string[]) => {
+  for (const k of Object.keys(body)) if (!keys.includes(k)) throw bad(`Unknown field "${k}"`);
+};
+
+/** The text of a reply: not empty. The network's own length limit is checked when it's sent. */
+export function replyText(v: unknown): string {
+  if (typeof v !== "string") throw bad("text is required: write a reply");
+  if (!v.trim()) throw bad("text can't be empty: write a reply");
+  if (v.length > MAX_TEXT) throw bad("text is too long");
+  return v;
+}
+
+/** A REST body for answering: { text }. */
+export function replyBody(body: unknown): { text: string } {
+  if (!isObject(body)) throw bad("Send a JSON object with text");
+  only(body, ["text"]);
+  return { text: replyText(body.text) };
+}
+
+/** A REST body for liking: { on: true } or { on: false }. */
+export function likeBody(body: unknown): { on: boolean } {
+  if (!isObject(body)) throw bad('Send {"on": true} or {"on": false}');
+  only(body, ["on"]);
+  if (typeof body.on !== "boolean") throw bad("on must be true or false");
+  return { on: body.on };
+}
+
+/** A REST body for closing or opening a thread: { channel_id, thread_id, status }. */
+export function inboxStatusBody(body: unknown): { channelId: string; threadId: string; status: InboxStatus } {
+  if (!isObject(body)) throw bad("Send a JSON object with channel_id, thread_id and status");
+  only(body, ["channel_id", "thread_id", "status"]);
+  return { ...inboxThreadArgs(body), status: inboxStatus(body.status) };
 }

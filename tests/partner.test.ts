@@ -36,7 +36,7 @@ import {
   type PartnerChannel,
   type PartnerStore,
 } from "../src/lib/partnerRules";
-import type { ApiChannel, ApiMedia, ApiPost, Ops } from "../src/lib/api/types";
+import type { ApiChannel, ApiInboxItem, ApiMedia, ApiPost, Ops } from "../src/lib/api/types";
 
 const WS = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const WS2 = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
@@ -510,12 +510,18 @@ const mW = "10000000-0000-4000-8000-00000000000c";
 const genA = "20000000-0000-4000-8000-00000000000a";
 const genB = "20000000-0000-4000-8000-00000000000b";
 const hook = "30000000-0000-4000-8000-000000000001";
-const B_IDS = [BRAND_B, chB, pB, cB, gB, mB, mW, genB];
+const iA = "40000000-0000-4000-8000-00000000000a";
+const iB = "40000000-0000-4000-8000-00000000000b";
+const tA = "thread-of-brand-a";
+const tB = "thread-of-brand-b";
+const B_IDS = [BRAND_B, chB, pB, cB, gB, mB, mW, genB, iB, tB];
 
 const channel = (id: string, brand: string): ApiChannel => ({ id, network: "x", network_name: "X", name: id, username: null, status: "active", brand_id: brand, character_limit: 280, needs_media: false, thread: true, settings: [] });
 const post = (id: string, brand: string, channels: string[]): ApiPost => ({ id, status: "draft", text: "hi", publish_at: null, brand_id: brand, media_ids: [], thread: [], campaign_id: null, channels: channels.map((c) => ({ channel_id: c, status: "pending", text: null, settings: {}, url: null, error: null, deleted_at: null, thread_urls: [] })) });
 const media = (id: string, brand: string | null): ApiMedia => ({ id, name: id, mime: "image/png", size: 1, alt: null, created_at: "", preview_url: null, brand_id: brand });
 const gen = (id: string, brand: string) => ({ id, kind: "image" as const, brand_id: brand, model: "m", prompt: "p", status: "done" as const, error: null, media: null, credits: 1, reason: null, created_at: "" });
+const inboxItem = (id: string, channelId: string, threadId: string, fromUs = false): ApiInboxItem => ({ id, channel_id: channelId, thread_id: threadId, kind: "comment", author_name: "Ann", author_handle: null, author_avatar_url: null, text: "hi", url: null, created_at: "", from_us: fromUs, liked: false, hidden: false, status: "open" });
+const itemChannels = new Map([[iA, chA], [iB, chB]]);
 const brandOf = new Map([[chA, BRAND_A], [chB, BRAND_B], [pA, BRAND_A], [pB, BRAND_B], [mA, BRAND_A], [mB, BRAND_B]]);
 
 /** Actions that ignore every filter and answer with both brands, as a bug would. Writes are logged. */
@@ -584,10 +590,35 @@ function leakyOps(writes: { op: string; ids: string[] }[]): Ops {
       notifications: [pA, pB].map((id, i) => ({ id: `failed:${id}`, type: "post.failed" as const, at: "2030-01-01T00:00:00.000Z", brand_id: i ? BRAND_B : BRAND_A, post_id: id, channel_id: i ? chB : chA, channel_name: null, network: "x", text: "hi", url: null, reason: "No", by: null })),
       next_cursor: null,
     }),
+    inbox: async () => ({
+      threads: [
+        { channel_id: chA, thread_id: tA, last: inboxItem(iA, chA, tA), count: 1, open_count: 1 },
+        { channel_id: chB, thread_id: tB, last: inboxItem(iB, chB, tB), count: 1, open_count: 1 },
+        // A row that says it's A's but holds B's message.
+        { channel_id: chA, thread_id: tA, last: inboxItem(iB, chB, tB), count: 1, open_count: 1 },
+      ],
+      open_count: 2,
+      errors: { [chA]: "Needs a permission", [chB]: "Needs a permission" },
+    }),
+    // Answers with B's messages whatever is asked, as a missed filter would.
+    inboxThread: async (channelId, threadId) => ({ post: { text: null, url: null }, items: channelId === chA && threadId === tA ? [inboxItem(iA, chA, tA)] : [inboxItem(iA, chA, tA), inboxItem(iB, chB, tB)] }),
+    replyInbox: async (id, text) => {
+      log("replyInbox", id, text);
+      return inboxItem("40000000-0000-4000-8000-0000000000ff", itemChannels.get(id) ?? chB, id === iA ? tA : tB, true);
+    },
+    suggestInboxReply: async (id) => {
+      log("suggestInboxReply", id);
+      return "Thanks!";
+    },
+    likeInbox: async (id) => void log("likeInbox", id),
+    setInboxStatus: async (channelId, threadId) => void log("setInboxStatus", channelId, threadId),
   };
 }
 
-const deps = { mediaBrands: async (ids: string[]) => new Map(ids.filter((id) => brandOf.has(id) || id === mW).map((id) => [id, id === mW ? null : brandOf.get(id)!])) };
+const deps = {
+  mediaBrands: async (ids: string[]) => new Map(ids.filter((id) => brandOf.has(id) || id === mW).map((id) => [id, id === mW ? null : brandOf.get(id)!])),
+  itemChannel: async (id: string) => itemChannels.get(id) ?? null,
+};
 const AT = "2030-01-02T09:00:00-05:00";
 
 /** Every MCP tool, called the way that would reach brand B if anything leaked. */
@@ -624,6 +655,12 @@ const ATTACKS: Record<string, Record<string, unknown>[]> = {
   set_webhook: [{ id: hook, enabled: false }],
   test_webhook: [{ id: hook }],
   delete_webhook: [{ id: hook }],
+  list_inbox: [{}, { channel_id: chB }, { status: "done" }, { kind: "comment" }],
+  get_inbox_thread: [{ channel_id: chB, thread_id: tB }, { channel_id: chA, thread_id: tB }],
+  reply_inbox: [{ item_id: iB, text: "hi" }, { item_id: "40000000-0000-4000-8000-000000000000", text: "hi" }],
+  suggest_inbox_reply: [{ item_id: iB }],
+  like_inbox_item: [{ item_id: iB, on: true }],
+  set_inbox_status: [{ channel_id: chB, thread_id: tB, status: "done" }],
 };
 
 test("a brand key can't see or touch another brand, its channels, posts, files or the workspace's webhooks through any tool", async () => {
@@ -676,6 +713,16 @@ test("a brand key still works on its own brand", async () => {
   assert.deepEqual(a.top_posts.map((p) => p.channel_id), [chA]);
   assert.equal((await ops.analytics(7, chA)).days, 7);
   assert.deepEqual(writes.map((w) => w.op), ["create", "update", "remove", "unpublish", "retry", "generate"]);
+  const box = await ops.inbox({ status: "open", channelId: null, kind: null });
+  assert.deepEqual(box.threads.map((t) => t.last.id), [iA]);
+  assert.deepEqual(Object.keys(box.errors), [chA]);
+  assert.deepEqual((await ops.inbox({ status: "open", channelId: chA, kind: null })).threads.map((t) => t.channel_id), [chA]);
+  assert.deepEqual((await ops.inboxThread(chA, tA)).items.map((i) => i.id), [iA]);
+  assert.equal((await ops.replyInbox(iA, "Thanks"))?.channel_id, chA);
+  assert.equal(await ops.suggestInboxReply(iA), "Thanks!");
+  await ops.likeInbox(iA, true);
+  await ops.setInboxStatus(chA, tA, "done");
+  assert.deepEqual(writes.slice(6).map((w) => w.op), ["replyInbox", "suggestInboxReply", "likeInbox", "setInboxStatus"]);
 });
 
 test("the brand guard covers every action", () => {

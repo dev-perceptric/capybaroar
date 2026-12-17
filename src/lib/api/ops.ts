@@ -21,10 +21,12 @@ import { unpublishPost } from "../unpublish";
 import { UnpublishError } from "../unpublisher";
 import { ApiError, isId } from "./input";
 import type { PostFields } from "./input";
-import type { ApiChannel, ApiChannelGroup, ApiCredits, ApiCtx, ApiGeneration, ApiMedia, ApiPost, Ops } from "./types";
+import type { ApiChannel, ApiChannelGroup, ApiCredits, ApiCtx, ApiGeneration, ApiInboxItem, ApiMedia, ApiPost, Ops } from "./types";
 import { listGroups } from "../channelGroups";
 import { groupChannels } from "../groupRules";
 import { postTarget, record, runAs, type Actor } from "../auditActor";
+import { channelsIn, getThread, inboxErrors, itemChannel, listThreads, openCount, replyTo, setLiked, setThreadStatus, suggestReply, type Item } from "../inbox";
+import { providerOf } from "../providers";
 
 // The API's actions on the real workspace. Every write goes through savePost, the same checks the calendar runs:
 // character limits, required settings, media, plan limits, brands and approvals.
@@ -71,6 +73,26 @@ export function toPost(p: PostRow): ApiPost {
   };
 }
 
+/** An Inbox message as the API shows it: what a screen needs, not what replying needs later. */
+export function toInboxItem(i: Item): ApiInboxItem {
+  return {
+    id: i.id,
+    channel_id: i.channel_id,
+    thread_id: i.thread_id,
+    kind: i.kind,
+    author_name: i.author_name,
+    author_handle: i.author_handle,
+    author_avatar_url: i.author_avatar,
+    text: i.text,
+    url: i.url,
+    created_at: i.created_at,
+    from_us: i.mine,
+    liked: i.liked,
+    hidden: i.hidden,
+    status: i.status,
+  };
+}
+
 /** Settings a channel's network doesn't take, or a choice it doesn't offer, are refused before saving. */
 function checkSettings(channels: Map<string, Channel>, settings: Record<string, Record<string, string>>) {
   for (const [cid, s] of Object.entries(settings)) {
@@ -94,7 +116,10 @@ export function apiActor(ctx: Pick<ApiCtx, "keyId" | "userId" | "via">): Actor {
 /** Every action runs as the request's actor, so the lib functions it reaches record it as the API or an app. */
 export function realOps(ctx: ApiCtx): Ops {
   // A brand key (partner API) gets a second lock that checks every id and answer against its one brand.
-  const ops = ctx.keyKind === "brand" && ctx.brandIds?.length === 1 ? brandOnly(opsFor(ctx), ctx.brandIds[0], { mediaBrands: (ids) => mediaBrands(ctx.workspaceId, ids) }) : opsFor(ctx);
+  const ops =
+    ctx.keyKind === "brand" && ctx.brandIds?.length === 1
+      ? brandOnly(opsFor(ctx), ctx.brandIds[0], { mediaBrands: (ids) => mediaBrands(ctx.workspaceId, ids), itemChannel: (id) => itemChannel(ctx.workspaceId, id) })
+      : opsFor(ctx);
   const who = apiActor(ctx);
   return Object.fromEntries(Object.entries(ops).map(([k, f]) => [k, (...a: unknown[]) => runAs(who, () => (f as (...x: unknown[]) => Promise<unknown>)(...a))])) as unknown as Ops;
 }
@@ -171,6 +196,20 @@ function opsFor(ctx: ApiCtx): Ops {
       text: f.channelText ? (f.channelText[channelId] ?? null) : (before.get(channelId)?.text ?? null),
       settings: f.settings ? (f.settings[channelId] ?? {}) : (before.get(channelId)?.settings ?? {}),
     }));
+  };
+
+  // The Inbox, like its screen: the channels of the brands the key may use (channelsIn; null is every channel), and
+  // a message only through its channel. Anything else is "not found".
+  const inboxScope = () => channelsIn(ctx.workspaceId, ctx.brandIds);
+  const inboxChannel = async (channelId: string) => {
+    const ids = await inboxScope();
+    const ok = ids ? ids.includes(channelId) : (await listChannels(ctx.workspaceId)).some((c) => c.id === channelId);
+    if (!ok) throw notFound("Channel");
+  };
+  const inboxItem = async (itemId: string) => {
+    const ch = await itemChannel(ctx.workspaceId, itemId);
+    const ids = ch ? await inboxScope() : null;
+    if (!ch || (ids && !ids.includes(ch))) throw notFound("Message");
   };
 
   const oneMedia = async (mediaId: string): Promise<ApiMedia | null> => {
@@ -316,6 +355,45 @@ function opsFor(ctx: ApiCtx): Ops {
       } catch (e) {
         throw new ApiError(409, "conflict", e instanceof Error ? e.message : String(e));
       }
+    },
+    async inbox(q) {
+      if (q.channelId) await inboxChannel(q.channelId);
+      const [ids, channels] = await Promise.all([inboxScope(), listChannels(ctx.workspaceId, ctx.brandIds)]);
+      // Errors only for channels whose network has an Inbox that's switched on, like the Inbox screen.
+      const reading = channels.filter((c) => {
+        const box = providerOf(c.network)?.inbox;
+        return box && (box.enabled ? box.enabled() : true);
+      });
+      const [rows, open, errors] = await Promise.all([
+        listThreads(ctx.workspaceId, { status: q.status, channelIds: ids, channelId: q.channelId, kind: q.kind }),
+        openCount(ctx.workspaceId, ctx.brandIds),
+        inboxErrors(reading.map((c) => c.id)),
+      ]);
+      return { threads: rows.map((r) => ({ channel_id: r.channelId, thread_id: r.threadId, last: toInboxItem(r.last), count: r.count, open_count: r.open })), open_count: open, errors };
+    },
+    async inboxThread(channelId, threadId) {
+      await inboxChannel(channelId);
+      const t = await getThread(ctx.workspaceId, channelId, threadId);
+      if (!t.items.length) throw notFound("Thread");
+      return { post: t.post, items: t.items.map(toInboxItem) };
+    },
+    async replyInbox(itemId, text) {
+      await inboxItem(itemId);
+      const saved = await replyTo(ctx.workspaceId, ctx.userId, itemId, text);
+      return saved ? toInboxItem(saved) : null;
+    },
+    async suggestInboxReply(itemId) {
+      if (!process.env.ANTHROPIC_API_KEY) throw new ApiError(503, "unavailable", "Suggestions aren't set up yet");
+      await inboxItem(itemId);
+      return suggestReply(ctx.workspaceId, ctx.userId, itemId);
+    },
+    async likeInbox(itemId, on) {
+      await inboxItem(itemId);
+      await setLiked(ctx.workspaceId, itemId, on);
+    },
+    async setInboxStatus(channelId, threadId, status) {
+      await inboxChannel(channelId);
+      await setThreadStatus(ctx.workspaceId, channelId, threadId, status);
     },
     async analytics(days, channelId) {
       const allowed = await listChannels(ctx.workspaceId, ctx.brandIds);

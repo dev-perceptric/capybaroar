@@ -3,6 +3,8 @@
 import type { Mode, PostFields } from "./input";
 import type { GenRequest } from "../genRules";
 import type { Cursor, NotificationPage, NotificationType } from "./notifications";
+import type { InboxStatus } from "../inbox";
+import type { InboxKind } from "../providers/types";
 
 export type ApiBrand = { id: string; name: string; needs_approval: boolean; website?: string | null; has_style?: boolean };
 
@@ -72,6 +74,36 @@ export type ApiAnalytics = {
 
 export type ApiCampaign = { id: string; name: string; color: string; brand_id: string | null; scheduled: number; published: number; failed: number; drafts: number; engagements: number };
 
+/** One comment, reply, mention or message in the Inbox. from_us: the channel's own answer (sent from here or on the
+ *  network). status: open until it's answered or marked done. url: the message on its network, when it has one. */
+export type ApiInboxItem = {
+  id: string;
+  channel_id: string;
+  thread_id: string;
+  kind: InboxKind;
+  author_name: string;
+  author_handle: string | null;
+  author_avatar_url: string | null;
+  text: string;
+  url: string | null;
+  created_at: string;
+  from_us: boolean;
+  liked: boolean;
+  hidden: boolean;
+  status: InboxStatus;
+};
+
+/** A thread in the list, shown by its newest message from someone else. count and open_count: its messages (not ours)
+ *  and how many are still open, among the newest 400 that match. */
+export type ApiInboxThread = { channel_id: string; thread_id: string; last: ApiInboxItem; count: number; open_count: number };
+
+/** open_count: open messages on every channel the key may use. errors: why reading stopped on a channel (a
+ *  permission the network wants), by channel id. */
+export type ApiInbox = { threads: ApiInboxThread[]; open_count: number; errors: Record<string, string> };
+
+/** Every message in a thread, oldest first, ours included, and the post it's under. */
+export type ApiInboxThreadDetail = { post: { text: string | null; url: string | null }; items: ApiInboxItem[] };
+
 export interface Ops {
   brands(): Promise<ApiBrand[]>;
   channels(brandId: string | null): Promise<ApiChannel[]>;
@@ -105,6 +137,17 @@ export interface Ops {
   setWebhook(id: string, enabled: boolean): Promise<ApiWebhook>;
   deleteWebhook(id: string): Promise<void>;
   testWebhook(id: string): Promise<void>;
+  /** Inbox threads on the channels the key may use, newest first. */
+  inbox(q: { status: InboxStatus; channelId: string | null; kind: InboxKind | null }): Promise<ApiInbox>;
+  inboxThread(channelId: string, threadId: string): Promise<ApiInboxThreadDetail>;
+  /** Answer a message on its network; its thread is done. The answer as saved, or null when it went out but couldn't
+   *  be saved here (never send it again). */
+  replyInbox(itemId: string, text: string): Promise<ApiInboxItem | null>;
+  /** A draft answer from Claude in the brand's voice, to edit before sending. Uses AI credits. */
+  suggestInboxReply(itemId: string): Promise<string>;
+  likeInbox(itemId: string, on: boolean): Promise<void>;
+  /** Mark a whole thread done, or open again. */
+  setInboxStatus(channelId: string, threadId: string, status: InboxStatus): Promise<void>;
 }
 
 /** Who a key belongs to, as the actions see it. */

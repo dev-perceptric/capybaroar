@@ -173,8 +173,9 @@ async function onNetwork<T>(item: Item, run: (p: NonNullable<ReturnType<typeof p
   }
 }
 
-/** Answer an item on its network. The answer joins the thread, and the thread is done. */
-export async function replyTo(workspaceId: string, userId: string, itemId: string, text: string) {
+/** Answer an item on its network. The answer joins the thread, and the thread is done. Returns the answer as saved,
+ *  or null when it went out but couldn't be saved or read back here (it is sent: never send it again). */
+export async function replyTo(workspaceId: string, userId: string, itemId: string, text: string): Promise<Item | null> {
   const body = text.trim();
   if (!body) throw new Error("Write a reply");
   const item = await itemOf(workspaceId, itemId);
@@ -185,6 +186,7 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
     return p.inbox!.reply(secret, ch.account_id, ref, body);
   });
   const now = new Date().toISOString();
+  let saved: Item | null = null;
   // The reply is out: from here, saving it must not report a failure (sending again would answer twice).
   try {
     await db.from("inbox_items").update({ reply_text: body, replied_at: now, replied_by: userId, status: "done" }).eq("id", item.id);
@@ -213,9 +215,15 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
         },
         { onConflict: "channel_id,network_id", ignoreDuplicates: true },
       );
+    // Read back by the network's id: the Inbox read may have saved the same answer first.
+    if (out.id) {
+      const { data } = await db.from("inbox_items").select(COLS).eq("workspace_id", workspaceId).eq("channel_id", item.channel_id).eq("network_id", out.id).maybeSingle();
+      saved = (data as Item | null) ?? null;
+    }
   } catch (e) {
     console.error("inbox reply save:", e instanceof Error ? e.message : e);
   }
+  return saved;
 }
 
 export async function setLiked(workspaceId: string, itemId: string, on: boolean) {

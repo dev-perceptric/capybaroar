@@ -9,6 +9,8 @@ import type { ApiPost, Ops } from "./types";
 export type GuardDeps = {
   /** The brand of each of these files that is in the workspace. Missing ids aren't in it. */
   mediaBrands(ids: string[]): Promise<Map<string, string | null>>;
+  /** The channel of an Inbox message in the workspace, or null when there's none. */
+  itemChannel(id: string): Promise<string | null>;
 };
 
 const notFound = (what: string) => new ApiError(404, "not_found", `${what} not found`);
@@ -46,6 +48,14 @@ export function brandOnly(ops: Ops, brandId: string, deps: GuardDeps): Ops {
       if (!own) throw notFound("Campaign");
     }
     await checkMedia([...(f.mediaIds ?? []), ...(f.thread ?? []).flatMap((t) => t.mediaIds), ...Object.values(f.settings ?? {}).map((s) => s.cover ?? "")]);
+  };
+  const ownChannelIds = async () => new Set((await ownChannels()).map((c) => c.id));
+  const ownInboxChannel = async (channelId: string) => {
+    if (!(await ownChannelIds()).has(channelId)) throw notFound("Channel");
+  };
+  const ownInboxItem = async (itemId: string) => {
+    const ch = await deps.itemChannel(itemId);
+    if (!ch || !(await ownChannelIds()).has(ch)) throw notFound("Message");
   };
   const ownResult = (p: ApiPost) => {
     if (p.brand_id !== brandId) throw new ApiError(500, "internal", "The post landed in another brand");
@@ -137,6 +147,40 @@ export function brandOnly(ops: Ops, brandId: string, deps: GuardDeps): Ops {
     },
     testWebhook: async () => {
       throw refused();
+    },
+    async inbox(q) {
+      const own = await ownChannelIds();
+      if (q.channelId && !own.has(q.channelId)) throw notFound("Channel");
+      const r = await ops.inbox(q);
+      return {
+        threads: r.threads.filter((t) => own.has(t.channel_id) && own.has(t.last.channel_id)),
+        open_count: r.open_count,
+        errors: Object.fromEntries(Object.entries(r.errors).filter(([c]) => own.has(c))),
+      };
+    },
+    async inboxThread(channelId, threadId) {
+      await ownInboxChannel(channelId);
+      const t = await ops.inboxThread(channelId, threadId);
+      if (t.items.some((i) => i.channel_id !== channelId)) throw new ApiError(500, "internal", "The thread has messages of another channel");
+      return t;
+    },
+    async replyInbox(itemId, text) {
+      await ownInboxItem(itemId);
+      const r = await ops.replyInbox(itemId, text);
+      // The answer is out by now, so an error would invite sending it twice: one that isn't the brand's is just not shown.
+      return r && (await ownChannelIds()).has(r.channel_id) ? r : null;
+    },
+    async suggestInboxReply(itemId) {
+      await ownInboxItem(itemId);
+      return ops.suggestInboxReply(itemId);
+    },
+    async likeInbox(itemId, on) {
+      await ownInboxItem(itemId);
+      return ops.likeInbox(itemId, on);
+    },
+    async setInboxStatus(channelId, threadId, status) {
+      await ownInboxChannel(channelId);
+      return ops.setInboxStatus(channelId, threadId, status);
     },
   };
   return guarded;
