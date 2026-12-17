@@ -8,6 +8,36 @@ export const ATTENTION: NotificationType[] = ["post.failed", "channel.reconnect"
 /** What a client's bell asks for: approval events only (null: every type). */
 export const bellTypes = (role: string): NotificationType[] | null => (role === "client" ? ["post.in_review", "post.approved", "post.rejected"] : null);
 
+/** How far back the bell looks, in days. */
+export const BELL_DAYS = 30;
+/** The most posts one Retry sends again. */
+export const RETRY_MAX = 100;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** How far ahead of the server a browser's clock may be when it says what it saw. */
+const CLOCK_SLACK_MS = 60 * 1000;
+
+/** The brands the bell reads: every brand the person may see (null: all), not the switcher's pick. The seen time is
+ *  one per person per workspace, so a bell that followed the switcher would mark the other brands' events read
+ *  without the person seeing them. */
+export const bellScope = (ctx: { brandIds: string[] | null }): string[] | null => ctx.brandIds;
+
+/** Events from the last BELL_DAYS days. */
+export const recentEvents = <T extends { at: string }>(events: T[], now: number): T[] => events.filter((e) => Date.parse(e.at) >= now - BELL_DAYS * DAY_MS);
+
+/** The posts one Retry sends again: each once, in the order given, at most RETRY_MAX. Anything not a string is dropped. */
+export function retryIds(ids: string[]): string[] {
+  if (!Array.isArray(ids)) throw new Error("Pick the posts to retry");
+  return [...new Set(ids.filter((id): id is string => typeof id === "string" && id.length > 0))].slice(0, RETRY_MAX);
+}
+
+/** A "seen up to" time from the browser, as ISO. Throws unless it's a date no more than a minute ahead of `now`. */
+export function seenTime(at: string, now: number): string {
+  const ms = typeof at === "string" && at ? Date.parse(at) : NaN;
+  if (Number.isNaN(ms)) throw new Error("Invalid time");
+  if (ms > now + CLOCK_SLACK_MS) throw new Error("That time is in the future");
+  return new Date(ms).toISOString();
+}
+
 export type BellAction =
   | { kind: "retry"; postIds: string[]; channelId: string }
   | { kind: "reconnect" }

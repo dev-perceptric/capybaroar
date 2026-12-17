@@ -32,6 +32,7 @@ export const AUDIT_ACTIONS = {
   "post.deleted": "Deleted a post",
   "post.deleted_everywhere": "Deleted a post on the networks",
   "post.edited_live": "Edited a published post",
+  "post.retried": "Retried failed posts",
   "media.deleted": "Deleted a file",
   "api_key.created": "Made an API key",
   "api_key.deleted": "Deleted an API key",

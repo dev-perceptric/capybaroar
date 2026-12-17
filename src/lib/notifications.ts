@@ -1,5 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import type { BrandCtx } from "./brands";
+import { bellScope, bellTypes, groupEvents, recentEvents, unreadCount, type BellGroup } from "./notificationGroups";
 import { TIE_ROOM, fromDecision, fromReconnect, fromReview, fromTarget, inScope, mergePage, type ApiNotification, type Cursor, type DecisionRow, type NotificationPage, type NotificationType, type LostRow, type ReviewRow, type TargetRow } from "./api/notifications";
 
 // The notifications list, read from where each event already lives (rules and merging in api/notifications.ts):
@@ -64,4 +66,32 @@ export async function listNotifications(workspaceId: string, scope: string[] | n
   const lists = await Promise.all(wanted.map((x) => x.run(db, q.limit + TIE_ROOM)));
   const page = mergePage(lists, q.limit, q.cursor);
   return { ...page, notifications: page.notifications.filter((n) => inScope(n, scope)) };
+}
+
+/** How many of the newest events the bell reads before grouping. */
+export const BELL_EVENTS = 200;
+export { bellTypes };
+
+/** The bell: the newest events of the last 30 days in the brands this person may see (approval events only for a
+ *  client), grouped, with how many groups are unread since their seen time for this workspace. */
+export async function bellFeed(ctx: BrandCtx): Promise<{ groups: BellGroup[]; unread: number; seenAt: string | null }> {
+  const [page, seenAt] = await Promise.all([
+    listNotifications(ctx.workspaceId, bellScope(ctx), { limit: BELL_EVENTS, cursor: null, types: bellTypes(ctx.role) }),
+    readSeen(ctx.userId, ctx.workspaceId),
+  ]);
+  const groups = groupEvents(recentEvents(page.notifications, Date.now()), seenAt);
+  return { groups, unread: unreadCount(groups), seenAt };
+}
+
+async function readSeen(userId: string, workspaceId: string): Promise<string | null> {
+  const { data, error } = await adminClient().from("notification_seen").select("seen_at").eq("user_id", userId).eq("workspace_id", workspaceId).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data?.seen_at as string | undefined) ?? null;
+}
+
+/** Remember that this person has seen everything up to `at` in this workspace. Never moves the time back
+ *  (mark_notifications_seen, 056_notification_bell.sql). */
+export async function markSeen(userId: string, workspaceId: string, at: string): Promise<void> {
+  const { error } = await adminClient().rpc("mark_notifications_seen", { p_user: userId, p_workspace: workspaceId, p_at: at });
+  if (error) throw new Error(error.message);
 }

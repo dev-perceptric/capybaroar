@@ -28,7 +28,7 @@ test("every action is in exactly one filter group, and All filters nothing", () 
     const groups = AUDIT_GROUPS.filter((g) => g.value !== "all" && actionsFor(g.value)!.includes(a as never));
     assert.equal(groups.length, 1, `${a} is in ${groups.length} groups`);
   }
-  assert.deepEqual(actionsFor("posts"), ["post.deleted", "post.deleted_everywhere", "post.edited_live", "media.deleted"]);
+  assert.deepEqual(actionsFor("posts"), ["post.deleted", "post.deleted_everywhere", "post.edited_live", "post.retried", "media.deleted"]);
   assert.ok(actionsFor("api")!.includes("webhook.created"));
   assert.ok(actionsFor("api")!.includes("app.connected"));
   assert.ok(actionsFor("auth")!.every((a) => a.startsWith("auth.")));

@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { ApiNotification } from "../src/lib/api/notifications";
-import { bellTypes, groupEvents, reasonKey, unreadCount } from "../src/lib/notificationGroups";
+import { BELL_DAYS, RETRY_MAX, bellScope, bellTypes, groupEvents, reasonKey, recentEvents, retryIds, seenTime, unreadCount } from "../src/lib/notificationGroups";
 
 const CH = "11111111-1111-4111-8111-111111111111";
 const CH2 = "22222222-2222-4222-8222-222222222222";
@@ -102,4 +102,40 @@ test("groups are newest first and keep post ids once each", () => {
 test("a client's bell asks only for approval events", () => {
   assert.deepEqual(bellTypes("client"), ["post.in_review", "post.approved", "post.rejected"]);
   assert.equal(bellTypes("owner"), null);
+});
+
+test("the bell reads every brand the person may see, whichever brand is picked", () => {
+  // Seen time is one per person per workspace, so the bell can't follow the switcher: marking brand A read would
+  // also mark brand B's events read without the person ever seeing them.
+  const editor = { brandIds: ["brand-a", "brand-b"], scope: ["brand-a"], brand: { id: "brand-a" } };
+  assert.deepEqual(bellScope(editor), ["brand-a", "brand-b"]);
+  assert.deepEqual(bellScope({ ...editor, scope: ["brand-b"], brand: { id: "brand-b" } }), ["brand-a", "brand-b"]);
+  assert.equal(bellScope({ brandIds: null, scope: ["brand-a"], brand: { id: "brand-a" } }), null);
+});
+
+test("the bell ignores events older than 30 days", () => {
+  const now = Date.UTC(2030, 1, 1);
+  const day = 24 * 60 * 60 * 1000;
+  const at = (ms: number) => new Date(ms).toISOString();
+  const events = [failed(1, { id: "new", at: at(now - day) }), failed(2, { id: "edge", at: at(now - BELL_DAYS * day) }), failed(3, { id: "old", at: at(now - BELL_DAYS * day - 1) })];
+  assert.deepEqual(recentEvents(events, now).map((e) => e.id), ["new", "edge"]);
+});
+
+test("one Retry sends each post once, in order, at most 100", () => {
+  assert.equal(RETRY_MAX, 100);
+  assert.deepEqual(retryIds(["b", "a", "b", "c", "a"]), ["b", "a", "c"]);
+  const many = Array.from({ length: 150 }, (_, i) => `post-${i}`);
+  assert.deepEqual(retryIds([...many, ...many]), many.slice(0, 100));
+  assert.deepEqual(retryIds(["a", 7, null, "b"] as unknown as string[]), ["a", "b"]);
+  assert.throws(() => retryIds("a" as unknown as string[]));
+});
+
+test("a seen time must be a date and not ahead of the server by more than a minute", () => {
+  const now = Date.UTC(2030, 0, 1, 12);
+  assert.equal(seenTime("2030-01-01T11:00:00.000Z", now), "2030-01-01T11:00:00.000Z");
+  assert.equal(seenTime("2030-01-01T12:00:59+00:00", now), "2030-01-01T12:00:59.000Z");
+  assert.throws(() => seenTime("2030-01-01T12:01:01Z", now));
+  assert.throws(() => seenTime("yesterday", now));
+  assert.throws(() => seenTime("", now));
+  assert.throws(() => seenTime(12 as unknown as string, now));
 });
