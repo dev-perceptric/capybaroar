@@ -1,5 +1,6 @@
 import "server-only";
-import { channelGroups, composerData, loadCampaigns, loadComments, loadPosts, loadResults } from "@/app/(app)/calendar/actions";
+import { channelGroups, composerData, loadCampaigns, loadComments, loadPost, loadPosts, loadResults } from "@/app/(app)/calendar/actions";
+import { loadBell } from "@/app/(app)/notifications/actions";
 import { loadThread, loadThreads } from "@/app/(app)/inbox/actions";
 import { generationsStatus } from "@/app/(app)/media/actions";
 import { recentChats } from "@/app/(app)/agents/actions";
@@ -9,7 +10,7 @@ import { recentChats } from "@/app/(app)/agents/actions";
 // behind the reads. These go through GET /api/app/<name> instead (src/app/api/app/[read]/route.ts, src/lib/read.ts):
 // they run side by side and never hold up a save. Each is the same function the action was, with the same checks
 // (getCtx, brand scope, access). Only reads belong here: nothing that changes data.
-export const READS = { loadPosts, loadCampaigns, composerData, loadComments, loadResults, channelGroups, loadThread, loadThreads, generationsStatus, recentChats };
+export const READS = { loadPosts, loadPost, loadCampaigns, composerData, loadComments, loadResults, channelGroups, loadThread, loadThreads, generationsStatus, recentChats, loadBell };
 
 export type Reads = typeof READS;
 export type ReadName = keyof Reads;

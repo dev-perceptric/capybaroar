@@ -1,6 +1,7 @@
 import { RailScript, Sidebar } from "@/components/Sidebar";
 import { getBrandCtx } from "@/lib/brands";
 import { openCount } from "@/lib/inbox";
+import { bellFeed } from "@/lib/notifications";
 import { pendingFor } from "@/lib/policies";
 import { PolicyNotice } from "@/components/PolicyNotice";
 
@@ -9,6 +10,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // The inbox count streams in after the page: started here, awaited by the sidebar's badge behind a Suspense boundary,
   // so no page waits on it.
   const inbox = ctx.role === "client" ? 0 : openCount(ctx.workspaceId, ctx.scope).catch(() => 0);
+  // The bell streams the same way. It reads every brand this person may see, not only the picked one.
+  const bell = bellFeed(ctx).then(
+    ({ groups, unread }) => ({ groups, unread }),
+    () => ({ groups: [], unread: 0 }),
+  );
   const policy = await pendingFor(ctx.userId);
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-shell md:flex-row">
@@ -18,6 +24,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         email={ctx.email}
         workspace={ctx.workspaceName}
         inbox={inbox}
+        bell={bell}
         switcher={{ role: ctx.role, brands: ctx.brands, brand: ctx.brand?.id ?? null, workspaces: ctx.workspaces, workspaceId: ctx.workspaceId }}
       />
       {/* The page: one white panel on the gray shell, 8px from its edges. Keyed by brand and workspace, so a switch

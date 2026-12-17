@@ -9,10 +9,12 @@ import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
 import { Logo } from "./Logo";
 import { SidebarChats } from "./AgentChats";
+import { NotificationBell } from "./NotificationBell";
 import { signOut } from "@/app/login/actions";
 import { switchBrand, switchWorkspace } from "@/app/(app)/actions";
 import type { Brand } from "@/lib/brands";
 import type { Role } from "@/lib/session";
+import type { BellGroup } from "@/lib/notificationGroups";
 import { onInboxCount } from "@/lib/inboxCount";
 
 const ITEMS = [
@@ -27,7 +29,8 @@ const ITEMS = [
 ];
 
 // Sidebar links sit on the gray shell, like Claritia's rail: no group titles, the open page a white chip on a soft ring
-// with a medium label and its icon on a small yellow square. Settings is at the bottom, above the account.
+// with a medium label and its icon on a small yellow square. Notifications and Settings are at the bottom, above the
+// account.
 // On a computer the sidebar collapses to icons (`rail:` classes, set by data-rail on <html>): RailScript in the app
 // layout sets it from localStorage before the first paint, so a collapsed sidebar never opens wide first.
 const item = "group relative flex h-8 shrink-0 items-center max-md:h-11 gap-2 rounded-md px-2 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-instant)] rail:w-9 rail:justify-center rail:self-center rail:px-0 [&_svg]:size-4";
@@ -110,7 +113,10 @@ function NavLink({ href, label, icon, count }: { href: string; label: string; ic
 
 export type Switcher = { role: Role; brands: Brand[]; brand: string | null; workspaces: { id: string; name: string }[]; workspaceId: string };
 
-export function Sidebar({ name, email, workspace, switcher, inbox = 0 }: { name: string; email: string; workspace: string; switcher: Switcher; inbox?: number | Promise<number> }) {
+type BellFeed = Promise<{ groups: BellGroup[]; unread: number }>;
+const NO_BELL: BellFeed = Promise.resolve({ groups: [], unread: 0 });
+
+export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO_BELL }: { name: string; email: string; workspace: string; switcher: Switcher; inbox?: number | Promise<number>; bell?: BellFeed }) {
   const rail = useRail();
   return (
     <aside className="flex shrink-0 flex-col gap-2 border-b border-line px-3 pt-2.5 pb-2 md:w-[240px] md:gap-3 md:border-b-0 md:pt-4 md:pb-3 rail:w-[60px] rail:px-2">
@@ -133,11 +139,15 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0 }: { name:
         {/* Everyone has Settings: people who don't run the workspace get their own account there (two-step sign-in,
             devices, their data, sign out). */}
         <span className="contents md:hidden">
+          <NotificationBell initial={bell} brand={switcher.brand} className={`${item} ${itemOff}`} />
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
         </span>
       </nav>
       <div className="hidden flex-col gap-2 md:flex">
-        <NavLink href="/settings" label="Settings" icon={<Settings />} />
+        <div className="flex flex-col gap-0.5">
+          <NotificationBell initial={bell} brand={switcher.brand} rail={rail} className={`${item} ${itemOff}`} />
+          <NavLink href="/settings" label="Settings" icon={<Settings />} />
+        </div>
         <div className="flex items-center gap-2 border-t border-line px-1 pt-3 rail:flex-col rail:px-0">
           <span title={rail ? `${name}, ${email}` : undefined} className="flex">
             <Avatar label={name} size={28} />

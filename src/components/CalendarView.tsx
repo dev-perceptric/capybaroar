@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 
 const noop = () => () => {};
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, CalendarDays, Check, ChevronLeft, ChevronRight, Flag, Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import { Badge, Button, Empty, IconButton, LinkButton, Page, Segmented } from "@/components/ui";
 import { Select } from "@/components/Select";
@@ -53,7 +53,9 @@ type Initial = { from: string; to: string; posts: PostRow[] };
 let usedSeed = "";
 
 export function CalendarView({ channels, initial, access }: { channels: Channel[]; initial?: Initial; access: Access }) {
-  const startNew = useSearchParams().has("new") && access.write;
+  const params = useSearchParams();
+  const startNew = params.has("new") && access.write;
+  const linked = params.get("post");
   const [mode, setMode] = useState<Mode>("week");
   const [anchor, setAnchor] = useState(() => new Date());
   const [compose, setCompose] = useState<{ at?: Date; post?: PostRow; stepped?: boolean } | null>(() => (startNew ? {} : null));
@@ -153,6 +155,29 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     reload();
   };
   const open = (p: PostRow) => setCompose({ post: p });
+  // `?post=<id>` (the notification bell's Open): load that post, move the calendar to its day and open it the way a
+  // click on it does, once, then drop the param. It may be outside the range on screen, so it's fetched by id.
+  const router = useRouter();
+  const path = usePathname();
+  const opened = useRef<string | null>(null);
+  useEffect(() => {
+    if (!linked) {
+      opened.current = null;
+      return;
+    }
+    if (opened.current === linked) return;
+    opened.current = linked;
+    const rest = new URLSearchParams(params.toString());
+    rest.delete("post");
+    router.replace(rest.size ? `${path}?${rest}` : path, { scroll: false });
+    read("loadPost", linked).then(
+      (p) => {
+        if (p.publish_at) setAnchor(new Date(p.publish_at));
+        setCompose({ post: p });
+      },
+      (e: unknown) => void tell("Couldn't open the post", e instanceof Error ? e.message : String(e)),
+    );
+  }, [linked, params, path, router]);
   // The arrows in the post editor: the post before and after this one among the posts on screen, by time.
   const near = compose?.post ? neighbors(shown, compose.post.id) : null;
   const nav: PostNav | undefined = near

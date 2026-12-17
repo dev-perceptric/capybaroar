@@ -3,7 +3,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { canApprove, getCtx, writerCtx } from "@/lib/session";
 import { getBrandCtx, homeBrand } from "@/lib/brands";
-import { approvePost, assertPostAccess, deletePost, duplicatePost, listComments, postResults, postsBetween, rejectPost, reschedulePost, savePost, type PostStatus, type SaveInput } from "@/lib/posts";
+import { approvePost, assertPostAccess, deletePost, duplicatePost, getPost, listComments, postResults, postsBetween, rejectPost, reschedulePost, savePost, type PostStatus, type SaveInput } from "@/lib/posts";
 import { listMedia, setAlt } from "@/lib/media";
 import type { ChannelResult, PlanItem } from "@/lib/unpublisher";
 import { postTarget, record } from "@/lib/auditActor";
@@ -23,6 +23,16 @@ const actor = async () => {
 export async function loadPosts(from: string, to: string) {
   const b = await getBrandCtx();
   return postsBetween(b.workspaceId, new Date(from), new Date(to), b.scope);
+}
+
+/** One post, for a link that opens it on the calendar (`/calendar?post=<id>`, from the notification bell). */
+export async function loadPost(id: string) {
+  const ctx = await getCtx();
+  if (typeof id !== "string" || !id) throw new Error("Post not found");
+  await assertPostAccess(ctx.workspaceId, id, ctx.brandIds);
+  const post = await getPost(ctx.workspaceId, id);
+  if (!post || post.status === "deleted") throw new Error("Post not found");
+  return post;
 }
 
 export async function save(input: SaveInput): Promise<{ error?: string; id?: string; publishAt?: string | null; status?: PostStatus }> {

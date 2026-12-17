@@ -87,8 +87,8 @@ test("events at or before the seen time are read", () => {
   assert.equal(unreadCount(groupEvents([at(4)], null)), 1);
 });
 
-test("groups are newest first and keep post ids once each", () => {
-  const events = [failed(1), failed(2), failed(4, { post_id: "post-1" }), failed(3, { channel_id: CH2 }), ev({ id: "review:x", type: "post.in_review", at: "2031-01-01T00:00:00.000Z", post_id: "px" })];
+test("groups are newest first, keep post ids once each, and carry the newest event's brand", () => {
+  const events = [failed(1, { brand_id: "brand-old" }), failed(2), failed(4, { post_id: "post-1", brand_id: "brand-new" }), failed(3, { channel_id: CH2 }), ev({ id: "review:x", type: "post.in_review", at: "2031-01-01T00:00:00.000Z", post_id: "px" })];
   const groups = groupEvents(events, null);
   assert.equal(groups[0].key, "review:x");
   const times = groups.map((g) => Date.parse(g.at));
@@ -97,6 +97,8 @@ test("groups are newest first and keep post ids once each", () => {
   assert.equal(g.count, 3);
   assert.deepEqual(g.post_ids, ["post-1", "post-2"]);
   assert.equal(g.at, failed(4).at);
+  assert.equal(g.brand_id, "brand-new");
+  assert.equal(groups[0].brand_id, null);
 });
 
 test("a client's bell asks only for approval events", () => {

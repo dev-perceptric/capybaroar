@@ -50,6 +50,8 @@ export type BellGroup = {
   type: NotificationType;
   at: string;
   count: number;
+  /** The newest event's brand: Open switches to it first when another brand is picked. */
+  brand_id: string | null;
   channel_id: string | null;
   channel_name: string | null;
   network: string | null;
@@ -107,6 +109,7 @@ export function groupEvents(events: ApiNotification[], seenAt: string | null): B
       type: newest.type,
       at: newest.at,
       count: sorted.length,
+      brand_id: newest.brand_id,
       channel_id: newest.channel_id,
       channel_name: newest.channel_name,
       network: newest.network,
