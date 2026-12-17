@@ -151,7 +151,7 @@ function Bell({ initial, brand, rail, className }: { initial: Promise<Feed>; bra
               {feed.groups.length ? (
                 <ul className="flex flex-col p-1.5">
                   {feed.groups.map((g) => (
-                    <BellItem key={g.key} g={g} brand={brand} onDone={() => void reload()} onLeave={() => setOpen(null)} />
+                    <BellItem key={g.key} g={g} brand={brand} seen={seen} onDone={() => void reload()} onLeave={() => setOpen(null)} />
                   ))}
                 </ul>
               ) : (
@@ -206,7 +206,7 @@ function Face({ g }: { g: BellGroup }) {
   return <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-hover text-muted [&_svg]:size-3.5">{icon}</span>;
 }
 
-function BellItem({ g, brand, onDone, onLeave }: { g: BellGroup; brand: string | null; onDone: () => void; onLeave: () => void }) {
+function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: string | null; seen: string | null; onDone: () => void; onLeave: () => void }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const a = g.action;
@@ -224,16 +224,21 @@ function BellItem({ g, brand, onDone, onLeave }: { g: BellGroup; brand: string |
     }
   };
 
-  const openPost = async (postId: string) => {
-    // The calendar shows the brand picked in the switcher: move to the post's brand first when one other brand is picked.
-    if (brand && g.brand_id && g.brand_id !== brand) {
-      setBusy(true);
-      const r = await switchBrand(g.brand_id);
+  // The calendar and channels show the brand picked in the switcher: move to the row's brand first when one other brand is picked.
+  const go = async (href: string) => {
+    setBusy(true);
+    try {
+      if (brand && g.brand_id && g.brand_id !== brand) {
+        const r = await switchBrand(g.brand_id);
+        if (r.error) return await tell("Couldn't switch brand", r.error);
+      }
+      onLeave();
+      router.push(href);
+    } catch (e) {
+      await tell("Couldn't switch brand", e instanceof Error ? e.message : String(e));
+    } finally {
       setBusy(false);
-      if (r.error) return tell("Couldn't switch", r.error);
     }
-    onLeave();
-    router.push(`/calendar?post=${encodeURIComponent(postId)}`);
   };
 
   const button = () => {
@@ -245,15 +250,13 @@ function BellItem({ g, brand, onDone, onLeave }: { g: BellGroup; brand: string |
       );
     if (a?.kind === "reconnect")
       return (
-        <span onClick={onLeave} className="contents">
-          <LinkButton href="/channels" variant="ghost" size="sm">
-            Reconnect
-          </LinkButton>
-        </span>
+        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void go("/channels")}>
+          Reconnect
+        </Button>
       );
     if (a?.kind === "open")
       return (
-        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void openPost(a.postId)}>
+        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void go(`/calendar?post=${encodeURIComponent(a.postId)}`)}>
           Open
         </Button>
       );
@@ -266,11 +269,12 @@ function BellItem({ g, brand, onDone, onLeave }: { g: BellGroup; brand: string |
     return null;
   };
 
+  const unread = g.unread && (!seen || time(g.at) > time(seen));
   const title = TITLES[g.type](g);
   const detail = g.reason ?? g.text;
   return (
-    <li tabIndex={0} aria-label={g.unread ? `${title}, unread` : title} className="relative flex gap-3 rounded-md py-2.5 pr-2 pl-4 outline-none focus-visible:shadow-focus">
-      {g.unread ? <span aria-hidden="true" className="absolute top-[22px] left-1.5 size-1.5 rounded-full bg-signal" /> : null}
+    <li tabIndex={0} aria-label={unread ? `${title}, unread` : title} className="relative flex gap-3 rounded-md py-2.5 pr-2 pl-4 outline-none focus-visible:shadow-focus">
+      {unread ? <span aria-hidden="true" className="absolute top-[22px] left-1.5 size-1.5 rounded-full bg-signal" /> : null}
       <Face g={g} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

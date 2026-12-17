@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { ApiNotification } from "../src/lib/api/notifications";
-import { BELL_DAYS, RETRY_MAX, bellScope, bellTypes, groupEvents, reasonKey, recentEvents, retryIds, seenTime, unreadCount } from "../src/lib/notificationGroups";
+import { BELL_DAYS, BELL_OTHER_EVENTS, mergeBellReads, RETRY_MAX, bellScope, bellTypes, groupEvents, reasonKey, recentEvents, retryIds, seenTime, unreadCount } from "../src/lib/notificationGroups";
 
 const CH = "11111111-1111-4111-8111-111111111111";
 const CH2 = "22222222-2222-4222-8222-222222222222";
@@ -140,4 +140,18 @@ test("a seen time must be a date and not ahead of the server by more than a minu
   assert.throws(() => seenTime("yesterday", now));
   assert.throws(() => seenTime("", now));
   assert.throws(() => seenTime(12 as unknown as string, now));
+});
+
+test("250 published events do not hide one older failure", () => {
+  const published = Array.from({ length: 250 }, (_, i) =>
+    ev({ id: `pub:${i}`, type: "post.published", at: new Date(Date.UTC(2030, 0, 2, 0, i)).toISOString(), url: "https://example.com" }),
+  );
+  const older = failed(1);
+  // The bell reads attention events and published ones separately; only the newest few published ones come back.
+  const merged = mergeBellReads([older], published.slice(-BELL_OTHER_EVENTS).reverse());
+  assert.equal(merged.length, BELL_OTHER_EVENTS + 1);
+  assert.equal(merged[0].id, "pub:249");
+  assert.equal(merged.at(-1)?.id, older.id);
+  assert.equal(unreadCount(groupEvents(merged, null)), 1);
+  assert.equal(mergeBellReads([older], [older]).length, 1);
 });

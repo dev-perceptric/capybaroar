@@ -8,6 +8,17 @@ export const ATTENTION: NotificationType[] = ["post.failed", "channel.reconnect"
 /** What a client's bell asks for: approval events only (null: every type). */
 export const bellTypes = (role: string): NotificationType[] | null => (role === "client" ? ["post.in_review", "post.approved", "post.rejected"] : null);
 
+/** Quiet events (published, approved) the bell reads next to the attention ones, so they can't push a failure out. */
+export const BELL_OTHER_EVENTS = 30;
+export const QUIET: NotificationType[] = ["post.published", "post.approved"];
+
+/** The two bell reads as one list: each event once (by id), newest first. */
+export function mergeBellReads(attention: ApiNotification[], other: ApiNotification[]): ApiNotification[] {
+  const byId = new Map<string, ApiNotification>();
+  for (const e of [...attention, ...other]) byId.set(e.id, e);
+  return [...byId.values()].sort(newestFirst);
+}
+
 /** How far back the bell looks, in days. */
 export const BELL_DAYS = 30;
 /** The most posts one Retry sends again. */
