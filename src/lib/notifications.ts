@@ -1,10 +1,10 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
-import { TIE_ROOM, fromDecision, fromReconnect, fromReview, fromTarget, inScope, mergePage, type ApiNotification, type Cursor, type DecisionRow, type NotificationPage, type NotificationType, type ReconnectRow, type ReviewRow, type TargetRow } from "./api/notifications";
+import { TIE_ROOM, fromDecision, fromReconnect, fromReview, fromTarget, inScope, mergePage, type ApiNotification, type Cursor, type DecisionRow, type NotificationPage, type NotificationType, type LostRow, type ReviewRow, type TargetRow } from "./api/notifications";
 
 // The notifications list, read from where each event already lives (rules and merging in api/notifications.ts):
 // published and failed channels (post_targets), posts waiting for approval (posts in review), approval decisions
-// (post_comments) and channels to reconnect (channels). Five small indexed reads per page, nothing stored.
+// (post_comments) and channels to reconnect (channel_lost). Five small indexed reads per page, nothing stored.
 
 export type NotificationQuery = { limit: number; cursor: Cursor | null; types: NotificationType[] | null };
 
@@ -52,10 +52,10 @@ export async function listNotifications(workspaceId: string, scope: string[] | n
     {
       type: ["channel.reconnect"],
       run: async (db, n) => {
-        let r = db.from("channels").select("id, name, network, brand_id, reconnect_at").eq("workspace_id", workspaceId).eq("status", "reconnect").not("reconnect_at", "is", null);
+        let r = db.from("channel_lost").select("id, channel_id, brand_id, lost_at, resolved_at, channels(name, network)").eq("workspace_id", workspaceId);
         if (scope) r = r.in("brand_id", scope);
-        if (until) r = r.lte("reconnect_at", until);
-        return rows<ReconnectRow>(await r.order("reconnect_at", { ascending: false }).limit(n)).map(fromReconnect).filter(present);
+        if (until) r = r.lte("lost_at", until);
+        return rows<LostRow>(await r.order("lost_at", { ascending: false }).limit(n)).map(fromReconnect);
       },
     },
   ];

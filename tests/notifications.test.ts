@@ -50,24 +50,31 @@ test("rows become events with the link, the reason and who decided", () => {
   const post = { id: A, brand_id: B, text: "  Launch\nday is here  " };
   const ch = { name: "Acme on X", network: "x" };
   const out = fromTarget("post.published", { id: "t1", channel_id: A, url: "https://x.com/a/1", error: null, published_at: "2030-01-02T09:00:00Z", posts: [post], channels: ch })!;
-  assert.deepEqual(out, { id: "published:t1", type: "post.published", at: "2030-01-02T09:00:00Z", brand_id: B, post_id: A, channel_id: A, channel_name: "Acme on X", network: "x", text: "Launch day is here", url: "https://x.com/a/1", reason: null, by: null });
+  assert.deepEqual(out, { id: "published:t1", type: "post.published", at: "2030-01-02T09:00:00Z", brand_id: B, post_id: A, channel_id: A, channel_name: "Acme on X", network: "x", text: "Launch day is here", url: "https://x.com/a/1", reason: null, by: null, resolved_at: null });
   const failed = fromTarget("post.failed", { id: "t2", channel_id: A, url: null, error: "Video too long", failed_at: "2030-01-02T09:01:00Z", posts: post, channels: [ch] })!;
   assert.equal(failed.reason, "Video too long");
   assert.equal(failed.id, "failed:t2");
   assert.equal(fromTarget("post.failed", { id: "t3", channel_id: A, failed_at: null, posts: post, channels: ch }), null);
   assert.equal(fromTarget("post.published", { id: "t4", channel_id: A, published_at: "2030-01-02T09:00:00Z", posts: [], channels: ch }), null);
-  assert.deepEqual(fromReview({ id: A, brand_id: null, text: "", updated_at: "2030-01-01T00:00:00Z" }), { id: `review:${A}`, type: "post.in_review", at: "2030-01-01T00:00:00Z", brand_id: null, post_id: A, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null });
+  assert.deepEqual(fromReview({ id: A, brand_id: null, text: "", updated_at: "2030-01-01T00:00:00Z" }), { id: `review:${A}`, type: "post.in_review", at: "2030-01-01T00:00:00Z", brand_id: null, post_id: A, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null, resolved_at: null });
   const rejected = fromDecision({ id: 9, kind: "rejected", author_name: "Dana", body: " Fix the date ", created_at: "2030-01-03T00:00:00Z", posts: post })!;
   assert.deepEqual([rejected.type, rejected.reason, rejected.by, rejected.id], ["post.rejected", "Fix the date", "Dana", "rejected:9"]);
   const approved = fromDecision({ id: 10, kind: "approved", author_name: "", body: "", created_at: "2030-01-03T00:00:00Z", posts: post })!;
   assert.deepEqual([approved.type, approved.reason, approved.by], ["post.approved", null, null]);
-  assert.equal(fromReconnect({ id: A, name: "Page", network: "facebook", brand_id: B, reconnect_at: null }), null);
-  assert.equal(fromReconnect({ id: A, name: "Page", network: "facebook", brand_id: B, reconnect_at: "2030-01-04T00:00:00Z" })!.channel_name, "Page");
+  const open = fromReconnect({ id: "L1", channel_id: A, brand_id: B, lost_at: "2030-01-04T00:00:00Z", resolved_at: null, channels: { name: "Page", network: "facebook" } });
+  assert.deepEqual([open.id, open.at, open.channel_id, open.channel_name, open.network, open.resolved_at], ["reconnect:L1", "2030-01-04T00:00:00Z", A, "Page", "facebook", null]);
   assert.equal(preview("x".repeat(500))!.length, 140);
   assert.equal(preview(" \n "), null);
 });
 
-test("only the key's brands: an event of no brand only when every brand is allowed", () => {
+test("a fixed disconnect stays in the list with its fix time", () => {
+  const fixed = fromReconnect({ id: "L2", channel_id: A, brand_id: B, lost_at: "2030-01-04T00:00:00Z", resolved_at: "2030-01-05T00:00:00Z", channels: [{ name: "Page", network: "facebook" }] });
+  assert.equal(fixed.id, "reconnect:L2");
+  assert.equal(fixed.resolved_at, "2030-01-05T00:00:00Z");
+  assert.equal(fixed.channel_name, "Page");
+});
+
+test("only the key\'s brands: an event of no brand only when every brand is allowed", () => {
   assert.equal(inScope({ brand_id: A }, null), true);
   assert.equal(inScope({ brand_id: null }, null), true);
   assert.equal(inScope({ brand_id: A }, [A]), true);
@@ -75,7 +82,7 @@ test("only the key's brands: an event of no brand only when every brand is allow
   assert.equal(inScope({ brand_id: null }, [A]), false);
 });
 
-const ev = (id: string, at: string, type: ApiNotification["type"] = "post.published"): ApiNotification => ({ id, type, at, brand_id: null, post_id: null, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null });
+const ev = (id: string, at: string, type: ApiNotification["type"] = "post.published"): ApiNotification => ({ id, type, at, brand_id: null, post_id: null, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null, resolved_at: null });
 
 test("a page is newest first, with no event twice and nothing past the cursor", () => {
   const page = mergePage(

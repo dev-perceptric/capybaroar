@@ -8,7 +8,7 @@ import { bad } from "./input";
 export const NOTIFICATION_TYPES = ["post.published", "post.failed", "post.in_review", "post.approved", "post.rejected", "channel.reconnect"] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
-/** One event. reason: why a post failed, or what a rejection asked to change. by: who approved or rejected it. */
+/** One event. reason: why a post failed, or what a rejection asked to change. by: who approved or rejected it. resolved_at: when a channel.reconnect was fixed (null on every other event, and while the channel still needs a reconnect). */
 export type ApiNotification = {
   id: string;
   type: NotificationType;
@@ -22,6 +22,7 @@ export type ApiNotification = {
   url: string | null;
   reason: string | null;
   by: string | null;
+  resolved_at: string | null;
 };
 
 export type NotificationPage = { notifications: ApiNotification[]; next_cursor: string | null };
@@ -129,9 +130,9 @@ const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ?
 export type TargetRow = { id: string; channel_id: string; url?: string | null; error?: string | null; published_at?: string | null; failed_at?: string | null; posts: PostRef | PostRef[]; channels: ChannelRef | ChannelRef[] };
 export type ReviewRow = { id: string; brand_id: string | null; text: string | null; updated_at: string };
 export type DecisionRow = { id: number | string; kind: "approved" | "rejected"; author_name: string | null; body: string | null; created_at: string; posts: PostRef | PostRef[] };
-export type ReconnectRow = { id: string; name: string; network: string; brand_id: string | null; reconnect_at: string | null };
+export type LostRow = { id: string; channel_id: string; brand_id: string | null; lost_at: string; resolved_at: string | null; channels: ChannelRef | ChannelRef[] };
 
-const base = { post_id: null, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null } as const;
+const base = { post_id: null, channel_id: null, channel_name: null, network: null, text: null, url: null, reason: null, by: null, resolved_at: null } as const;
 
 export function fromTarget(type: "post.published" | "post.failed", t: TargetRow): ApiNotification | null {
   const p = one(t.posts);
@@ -163,7 +164,8 @@ export function fromDecision(d: DecisionRow): ApiNotification | null {
   return { ...base, id: `${d.kind}:${d.id}`, type: approved ? "post.approved" : "post.rejected", at: d.created_at, brand_id: p.brand_id, post_id: p.id, text: preview(p.text), reason: approved ? null : d.body?.trim() || null, by: d.author_name?.trim() || null };
 }
 
-export function fromReconnect(c: ReconnectRow): ApiNotification | null {
-  if (!c.reconnect_at) return null;
-  return { ...base, id: `reconnect:${c.id}`, type: "channel.reconnect", at: c.reconnect_at, brand_id: c.brand_id, channel_id: c.id, channel_name: c.name, network: c.network };
+/** One disconnect from channel_lost: its own event (by the loss id), kept after the channel is fixed. */
+export function fromReconnect(r: LostRow): ApiNotification {
+  const c = one(r.channels);
+  return { ...base, id: `reconnect:${r.id}`, type: "channel.reconnect", at: r.lost_at, brand_id: r.brand_id, channel_id: r.channel_id, channel_name: c?.name ?? null, network: c?.network ?? null, resolved_at: r.resolved_at };
 }

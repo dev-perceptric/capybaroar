@@ -137,7 +137,7 @@ export const TOOLS: Tool[] = [
   {
     name: "list_notifications",
     title: "List notifications",
-    description: `Recent events, newest first: posts published (with the link), posts failed (with the reason), posts waiting for approval, approved or rejected (with the comment), and channels that need reconnecting. Up to ${MAX_NOTIFICATIONS} a page; send next_cursor as cursor for the next page.`,
+    description: `Recent events, newest first: posts published (with the link), posts failed (with the reason), posts waiting for approval, approved or rejected (with the comment), and channels that need reconnecting (channel.reconnect events stay after the fix, with resolved_at). Up to ${MAX_NOTIFICATIONS} a page; send next_cursor as cursor for the next page.`,
     inputSchema: {
       type: "object",
       properties: {
