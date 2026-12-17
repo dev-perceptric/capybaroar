@@ -91,6 +91,8 @@ export const WORKSPACE_TABLES: TableSpec[] = [
   { table: "oauth_clients", file: "connected_app_names", columns: ["id", "name", "created_at"], order: ["id"], scope: { col: "id", parent: "connected_apps", key: "client_id" } },
   { table: "credit_entries", columns: ["id", "workspace_id", "key", "kind", "seq", "bucket", "period", "lot", "expires_at", "amount", "brand_id", "user_id", "tool", "model", "post_id", "note", "created_at"], order: ["id"], scope: ws() },
   { table: "alerts", columns: ["id", "workspace_id", "kind", "ref", "sent_at"], order: ["id"], scope: ws() },
+  { table: "channel_lost", columns: ["id", "workspace_id", "channel_id", "brand_id", "lost_at", "resolved_at"], order: ["id"], scope: ws() },
+  { table: "notification_seen", columns: ["user_id", "workspace_id", "seen_at"], order: ["user_id"], scope: ws() },
   { table: "audit_events", columns: AUDIT, order: ["id"], scope: ws() },
 ];
 

@@ -1,3 +1,4 @@
+// The notification bell's tables (056_notification_bell.sql) are tested at the end of this file.
 // The times notifications sort by (054_notifications.sql) on a real Postgres. They prove: what already failed or needs
 // a reconnect gets the best time known when the migration runs, a channel's part of a post is stamped when it fails
 // and keeps that time while it stays failed, a channel is stamped when it starts needing a reconnect, both are cleared
@@ -52,6 +53,17 @@ function sql(q: string): string[][] {
 // The columns 054 reads and writes, as the earlier migrations made them.
 const STUB = `
 create extension if not exists pgcrypto;
+do $r$ begin
+  create role anon; exception when duplicate_object then null; end $r$;
+do $r$ begin
+  create role authenticated; exception when duplicate_object then null; end $r$;
+do $r$ begin
+  create role service_role; exception when duplicate_object then null; end $r$;
+create schema auth;
+create table auth.users (id uuid primary key default gen_random_uuid());
+create function auth.uid() returns uuid language sql stable as $f$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $f$;
+create table public.members (workspace_id uuid not null, user_id uuid not null, primary key (workspace_id, user_id));
+create function public.is_member(ws uuid) returns boolean language sql stable security definer as $f$ select exists (select 1 from public.members where workspace_id = ws and user_id = auth.uid()) $f$;
 create table public.workspaces (id uuid primary key default gen_random_uuid());
 create table public.channels (id uuid primary key default gen_random_uuid(), workspace_id uuid not null references public.workspaces, name text not null default 'Page', network text not null default 'x', brand_id uuid, status text not null default 'active');
 create table public.posts (id uuid primary key default gen_random_uuid(), workspace_id uuid not null references public.workspaces, brand_id uuid, text text not null default '', status text not null default 'draft', updated_at timestamptz not null default now());
@@ -87,6 +99,7 @@ before(() => {
   load("054_notifications.sql");
   // Running it twice changes nothing.
   load("054_notifications.sql");
+  load("056_notification_bell.sql");
 });
 
 after(() => {
@@ -139,4 +152,51 @@ test("a channel is stamped when it starts needing a reconnect and cleared once i
   sql(`update public.channels set status = 'active' where id = '${ch}'`);
   assert.equal(one(`select reconnect_at is null from public.channels where id = '${ch}'`), "t");
   assert.ok(one(`insert into public.channels (workspace_id, status) values ('${ws}', 'reconnect') returning reconnect_at`));
+});
+
+const open = (ch: string) => one(`select count(*) from public.channel_lost where channel_id = '${ch}' and resolved_at is null`);
+const all = (ch: string) => one(`select count(*) from public.channel_lost where channel_id = '${ch}'`);
+
+test("a channel that needs a reconnect opens one loss, and fixing it closes the loss", { skip }, () => {
+  const ch = one(`insert into public.channels (workspace_id) values ('${ws}') returning id`);
+  assert.equal(all(ch), "0");
+  sql(`update public.channels set status = 'reconnect' where id = '${ch}'`);
+  assert.equal(open(ch), "1");
+  assert.equal(one(`select lost_at = (select reconnect_at from public.channels where id = '${ch}') from public.channel_lost where channel_id = '${ch}'`), "t");
+  sql(`update public.channels set status = 'reconnect' where id = '${ch}'`);
+  assert.equal(all(ch), "1");
+  sql(`update public.channels set status = 'active' where id = '${ch}'`);
+  assert.equal(one(`select resolved_at is not null from public.channel_lost where channel_id = '${ch}'`), "t");
+  assert.equal(open(ch), "0");
+  sql(`update public.channels set status = 'reconnect' where id = '${ch}'`);
+  assert.equal(all(ch), "2");
+  assert.equal(open(ch), "1");
+});
+
+test("the migration backfills channels already waiting and runs twice without change", { skip }, () => {
+  assert.equal(open(oldReconnect), "1");
+  assert.equal(open(quietReconnect), "1");
+  assert.equal(one(`select lost_at = (select reconnect_at from public.channels where id = '${oldReconnect}') from public.channel_lost where channel_id = '${oldReconnect}'`), "t");
+  const before = one("select count(*) from public.channel_lost");
+  load("056_notification_bell.sql");
+  assert.equal(one("select count(*) from public.channel_lost"), before);
+});
+
+test("the seen time never moves back, and each workspace has its own row", { skip }, () => {
+  const user = one("insert into auth.users default values returning id");
+  const ws2 = one("insert into public.workspaces default values returning id");
+  const mark = (w: string, at: string) => sql(`select public.mark_notifications_seen('${user}', '${w}', '${at}')`);
+  mark(ws, "2030-03-02T00:00:00Z");
+  mark(ws, "2030-03-01T00:00:00Z");
+  assert.equal(one(`select count(*) from public.notification_seen where user_id = '${user}' and workspace_id = '${ws}'`), "1");
+  assert.equal(iso(one(`select seen_at from public.notification_seen where user_id = '${user}' and workspace_id = '${ws}'`)), "2030-03-02T00:00:00.000Z");
+  mark(ws2, "2030-03-01T00:00:00Z");
+  assert.equal(one(`select count(*) from public.notification_seen where user_id = '${user}'`), "2");
+  assert.equal(iso(one(`select seen_at from public.notification_seen where user_id = '${user}' and workspace_id = '${ws2}'`)), "2030-03-01T00:00:00.000Z");
+});
+
+test("only the server can call mark_notifications_seen", { skip }, () => {
+  const can = (role: string) => one(`select has_function_privilege('${role}', 'public.mark_notifications_seen(uuid, uuid, timestamptz)', 'execute')`);
+  assert.equal(can("service_role"), "t");
+  for (const r of ["anon", "authenticated"]) assert.equal(can(r), "f");
 });
