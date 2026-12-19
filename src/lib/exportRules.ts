@@ -102,7 +102,7 @@ export const ACCOUNT_TABLES: TableSpec[] = [
   { table: "api_keys", columns: ["id", "workspace_id", "user_id", "name", "created_at", "last_used_at"], order: ["id"], scope: me("user_id") },
   { table: "oauth_grants", file: "connected_apps", columns: GRANT, order: ["id"], scope: me("user_id") },
   { table: "oauth_clients", file: "connected_app_names", columns: ["id", "name", "created_at"], order: ["id"], scope: { col: "id", parent: "connected_apps", key: "client_id" } },
-  { table: "agent_chats", columns: ["id", "workspace_id", "user_id", "title", "created_at"], order: ["id"], scope: me("user_id") },
+  { table: "agent_chats", columns: ["id", "workspace_id", "user_id", "title", "starred", "created_at", "updated_at"], order: ["id"], scope: me("user_id") },
   { table: "agent_messages", columns: ["id", "chat_id", "role", "content", "created_at"], order: ["id"], scope: { col: "chat_id", parent: "agent_chats" } },
   { table: "posts", columns: POST, order: ["id"], scope: me("created_by") },
   { table: "post_comments", columns: COMMENT, order: ["id"], scope: me("author") },

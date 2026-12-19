@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
 import { Chip, IconButton, Page } from "./ui";
 import { Loader } from "./Loader";
 import { Logo } from "./Logo";
@@ -11,7 +11,8 @@ import { Drawing } from "./Drawing";
 import { Floating } from "./Floating";
 import { VideoTile } from "./MediaThumb";
 import { Markdown } from "./Markdown";
-import { ChatsMenu, CHATS_EVENT } from "./AgentChats";
+import { ChatPanel, ChatsMenu, chatsChanged, useChatPanel } from "./AgentChats";
+import { renameChat } from "@/app/(app)/agents/actions";
 import { send } from "@/app/(app)/agents/actions";
 import { loadMedia } from "@/app/(app)/calendar/actions";
 import { CAPY, MODELS, modelOf, type GenKind } from "@/lib/genRules";
@@ -81,6 +82,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
   // The model picked for each kind; none means Capy picks.
   const [models, setModels] = useState<Partial<Record<GenKind, string>>>({});
   const [history, setHistory] = useState(false);
+  const [panel, setPanel] = useChatPanel();
   const historyBtn = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const end = useRef<HTMLDivElement>(null);
@@ -153,7 +155,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
         setText(t);
         setFiles(sent);
       } else if (r.chatId && r.chatId !== chatId) {
-        window.dispatchEvent(new Event(CHATS_EVENT));
+        chatsChanged();
         router.push(`/agents?chat=${r.chatId}`);
       } else router.refresh();
     });
@@ -170,6 +172,11 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
           {credits.toLocaleString("en-US")} credits
         </span>
       ) : null}
+      {panel ? null : (
+        <IconButton label="Show chats" align="end" onClick={() => setPanel(true)} className="hidden md:flex">
+          <PanelLeftOpen size={16} />
+        </IconButton>
+      )}
       <IconButton ref={historyBtn} label="Chats" align="end" aria-expanded={history} onClick={() => setHistory(!history)} className="md:hidden">
         <History size={16} />
       </IconButton>
@@ -177,67 +184,83 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
     </div>
   );
 
+  // The open chat's name is edited in place in the header, like in the panel.
+  const rename = chatId
+    ? (name: string) =>
+        start(async () => {
+          const r = await renameChat(chatId, name);
+          if (r.error) setError(r.error);
+          chatsChanged();
+          router.refresh();
+        })
+    : undefined;
+
   return (
-    <Page icon={<Bot />} title={title ?? "Agents"} actions={actions} flush>
-      <div className="flex h-full min-h-0 flex-col bg-panel">
-        {empty ? (
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <div className="rise mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
-              <Drawing kind="agent" size={200} />
-              <h2 className="mt-5 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
-              <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
-              {box}
-              <div className={`mt-4 grid w-full gap-2.5 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
-                {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((s) => (
-                  <button
-                    key={s.title}
-                    type="button"
-                    onClick={() => {
-                      if (ai) pickMake(s.make);
-                      setText(s.text);
-                      requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
-                    }}
-                    className="flex min-h-24 flex-col items-start gap-2.5 rounded-lg bg-panel p-3 text-left shadow-card transition-shadow duration-[var(--duration-fast)] hover:shadow-hover"
-                  >
-                    <span className="flex size-[30px] items-center justify-center rounded-md bg-paper-deep text-ink [&_svg]:size-4">{s.icon}</span>
-                    <span>
-                      <span className="block text-[13px] font-medium text-ink">{s.title}</span>
-                      <span className="block text-[12px] leading-snug text-muted">{s.line}</span>
-                    </span>
-                  </button>
-                ))}
+    <div className="flex h-full min-h-0">
+      <ChatPanel />
+      <div className="min-w-0 flex-1">
+        <Page icon={<Bot />} title={title ?? "Agents"} actions={actions} onRename={rename} flush>
+          <div className="flex h-full min-h-0 flex-col bg-panel">
+            {empty ? (
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <div className="rise mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
+                  <Drawing kind="agent" size={200} />
+                  <h2 className="mt-5 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
+                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
+                  {box}
+                  <div className={`mt-4 grid w-full gap-2.5 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
+                    {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((s) => (
+                      <button
+                        key={s.title}
+                        type="button"
+                        onClick={() => {
+                          if (ai) pickMake(s.make);
+                          setText(s.text);
+                          requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
+                        }}
+                        className="flex min-h-24 flex-col items-start gap-2.5 rounded-lg bg-panel p-3 text-left shadow-card transition-shadow duration-[var(--duration-fast)] hover:shadow-hover"
+                      >
+                        <span className="flex size-[30px] items-center justify-center rounded-md bg-paper-deep text-ink [&_svg]:size-4">{s.icon}</span>
+                        <span>
+                          <span className="block text-[13px] font-medium text-ink">{s.title}</span>
+                          <span className="block text-[12px] leading-snug text-muted">{s.line}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            ) : (
+              <>
+                <div className="min-h-0 flex-1 overflow-y-auto">
+                  <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-4 py-7">
+                    {messages.map((m, i) => (
+                      <Bubble key={m.key} m={m} first={m.role !== "user" && m.role !== "files" && (i === 0 || ["user", "files"].includes(messages[i - 1].role))} last={i === messages.length - 1} onRetry={!pending && lastUser ? () => submit(lastUser) : undefined} />
+                    ))}
+                    {pending ? (
+                      <>
+                        <Bubble m={{ key: "p", role: "user", text: pending.text }} first={false} last={false} />
+                        {pending.files.length ? <Bubble m={{ key: "pf", role: "files", text: "", files: pending.files }} first={false} last={false} /> : null}
+                        <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-3">
+                          <Avatar />
+                          <span className="flex h-7 items-center gap-1" aria-label="Working">
+                            {[0, 1, 2].map((d) => (
+                              <span key={d} className="size-1.5 animate-pulse rounded-full bg-faint" style={{ animationDelay: `${d * 150}ms` }} />
+                            ))}
+                          </span>
+                        </div>
+                      </>
+                    ) : null}
+                    <div ref={end} />
+                  </div>
+                </div>
+                <div className="shrink-0 px-4 pb-4">{box}</div>
+              </>
+            )}
           </div>
-        ) : (
-          <>
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-4 py-7">
-                {messages.map((m, i) => (
-                  <Bubble key={m.key} m={m} first={m.role !== "user" && m.role !== "files" && (i === 0 || ["user", "files"].includes(messages[i - 1].role))} last={i === messages.length - 1} onRetry={!pending && lastUser ? () => submit(lastUser) : undefined} />
-                ))}
-                {pending ? (
-                  <>
-                    <Bubble m={{ key: "p", role: "user", text: pending.text }} first={false} last={false} />
-                    {pending.files.length ? <Bubble m={{ key: "pf", role: "files", text: "", files: pending.files }} first={false} last={false} /> : null}
-                    <div className="grid grid-cols-[28px_minmax(0,1fr)] gap-3">
-                      <Avatar />
-                      <span className="flex h-7 items-center gap-1" aria-label="Working">
-                        {[0, 1, 2].map((d) => (
-                          <span key={d} className="size-1.5 animate-pulse rounded-full bg-faint" style={{ animationDelay: `${d * 150}ms` }} />
-                        ))}
-                      </span>
-                    </div>
-                  </>
-                ) : null}
-                <div ref={end} />
-              </div>
-            </div>
-            <div className="shrink-0 px-4 pb-4">{box}</div>
-          </>
-        )}
+        </Page>
       </div>
-    </Page>
+    </div>
   );
 }
 

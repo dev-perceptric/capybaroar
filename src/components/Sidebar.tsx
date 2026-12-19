@@ -8,7 +8,6 @@ import { Avatar, Dot, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
 import { Logo } from "./Logo";
-import { SidebarChats } from "./AgentChats";
 import { NotificationBell } from "./NotificationBell";
 import { signOut } from "@/app/login/actions";
 import { switchBrand, switchWorkspace } from "@/app/(app)/actions";
@@ -131,10 +130,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
       </div>
       <nav aria-label="Main" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:mx-0 md:min-h-0 md:flex-1 md:flex-col md:gap-0.5 md:overflow-y-auto md:px-0 md:pt-2 md:pb-0">
         {ITEMS.filter((n) => switcher.role !== "client" || n.client).map((n) => (
-          <span key={n.href} className="contents">
-            <NavLink href={n.href} label={n.label} icon={n.icon} count={n.href === "/inbox" ? inbox : undefined} />
-            {n.href === "/agents" ? <SidebarChats /> : null}
-          </span>
+          <NavLink key={n.href} href={n.href} label={n.label} icon={n.icon} count={n.href === "/inbox" ? inbox : undefined} />
         ))}
         {/* Everyone has Settings: people who don't run the workspace get their own account there (two-step sign-in,
             devices, their data, sign out). */}
