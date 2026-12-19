@@ -1,4 +1,4 @@
-import { siBluesky, siDiscord, siFacebook, siGoogle, siInstagram, siMastodon, siPinterest, siReddit, siTelegram, siThreads, siTiktok, siWordpress, siX, siYoutube } from "simple-icons";
+import { siBluesky, siDiscord, siFacebook, siGoogle, siInstagram, siMastodon, siPinterest, siReddit, siTelegram, siThreads, siTiktok, siWordpress, siX, siYoutube, siTumblr, siSlack, siFarcaster, siLens, siGhost, siDevdotto, siHashnode, siWebflow, siShopify, siVimeo, siVk, siLine } from "simple-icons";
 import { networkOf, type NetworkId } from "@/lib/networks";
 import { Avatar } from "./ui";
 
@@ -19,6 +19,21 @@ const ICONS: Partial<Record<NetworkId, Icon>> = {
   discord: siDiscord,
   gbp: siGoogle,
   wordpress: siWordpress,
+  tumblr: siTumblr,
+  slack: siSlack,
+  farcaster: siFarcaster,
+  lens: siLens,
+  ghost: siGhost,
+  devto: siDevdotto,
+  hashnode: siHashnode,
+  webflow: siWebflow,
+  shopify: siShopify,
+  vimeo: siVimeo,
+  vk: siVk,
+  line: siLine,
+  // No simple-icons mark for these two: a lettered disc in the brand's color.
+  nostr: { hex: "8E30EB", path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm-4 6h2.2l4.6 7.6V6H17v12h-2.2l-4.6-7.6V18H8Z" },
+  beehiiv: { hex: "000000", path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM8 5h2.2v4.6A4.2 4.2 0 0 1 12.8 9c2.6 0 4.2 2 4.2 4.6S15.4 18.2 12.8 18.2a4.2 4.2 0 0 1-2.6-.9V18H8Zm4.5 6c-1.4 0-2.3 1.1-2.3 2.6s.9 2.6 2.3 2.6 2.3-1.1 2.3-2.6-.9-2.6-2.3-2.6Z" },
 };
 
 /** A network's logo in its own color, with its name as the label. */

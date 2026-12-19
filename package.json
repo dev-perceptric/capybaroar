@@ -21,8 +21,11 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
+    "@noble/curves": "2.5.1",
+    "@noble/hashes": "2.5.1",
     "@remotion/renderer": "4.0.539",
     "@resvg/resvg-js": "2.6.2",
+    "@scure/base": "2.5.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.3",
     "heic-to": "1.6.7",

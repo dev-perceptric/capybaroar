@@ -592,6 +592,20 @@ const DOMAINS: Partial<Record<Channel["network"], string>> = {
   discord: "discord.com/channels",
   gbp: "google.com/maps",
   wordpress: "your-site.com",
+  tumblr: "tumblr.com",
+  slack: "app.slack.com",
+  farcaster: "farcaster.xyz",
+  nostr: "primal.net",
+  lens: "hey.xyz",
+  ghost: "your-site.com",
+  devto: "dev.to",
+  hashnode: "hashnode.com",
+  webflow: "your-site.com",
+  shopify: "your-store.com/blogs",
+  beehiiv: "beehiiv.com",
+  vimeo: "vimeo.com",
+  vk: "vk.com",
+  line: "line.me",
 };
 
 /** A desktop browser window with the network's feed column. */

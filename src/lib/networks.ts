@@ -15,7 +15,21 @@ export type NetworkId =
   | "telegram"
   | "discord"
   | "gbp"
-  | "wordpress";
+  | "wordpress"
+  | "tumblr"
+  | "slack"
+  | "farcaster"
+  | "nostr"
+  | "lens"
+  | "ghost"
+  | "devto"
+  | "hashnode"
+  | "webflow"
+  | "shopify"
+  | "beehiiv"
+  | "vimeo"
+  | "vk"
+  | "line";
 
 /** A setting the composer shows for one network. Values are stored as strings in post_targets.settings. */
 export type NetworkField = {
@@ -334,13 +348,134 @@ export const NETWORKS: Network[] = [
     ],
     edit: { text: true, settings: ["title", "status", "categories", "tags", "excerpt"] },
   },
+  {
+    id: "tumblr",
+    name: "Tumblr",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", placeholder: "Optional, shown as a heading" },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "art, capybara" },
+      { key: "state", label: "Status", kind: "select", initial: "published", options: [{ value: "published", label: "Publish" }, { value: "draft", label: "Draft" }, { value: "private", label: "Private" }] },
+    ],
+    edit: { text: true, settings: ["title", "tags", "state"] },
+  },
+  { id: "slack", name: "Slack", limit: 4000, edit: { text: true, settings: [] } },
+  {
+    id: "farcaster",
+    name: "Farcaster",
+    limit: 1024,
+    thread: true,
+    fields: [{ key: "channel", label: "Channel", kind: "text", placeholder: "Optional, like /bread" }],
+  },
+  { id: "nostr", name: "Nostr", limit: 5000, thread: true },
+  { id: "lens", name: "Lens", limit: 5000, thread: true },
+  {
+    id: "ghost",
+    name: "Ghost",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
+      { key: "status", label: "Status", kind: "select", initial: "published", options: [{ value: "published", label: "Publish" }, { value: "draft", label: "Draft" }] },
+      { key: "email", label: "Send by email", kind: "select", initial: "off", options: [{ value: "off", label: "Don't send" }, { value: "all", label: "All members" }, { value: "status:-free", label: "Paid members" }], when: { key: "status", value: "published" } },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "bread, baking" },
+      { key: "excerpt", label: "Excerpt", kind: "textarea", placeholder: "A short summary, 300 characters at most" },
+    ],
+    edit: { text: true, settings: ["title", "status", "tags", "excerpt"] },
+  },
+  {
+    id: "devto",
+    name: "DEV",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
+      { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "javascript, webdev (4 at most)" },
+      { key: "description", label: "Description", kind: "textarea", placeholder: "Shown in previews" },
+      { key: "series", label: "Series", kind: "text", placeholder: "Made if it doesn't exist" },
+      { key: "canonical_url", label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
+      { key: "cover", label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
+    ],
+    edit: { text: true, settings: ["title", "status", "tags", "description", "series", "canonical_url", "cover"] },
+  },
+  {
+    id: "hashnode",
+    name: "Hashnode",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
+      { key: "subtitle", label: "Subtitle", kind: "text" },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "javascript, webdev (5 at most)" },
+      { key: "canonical_url", label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
+      { key: "cover", label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
+    ],
+    edit: { text: true, settings: ["title", "subtitle", "tags", "canonical_url", "cover"] },
+  },
+  {
+    id: "webflow",
+    name: "Webflow",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
+      { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
+      { key: "summary", label: "Summary", kind: "textarea", placeholder: "A short summary" },
+      { key: "slug", label: "Slug", kind: "text", placeholder: "Made from the title" },
+    ],
+    edit: { text: true, settings: ["title", "summary"] },
+  },
+  {
+    id: "shopify",
+    name: "Shopify",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The article's title" },
+      { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Hidden" }] },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "bread, baking" },
+      { key: "author", label: "Author", kind: "text", placeholder: "The store's name" },
+      { key: "summary", label: "Summary", kind: "textarea", placeholder: "A short summary" },
+    ],
+    edit: { text: true, settings: ["title", "status", "tags", "author", "summary"] },
+  },
+  {
+    id: "beehiiv",
+    name: "beehiiv",
+    limit: 100000,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
+      { key: "subtitle", label: "Subtitle", kind: "text" },
+      { key: "audience", label: "Send to", kind: "select", initial: "both", options: [{ value: "both", label: "Web and email" }, { value: "web", label: "Web only" }, { value: "email", label: "Email only" }] },
+      { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
+      { key: "tags", label: "Tags", kind: "tags", placeholder: "news, recipes" },
+    ],
+    edit: { text: true, settings: ["title", "subtitle", "tags"] },
+  },
+  {
+    id: "vimeo",
+    name: "Vimeo",
+    limit: 5000,
+    needsMedia: true,
+    fields: [
+      { key: "title", label: "Title", kind: "text", required: true, placeholder: "Up to 128 characters" },
+      { key: "privacy", label: "Who can watch", kind: "select", initial: "anybody", options: [{ value: "anybody", label: "Anyone" }, { value: "unlisted", label: "Anyone with the link" }, { value: "nobody", label: "Only me" }] },
+    ],
+    edit: { text: true, settings: ["title", "privacy"] },
+  },
+  { id: "vk", name: "VK", limit: 16384, edit: { text: true, settings: [] } },
+  {
+    id: "line",
+    name: "LINE",
+    limit: 5000,
+    fields: [
+      { key: "cover", label: "Video cover", kind: "cover" },
+      { key: "notify", label: "Notification", kind: "select", initial: "on", options: [{ value: "on", label: "On" }, { value: "off", label: "Silent" }] },
+    ],
+  },
 ];
 
 export const networkOf = (id: NetworkId) => NETWORKS.find((n) => n.id === id)!;
 export const takesThread = (id: string) => NETWORKS.some((n) => n.id === id && n.thread);
 
 /** Networks switched off for now: hidden from Channels and Welcome, and they can't be connected. Remove an id to bring it back. */
-export const PAUSED: NetworkId[] = ["reddit", "gbp"];
+export const PAUSED: NetworkId[] = ["reddit", "gbp", "hashnode", "farcaster"];
 export const isPaused = (id: string) => (PAUSED as string[]).includes(id);
 /** The networks people can connect. */
 export const OFFERED = NETWORKS.filter((n) => !isPaused(n.id));
