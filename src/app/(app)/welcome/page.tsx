@@ -13,11 +13,8 @@ export default async function WelcomePage() {
   const channels = await listChannels(ctx.workspaceId, ctx.scope);
   const step = channels.length ? 2 : 1;
   const ready = OFFERED.filter((n) => isReady(PROVIDERS[n.id]));
-  // Sign-in networks go straight to the network; ones that ask something first (a form, a server) open on Channels.
-  const href = (id: (typeof OFFERED)[number]["id"]) => {
-    const p = PROVIDERS[id];
-    return p.form || p.oauth?.asks?.length ? "/channels" : `/api/channels/${id}/connect`;
-  };
+  // Every network connects through the same dialog, on Channels.
+  const href = (id: (typeof OFFERED)[number]["id"]) => `/channels?connect=${id}`;
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 py-10 md:py-16">

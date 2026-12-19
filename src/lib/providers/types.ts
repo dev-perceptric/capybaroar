@@ -120,8 +120,13 @@ export type Provider = {
     /** The sign-in address. May return values to keep until exchange (an app registered on the fly). */
     authUrl: (o: { state: string; redirect: string; verifier: string; input: OAuthInput }) => string | Promise<string | { url: string; keep: OAuthInput }>;
     exchange: (o: { code: string; redirect: string; verifier: string; input: OAuthInput }) => Promise<Account[]>;
+    /** The code from the return address when the network doesn't send `code` (WordPress sends the password itself). */
+    codeFrom?: (q: URLSearchParams) => string | null;
   };
-  /** Connected with a form instead of sign-in (Bluesky app password, Telegram channel, Discord webhook). */
+  /**
+   * Connected with a form instead of sign-in (Bluesky app password, Telegram channel, Discord webhook). A network with
+   * both (WordPress) signs in first and offers the form as the other way.
+   */
   form?: {
     configured: () => boolean;
     fields: { key: string; label: string; placeholder?: string; secret?: boolean; optional?: boolean }[];

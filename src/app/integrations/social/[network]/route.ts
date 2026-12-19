@@ -20,7 +20,8 @@ type Row = { workspace_id: string; brand_id: string | null; user_id: string; ver
 export async function GET(request: NextRequest, { params }: { params: Promise<{ network: string }> }) {
   const { network } = await params;
   const q = request.nextUrl.searchParams;
-  const partner = await partnerCallback(connectStore, { network, state: q.get("state"), code: q.get("code"), error: q.get("error") }, partnerFinish).catch((e: unknown) => {
+  const codeParam = providerOf(network)?.oauth?.codeFrom?.(q) ?? q.get("code");
+  const partner = await partnerCallback(connectStore, { network, state: q.get("state"), code: codeParam, error: q.get("error") }, partnerFinish).catch((e: unknown) => {
     console.error("[partner-connect] callback:", e instanceof Error ? e.message : e);
     return null;
   });
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return res;
   };
   const state = q.get("state");
-  const code = q.get("code");
+  const code = codeParam;
   const cookieState = request.cookies.get(STATE_COOKIE)?.value ?? null;
   const db = adminClient();
 

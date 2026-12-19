@@ -35,7 +35,7 @@ async function readAll(body: NodeJS.ReadableStream, max = 2_000_000): Promise<st
 
 /** One REST call. Turns WordPress's errors into AuthError (sign in again), PostError (no retry), NotFound or Error. */
 export async function wp<T>(site: string, auth: string, path: string, init: { method?: string; json?: unknown; body?: Buffer; headers?: Record<string, string> } = {}, what = "WordPress"): Promise<T> {
-  const headers: Record<string, string> = { Authorization: auth, Accept: "application/json", ...(init.headers ?? {}) };
+  const headers: Record<string, string> = { ...(auth ? { Authorization: auth } : {}), Accept: "application/json", ...(init.headers ?? {}) };
   let body: string | Buffer | undefined = init.body;
   if (init.json !== undefined) {
     body = JSON.stringify(init.json);
@@ -115,8 +115,76 @@ export function editBody(p: Pick<Publishable, "text" | "settings">, terms: { cat
   return { title, content, status, excerpt: (p.settings.excerpt ?? "").trim(), categories: terms.categories, tags: terms.tags };
 }
 
+/** Signs in with a username and application password and reads what the channel shows: the site's name and icon. */
+async function connectSite(siteRaw: string, userRaw: string, passRaw: string): Promise<Account[]> {
+  const site = siteOf(siteRaw);
+  const user = (userRaw ?? "").trim();
+  const pass = (passRaw ?? "").trim();
+  if (!user || !pass) throw new PostError("Enter your username and an application password");
+  const auth = basic(user, pass);
+  const me = await wp<{ id: number; name: string; capabilities?: Record<string, boolean> }>(site, auth, "/wp/v2/users/me?context=edit", {}, "WordPress sign-in").catch((e) => {
+    if (e instanceof AuthError) throw new PostError("WordPress didn't accept that username and application password");
+    if (e instanceof NotFound) throw new PostError("This site's REST API isn't reachable. Check the address, and that the REST API is on.");
+    throw e;
+  });
+  if (me.capabilities && !me.capabilities.publish_posts) throw new PostError("This WordPress user can't publish posts. Use an author, editor or administrator.");
+  const info = await wp<{ name?: string; site_icon_url?: string }>(site, auth, "/", {}, "WordPress").catch(() => ({}) as { name?: string; site_icon_url?: string });
+  return [{ accountId: `${new URL(site).host}${new URL(site).pathname.replace(/\/$/, "")}:${me.id}`, name: info.name?.trim() || new URL(site).host, username: me.name, avatar: info.site_icon_url || null, accessToken: pass.replace(/\s+/g, ""), extra: { site, user } }];
+}
+
+/** The same id on every site, so WordPress lists one "Capybaroar" application password per person. */
+const APP_ID = "6f1c8a52-3b9e-4d17-9a40-2c5e8b7d1f63";
+
+/**
+ * Where the site asks people to approve an application password: its REST index names it (WordPress 5.6+). Sites that
+ * hide the index get the usual wp-admin page.
+ */
+async function approvalPage(site: string): Promise<string> {
+  const index = await wp<{ authentication?: { "application-passwords"?: { endpoints?: { authorization?: string } } } }>(site, "", "/", {}, "WordPress").catch((e) => {
+    if (e instanceof NotFound || e instanceof PostError) throw new PostError("This doesn't look like a WordPress site. Check the address.");
+    throw e;
+  });
+  const page = index.authentication?.["application-passwords"]?.endpoints?.authorization;
+  if (!index.authentication || !page) throw new PostError("This site has application passwords turned off. Ask its admin, or connect with an application password.");
+  return page;
+}
+
+/** WordPress sends people back with site_url, user_login and password; they become the sign-in's code. */
+export function approvalCode(q: URLSearchParams): string | null {
+  const user = q.get("user_login");
+  const password = q.get("password");
+  if (!user || !password) return null;
+  return JSON.stringify({ user, password });
+}
+
 export const wordpress: Provider = {
   network: "wordpress",
+  // The easy way: WordPress's own approval screen makes the application password and sends it back (5.6+, no plugin).
+  oauth: {
+    configured: () => true,
+    asks: [{ key: "site", label: "Site address", placeholder: "example.com" }],
+    authUrl: async ({ state, redirect, input }) => {
+      const site = siteOf(input.site);
+      const back = (extra: Record<string, string> = {}) => `${redirect}?${new URLSearchParams({ state, ...extra })}`;
+      const page = new URL(await approvalPage(site));
+      page.searchParams.set("app_name", "Capybaroar");
+      page.searchParams.set("app_id", APP_ID);
+      page.searchParams.set("success_url", back());
+      page.searchParams.set("reject_url", back({ error: "access_denied" }));
+      return { url: page.toString(), keep: { site } };
+    },
+    codeFrom: approvalCode,
+    exchange: async ({ code, input }) => {
+      let got: { user?: string; password?: string };
+      try {
+        got = JSON.parse(code) as { user?: string; password?: string };
+      } catch {
+        throw new PostError("WordPress sign-in didn't finish");
+      }
+      return connectSite(input.site, got.user ?? "", got.password ?? "");
+    },
+  },
+  // The way that always works: an application password made by hand (Users, Profile, Application Passwords).
   form: {
     configured: () => true,
     fields: [
@@ -124,21 +192,7 @@ export const wordpress: Provider = {
       { key: "user", label: "Username", placeholder: "Your WordPress username" },
       { key: "password", label: "Application password", placeholder: "Users, Profile, Application Passwords", secret: true },
     ],
-    connect: async (values): Promise<Account[]> => {
-      const site = siteOf(values.site);
-      const user = (values.user ?? "").trim();
-      const pass = (values.password ?? "").trim();
-      if (!user || !pass) throw new PostError("Enter your username and an application password");
-      const auth = basic(user, pass);
-      const me = await wp<{ id: number; name: string; capabilities?: Record<string, boolean> }>(site, auth, "/wp/v2/users/me?context=edit", {}, "WordPress sign-in").catch((e) => {
-        if (e instanceof AuthError) throw new PostError("WordPress didn't accept that username and application password");
-        if (e instanceof NotFound) throw new PostError("This site's REST API isn't reachable. Check the address, and that the REST API is on.");
-        throw e;
-      });
-      if (me.capabilities && !me.capabilities.publish_posts) throw new PostError("This WordPress user can't publish posts. Use an author, editor or administrator.");
-      const info = await wp<{ name?: string; site_icon_url?: string }>(site, auth, "/", {}, "WordPress").catch(() => ({}) as { name?: string; site_icon_url?: string });
-      return [{ accountId: `${new URL(site).host}${new URL(site).pathname.replace(/\/$/, "")}:${me.id}`, name: info.name?.trim() || new URL(site).host, username: me.name, avatar: info.site_icon_url || null, accessToken: pass.replace(/\s+/g, ""), extra: { site, user } }];
-    },
+    connect: async (values): Promise<Account[]> => connectSite(values.site, values.user, values.password),
   },
   check: (p) => {
     if (!(p.settings.title ?? "").trim()) return "WordPress posts need a title";
