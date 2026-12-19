@@ -14,12 +14,19 @@ async function tg<T>(name: string, body: Record<string, unknown>, what: string):
   return r.result;
 }
 
-/** "https://t.me/name", "t.me/name", "name" or "@name" → "@name"; numeric ids stay as they are. */
-function chatRef(raw: string) {
-  const v = (raw ?? "").trim().replace(/^https?:\/\//i, "").replace(/^(www\.)?(t|telegram)\.me\//i, "").replace(/\/.*$/, "");
-  if (/^-?\d+$/.test(v)) return v;
-  const name = v.replace(/^@/, "");
-  if (!/^[A-Za-z0-9_]{4,32}$/.test(name)) throw new PostError("Enter a channel like @yourchannel");
+/**
+ * "https://t.me/name", "t.me/name", "name" or "@name" → "@name"; numeric ids stay as they are. A private channel or
+ * supergroup has no name, so it's found by a link to one of its posts ("Copy Post Link"): "t.me/c/1234567890/5" is
+ * chat -1001234567890.
+ */
+export function chatRef(raw: string) {
+  const v = (raw ?? "").trim().replace(/^https?:\/\//i, "").replace(/^(www\.)?(t|telegram)\.me\//i, "");
+  const priv = /^c\/(\d+)(\/|$)/.exec(v);
+  if (priv) return `-100${priv[1]}`;
+  const head = v.replace(/\/.*$/, "");
+  if (/^-?\d+$/.test(head)) return head;
+  const name = head.replace(/^@/, "");
+  if (!/^[A-Za-z0-9_]{4,32}$/.test(name)) throw new PostError("Enter a channel like @yourchannel, or a link to a post in a private channel");
   return `@${name}`;
 }
 
@@ -37,7 +44,7 @@ export const telegram: Provider = {
   network: "telegram",
   form: {
     configured: () => Boolean(botToken()),
-    fields: [{ key: "chat", label: "Channel or group", placeholder: "@yourchannel" }],
+    fields: [{ key: "chat", label: "Channel or group", placeholder: "@yourchannel, or a post link for a private one" }],
     connect: async (values): Promise<Account[]> => {
       const ref = chatRef(values.chat);
       const me = await tg<{ id: number; username: string }>("getMe", {}, "Telegram bot");

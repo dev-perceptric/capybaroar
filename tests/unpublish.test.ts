@@ -415,3 +415,15 @@ test("a thread's later posts are deleted first, last one first; a failure keeps 
   assert.deepEqual(bad.calls, ["p3", "p2"]);
   assert.equal(r2.results[0].result, "failed");
 });
+
+test("Telegram: chatRef reads names, links, ids and private post links", async () => {
+  const { chatRef } = await import("../src/lib/providers/telegram");
+  assert.equal(chatRef("@mychannel"), "@mychannel");
+  assert.equal(chatRef("https://t.me/mychannel"), "@mychannel");
+  assert.equal(chatRef("t.me/mychannel/42"), "@mychannel");
+  assert.equal(chatRef("-1001234567890"), "-1001234567890");
+  assert.equal(chatRef("https://t.me/c/1234567890/5"), "-1001234567890");
+  assert.equal(chatRef("t.me/c/1234567890"), "-1001234567890");
+  assert.throws(() => chatRef("t.me/c/abc/5"), PostError);
+  assert.throws(() => chatRef("ab"), PostError);
+});
