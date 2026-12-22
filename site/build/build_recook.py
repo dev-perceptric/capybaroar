@@ -14,7 +14,7 @@ import os, re
 import home_tiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '3'  # bump when home-v3.css or figures/ change, so browsers fetch the new files
+VER = '4'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
 FIGURES = f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n'
 

@@ -56,7 +56,7 @@ def gen():
     return win(f'{ico("i-spark")}<b>Make with AI</b>{SP}{seg(["Picture", "Video"], "Picture")}',
                f'<span class="v-cols v-gen"><span class="v-form"><span class="v-area">A round sourdough loaf on a linen cloth, soft morning light, top view</span>'
                f'{field("Start from", "Nothing")}<span class="v-f"><small>Shape</small>{seg(["1:1", "9:16", "16:9"], "1:1")}</span>{field("Model", "FLUX.2 Pro")}'
-               f'{foot("<small>3 credits a picture</small>", SP, btn("Make it"))}</span><span class="v-made">{made}</span></span>')
+               f'{foot("<small>6 credits a picture</small>", SP, btn("Make it"))}</span><span class="v-made">{made}</span></span>')
 
 
 def careful():

@@ -7,19 +7,21 @@ real Capybaroar MCP tools (src/lib/api/ops.ts); web.fetch and vision.review stan
 
 Sources in site/build/agents/:
   agents.json  each app: name, logo, setup steps; plus the app logos and network logos as inline SVG
-  body.html    the page body, with {{...}} filled per app here
+  body.html    the live demo and the order of the sections, filled per app here. ai_views.py has the hero, the setup steps,
+               the tour tiles and the lists of AI apps and networks
   agents.css   every class ag- prefixed and every token --ag- prefixed, so nothing clashes with style.css
   agents.js    the demo and the copy buttons
 Pictures live in site/public/img/agents/ (Blazed Kitty product photos, used with the owner's permission).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import os, re, json, html as H
+import ai_views as AI
 
 AG = os.path.join(HERE, 'agents')
-AV = '3'  # bump when agents.css or agents.js change, so browsers fetch the new files
+AV = '4'  # bump when agents.css or agents.js change, so browsers fetch the new files
 ADATA = json.load(open(os.path.join(AG, 'agents.json')))
 ABODY = open(os.path.join(AG, 'body.html')).read()
 open(P + 'agents.css', 'w').write(open(os.path.join(AG, 'agents.css')).read())
-open(P + 'agents.js', 'w').write('const DATA=' + json.dumps(ADATA, ensure_ascii=False, separators=(',', ':')) + ';\n' + open(os.path.join(AG, 'agents.js')).read())
+open(P + 'agents.js', 'w').write('const DATA=' + json.dumps({k: v for k, v in ADATA.items() if k != 'plat'}, ensure_ascii=False, separators=(',', ':')) + ';\n' + open(os.path.join(AG, 'agents.js')).read())
 
 
 def agent_faq(A):
@@ -35,16 +37,47 @@ def agent_faq(A):
     return qs
 
 
+LEAD = {  # one line for each app, about the way people use that app
+    'chatgpt': 'Plan, write and schedule posts in the same chat where you already think things through. ChatGPT does the work, and your calendar fills up.',
+    'claude': 'Hand Claude your notes, a link or an idea. It writes posts that sound like you and saves them to your calendar as drafts.',
+    'claude-code': 'You just shipped something. Claude Code can read the changelog, write the launch posts and put them on your calendar without leaving the terminal.',
+    'claude-cowork': 'Give Cowork a whole job, like a launch with three weeks of posts, and come back to a finished campaign on your calendar.',
+    'codex': 'Turn what you just merged into posts. Codex reads the changelog, writes for each network and saves the drafts for you to check.',
+    'cursor': 'Your changelog is already open. Ask the agent beside it for launch posts, and they land on your calendar as drafts.',
+    'gemini-cli': 'Ask from your terminal. Gemini CLI reads the files in your folder, writes the posts and saves them to your calendar.',
+    'github-copilot': 'Stay in VS Code. In Agent mode, Copilot turns your release notes into posts and saves them as drafts for every channel.',
+    'windsurf': 'Ask Cascade to turn your latest release into posts. It writes one for each network and saves them to your calendar.',
+    'perplexity': 'Perplexity is good at finding out what people ask. Let it turn those answers into posts, ready on your calendar.',
+    'manus': 'Give Manus the whole plan as one task. It picks the photos, writes the posts and builds the campaign in Capybaroar.',
+    'grok': 'Ask Grok what people are talking about, then have it draft your take and save it to your calendar.',
+    'n8n': 'Build it once and let it run. A new product, article or row in a sheet can become a post in your queue.',
+}
+
+
+def agent_hero(key, A):
+    n = H.escape(A['name'])
+    return f'''<section class="hero f-hero a-hero">
+{recook_parts.backdrop()}
+<div class="wrap hero-text">
+<p class="tag solid a-with">{AI.logo(key)}{n} and Capybaroar</p>
+<h1>Run your socials <span class="dim">from {n}</span></h1>
+<p class="lead">{LEAD[key]}</p>
+<div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
+<p class="note">On every plan. Set up in about two minutes.</p>
+</div>
+<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>
+</section>'''
+
+
 def agent_body(key, A):
-    b = ABODY.replace('{{V}}', AV).replace('{{NAME}}', H.escape(A['name'])).replace('{{LOGO}}', ADATA['logos'][A['logo']])
+    n = H.escape(A['name'])
+    b = ABODY.replace('{{V}}', AV).replace('{{NAME}}', n).replace('{{LOGO}}', ADATA['logos'][A['logo']])
     b = b.replace('<div class="agp" id="agp">', f'<div class="agp" id="agp" data-agent="{key}">', 1)
-    fills = {'s2time': H.escape(A['time']), 's2title': H.escape(A['title']), 's2body': A['body'], 's2where': H.escape(A['where']),
-             's2pre': H.escape(A['code']), 's2note': H.escape(A['note'])}
-    for id_, val in fills.items():
-        b, n = re.subn(rf'(id="{id_}"[^>]*>)[^<]*', lambda m: m.group(1) + val, b, count=1)
-        assert n == 1, id_
-    b = b.replace('id="s2copy">', f'id="s2copy" data-copy="{H.escape(A["code"])}">', 1)
-    b += CLOSE.format(a='Your socials,', b='run from ' + H.escape(A['name']) + '.')
+    b = b.replace('{{HERO}}', agent_hero(key, A)).replace('{{SETUP}}', AI.setup(key)).replace('{{EVERY}}', AI.everywhere(key))
+    b = b.replace('{{TOUR}}', AI.tour(key, f'Your whole social media job, <span>one chat with {n}.</span>' if key != 'n8n' else 'Everything the app does, <span>from a workflow.</span>',
+                                      f'{n} uses the same actions you have in Capybaroar, with the same checks. Here are six things people ask for.'))
+    b = b.replace('{{PROMPTS}}', section('prompts', 'i-copy', 'Prompt library', 'Copy a prompt.', f'Paste it into {n}.', 'Swap the words in brackets for your own.', prompt_cards, gray=True))
+    b += CLOSE.format(a='Your socials,', b='run from ' + n + '.')
     b += f'\n<script src="/agents.js?v={AV}" defer></script>\n'
     assert '{{' not in b
     return b
@@ -57,7 +90,7 @@ for key, A in ADATA['agents'].items():
     slug = '/' + key
     n = A['name']
     html = page(slug, 'mcp', f'Schedule social media posts from {n} | Capybaroar',
-                f'Connect Capybaroar to {n} with one MCP link. Ask {n} to plan, write, check and schedule posts on Instagram, Pinterest, TikTok, LinkedIn and more. Free on every plan.',
+                f'Connect Capybaroar to {n} with one MCP link. Ask {n} to plan, write, check and schedule posts on Instagram, Pinterest, TikTok, LinkedIn and more. Included on every plan.',
                 agent_body(key, A), agent_faq(A))
     open(P + key + '.html', 'w').write(html)
     AGENT_URLS.append(slug)

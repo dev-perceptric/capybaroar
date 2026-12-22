@@ -1,41 +1,21 @@
-/* Agent pages (/chatgpt, /claude and the rest). Built by site/build/build_agents.py, which puts DATA (agents, logos,
-   network logos) and the page's agent key in front of this file. The demo replays a real Blazed Kitty session. */
-const {agents:AGENTS,logos:LOGOS,plat:PLAT}=DATA;
+/* Agent pages (/chatgpt, /claude and the rest). Built by site/build/build_agents.py, which puts DATA (agents and
+   logos) and the page's agent key in front of this file. The demo replays a real Blazed Kitty session. */
+const {agents:AGENTS,logos:LOGOS}=DATA;
 const AGP=document.getElementById('agp');
 let agentKey=AGP.dataset.agent;
 
 function applyAgent(key){
   agentKey=key; const A=AGENTS[key];
   const ink=A.ink==='ink'?'var(--ag-ink)':A.ink;AGP.style.setProperty('--ag-agent',ink);AGP.style.setProperty('--ag-agent-ink',ink);
-  document.querySelectorAll('[data-ag="name"]').forEach(e=>{if(e.closest('h1,h2,h3')){e.classList.add('ag-agn');e.innerHTML='<span class="ag-agl">'+LOGOS[A.logo]+'</span>'+A.name}else e.textContent=A.name});
+  document.querySelectorAll('[data-ag="name"]').forEach(e=>{e.textContent=A.name});
   document.querySelectorAll('[data-ag="logo"]').forEach(e=>{e.innerHTML=LOGOS[A.logo]});
   document.getElementById('chat').classList.toggle('ag-cli',A.cli);
   document.getElementById('field').dataset.ph=A.cli?'Type a request':'Ask anything';
 }
 
-/* the agent directory: one card per page, plus the general MCP page */
-const grid=document.getElementById('agentsGrid');
-Object.entries(AGENTS).forEach(([k,A])=>{const g=document.createElement('a');g.href=A.href||('/'+k);if(k===agentKey)g.setAttribute('aria-current','true');g.innerHTML='<span class="ag-ag-dot" style="color:'+(A.ink==='ink'?'var(--ag-ink)':A.ink)+'">'+LOGOS[A.logo]+'</span><span>'+A.name+'<small>capybaroar.com'+(A.href||('/'+k))+'</small></span>';grid.appendChild(g)});
-
-/* hero mosaic: real Blazed Kitty photos */
-(()=>{const c=document.getElementById('heroCal');for(let i=0;i<21;i++){const s=document.createElement('span');if(i>2){const im=document.createElement('img');im.src='/img/agents/p'+String((i*7)%40).padStart(2,'0')+'.jpg';im.alt='';im.loading='lazy';s.appendChild(im)}c.appendChild(s)}})();
-
 /* copy buttons in the setup steps */
 async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1400)}return true}catch(e){return false}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copyText(b.dataset.copy,b)}});
-
-/* channels */
-const CH='Instagram,TikTok,YouTube,LinkedIn,LinkedIn Pages,Facebook,X,Threads,Pinterest,Bluesky,Mastodon,Discord,Telegram,WordPress'.split(',');
-document.getElementById('chgrid').innerHTML=CH.map(n=>`<div class="ag-chn"><span class="ag-mk"><svg aria-hidden="true"><use href="#n-${n.split(' ')[0].toLowerCase()}"/></svg></span>${n}</div>`).join('');
-
-/* prompts */
-const PROMPTS=['Grab model photos from my store and keep the best ones','Look at my last 9 posts and write a month of posts the same way','Check next week for posts that will fail','Swap every scheduled post to photos from my new collection','Schedule 3 to 5 posts a day for the next month at random times','Copy the Instagram caption onto every Pinterest pin','How did last week do? What time worked best?','How many AI credits do I have left?'];
-const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
-const COPY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5H5"/></svg>';
-const pr=document.getElementById('prompts');
-PROMPTS.forEach((p,i)=>{const li=document.createElement('li');li.innerHTML=`<span class="ag-pn">${String(i+1).padStart(2,'0')}</span><span class="ag-pt">${p}</span><button type="button" class="ag-pc" aria-label="Copy prompt">${COPY}<span>Copy</span></button>`;
-  const b=li.querySelector('.ag-pc');b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(p);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(li.querySelector('.ag-pt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
-    li.classList.remove('ag-flash');void li.offsetWidth;li.classList.add('ag-flash');b.classList.add('ag-ok');b.innerHTML=CHECK+'<span>'+(ok?'Copied':'Selected')+'</span>';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ag-ok');b.innerHTML=COPY+'<span>Copy</span>'},1800)});pr.appendChild(li)});
 
 /* ===== DEMO ENGINE: one live flow ===== */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -160,6 +140,8 @@ async function play(from){
   }catch(e){}
 }
 document.getElementById('playBtn').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'});
+/* the page's own motion switch pauses the demo too */
+window.addEventListener('capy:motion',e=>{paused=!!e.detail;document.getElementById('playBtn').textContent=paused?'Play':'Pause'});
 document.getElementById('replayBtn').addEventListener('click',()=>{paused=false;document.getElementById('playBtn').textContent='Pause';play(0)});
 
 applyAgent(agentKey);

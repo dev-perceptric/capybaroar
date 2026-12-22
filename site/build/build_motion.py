@@ -3,7 +3,8 @@
 - Every landing page loads /motion.css and /motion.js (scroll reveal, hover effects, chat playback).
 - Every landing page's closing card becomes the animated calendar card, keeping the page's own headline and buttons.
 - The 11 network pages get three chat cards in their "Schedule ... from Claude, ChatGPT or Cursor" section.
-- The homepage, /mcp and /ai-social-media-agent get the six-card AI section (build/ai-section.html) after the hero.
+- The homepage gets the AI section (build/ai-section.html) after the hero. /mcp, the agent page and the AI app pages have
+  their own tiles (ai_views.py).
   On the homepage it replaces the "One tool. However you post." and "Plan, post, reply." sections.
 
 Safe to run more than once: a page that already has the motion layer only gets its version number updated.
@@ -127,8 +128,6 @@ def page(slug, doc):
             a = doc.index('<div class="ask-ex"', i); b = doc.index('<div class="nets-foot">', a)
             doc = doc[:a] + platform_cards(name, nid, kind) + '\n' + doc[b:]
         nets = [nid, 'linkedin-page'] if nid == 'linkedin' else [nid]
-    if slug in ('mcp', 'ai-social-media-agent'):
-        doc = after_hero(doc)
     return add_assets(swap_closing(doc, nets))
 
 def home(doc):

@@ -1,6 +1,7 @@
 """Builds the five feature landing pages for capybaroar.com from the homepage's parts, and updates the shared nav and
 footer on every page. Run from anywhere; writes into site/public."""
 import os, re, json, html as H
+import ai_views as AI
 HOME_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home-base.html')  # the homepage's source; build_home_v2.py writes the live index.html from it
 
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public') + os.sep  # site/public/
@@ -215,6 +216,11 @@ mcp_sec = grab(home, 'mcp')
 g_start = mcp_sec.index('<div class="g-apps"')
 g_end = mcp_sec.index('<p class="g-dev">')
 GUIDE = mcp_sec[g_start:g_end]
+# the demo's five drafts: each day gets its own network and title
+for _day, _net, _t in (('Mon', 'instagram', 'The starter is ready'), ('Tue', 'tiktok', 'Folding, slowly'), ('Wed', 'linkedin', 'Why we waited a year'), ('Thu', 'instagram', 'Tomorrow at 7 AM'), ('Fri', 'tiktok', 'First loaves out')):
+    _old = f'<span class="lg"><svg><use href="#n-linkedin"/></svg></span><p>{_day}</p>'
+    assert _old in GUIDE
+    GUIDE = GUIDE.replace(_old, f'<span class="lg"><svg><use href="#n-{_net}"/></svg></span><p>{_day}</p><b>{_t}</b>')
 
 ICON = {'sched': 'i-calendar', 'inbox': 'i-inbox', 'ana': 'i-chart', 'bio': 'i-link', 'mcp': 'i-bot', 'cal': 'i-grid', 'queue': 'i-clock', 'bulk': 'i-upload', 'media': 'i-image',
         'auto': 'i-repeat', 'reports': 'i-file', 'teams': 'i-users', 'approve': 'i-check-circle', 'ai': 'i-pen', 'agent': 'i-spark'}
@@ -739,38 +745,43 @@ PROMPTS = [
         'Use Capybaroar. List everything scheduled for this week.']),
 ]
 prompt_cards = '<div class="pgrid">' + ''.join(f'<div class="pcard"><h3>{ico(i)}{t}</h3>{plist(ps)}</div>' for i, t, ps in PROMPTS) + '</div>'
-TOOLS = [
-    ('i-calendar', 'Plan and post', 'Write, schedule, change and delete posts on any channel.', ['list_channels', 'next_queue_slot', 'create_posts', 'update_post', 'delete_post', 'list_posts', 'get_post']),
-    ('i-image', 'Media', 'Upload pictures and videos, or make new ones with AI.', ['upload_media', 'list_media', 'generate_media', 'get_generation']),
-    ('i-chart', 'Results', 'Read reach, engagement and best times for any period.', ['get_analytics']),
-    ('i-layers', 'Brands and groups', 'Work across brands and saved channel groups.', ['list_brands', 'list_channel_groups']),
+TOOLS = [  # src/lib/api/mcp.ts
+    ('i-calendar', 'Plan and post', 'Write, schedule, change and delete posts on any channel, one at a time or 50 at once.', ['list_channels', 'next_queue_slot', 'create_posts', 'bulk_create_posts', 'update_post', 'delete_post', 'list_posts', 'get_post']),
+    ('i-image', 'Media', 'Upload pictures and videos, or make new ones with AI and check your credits.', ['upload_media', 'list_media', 'generate_media', 'get_generation', 'get_credits']),
+    ('i-inbox', 'Inbox', 'Read comments and messages, draft answers and send the ones you like.', ['list_inbox', 'get_inbox_thread', 'suggest_inbox_reply', 'reply_inbox', 'like_inbox_item', 'set_inbox_status']),
+    ('i-chart', 'Results and alerts', 'Read reach, engagement and best times, see what failed and send it again.', ['get_analytics', 'list_notifications', 'retry_failed_post']),
+    ('i-layers', 'Brands and campaigns', 'Work across brands, saved channel groups and campaigns.', ['list_brands', 'list_channel_groups', 'list_campaigns']),
     ('i-repeat', 'Webhooks', 'Get an event in your own app when a post goes out.', ['create_webhook', 'set_webhook', 'list_webhooks', 'test_webhook', 'delete_webhook']),
 ]
 tool_cards = '<ul class="tgrid">' + ''.join(f'<li><span class="ic">{ico(i)}</span><h3>{t}</h3><p>{d}</p><ul class="tools">{"".join(f"<li>{x}</li>" for x in xs)}</ul></li>' for i, t, d, xs in TOOLS) + '</ul>'
 
-mcp_body = f'''<section class="hero f-hero f-hero-mcp">
-<div class="hero-bg v-bg" aria-hidden="true"></div>
+mcp_body = f'''<section class="hero f-hero">
+{recook_parts.backdrop()}
 <div class="wrap hero-text">
 <p class="tag solid">{ico("i-bot")}MCP and API</p>
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
-<p class="lead">Connect Capybaroar to the AI you already use. Ask it to plan, write and schedule posts, make pictures or check your results.</p>
-<div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my link</a><a class="btn ghost" href="#prompts">See prompts</a></div>
-<p class="note">On every plan.</p>
+<p class="lead">Connect Capybaroar to the AI you already use, then ask in plain words. It plans, writes, schedules, answers comments and checks your results.</p>
+<div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my link</a><a class="btn ghost" href="#how">See the setup</a></div>
+<p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-<div class="wrap" id="tour">
-{GUIDE}
-</div>
+<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
 </section>'''
+# id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
+mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity', 'claude', 'chatgpt', 'manus'], 'Ask for it in a chat. <span>See it in Capybaroar.</span>', 'Your AI gets the same actions you have in the app, with the same checks. Here are six things people ask for.')
+mcp_body += section('how', 'i-link', 'Setup', 'Connect your AI', 'in about two minutes.', 'You copy one link from Capybaroar and paste it into your AI app. Pick yours to see where it goes.', f'<div class="a-guide">{GUIDE}</div>', gray=True)
+mcp_body += AI.everywhere()
 mcp_body += section('prompts', 'i-copy', 'Prompt library', 'Copy a prompt.', 'Paste it into your AI.', 'Swap the words in brackets for your own.', prompt_cards, gray=True)
-mcp_body += section('tools', 'i-grid', 'What your AI can do', 'Everything you can do in the app,', 'your AI can do too.', 'The MCP server and the REST API run the same actions, with the same checks as the app.', tool_cards)
+mcp_body += section('tools', 'i-grid', 'What your AI can do', 'The tools your AI gets.', 'Real actions, by name.', 'The MCP server and the REST API run the same actions, with the same checks as the app.', tool_cards)
 mcp_body += section('safety', 'i-shield', 'You stay in charge', 'Your AI works for you.', 'You keep the final say.', '', points([
     ('i-file', 'Drafts first', 'Your AI saves drafts unless you ask it to schedule. Brands with approvals still wait for a yes.'),
     ('i-user', 'Acts as you', 'A key has your role and your brands, and nothing more. Delete it any time and access stops.'),
     ('i-shield', 'Plan limits apply', 'Posts from your AI count toward your plan, just like posts from the app.'),
     ('i-clock', 'Fair use', 'Each key can make 120 requests a minute.'),
 ]), gray=True)
-mcp_body += section('developers', 'i-repeat', 'Developers', 'Build on Capybaroar.', 'REST API and webhooks.', 'Use the same actions from your own code, and get a signed event when a post goes out, fails or gets approved.',
-                    f'<div class="nets-foot"><a class="btn" href="/api">Read the API docs{ico("i-arrow")}</a></div>')
+mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><p class="tag">{ico("i-repeat")}Developers</p>
+<h2>Build on Capybaroar. <span>REST API and webhooks.</span></h2><p>Use the same actions from your own code, and get a signed event when a post goes out, fails or gets approved.</p>
+<ul class="bt-f"><li>{ico("i-check")}The same checks as the app</li><li>{ico("i-check")}Signed webhooks with retries</li><li>{ico("i-check")}120 requests a minute for each key</li></ul>
+<a class="btn" href="/api">Read the API docs{ico("i-arrow")}</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI the same actions you have in the app.'),
@@ -1012,7 +1023,7 @@ feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', '
          ['Top image and video models', 'Attached to the right draft', 'Saved to your library', 'Uses your AI credits'], gallery_mock(), flip=True),
     zrow('i-shield', 'Safe', 'You stay', 'in charge.', 'The agent works with the same checks as you: plan limits, brands and approvals. It asks before deleting anything.',
          ['Drafts unless you ask to schedule', 'Asks before deleting', 'Approvals still apply', 'Or use your own AI through MCP'], ZVIS['z-prev']),
-], '', ('Your week,', 'planned for you.'), [
+], AI.tour(['claude', 'chatgpt', 'perplexity', 'claude', 'chatgpt', 'claude'], 'Prefer your own AI? <span>Use that instead.</span>', 'Connect Claude, ChatGPT or another AI app with one link. It gets the same actions as the agent, on every plan.', id_='your-ai', only=(1, 2, 3, 4)), ('Your week,', 'planned for you.'), [
     ('What can the agent do?', 'Everything you can do in the app through the API: read channels and results, write, schedule and change posts, and make pictures and videos.'),
     ('Will it post without asking?', 'No. It writes drafts unless you ask it to schedule, and asks before deleting.'),
     ('Which plans have the agent?', 'Every plan, Solo included. It uses your AI credits.'),
