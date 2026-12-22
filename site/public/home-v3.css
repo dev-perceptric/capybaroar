@@ -1,0 +1,180 @@
+/* The recooked homepage: photos, line figures and the drifting calendar. Built by site/build/build_recook.py. Tokens come
+   from style.css. */
+
+/* ---------- Line figures (figures/figure.js). yl: on yellow ---------- */
+.fg{width:100%;aspect-ratio:5/4;--hairline-stroke:1.7;--hairline-plate:var(--panel);--hairline-hi:var(--ink);--hairline-edge:color-mix(in srgb,var(--ink) 82%,white);--hairline-mid:color-mix(in srgb,var(--ink) 58%,white);--hairline-lo:color-mix(in srgb,var(--ink) 34%,white)}
+.fg .sil.hi{fill:var(--y)}
+.fg .ink{fill:var(--ink);stroke:var(--ink)}
+.fg .wave{stroke-width:3.4}
+.fg.yl{--hairline-hi:var(--y-ink);--hairline-edge:var(--y-ink);--hairline-mid:color-mix(in srgb,var(--y-ink) 78%,var(--y));--hairline-lo:color-mix(in srgb,var(--y-ink) 45%,var(--y))}
+
+/* ---------- Motion switch: everything that moves by itself rests ---------- */
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.sheet-mv,.nr-mv,.wl-mv,.pt{animation:none!important}.wl{overflow-x:auto}}
+.showcase{position:relative}
+.h-mo{position:absolute;right:0;top:-48px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--panel);box-shadow:var(--sh-pill);cursor:pointer}
+.h-mo::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.h-mo:hover{background:var(--shell)}
+.h-mo svg{width:20px;height:20px;fill:var(--ink)}
+.h-mo .off,.still .h-mo .on{display:none}
+.still .h-mo .off{display:block}
+
+/* ---------- A figure over a heading ---------- */
+.sec-fg{width:260px;margin:-28px auto -4px}
+.wl-fg{margin-top:44px}
+.wl-fg+.wl-t{margin-top:0}
+
+/* ---------- Photos ---------- */
+.ph{display:block;object-fit:cover;background:var(--shell)}
+
+/* ---------- Hero: scheduled posts around the headline, a calendar drifting behind ---------- */
+.hero{overflow-x:clip;padding-block:72px 0!important}
+.hero-bg{height:720px;border:0;background:linear-gradient(var(--y-1),var(--panel))}
+.hero-bg::after{display:none}
+.hero-text{position:relative;pointer-events:none}
+.hero-text>*{pointer-events:auto}
+.hero h1{max-width:800px;margin-top:12px;font-size:clamp(50px,4.5vw,66px)}
+/* The changing word keeps its place, so the page never moves when a long name comes round */
+.hero h1 .l2{flex-wrap:nowrap;white-space:nowrap}
+.hero h1 .l2>*{flex:none}
+.sheet{position:absolute;inset:-80px 0 auto;height:1120px;z-index:-1;overflow:hidden;perspective:1000px;pointer-events:none;-webkit-mask:linear-gradient(transparent 4%,#000 34%,#000 74%,transparent);mask:linear-gradient(transparent 4%,#000 34%,#000 74%,transparent)}
+.sheet::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 38% 30% at 50% 30%,var(--panel) 55%,transparent)}
+.sheet-in{position:absolute;left:-6%;right:-6%;top:-420px;transform-origin:50% 72%;transform:rotateX(36deg)}
+.sheet-mv{animation:sheet 60s linear infinite}
+@keyframes sheet{to{transform:translateY(-50%)}}
+.sheet-mv>div{display:grid;grid-template-columns:repeat(7,1fr);height:108px;border-bottom:1.5px solid var(--line)}
+.sheet i{position:relative;display:block;border-left:1.5px solid var(--line);padding:12px}
+.sheet s{display:block;width:18px;height:6px;border-radius:3px;background:var(--line)}
+.sheet b{display:flex;align-items:center;gap:8px;height:40px;margin-top:14px;padding:0 10px;border-radius:9px;background:var(--panel);box-shadow:0 0 0 1.5px var(--line)}
+.sheet b svg{width:18px;height:18px;flex:none;opacity:.75}
+.sheet u{height:6px;border-radius:3px;background:var(--line)}
+.sheet .hot{background:var(--y-3);box-shadow:0 0 0 1.5px var(--y-6)}
+.sheet .hot u{background:var(--y-h)}
+/* A post waiting to go out */
+.pt{width:150px;padding:6px 6px 0;border-radius:16px;background:var(--panel);box-shadow:var(--sh-lift);rotate:-5deg;animation:pt 7s ease-in-out infinite alternate}
+.pt .ph{width:100%;height:auto;aspect-ratio:1;border-radius:11px}
+.pt p{display:flex;align-items:center;gap:6px;height:32px;padding-inline:4px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--ink-2)}
+.pt svg{width:16px;height:16px;flex:none}
+.pt+.pt{rotate:4deg;animation-duration:9s;animation-direction:alternate-reverse}
+.h-pr .pt{rotate:5deg}
+.h-pr .pt+.pt{rotate:-4deg}
+@keyframes pt{from{translate:0 -4px}to{translate:0 5px}}
+@media (min-width:1181px){
+  .hero h1{max-width:11.5em}
+  .h-side{display:contents}
+  .h-ps{position:absolute;top:92px;width:clamp(200px,17.5vw,268px);aspect-ratio:1.05}
+  .h-ps .pt{position:absolute;left:0;top:0;width:58%}
+  .h-ps .pt+.pt{left:44%;top:68%;width:54%}
+  .h-pr .pt{left:42%}
+  .h-pr .pt+.pt{left:0}
+  .h-pl{left:max(24px,calc(50% - 720px))}
+  .h-pr{right:max(24px,calc(50% - 720px))}
+  .h-mo{right:auto;left:4px}
+}
+@media (max-width:1180px){
+  .hero{padding-top:28px!important}
+  .sheet::after{background:linear-gradient(90deg,transparent,var(--panel) 16%,var(--panel) 84%,transparent);opacity:.86}
+  .h-side,.h-ps{display:flex;align-items:center;justify-content:center}
+  .h-side{margin-bottom:14px}
+  .pt{width:148px}
+  .pt+.pt,.h-pr{margin-left:-10px}
+  .h-ps .pt+.pt{margin-top:26px}
+  .h-pr{flex-direction:row-reverse}
+  .h-pr .pt+.pt{margin:26px -10px 0 0}
+}
+
+/* ---------- Networks: one moving row ---------- */
+.nr{padding-block:72px 48px!important;text-align:center}
+.nr>p{text-wrap:balance;padding-inline:var(--gutter);font-size:16px;color:var(--gray)}
+.nr-w{margin-top:20px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.nr-mv{display:flex;width:max-content;animation:nr 46s linear infinite}
+.nr-w:hover .nr-mv,.nr-w:focus-within .nr-mv{animation-play-state:paused}
+@keyframes nr{to{transform:translateX(-50%)}}
+.nr ul{display:flex;list-style:none}
+.nr a{display:flex;align-items:center;gap:12px;height:56px;margin-inline:8px;padding-inline:20px;border-radius:999px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.nr a:hover{background:var(--shell);color:var(--ink)}
+.nr svg{width:28px;height:28px}
+
+/* ---------- Works with your AI: three chats, lined up ---------- */
+@media (min-width:1061px){#ai .ai-grid.three{grid-template-rows:auto 1fr;row-gap:20px}#ai .ai-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px}#ai .ai-stage{margin:0;height:100%;align-self:stretch}#ai .ai-stage{align-items:stretch}#ai .ai-win{margin-top:0}}
+
+/* ---------- Built for you: people ---------- */
+#who{padding-top:0}
+.wh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.wh{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--panel);box-shadow:var(--sh-rest)}
+.wh .ph{width:100%;height:auto;aspect-ratio:1.12;object-position:50% 12%;transition:transform .6s var(--ease-out)}
+.wh:hover .ph{transform:scale(1.03)}
+.wh-tx{position:relative;display:flex;flex:1;flex-direction:column;gap:10px;padding:20px 22px 22px;background:var(--panel)}
+.wh-k{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--gray)}
+.wh h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.wh-tx>p:not(.wh-k){font-size:15px;line-height:1.55;color:var(--gray)}
+.wh a{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:auto;padding-top:6px;font-size:15px;font-weight:500;text-decoration:none}
+.wh a:hover{text-decoration:underline;text-underline-offset:3px}
+.wh a .ico{transition:transform .3s var(--ease-out)}
+.wh a:hover .ico{transform:translateX(3px)}
+
+/* ---------- Built for you: the wall of posts, two rows drifting past each other ---------- */
+.wl-t{margin:72px 0 24px;padding-inline:var(--gutter);text-align:center;text-wrap:balance;font-size:24px;line-height:1.25;letter-spacing:-.025em}
+.wl{display:grid;gap:16px;overflow:hidden}
+.wl-mv{display:flex;width:max-content;animation:nr 80s linear infinite}
+.wl-mv+.wl-mv{animation-direction:reverse;animation-duration:92s}
+.wl-mv:hover{animation-play-state:paused}
+.wl ul{display:flex;list-style:none}
+.wl li{position:relative;width:220px;margin-right:16px;overflow:hidden;border-radius:16px}
+.wl .ph{width:100%;height:auto;aspect-ratio:.8}
+.wl li span{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 9px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500;white-space:nowrap}
+.wl svg{width:18px;height:18px;flex:none}
+
+/* ---------- Plan, post, reply: figures ---------- */
+.do-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.do{display:flex;flex-direction:column;border-radius:16px;background:var(--panel);box-shadow:var(--sh-rest);text-decoration:none;transition:box-shadow .35s var(--ease-out),transform .35s var(--ease-out)}
+.do:hover{box-shadow:var(--sh-lift);transform:translateY(-3px)}
+.do .fg{width:min(300px,100%);margin:8px auto -4px}
+.do-tx{display:flex;flex-direction:column;gap:6px;padding:0 24px 26px}
+.do small{font-size:14px;font-weight:500;color:var(--gray)}
+.do b{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.do-tx span{font-size:15px;line-height:1.55;color:var(--gray)}
+
+/* ---------- Pricing: each plan's list folds ---------- */
+.pz-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+.plan.on .pz-more summary{border-top-color:var(--y-6)}
+.pz-more summary::-webkit-details-marker{display:none}
+.pz-more summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--ink-2);border-width:0 1.75px 1.75px 0;transform:rotate(45deg);transition:transform .25s var(--ease-out)}
+.pz-more[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.plan .pz-more .checks{border:0;padding-top:12px}
+
+/* ---------- Questions and closing ---------- */
+.faq-ph{width:100%;aspect-ratio:1.25;margin-top:12px;border-radius:16px}
+.cx-crew{display:flex;align-items:center;margin:-16px 0 20px}
+.cx-crew .ph{width:104px;height:104px;border-radius:20px;object-position:50% 20%}
+.cx-crew .fg{width:270px;margin:-14px -34px -10px}
+.foot-ph{padding-bottom:28px;font-size:13px;color:var(--gray)}
+
+@media (max-width:1080px){.wh-grid,.do-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wh .ph{aspect-ratio:1.5}}
+@media (max-width:760px){
+  .hero{padding-top:12px!important}
+  .hero h1{font-size:38px}
+  .hero h1 .l2{flex-direction:column;gap:.12em}
+  .h-side{margin-bottom:12px}
+  .pt{width:97px;padding:4px 4px 0;border-radius:14px}
+  .pt .ph{border-radius:10px}
+  .pt p{gap:5px;height:26px;padding-inline:3px;font-size:12px;letter-spacing:-.02em}
+  .pt svg{width:14px;height:14px}
+  .sheet{height:760px}
+  .sheet-in{left:-60%;right:-60%}
+  .h-mo{top:-42px;right:4px}
+  .nr{padding-block:48px 28px!important}
+  .nr a{height:48px;padding-inline:12px;font-size:17px}
+  .nr svg{width:24px;height:24px}
+  .wh-grid,.do-grid{grid-template-columns:minmax(0,1fr)}
+  .do .fg{width:250px}
+  .sec-fg{width:210px}
+  .wl-fg{margin-top:28px}
+  .wl-t{margin-bottom:18px;font-size:21px}
+  .wl{gap:10px}
+  .wl li{width:150px;margin-right:10px;border-radius:14px}
+  .wl li span{left:7px;bottom:7px;height:30px;padding:0 10px 0 7px;gap:5px;font-size:13px}
+  .wl svg{width:16px;height:16px}
+  .cx-crew .ph{width:76px;height:76px;border-radius:16px}
+  .cx-crew .fg{width:206px;margin-inline:-26px}
+}

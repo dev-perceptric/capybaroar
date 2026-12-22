@@ -176,3 +176,8 @@ import os
 _m = {'__name__': 'build_motion', '__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_motion.py')}
 exec(open(_m['__file__']).read(), _m)
 _m['run']()
+
+# Then the people, the line figures and the shorter layout (build_recook.py).
+_r = {'__name__': 'build_recook', '__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_recook.py')}
+exec(open(_r['__file__']).read(), _r)
+_r['run']()

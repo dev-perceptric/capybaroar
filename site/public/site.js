@@ -66,8 +66,8 @@ function movePtr(ptr, stage, target, dx, dy){
   els[0].classList.add('on'); fit();
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  if (RM) return;
   setInterval(function(){
+    if (RM) return;
     var old = els[cur]; cur = (cur + 1) % els.length; var nw = els[cur];
     old.classList.remove('on'); old.classList.add('out');
     nw.classList.remove('out'); void nw.offsetWidth; nw.classList.add('on'); fit();
@@ -180,6 +180,8 @@ S.bio = function(onEnd){
     t.addEventListener('click', function(){ pick(k); });
     t.addEventListener('keydown', function(e){ var j = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : null; if (j === null) return; e.preventDefault(); pick((j + tabs.length) % tabs.length, true); });
   });
+  /* The motion switch (figures/figure.js): off shows the open tab finished and still, on plays it again */
+  window.addEventListener('capy:motion', function(e){ RM = e.detail; pick(cur); });
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){
       if (e.isIntersecting && !seen){ seen = true; pick(cur); }

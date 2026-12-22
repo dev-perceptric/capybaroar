@@ -147,6 +147,13 @@
     });
   }, { threshold: 0.3 });
   xio.observe(cx);
+  /* The homepage's motion switch: off shows the full month, on fills it again */
+  window.addEventListener('capy:motion', function(e){
+    xio.disconnect(); running = false; clearTimeout(timer); cx.classList.remove('is-run');
+    ps.forEach(function(p){ p.classList.add('on'); });
+    if (cnt) cnt.textContent = ps.length;
+    if (!e.detail) xio.observe(cx);
+  });
 })();
 
 /* Pass 2: progress bar, hero glow, card spotlight, step numbers, price count-up */
