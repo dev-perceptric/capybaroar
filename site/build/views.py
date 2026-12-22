@@ -299,7 +299,7 @@ def done():
 def net_settings(c, name, used, limit, sets):
     """Left: what the composer checks before a post can go out. Right: the network's own settings, as the composer shows them."""
     ok = ''.join(f'<span>{ico("i-check")}<small>{a}</small><b>{b}</b></span>' for a, b in (
-        ('Text', f'{used} of {limit:,} characters'), ('Media', 'Right type and size'), ('Settings', 'All filled in'), ('Channel', 'Connected'), ('Time', 'Fri, 9:00 AM, free'), ('Approval', 'Not needed for this brand')))
+        ('Text', f'{used} of {limit:,} characters'), ('Media', 'Right type and size'), ('Time', 'Fri, 9:00 AM, free')))
     st = ''.join(f'<span><small>{a}</small>{SW(b == "On") if b in ("On", "Off") else f"<i>{b}</i>"}</span>' for a, b in sets)
     return win(f'{n(c)}<b>{name}</b>{SP}{tag("Ready to post", "g")}', f'<span class="v-cols v-net"><span class="v-form"><small class="v-l">Settings</small><span class="u-kv">{st}</span></span><span class="v-lim"><small class="v-l">Checked before it goes out</small>{ok}</span></span>')
 
@@ -347,21 +347,19 @@ SPLIT_OUT = {'calendar', 'each', 'month'}  # too wide to sit beside their text
 
 
 def tile(row, view, width, k):
-    """A row written with zrow() becomes a tile: its heading, its line, a detailed view, its facts and its link."""
+    """A row written with zrow() becomes a tile: its heading, one short line, one view and its link. The row's own list stays out, to keep
+    the page calm."""
     import re
     g = lambda pat: (re.search(pat, row, re.S) or [None, ''])[1]  # noqa: E731
-    tab, ic = re.match(r'<article class="z[^"]*" data-tab="([^"]+)" data-ico="([^"]+)">', row).groups()
     h2, p = g(r'(<h2>.*?</h2>)'), g(r'</h2>\s*(<p>.*?</p>)')
-    facts = re.findall(r'<li>(.*?)</li>', g(r'<ul class="checks">(.*?)</ul>'), re.S)
     more = g(r'(<a class="more".*?</a>)')
     name = getattr(view, '__name__', '')
     split = width == 6 and name not in SPLIT_OUT
-    f = '<ul class="bt-f">' + ''.join(f'<li>{ico("i-check")}{x}</li>' for x in facts) + '</ul>'
-    head = f'<p class="tag">{ico(ic)}{tab}</p>{h2}{p}'
+    head = h2 + p
     ui = f'<div class="bt-ui" aria-hidden="true">{view() if callable(view) else view}</div>'
     if split:
-        return f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{head}{f}{more}</div>{ui}</article>'
-    return f'<article class="bt-{width}">{head}{ui}{f}{more}</article>'
+        return f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{head}{more}</div>{ui}</article>'
+    return f'<article class="bt-{width}">{head}{ui}{more}</article>'
 
 
 def tiles(rows_, views_, widths=None):

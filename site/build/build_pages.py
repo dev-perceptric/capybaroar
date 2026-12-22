@@ -221,6 +221,7 @@ for _day, _net, _t in (('Mon', 'instagram', 'The starter is ready'), ('Tue', 'ti
     _old = f'<span class="lg"><svg><use href="#n-linkedin"/></svg></span><p>{_day}</p>'
     assert _old in GUIDE
     GUIDE = GUIDE.replace(_old, f'<span class="lg"><svg><use href="#n-{_net}"/></svg></span><p>{_day}</p><b>{_t}</b>')
+_a = GUIDE.index('<li><p><small>Reuse an article'); GUIDE = GUIDE[:_a] + GUIDE[GUIDE.index('</ul>', _a):]
 
 ICON = {'sched': 'i-calendar', 'inbox': 'i-inbox', 'ana': 'i-chart', 'bio': 'i-link', 'mcp': 'i-bot', 'cal': 'i-grid', 'queue': 'i-clock', 'bulk': 'i-upload', 'media': 'i-image',
         'auto': 'i-repeat', 'reports': 'i-file', 'teams': 'i-users', 'approve': 'i-check-circle', 'ai': 'i-pen', 'agent': 'i-spark'}
@@ -283,20 +284,20 @@ def faq_html(qs):
 
 
 RELATED = {
-    'sched': ('/social-media-scheduler', 'i-calendar', 'Scheduler', 'Plan and post to 14 networks from one calendar.'),
-    'inbox': ('/social-media-inbox', 'i-inbox', 'Inbox', 'Answer comments, mentions and messages in one list.'),
-    'ana': ('/social-media-analytics', 'i-chart', 'Analytics', 'See what works and when to post.'),
-    'bio': ('/link-in-bio', 'i-link', 'Link in bio', 'One page for every link you share.'),
-    'mcp': ('/mcp', 'i-bot', 'MCP', 'Run Capybaroar from Claude, ChatGPT or Cursor.'),
+    'sched': ('/social-media-scheduler', 'Scheduler'),
+    'inbox': ('/social-media-inbox', 'Inbox'),
+    'ana': ('/social-media-analytics', 'Analytics'),
+    'bio': ('/link-in-bio', 'Link in bio'),
+    'mcp': ('/mcp', 'MCP'),
 }
 
 
 def related(skip):
-    cards = ''.join(f'<li><a href="{u}"><div class="pz-fig">{recook_parts.fig(HOW_FIG[k])}</div><h3>{t}</h3><p>{d}</p><span class="more">Learn more{ico("i-arrow")}</span></a></li>'
-                    for k, (u, i, t, d) in RELATED.items() if k != skip)
+    cards = ''.join(f'<li><a href="{u}"><div class="pz-fig">{recook_parts.fig(HOW_FIG[k])}</div><h3>{t}</h3></a></li>'
+                    for k, (u, t) in RELATED.items() if k != skip)
     return f'''<section class="related-band" aria-labelledby="rel-title">
 <div class="wrap">
-<header class="head"><h2 id="rel-title">More in Capybaroar. <span>All in one workspace.</span></h2></header>
+<header class="head"><h2 id="rel-title">More in Capybaroar</h2></header>
 <ul class="related rf">{cards}</ul>
 </div>
 </section>'''
@@ -317,7 +318,7 @@ CLOSE = '''<section class="closing" aria-labelledby="closing-title">
 
 def hero(key, tag, h1a, h1b, lead, visual):
     return f'''<section class="hero f-hero">
-{recook_parts.backdrop()}
+{recook_parts.BACKDROP}
 <div class="wrap hero-text">
 <p class="tag solid">{ico(ICON[key])}{tag}</p>
 <h1>{h1a} <span class="dim">{h1b}</span></h1>
@@ -402,12 +403,11 @@ def table(head, rows, cap):
     return f'<div class="scroll ftable"><table class="cmp"><caption class="sr">{cap}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
-def section(id_, tag_icon, tag, h2a, h2b, para, inner, gray=False):
+def section(id_, h2a, h2b, para, inner, gray=False):
     p = f'<p>{para}</p>' if para else ''
     return f'''<section id="{id_}"{' class="band-gray"' if gray else ''} aria-labelledby="{id_}-title">
 <div class="wrap">
 <header class="head">
-<p class="tag">{ico(tag_icon)}{tag}</p>
 <h2 id="{id_}-title">{h2a} <span>{h2b}</span></h2>
 {p}
 </header>
@@ -498,29 +498,23 @@ SCHED_NETS = [
 ]
 
 sched_body = hero('sched', 'Social media scheduler', 'Schedule posts to 14 networks', 'from one calendar',
-                  'Write a post once, fit it to each network and pick a time. Capybaroar posts it for you, on time, every time.', hero_stage('sc-sched'))
+                  'Write a post once and pick a time. Capybaroar posts it everywhere for you.', hero_stage('sc-sched'))
 sched_body += tour([
-    zrow('i-calendar', 'Calendar', 'See every post.', 'Move any of them.', 'Week, month and list views show drafts, scheduled and published posts side by side. Drag a post to a new day, or click an open hour to add one.',
+    zrow('i-calendar', 'Calendar', 'See every post.', 'Move any of them.', 'Drag a post to a new day, or click an open hour to add one.',
          ['Week, month and list views', 'Drag and drop to change the day', 'Filter by channel or by brand', 'Drafts, scheduled and published posts together'], month_mock()),
-    zrow('i-pen', 'Composer', 'Write once.', 'Fit every network.', 'Each network gets its own text, settings and preview, so every post looks right where it lands.',
+    zrow('i-pen', 'Composer', 'Write once.', 'Fit every network.', 'Each network gets its own text, settings and preview.',
          ['Phone and desktop previews that match the feed', 'Crop pictures and trim videos to fit', 'Character counts for each network', 'Short links with click counts'], ZVIS['z-prev'], flip=True),
-    zrow('i-clock', 'Queue', 'Set your times once.', 'Fill them in order.', 'Pick the hours you want to post each day. New posts take the next free time, so your week stays full without planning every slot.',
+    zrow('i-clock', 'Queue', 'Set your times once.', 'Fill them in order.', 'New posts take the next free time, so your week stays full.',
          ['Different times for each day', 'Times in your own time zone', 'Bulk uploads and feeds can fill the queue', 'Your AI can find the next free time too'], queue_mock()),
-    zrow('i-upload', 'Bulk and repeat', 'Add a month at once.', 'Run your best posts again.', 'Upload a CSV or a stack of photos, turn an RSS feed into posts, and send a good post out again every few weeks.',
+    zrow('i-upload', 'Bulk and repeat', 'Add a month at once.', 'Run your best posts again.', 'Upload a file or a stack of photos, and repeat the posts people loved.',
          ['Bulk upload from a CSV file', 'A caption for each photo in a batch', 'New articles from a feed become drafts', 'Post again every 1 to 26 weeks'], bulk_mock(), flip=True),
-    zrow('i-bot', 'Agent', 'Ask for a week.', 'Get a full calendar.', 'Tell the agent what is coming up. It reads your channels and recent posts, writes the drafts with pictures and puts them on your calendar for you to check.',
+    zrow('i-bot', 'Agent', 'Ask for a week.', 'Get a full calendar.', 'Tell the agent what\'s coming up, then check its drafts.',
       ['Drafts wait for you to check them', 'Pictures and videos from top AI models', 'Works with your queue times', 'Or use your own AI through MCP'],
       '<div class="z-vis dots" aria-hidden="true">' + STAGE["sc-agent"].replace('<div class="stage dots" id="sc-agent" aria-hidden="true">', '<div class="stage" id="sc-agent" data-scene="agent" style="min-height:440px">', 1) + '</div>', more=('/mcp', 'Use Claude, ChatGPT or Cursor instead')),
 ], '/social-media-scheduler')
-sched_body += section('networks', 'i-send', 'Networks', 'What you can post.', 'Network by network.', 'Capybaroar uses each network\'s official API, so posts go out the way the network expects.',
+sched_body += section('networks', 'What you can post.', 'Network by network.', '',
                       table(['Network', 'Characters', 'Format', 'Needs a picture or video', 'Settings in the composer'],
                             [[net(i) + n, c, w, YES if m else NO, st or NO] for i, n, c, w, m, st in SCHED_NETS], 'What you can post on each network'), gray=True)
-sched_body += section('teams', 'i-users', 'Teams', 'Many brands.', 'Clients approve with a link.', '', points([
-    ('i-check-circle', 'Approvals', 'Turn on approval for a brand and posts wait for a yes before they go out.'),
-    ('i-link', 'Review links', 'Clients approve or reject from a link, with no account needed.'),
-    ('i-layers', 'Brands', 'Each client gets their own channels, calendar and results.'),
-    ('i-users', 'Roles', 'Owners, admins, editors and clients. Clients who only approve don\'t take a seat.'),
-]), gray=True)
 sched_body += CLOSE.format(a='Your next month of posts,', b='planned today.')
 sched_faq = [
     ('Does Capybaroar post on its own?', 'Yes. Once a post is scheduled, Capybaroar publishes it at that time through each network\'s official API. You don\'t need to keep the app open.'),
@@ -575,18 +569,18 @@ INBOX_NETS = [('facebook', 'Facebook', YES, YES, YES, YES), ('instagram', 'Insta
               ('youtube', 'YouTube', YES, NO, NO, YES), ('x', 'X', YES, NO, YES, YES), ('linkedin-page', 'LinkedIn Pages', YES, NO, YES, NO),
               ('bluesky', 'Bluesky', YES, NO, YES, NO), ('mastodon', 'Mastodon', YES, YES, YES, NO)]
 inbox_body = hero('inbox', 'Social media inbox', 'Every comment and mention', 'in one inbox',
-                  'Comments, replies, mentions and messages from your channels land in one list. Answer from one screen and mark threads done.', hero_stage('sc-inbox'))
+                  'Answer comments, mentions and messages from every channel in one list.', hero_stage('sc-inbox'))
 inbox_body += tour([
-    zrow('i-inbox', 'One list', 'Every comment.', 'One list.', 'See what people say on every channel without opening each app. Filter by network or brand to focus.',
+    zrow('i-inbox', 'One list', 'Every comment.', 'One list.', 'See what people say on every channel without opening each app.',
          ['Comments, replies and mentions together', 'Messages from Instagram, Facebook and Mastodon', 'Filter by network, channel or brand', 'Search every thread'], ZVIS['z-inbox']),
-    zrow('i-spark', 'Suggested replies', 'Start from a draft.', 'Send it in your words.', 'Ask for a reply and get a draft that fits the thread. Change a word or two and send it.',
+    zrow('i-spark', 'Suggested replies', 'Start from a draft.', 'Send it in your words.', 'Get a suggested reply that fits the thread, then make it yours.',
          ['Replies that read the whole thread', 'Edit before anything goes out', 'Works on every inbox network', 'Comes with every plan'], reply_mock(), flip=True),
-    zrow('i-shield', 'Moderation', 'Keep threads clean.', 'Show some love.', 'Like good comments and hide spam where the network allows it, right from the inbox.',
+    zrow('i-shield', 'Moderation', 'Keep threads clean.', 'Show some love.', 'Like good comments and hide spam, where the network allows it.',
          ['Like on Facebook, X, LinkedIn Pages, Bluesky and Mastodon', 'Hide on Facebook, Instagram, Threads, YouTube and X', 'Hidden comments stay out of the list', 'Every action goes through the network\'s API'], mod_mock()),
-    zrow('i-check-circle', 'Stay on top', 'Mark it done.', 'Keep the list short.', 'Done threads leave your open list. A count in the sidebar shows when something new comes in.',
+    zrow('i-check-circle', 'Stay on top', 'Mark it done.', 'Keep the list short.', 'Done threads leave your list, so you only see what still needs you.',
          ['Open and Done views', 'A count for anything new', 'Shared by your whole team', 'Each brand sees its own threads'], sidebar_mock(), flip=True),
 ], '/social-media-inbox')
-inbox_body += section('networks', 'i-send', 'Networks', 'Where the inbox works.', 'Network by network.', 'What you can do depends on what each network\'s API allows.',
+inbox_body += section('networks', 'Where the inbox works.', 'Network by network.', '',
                       table(['Network', 'Comments and mentions', 'Messages', 'Like', 'Hide'], [[net(i) + n, a, b, c, d] for i, n, a, b, c, d in INBOX_NETS], 'What the inbox can do on each network')
                       + '<p class="fine">LinkedIn profiles, TikTok, Pinterest and Discord are for posting only.</p>', gray=True)
 inbox_body += CLOSE.format(a='Answer everyone,', b='from one place.')
@@ -637,15 +631,15 @@ def report_mock():
 
 
 ana_body = hero('ana', 'Social media analytics', 'See what works', 'on every network',
-                'Reach, engagement and followers for every channel, side by side. Find your best times to post and share reports with your team or clients.', hero_stage('sc-ana'))
+                'See how every channel is doing, and when to post next.', hero_stage('sc-ana'))
 ana_body += tour([
-    zrow('i-chart', 'Overview', 'Every channel.', 'Side by side.', 'Compare channels on one screen and see how this period stacks up against the one before.',
+    zrow('i-chart', 'Overview', 'Every channel.', 'Side by side.', 'Compare your channels on one screen.',
          ['Reach, engagement and followers', 'Views for 7, 30 and 90 days', 'Change from the period before', 'Filter by brand or channel'], overview_mock()),
-    zrow('i-clock', 'Best times', 'Post when', 'your people are online.', 'Capybaroar looks at your own results from the last 90 days and shows the hours that work best for you.',
+    zrow('i-clock', 'Best times', 'Post when', 'your people are online.', 'Your own last 90 days show which hours work best.',
          ['A heatmap of every day and hour', 'Based on your own posts', 'Your best day at a glance', 'Use it to set your queue times'], ZVIS['z-heat'], flip=True),
     zrow('i-layers', 'Top posts', 'Find your winners.', 'Make more like them.', 'See which posts and formats did best, so you know what to post next.',
          ['Top posts by reach and engagement', 'Compare short video, pictures and text', 'Click counts on every short link', 'Run a winner again with Post again'], top_mock()),
-    zrow('i-file', 'Reports', 'Share results', 'in one click.', 'Send a link or a PDF, or email a report every week or month. On Agency, reports carry your logo and color.',
+    zrow('i-file', 'Reports', 'Share results', 'in one click.', 'Send a link or a PDF, or email a report every week or month.',
          ['Share as a link or a PDF', 'Report emails every week or month', 'Your logo and color on Agency', 'Clients see results without an account'], report_mock(), flip=True),
 ], '/social-media-analytics')
 ana_body += CLOSE.format(a='Know what works,', b='then do more of it.')
@@ -696,15 +690,15 @@ def sources_mock():
 
 
 bio_body = hero('bio', 'Link in bio', 'A link in bio page', 'that counts every click',
-                'Build one page for every link you share, from blocks. See views and clicks for each link, and where your visitors come from.', hero_stage('sc-bio'))
+                'One page for every link you share, with views and clicks.', hero_stage('sc-bio'))
 bio_body += tour([
-    zrow('i-grid', 'Blocks', 'Build it from blocks.', 'Change it any time.', 'Add links, text, social icons, videos, your latest posts and an email button. Drag them into order and the page updates right away.',
+    zrow('i-grid', 'Blocks', 'Build it from blocks.', 'Change it any time.', 'Add links, videos and your latest posts, then drag them into order.',
          ['Links, text and social icons', 'Videos and your latest posts', 'An email button for sign-ups', 'Hide a block without deleting it'], ZVIS['z-bio']),
-    zrow('i-clock', 'Scheduled links', 'Links that start', 'and stop on their own.', 'Give a link a start and end time. It goes live for your launch and leaves when the sale ends.',
+    zrow('i-clock', 'Scheduled links', 'Links that start', 'and stop on their own.', 'Give a link a start and end time, so it leaves when the sale ends.',
          ['Start and end dates for any link', 'Scheduled, Live and Ended at a glance', 'Plan a launch weeks ahead', 'No late-night page edits'], sched_links_mock(), flip=True),
-    zrow('i-spark', 'Look', 'Make it yours.', 'Start from a template.', 'Pick a theme and a template, then set the title, description and picture people see when the link is shared.',
+    zrow('i-spark', 'Look', 'Make it yours.', 'Start from a template.', 'Pick a theme and a template, then add your own pictures.',
          ['Themes and templates to start from', 'Your own share title and picture', 'Search settings for your page', 'On every plan, the agent builds a first page from your website'], themes_mock()),
-    zrow('i-chart', 'Numbers', 'See what people tap.', 'And where they come from.', 'Views and clicks for every block, and the sites and apps that send visitors to your page.',
+    zrow('i-chart', 'Numbers', 'See what people tap.', 'And where they come from.', 'See views and clicks for every block.',
          ['Views and clicks by day', 'Top links and videos', 'Where your visitors come from', 'Counted privately, without tracking cookies'], sources_mock(), flip=True),
 ], '/link-in-bio')
 bio_body += CLOSE.format(a='One link for everything', b='you share.')
@@ -728,59 +722,40 @@ def plist(items):
 
 
 PROMPTS = [
-    ('i-calendar', 'Plan', [
-        'Use Capybaroar. Look at my channels and recent posts, then write a week of posts about [your topic]. Save them as drafts at my next queue times.',
-        'Use Capybaroar. Plan two posts a week about [your topic] for the next month, spread across my channels, as drafts.',
-        'Use Capybaroar. Look at what is scheduled next week and fill the empty days with drafts.']),
-    ('i-pen', 'Write', [
-        'Use Capybaroar. Turn this article into a LinkedIn post and an X post, and save both as drafts: [link]',
-        'Use Capybaroar. Rewrite my drafts for next week so each one has a stronger first line.',
-        'Use Capybaroar. Post this to Instagram tomorrow at 9 AM with this picture: [text] [picture link]']),
-    ('i-image', 'Media', [
-        'Use Capybaroar. Make a picture of [your idea] and add it to my Monday draft.',
-        'Use Capybaroar. Make an 8 second video of [your idea] for TikTok and add it to a draft when it is ready.']),
-    ('i-chart', 'Results', [
-        'Use Capybaroar. Show my results for the last 30 days and tell me which posts did best.',
-        'Use Capybaroar. Which day and format work best for me? Use the last 90 days.',
-        'Use Capybaroar. List everything scheduled for this week.']),
+    ('i-calendar', 'Plan', ['Use Capybaroar. Look at my recent posts, then write a week of posts about [your topic] and save them as drafts.']),
+    ('i-pen', 'Write', ['Use Capybaroar. Turn this article into a LinkedIn post and an X post, and save both as drafts: [link]']),
+    ('i-image', 'Media', ['Use Capybaroar. Make a picture of [your idea] and add it to my Monday draft.']),
+    ('i-chart', 'Results', ['Use Capybaroar. Show my results for the last 30 days and tell me which posts did best.']),
 ]
 prompt_cards = '<div class="pgrid">' + ''.join(f'<div class="pcard"><h3>{ico(i)}{t}</h3>{plist(ps)}</div>' for i, t, ps in PROMPTS) + '</div>'
 TOOLS = [  # src/lib/api/mcp.ts
-    ('i-calendar', 'Plan and post', 'Write, schedule, change and delete posts on any channel, one at a time or 50 at once.', ['list_channels', 'next_queue_slot', 'create_posts', 'bulk_create_posts', 'update_post', 'delete_post', 'list_posts', 'get_post']),
-    ('i-image', 'Media', 'Upload pictures and videos, or make new ones with AI and check your credits.', ['upload_media', 'list_media', 'generate_media', 'get_generation', 'get_credits']),
-    ('i-inbox', 'Inbox', 'Read comments and messages, draft answers and send the ones you like.', ['list_inbox', 'get_inbox_thread', 'suggest_inbox_reply', 'reply_inbox', 'like_inbox_item', 'set_inbox_status']),
-    ('i-chart', 'Results and alerts', 'Read reach, engagement and best times, see what failed and send it again.', ['get_analytics', 'list_notifications', 'retry_failed_post']),
-    ('i-layers', 'Brands and campaigns', 'Work across brands, saved channel groups and campaigns.', ['list_brands', 'list_channel_groups', 'list_campaigns']),
-    ('i-repeat', 'Webhooks', 'Get an event in your own app when a post goes out.', ['create_webhook', 'set_webhook', 'list_webhooks', 'test_webhook', 'delete_webhook']),
+    ('i-calendar', 'Plan and post', ['list_channels', 'next_queue_slot', 'create_posts', 'bulk_create_posts', 'update_post', 'delete_post', 'list_posts', 'get_post']),
+    ('i-image', 'Media', ['upload_media', 'list_media', 'generate_media', 'get_generation', 'get_credits']),
+    ('i-inbox', 'Inbox', ['list_inbox', 'get_inbox_thread', 'suggest_inbox_reply', 'reply_inbox', 'like_inbox_item', 'set_inbox_status']),
+    ('i-chart', 'Results and alerts', ['get_analytics', 'list_notifications', 'retry_failed_post']),
+    ('i-layers', 'Brands and campaigns', ['list_brands', 'list_channel_groups', 'list_campaigns']),
+    ('i-repeat', 'Webhooks', ['create_webhook', 'set_webhook', 'list_webhooks', 'test_webhook', 'delete_webhook']),
 ]
-tool_cards = '<ul class="tgrid">' + ''.join(f'<li><span class="ic">{ico(i)}</span><h3>{t}</h3><p>{d}</p><ul class="tools">{"".join(f"<li>{x}</li>" for x in xs)}</ul></li>' for i, t, d, xs in TOOLS) + '</ul>'
+tool_list = '<dl>' + ''.join(f'<div><dt>{t}</dt><dd>{"".join(f"<code>{x}</code>" for x in xs)}</dd></div>' for _, t, xs in TOOLS) + '</dl>'
 
 mcp_body = f'''<section class="hero f-hero">
-{recook_parts.backdrop()}
+{recook_parts.BACKDROP}
 <div class="wrap hero-text">
 <p class="tag solid">{ico("i-bot")}MCP and API</p>
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
-<p class="lead">Connect Capybaroar to the AI you already use, then ask in plain words. It plans, writes, schedules, answers comments and checks your results.</p>
+<p class="lead">Connect the AI you already use, then ask in plain words.</p>
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my link</a><a class="btn ghost" href="#how">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
 <div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
 </section>'''
 # id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
-mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity', 'claude', 'chatgpt', 'manus'], 'Ask for it in a chat. <span>See it in Capybaroar.</span>', 'Your AI gets the same actions you have in the app, with the same checks. Here are six things people ask for.')
-mcp_body += section('how', 'i-link', 'Setup', 'Connect your AI', 'in about two minutes.', 'You copy one link from Capybaroar and paste it into your AI app. Pick yours to see where it goes.', f'<div class="a-guide">{GUIDE}</div>', gray=True)
+mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity'], 'Ask in a chat. <span>See it in Capybaroar.</span>')
+mcp_body += section('how', 'Connect your AI', 'in about two minutes.', '', f'<div class="a-guide">{GUIDE}</div>', gray=True)
 mcp_body += AI.everywhere()
-mcp_body += section('prompts', 'i-copy', 'Prompt library', 'Copy a prompt.', 'Paste it into your AI.', 'Swap the words in brackets for your own.', prompt_cards, gray=True)
-mcp_body += section('tools', 'i-grid', 'What your AI can do', 'The tools your AI gets.', 'Real actions, by name.', 'The MCP server and the REST API run the same actions, with the same checks as the app.', tool_cards)
-mcp_body += section('safety', 'i-shield', 'You stay in charge', 'Your AI works for you.', 'You keep the final say.', '', points([
-    ('i-file', 'Drafts first', 'Your AI saves drafts unless you ask it to schedule. Brands with approvals still wait for a yes.'),
-    ('i-user', 'Acts as you', 'A key has your role and your brands, and nothing more. Delete it any time and access stops.'),
-    ('i-shield', 'Plan limits apply', 'Posts from your AI count toward your plan, just like posts from the app.'),
-    ('i-clock', 'Fair use', 'Each key can make 120 requests a minute.'),
-]), gray=True)
-mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><p class="tag">{ico("i-repeat")}Developers</p>
-<h2>Build on Capybaroar. <span>REST API and webhooks.</span></h2><p>Use the same actions from your own code, and get a signed event when a post goes out, fails or gets approved.</p>
-<ul class="bt-f"><li>{ico("i-check")}The same checks as the app</li><li>{ico("i-check")}Signed webhooks with retries</li><li>{ico("i-check")}120 requests a minute for each key</li></ul>
+mcp_body += section('prompts', 'Copy a prompt.', 'Paste it into your AI.', '', prompt_cards, gray=True)
+mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><h2>Build your own. <span>REST API and webhooks.</span></h2><p>Use the same actions from your own code.</p>
+<details class="a-tools"><summary>See all {sum(len(xs) for _, _, xs in TOOLS)} MCP tools</summary>{tool_list}</details>
 <a class="btn" href="/api">Read the API docs{ico("i-arrow")}</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
@@ -850,13 +825,13 @@ def feature(slug, key, tag, h1a, h1b, lead, stage, rows, extra, close, faqs, tit
 
 # ---- Content calendar
 feature('/social-media-calendar', 'cal', 'Content calendar', 'A social media calendar', 'for every brand and network',
-        'See every draft, scheduled post and published post in one place. Drag a post to a new day, or click an open hour to write one.', 'sc-sched', [
-    zrow('i-grid', 'Views', 'Day, week, month or list.', 'Switch in one click.', 'Plan a day or a week hour by hour, see the whole month at a glance, or read every post in order in the list.',
+        'See every draft and post in one place, and drag to change plans.', 'sc-sched', [
+    zrow('i-grid', 'Views', 'Day, week, month or list.', 'Switch in one click.', 'Plan a day hour by hour, or step back and see the month.',
          ['Day and week views with hours', 'Month view for the big picture', 'List view to read posts in order', 'Times in your workspace\'s time zone'], month_mock()),
-    zrow('i-pointer', 'Drag and drop', 'Move a post.', 'Keep your plan.', 'Drag a draft, scheduled or failed post to another day or hour. Scheduled posts go out at the new time.',
+    zrow('i-pointer', 'Drag and drop', 'Move a post.', 'Keep your plan.', 'Drag a post to another day or hour, and it goes out at the new time.',
          ['Drag to change the day or hour', 'Click an open hour to add a post', 'Copy a post to reuse it', 'Delete it on every network from the calendar'], rows_mock('This week', 'i-calendar', [
              ('Mon 9 AM', ['linkedin'], 'Meet our bakers'), ('Wed 9 AM', ['instagram', 'threads'], 'Rye is back'), ('Thu 12 PM', ['youtube'], 'Oven tour'), ('Fri 5 PM', ['tiktok'], 'Crumb shot')], anim='drag'), flip=True),
-    zrow('i-layers', 'Brands and campaigns', 'One calendar per client,', 'one color per campaign.', 'Filter by brand, channel or campaign to focus. Group a launch or a sale into a campaign and see its posts and engagements together.',
+    zrow('i-layers', 'Brands and campaigns', 'One calendar per client,', 'one color per campaign.', 'Filter by brand, channel or campaign to focus.',
          ['Filter by brand, channel or campaign', 'Campaigns with scheduled, published and failed counts', 'Draft, In review, Scheduled, Published and Failed', 'Best times suggested when you pick a time'], ZVIS['z-prev']),
 ], '', ('Your next month of posts,', 'on one calendar.'), [
     ('What is a social media calendar?', 'A calendar of the posts you plan to publish on each network. In Capybaroar it is also where posts are written, moved and approved.'),
@@ -870,10 +845,10 @@ feature('/social-media-calendar', 'cal', 'Content calendar', 'A social media cal
 
 # ---- Posting queue
 feature('/posting-queue', 'queue', 'Posting queue', 'Set your posting times once.', 'Every new post takes the next one.',
-        'Pick the hours you want to post on each day. Add a post to the queue and it takes the next free time, so your week fills itself.', 'sc-sched', [
-    zrow('i-clock', 'Time slots', 'Your hours,', 'day by day.', 'Choose different times for each day of the week, in your workspace\'s time zone.',
+        'Pick your hours, add your posts, and your week fills itself.', 'sc-sched', [
+    zrow('i-clock', 'Time slots', 'Your hours,', 'day by day.', 'Choose different times for each day of the week.',
          ['Different times for each day', 'Your workspace\'s time zone', 'Several times a day if you like', 'Change them any time'], queue_mock()),
-    zrow('i-send', 'Add to queue', 'Write it.', 'Press Add to queue.', 'The post takes the next free time in the next 8 weeks. No date picking, no gaps.',
+    zrow('i-send', 'Add to queue', 'Write it.', 'Press Add to queue.', 'It takes the next free time, so there\'s no date to pick.',
          ['Next free time, found for you', 'Bulk uploads can fill the queue', 'RSS feeds and evergreen posts use it too', 'Your AI can find the next free time with MCP'], rows_mock('Queue', 'i-clock', [
              ('Mon 9:00', ['instagram'], 'Croissant day'), ('Mon 12:30', ['linkedin'], 'Hiring a night baker'), ('Tue 9:00', ['x', 'bluesky'], 'New flour'), ('Tue 12:30', ['tiktok'], 'Next free time')], sub='Leaf &amp; Loaf'), flip=True),
 ], '', ('Set it once.', 'Post every day.'), [
@@ -890,12 +865,12 @@ BULK_COLS_EXTRA = [('campaign', 'A campaign name. A new name makes a new campaig
 BULK_COLS = [('date', '2026-11-05 or 2026/11/05'), ('time', '09:30 or 9:30 PM'), ('channels', 'Channel names or networks, like Instagram | LinkedIn'), ('text', 'The post. A line with only --- starts the next post of a thread'),
              ('media url', 'A link to a picture or video'), ('first comment', 'Posted as a comment right after, where the network allows it'), ('title', 'A YouTube or Pinterest title')] + BULK_COLS_EXTRA
 feature('/bulk-scheduling', 'bulk', 'Bulk scheduling', 'Schedule a month of posts', 'in one upload',
-        'Upload a CSV with one post per row, or a stack of pictures and videos with a caption each. Every row is checked before anything is saved.', 'sc-sched', [
-    zrow('i-upload', 'CSV upload', 'One row,', 'one post.', 'Up to 500 posts per file. Capybaroar reads the columns, matches your channels and shows every problem by row before you import.',
+        'Bring a CSV file or a stack of photos, and check it all before it saves.', 'sc-sched', [
+    zrow('i-upload', 'CSV upload', 'One row,', 'one post.', 'Bring up to 500 posts in a file. Every row is checked before you import.',
          ['Up to 500 posts per file', 'Column names are matched for you', 'Every row checked before saving', 'Schedule them or save them as drafts'], bulk_mock()),
-    zrow('i-image', 'A stack of files', 'Drop 30 photos.', 'Get 30 posts.', 'Give each picture or video its own caption, then spread them one a day or over your queue times.',
+    zrow('i-image', 'A stack of files', 'Drop 30 photos.', 'Get 30 posts.', 'Give each one a caption, then spread them over your queue times.',
          ['A caption for each file', 'One a day, or your queue times', 'Pictures and videos up to 250 MB', 'Plan limits checked before saving'], gallery_mock(), flip=True),
-], section('columns', 'i-file', 'CSV columns', 'What goes in the file.', 'Only date, time, channels and text are needed.', '',
+], section('columns', 'What goes in the file.', 'Only date, time, channels and text are needed.', '',
            table(['Column', 'What to put in it'], [[f'<code>{c}</code>', d] for c, d in BULK_COLS], 'CSV columns for bulk upload'), gray=True),
    ('Plan the month', 'in one go.'), [
     ('How many posts can I upload at once?', 'Up to 500 rows per CSV file.'),
@@ -908,10 +883,10 @@ feature('/bulk-scheduling', 'bulk', 'Bulk scheduling', 'Schedule a month of post
 
 # ---- Media library
 feature('/media-library', 'media', 'Media library', 'Every picture and video,', 'ready for any post',
-        'Upload once and reuse files in any post. Crop pictures, trim videos and add alt text, so each network gets what it needs.', 'sc-sched', [
-    zrow('i-image', 'Library', 'Upload once.', 'Use it anywhere.', 'Drop files in the composer or the library, paste a picture, or pull AI pictures and videos straight in.',
+        'Upload once, and reuse your files in any post.', 'sc-sched', [
+    zrow('i-image', 'Library', 'Upload once.', 'Use it anywhere.', 'Drop in files, paste a picture or make one with AI.',
          ['JPG, PNG, GIF, WebP, MP4 and MOV', 'PDFs for LinkedIn carousels', 'Files up to 250 MB, PDFs up to 100 MB', 'AI pictures and videos land here too'], gallery_mock()),
-    zrow('i-pen', 'Edit', 'Crop and trim', 'without another app.', 'Crop a picture to the shape each network wants, or trim a video to the part that matters.',
+    zrow('i-pen', 'Edit', 'Crop and trim', 'without another app.', 'Fit a picture to each network, or trim a video to the good part.',
          ['Crop to 1:1, 4:5, 9:16, 16:9 or 1.91:1', 'Trim videos to the right length', 'Pick a cover for Reels', 'Alt text for people who can\'t see the picture'], ZVIS['z-prev'], flip=True),
 ], '', ('Your files,', 'ready to post.'), [
     ('Which files can I upload?', 'JPG, PNG, GIF and WebP pictures, MP4 and MOV videos up to 250 MB, and PDFs up to 100 MB for LinkedIn document posts.'),
@@ -923,10 +898,10 @@ feature('/media-library', 'media', 'Media library', 'Every picture and video,', 
 
 # ---- Automation
 feature('/social-media-automation', 'auto', 'Automation', 'Posts that keep', 'your calendar full',
-        'Send your best posts out again every few weeks, and turn new blog articles into posts as soon as they go live.', 'sc-sched', [
-    zrow('i-repeat', 'Evergreen', 'Your best posts,', 'again and again.', 'Pick a published post and how often it should go out again. Each time, a copy takes your next queue time.',
+        'Send your best posts out again, and turn new articles into posts.', 'sc-sched', [
+    zrow('i-repeat', 'Evergreen', 'Your best posts,', 'again and again.', 'Pick a post and how often it should go out again.',
          ['Every 1, 2, 4, 8, 12 or 26 weeks', 'A fresh copy each time', 'Approvals and plan limits still apply', 'Stop it any time'], pills_mock('Post again', 'i-repeat', ['1 week', '2 weeks', '4 weeks', '8 weeks', '12 weeks', '26 weeks'], pick='4 weeks')),
-    zrow('i-rss', 'RSS feeds', 'New article?', 'New post.', 'Add your blog or newsletter feed. Capybaroar checks it every 30 minutes and makes a post for each new article.',
+    zrow('i-rss', 'RSS feeds', 'New article?', 'New post.', 'Add your blog\'s feed, and each new article becomes a post.',
          ['RSS and Atom feeds', 'Checked every 30 minutes', 'Drafts, or straight into your queue', 'Links shortened so clicks are counted'], rows_mock('Feeds', 'i-rss', [
              ('New', ['linkedin', 'x'], 'How we source our flour'), ('New', ['facebook'], 'Bread club, June box'), ('Seen', ['linkedin', 'x'], 'Opening our second shop')]), flip=True),
 ], '', ('Post more,', 'plan less.'), [
@@ -939,10 +914,10 @@ feature('/social-media-automation', 'auto', 'Automation', 'Posts that keep', 'yo
 
 # ---- Client reports
 feature('/client-reports', 'reports', 'Client reports', 'Social media reports', 'your clients will read',
-        'Pick the sections, share a link or a PDF, or email the report every week or month. On Agency, reports carry your logo and color.', 'sc-ana', [
-    zrow('i-file', 'Build it', 'Pick what matters.', 'Leave out the rest.', 'Choose the sections and the period, and add your own notes for the client.',
+        'Show clients what worked with a link, a PDF or an email.', 'sc-ana', [
+    zrow('i-file', 'Build it', 'Pick what matters.', 'Leave out the rest.', 'Choose the sections, and add your own notes for the client.',
          ['Summary, followers and top posts', 'Best time to post, by format and by channel', 'Your own notes', '7, 30 or 90 days, or last month'], report_mock()),
-    zrow('i-mail', 'Send it', 'A link, a PDF', 'or an email.', 'Share a link that is always up to date, print a PDF, or have the report emailed at 9 AM every week or month.',
+    zrow('i-mail', 'Send it', 'A link, a PDF', 'or an email.', 'Share it yourself, or have it emailed every week or month.',
          ['A link anyone can open', 'Print to an A4 PDF', 'Weekly or monthly email', 'On Agency: your logo and color'], ZVIS['z-heat'], flip=True),
 ], '', ('Results your clients', 'can see.'), [
     ('Which plans have reports?', 'Pro and Agency. Agency reports carry your own logo and color.'),
@@ -955,14 +930,14 @@ feature('/client-reports', 'reports', 'Client reports', 'Social media reports', 
 # ---- Brands and teams
 ROLES = [['Owner', YES, YES, YES], ['Admin', YES, YES, YES], ['Editor', YES, NO, NO], ['Client', NO, YES, NO]]
 feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'every client and teammate',
-        'Give each client a brand with its own channels, calendar and results. Invite your team with the right role for each person.', 'sc-sched', [
-    zrow('i-layers', 'Brands', 'A brand per client.', 'Nothing gets mixed up.', 'Each brand has its own channels, calendar, inbox and reports. A post can only go to one brand\'s channels.',
+        'Give each client their own space, and each person the right role.', 'sc-sched', [
+    zrow('i-layers', 'Brands', 'A brand per client.', 'Nothing gets mixed up.', 'Each brand has its own channels, calendar, inbox and reports.',
          ['Own channels, calendar and results', 'Saved channel groups, like All socials', 'Switch brands in one click', 'Pro has 5 brands, Agency has no limit'], rows_mock('Brands', 'i-layers', [
              ('Leaf &amp; Loaf', ['instagram', 'facebook', 'tiktok'], '12 posts this week'), ('Northside Gym', ['instagram', 'youtube'], '8 posts this week'), ('Bloom Florist', ['pinterest', 'instagram'], '5 posts, 2 in review'), ('Lakeview Dental', ['facebook', 'linkedin'], '3 posts this week')])),
-    zrow('i-users', 'Team', 'The right access', 'for each person.', 'Owners and admins run the workspace. Editors write posts. On Agency, editors can be limited to the brands they work on.',
+    zrow('i-users', 'Team', 'The right access', 'for each person.', 'Owners and admins run the workspace, and editors write posts.',
          ['Owners, admins, editors and clients', 'Editors limited to their brands on Agency', 'Clients approve without taking a seat', 'Unlimited seats on Pro and Agency'], rows_mock('Team', 'i-users', [
              ('Owner', ['instagram', 'linkedin'], 'Maya, every brand'), ('Editor', ['tiktok'], 'Leo, Leaf &amp; Loaf'), ('Client', ['facebook'], 'Sam, approves Leaf &amp; Loaf')]), flip=True),
-], section('roles', 'i-shield', 'Roles', 'Who can do what.', 'At a glance.', '',
+], section('roles', 'Who can do what.', 'At a glance.', '',
            table(['Role', 'Write and schedule', 'Approve posts', 'Connect channels and invite'], ROLES, 'What each role can do'), gray=True),
    ('Every client,', 'one workspace.'), [
     ('What is a brand?', 'A client or business in your workspace, with its own channels, calendar, inbox and reports.'),
@@ -974,12 +949,12 @@ feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'eve
 
 # ---- Approvals
 feature('/post-approval', 'approve', 'Approvals', 'Posts wait for a yes', 'before they go out',
-        'Turn on approval for a brand. Editors\' posts wait in review until an owner, an admin or the client approves them.', 'sc-sched', [
-    zrow('i-check-circle', 'Review', 'Approve or reject,', 'with a reason.', 'Posts in review show on the calendar. Approve them as they are, or send them back with what should change.',
+        'Posts wait until an owner, an admin or the client approves them.', 'sc-sched', [
+    zrow('i-check-circle', 'Review', 'Approve or reject,', 'with a reason.', 'Approve a post as it is, or send it back with a note.',
          ['Turn on approval per brand', 'Reject with a note for the writer', 'Emails when a post is sent, approved or rejected', 'Approved posts go out at their time'], rows_mock('In review', 'i-check-circle', [
              ('Thu 9 AM', ['instagram', 'facebook'], 'Croissant day is back'), ('Fri 12 PM', ['linkedin'], 'We are hiring a night baker'), ('Sat 10 AM', ['tiktok'], 'How we shape a loaf')],
              foot='<span class="pill">Reject</span><span class="pill dark">Approve</span>')),
-    zrow('i-link', 'Review links', 'Clients approve', 'without an account.', 'Send your client a review link. They see each post as it will look and approve or reject it there.',
+    zrow('i-link', 'Review links', 'Clients approve', 'without an account.', 'They open a review link, see each post and say yes or no.',
          ['No account or seat needed', 'Posts shown as they will look', 'A note with every rejection', 'Webhooks for your own tools'], ZVIS['z-prev'], flip=True),
 ], '', ('Nothing goes out', 'without a yes.'), [
     ('Who can approve posts?', 'Owners, admins and clients of that brand, or anyone with the brand\'s review link.'),
@@ -994,14 +969,14 @@ REWRITE_NAMES = ['Improve', 'Shorter', 'Longer', 'Casual', 'Professional', 'Bett
 MODELS_IMG = ['FLUX.2 Pro', 'Ideogram V3', 'Nano Banana 2', 'Nano Banana Pro']
 MODELS_VID = ['Kling 3 Pro', 'Seedance 2.0 Fast', 'Veo 3.1']
 feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right in the composer',
-        'Rewrite any post in one click with Claude, and make pictures and videos with top AI models. Everything lands in your post and your library.', 'sc-agent', [
-    zrow('i-pen', 'Rewrite', 'Make it better', 'in one click.', 'Pick what you want and Claude rewrites the post in your voice, sized for the network you are posting to.',
+        'Rewrite a post with Claude, and make the picture or video for it.', 'sc-agent', [
+    zrow('i-pen', 'Rewrite', 'Make it better', 'in one click.', 'Pick what you want, and Claude rewrites the post in your voice.',
          ['Improve, shorter, longer', 'Casual or professional', 'A better first line, or hashtags', 'Fit to the network, or fix spelling only'], pills_mock('Rewrite', 'i-pen', REWRITE_NAMES, pick='Better hook', text='Fresh rye, out of the oven at 7. Come early.')),
-    zrow('i-image', 'Pictures and videos', 'Make the picture', 'the post needs.', 'Describe it, pick a model and a shape, and it goes straight into the post when it is ready.',
+    zrow('i-image', 'Pictures and videos', 'Make the picture', 'the post needs.', 'Describe it, pick a model, and it goes straight into the post.',
          [f'Pictures: {", ".join(MODELS_IMG)}', f'Videos: {", ".join(MODELS_VID)}', 'Edit a picture by describing the change', 'A picture can start a video'], gallery_mock(), flip=True),
-    zrow('i-layers', 'Formats', 'One idea,', 'every format.', 'Turn your text into a thread, an X poll, a LinkedIn carousel PDF or a TikTok photo slideshow. The slides are drawn in your brand color and land in the post.',
+    zrow('i-layers', 'Formats', 'One idea,', 'every format.', 'Turn your text into a thread, a poll, a carousel or a slideshow.',
          ['Threads of 3 to 10 posts', 'X polls with 2 to 4 options', 'LinkedIn carousels of 4 to 12 slides, as a PDF', 'TikTok slideshows of 3 to 10 pictures'], formats_mock(), flip=True),
-    zrow('i-shield', 'Brand kit', 'Your voice,', 'every time.', 'Describe how the brand writes, list words it never uses and the hashtags it always adds. Every rewrite, format, agent post and Inbox reply follows it.',
+    zrow('i-shield', 'Brand kit', 'Your voice,', 'every time.', 'Describe how your brand writes once, and every rewrite follows it.',
          ['Voice, words to avoid and hashtags per brand', 'Words to avoid flagged before you post', 'Ask for any change in your own words', 'Saved snippets and short links with click counts'], kit_mock()),
 ], '', ('Better posts,', 'in less time.'), [
     ('Which AI writes the rewrites?', 'Claude, from Anthropic.'),
@@ -1015,15 +990,15 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
 
 # ---- Agents
 feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', 'your week of posts',
-        'Tell the agent what is coming up. It reads your channels and recent posts, writes the posts with pictures and puts them on your calendar as drafts.', 'sc-agent', [
-    zrow('i-spark', 'Plan', 'One message.', 'A full week.', 'Ask for a week of posts about a launch, an event or your usual topics. The agent drafts each one at a good time.',
+        'Tell the agent what\'s coming up, and it puts a week of drafts on your calendar.', 'sc-agent', [
+    zrow('i-spark', 'Plan', 'One message.', 'A full week.', 'Ask for a week about a launch or an event, and get the drafts back.',
          ['Reads your channels and recent posts', 'Writes in your voice', 'Uses your queue and best times', 'Drafts wait for you to check them'], rows_mock('Agent drafts', 'i-spark', [
              ('Mon 9 AM', ['linkedin'], 'Why we bake at 4 AM'), ('Tue 12 PM', ['instagram'], 'Rye, close up'), ('Thu 5 PM', ['tiktok', 'youtube'], 'Shaping in 30 seconds')])),
-    zrow('i-image', 'Media', 'Pictures and videos', 'made for each post.', 'The agent can make a picture or a short video for a post and attach it when it is ready.',
+    zrow('i-image', 'Media', 'Pictures and videos', 'made for each post.', 'The agent makes them and adds them to the right post.',
          ['Top image and video models', 'Attached to the right draft', 'Saved to your library', 'Uses your AI credits'], gallery_mock(), flip=True),
-    zrow('i-shield', 'Safe', 'You stay', 'in charge.', 'The agent works with the same checks as you: plan limits, brands and approvals. It asks before deleting anything.',
+    zrow('i-shield', 'Safe', 'You stay', 'in charge.', 'It follows the same approvals as you, and asks before deleting.',
          ['Drafts unless you ask to schedule', 'Asks before deleting', 'Approvals still apply', 'Or use your own AI through MCP'], ZVIS['z-prev']),
-], AI.tour(['claude', 'chatgpt', 'perplexity', 'claude', 'chatgpt', 'claude'], 'Prefer your own AI? <span>Use that instead.</span>', 'Connect Claude, ChatGPT or another AI app with one link. It gets the same actions as the agent, on every plan.', id_='your-ai', only=(1, 2, 3, 4)), ('Your week,', 'planned for you.'), [
+], '', ('Your week,', 'planned for you.'), [
     ('What can the agent do?', 'Everything you can do in the app through the API: read channels and results, write, schedule and change posts, and make pictures and videos.'),
     ('Will it post without asking?', 'No. It writes drafts unless you ask it to schedule, and asks before deleting.'),
     ('Which plans have the agent?', 'Every plan, Solo included. It uses your AI credits.'),

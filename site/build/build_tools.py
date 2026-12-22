@@ -58,7 +58,7 @@ TOOL_RELATED = {"font": ['fancy', 'bold', 'small', 'glitch', 'strike', 'linkedin
 
 def card(k):
     t = T[k]
-    return f'<li><a href="{t["slug"]}"><span class="ic">{ico(t["icon"])}</span><h3>{t["name"]}</h3><p>{t["line"]}</p><span class="more">Open tool{ico("i-arrow")}</span></a></li>'
+    return f'<li><a href="{t["slug"]}"><span class="ic">{ico(t["icon"])}</span><h3>{t["name"]}</h3><p>{t["line"]}</p></a></li>'
 
 
 def more_tools(k):

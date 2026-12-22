@@ -137,8 +137,7 @@ bento = f'''<section id="everything" class="v2-features" aria-labelledby="feat-t
 </section>'''
 
 # ---------- Pricing ----------
-# Plan cards with a live scene and stat meters, the channel picker, Enterprise and the add-on total, and the
-# "In every plan" grid. Prices and limits match src/lib/billing.ts. Behavior: site/public/home-pricing.js.
+# Plan cards with a live scene and stat meters, and the channel picker. Credit packs are on /pricing. Prices and limits match src/lib/billing.ts. Behavior: site/public/home-pricing.js.
 pricing = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home-pricing.html")).read().strip()
 
 # ---------- Assemble ----------
@@ -167,7 +166,7 @@ tabjs = """<script>
 (function(){var tabs=[].slice.call(document.querySelectorAll('.v2-tab'));function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){var x=tabs[(i+n+tabs.length)%tabs.length];pick(x);x.focus();e.preventDefault();}});});})();
 </script>"""
-html = html.replace("</body>", tabjs + '\n<script src="/home-pricing.js?v=1" defer></script>\n</body>', 1)
+html = html.replace("</body>", tabjs + '\n<script src="/home-pricing.js?v=2" defer></script>\n</body>', 1)
 open(P + "index.html", "w").write(html)
 print("built", len(html), "bytes; faq kept", len(keep))
 

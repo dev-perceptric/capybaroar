@@ -13,7 +13,6 @@ import views as V
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'agents', 'agents.json')))
 CK = ico('i-check')
 KIND = {'claude-code': 'cli', 'codex': 'cli', 'gemini-cli': 'cli', 'cursor': 'ide', 'github-copilot': 'ide', 'windsurf': 'ide', 'n8n': 'flow'}
-KEYLINK = 'https://app.capybaroar.com/api/mcp/cbr_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;'
 
 
 _used = [0]
@@ -66,15 +65,6 @@ def board(items, note, title='Your calendar'):
     return win(f'{CAPY}<b>{title}</b>{SP}{pick("Leaf &amp; Loaf")}', rows(post_row(p, t, x, w, tag(s, c)) for p, t, x, w, s, c in items) + foot(ico('i-shield'), f'<small>{note}</small>'))
 
 
-def _len(text):
-    return len(H.unescape(text))
-
-
-def three(items):
-    """One idea in each network's own words, with its length and limit."""
-    return '<span class="a-three">' + ''.join(f'<span>{n(k)}<b>{t}</b><span>{x}</span><small>{_len(x)} / {lim}</small></span>' for k, t, x, lim in items) + '</span>'
-
-
 WEEK = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM', 'Draft', 'n'), ('shape', 'How we shape a loaf', 'tiktok youtube', 'Tue, 12:30 PM', 'Draft', 'n'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM', 'Draft', 'n'),
         ('loaf', 'Tomorrow, 7 AM', 'x threads', 'Thu, 12:30 PM', 'Draft', 'n'), ('croissant', 'Rye is here', 'instagram pinterest', 'Fri, 8:30 AM', 'Draft', 'n')]
 SAFE = 'Drafts stay here until you say go'
@@ -114,11 +104,6 @@ def ask_month(key):
     return '<span class="a-pair">' + chat(key, 'Fill December for us. Mix recipes, behind the scenes and the holiday box.', [('list_posts', 'Last 30 days'), ('bulk_create_posts', '22 drafts saved')], 'December is planned: 22 drafts across eight channels, with the box in the last two weeks.') + mini() + '</span>'
 
 
-def ask_each(key):
-    return chat(key, 'Tell people we&rsquo;re at the Saturday market. Make it fit each network.', [('list_channels', 'Limits and settings'), ('create_posts', '3 drafts saved')], 'Same news, three ways of saying it.',
-                three([('linkedin', 'LinkedIn', 'We&rsquo;re joining 20 local makers at the market on Saturday. Come and meet the people behind the bread.', '3,000'), ('x', 'X', 'Market day Saturday. Rye, coffee and a free slice before 10.', '280'), ('instagram', 'Instagram', 'Saturday, 8 AM, by the fountain. Which loaf should we bring?', '2,200')]))
-
-
 def ask_results(key):
     return chat(key, 'How did we do in November, and what should we post more of?', [('get_analytics', 'Nov 1 to 30')], 'Reach is up 18%, and video did most of the work. I&rsquo;d plan two videos a week and post on Thursday mornings.',
                 '<span class="a-card">' + stats(STAT4[:3]) + '<small class="v-l">Engagements by day</small>' + bars((30, 42, 38, 55, 34, 46, 60, 48, 72, 58, 100, 64, 70, 78)) + '</span>')
@@ -129,81 +114,52 @@ def ask_picture(key):
                 f'<span class="a-card a-made">{pic("loaf")}<span><b>Tomorrow, 7 AM</b><small>{ns("x threads")}Thu, 12:30 PM</small><small>6 credits used</small>{tag("Draft")}</span></span>')
 
 
-def ask_inbox(key):
-    r = [('maya', 'Maya Ruiz', 'instagram', 'Do you deliver on Sundays?', 'We do, from 8 to noon.'), ('tom', 'Tom Baker', 'facebook', 'Is the rye vegan?', 'It is! Flour, water, salt and time.')]
-    return chat(key, 'Any comments waiting? Draft an answer for each.', [('list_inbox', '2 open'), ('suggest_inbox_reply', '2 drafts')], 'Two people are waiting. Say &ldquo;send&rdquo; and I&rsquo;ll post these answers.',
-                '<span class="a-card a-msgs">' + ''.join(f'<span><span class="u-who">{face(f)}{n(x)}</span><span><b>{a}</b><small>{q}</small><i>{y}</i></span></span>' for f, a, x, q, y in r) + '</span>')
+# ---------- Setup ----------
 
 
-def ask_fix(key):
-    r = [('x', 'What should we bake next?', '312 characters, X takes 280', 'Shortened'), ('pinterest', 'Sourdough in six steps', 'A pin needs a picture', 'Picture added'), ('tiktok', 'How we shape a loaf', 'TikTok was down on Tuesday', 'Sent again'), ('instagram', 'Weekend croissants', 'Same hour as another post', 'Moved to 12:30')]
-    return chat(key, 'Check this week for anything that won&rsquo;t go out, and fix it.', [('list_posts', '9 posts'), ('list_notifications', '1 failed'), ('update_post', '3 fixed'), ('retry_failed_post', '1 sent')], 'Four posts needed help. All nine are good to go now.',
-                '<span class="a-card a-fix">' + ''.join(f'<span>{n(k)}<span><b>{t}</b><small>{w}</small></span>{tag(CK + d, "g")}</span>' for k, t, w, d in r) + '</span>')
+# ---------- Every AI and every network ----------
 
 
-TILES = [  # width, icon, tag, headline, its gray half, line, facts, view
-    (6, 'i-calendar', 'Plan', 'Ask for a month.', 'Get a full calendar.', 'Say what&rsquo;s coming up and how often you&rsquo;d like to post. {N} reads your channels and recent posts first, so the plan sounds like you.',
-     ['Up to 50 posts in one request', 'Your queue times or your best times', 'Saved as drafts, so you can check them'], ask_month),
-    (3, 'i-pen', 'Write', 'One piece of news.', 'The right words for each network.', '{N} sees every network&rsquo;s limit and settings before it writes, so nothing gets cut off.', ['Text for each channel', 'Threads and first comments', 'Each post is checked on its own'], ask_each),
-    (3, 'i-chart', 'Results', 'Ask how it went.', 'Hear what to do next.', 'You get reach, engagement and best times in plain words, so you don&rsquo;t have to read a chart.', ['Any period, any channel', 'Top posts and formats', 'Your own best times'], ask_results),
-    (3, 'i-image', 'Pictures', 'Describe a picture.', 'Find it in your post.', 'Capybaroar makes the picture or video, saves it to your library and adds it to the post you name.', ['Pictures and short videos', 'Uses your AI credits', 'Or send your own files'], ask_picture),
-    (3, 'i-inbox', 'Inbox', 'Catch up on comments.', 'Answer from the chat.', '{N} lists who is waiting and drafts a reply for each, so you only read, change and send.', ['Comments, mentions and messages', 'Replies in your brand&rsquo;s voice', 'Mark a thread done'], ask_inbox),
-    (6, 'i-shield', 'Fix', 'Spot a problem.', 'Have it fixed.', 'Ask {N} to look over the week. It finds posts that won&rsquo;t go out, tells you why and sorts them out.', ['Finds what failed, with the reason', 'Moves, edits and sends again', 'Deletes only when you ask'], ask_fix),
+TILES = [  # width, headline, its gray half, one line, view
+    (6, 'Ask for a month.', 'Get a full calendar.', 'Everything lands as a draft, so you have the last word.', ask_month),
+    (3, 'Describe a picture.', 'Find it in your post.', 'Pictures and short videos, made for you.', ask_picture),
+    (3, 'Ask how it went.', 'Hear what to do next.', 'Your results in plain words.', ask_results),
 ]
 
 
-def tour(keys, title, line, id_='tour', only=None):
-    """The tiles. keys: one AI app for all of them, or one for each tile."""
-    out, k = [], 0
-    for i, (w, ic, tg, a, b, p, facts, view) in enumerate(TILES):
-        if only and i not in only:
-            continue
-        key = keys if isinstance(keys, str) else keys[i % len(keys)]
-        who = H.escape(name(key)) if isinstance(keys, str) else 'Your AI'
-        f = '<ul class="bt-f">' + ''.join(f'<li>{CK}{x}</li>' for x in facts) + '</ul>'
-        head = f'<p class="tag">{ico(ic)}{tg}</p><h2>{a} <span>{b}</span></h2><p>{p.replace("{N}", who).replace("Ask Your AI", "Ask your AI")}</p>'
-        ui = f'<div class="bt-ui" aria-hidden="true">{view(key)}</div>'
-        out.append(f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{head}{f}</div>{ui}</article>' if w == 6 else f'<article class="bt-3">{head}{ui}{f}</article>')
-        k += w == 6
-    return f'<section id="{id_}" class="v-tour a-tour" aria-labelledby="{id_}-title"><div class="wrap"><header class="head"><p class="tag">{ico("i-bot")}What it can do</p><h2 id="{id_}-title">{title}</h2><p>{line}</p></header><div class="bt">{"".join(out)}</div></div></section>'
+def tour(keys, title):
+    """Three things people ask for. keys: one AI app for all of them, or one for each tile."""
+    out = []
+    for i, (w, a, b, p, view) in enumerate(TILES):
+        head = f'<h2>{a} <span>{b}</span></h2><p>{p}</p>'
+        ui = f'<div class="bt-ui" aria-hidden="true">{view(keys if isinstance(keys, str) else keys[i])}</div>'
+        out.append(f'<article class="bt-6 bt-s"><div class="bt-tx">{head}</div>{ui}</article>' if w == 6 else f'<article class="bt-3">{head}{ui}</article>')
+    return f'<section id="tour" class="v-tour a-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header><div class="bt">{"".join(out)}</div></div></section>'
 
 
 # ---------- Setup ----------
-def key_view():
-    f = lambda a, b: f'<span class="a-copy"><small>{a}</small><code>{b}</code>{ico("i-copy")}</span>'  # noqa: E731
-    return win(f'<b>Your new key</b>{SP}{tag("Shows once", "y")}', f'<span class="v-form">{f("Key", "cbr_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;")}<span class="a-hit">{f("MCP link", "app.capybaroar.com/api/mcp/cbr_&bull;&bull;&bull;&bull;")}</span>{f("Claude Code", "claude mcp add --transport http&hellip;")}{foot(SP, btn("Done"))}</span>')
-
-
 def setup(key):
     A = DATA['agents'][key]
     N = H.escape(A['name'])
     prompt = {'cli': 'Use Capybaroar. Read CHANGELOG.md and draft launch posts for each of my channels.', 'ide': 'Use Capybaroar. Read CHANGELOG.md and draft launch posts for each of my channels.',
               'flow': 'Use Capybaroar. Write a post for each new product and add it to my queue.'}.get(KIND.get(key), 'Use Capybaroar. Plan a week of posts about [your topic] and save them as drafts.')
     copy = lambda where, text, cls='': f'<div class="a-paste {cls}"><div><span>{H.escape(where)}</span><button type="button" class="btn ghost sm" data-copy="{H.escape(text)}">Copy</button></div><pre>{H.escape(text)}</pre></div>'  # noqa: E731
-    got = lambda x: f'<div class="bt-ui a-got" aria-hidden="true"><span>{x}</span></div>'  # noqa: E731
-    step = lambda i, t, p, ui, note: f'<article class="bt-2"><span class="hs-n">{i}</span><h3>{t}</h3><p>{p}</p>{ui}<p class="a-note">{note}</p></article>'  # noqa: E731
+    step = lambda i, t, p, ui, note='': f'<article class="bt-2"><span class="hs-n">{i}</span><h3>{t}</h3><p>{p}</p>{ui}{f"<p class=a-note>{note}</p>" if note else ""}</article>'  # noqa: E731
     return f'''<section id="connect-sec" class="band-gray a-setup" aria-labelledby="con-title"><div class="wrap">
-<header class="head"><p class="tag">{ico("i-link")}Setup, {H.escape(A["time"])}</p><h2 id="con-title">How do I connect Capybaroar <span>to {N}?</span></h2><p>You copy one link from Capybaroar and paste it into {N}. Every plan has it.</p></header>
+<header class="head"><h2 id="con-title">How do I connect Capybaroar <span>to {N}?</span></h2></header>
 <div class="bt">
-{step(1, "Copy your link", "In Capybaroar, open <b>Settings</b>, then <b>API and MCP</b>, and press <b>New key</b>. Copy the <b>MCP link</b>.", f'<div class="bt-ui" aria-hidden="true">{key_view()}</div>', "Keep it private, because anyone with the link can post as you.")}
-{step(2, H.escape(A["title"]), A["body"], copy(A["where"], A["code"]) + got(f'{CAPY}<b>Capybaroar</b>{SP}{tag(CK + "Connected", "g")}'), H.escape(A["note"]))}
-{step(3, "Ask for something", "Write the job in your <b>AI Agent</b> node in plain words, then run the workflow once to see it work." if key == "n8n" else f"Start a new session in {N} and ask in plain words. It saves drafts unless you ask it to schedule.", copy("Your first ask", prompt, "say") + got(f'{logo(key)}<span>{"Done. Your new posts are in the queue." if key == "n8n" else "Done. Your drafts are on the calendar, ready for you to check."}</span>'), "Then turn the workflow on, and it runs by itself." if key == "n8n" else "The posts show up on your calendar, where you can change anything." if key in KIND else "Swap in your own topic. Your drafts show up on the calendar.")}
+{step(1, "Copy your link", "In <b>Settings</b>, open <b>API and MCP</b> and press <b>New key</b>. Keep the link private, because it can post as you.", '<div class="a-get"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link</a></div>')}
+{step(2, H.escape(A["title"]), A["body"], copy(A["where"], A["code"]), H.escape(A["note"]))}
+{step(3, "Ask for something", "Write the job in your <b>AI Agent</b> node." if key == "n8n" else "Ask in plain words. It saves drafts unless you say to schedule.", copy("Try this", prompt, "say"))}
 </div>
-<div class="nets-foot"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link{ico("i-arrow")}</a></div>
 </div></section>'''
 
 
-# ---------- Every AI and every network ----------
-NETS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('youtube', 'YouTube'), ('facebook', 'Facebook'), ('linkedin', 'LinkedIn'), ('linkedin-page', 'LinkedIn Pages'), ('x', 'X'), ('threads', 'Threads'), ('pinterest', 'Pinterest'), ('bluesky', 'Bluesky'), ('mastodon', 'Mastodon'), ('discord', 'Discord'), ('telegram', 'Telegram'), ('wordpress', 'WordPress')]
-
-
 def everywhere(current=None):
-    ai = ''.join(f'<li><a href="{A.get("href") or "/" + k}"{" aria-current=true" if k == current else ""}>{logo(k)}{H.escape(A["name"])}</a></li>' for k, A in DATA['agents'].items())
-    nets = ''.join(f'<li><span>{n(k)}{t}</span></li>' for k, t in NETS)
-    return f'''<section class="a-every" aria-label="AI apps and networks"><div class="wrap"><div class="bt">
-<article class="bt-3"><p class="tag">{ico("i-bot")}AI apps</p><h2>One link. <span>Every AI you use.</span></h2><p>The same link works in all of these, so your team can each use their favorite. Pick one for its setup steps.</p><ul class="a-grid">{ai}</ul></article>
-<article class="bt-3"><p class="tag">{ico("i-send")}Networks</p><h2>One account. <span>All 14 networks.</span></h2><p>Connect your channels in Capybaroar once. Posts go out at the time you set, even after you close the chat.</p><ul class="a-grid">{nets}</ul></article>
-</div></div></section>'''
+    """Every AI app with a setup page, as one row of links."""
+    ai = ''.join(f'<li><a class="ont" href="{A.get("href") or "/" + k}">{logo(k)}<span>{H.escape(A["name"])}</span></a></li>' for k, A in DATA['agents'].items() if k != current)
+    return f'''<section class="a-every" aria-labelledby="every-ai"><div class="wrap">
+<header class="head"><h2 id="every-ai">One link. <span>Every AI you use.</span></h2></header><ul class="onets">{ai}</ul></div></section>'''
 
 
 def code_view():

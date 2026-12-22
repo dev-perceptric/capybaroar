@@ -38,26 +38,26 @@ def agent_faq(A):
 
 
 LEAD = {  # one line for each app, about the way people use that app
-    'chatgpt': 'Plan, write and schedule posts in the same chat where you already think things through. ChatGPT does the work, and your calendar fills up.',
-    'claude': 'Hand Claude your notes, a link or an idea. It writes posts that sound like you and saves them to your calendar as drafts.',
-    'claude-code': 'You just shipped something. Claude Code can read the changelog, write the launch posts and put them on your calendar without leaving the terminal.',
-    'claude-cowork': 'Give Cowork a whole job, like a launch with three weeks of posts, and come back to a finished campaign on your calendar.',
-    'codex': 'Turn what you just merged into posts. Codex reads the changelog, writes for each network and saves the drafts for you to check.',
-    'cursor': 'Your changelog is already open. Ask the agent beside it for launch posts, and they land on your calendar as drafts.',
-    'gemini-cli': 'Ask from your terminal. Gemini CLI reads the files in your folder, writes the posts and saves them to your calendar.',
-    'github-copilot': 'Stay in VS Code. In Agent mode, Copilot turns your release notes into posts and saves them as drafts for every channel.',
-    'windsurf': 'Ask Cascade to turn your latest release into posts. It writes one for each network and saves them to your calendar.',
-    'perplexity': 'Perplexity is good at finding out what people ask. Let it turn those answers into posts, ready on your calendar.',
-    'manus': 'Give Manus the whole plan as one task. It picks the photos, writes the posts and builds the campaign in Capybaroar.',
-    'grok': 'Ask Grok what people are talking about, then have it draft your take and save it to your calendar.',
-    'n8n': 'Build it once and let it run. A new product, article or row in a sheet can become a post in your queue.',
+    'chatgpt': 'Plan and schedule posts in the chat you already use.',
+    'claude': 'Hand Claude an idea, and find the posts on your calendar.',
+    'claude-code': 'Turn what you just shipped into launch posts, right from the terminal.',
+    'claude-cowork': 'Hand over a whole launch, and come back to a finished campaign.',
+    'codex': 'Turn what you just merged into posts for every network.',
+    'cursor': 'Your changelog is already open. Ask for the launch posts beside it.',
+    'gemini-cli': 'Ask from your terminal, and the drafts land on your calendar.',
+    'github-copilot': 'Turn your release notes into posts without leaving VS Code.',
+    'windsurf': 'Ask Cascade to turn your latest release into posts.',
+    'perplexity': 'Turn the questions people ask into posts that answer them.',
+    'manus': 'Give Manus the whole plan, and get a campaign back.',
+    'grok': 'See what people are talking about, then post your take.',
+    'n8n': 'Build it once, and every new product can become a post.',
 }
 
 
 def agent_hero(key, A):
     n = H.escape(A['name'])
     return f'''<section class="hero f-hero a-hero">
-{recook_parts.backdrop()}
+{recook_parts.BACKDROP}
 <div class="wrap hero-text">
 <p class="tag solid a-with">{AI.logo(key)}{n} and Capybaroar</p>
 <h1>Run your socials <span class="dim">from {n}</span></h1>
@@ -74,9 +74,7 @@ def agent_body(key, A):
     b = ABODY.replace('{{V}}', AV).replace('{{NAME}}', n).replace('{{LOGO}}', ADATA['logos'][A['logo']])
     b = b.replace('<div class="agp" id="agp">', f'<div class="agp" id="agp" data-agent="{key}">', 1)
     b = b.replace('{{HERO}}', agent_hero(key, A)).replace('{{SETUP}}', AI.setup(key)).replace('{{EVERY}}', AI.everywhere(key))
-    b = b.replace('{{TOUR}}', AI.tour(key, f'Your whole social media job, <span>one chat with {n}.</span>' if key != 'n8n' else 'Everything the app does, <span>from a workflow.</span>',
-                                      f'{n} uses the same actions you have in Capybaroar, with the same checks. Here are six things people ask for.'))
-    b = b.replace('{{PROMPTS}}', section('prompts', 'i-copy', 'Prompt library', 'Copy a prompt.', f'Paste it into {n}.', 'Swap the words in brackets for your own.', prompt_cards, gray=True))
+    b = b.replace('{{TOUR}}', AI.tour(key, f'Ask {n}. <span>See it in Capybaroar.</span>'))
     b += CLOSE.format(a='Your socials,', b='run from ' + n + '.')
     b += f'\n<script src="/agents.js?v={AV}" defer></script>\n'
     assert '{{' not in b

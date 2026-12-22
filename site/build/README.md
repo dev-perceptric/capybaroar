@@ -13,9 +13,9 @@ That runs `build_tools.py`, which runs the others in order. The output goes stra
 | File | Builds |
 |---|---|
 | `build_pages.py` | The nav and footer on every page, the 5 feature pages (`/social-media-scheduler`, `/social-media-inbox`, `/social-media-analytics`, `/link-in-bio`, `/mcp`) and the sitemap |
-| `landing.py` | Run from `build_pages.py`. The feature tour (tiles with the views from `views.py`), "How it works", the pricing band and the live MCP demo on every feature and network page (pricing only on the agent pages). Look in `public/landing.css`, behavior in `public/landing.js` |
+| `landing.py` | Run from `build_pages.py`. The feature tour (tiles with the views from `views.py`) and the pricing band on every feature and network page, the steps on the network pages, and the live MCP demo on `/ai-social-media-agent`. A tile is a heading, one short line and one view. Look in `public/landing.css`, behavior in `public/landing.js` |
 | `views.py` | The detailed app views in the tour tiles and page heroes. `VIEWS` says which view goes with each tour row, `HEROES` which ones a page opens with. The styles are in `public/views.css`, shared with the homepage |
-| `ai_views.py` | `/mcp`, the AI app pages and the "your own AI" part of `/ai-social-media-agent`: the ask in each app's own window (`KIND`: chat, terminal, editor or workflow), the tour tiles (`TILES`), the setup steps and the lists of AI apps and networks. Only name tools that exist in `src/lib/api/mcp.ts`. The styles start with `a-` in `public/views.css` |
+| `ai_views.py` | `/mcp`, the AI app pages and the "your own AI" part of `/ai-social-media-agent`: the ask in each app's own window (`KIND`: chat, terminal, editor or workflow), the tour tiles (`TILES`), the setup steps and the row of AI apps. Only name tools that exist in `src/lib/api/mcp.ts`. The styles start with `a-` in `public/views.css` |
 | `build_channels.py` | The 11 network pages (`/facebook-post-scheduler` and the rest), `/blog` and `/tools` |
 | `build_tools.py` | The free tools under `/tools/` and the `/tools` index |
 | `tools_text.py`, `tools_plan.py`, `tools_media.py`, `tools_more.py` | The content of each tool page: the tool, the guide and the FAQ |
