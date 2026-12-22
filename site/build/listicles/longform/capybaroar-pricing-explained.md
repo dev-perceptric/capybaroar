@@ -1,6 +1,6 @@
 ---
 title: Capybaroar Pricing Explained (2027)
-desc: What Capybaroar costs, from $12 to $99 a month, which plan fits your accounts and team, how AI credits get used up, and when another tool is cheaper.
+desc: Capybaroar pricing explained: plans from $12 to $99 a month, which one fits your accounts and team, how AI credits work, and when another tool is cheaper.
 keyword: capybaroar pricing
 tags: capybaroar, pricing, ai credits
 kind: review
@@ -9,7 +9,7 @@ product: claritia
 cover: {"type": "price", "tool": "capybaroar", "bg": "yolk"}
 publish: 2027-03-29T21:57:00Z
 ---
-Count your social accounts and the people who'll work on them, and you can usually find your Capybaroar plan in under a minute. AI credits take a little more explaining, so we've given them a section of their own with everyday examples.
+Capybaroar pricing depends on how many social accounts you have and how many people will work on them, so you can usually find your plan in under a minute. AI credits take a little more explaining, so we've given them a section of their own with everyday examples.
 
 This is our own product, and you should know that while you read. We've included the cases where another tool costs less, because a plan you don't need isn't a good deal at any price.
 
@@ -21,7 +21,9 @@ Capybaroar has four plans: Solo is $15 a month, Creator is $29, Pro is $49 and A
 - Approvals and client reports begin with Pro.
 ::end
 
-## The four plans side by side
+## Capybaroar Pricing Plans Compared
+
+Capybaroar has four plans at flat prices, from $15 a month for one person with 5 channels to $99 a month for an agency with 100.
 
 ::pricing capybaroar
 
@@ -38,7 +40,9 @@ A channel is one connected account. Your Instagram and your Facebook Page make t
 
 Prices are in US dollars, and tax may be added depending on where you live.
 
-## Which one fits you
+## Which Capybaroar Plan Should You Choose?
+
+Choose Solo if you work alone with up to 5 accounts, Creator for up to 10 accounts or 3 people, Pro if you need approvals, and Agency if you have more than 5 brands.
 
 **Solo** suits one person with a handful of accounts. If you run a café and post to Instagram, Facebook and TikTok, you'd still have two channels to spare. It covers one brand and one login, so it won't stretch to a helper.
 
@@ -48,9 +52,9 @@ Prices are in US dollars, and tax may be added depending on where you live.
 
 **Agency** makes sense from the sixth brand. It also puts your own logo and color on reports, sets a credit limit for each client and shows how much AI each one used. If you have three clients and don't mind our look on the reports, Pro will do nicely for half the price.
 
-## What you get on every plan
+## What Every Capybaroar Plan Includes
 
-We don't hold back the everyday tools for the bigger plans. On Solo you already have:
+Every Capybaroar plan includes the everyday tools for planning, posting and answering comments, along with the AI. So on Solo you already have:
 
 - The calendar, a posting queue, bulk upload from a file or a folder of pictures, and posts from an RSS feed
 - The [Inbox](/social-media-inbox) for comments on the networks it covers, plus analytics with your best posting times
@@ -60,9 +64,9 @@ We don't hold back the everyday tools for the bigger plans. On Solo you already 
 
 Direct messages from Instagram and Facebook aren't in the Inbox yet, and there's no phone app in the stores. Those are missing at every price, so moving up a plan won't bring them.
 
-## How AI credits work
+## How Do Capybaroar AI Credits Work?
 
-Credits pay for the AI tools and nothing else. Scheduling a post, answering a comment yourself or reading your analytics never uses any. You see the price before you make a picture or video, and if something fails, its credits come back.
+Capybaroar AI credits pay for the AI tools and nothing else. Scheduling a post, answering a comment yourself or reading your analytics never uses any. You see the price before you make a picture or video, and if something fails, its credits come back.
 
 | What you ask for | Credits |
 |---|---|
@@ -78,21 +82,21 @@ Here's how a month on Solo could look. Two weeks of posts planned by the agent t
 
 Your credits refill every month, on yearly plans too, and unused ones don't carry over. **Credit history** in **Settings**, **Billing** lists who used what, so a surprise is easy to trace.
 
-::note A way to use fewer credits
+::note How to use fewer AI credits
 If you already pay for Claude or ChatGPT, you can connect it to Capybaroar and have it write your posts there. The writing then happens in your AI app and doesn't use our credits. Here's [how to schedule posts from Claude](/blog/how-to-schedule-posts-from-claude-with-the-capybaroar-mcp).
 ::end
 
-::capy agent | Watch what one message can do | Ask for a week of posts, see the drafts land on your calendar, and check how many credits it used. | /ai-social-media-agent | Meet the agent
+::capy agent | Plan a week of posts with the AI agent | Ask for a week of posts, see the drafts land on your calendar, and check how many credits it used. | /ai-social-media-agent | Meet the agent
 
-## Costs beyond the plan
+## Extra Costs: AI Credit Packs and Automatic Top-Up
 
-There's only one extra you might pay for, and that's more credits. A pack of 1,000 is $12, 5,000 is $50 and 20,000 is $160. They last 12 months, and your monthly credits are always used first.
+The only extra cost you might have beyond your Capybaroar plan is more AI credits. A pack of 1,000 is $12, 5,000 is $50 and 20,000 is $160. They last 12 months, and your monthly credits are always used first.
 
-Automatic top-up buys a pack for you when you drop below 200 credits. It's off until you switch it on, and you choose how many packs it may buy in a month, so the bill can't run away from you. Without it, the AI waits for your next refill while your posts keep going out as planned.
+Automatic top-up buys a pack for you when you drop below 200 credits. It's off until you switch it on, and you choose how many packs it may buy in a month, so the bill stays under your control. Without it, the AI waits for your next refill while your posts keep going out as planned.
 
-## When another tool costs less
+## Capybaroar vs Buffer, Metricool and Later on Price
 
-Our flat price is good value when you have several accounts or several people. With fewer of either, these can be cheaper:
+Buffer, Metricool and Later can each cost less than Capybaroar when you have few accounts or work alone. Our flat price is good value when you have several accounts or several people. With fewer of either, these can be cheaper:
 
 | Your situation | What to look at |
 |---|---|
@@ -103,31 +107,33 @@ Our flat price is good value when you have several accounts or several people. W
 
 It goes the other way as you grow. Ten channels on Buffer's Essentials come to $50 a month, and they fit in Creator at $23. A team of three on Hootsuite's Standard plan pays $99 for each person, and Pro is $39 for everyone. All of those are yearly rates. We go through Buffer's numbers in [what Buffer costs](/blog/what-is-buffer-pricing), in case you'd like to compare more closely.
 
-## Monthly or yearly
+## Capybaroar Monthly vs Yearly Pricing
 
-Yearly saves you $36 on Solo, $72 on Creator, $120 on Pro and $240 on Agency. That's worth having once you know you'll stay. For your first couple of months, though, paying monthly is the calmer choice, since your number of channels often changes while you settle in.
+Paying yearly takes 20% off, which saves you $36 a year on Solo, $72 on Creator, $120 on Pro and $240 on Agency. That's worth having once you know you'll stay. For your first couple of months, though, paying monthly is the calmer choice, since your number of channels often changes while you settle in.
 
 You can move up a plan at any time in **Settings**, **Billing**, and the extra credits for that month are added right away. If you cancel, your plan runs until the end of the time you've paid for.
 
 ::product claritia | If email is on your budget as well, it's worth pricing that side at the same time, so you know what reaching people will cost in total.
 
-## Let the trial choose for you
+## How to Pick a Plan with the Capybaroar Free Trial
 
-Start the 14-day trial, connect every account you'd really use, and plan one normal week. You'll have Pro's features and 200 credits, and we don't ask for a card. On the last day, look at two numbers in **Billing**: how many channels you connected and how many credits you used. Those will point to your plan better than any table can, and if the answer is a different tool, we'll be glad the two weeks helped you find out.
+The Capybaroar free trial can show you which plan you need, because you'll see how many channels and credits you use. Start the 14 days, connect every account you'd really use, and plan one normal week. You'll have Pro's features and 200 credits, with no card needed.
+
+On the last day, look at two numbers in **Billing**: how many channels you connected and how many credits you used. Those will point to your plan better than any table can, and if the answer is a different tool, we'll be glad the two weeks helped you find out.
 
 ## FAQ
 
 ### Is there a free version of Capybaroar?
 There isn't a free plan. You get 14 days of Pro for free, and after that you pick a plan to keep going.
 
-### Do clients count as paid seats?
+### Do clients count as paid seats in Capybaroar?
 No. On Pro and Agency, people who only approve posts are free, and you can invite as many as you need.
 
-### What happens if I run out of AI credits?
+### What happens if I run out of Capybaroar AI credits?
 Scheduled posts, the calendar and the Inbox carry on as normal. The AI tools pause until your monthly refill, or until you buy a pack.
 
-### Can I change plans later?
+### Can I change my Capybaroar plan later?
 Yes, an owner or admin can do it in **Settings**, **Billing**. If you're planning to move down, check first that your channels, people and brands fit the smaller plan.
 
-### Do extra channels cost more?
+### Does Capybaroar charge for extra channels?
 No. If you go past your plan's number, you'd move up to the next plan. There's no charge for each account.

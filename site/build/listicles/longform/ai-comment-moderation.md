@@ -1,6 +1,6 @@
 ---
 title: AI Comment Moderation: A Guide to Sorting, Tagging and Routing
-desc: Build a simple comment system with AI: eight tags, who gets each one, how fast to answer, a prompt to test it, and the mistakes to look for before you trust it.
+desc: How to set up AI comment moderation: eight tags, who gets each one, how fast to answer, a prompt to test it, and the mistakes to look for before you trust it.
 keyword: ai comment moderation
 tags: ai, comments, moderation, inbox
 kind: guide
@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
 publish: 2027-01-01T19:17:00Z
 ---
-A comment system that works fits on one page: a few tags, a name next to each tag, and a time by which someone should have replied. Once you have that page, AI can do the sorting for you. Without it, even the cleverest tool will only move the mess around.
+AI comment moderation is easier to set up when your rules fit on one page: a few tags, a name next to each tag, and a time by which someone should have replied. Once you have that page, AI can do the sorting for you. Without it, even a clever tool will only move the mess around.
 
 So that's the order we'll go in. You'll write the page first, which takes about half an hour, then test it on real comments, and only after that decide how much the AI may do by itself.
 
@@ -20,9 +20,9 @@ AI comment moderation means letting AI read each new comment, give it a tag such
 - **Routing** gives it to the person who can help.
 ::end
 
-## Start with eight tags at most
+## Which Tags to Use for AI Comment Moderation
 
-It's tempting to make thirty. People can't remember thirty, and AI mixes them up as well, because "shipping question" and "delivery problem" sound alike. Eight clear ones cover most small companies, and you can split one later if it gets crowded.
+Eight clear tags are enough for AI comment moderation at most small companies, and you can split one later if it gets crowded. It's tempting to make thirty, but people can't remember that many, and AI mixes them up as well, because "shipping question" and "delivery problem" sound alike.
 
 | Tag | What belongs in it | Example |
 |---|---|---|
@@ -37,9 +37,9 @@ It's tempting to make thirty. People can't remember thirty, and AI mixes them up
 
 The pair people argue about is Criticism and Abuse. A handy test is to ask whether the comment is about your work or about a person. "Your sizing is a joke" is about your work, so it stays up and gets an answer, even though it stings.
 
-## Decide who gets what, and how soon
+## How to Route Comments and Set Reply Times
 
-A tag without a name on it is where comments go to be forgotten. Here's a routing table for a small clothing shop. Yours will have different names, and one person may well own five of the rows.
+To route comments, give each tag a person and a time to answer by, because comments with nobody's name on them are easily forgotten. Here's a routing table for a small clothing shop. Yours will have different names, and one person may well own five of the rows.
 
 | Tag | Goes to | Answer within | May AI reply alone? |
 |---|---|---|---|
@@ -56,11 +56,11 @@ The times are suggestions, so change them to what your team can honestly keep. F
 
 If you'd like more on this part, including what to do when someone's away, see our guide to [comment routing](/blog/comment-routing).
 
-## Test it on 100 old comments
+## How to Test AI Comment Moderation on Old Comments
 
-Before any AI touches live comments, let it practice on ones you've already dealt with. Copy about 100 into a chat with Claude or ChatGPT, with names removed, and use this:
+Before any AI touches live comments, test it on about 100 that you've already dealt with. Copy about 100 into a chat with Claude or ChatGPT, with names removed, and use this:
 
-::prompt Sort and tag these comments
+::prompt Sort and tag comments with AI
 You're sorting comments for [business name], which sells [what you sell].
 
 Use exactly one of these tags for each comment:
@@ -84,7 +84,7 @@ Comments:
 [paste numbered comments]
 ::end
 
-Then go through the table yourself and mark each one you'd have tagged differently. It's a slightly boring twenty minutes, and it tells you more than any sales page.
+Then go through the table yourself and mark each one you'd have tagged differently. It's a slightly boring twenty minutes, and it shows you how well the AI understands your own comments.
 
 You'll find two kinds of mistake, and one is much more serious than the other:
 
@@ -93,9 +93,9 @@ You'll find two kinds of mistake, and one is much more serious than the other:
 
 So look at Sensitive and Problem first. If even one of those landed in the wrong place, add an example of it to the prompt and run it again. Most of the time a single example clears it up. Anthropic's advice for Claude is to give [three to five varied examples](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), and tricky comments are the best ones to choose.
 
-## What AI usually gets wrong in comments
+## Common AI Comment Moderation Mistakes
 
-Knowing the weak spots helps you check the right things.
+AI can misread sarcasm, your own slang, emojis and comments in other languages, so it helps to know what each of those looks like.
 
 **Sarcasm.** "Wow, only three weeks for delivery, amazing" looks like praise. Adding the post's text to the prompt helps, because the AI can see what people are reacting to.
 
@@ -105,11 +105,13 @@ Knowing the weak spots helps you check the right things.
 
 **Other languages.** Many assistants read them well, but tone gets lost more easily. If a tenth of your comments are in Spanish, have a Spanish speaker look at a sample.
 
-## Hide, delete or leave it up?
+## Should You Hide or Delete Negative Comments?
 
-Hiding is the gentlest tool you have. The comment disappears for others, and on most networks you can bring it back if you were wrong. YouTube is the exception: a comment you hide from Capybaroar is removed there for good, so it asks you first. Deleting is for things that should never have been there. Leaving a comment up and answering it well is right for nearly all criticism, since everyone else can see how you handled it. Our guide to [negative comments](/blog/handling-negative-comments) has wording you can borrow.
+It's best to leave nearly all negative comments up and answer them well, since everyone else can see how you handled it. Our guide to [handling negative comments](/blog/handling-negative-comments) has wording you can borrow.
 
-What you can do depends on the network. This is what Capybaroar's Inbox can do for you, as a guide to what's possible from outside the apps:
+For spam and abuse, hiding is the gentlest tool you have. The comment disappears for others, and on most networks you can bring it back if you were wrong. YouTube is the exception: a comment you hide from Capybaroar is removed there for good, so it asks you first. Deleting is for things that should never have been there.
+
+What you can do depends on the network. This is what Capybaroar's Inbox can do, as a guide to what's possible from outside the apps:
 
 | Network | Hide | Like |
 |---|---|---|
@@ -121,23 +123,25 @@ What you can do depends on the network. This is what Capybaroar's Inbox can do f
 | Bluesky | No | Yes |
 | Mastodon | No | Yes |
 
-::capy inbox | One list for the comments your tags are about | See new comments from your channels together, open the post they're under, answer with a suggested draft, and mark each one done. | /social-media-inbox | See the inbox
+::capy inbox | See and answer comments in one inbox | See new comments from your channels together, open the post they're under, answer with a suggested draft, and mark each one done. | /social-media-inbox | See the inbox
 
-## Tools that can tag and route for you
+## AI Comment Moderation Tools
 
-You can do all of this with a chat window and a spreadsheet at first. When the volume grows, some tools apply your rules as comments come in:
+Statusbrew, NapoleonCat and Hootsuite can apply your moderation rules as comments come in. You can do all of this with a chat window and a spreadsheet at first, so they mostly make sense when the volume grows:
 
 - [Statusbrew](https://statusbrew.com) has a rule engine for hiding, labeling and routing. It starts on the Standard plan at $129 a month, billed yearly.
 - [NapoleonCat](https://napoleoncat.com) acts on keywords, sentiment or type of content, and covers comments under ads. Its auto-moderation is on Expert, from $119 a month billed yearly.
 - [Hootsuite](https://www.hootsuite.com) uses tags and topics to send conversations to the right teammate. Inbox automation begins on Professional, at $199 per user a month billed yearly.
 
-Capybaroar is our own scheduler, and it takes a simpler path. Its Inbox doesn't have tags, assignment or automatic hiding. You can filter by channel and by kind, search, and mark things done. If you connect it to Claude through [MCP](/mcp), you can also ask, "Sort my open comments using these tags and show me Sensitive first", and get the list in a chat. For one or two people that's often plenty. For a team of six with a busy ad account, one of the tools above will suit you better.
+Capybaroar is our own scheduler, and it does less here. Its Inbox doesn't have tags, assignment or automatic hiding. You can filter by channel and by kind, search, and mark things done. If you connect it to Claude through [MCP](/mcp), you can also ask, "Sort my open comments using these tags and show me Sensitive first", and get the list in a chat. For one or two people that's often plenty. For a team of six with a busy ad account, one of the tools above will suit you better.
 
 ::product magpiereply | Comments tagged Problem usually end up as a private chat about an order, and an AI helpdesk can pick those up with your help pages at hand.
 
-## Put your page on the wall
+## Conclusion
 
-Write your eight tags and the names next to them on one sheet this week, and agree on it with whoever shares the work. Test it with 100 comments, let the AI sort for a week while you check, and look at the Sensitive pile every day. After that, you'll open your comments and see a short list with a clear first step, and that's a much nicer way to start a morning.
+AI comment moderation goes best when you write the rules first, test them on old comments and keep a person on anything sensitive. To begin, write your eight tags and the names next to them on one sheet this week, and agree on it with whoever shares the work. Test it with 100 comments, let the AI sort for a week while you check, and look at the Sensitive pile every day.
+
+After that, you'll open your comments and see a short list with a clear first step, and that's a much nicer way to start a morning.
 
 ## FAQ
 
@@ -147,7 +151,7 @@ Hiding fair criticism tends to upset people more once they notice. Keep hiding f
 ### Can AI moderate comments with no person involved?
 For clear spam, some tools do that well. For everything else, keep someone checking, because a wrong guess about a safety complaint costs far more than the minute you'd save.
 
-### How often should I update the tags?
+### How often should I update my comment tags?
 Look at them every three months. If one tag holds more than half of your comments, split it, and if one is almost empty, merge it with a neighbor.
 
 ### Should people know our rules for comments?

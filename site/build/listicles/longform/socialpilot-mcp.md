@@ -1,6 +1,6 @@
 ---
 title: SocialPilot MCP: Features, Setup and Best Alternatives
-desc: What SocialPilot's MCP server lets Claude and other assistants do, which plan you need, how to connect it, and four alternatives if it's not the right fit.
+desc: What the SocialPilot MCP server lets Claude and other assistants do, which plan you need, how to connect it, and four alternatives to compare it with.
 keyword: socialpilot mcp
 tags: socialpilot, mcp, review
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "socialpilot.co", "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
 publish: 2027-02-21T17:05:00Z
 ---
-SocialPilot's MCP server lets you schedule posts for a whole roster of clients from a chat with Claude. If you already pay for SocialPilot, it costs nothing extra to try, and this review will help you see what you'd get from it before you spend an evening setting it up.
+The SocialPilot MCP server lets you schedule posts for all your clients from a chat with Claude. If you already pay for SocialPilot, we found no extra charge for it, and this guide will help you see what you'd get before you spend time setting it up.
 
 MCP (Model Context Protocol) is a standard way for AI assistants to use other tools. If the term is new to you, our [plain guide to MCP](/blog/what-is-mcp-a-guide-for-social-media-teams) covers it in a few minutes.
 
@@ -23,32 +23,32 @@ SocialPilot has an official MCP server, announced in April 2026, that connects C
 
 ::shot socialpilot | home
 
-## What your assistant can do with it
+## What Can the SocialPilot MCP Do?
 
-[SocialPilot's announcement](https://www.socialpilot.co/product-update/mcp-server) lists these jobs:
+The SocialPilot MCP can schedule and publish posts, save drafts for approval and tell you what failed. [SocialPilot's announcement](https://www.socialpilot.co/product-update/mcp-server) lists these jobs:
 
 - Schedule and publish posts to Facebook, X, LinkedIn, Instagram, Pinterest, Threads and Bluesky.
 - See your accounts and client groups, so it knows which client is which before it acts.
 - Save AI-written posts as drafts for your team or a client to approve, or publish directly when you don't need a review.
 - Check what's scheduled, what was delivered and what failed.
 
-The part about client groups matters most for agencies. When you look after 25 accounts, the biggest risk with an assistant is a post landing on the wrong one, and seeing the groups first makes that less likely.
+The client groups help agencies most. When you look after 25 accounts, a post can easily land on the wrong one, and seeing the groups first makes that less likely.
 
-Look at the network list with care, though. SocialPilot itself also works with TikTok, YouTube and Google Business, and those three aren't named in the MCP announcement. If video is a big part of your week, ask their support team before you count on it.
+It's worth checking the network list with care, though. SocialPilot itself also works with TikTok, YouTube and Google Business, and those three aren't named in the MCP announcement. If video is a big part of your week, ask their support team before you count on it.
 
-## Which plan do you need?
+## Which SocialPilot Plan Includes MCP?
 
-"MCP Server Integration" is ticked on [all four self-serve plans](https://www.socialpilot.co/plans), so the smallest one will do for a first try.
+All four self-serve SocialPilot plans include MCP. "MCP Server Integration" is ticked on [each of them](https://www.socialpilot.co/plans), so the smallest one will do for a first try.
 
 ::pricing socialpilot
 
-The plan still shapes what a chat can lead to. Essentials covers 7 accounts and one person. Team approvals begin on Standard, and client approval begins on Premium. So if your plan is "Claude writes, the client says yes", you'd be looking at Premium for $85 a month billed yearly.
+The plan still decides how many accounts and approvals you can use from the chat. Essentials covers 7 accounts and one person. Team approvals begin on Standard, and client approval begins on Premium. So if your plan is "Claude writes, the client says yes", you'd be looking at Premium for $85 a month billed yearly.
 
 You can also use the 14-day trial, which doesn't ask for a card, to see how it behaves with your own accounts.
 
-## How to connect SocialPilot to Claude
+## How to Connect SocialPilot MCP to Claude
 
-SocialPilot's help page describes a short sign-in for the Claude app. At the time of writing it goes like this:
+To connect SocialPilot to Claude, you add it from Claude's connectors page and sign in with your SocialPilot account. At the time of writing, SocialPilot's help page gives these steps:
 
 1. Open **Connectors** in Claude's settings.
 2. Find SocialPilot and click **Connect**.
@@ -65,11 +65,11 @@ It opens your browser so you can sign in, and `claude mcp list` shows whether it
 
 SocialPilot names ChatGPT and Gemini on its site as well. We couldn't confirm the exact steps for those, so check with their help center first.
 
-## Three requests to try once it's connected
+## SocialPilot MCP Prompts to Try in Claude
 
-Start with something small, so a misunderstanding costs you nothing. These work well because each one says which client, how many posts and what to do with them.
+Good SocialPilot prompts say which client you mean and what should happen to the posts. It helps to begin with something small, such as drafts or a report, so a misunderstanding costs you nothing.
 
-::prompt A week for one client, as drafts
+::prompt Write a week of drafts for one client
 Use SocialPilot. List my client groups and tell me which accounts belong to [client name]. Wait for me to confirm before you go on.
 
 Then write [number] posts for next week about [topic]. Keep them friendly and plain, and only use these facts: [facts].
@@ -77,15 +77,17 @@ Then write [number] posts for next week about [topic]. Keep them friendly and pl
 Save them as drafts for approval. Don't publish anything.
 ::end
 
-::prompt A Monday check
+::prompt Check failed posts and today's schedule
 Use SocialPilot. For every account, tell me which posts failed in the last 7 days and which ones are scheduled for today. Put the failures first, with the account name.
 ::end
 
-::prompt Find the gaps
+::prompt Find days with no post for a client
 Use SocialPilot. Look at what's scheduled for the next 14 days and list the days with no post for [client name]. Suggest one idea for each gap, but don't create anything yet.
 ::end
 
-## What we like, and where it may feel small
+## SocialPilot MCP Pros and Cons
+
+The SocialPilot MCP is a strong fit for agencies that mostly schedule posts, and its announcement doesn't mention comments or analytics.
 
 **It fits how agencies work.** Client groups, drafts and approvals are built in, and the assistant follows the permissions your team already has, according to SocialPilot.
 
@@ -93,13 +95,13 @@ Use SocialPilot. Look at what's scheduled for the next 14 days and list the days
 
 **Comments and reports stay in the app.** SocialPilot has a social inbox and good reports from the Standard plan up. The MCP announcement talks about posting, and says nothing about replies or analytics. You may still end up in the dashboard for those.
 
-**The details are thin.** We didn't find a public list of the server's tools or its limits, so an agency planning something large should ask first.
+**There's no public list of tools.** We didn't find one, or a page about the server's limits, so an agency planning something large should ask first.
 
-::capy inbox | Let your assistant help with comments too | Capybaroar's MCP server can list new comments, suggest a reply and send it once you agree, as well as plan and schedule your posts. | /mcp | See the MCP server
+::capy inbox | An MCP server that also covers comments | Capybaroar's MCP server can list new comments, suggest a reply and send it once you agree, as well as plan and schedule your posts. | /mcp | See the MCP server
 
-## Four alternatives to look at
+## Best SocialPilot Alternatives With an MCP Server
 
-Each of these has an official MCP server, and each does something a little differently.
+Capybaroar, Buffer, Metricool and Agorapulse all have an official MCP server, and each does something a little differently.
 
 | Tool | What its MCP is good at | What to know |
 |---|---|---|
@@ -108,28 +110,28 @@ Each of these has an official MCP server, and each does something a little diffe
 | [Metricool](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/) | Asking questions about your results, ads included | Works on the free plan. It can't answer comments or messages |
 | [Agorapulse](https://www.agorapulse.com/blog/agorapulse-news/agorapulse-mcp-announcement/) | Inbox replies that wait for your OK | You need a paid AI plan, and there was no "publish now" at launch |
 
-If you're a solo creator, start with Buffer, because you can try it without paying. For a team that lives in its reports, Metricool makes sense. Agorapulse suits teams with a busy inbox and a budget to match, since it's priced per user.
+If you're a solo creator, Buffer is an easy one to begin with, because you can try it without paying. For a team that works mostly with reports, Metricool makes sense. Agorapulse suits teams with a busy inbox and a budget to match, since it's priced per user.
 
 Capybaroar is the closest match for an agency that wants posting and comments in one chat. Pro is $49 a month for 30 channels and 5 brands, and [approvals](/post-approval) are part of it. SocialPilot still has the edge if you need Google Business, which we don't support right now.
 
 ::product arrowsterr | Once your clients' posts run from a chat, the next thing they tend to ask is whether ChatGPT recommends them, and that's a different kind of tracking.
 
-## Should you use SocialPilot's MCP?
+## Should You Use SocialPilot With Claude?
 
-If you're already a customer, yes, give it an hour. Connect it, ask for your account list, and let it draft a week for your easiest client. You'll know by Friday whether it saves you time.
+If you already pay for SocialPilot, connecting it to Claude is worth an hour of your time. Ask for your account list, and let it draft a week for your easiest client. After that week, you'll have a good idea of whether it saves you time.
 
-If you're choosing a tool from scratch, look at the whole product first and let MCP be one point among several. Our [SocialPilot review](/blog/socialpilot-review) can help with that, and any of the free trials above will tell you more than a table can. Take your time with it, and pick the one your team will enjoy opening.
+If you're choosing a tool from scratch, it helps to look at the whole product first and let MCP be one point among several. Our [SocialPilot review](/blog/socialpilot-review) can help with that, and any of the free trials above will tell you more than a table can. Take your time with it, and pick the one your team will enjoy opening.
 
 ## FAQ
 
 ### Is SocialPilot's MCP server official?
 Yes. SocialPilot announced it on its own site on April 9, 2026, and runs it at mcp.socialpilot.co.
 
-### Does it cost extra?
+### Does SocialPilot MCP cost extra?
 The pricing page ticks MCP on every plan and shows no separate charge. You'll still need whatever plan your AI assistant asks for.
 
-### Can it post without my approval?
+### Can SocialPilot MCP post without my approval?
 It can publish directly if you ask it to. If you'd feel safer, tell it to save drafts, and use SocialPilot's approval steps on Standard or higher.
 
-### Can I use it with more than one client?
+### Can I use SocialPilot MCP with more than one client?
 Yes, that's what it was built for. It can see your client groups, so name the client in every request to keep things clear.

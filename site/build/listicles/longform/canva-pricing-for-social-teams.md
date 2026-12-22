@@ -1,6 +1,6 @@
 ---
 title: Canva Pricing for Social Teams: Plans and Costs (2027)
-desc: What Canva costs for a social team in 2027: Free, Pro and Business compared, the bill for 3, 5 or 10 people, and who on your team needs a paid seat.
+desc: Canva pricing for teams in 2027: Free, Pro and Business compared, what 3, 5 or 10 people pay by month or year, and who on your team needs a paid seat.
 keyword: canva pricing for teams
 tags: canva, pricing, design tools, teams
 kind: guide
@@ -8,7 +8,7 @@ product: claritia
 cover: {"type": "library", "app": "canva.com", "bg": "yolk"}
 publish: 2027-01-14T11:01:00Z
 ---
-Canva's bill depends on how many people need a paid seat, and that can be fewer than you'd expect. We'll go through the plans, add up the cost for a few team sizes, and work out who can stay on the free one.
+Canva pricing for teams depends on how many people need a paid seat, and that can be fewer than you'd expect. We'll go through the plans, add up the cost for a few team sizes, and work out who can stay on the free one.
 
 The prices come from [Canva's own pricing page](https://www.canva.com/pricing/), read in November 2026, in US dollars before tax. Canva shows different prices in some countries, so please have a look at yours before you decide.
 
@@ -18,7 +18,9 @@ Canva has a free plan. Pro is $18 a month for one person. Business, the plan for
 A social team usually needs Business when several people design for the same brands, or when you look after more than five brands. If one person designs and the others only comment, one Pro plan may be enough.
 ::end
 
-## The plans side by side
+## Canva Pricing Plans Compared
+
+Canva has four plans, called Free, Pro, Business and Enterprise, and Business is the one made for teams.
 
 ::pricing canva
 
@@ -33,15 +35,15 @@ These are the differences that matter when you make social posts all week:
 | Storage | 5GB | 100GB | 500GB |
 | AI allowance | Limited | 10 times Free | 20 times Free |
 
-A Brand Kit is where a brand's colors, fonts and logo live, so every design starts out looking right. If you do client work, that row probably decides your plan for you, because Pro has room for five clients and the sixth would need Business.
+A Brand Kit is where a brand's colors, fonts and logo live, so every design starts out looking right. If you do client work, that row will probably decide your plan, because Pro has room for five clients and the sixth would need Business.
 
 You may still see people talk about Canva Teams. Business is the plan that took its place.
 
 Enterprise has custom pricing. It adds things large companies ask for, such as single sign-on (one company login for every tool), 1,000 Brand Kits and an account manager for bigger contracts.
 
-## What your team would pay
+## How Much Does Canva Cost for Teams?
 
-At the time of writing, Canva's listing in search results gives a yearly price of $250 per person for Business, and the pricing page says yearly billing saves from 16%. Those two fit together, though it's still wise to check the yearly figure at checkout. Here's how the bill grows:
+Canva Business costs $25 a month for each person on your team, or about $250 a year if you pay yearly. The yearly price comes from Canva's listing in search results at the time of writing, and the pricing page says yearly billing saves from 16%. Those two fit together, though it's still wise to check the yearly figure at checkout. Here's how the bill grows:
 
 | People with a paid seat | Business, paid monthly | Business, paid yearly |
 |---|---|---|
@@ -54,9 +56,9 @@ For three people, a year of monthly payments comes to $900, so paying yearly wou
 
 When we read the page, new customers got half off the first three months of a monthly Pro or Business plan. Offers like that come and go, so check whether there's one when you sign up.
 
-## Who really needs a paid seat
+## Who on Your Team Needs a Paid Canva Seat?
 
-Go through your team one by one and ask what each person does in Canva.
+People who design most days need a paid Canva seat, and people who comment or fix a few words often don't. It helps to go through your team one by one and ask what each person does in Canva.
 
 **People who design most days** need a seat. They'll use the premium photos, background removal and resizing all the time.
 
@@ -64,25 +66,25 @@ Go through your team one by one and ask what each person does in Canva.
 
 **Clients and bosses who give feedback** don't. With a comment link they can read comments without an account, and they'll need to log in or sign up to leave one, which works with a free account.
 
-**The person who posts** needs one only if they schedule from inside Canva. If they use another tool, they need the finished files and nothing more.
+**The person who posts** needs one only if they schedule from inside Canva. If they use another tool, the finished files are enough.
 
-There's one thing to be careful with. Anyone who gets a shared link passed on to them may be able to open the design with the same rights you gave, so "can edit" is best kept for people you know. Folders work differently: [they can't be made public](https://www.canva.com/help/share-folders/), and they're the better place for a team's shared files.
+It's worth being careful with links. Anyone who gets a shared link passed on to them may be able to open the design with the same rights you gave, so "can edit" is best kept for people you know. Folders work differently: [they can't be made public](https://www.canva.com/help/share-folders/), and they're the better place for a team's shared files.
 
-## Three teams, three different answers
+## Canva Pricing Examples for Small Teams and Agencies
 
-These are made-up teams, and one of them may look like yours.
+Depending on who designs, a team could pay nothing, $18 or $100 a month for Canva, as these three made-up examples show. One of them may look like yours.
 
 **A café with an owner and a part-time helper.** Two posts a week from templates. Free is fine. If they miss scheduling or want a transparent logo, one Pro plan at $18 covers the person who does the designing.
 
 **A software company with one designer, two writers and a manager.** The designer is on Pro. The writers get edit links to finished layouts and swap the words. That's $18 a month. They'd move to Business if the writers started making their own designs from scratch, since shared kits and folders would save the designer a lot of questions.
 
-**An agency with four designers and 14 clients.** This is Business territory, because 14 clients need 14 Brand Kits. Four seats come to $100 a month, or about $7 per client.
+**An agency with four designers and 14 clients.** They'd need Business, because 14 clients need 14 Brand Kits. Four seats come to $100 a month, or about $7 per client.
 
 If your organization is a school or a nonprofit, look at Canva's education and nonprofit pages first. Canva says those groups can get most premium features for free.
 
-## Can Canva replace your scheduling tool?
+## Can Canva Replace a Social Media Scheduler?
 
-It can for some teams. Pro and Business include a Content Planner that books posts to your channels, and on those plans each person can connect [up to 80 social accounts per team](https://www.canva.com/help/content-planner/). For a team that designs, posts and moves on, that's one less bill.
+Canva can replace a social media scheduler for some teams, because Pro and Business include a Content Planner that books posts to your channels. On those plans each person can connect [up to 80 social accounts per team](https://www.canva.com/help/content-planner/). For a team that designs, posts and moves on, that's one less bill.
 
 A few details are worth knowing before you cancel anything:
 
@@ -94,15 +96,15 @@ So if part of your work is answering comments, comparing results or getting a cl
 
 Say two of your three paid Canva seats exist only so that people can schedule and look at the calendar. You could keep one Canva Pro seat and give everybody a place in Capybaroar, which comes to $18 plus $29 a month, compared with $75. If all three of them design, Canva Business is the better buy, and you might not need us at all.
 
-::capy week | Designs from Canva, posts from here | Download the finished picture, drop it into Capybaroar's media library, and plan it next to everyone else's posts with its own caption for each network. | /media-library | See the media library
+::capy week | Schedule your Canva designs as social posts | Download the finished picture, drop it into Capybaroar's media library, and plan it next to everyone else's posts with its own caption for each network. | /media-library | See the media library
 
 We explain the handover from one tool to the other in [how to connect Canva to your social media calendar](/blog/connect-canva-to-social-media-calendar). If you're still deciding whether Canva suits you at all, our [Canva review](/blog/canva-review) covers the design side.
 
 ::product claritia | The banner your designer made on Tuesday can go into Thursday's newsletter as well, and that's easier when email and campaigns share a workspace.
 
-## Count your seats before you buy
+## How Many Canva Seats Does Your Team Need?
 
-Write down the names of everyone who touches Canva and put a check mark beside those who design at least once a week. The number of check marks is the number of seats to begin with. Everyone else can start with a link, and you can add seats once somebody clearly needs one. We hope it comes out cheaper than you feared.
+A good number to begin with is one paid Canva seat for each person who designs at least once a week. To find it, write down the names of everyone who uses Canva and put a check mark beside those people. Everyone else can start with a link, and you can add seats once somebody clearly needs one. We hope it comes out cheaper than you feared.
 
 ## FAQ
 
@@ -112,7 +114,7 @@ Business took the place of Teams. If you're on an older Teams plan, check your b
 ### Can two people share one Canva Pro account?
 Pro is priced for one person, so it's meant for a single user. For a second designer, look at Business, where each person has their own login.
 
-### Does Canva charge for guests who comment?
+### Does Canva charge for people who only comment?
 You can share a design by link with people outside your team. They'll need to log in or sign up to add a comment, and a free account does the job.
 
 ### Is there a free trial of Canva Business?

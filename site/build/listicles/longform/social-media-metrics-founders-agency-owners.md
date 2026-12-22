@@ -1,6 +1,6 @@
 ---
-title: 16 Social Media Metrics Founders and Agency Owners Should Track
-desc: 16 social media metrics for people who run the business: what each one means, how to work it out, 2025 medians by network, and which to check and when.
+title: 16 Social Media Metrics to Track for Founders and Agencies
+desc: 16 social media metrics to track as a founder or agency owner: what each one means, how to calculate it, 2025 medians by network, and when to check it.
 keyword: social media metrics
 tags: analytics, metrics, agencies, founders
 kind: guide
@@ -8,7 +8,7 @@ product: omniscient
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
 publish: 2027-02-20T21:31:00Z
 ---
-As an owner, you want to know whether social media is bringing people closer to buying, and whether the hours going into it make sense. These 16 numbers answer both questions, and most weeks you'll only look at three of them.
+These 16 social media metrics tell you whether your posts are bringing people closer to buying, and whether the hours going into them make sense. There's no need to watch them all, and most weeks you'll only look at three.
 
 The first 12 are for anyone with a business. The last four are for agency owners, because no network will show you whether your client work is running well.
 
@@ -20,7 +20,9 @@ Founders should track reach, engagement rate, visits from social, leads and cost
 - **Every three months:** share of voice, client retention and earnings per hour.
 ::end
 
-## Are people seeing you? (1 to 4)
+## Social Media Reach and Awareness Metrics (1 to 4)
+
+Reach and awareness metrics show how many people see your posts, and whether that number is growing.
 
 **1. Reach.** [How many different people](https://sproutsocial.com/insights/social-media-metrics/) saw a post. This is the best single answer to "is anyone out there?" If reach falls while you post as much as before, your topics or formats may have gone stale.
 
@@ -30,7 +32,9 @@ Founders should track reach, engagement rate, visits from social, leads and cost
 
 **4. Share of voice.** Your mentions divided by [everybody's mentions](https://sproutsocial.com/insights/share-of-voice/), yours included. If people mentioned you 20 times this quarter and three competitors 60 times together, your share is 20 ÷ 80, or 25%. Counting by hand once a quarter is fine for a small market.
 
-## Do they care? (5 to 7)
+## Social Media Engagement Metrics (5 to 7)
+
+Engagement metrics show whether people do anything once they've seen a post.
 
 **5. Engagement rate.** Likes, comments, shares and similar actions, divided by reach, times 100. It tells you whether the people who saw a post did anything about it. Some tools divide by followers, and that gives a much smaller number, so always ask which one you're looking at.
 
@@ -54,7 +58,9 @@ LinkedIn's figure includes clicks, which can make it look higher next to the oth
 
 ::tool engagement-rate-calculator | Engagement rate calculator | Work out the rate for a post by reach or by followers.
 
-## Do they come to you? (8 and 9)
+## Website Traffic Metrics From Social Media (8 and 9)
+
+Traffic metrics show whether people go from your posts to your website.
 
 **8. Click-through rate.** Clicks divided by impressions, times 100. [LinkedIn counts it the same way](https://www.linkedin.com/help/linkedin/answer/a564051). If a post with a link gets plenty of likes and hardly any clicks, people enjoyed it and saw no reason to go further.
 
@@ -62,7 +68,9 @@ LinkedIn's figure includes clicks, which can make it look higher next to the oth
 
 ::tool utm-builder | Free UTM builder | Makes a tagged link for each post, so you can tell LinkedIn visits from Instagram visits.
 
-## Does it bring in business? (10 to 12)
+## Social Media Lead and Conversion Metrics (10 to 12)
+
+Lead and conversion metrics show whether social media brings in business, and what that costs you.
 
 **10. Leads from social.** People who asked for a quote, booked a call or signed up after finding you on social media. The simplest way to count them costs nothing: ask "how did you find us?" and write the answer down. Links miss the person who saw five posts and then typed your name into Google. The question catches them.
 
@@ -70,11 +78,13 @@ LinkedIn's figure includes clicks, which can make it look higher next to the oth
 
 **12. Cost per lead.** Everything you spent on social in a month, divided by the leads it brought. Please include your team's time, because that's usually the biggest part. Say you spend $1,000 on a freelancer, $50 on tools and get 15 leads, so each one cost you $70. Now you can compare it with your ads.
 
-This is where a lot of founders notice a gap. The posts are counted, the leads are in someone's inbox, and nobody can say which post led to which customer.
+This is where a lot of founders notice a gap. The posts are counted, but the leads sit in someone's inbox, and nobody can say which post led to which customer.
 
 ::product omniscient | Leads from social only turn into a number you can trust once each one is written down with where it came from and what happened next.
 
-## Is the agency healthy? (13 to 16)
+## Social Media Agency Metrics (13 to 16)
+
+Agency metrics show whether your client work is running well, which no network can tell you.
 
 **13. Posts out on time.** Of the posts planned this month, how many went out on the planned day? If you planned 200 and 190 made it, that's 95%. When this number slips, it's an early sign that somebody has too many clients, and you'll see it here before they tell you.
 
@@ -84,9 +94,9 @@ This is where a lot of founders notice a gap. The posts are counted, the leads a
 
 **16. Client retention.** The clients you had at the start of the period who are still with you, divided by how many you started with, times 100. If you began the year with 20 and 17 of those stayed, that's 85%. New clients don't count here, since they can hide the ones who left.
 
-## When to look at what
+## How Often to Check Social Media Metrics
 
-It's tempting to check everything every day, and it mostly makes people nervous. Single days jump around for no reason. A rhythm like this one gives each number enough time to mean something:
+It's usually enough to check reach and engagement once a week, leads and costs once a month, and client retention every three months. It's tempting to look at everything every day, and it mostly makes people nervous, because single days jump around for no reason. A rhythm like this one gives each number enough time to mean something:
 
 | How often | Look at | Time it takes | What you might do |
 |---|---|---|---|
@@ -97,32 +107,32 @@ It's tempting to check everything every day, and it mostly makes people nervous.
 
 The last column is a good test for any number. If it has never changed what you do, you can stop collecting it. We have a short piece on [vanity metrics](/blog/vanity-metric) if you're curious which ones usually end up there.
 
-## Where the numbers come from
+## How to Track Social Media Metrics
 
-Each network shows its own figures for free, so with two channels you can fill in a small sheet by hand. It gets tedious around the fourth channel.
+You can track social media metrics for free, because each network shows its own figures. With two channels, you can fill in a small sheet by hand. It gets tedious around the fourth channel.
 
 Capybaroar is our own tool, and it collects the first part of this list for you. On every plan, the [analytics screen](/social-media-analytics) shows reach, engagements, engagement rate, followers and top posts for most networks next to the period before. It has no post results for TikTok, Discord, Telegram or WordPress yet, so those stay in their own apps. For number 13, the Capybaroar calendar shows which posts went out, which failed and which are still waiting for approval.
 
-::capy analytics | The weekly look in one screen | Capybaroar puts reach, engagement rate and top posts next to the period before, so your ten minutes go into deciding what to do. | /social-media-analytics | See analytics
+::capy analytics | Weekly social media metrics on one screen | Capybaroar puts reach, engagement rate and top posts next to the period before, so your ten minutes go into deciding what to do. | /social-media-analytics | See analytics
 
 Leads, costs, hours and client retention live elsewhere, usually in your books or somebody's inbox. A plain spreadsheet with one row per month is enough for them.
 
 If you have clients who want to see their own version, take a look at our [report template for agencies](/blog/free-social-media-report-template-for-agencies).
 
-## Pick your first three
+## Conclusion
 
-Choose one number from "are people seeing you", one from "do they care" and one from "does it bring in business". Write down today's figure for each, even if the third one is a guess. Next month you'll have a second figure beside it, and that's when it starts to get interesting. If you run an agency, add number 15 for your largest client this week. It takes a little courage to work out, and you'll be glad you know.
+The best social media metrics to start with are one for reach, one for engagement and one for leads. Write down today's figure for each, even if the third one is a guess. Next month you'll have a second figure beside it, and that's when it starts to get interesting. If you run an agency, add number 15 for your largest client this week. It takes a little courage to work out, and you'll be glad you know.
 
 ## FAQ
 
 ### Which social media metric matters most for a small business?
 Leads, or whatever comes closest to a sale for you, such as bookings or calls. Reach and engagement explain why that number moves.
 
-### How do I measure the return on social media?
+### How do I calculate social media ROI (return on investment)?
 Take the money you earned from customers who came through social, subtract what social cost you, and divide by the cost. It'll be rough, because some people find you there and buy months later.
 
-### What's a good engagement rate?
+### What's a good engagement rate on social media?
 It depends on the network and on how it's calculated. With Buffer's method, 2025 medians ran from about 2.8% on X to about 6.1% on LinkedIn. Studies that divide by followers show far lower numbers.
 
-### Should an agency share all 16 with clients?
+### Should an agency share all 16 metrics with clients?
 No. Clients need the ones tied to their goal, usually three or four. Approval time can be worth sharing gently, and earnings per hour is for you.

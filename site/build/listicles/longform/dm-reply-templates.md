@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "template", "bg": "yolk", "network": "tiktok"}
 publish: 2027-01-28T12:38:00Z
 ---
-With a handful of saved replies, you can answer most direct messages in a minute or two and still sound like a person. This page has fourteen to copy, sorted by what the other person wants from you.
+With a handful of DM reply templates saved, you can answer most direct messages in a minute or two and still sound like a person. This page has fourteen to copy, sorted by what the other person wants from you.
 
 DMs deserve a slightly different touch from comments. Nobody else is watching, the person has usually decided to trust you with a question, and they may be holding their phone while they wait. So the replies below are short, warm, and clear about what happens next.
 
@@ -20,9 +20,9 @@ A good DM reply answers the question in the first line, uses the person's name, 
 - Change at least one detail in every template, so it reads as written for them.
 ::end
 
-## Sort before you answer
+## Which DMs Should You Reply to First?
 
-Ten unread messages look like ten equal jobs. They rarely are. A quick sort tells you what to open first.
+Reply first to anyone with a problem, then to people who are ready to buy or book. Ten unread messages can look like ten equal jobs, so a quick sort like this one tells you what to open first:
 
 | Message | How soon | Templates |
 |---|---|---|
@@ -33,9 +33,11 @@ Ten unread messages look like ten equal jobs. They rarely are. A quick sort tell
 
 How quick is quick enough? In the [2025 Sprout Social Index](https://sproutsocial.com/insights/social-media-customer-service-statistics/), about three quarters of people said they expect a brand to answer on social within 24 hours or sooner. If you can manage one good DM session a day, you're in decent shape.
 
-## Hellos and first replies
+## DM Templates for First Replies and Away Messages
 
-### 1. "Hi, I have a question"
+A first reply should tell people that you've seen their message and what to send you next. These three cover a new hello, the hours when you're closed and a message you saw late.
+
+### 1. First reply to "Hi, I have a question"
 
 Some people wait for permission before they ask. Give it to them, and offer a hint about what you can help with.
 
@@ -43,17 +45,17 @@ Some people wait for permission before they ask. Give it to them, and offer a hi
 Hi [name], thanks for writing! Of course, ask away. If it's about [orders, bookings or sizes], send me the [order number, date or product] too and I can look it up right away.
 ::end
 
-### 2. The away message
+### 2. Away message for nights and weekends
 
-Set this up for nights and weekends. The most useful part is the time you'll be back, and the second most useful is the answer to the thing people ask most.
+Set this up for the hours when nobody's answering. The most useful part is the time you'll be back, and the second most useful is the answer to the thing people ask most.
 
-::copy When you're closed
+::copy Away message
 Hi, and thanks for your message! We're away until [day and time], and we'll answer everyone then.
 
 If you're looking for [opening hours, prices or the menu], it's all here: [link]. For something urgent, please call [number].
 ::end
 
-### 3. The late reply
+### 3. Late reply to a DM
 
 One apology is enough. Then give them something useful, since that's what makes up for the wait.
 
@@ -61,19 +63,21 @@ One apology is enough. Then give them something useful, since that's what makes 
 Hi [name], I'm sorry we didn't see this sooner. About your question: [answer]. Is it still helpful, or has something changed since you wrote?
 ::end
 
-## Buying and booking
+## DM Templates for Sales and Bookings
 
-### 4. "How much is it?"
+When someone's close to buying or booking, answer their question first and then offer one easy next step.
+
+### 4. Reply to a price question
 
 Give the number in the first line. If it depends, give a range and ask the one question that narrows it down.
 
-::copy The price
+::copy Reply with your price
 Hi [name]! The [product or service] is [price], with [what's included]. Most people in your situation go for [option], because [reason].
 
 Shall I [hold one, send the link, book you in]?
 ::end
 
-### 5. "Would this work for me?"
+### 5. Reply to "Would this work for me?"
 
 An honest "maybe" wins more trust than a fast yes. If something else suits them better, say it.
 
@@ -83,7 +87,7 @@ It could be a good fit, [name]. It's great for [who it suits]. If you [other sit
 What are you hoping to use it for? Then I can tell you which one I'd pick.
 ::end
 
-### 6. Booking a time
+### 6. Reply to a booking request
 
 Offering two times gets an answer faster than asking "when suits you?", because choosing is easier than planning.
 
@@ -93,7 +97,7 @@ Lovely, [name]! I have [day] at [time] or [day] at [time]. Which works better fo
 It takes about [length], and all you need to bring is [thing]. If neither fits, tell me a day and I'll find something.
 ::end
 
-### 7. They went silent after asking
+### 7. Follow-up when someone stops replying
 
 Send one friendly nudge, a day or two later, and then let it go. People get busy, and a second or third reminder starts to feel like pressure.
 
@@ -105,9 +109,11 @@ No rush at all, and if you've changed your mind, that's fine too.
 
 Only mention "two places left" when there are two places left.
 
-## Orders and problems
+## Customer Service DM Templates for Orders and Problems
 
-### 8. "Where's my order?"
+When something's wrong with an order, tell the person what you'll do and by when, since worry grows while they wait.
+
+### 8. Reply to "Where's my order?"
 
 ::copy Tracking down an order
 I'll find it for you, [name]. Could you send me the order number and the name on it? I'll check and write back by [time today] with where it is.
@@ -115,17 +121,17 @@ I'll find it for you, [name]. Could you send me the order number and the name on
 
 Ask for the order number and keep to that. You don't want someone's full address sitting in a chat, and you'll want to be sure you're talking to the right person before you share any details about a delivery.
 
-### 9. Something arrived broken or wrong
+### 9. Reply to a broken or wrong item
 
 Say sorry, then offer the solution in the same message. Making people argue for a refund you're going to give anyway helps nobody.
 
-::copy Putting it right
+::copy Reply that offers a replacement or refund
 Oh no, I'm sorry about that, [name]. We can send you a new one or refund you, whichever you'd like. A photo of the [damage or label] would help me sort it out faster.
 
 As soon as you choose, I'll [ship it tomorrow, start the refund today].
 ::end
 
-### 10. You need someone else's help
+### 10. Reply when a colleague needs to help
 
 People don't mind waiting nearly as much as they mind not knowing. Give a name and a time.
 
@@ -135,9 +141,11 @@ This one needs [colleague's name], who looks after [area]. I've told them everyt
 They'll answer you here by [day and time]. If you haven't heard anything by then, send me a message and I'll chase it.
 ::end
 
-## People with a request for you
+## DM Replies for Collabs, Pitches and Job Requests
 
-### 11. A creator asks for a collab
+Messages from creators, sellers and job seekers can usually wait for one sitting a week, and each one still deserves a clear answer.
+
+### 11. Reply to a creator who wants a collab
 
 Even a "not now" is worth writing well, because creators remember who was kind to them.
 
@@ -147,7 +155,7 @@ Hi [name], thank you for thinking of us! I had a look at your [specific post], a
 Could you send me [your usual rates, your audience's country, two examples of past work]? We plan these for [month], and I'll get back to you by [date] either way.
 ::end
 
-### 12. No, thank you
+### 12. Reply that says no to a sales pitch
 
 A clear no is kinder than a vague maybe, and it stops the follow-ups.
 
@@ -155,7 +163,7 @@ A clear no is kinder than a vague maybe, and it stops the follow-ups.
 Thanks for the message, [name]. This isn't something we need right now, so I'll pass. I wish you lots of luck with it, and please take us off your follow-up list.
 ::end
 
-### 13. "Are you hiring?"
+### 13. Reply to "Are you hiring?"
 
 ::copy A job question
 Thanks for asking, [name]! [We're looking for a baker at the moment / We don't have anything open right now]. The best way in is [link or email], because [person] reads those and DMs can get lost.
@@ -163,23 +171,25 @@ Thanks for asking, [name]! [We're looking for a baker at the moment / We don't h
 What kind of work are you looking for?
 ::end
 
-## Ending the chat well
+## How to End a DM Conversation
 
-### 14. The wrap-up
+End a DM conversation by repeating what you agreed, because that catches mix-ups while they're easy to fix.
 
-It takes one line, and it tells the person that the door is still open.
+### 14. Closing message
 
-::copy All done
+It takes one line, and it tells the person that they can always write to you again.
+
+::copy Closing message
 Great, that's all set, [name]: [what you agreed, such as Saturday at 10 for two people]. If anything comes up, write to me here. Enjoy the [product, class or evening]!
 ::end
 
-Repeating what you agreed catches mix-ups while they're easy to fix.
+## Best Practices for Replying to DMs
 
-## Six habits that make DMs easier
+Good DM replies are short and easy to act on, and they keep private details out of the chat. These six habits help you get there.
 
 **One question per message.** If you ask three, you'll get an answer to one.
 
-**Break up long answers.** Two short messages are friendlier than a wall of text on a phone.
+**Break up long answers.** Two short messages are easier to read on a phone than one long block of text.
 
 **Move delicate things somewhere safer.** Payment details, medical information and copies of ID belong on your website or in a proper form. Tell people you'll never ask for a password or card number by DM, because scammers do.
 
@@ -189,28 +199,28 @@ Repeating what you agreed catches mix-ups while they're easy to fix.
 
 **Turn repeated questions into posts.** If five people ask about parking this week, a post about parking will save you the next twenty.
 
-## If a tool replies for you
+## Instagram and Messenger Rules for Automated DM Replies
 
-Reply tools are handy, and Meta sets rules for the ones that work with Instagram and Messenger. You don't need to know the technical side, but these four will explain why a tool sometimes says no.
+Meta lets a reply tool answer people who've written to you first, usually within 24 hours of their last message. You don't need to know the technical side, but these four rules explain why a tool sometimes says no.
 
 - **You can't message first.** A tool can only write to someone [after they've written to you](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api).
 - **The usual window is 24 hours.** After the person's last message, a tool normally has a day to answer. A person answering through a tool that Meta has approved for it can have [up to 7 days](https://developers.facebook.com/docs/instagram-platform/overview).
 - **A comment allows one private reply.** It has to go out [within 7 days of the comment](https://developers.facebook.com/docs/messenger-platform/instagram/features/private-replies), and the chat continues only if the person answers.
 - **Say when it's a bot.** Meta notes that some places require it, and recommends it for Messenger everywhere. "I'm our automatic helper, and Sam is back at 9" is enough.
 
-## Where Capybaroar fits, and where it doesn't yet
+## Can You Reply to DMs in Capybaroar?
 
-Many DMs start as a comment that nobody answered, so catching those early keeps your message list shorter. [Capybaroar's inbox](/social-media-inbox) collects comments, replies and mentions from networks such as Instagram, Facebook, LinkedIn Pages and YouTube, and it can suggest a reply for you to edit.
+Capybaroar, our own scheduler, covers direct messages on Mastodon today, and Instagram and Messenger are marked as coming soon. Until then, you'd answer those in the apps themselves, or in Meta Business Suite if you share them with a teammate. Facebook lets you [give someone access to a Page's messages](https://www.facebook.com/help/289207354498410) without sharing your password.
 
-Private messages are a different story for now. Today Capybaroar covers direct messages on Mastodon, and Instagram and Messenger are marked as coming soon. Until then, you'd answer those in the apps themselves, or in Meta Business Suite if you share them with a teammate. Facebook lets you [give someone access to a Page's messages](https://www.facebook.com/help/289207354498410) without sharing your password.
+What Capybaroar can do now is help you catch questions earlier. Many DMs start as a comment that nobody answered, and [Capybaroar's inbox](/social-media-inbox) collects comments, replies and mentions from networks such as Instagram, Facebook, LinkedIn Pages and YouTube. It can suggest a reply for you to edit too.
 
 ::capy inbox | Answer the comment before it becomes a DM | See new comments and mentions from your channels in one list, reply from there, and mark each one done. | /social-media-inbox | See the inbox
 
 ::product magpiereply | For Instagram, Messenger and WhatsApp messages that come in day and night, a helpdesk that knows your prices and policies can take the repeated ones off your hands.
 
-## Save three before tonight
+## How to Save DM Reply Templates on Your Phone
 
-Open your DMs, scroll back a month, and find the three questions that come up again and again. Copy those templates into your phone's notes with your own prices, hours and links filled in. For replies in public, we have a matching set of [comment reply templates](/blog/comment-reply-templates), and if you'd like shortcuts inside your tools, read about [saved replies](/blog/saved-replies-for-comments-and-dms). Your next "hi, quick question" is going to be an easy one.
+An easy way to save DM reply templates is to copy them into your phone's notes, with your own prices, hours and links filled in. To choose the first few, open your DMs, scroll back a month, and find the three questions that come up again and again. For replies in public, we have a matching set of [comment reply templates](/blog/comment-reply-templates), and if you'd like shortcuts inside your tools, read our guide to [saved replies](/blog/saved-replies-for-comments-and-dms). Your next "hi, quick question" is going to be an easy one.
 
 ## FAQ
 
@@ -220,7 +230,7 @@ People mind being ignored far more than they mind a prepared answer. As long as 
 ### Should I reply to every DM?
 Answer real questions and customers, and feel free to skip spam and mass pitches. If a message makes you uncomfortable, you can restrict or block the sender without explaining.
 
-### What should I do when someone is angry?
+### How do I reply to an angry DM?
 Slow down, name what went wrong for them, and offer the next step in the same message. If it goes on for more than two or three rounds, a phone call often clears it up.
 
 ### Can I send a DM to everyone who follows me?

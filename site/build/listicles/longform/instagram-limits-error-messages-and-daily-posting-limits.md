@@ -1,5 +1,5 @@
 ---
-title: Instagram Limits 101: Common Error Messages and Daily Posting Limits
+title: Instagram Limits: Daily Posting Limits and Error Messages
 desc: Instagram limits in one place: captions, hashtags, follows and posts per day. See what common error messages usually mean and how to get posting again.
 keyword: instagram limits
 tags: instagram, limits, errors, scheduling
@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "settings", "network": "instagram"}
 publish: 2027-01-10T12:29:00Z
 ---
-When Instagram refuses something you're trying to do, a limit is often behind it, and most of the ones in this guide take less than a minute to check.
+When Instagram refuses something you're trying to do, one of the Instagram limits below is often behind it, and most of them take less than a minute to check.
 
 It can feel personal when a post fails or a button stops working. In most cases it isn't. Below you'll find the numbers we could confirm, what the usual error messages point to, and what to do while you wait. Where Instagram doesn't share a number, we say so, because there are many invented ones going around.
 
@@ -19,7 +19,9 @@ A caption can have up to 2,200 characters and 20 mentions, and posts now take up
 - If you see "try again later", stop that action for now and check **Account Status**.
 ::end
 
-## Instagram limits at a glance
+## What Are the Instagram Limits for Captions, Tags and Follows?
+
+Instagram limits a caption to 2,200 characters and 20 mentions, a post to 5 hashtags, and the number of accounts you follow to 7,500. Here are those and the other limits we could confirm:
 
 | What | Limit | Good to know |
 |---|---|---|
@@ -32,31 +34,31 @@ A caption can have up to 2,200 characters and 20 mentions, and posts now take up
 | Scheduling in the Instagram app | [75 days ahead](https://help.instagram.com/iphone-app/439971288310029) | Posts and Reels, with a professional account |
 | Going live | [1,000 followers and a public account](https://techcrunch.com/?p=3033252) | As reported by TechCrunch |
 
-The hashtag row catches the most people. If you saved a block of 30 tags years ago and still paste it under each post, that's a likely reason for an error now. It rolled out gradually, so a friend's account may have behaved differently from yours for a while.
+The hashtag limit changed in December 2025, so it's an easy one to miss. If you saved a block of 30 tags years ago and still paste it under each post, that's a likely reason for an error now. The change rolled out gradually, so a friend's account may have behaved differently from yours for a while.
 
-## How many posts can you publish in a day?
+## How Many Posts Can You Publish on Instagram per Day?
 
-For posts you make by hand in the app, we couldn't find an official number, and we'd be careful with pages that give you one. Ordinary use, such as a few posts and some Stories, is what the app is made for.
+A scheduling tool can publish up to 100 posts a day to one Instagram account, by Meta's main figure, and there's no official number we could find for posts you make by hand. We'd be careful with pages that give you one. Ordinary use of the app, such as a few posts and some Stories, is what the app is made for.
 
-For posts sent by a scheduling tool, Meta does give a figure. Its [publishing guide](https://developers.facebook.com/docs/instagram-platform/content-publishing/) says 100 posts per account in any 24 hours, with a carousel counted as one post. A different part of the same page says 50. Either way, it's far more than a normal account needs.
+The figure for scheduling tools comes from Meta's [publishing guide](https://developers.facebook.com/docs/instagram-platform/content-publishing/). It says 100 posts per account in any 24 hours, with a carousel counted as one post. A different part of the same page says 50. Either way, it's far more than a normal account needs.
 
-A better question may be how many are useful. [Buffer's study of 2.1 million posts](https://buffer.com/resources/how-often-to-post-on-instagram/) suggests three to five a week as a sweet spot, which leaves you a very long way from any limit.
+It may help more to ask how many posts are useful. [Buffer's study of 2.1 million posts](https://buffer.com/resources/how-often-to-post-on-instagram/) suggests three to five a week as a sweet spot, which leaves you a very long way from any limit.
 
-## What common error messages usually mean
+## Common Instagram Error Messages and What They Mean
 
-The exact words change between versions, so look for the one that's closest to yours.
+Common Instagram error messages usually point to a paused action, a problem with the file or connection, or a limit you've reached. The exact words change between versions, so look for the one that's closest to yours.
 
-### "Try again later" or "Action blocked"
+### Instagram says "Try again later" or "Action blocked"
 
 Instagram has paused one kind of action for you, such as liking, following or commenting. It often follows a lot of the same action in a short time, or an app that likes and follows for you.
 
 Instagram doesn't say how many is too many, or how long the pause lasts. The steps in the next section are the safest way through.
 
-### "Couldn't post" or an upload that never finishes
+### Instagram says "Couldn't post" or the upload never finishes
 
 Start with the boring causes, because they're the common ones: a weak connection, an old version of the app, or a phone with no storage left. If the same photo fails twice, try another. When the other one works, the problem is in the file.
 
-### A scheduled post that failed
+### A scheduled Instagram post failed
 
 Tools have to follow stricter rules than the app does, so a picture that works on your phone can be refused when a tool sends it. These are the usual reasons:
 
@@ -71,36 +73,36 @@ Tools have to follow stricter rules than the app does, so a picture that works o
 
 A photo at 1080 × 1350 pixels fits all of the picture rules, and our [Instagram post size tool](/tools/instagram-post-size) crops one for you.
 
-### You can't follow anyone else
+### Instagram won't let you follow anyone else
 
-Look at the number of accounts you follow. At 7,500 you've reached the ceiling, and following someone new means letting someone go. If you're well below that, it's more likely a pause like the first one above.
+Look at the number of accounts you follow. At 7,500 you've reached Instagram's following limit, so you'll need to unfollow someone before you can add another. If you're well below that, it's more likely a pause like the first one above.
 
-### Your post is up, but only followers see it
+### Only your followers see your Instagram post
 
 You won't always get a message for this. Instagram may have decided that a post, or your account, can't be recommended to new people. Your followers still see it. Open **Account Status** from your profile menu to find out, and read [how the Instagram algorithm works](/blog/how-the-instagram-algorithm-works) for what recommendations depend on.
 
-## What to do when an action is blocked
+## How to Fix an Instagram Action Block
 
-It's tempting to keep tapping to see if it works yet. Each tap is one more of the action Instagram paused, so try this order instead:
+The safest way to get past an Instagram action block is to stop that action for a day or two, then check **Account Status**. It's tempting to keep tapping to see if it works yet, but each tap is one more of the action Instagram paused. Try this order:
 
 1. Stop the action that was blocked. If you were following people, leave following alone for a day or two. You can still post and read as usual.
 2. Remove any app that promised you followers or automatic likes, and take away its access to your account.
 3. Change your password if you gave it to one of those apps.
 4. Open your profile, go to the menu and choose **Account Status**. It shows whether something was removed and whether your posts can be recommended.
 5. If you think Instagram made a mistake, tap **Request a Review** there. [Instagram's help page](https://help.instagram.com/280908123309761) says a decision can take up to 90 days, though you'll be notified when there is one.
-6. When things work again, go slowly for the first week.
+6. When things work again, go slowly for the first week, because a sudden burst of the same action may be what caused the pause.
 
 Be careful with anyone who offers to fix your account for money. Paid "recovery" help that arrives in your messages is a [common scam](https://www.bitdefender.com/en-gb/blog/hotforsecurity/instagram-account-recovery-scams), so stick to the screens inside Instagram.
 
-## Catch problems before a post goes out
+## How to Stay Within Instagram Limits When You Schedule Posts
 
-A failed post hurts most when you find out on Monday that Friday's launch never went live. A good scheduler checks the rules while you're still writing.
+The easiest way to stay within Instagram limits is to use a scheduler that checks the rules while you're still writing. That way, you don't find out on Monday that Friday's launch never went live.
 
 [Capybaroar's Instagram scheduler](/instagram-post-scheduler), which we make, counts your characters, checks your media against Instagram's rules and keeps the **Schedule** button off until the problem is fixed. If something fails later on, Capybaroar tries again a few times, and the owner and admins get an email if it still can't be posted. A sign-in problem doesn't fix itself with another try, so in that case you'd reconnect the channel.
 
-::capy composer | See the problem while you can still fix it | Write your post in Capybaroar, and it tells you when the caption is too long or a picture doesn't fit, before you press Schedule. | /instagram-post-scheduler | See Instagram scheduling
+::capy composer | Check Instagram limits while you write | Write your post in Capybaroar, and it tells you when the caption is too long or a picture doesn't fit, before you press Schedule. | /instagram-post-scheduler | See Instagram scheduling
 
-::checklist Before your next post
+::checklist Instagram limits to check before you post
 - The caption is under 2,200 characters, with no more than 5 hashtags
 - There are no more than 20 mentions
 - The picture is between 4:5 and 1.91:1
@@ -110,23 +112,23 @@ A failed post hurts most when you find out on Monday that Friday's launch never 
 
 ::product magpiereply | Private messages have limits as well: an app can usually reply for only 24 hours after someone writes, so it helps to have something that answers customers quickly.
 
-## Check one screen today
+## Conclusion
 
-Open **Account Status** and have a look, even if nothing seems wrong. It takes a minute, and a clear screen is a good sign if you've been worrying about a "shadowban". Then delete that old block of 30 hashtags from your notes and pick the five that fit your next post. You're in better shape than you think.
+Instagram limits are easier to live with once you know the main numbers and where to look when something is blocked. For a next step, open **Account Status** and have a look, even if nothing seems wrong. It takes a minute, and a clear screen is a good sign if you've been worrying about a "shadowban" (when your posts stop reaching new people and nobody tells you). Then delete that old block of 30 hashtags from your notes and pick the five that fit your next post. You're in better shape than you think.
 
 ## FAQ
 
 ### How long does an Instagram action block last?
 Instagram doesn't publish a set time, so be wary of pages that promise one. Leave that action alone for a day or two, then try it once.
 
-### Is there a limit on how many Stories I can post?
+### Is there a limit on how many Instagram Stories I can post?
 We couldn't find an official number for the app. Your viewers are a better guide: if most of them leave before the last slide, you've probably shared enough for one day.
 
-### Do limits differ for new accounts?
+### Are Instagram limits different for new accounts?
 Instagram doesn't share numbers for this. It's sensible to go gently with a new account, since a sudden burst of follows can look like a robot.
 
-### Can I still use 30 hashtags in the first comment?
+### Can I still use 30 hashtags in the first comment on Instagram?
 The five-hashtag limit was announced for posts and Reels, and we haven't seen Instagram say that comments are a way around it. Five good ones in the caption are the simplest choice.
 
-### What size and length limits apply to photos and videos?
+### What are the size limits for Instagram photos and videos?
 They depend on the format. Our [cheat sheet of Instagram sizes](/blog/instagram-image-and-video-sizes) lists posts, Reels and Stories in one place.

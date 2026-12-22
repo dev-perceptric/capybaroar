@@ -77,7 +77,7 @@ POST = {
          'pros': ['Real-time comment monitoring', 'Priority Inbox', 'Replies to Facebook ad comments', 'Unlimited users on every plan', 'Unlimited AI credits for posts'],
          'cons': ['Inbox may not answer Instagram DMs', 'AI replies are not shown on its pages', 'Profile caps per workspace may feel tight']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'DM automations on every plan',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Every plan lists engagement tools and DM automations, and Advanced adds advanced DM automations. Listening across social, web and news is a $75 a month add-on, and sentiment detection comes on Enterprise. Ask Vista AI agents can take on recurring social work. Professional costs $80 a month for 15 social profiles and 2 users.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Every plan lists engagement tools and DM automations, and Advanced adds advanced DM automations. Listening across social, web and news is a $75 a month add-on, and sentiment detection comes on Enterprise. Ask Vista AI agents can take on recurring social work. Professional costs $80 a month billed yearly for 15 social profiles and 2 users.</p>',
          'pros': ['DM automations on every plan', 'Advanced DM automations on Advanced', 'Engagement tools on every plan', 'Listening add-on for social, web and news', 'Ask Vista AI agents'],
          'cons': ['Listening can cost $75 more a month', 'Sentiment detection may need Enterprise', 'X can cost $29 more each month']},
         {'id': 'socialpilot', 'shot': 'home', 'best': 'Inbox automation from Standard',

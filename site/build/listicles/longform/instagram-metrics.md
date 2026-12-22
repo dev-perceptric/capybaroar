@@ -1,6 +1,6 @@
 ---
-title: Instagram Metrics 101: 17 Numbers to Follow in 2027
-desc: What 17 Instagram metrics mean in plain words, how to work out engagement rate, what's normal in 2026 studies, and which few to check each week.
+title: Instagram Metrics Explained: 17 Numbers to Track in 2027
+desc: 17 Instagram metrics explained in plain words, how to calculate engagement rate, what's normal in 2026 studies, and which few to check each week.
 keyword: instagram metrics
 tags: instagram, analytics, metrics
 kind: guide
@@ -8,9 +8,7 @@ product: magpiereply
 cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true, "bg": "yolk"}
 publish: 2027-04-07T20:10:00Z
 ---
-Instagram can show you a lot of numbers, and it gets much calmer once you know which ones answer your question. Here you'll find 17 of them in plain words, with a note on what each one is good for and a short list to check every week.
-
-You'll need a professional account (Business or Creator) to see most of these. In the app you can look at any stretch of [the past 90 days](https://help.instagram.com/1407497629635879/).
+Instagram can show you a lot of numbers, and it gets much calmer once you know which ones answer your question. Here you'll find 17 Instagram metrics in plain words, with a note on what each one is good for and a short list to check every week.
 
 ::answer
 The Instagram metrics worth following fall into five groups: how many people saw you, how they reacted, how well your Reels held attention, what happened in your Stories, and what people did next.
@@ -20,7 +18,9 @@ The Instagram metrics worth following fall into five groups: how many people saw
 - **If you sell something:** add link clicks.
 ::end
 
-## Being seen (metrics 1 to 4)
+## Instagram Reach Metrics: Views, Reach and Follower Growth
+
+Instagram's reach metrics show how many people saw your content, and whether they then visited your profile or followed you.
 
 **1. Views.** How many times your content was played or shown. One person watching a Reel three times counts as three. Views have taken over from "impressions", which Instagram has [retired for newer posts](https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/).
 
@@ -30,7 +30,9 @@ The Instagram metrics worth following fall into five groups: how many people saw
 
 **4. Follower growth rate.** New followers in a period, divided by the followers you had at the start, times 100. If you began the month with 10,000 and gained 200, that's 2%. A rate is fairer than a raw number, because 200 new people means far more to a small account.
 
-## How people react (metrics 5 to 11)
+## Instagram Engagement Metrics: Likes, Comments, Saves and Shares
+
+Instagram's engagement metrics count what people do with a post, from a quick like to a share with a friend.
 
 **5. Likes.** The easiest reaction to give, so one like doesn't tell you much about how someone felt. They do still count, and they're handy for comparing two similar posts.
 
@@ -42,11 +44,13 @@ The Instagram metrics worth following fall into five groups: how many people saw
 
 **9. Reposts.** How often people reposted it to their own followers. Instagram counts these apart from shares.
 
-**10. Accounts engaged.** The number of different accounts that did something with your content. If you have 80 comments from four people, this number will gently point that out.
+**10. Accounts engaged.** The number of different accounts that did something with your content. If 80 comments came from four people, you'll notice it here.
 
-**11. Engagement rate.** All the reactions on a post compared with how many people could have reacted. It needs a little math, which we'll do together further down.
+**11. Engagement rate.** All the reactions on a post compared with how many people could have reacted. There's a worked example further down.
 
-## How Reels hold attention (metrics 12 to 14)
+## Instagram Reels Metrics: Watch Time and Skip Rate
+
+Reels metrics show how long people keep watching and how many leave early.
 
 **12. Average watch time.** How long people stayed, on average. In January 2025 Instagram's head Adam Mosseri named watch time, likes and sends among the top ranking signals, [as Buffer reports](https://buffer.com/resources/instagram-algorithms/), so it's a good number to work on.
 
@@ -54,7 +58,9 @@ The Instagram metrics worth following fall into five groups: how many people saw
 
 **14. Skip rate.** The share of people who moved on early. If it's high while the rest of the Reel does well with those who stay, your first seconds are the part to rework.
 
-## What happens in your Stories (metrics 15 and 16)
+## Instagram Stories Metrics: Navigation and Replies
+
+Stories metrics show how people tap through your Story and whether they write back.
 
 **15. Navigation.** The taps people make inside a Story: forward, back, on to the next account or out. A tap back is usually good news, since someone wanted another look.
 
@@ -64,24 +70,28 @@ One thing to know if you use a reporting tool: Instagram only hands Story number
 
 ::product magpiereply | If replies and messages turn out to be the number that keeps climbing, it helps to have a calm way to answer them all.
 
-## What people do next (metric 17)
+## How to Track Link Clicks From Instagram
 
-**17. Link clicks.** Instagram counts clicks on Story links. For the link in your bio, you'll want a page that counts clicks itself (Capybaroar's [link in bio](/link-in-bio) does), or links with UTM tags, which are short labels at the end of a web address that tell Google Analytics where a visitor came from. Our [UTM builder](/tools/utm-builder) makes them for you.
+Instagram counts clicks on Story links for you, and for your bio you'll need a page or a tagged link that counts them.
+
+**17. Link clicks.** How often people tapped through to your website. For your bio, use a page that counts clicks itself (Capybaroar's [link in bio](/link-in-bio) does), or links with UTM tags, which are short labels at the end of a web address that tell Google Analytics where a visitor came from. Our [UTM builder](/tools/utm-builder) makes them for you.
 
 This is the number to bring to a meeting when someone asks what Instagram does for the business.
 
-## How to work out your engagement rate
+## How to Calculate Your Instagram Engagement Rate
+
+To calculate your Instagram engagement rate, add up the reactions on a post, divide by the people it reached (or by your followers), and multiply by 100.
 
 Say one of your posts reached 2,000 people and got 60 likes, 10 comments, 20 saves and 10 shares. That's 100 reactions.
 
 - **By reach:** 100 ÷ 2,000 × 100 = 5%
 - **By followers:** if you have 4,000 followers, 100 ÷ 4,000 × 100 = 2.5%
 
-Same post, two very different answers. By reach is kinder for judging your own posts, because it only counts people who saw them. By followers is the one to use when you compare yourself with another account, since you can't see their reach. The [engagement rate calculator](/tools/engagement-rate-calculator) does either one.
+The same post gives two very different answers. By reach is fairer for judging your own posts, because it only counts people who saw them. By followers is the one to use when you compare yourself with another account, since you can't see their reach. The [engagement rate calculator](/tools/engagement-rate-calculator) does either one.
 
-## What counts as normal
+## What Is a Good Engagement Rate on Instagram?
 
-Published averages look like they contradict each other, and the reason is nearly always the formula.
+A good engagement rate on Instagram depends on the formula, because published averages run from 0.30% (by followers) to about 5.4% (by reach).
 
 | Study | Instagram figure | How it's worked out |
 |---|---|---|
@@ -91,7 +101,9 @@ Published averages look like they contradict each other, and the reason is nearl
 
 So if someone tells you 3% is poor, ask which formula they used. Your own last ten posts are the most useful benchmark you have, because they share your audience and your topic. We go network by network in [what a good engagement rate looks like](/blog/what-is-a-good-engagement-rate-on-each-platform).
 
-## Which numbers to check, by goal
+## Which Instagram Metrics Should You Track for Each Goal?
+
+The Instagram metrics to track are the ones that match your goal, so start with your row.
 
 | Your goal | Look at these | Leave these for later |
 |---|---|---|
@@ -100,26 +112,32 @@ So if someone tells you 3% is poor, ask which formula they used. Your own last t
 | Better Reels | Average watch time, skip rate | Profile visits |
 | More customers | Link clicks, profile visits, replies | Views |
 
-A ten-minute check once a week is plenty for most accounts. Looking every day mostly shows you noise, and the numbers Instagram sends to reporting tools can run [up to 48 hours behind](https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/).
+A ten-minute check once a week is plenty for most accounts, since daily numbers mostly show small ups and downs.
 
-::capy analytics | Your Instagram numbers next to your other channels | Capybaroar shows reach, engagements, your top posts and your best times over 7, 30 or 90 days, compared with the period before. | /social-media-analytics | See analytics
+## How to See Your Instagram Metrics
 
-To be upfront about what's covered: Capybaroar is our tool, and for Instagram it shows reach, views, likes, comments, shares, saves and followers. Watch time, skip rate and Story navigation stay in the Instagram app for now, so you'd check those there. If you report to clients, [client reports](/client-reports) on the Pro and Agency plans can go out by email each week or month.
+You can see your Instagram metrics in the app or in an analytics tool. You'll need a professional account (Business or Creator) for most of them, and in the app you can look at any stretch of [the past 90 days](https://help.instagram.com/1407497629635879/).
 
-## Your first weekly check
+The numbers Instagram sends to other tools can run [up to 48 hours behind](https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/), so give a new post two days before you judge it there.
 
-Open your last ten posts, write down reach, saves and shares for each, and circle the two best. Then ask what those two have in common: the topic, the first slide, the length? Make one more like them next week. After a month of that you'll know your audience better than any benchmark does, and the numbers will feel a lot friendlier.
+::capy analytics | Instagram metrics next to your other channels | Capybaroar shows reach, engagements, your top posts and your best times over 7, 30 or 90 days, compared with the period before. | /social-media-analytics | See analytics
+
+Capybaroar is our own tool. For Instagram it shows reach, views, likes, comments, shares, saves and followers. Watch time, skip rate and Story navigation stay in the Instagram app for now. If you report to clients, [client reports](/client-reports) on the Pro and Agency plans can go out by email each week or month.
+
+## How to Do a Weekly Instagram Metrics Check
+
+For a weekly check of your Instagram metrics, open your last ten posts, write down reach, saves and shares for each, and circle the two best. Then ask what those two have in common. It might be the topic, the first slide or the length. Make one more like them next week. After a month of that you'll know your audience better than any benchmark does, and the numbers will feel a lot friendlier.
 
 ## FAQ
 
-### What's the difference between views and reach?
+### What's the difference between views and reach on Instagram?
 Views count every time your content is shown or played. Reach counts each account once. If one person watches your Reel five times, that's five views and a reach of one.
 
-### Why did my impressions disappear?
+### Why did my Instagram impressions disappear?
 Instagram replaced impressions with views. Older posts may still show impressions in some reporting tools, so avoid comparing the two in one chart.
 
-### How far back can I see my Insights?
+### How far back can I see my Instagram metrics?
 The app shows the past 90 days. For longer history, export your numbers regularly or use a tool that keeps them. We cover the ways to do it in [how to export Instagram Insights](/blog/how-to-export-instagram-insights).
 
-### Are likes a waste of time?
+### Are likes a useful Instagram metric?
 They're fine as a quick comparison between similar posts. They don't say much about trust or sales, so pair them with saves, shares or clicks.

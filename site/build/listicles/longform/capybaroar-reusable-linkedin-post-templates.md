@@ -8,7 +8,7 @@ product: perceptric
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
 publish: 2027-01-05T08:40:00Z
 ---
-With five or six good templates saved, a LinkedIn post starts with filling in blanks, and that's a much kinder way to begin a Monday than an empty box. You'll set yours up below, and there are six to copy if you don't have any yet.
+With five or six reusable LinkedIn post templates saved, each new post starts with filling in blanks, and that's a much kinder way to begin a Monday than an empty box. You'll set yours up below, and there are six to copy if you don't have any yet.
 
 Capybaroar doesn't have a feature called templates. It does have **Snippets**, which are pieces of text you save once and drop into any post. A snippet holds up to 3,000 characters, the same as a whole LinkedIn post, so it does this job nicely.
 
@@ -19,17 +19,17 @@ In Capybaroar's post editor, write your template with blanks in brackets, select
 - To reuse a post you've already published, press **Post again**, which makes a fresh draft from it.
 ::end
 
-## Find your templates in your own posts
+## How to Turn Your Own Posts Into LinkedIn Templates
 
-The best template is a post that already worked for you, with the details taken out. Look through your last few months and choose two or three that [got real comments](/blog/how-to-write-a-linkedin-post-that-gets-comments), or that you enjoyed writing.
+The best LinkedIn template is usually a post that already worked for you, with the details taken out. Look through your last few months and choose two or three that [got real comments](/blog/how-to-write-a-linkedin-post-that-gets-comments), or that you enjoyed writing.
 
 Then take one and ask what each line is doing. Say your post began with "A customer asked me last week if she could wash a wool coat at home." Its job is *a real question from a customer*. Write that job in brackets, and do the same for the rest of the post. What's left is a skeleton with your own rhythm in it, which no list from the internet can give you.
 
 Keep a few sentences that sound like you, such as the way you sign off. If everything turns into a blank, you're nearly back to an empty box.
 
-## Six templates to start with
+## 6 Reusable LinkedIn Post Templates to Copy
 
-These cover most of what a small business has to say on LinkedIn. Each ends with a line that says XX, which will help you catch a forgotten blank later.
+These six LinkedIn post templates cover most of what a small business has to say. Each one ends with a line that says XX, which will help you catch a forgotten blank later.
 
 ::copy 1. A question from a customer | linkedin
 "[The question, in their own words]"
@@ -120,7 +120,9 @@ XX
 
 Want more to choose from? We have [30 LinkedIn post templates for B2B brands](/blog/linkedin-post-templates-for-b2b-brands).
 
-## Save a template as a snippet
+## How to Save a LinkedIn Post Template in Capybaroar
+
+To save a LinkedIn post template in Capybaroar, write it in a new post, select the text and save it as a snippet. Step by step, it goes like this:
 
 1. Press **New post** on your calendar and tick your LinkedIn channel.
 2. Paste or write the template in **Text**, with the brackets and the XX.
@@ -129,17 +131,19 @@ Want more to choose from? We have [30 LinkedIn post templates for B2B brands](/b
 5. Give it a name that starts with "LI", such as *LI: customer question*. Snippets for other networks and your hashtag sets live in the same list, so the name helps you spot it.
 6. Clear the text and do the next one, or close the post without scheduling it.
 
-It's a dull little job, and you only do it once.
+It's a slightly dull job, and you only need to do it once for each template.
 
-## Let the editor catch a forgotten blank
+## How to Avoid Posting a Template With Empty Blanks
 
-The worry with any template is a post that goes out saying "Hi [first name]". You can make that much less likely with one setting.
+To avoid posting an unfinished template, end each one with XX and let Capybaroar warn you when the XX is still there. That makes it much less likely that a post goes out saying "Hi [first name]", and it takes one setting.
 
 Go to **Settings**, then **Brands**, open your brand's **Brand kit**, and add XX to **Words to avoid**. From then on, whenever a post still contains XX, the editor shows *Words to avoid: XX* in amber next to the buttons.
 
 Fill in every bracket, then delete the XX as the very last thing. If the amber line is still there, a blank might be too. It's a warning and won't block the post, so give the preview a quick read as well.
 
-## Use one on a busy morning
+## How to Use a Saved LinkedIn Post Template
+
+To use a saved template, open a new post, pick the snippet and fill in the brackets:
 
 1. Open a new post, choose your LinkedIn channel and open **Snippets**.
 2. Pick the template. It drops into the text wherever your cursor is.
@@ -148,11 +152,11 @@ Fill in every bracket, then delete the XX as the very last thing. If the amber l
 5. Put your link in the **First comment** setting if the template mentions one.
 6. Read the first two lines in the preview, then press **Schedule**, or **Add to queue** to use the next free slot in [your posting times](/posting-queue).
 
-::capy composer | Your templates, inside the post | Drop a saved snippet into the editor, fill in the blanks and see the finished LinkedIn post before you pick a time. | /linkedin-post-scheduler | See LinkedIn scheduling
+::capy composer | Your LinkedIn templates in the post editor | Drop a saved snippet into the editor, fill in the blanks and see the finished LinkedIn post before you pick a time. | /linkedin-post-scheduler | See LinkedIn scheduling
 
 If the filled-in version sounds stiff, open **Rewrite** and tell it what bothers you, for example "make this sound less like a form". That costs 4 AI credits. You could also hand the whole job to the agent:
 
-::prompt Fill in my template
+::prompt Fill in a LinkedIn post template
 Here's my LinkedIn template:
 [paste the template]
 
@@ -161,9 +165,9 @@ Here's what happened this week: [your notes, as messy as you like]
 Fill in the template using only my notes. If a blank has no answer in them, ask me about it and don't guess. Keep my sentences where they are, and remove the XX at the end. Save it as a draft for [day] at [time].
 ::end
 
-## Snippet, Post again or Evergreen?
+## Ways to Reuse a LinkedIn Post: Snippet, Post Again or Evergreen
 
-There are three ways to reuse things in Capybaroar, and they suit different moments.
+You can reuse a LinkedIn post in Capybaroar in three ways, and each suits a different moment.
 
 | Use this | When you want | What you get |
 |---|---|---|
@@ -173,26 +177,26 @@ There are three ways to reuse things in Capybaroar, and they suit different mome
 
 A hiring post is a good match for **Post again**, since only the month changes. A guide that stays true all year is a good match for **Evergreen**.
 
-## Keep your templates from getting stale
+## How Often Can You Reuse the Same LinkedIn Template?
 
-Readers notice when every post opens the same way. LinkedIn has also said that it's [showing fewer repetitive posts](https://news.linkedin.com/2026/ImprovingTheFeed) with little in them, so the blanks need real details each time. It helps to leave at least a week before you use the same template again, and to swap one of the six for a new one every couple of months.
+Try to leave at least a week before you use the same LinkedIn template again, because readers notice when every post opens the same way. LinkedIn has also said that it's [showing fewer repetitive posts](https://news.linkedin.com/2026/ImprovingTheFeed) with little in them, so the blanks need real details each time. It also helps to swap one of the six for a new one every couple of months.
 
 ::product perceptric | If filling in the blanks is the part that keeps slipping, week after week, you can have a team write your LinkedIn posts with you.
 
-## Save the first one now
+## Conclusion
 
-Choose the template that made you think of a real story, and fill that one in before you save the others. A template you've used once is one you'll come back to. By this time next week you could have three posts lined up, and none of them started from nothing.
+Reusable LinkedIn post templates give you a starting point for the posts you write often, and the real details still come from you. Choose the template that made you think of a real story, and fill that one in before you save the others. A template you've used once is one you'll come back to. By this time next week you could have three posts lined up, and none of them started from nothing.
 
 ## FAQ
 
-### Can my teammates use the snippets I save?
-Yes. Snippets belong to the whole workspace, and owners, admins and editors can all use them. It helps to agree on names before you start.
+### Can my teammates use the LinkedIn templates I save?
+Yes. They're saved as snippets, which belong to the whole workspace, and owners, admins and editors can all use them. It helps to agree on names before you start.
 
-### Can I save pictures or a PDF in a template?
+### Can I save pictures or a PDF in a LinkedIn post template?
 A snippet holds text only. If you want the picture or PDF to come along too, open the old post and press **Duplicate** or **Post again**.
 
-### Can a snippet be used on other networks?
-Yes, it's plain text and works in any post. X allows 280 characters, though, so make shorter versions for it.
+### Can I use a LinkedIn template on other networks?
+Yes. A snippet is plain text, so it works in any post. X allows 280 characters, though, so make shorter versions for it.
 
-### How do I change a snippet later?
-Put it in a post, make your changes, select the text and save it as a new snippet. If you add the month to the name, everyone can tell which version is the latest.
+### How do I change a saved template later?
+Put the snippet in a post, make your changes, select the text and save it as a new snippet. If you add the month to the name, everyone can tell which version is the latest.

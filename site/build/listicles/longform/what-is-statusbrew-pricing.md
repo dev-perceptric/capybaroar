@@ -1,6 +1,6 @@
 ---
 title: What Is Statusbrew Pricing in 2027?
-desc: Statusbrew costs $69, $129 or $229 a month, billed yearly, with agency pricing from $49 per client. See yearly totals and which feature decides your plan.
+desc: Statusbrew pricing is $69, $129 or $229 a month, billed yearly, or from $49 per client for agencies. See yearly totals and which feature decides your plan.
 keyword: statusbrew pricing
 tags: statusbrew, pricing, social inbox
 kind: pricing
@@ -9,7 +9,7 @@ product: arrowsterr
 cover: {"type": "price", "tool": "statusbrew.com"}
 publish: 2027-02-25T14:41:00Z
 ---
-You'll find what each Statusbrew plan costs for a full year here, along with the one feature on each step that's most likely to decide your plan. There's also a separate price for agencies that's easy to scroll past.
+Statusbrew pricing starts at $69 a month, and here you'll find what each plan costs for a full year, along with the one feature on each step that's most likely to decide your plan. There's also a separate price for agencies that's easy to scroll past.
 
 We copied the prices from [Statusbrew's pricing page](https://statusbrew.com/pricing) on December 4, 2026, with yearly billing switched on. Where it helps, we compare them with Capybaroar, which is ours.
 
@@ -22,7 +22,9 @@ Statusbrew has three plans with public prices, all billed yearly: Lite at $69 a 
 - The trial is 14 days and doesn't ask for a card.
 ::end
 
-## The plans, and what a year adds up to
+## Statusbrew Pricing Plans and Yearly Cost
+
+Statusbrew costs $69 a month for Lite, $129 for Standard and $229 for Premium, and you pay for the full year at once.
 
 ::pricing statusbrew
 
@@ -38,7 +40,9 @@ The page also has a switch for monthly billing. We only have the yearly prices, 
 
 ::shot statusbrew | pricing
 
-## The feature that decides each step
+## What's Included in Each Statusbrew Plan?
+
+Statusbrew Lite covers publishing and the inbox, Standard adds reports and comment rules, and Premium adds approvals and listening. Usually one of those decides your plan.
 
 **From Lite to Standard, it's usually reports.** Lite has publishing, a queue that picks good times, bulk scheduling and the inbox. It doesn't include reports, so you'd have no way to show how your posts did. Standard brings those, with up to 18 months of your past results filled in when you connect an account. Google Business Profile starts here too, which matters if you run a shop or a restaurant.
 
@@ -48,9 +52,9 @@ The page also has a switch for monthly billing. We only have the yearly prices, 
 
 **Enterprise** is where you'll find single sign-on, links to HubSpot and Salesforce, and the connection to Claude and ChatGPT. Statusbrew has a whole page about that last one, so it's good to know that the pricing page lists it under Enterprise. If it's the reason you're interested, ask before you start.
 
-## Agency pricing, and when it's cheaper
+## How Much Does Statusbrew Cost for Agencies?
 
-Further down the page there's a line for agencies: from $49 a month per client, with everything included and unlimited workspaces. The final price comes from a call, so take this as a rough guide. Figures are in US dollars a month:
+Statusbrew's agency pricing starts at $49 a month per client, with everything included and unlimited workspaces. It's further down the pricing page, below the main plans. The final price comes from a call, so take this as a rough guide. Figures are in US dollars a month:
 
 | Clients | Agency pricing, from | Premium |
 |---|---|---|
@@ -63,38 +67,42 @@ With four clients or fewer, the agency price could be lower than Premium while g
 
 If that's you, it's worth 30 minutes of your time to book the demo and ask for a quote in writing.
 
-## Will the price go up later?
+## Does Statusbrew Raise Its Prices?
 
-Statusbrew makes an unusual promise here. Its site says the price you sign up for is the price you keep, forever. Software prices often creep up over the years, so that's worth something if you plan to stay.
+Statusbrew promises it won't: its site says the price you sign up for is the price you keep, forever. Software prices often creep up over the years, so that's worth something if you plan to stay.
 
 It also helps you move in for free, and says it can bring your old posts, conversations and reports over from another tool. If you're leaving a bigger suite, those two things can make up for a slightly higher price.
 
-::note Is there a nonprofit discount?
+::note Statusbrew nonprofit discount
 The question is on Statusbrew's pricing page, but the answer was folded away in the copy we read. If you're a charity, send them a message before you choose a plan.
 ::end
 
-## Is Statusbrew worth more than a simple scheduler?
+## Is Statusbrew Worth It?
 
-It is if comments are a big part of your work. Brands that run ads get a lot of them, some rude and some from people ready to buy, and sorting those by hand is tiring. Statusbrew handles comments on ads and on normal posts in the same inbox, and that's its real strength.
+Statusbrew is worth paying more for if comments are a big part of your work. Brands that run ads get a lot of them, some rude and some from people ready to buy, and sorting those by hand is tiring. Statusbrew handles comments on ads and on normal posts in the same inbox, and that's its real strength.
 
-If you mostly plan and publish, you can pay much less. For five accounts and one person, [Capybaroar's Solo plan](/pricing) is $12 a month on yearly billing, and Lite is $69. For three people and ten accounts it's $23 against $129, and Capybaroar includes [analytics](/social-media-analytics) on every plan.
+### Statusbrew vs Capybaroar pricing
+
+If you mostly plan and publish, you can pay much less with Capybaroar. For five accounts and one person, [Capybaroar's Solo plan](/pricing) is $12 a month on yearly billing, and Lite is $69. For three people and ten accounts it's $23 against $129, and Capybaroar includes [analytics](/social-media-analytics) on every plan.
 
 You'd miss some things, though. Our inbox has no automatic rules, we don't cover ad comments, and direct messages only work on Mastodon for now. For a busy inbox, Statusbrew is the better buy.
 
-::capy inbox | A calmer pile of comments | See comments and mentions from seven networks together, get a suggested reply for each one, and mark them done as you go. | /social-media-inbox | Take a look
+::capy inbox | Comments from seven networks in one inbox | See comments and mentions from seven networks together, get a suggested reply for each one, and mark them done as you go. | /social-media-inbox | Take a look
 
 ::product arrowsterr | The questions people leave under your ads make very good article topics, and this shows you which ones are also asked on Google and ChatGPT.
 
-## Count last week's comments
+## How to Decide if You Need Statusbrew
 
-Open your accounts and count the comments and messages from the past seven days, including the ones under your ads. If there were only a dozen or two, a lighter tool will do, and you can keep the difference. If you lost count, start the 14-day trial and set up one comment rule on the first day, so you can feel what it takes off your plate. Our [Statusbrew review](/blog/statusbrew-review-features-pricing-pros-and-cons) looks closer at the inbox if you'd like to read on first. We hope your next comment is a kind one.
+To decide if you need Statusbrew, open your accounts and count the comments and messages from the past seven days, including the ones under your ads. If there were only a dozen or two, a lighter tool will do, and you can keep the difference. If you lost count, start the 14-day trial and set up one comment rule on the first day, so you can see how much sorting it saves you.
+
+Our [Statusbrew review](/blog/statusbrew-review-features-pricing-pros-and-cons) looks closer at the inbox if you'd like to read on first. We hope your next comment is a kind one.
 
 ## FAQ
 
 ### What do I get during the Statusbrew trial?
 You get 14 days without entering a card. Statusbrew also offers free help with moving in and setting up.
 
-### Can I add one more person to Standard?
+### Can I add one more person to Statusbrew Standard?
 The pricing page only mentions adding people on Premium. Statusbrew says it can make a quote per person or per profile, so ask if you're one over.
 
 ### Is Statusbrew cheaper than Sprout Social?

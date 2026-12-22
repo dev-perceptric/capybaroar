@@ -20,7 +20,9 @@ Hootsuite MCP is a set of four official servers, one for each Hootsuite product.
 - Hootsuite recommends that a person reviews what the AI drafts.
 ::end
 
-## The four servers and what each one does
+## What Is the Hootsuite MCP Server?
+
+The Hootsuite MCP is a set of four official servers, one for each Hootsuite product, and each has its own address. You connect only the ones you need.
 
 | Server | What you'd use it for | Address |
 |---|---|---|
@@ -31,9 +33,9 @@ Hootsuite MCP is a set of four official servers, one for each Hootsuite product.
 
 Splitting them up has a benefit that's easy to miss. A teammate who only answers customers can connect Nest and nothing else, so their AI app never gets near the publishing calendar.
 
-## Which one should you connect first?
+## Which Hootsuite Server Should You Connect First?
 
-Think about the part of your week that feels heaviest, and start there.
+Connect the Hootsuite server that covers the part of your week that feels heaviest, whether that's publishing, messages, listening or employee posts.
 
 - **Your calendar is always half empty.** Connect Perch. It can brainstorm, look in your content library, check what did well and schedule posts.
 - **Messages pile up.** Connect Nest. It can sort the inbox, assign conversations to teammates, use your saved replies and leave internal notes.
@@ -42,11 +44,11 @@ Think about the part of your week that feels heaviest, and start there.
 
 It's tempting to add all four on day one. Try one for a week first, because an AI app with fewer actions to choose from tends to pick the right one more often, and you'll learn how it behaves.
 
-## How to set it up
+## How to Connect Hootsuite MCP to Claude and ChatGPT
 
-Hootsuite says Claude and ChatGPT have ready-made connectors, so look in the app's directory before you paste anything.
+To connect Hootsuite MCP, find Hootsuite in your AI app's directory or paste the server's address into its connector settings, then sign in with your Hootsuite account. Hootsuite says Claude and ChatGPT have ready-made connectors, so it's worth looking in the directory before you paste anything.
 
-**In Claude**
+### Connect Hootsuite MCP to Claude
 
 1. Open the connectors page in your settings and search for Hootsuite.
 2. If the one you want isn't there, click **Add**, then **Add custom connector**.
@@ -56,35 +58,35 @@ Hootsuite says Claude and ChatGPT have ready-made connectors, so look in the app
 
 Claude's free plan [allows one custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). If you want two or more Hootsuite servers as custom ones, you'll need a paid Claude plan.
 
-**In ChatGPT**
+### Connect Hootsuite MCP to ChatGPT
 
 Open **Plugins** in the sidebar, find Hootsuite and select **Connect** if it asks. Adding a server by its address is a different route, and [OpenAI's help page](https://help.openai.com/en/articles/12584461) lists it for Business, Enterprise and Edu workspaces on the web. Older instructions may send you to **Settings**, then **Apps**. The names have changed over time, so look for Plugins if you don't see that.
 
-**In Copilot or Gemini**
+### Connect Hootsuite MCP to Copilot or Gemini
 
 Hootsuite says these need access from your IT admin. Send them the address for the one server you need, along with a line about what you'll use it for, and you'll save a round of questions.
 
-## First requests to try
+## Hootsuite Prompts to Try in Claude or ChatGPT
 
-Each of these starts with something that only reads, so you can check the answer before the AI changes anything.
+A good first Hootsuite prompt asks the AI to read something and wait, so you can check the answer before it changes anything. Here's one each for Perch, Nest and Lumen.
 
-::prompt For Perch
+::prompt Hootsuite Perch prompt to check next week's posts
 Use Hootsuite Perch. Show me what's scheduled for the next seven days, and point out any day with no post. Then suggest three ideas based on what did well in the last month. Don't schedule anything until I choose.
 ::end
 
-::prompt For Nest
+::prompt Hootsuite Nest prompt to sort today's messages
 Use Hootsuite Nest. Go through the open messages from today. Group them into questions, complaints and thanks. For each complaint, suggest a calm reply and tell me who on the team should see it. Wait for my yes before you send or assign anything.
 ::end
 
-::prompt For Lumen
+::prompt Hootsuite Lumen prompt to sum up brand mentions
 Use Hootsuite Lumen. Summarize what people said about [brand] in the last week in five sentences. Quote two real mentions, one kind and one critical. Tell me if there were too few mentions to draw a conclusion.
 ::end
 
-The last sentence in that third prompt is worth keeping. When there's little to go on, an AI will often fill the space with confident wording, and asking directly is a good way to stop it.
+Try to keep the last sentence of the Lumen prompt. When there's little to go on, an AI will often fill the space with confident wording, and asking directly is a good way to stop it.
 
-## What it costs, and what to ask Hootsuite
+## How Much Does Hootsuite MCP Cost?
 
-Hootsuite is priced per user, starting at $99 a month on the yearly rate:
+To use Hootsuite MCP you need a Hootsuite account, which is priced per user and starts at $99 a month on the yearly rate:
 
 ::pricing hootsuite
 
@@ -97,9 +99,9 @@ The pricing page mentions MCP connectors, and the MCP page says you need access 
 - Can an admin see or switch off a teammate's connection?
 ::end
 
-## Hootsuite MCP alternatives
+## Hootsuite MCP Alternatives
 
-If the price or the four-part setup feels like too much for your team, these also have official servers.
+Agorapulse, SocialPilot, Buffer and Capybaroar also have official MCP servers, and one of them may suit you if the price or the four-part setup feels like too much for your team.
 
 | Tool | A better match when | Starting price |
 |---|---|---|
@@ -112,13 +114,15 @@ Sprout Social has an official server too. At the time of writing, its help pages
 
 Capybaroar is our own tool. One address covers planning, comments and analytics, and every plan includes it. What we don't have is social listening, employee advocacy or direct messages from most networks, so a large brand team will find much more in Hootsuite. For a small team that mostly posts and answers comments, one connection at a [flat price](/pricing) may be all you need.
 
-::capy agent | One connection for posts, comments and results | Connect Capybaroar to Claude once, then plan a week, check your numbers and answer comments in the same chat. | /mcp | See the MCP server
+::capy agent | Connect Claude to your posts, comments and results | Connect Capybaroar to Claude once, then plan a week, check your numbers and answer comments in the same chat. | /mcp | See the MCP server
 
 ::product arrowsterr | Lumen listens to social media, and there's a newer place where people hear about brands: the answers that ChatGPT, Gemini and Google's AI give them.
 
-## A calm way to roll it out
+## Conclusion
 
-Pick one person and one server for the first week. Ask them to note which requests went well and which needed fixing, then share those notes with the next person who joins. By the second week you'll have a short list of requests that work for your brand, and that's far more useful than a long training document. If you'd like to understand the technology first, [what MCP means for social media teams](/blog/what-is-mcp-a-guide-for-social-media-teams) is a friendly place to begin.
+Hootsuite MCP lets Claude, ChatGPT and other AI apps work with your Hootsuite account, and it's easiest to learn one server at a time. To roll it out to a team, pick one person and one server for the first week. Ask them to note which requests went well and which needed fixing, then share those notes with the next person who joins. By the second week you'll have a short list of requests that work for your brand, and that's far more useful than a long training document.
+
+If you'd like to understand the technology first, [what MCP means for social media teams](/blog/what-is-mcp-a-guide-for-social-media-teams) is a friendly place to begin.
 
 ## FAQ
 
@@ -128,7 +132,7 @@ No. Wisdom is the AI assistant inside Hootsuite. The MCP servers let an outside 
 ### Can Claude publish through Hootsuite?
 Yes, publishing and scheduling are part of the Perch server. Tell it whether you want a draft or a scheduled post, and read the text before you agree.
 
-### Do I need a developer to connect it?
+### Do I need a developer to connect Hootsuite MCP?
 Usually not. For Claude and ChatGPT it comes down to finding the connector or pasting an address, then signing in. Copilot and Gemini may need your IT team.
 
 ### Does Hootsuite have a free plan?

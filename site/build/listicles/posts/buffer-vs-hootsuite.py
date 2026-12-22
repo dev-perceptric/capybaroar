@@ -86,7 +86,7 @@ POST = {
          'pros': ['15 accounts and 3 users on Standard', 'Inbox and manager approval on Standard', 'Bulk scheduling from a CSV file', 'MCP server integration', 'Good fit for budget agencies'],
          'cons': ['Extra users and accounts can raise the bill', 'Lowest plan may lack inbox and analytics', 'Client approvals may need Premium']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'AI agents for many brands',
-         'overview': '<p>Vista Social is an AI-powered social media scheduler for teams that run many brands. Professional costs $80 a month for 15 profiles and 2 users, with engagement tools and reports on every plan. Ask Vista, its AI agents for recurring social work, comes with MCP, making it suitable for teams that want AI help across many brands.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media scheduler for teams that run many brands. Professional costs $80 a month billed yearly for 15 profiles and 2 users, with engagement tools and reports on every plan. Ask Vista, its AI agents for recurring social work, comes with MCP, making it suitable for teams that want AI help across many brands.</p>',
          'pros': ['15 profiles on Professional', 'Ask Vista AI agents and MCP', 'Engagement tools on every plan', 'iOS and Android apps', 'Good fit for multi-brand teams'],
          'cons': ['X publishing can cost extra each month', 'Seat limits can push teams up a plan', 'White label may need the Scale plan']},
         {'id': 'metricool', 'shot': 'home', 'best': 'Analytics per brand',

@@ -44,11 +44,12 @@ TEST = r"\b(?:we|i|our team) (?:tested|tried|used it|ran (?:a|the) tests?|put it
 STOP = set('a an the to of for in on with and or is are be how what why when where which who your you my our we do does did it its at by from as vs that this these those can should will i up out into about 2027 2026 much many'.split())
 GENERIC = set('social media post content tool guide'.split())
 VERBS = 'Let|Don\'t|Stop|Give|Keep|Make|Go|Put|Say|Ask|Answer|Write|Choose|Pick|Send|Try|Turn|Build|Look|Read|Tell|Show|Add|Find|Agree|Draw|Fill|Decide|Learn|Create|Connect|Reach|Get|Bring|Take|Begin|Set|Start|Use|Invite|Remember|Avoid|Move|Run|Test|Save|Book|Open|Follow|Treat|Leave|Know|Introduce|Teach|Sell|Expect|Adjust|Compare|Pair|Name|Match|Collect|Reply|Work|Spend|Come|Hand|Pull|Swap|Aim'
+BRANDS = {'socialpilot', 'socialbee', 'contentstudio'}
 def stem(w):
     w = w.lower().replace("'s", '')
     w = re.sub(r'(ies|ied)$', 'y', w)
     w = re.sub(r's$', '', w) if len(w) > 3 and not w.endswith('ss') else w
-    return w if len(w) <= 5 else w[:5]
+    return w if len(w) <= 5 or w in BRANDS else w[:5]
 def toks(t): return {stem(w) for w in re.findall(r"[A-Za-z0-9']+", t) if w.lower() not in STOP}
 def heads(fm, b):
     """SEO checks on the title, the opening and the headings."""

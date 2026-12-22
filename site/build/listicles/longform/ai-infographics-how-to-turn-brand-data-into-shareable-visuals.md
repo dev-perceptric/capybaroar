@@ -1,6 +1,6 @@
 ---
-title: AI Infographics: How to Turn Brand Data Into Shareable Visuals
-desc: Turn one number from your business into an infographic people want to share. Get two AI prompts, a chart picker, tools with prices, and readable sizes.
+title: AI Infographics: How to Make One From Your Own Data
+desc: How to make AI infographics from your own business data: two prompts to copy, a chart picker, AI infographic makers with prices, and readable sizes.
 keyword: ai infographics
 tags: infographics, ai, visual content
 kind: guide
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
 publish: 2027-03-14T19:10:00Z
 ---
-Somewhere in your sales list, your survey or your inbox, there's a number your followers would find interesting. With AI you can find it, check it and turn it into a clear picture in about an hour, even if you've never designed anything.
+Somewhere in your sales list, your survey or your inbox, there's a number your followers would find interesting. AI infographics are a quick way to share it. In about an hour you can find the number, check it and turn it into a clear picture, even if you've never designed anything.
 
-The order matters here. People usually open a design tool first, get a pretty picture with nothing much to say, and wonder why it didn't travel. So we'll choose the number before we choose the colors.
+It's easy to open a design tool first, get a pretty picture with nothing much to say, and wonder why nobody shared it. So we'll choose the number before we choose the colors.
 
 ::answer
 To make an infographic with AI, pick one finding from your own data, ask an AI assistant to help you word it in a single sentence, then give that sentence and the exact numbers to a design tool that draws them.
@@ -20,9 +20,9 @@ To make an infographic with AI, pick one finding from your own data, ask an AI a
 - Check each number against your source before you post.
 ::end
 
-## Find a number worth drawing
+## How to Find Data for an AI Infographic
 
-You already have more data than you think. Try one of these places, and look for something that made you say "huh".
+You can find data for an AI infographic in records you already have, such as orders, customer questions and your own work. Try one of these places, and look for something that made you say "huh".
 
 - **Orders or bookings:** what people buy together, which day is busiest, what sold out first
 - **Questions from customers:** the three things everybody asks before buying
@@ -31,7 +31,7 @@ You already have more data than you think. Try one of these places, and look for
 
 Once you have a sheet or a list, an AI assistant can help you look through it. Remove names, emails and anything private before you paste it.
 
-::prompt Find the story in my numbers
+::prompt Find a number for an infographic
 Below is data from my business. I want to find ONE point worth turning into a social media infographic for [who your followers are].
 
 1. List 5 findings that this audience might find useful or surprising. For each, give the exact numbers and show which rows they came from.
@@ -45,9 +45,9 @@ Don't use any number that isn't in the data. If nothing stands out, say so.
 
 Chat assistants can slip on sums, so work out the winning number yourself before you go further. A calculator and two minutes now will spare you an awkward correction later.
 
-## Match the picture to the kind of number
+## What Type of Chart Should an Infographic Use?
 
-The shape should make your point before anyone reads a word. If you're unsure, a plain bar chart is a safe choice, because people read bars quickly and correctly.
+Your infographic should use the chart that makes your point before anyone reads a word. If you're unsure, a plain bar chart is a safe choice, because people read bars quickly and correctly.
 
 | What you have | What to draw | Why it works |
 |---|---|---|
@@ -57,13 +57,13 @@ The shape should make your point before anyone reads a word. If you're unsure, a
 | Parts of a whole | One bar cut into two or three pieces | Easier to judge than a pie with many slices |
 | Steps in a process | Numbered boxes, top to bottom | It matches how people scroll |
 
-Here's how that looks in practice. Say you run a dog grooming salon and find that 1 in 4 new customers asks whether you handle nervous dogs. You could draw a big "1 in 4", four small dogs with one of them colored in, and the line "ask us if we're good with nervous dogs". Under it goes the answer: how you help a nervous dog settle. The number gets attention, and the answer brings in the booking.
+Here's how that looks in practice. Say you run a dog grooming salon and find that 1 in 4 new customers asks whether you handle nervous dogs. You could draw a big "1 in 4", four small dogs with one of them colored in, and the line "ask us if we're good with nervous dogs". Under it goes the answer: how you help a nervous dog settle. The number gets attention, and the answer gives people a reason to book.
 
-## Give the design tool a proper brief
+## AI Infographic Prompt to Copy
 
-Most disappointing AI designs come from a one-line request. A brief takes five minutes and saves you four rounds of changes.
+A good AI infographic prompt gives the tool your exact words, your exact numbers, the chart type, the shape and your colors. Disappointing AI designs often come from a one-line request. A fuller brief takes five minutes and can save you several rounds of changes.
 
-::prompt Infographic brief
+::prompt AI infographic prompt for a design tool
 Design a social media infographic.
 
 Main line (use these exact words): [your sentence]
@@ -79,7 +79,9 @@ Before you design it, repeat the numbers back to me.
 
 The source line tells readers where the number came from and how big the group was, so they can decide how much to trust it.
 
-## Tools that can draw it
+## AI Infographic Makers: Free and Paid Tools
+
+Four of these five AI infographic makers have a free plan: Canva, Visme, PostNitro and ChatGPT.
 
 | Tool | What it does with your data | Price |
 |---|---|---|
@@ -93,19 +95,19 @@ Prices and features come from each company's site, read in November and December
 
 In Capybaroar, you can have it read your website for your colors, fonts and logo first, so each graphic starts out looking like yours. We walk through that in [brand-styled infographics from your website](/blog/how-to-create-brand-styled-infographics-from-your-website). The finished picture goes straight into a post, in square, portrait, Story or wide format.
 
-::capy composer | From a number to a finished post | Describe the graphic, let CapyInfographic draw it in your brand colors, then write the caption and pick a time in the same place. | /ai-studio | See the AI Studio
+::capy composer | Make an infographic and schedule the post | Describe the graphic, let CapyInfographic draw it in your brand colors, then write the caption and pick a time in the same place. | /ai-studio | See the AI Studio
 
-## Make sure it's readable on a phone
+## Best Infographic Size and Contrast for Phones
 
-Hold the picture at arm's length on your own phone. If you have to squint, so will everyone else. These are the settings that help most:
+An infographic reads best on a phone in a portrait shape, with strong contrast between the text and the background. To check yours, hold the picture at arm's length on your own phone. If you have to squint, so will everyone else. These settings help most:
 
 - **Size:** 1080 x 1350 pixels is a dependable portrait size for Instagram, and it's the shape scheduling tools can publish. Our free [Instagram post size tool](/tools/instagram-post-size) will resize one for you.
 - **Contrast:** the web's [accessibility guideline](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) asks for a contrast of at least 4.5 to 1 between text and background. Light gray on white fails that test, however elegant it looks.
 - **Alt text:** describe the point and the numbers for people who can't see the picture. "Bar chart" alone tells them nothing.
 
-## Where to share it, and in what form
+## Where to Post AI Infographics
 
-The same graphic can go out as one picture or be cut into slides, and that choice may matter more than the colors. On LinkedIn, company Pages get different engagement from each format:
+You can post an AI infographic on LinkedIn, on Pinterest or in a Story, as one picture or cut into slides. On LinkedIn that choice may matter more than the colors, because company Pages get different engagement from each format:
 
 ::bars Average engagement rate on LinkedIn Pages by format, 2025 | % | Socialinsider, 2026 benchmarks | https://www.socialinsider.io/social-media-benchmarks/linkedin
 Document (PDF) | 7.00
@@ -118,28 +120,28 @@ Link | 3.25
 
 Those are averages for company Pages, so your results will differ. Still, if your infographic has more than one point, try giving each its own page and posting it as a PDF. The steps are in [how to schedule LinkedIn carousels](/blog/how-to-schedule-linkedin-carousels-pdf-posts).
 
-Then reuse it. A chart can become a Pin, a Story with a poll ("Would you have guessed?") and a section in your next newsletter.
+After that, you can reuse it. A chart can become a Pin, a Story with a poll ("Would you have guessed?") and a section in your next newsletter.
 
-::note Do you need an AI label?
+::note Do AI infographics need an AI label?
 For charts, usually no. Instagram's rule from [December 2026](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) covers realistic AI images that could pass for a real photo, and it leaves out cartoons and clearly stylized art. If you add a lifelike AI photo behind your numbers, label it.
 ::end
 
 ::product arrowsterr | Numbers nobody else has make a strong article too, so once your infographic does well, it's worth giving the same finding its own page that people can find through Google and ChatGPT.
 
-## Your first number
+## Conclusion
 
-Open your order list or inbox and count one thing you've always been curious about. That's your first infographic, and it doesn't need to be a big finding, because small, true details about your work are often what people enjoy most. If you get stuck on the wording, read it to a friend and draw whatever they repeat back to you.
+A good AI infographic takes one true number from your business and shows it with a simple chart and a single sentence. For your first one, open your order list or inbox and count one thing you've always been curious about. It doesn't need to be a big finding, because small, true details about your work are often what people enjoy most. If you get stuck on the wording, read it to a friend and draw whatever they repeat back to you.
 
 ## FAQ
 
 ### Can ChatGPT make an infographic?
 It can make a picture that looks like one, and it's good at planning the content. Check each word and number closely, because text inside generated pictures can come out wrong. A tool that places real text is safer for charts.
 
-### How much data do I need?
+### How much data do I need for an infographic?
 Less than you'd expect, as long as you say how much you had. "From 40 customers this spring" is honest and still interesting. Avoid claiming that something is true for everyone based on a small group.
 
 ### How many facts should one infographic have?
 One main point, with two or three supporting numbers at most. If you have six good facts, you have six posts.
 
-### Can I use someone else's statistics?
+### Can I use someone else's statistics in an infographic?
 Often yes, if you name the source on the picture and link to it in the post, but check their terms first. Your own numbers are easier, and nobody else can post them.

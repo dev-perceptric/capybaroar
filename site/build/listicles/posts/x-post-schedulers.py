@@ -102,7 +102,7 @@ POST = {
         {'id': 'typefully', 'shot': 'home', 'best': 'Writing-first X tool',
          'overview': '<p>Typefully is a writing-first X post scheduler built for writers and creators who grow an audience on X. Its plan table lists replies to tweets, scheduled retweets, auto plugs, auto DMs and X Communities. X analytics come on paid plans, and posts can cross-post to LinkedIn, Bluesky, Threads and Mastodon. The free plan covers 10 posts a month with agents, the API and MCP, so writers can test it first.</p>',
          'pros': ['Focused editor for X threads', 'Scheduled retweets and auto plugs', 'X analytics on paid plans', 'Cross-posts to LinkedIn and Bluesky', 'Free plan with API and MCP'],
-         'cons': ['Creator plan may be billed yearly only', 'Inbox and reports may be missing', 'Paid prices may be unclear on its page']},
+         'cons': ['Creator plan may be billed yearly only', 'Inbox and reports may be missing', 'Business is $18 a month for each social set']},
     ],
     'conclusion': '''<p>An X post scheduler keeps your account active without posting by hand all day. It makes threads and daily posts easier to plan and keeps the flow steady.</p>
 <p>But the best tool today does more than queue posts for X. It should help write them, put X on the same plan as Threads, Bluesky and LinkedIn, and let AI tools schedule for you.</p>

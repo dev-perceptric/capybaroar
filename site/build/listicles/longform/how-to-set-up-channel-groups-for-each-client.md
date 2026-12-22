@@ -1,6 +1,6 @@
 ---
-title: How to Set Up Channel Groups for Each Client
-desc: Save each client's channels as groups and pick them in one click. Learn which groups are worth making, how to name them, and what to do when a client changes.
+title: How to Set Up Social Media Channel Groups for Each Client
+desc: How to set up channel groups for your social media clients: save a set of channels, pick it in one click, name it clearly, and update it when a client changes.
 keyword: channel groups
 tags: channel groups, agency, capybaroar, scheduling
 kind: tutorial
@@ -8,9 +8,9 @@ product: libertino
 cover: {"type": "team", "bg": "yolk"}
 publish: 2027-02-01T15:37:00Z
 ---
-Ticking the same six channels for the same client, post after post, is a chore you can be done with in about a minute. A channel group remembers the set for you, so next time you pick one name and every box is ticked.
+A channel group saves a set of social media channels, so you can pick all of them for a post with one click. If you tick the same six channels for the same client, post after post, you can be done with that chore in about a minute.
 
-Making a group takes seconds. Deciding which ones to make deserves a little more thought, so we'll do the steps first and then look at the sets that save real time.
+Making a group takes seconds. Deciding which ones to make deserves a little more thought, so we'll do the steps in Capybaroar (our own scheduler) first and then look at the sets that save real time.
 
 ::answer
 In Capybaroar, open a new post, tick two or more channels in **Channels**, press **Save as group**, give it a name and press **Save**. To use it, open the **Group** menu in any post and choose it. A group can hold channels from one brand, so make separate groups for each client.
@@ -19,7 +19,9 @@ In Capybaroar, open a new post, tick two or more channels in **Channels**, press
 - To change a group, delete it and save a new one. The channels stay connected.
 ::end
 
-## Save your first group
+## How to Create a Channel Group in Capybaroar
+
+To create a channel group, tick the channels that belong together in a new post and press **Save as group**. Here are the steps:
 
 1. In the brand menu at the top of the sidebar, choose the client. If you have one brand, skip this.
 2. Press **New post** on the calendar.
@@ -28,17 +30,17 @@ In Capybaroar, open a new post, tick two or more channels in **Channels**, press
 
 The group is saved even if you close the post. From now on, the **Group** menu sits beside your channels in every new post for that client. Choose a group and its channels are ticked for you. The settings for each one, such as who can watch a TikTok, start at the network's usual values, so you still set those for each post.
 
-## Do you need a group for every client?
+## Do You Need a Channel Group for Every Client?
 
-It depends on your plan.
+You need a full channel group for every client if all their channels sit in one list, which depends on your plan.
 
 **If each client has a brand of their own** (Pro and Agency), you can already tick everything they have with **Select all**. A group called "All channels" adds nothing. What helps is groups for *part* of the list, like the three channels that take video.
 
 **If you're on Solo or Creator**, you have one brand, and your clients' channels all sit in the same list. Here, a full group for each client is the best tidy-up you can do. Pick the group first and you won't have to read through everyone's accounts each time. A group is a shortcut, though, and it doesn't stop anyone from ticking an extra channel, so have a glance at the preview before you schedule.
 
-## Five groups that earn their place
+## 5 Social Media Channel Group Examples
 
-Think about the kinds of posts you make for a client, then ask which channels can take each kind. These come up again and again:
+The most useful channel groups follow the kinds of posts you make for a client. Think about those kinds, then ask which channels can take each one. These five come up again and again:
 
 | Group | What goes in it | When you use it |
 |---|---|---|
@@ -48,13 +50,13 @@ Think about the kinds of posts you make for a client, then ask which channels ca
 | Pictures | Instagram, Facebook, Pinterest | Product photos and finished work |
 | Community | Discord, Telegram, Facebook | News for people who already know you |
 
-You won't need all five. For a restaurant, *Video* and *Pictures* might cover everything. A software company may live in *Business* and *Quick words*.
+You won't need all five. For a restaurant, *Video* and *Pictures* might cover everything, while a software company may only use *Business* and *Quick words*.
 
 Sorting by what a channel can accept has a nice side effect. The editor won't let you schedule until every network has what it needs, so a group with only text-friendly channels means you won't be asked for a photo you don't have.
 
-## Names you can read at a glance
+## How to Name Channel Groups
 
-A good name says whose group it is and what it's for, with the client first: *Juniper, video*. It helps to keep the client's name even when each client has their own brand. If you ever work with **All brands** selected, five groups that are all called "Video" would be a small puzzle.
+A good channel group name says whose group it is and what it's for, with the client first: *Juniper, video*. It helps to keep the client's name even when each client has their own brand. If you ever work with **All brands** selected, five groups that are all called "Video" would be a small puzzle.
 
 Here's how it could look for a freelancer with three clients:
 
@@ -68,31 +70,31 @@ Harbor Dental has two channels and one kind of post, so one group is plenty. Giv
 
 ::capy composer | Pick a client's channels in one click | Choose a saved group, write the post once and give any channel its own text before you schedule. | /social-media-scheduler | See the post editor
 
-## Keep groups up to date
+## How to Update or Delete a Channel Group
 
-Clients add accounts, close them and change their minds. Here's what happens to your groups when they do:
+To update a channel group, save a new one and delete the old one in **Manage groups**. Clients add accounts, close them and change their minds, and here's what happens to your groups when they do:
 
 - **They open a new account.** Connect it, then make the group again with the new channel ticked. Press **Manage groups** (the dots beside **Group**) and delete the old one, so nobody picks it by mistake.
 - **They close an account.** When you remove the channel from Capybaroar, it leaves every group it was in. There's nothing to clean up.
 - **They leave you.** Delete their groups in **Manage groups**. Deleting a group never disconnects a channel, so remember to remove their channels as well.
 - **A channel says Reconnect.** The group still works, but posts to that channel won't go out until someone signs in again.
 
-## Use groups when you ask AI to post
+## How to Use Channel Groups With AI
 
-Groups save typing in a chat, too. Capybaroar's agent knows them by name, and so do Claude and ChatGPT if you've [connected them](/mcp). You can ask for something like this without listing a single account:
+When you ask AI to write posts, you can name a channel group and skip listing every account. Capybaroar's agent knows your groups by name, and so do Claude and ChatGPT if you've [connected them](/mcp). Here's a request you could use:
 
-::prompt Fill a week for one group
+::prompt Write a week of posts for one channel group
 Write 4 posts for the group "[group name]" about [topic].
 Each post should suit every channel in the group. If a network has a shorter limit, give that channel its own text.
 Use only these facts: [facts].
 Save them as drafts, one a day from [day], at [time].
 ::end
 
-Groups themselves can only be made in the post editor, so the AI can use yours but can't create one.
+Channel groups can only be made in the post editor, so the AI can use yours but can't create one.
 
-## When a group isn't the right tool
+## Channel Groups vs Campaigns vs Brands
 
-A group only decides which channels a post goes to. For other jobs, something else will fit better:
+A channel group only decides which channels a post goes to, while a campaign follows a launch and a brand keeps clients apart. Here's when something else fits better:
 
 - To follow a launch or a sale across posts, put them in a **campaign**.
 - To keep clients from seeing each other, or to limit what an editor can open, you need [separate brands](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).
@@ -100,20 +102,20 @@ A group only decides which channels a post goes to. For other jobs, something el
 
 ::product libertino | A group keeps a client's accounts together, and the files, tasks and questions around those accounts deserve a tidy place as well.
 
-## Make two groups before your next post
+## Conclusion
 
-Open your busiest client, think back to their last five posts, and notice which channels kept showing up together. Save that set, then save one more. You'll have the minute back by the end of the week, and it's a small pleasure every time the boxes tick themselves.
+Channel groups let you pick a client's channels in one click, and one or two groups for each client are often enough. To make your first ones, open your busiest client, think back to their last five posts, and notice which channels kept showing up together. Save that set, then save one more. You'll have the minute back by the end of the week, and it's a small pleasure every time the boxes tick themselves.
 
 ## FAQ
 
-### How many channels can a group have?
+### How many channels can a channel group have?
 A group needs at least two channels, and they all have to be from one brand. Most of the useful ones have two to four.
 
-### Can my teammates use the groups I make?
+### Can my teammates use the channel groups I make?
 Yes, groups are shared. Owners, admins and editors can make, use and delete them, and an editor sees only the groups for brands they work on.
 
-### Do posts I've already scheduled change if I delete a group?
+### Do scheduled posts change if I delete a channel group?
 No. The group only ticks the boxes at the start. Once a post is saved, it has its own list of channels.
 
-### Can one group include two clients?
+### Can one channel group include two clients?
 No, because a post belongs to one brand. If two companies share an owner and often post the same news, make the post for one and then again for the other.

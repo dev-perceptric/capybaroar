@@ -1,6 +1,6 @@
 ---
-title: Mixpost Review (2027): Is It a Good Option for You?
-desc: Mixpost comes as a hosted service or as software you run yourself. See what's free, what each plan costs, what's missing from Lite, and who it suits.
+title: Mixpost Review (2027): Features, Pricing, Pros and Cons
+desc: Mixpost review for 2027: what the free Lite version includes, what Mixpost Cloud and the $299 Pro license cost, what's missing, and who each one suits.
 keyword: mixpost review
 tags: mixpost, review, open source, scheduling tools
 kind: review
@@ -9,7 +9,7 @@ product: libertino
 cover: {"type": "review", "tool": "mixpost.app"}
 publish: 2027-02-27T16:11:00Z
 ---
-Mixpost lets you own your social media scheduler the way you'd own a coffee machine. You can also rent it by the month and leave the upkeep to them, and this review will help you pick the version that fits you, or tell you if neither does.
+Mixpost lets you run a social media scheduler on your own server, or rent it by the month and leave the upkeep to them. This Mixpost review will help you pick the version that fits you, or tell you if neither does.
 
 A small note about us first. We make Capybaroar, a hosted scheduler, so we're a competitor of the version you rent. We don't offer anything you can install yourself, so on that side Mixpost is ahead of us from the start. The facts here come from [its pricing page](https://mixpost.app/pricing) and [its code page on GitHub](https://github.com/inovector/mixpost), read in December 2026.
 
@@ -20,9 +20,9 @@ Mixpost is a good option if you're comfortable running software on your own serv
 - Cloud has a 7-day trial that asks for a card, and no free plan.
 ::end
 
-## Two ways to use Mixpost
+## What Is Mixpost? Self-Hosted vs Cloud
 
-The word "Mixpost" covers two quite different purchases, so it's easy to read a price for one and features for the other. Here they are side by side.
+Mixpost is a social media scheduler that comes in two forms: software you run on your own server, and a hosted service called Mixpost Cloud. It's easy to read a price for one and features for the other, so here they are side by side.
 
 | | Run it yourself | Mixpost Cloud |
 |---|---|---|
@@ -33,11 +33,11 @@ The word "Mixpost" covers two quite different purchases, so it's easy to read a 
 
 *Self-hosted* is the usual word for the first column. It means you rent a small server from a hosting company, install Mixpost there, and look after it like a website. There's also an Enterprise version, with no public price.
 
-## What the free Lite version can do
+## What Does Mixpost Lite Include for Free?
 
-Lite is generous for what it covers. You can post to Facebook Pages, X, Mastodon, Bluesky and Pixelfed, plan on a calendar, keep your pictures in a media library, add tags and see basic analytics. Two-factor login is included, which matters when a tool holds the keys to your accounts.
+Mixpost Lite is free and lets you post to Facebook Pages, X, Mastodon, Bluesky and Pixelfed, plan on a calendar, keep your pictures in a media library, add tags and see basic analytics (numbers on how your posts did). Two-factor login is included, which matters when a tool holds the keys to your accounts.
 
-Then come the gaps, and it's kinder to know them now than after an afternoon of setup. Lite doesn't include:
+There are some big gaps too, and it helps to know them before you spend an afternoon on setup. Lite doesn't include:
 
 - Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads or Google Business
 - A posting queue, first comments, Reels or Stories
@@ -46,9 +46,11 @@ Then come the gaps, and it's kinder to know them now than after an afternoon of 
 
 So Lite works nicely for a project that lives on Mastodon, Bluesky and X. A shop that depends on Instagram will need Pro or Cloud.
 
-One more line for the technically curious: newer versions of Lite use the AGPL license (version 3 or later), and versions 2 and older used MIT. If you plan to build a product on top of it, read that license before you begin, because AGPL asks you to share your changes in more situations than MIT does.
+There's also the license, which matters if you're a developer. Newer versions of Lite use the AGPL license (version 3 or later), and versions 2 and older used MIT. If you plan to build a product on top of it, read that license before you begin, because AGPL asks you to share your changes in more situations than MIT does.
 
-## What Mixpost Cloud costs
+## How Much Does Mixpost Cloud Cost?
+
+Mixpost Cloud costs $29 to $149 a month, or $249 to $1,299 a year, depending on how many people and channels you need.
 
 | Plan | Monthly | Yearly | People | Channels | Posts in the queue | AI credits a month |
 |---|---|---|---|---|---|---|
@@ -59,15 +61,15 @@ One more line for the technically curious: newer versions of Lite use the AGPL l
 
 Prices leave out VAT, a sales tax you may owe depending on your country. Paying for a year saves you a bit more than a quarter.
 
-Two things stand out in that table. The first is the queue. Spark allows 100 waiting posts for 11 channels, which is about nine for each if you use them all. That's fine if you plan a week at a time, and tight if you like to load a whole month.
+Two limits in that table are easy to miss. The first is the queue, which holds the posts waiting to go out. Spark allows 100 waiting posts for 11 channels, which is about nine for each if you use them all. That's fine if you plan a week at a time, and tight if you like to load a whole month.
 
 The second is people. Spark and Momentum are both for one person, so even two of you will need Business at $79. If you work with a partner or an assistant, that's the real starting price to compare.
 
-## Is the $299 license worth it?
+## Is the $299 Mixpost Pro License Worth It?
 
-It can be a bargain. Spark costs $249 for a year, so the license costs about as much as 14 months of the smallest Cloud plan, and then you keep it. What the number leaves out is your time, plus the server you'll pay for each month.
+The Mixpost Pro license can be a bargain if you can look after a server. Spark costs $249 for a year, so at that rate the license costs about as much as 14 months of the smallest Cloud plan, and then you keep it. What the number leaves out is your time, plus the server you'll pay for each month.
 
-::checklist Could you run it yourself?
+::checklist Are you ready to host Mixpost yourself?
 - You, or someone you trust, has set up a server before
 - Someone will install updates every month, even in busy ones
 - You have a plan for backups, and you've tried restoring one
@@ -75,17 +77,17 @@ It can be a bargain. Spark costs $249 for a year, so the license costs about as 
 - You're ready to register your own developer apps, since networks usually ask for that when you host a tool yourself
 ::end
 
-If you ticked most of those, Mixpost is one of the more attractive ways to own your scheduler. If the list made your shoulders tense, renting is a perfectly good choice.
+If you ticked most of those, Mixpost is one of the more attractive ways to own your scheduler. If the list sounds like more work than you'd like, renting is a perfectly good choice.
 
-## What we like, and what to think over
+## Mixpost Pros and Cons
 
-The best thing about Mixpost is that you get to choose. You can start with Lite, look at the code, and move up only if you need to. It also reaches a few places that many schedulers skip, such as Pixelfed, and Cloud gives you 11 channels at the entry price.
+The best thing about Mixpost is that you can choose between hosting it and renting it. You can start with Lite, look at the code, and move up only if you need to. It also reaches a few places that many schedulers skip, such as Pixelfed, and Cloud gives you 11 channels at the entry price.
 
-On the other side, the trial is short and needs a card, so set a reminder for day six. The AI credits don't carry over to the next month. And the free version covers a smaller set of networks than you may expect from the list on the pricing page.
+On the other side, the Cloud trial is short and needs a card, so set a reminder for day six. The AI credits don't carry over to the next month. And the free version covers a smaller set of networks than you may expect from the list on the pricing page.
 
-## Mixpost Cloud and Capybaroar
+## Mixpost Cloud vs Capybaroar
 
-If you've decided to rent, here's how the two compare at the same monthly price.
+At $29 a month, Mixpost Cloud gives you one more channel, and Capybaroar gives you more people and no limit on scheduled posts.
 
 | $29 a month | Mixpost Spark | Capybaroar Creator |
 |---|---|---|
@@ -104,9 +106,9 @@ Postiz is another scheduler with an open-source version, and our [Postiz review]
 
 ::product libertino | If you like open source for your scheduler, you may want the same for your projects, and this one gives agency clients a page where they can follow the work.
 
-## Try the free one on a quiet afternoon
+## How to Try Mixpost for Free
 
-If you're curious about hosting it yourself, install Lite first and connect one account you don't mind experimenting with. You'll learn more about whether you enjoy looking after a server in that afternoon than from any review, this one included. And if you find you'd rather spend the time on your posts, you'll have your answer without spending a cent on the license.
+The free way to try Mixpost is to install Lite on a server and connect one account you don't mind experimenting with. You'll learn more about whether you enjoy looking after a server in one afternoon than from any review, this one included. And if you find you'd rather spend the time on your posts, you'll have your answer without spending a cent on the license.
 
 ## FAQ
 

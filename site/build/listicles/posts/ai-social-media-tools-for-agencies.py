@@ -59,7 +59,7 @@ POST = {
                   '<a href="/mcp">MCP</a> for Claude and ChatGPT on every plan'],
          'cons': ['Newer than the big names, with fewer integrations so far']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'AI agents for recurring work',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Its Ask Vista AI agents run recurring social work, and Vista says that capacity lets a team take on more clients and bigger brands. AI training and knowledge help the AI learn your work, and Ask Vista works with MCP. Professional costs $80 a month for 15 social profiles and 2 users, with engagement tools and reports on every plan. Scale adds white label setup for agencies that want their own brand on the tool.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Its Ask Vista AI agents run recurring social work, and Vista says that capacity lets a team take on more clients and bigger brands. AI training and knowledge help the AI learn your work, and Ask Vista works with MCP. Professional costs $80 a month billed yearly for 15 social profiles and 2 users, with engagement tools and reports on every plan. Scale adds white label setup for agencies that want their own brand on the tool.</p>',
          'pros': ['Ask Vista AI agents', 'AI training and knowledge', 'MCP with Ask Vista', '15 profiles on Professional', 'White label on Scale'],
          'cons': ['X can cost $29 a month extra', 'Seat limits can push agencies to pricier plans', 'Professional includes only 2 users']},
         {'id': 'sendible', 'shot': 'home', 'best': 'Unlimited users and AI credits',

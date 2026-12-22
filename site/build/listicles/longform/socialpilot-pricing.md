@@ -1,6 +1,6 @@
 ---
 title: What Is SocialPilot Pricing in 2027?
-desc: SocialPilot costs $25.50 to $170 a month billed yearly. See the monthly prices, when adding accounts beats moving up a plan, and what each plan leaves out.
+desc: SocialPilot pricing runs from $25.50 to $170 a month billed yearly. See the monthly prices, what extra accounts cost, and what each plan leaves out.
 keyword: socialpilot pricing
 tags: socialpilot, pricing, agencies
 kind: pricing
@@ -9,19 +9,21 @@ product: arrowsterr
 cover: {"type": "price", "tool": "socialpilot.co"}
 publish: 2027-01-01T10:14:00Z
 ---
-With SocialPilot, adding a few accounts to a small plan can cost less than moving up to the next one, but only up to a point. This page gives you all the prices and shows you exactly where that point is.
+SocialPilot pricing depends mostly on how many social accounts you connect. Adding a few to a small plan can cost less than moving up, but only up to a point. Here you'll find all the prices, and where that point is.
 
-They're from [SocialPilot's plans page](https://www.socialpilot.co/plans), which we read in November and December 2026. Older articles quote other prices and plan names, so go by the page itself if you see a mismatch. We make Capybaroar, another scheduler, and you'll find it compared near the end.
+The prices are from [SocialPilot's plans page](https://www.socialpilot.co/plans), which we read in November and December 2026. Older articles quote other prices and plan names, so go by the page itself if you see a mismatch. We make Capybaroar, another scheduler, and you'll find it compared near the end.
 
 ::answer
 SocialPilot has four plans you can buy online. Billed yearly, they cost $25.50, $42.50, $85 and $170 a month. Month to month, they're $30, $50, $100 and $200. There's no free plan, but the 14-day trial doesn't need a card.
 
 - Extra accounts are $4 a month each on every plan.
 - Extra people are $5 a month each, on Standard and Premium.
-- Results and an inbox start on Standard. Bulk scheduling and client approvals start on Premium.
+- Analytics and an inbox start on Standard. Bulk scheduling and client approvals start on Premium.
 ::end
 
-## SocialPilot's plans
+## SocialPilot Pricing Plans
+
+SocialPilot has four plans with public prices: Essentials, Standard, Premium and Ultimate.
 
 ::pricing socialpilot
 
@@ -37,9 +39,9 @@ An account is one profile you connect, so a client with Instagram, Facebook and 
 
 ::shot socialpilot | pricing
 
-## Add accounts, or move up?
+## How Much Do Extra SocialPilot Accounts Cost?
 
-This is where you can save some money. Here's what each month costs on yearly billing as you add accounts to Essentials at $4 each. All the figures are in US dollars:
+Each extra SocialPilot account costs $4 a month, so adding a few to a small plan is sometimes cheaper than moving up. Here's what you'd pay a month, on yearly billing, as you add accounts to Essentials. All the figures are in US dollars:
 
 | Accounts you need | Essentials with extras | Standard |
 |---|---|---|
@@ -48,56 +50,58 @@ This is where you can save some money. Here's what each month costs on yearly bi
 | 11 | 41.50 | 42.50 |
 | 12 | 45.50 | 42.50 |
 
-So Essentials is the cheaper way to go up to 11 accounts, provided you work alone and don't need results or an inbox. From 12 accounts, Standard costs less and gives you much more.
+So Essentials is the cheaper way to go up to 11 accounts, provided you work alone and don't need analytics or an inbox. From 12 accounts, Standard costs less and gives you much more.
 
-The step from Standard to Premium works the same way. Ten extra accounts on Standard bring you to about the same price as Premium, so accounts alone aren't a strong reason to move. If you also need three more people, Premium is already cheaper. The better reasons to go up are the features in the next section.
+The step from Standard to Premium works the same way. Ten extra accounts bring Standard to $82.50 a month, close to Premium's $85, so accounts alone aren't a strong reason to move. If you need three more people as well, at $5 each, Premium is already cheaper. The better reasons to go up are the features in the next section.
 
-## What each plan leaves out
+## What's Missing From Each SocialPilot Plan?
 
-It's easy to compare plans by their account numbers and find out later that something you rely on is missing. These four are worth checking first:
+The smaller SocialPilot plans leave out analytics, bulk scheduling or client approvals. That's easy to miss when you compare account numbers, so check these four gaps first:
 
-- **Essentials has no results and no inbox.** You can post, but you'd check how it went in each network's own app. It does include the content library, repeat posts and first comments.
+- **Essentials has no analytics and no inbox.** You can post, but you'd check how it went in each network's own app. It does include the content library, repeat posts and first comments.
 - **Standard has no bulk scheduling.** If you plan your month in a spreadsheet, you'll need Premium to upload it.
 - **Standard has manager approval only.** Your own team lead can sign off a post. Letting a client do it takes Premium.
-- **Premium has white label reports, and Ultimate has the full white label.** Reports with your logo come first. Putting the whole platform under your name comes with Ultimate.
+- **Premium has white label reports, and Ultimate has the full white label.** On Premium, the reports you send carry your logo. Putting the whole platform under your name takes Ultimate.
 
-On the brighter side, the connection to Claude and other AI assistants is on all four plans. We explain how that works in our post about the [SocialPilot MCP](/blog/socialpilot-mcp).
+On the brighter side, the connection to Claude and other AI assistants is on all four plans. Our post about the [SocialPilot MCP server](/blog/socialpilot-mcp) explains how it works.
 
-## Yearly or monthly billing
+## SocialPilot Monthly vs Yearly Pricing
 
-Yearly takes 15% off, which is $90 saved on Standard and $180 on Premium. SocialPilot has no contracts and says you can cancel, pause or change your plan at any time.
+Paying yearly for SocialPilot takes 15% off, which saves $90 a year on Standard and $180 on Premium. SocialPilot has no contracts and says you can cancel, pause or change your plan at any time.
 
-If you're an agency that's still finding its feet, monthly gives you room to drop accounts when a client leaves. Once your client list has been steady for a few months, the yearly price is an easy saving.
+If your agency is still new, monthly gives you room to drop accounts when a client leaves. Once your client list has been steady for a few months, yearly is an easy saving.
 
-::note Before you pay for a year
-Ask support what happens to a yearly plan if you move down or cancel partway. The plans page doesn't spell it out, and it's a much nicer conversation to have before the payment than after.
+::note Canceling a yearly SocialPilot plan
+Ask support what happens to a yearly plan if you move down or cancel partway. The plans page doesn't spell it out, and it's easier to ask before you've paid.
 ::end
 
-## How it compares with Capybaroar
+## SocialPilot vs Capybaroar Pricing
 
-These are the month-to-month prices for both:
+Capybaroar costs less than SocialPilot in the four setups below, though SocialPilot includes a few things we don't have. These are the month-to-month prices for both:
 
 | What you need | SocialPilot | Capybaroar |
 |---|---|---|
-| 7 accounts, with results | Standard, $50 | Creator, $29 |
+| 7 accounts, with analytics | Standard, $50 | Creator, $29 |
 | 15 accounts, 3 people | Standard, $50 | Pro, $49 |
 | 25 accounts, clients approve | Premium, $100 | Pro, $49 |
 | 50 accounts, big team | Ultimate, $200 | Agency, $99 |
 
-At 15 accounts the two cost nearly the same, and the difference is what's included. Ours has [client approvals](/post-approval), [bulk uploads](/bulk-scheduling) and unlimited people at that price. SocialPilot answers direct messages, posts to Google Business Profile, compares you with competitors and has phone apps, none of which Capybaroar does fully today. Our inbox only handles direct messages on Mastodon.
+At 15 accounts the two are a dollar apart, so the choice comes down to what's included. Ours has [client approvals](/post-approval), [bulk uploads](/bulk-scheduling) and unlimited people at that price. SocialPilot answers direct messages, posts to Google Business Profile, compares you with competitors and has phone apps, none of which Capybaroar does fully today. Our inbox only handles direct messages on Mastodon.
 
-::capy analytics | Results on the smallest plan | See reach, engagement and your best posting times from Solo upward, so you don't have to change plans to learn what works. | /social-media-analytics | See the analytics
+::capy analytics | Analytics on every Capybaroar plan | See reach, engagement and your best posting times from Solo upward, so you don't have to change plans to learn what works. | /social-media-analytics | See the analytics
 
 ::product arrowsterr | Agencies often get asked about Google and ChatGPT in the same meeting as social, and this gives you something to show for both.
 
-## Settle it in five minutes
+## How to Choose a SocialPilot Plan
+
+The right SocialPilot plan is the smallest one that fits your accounts and people without leaving out a feature you need. These steps take about five minutes:
 
 1. Count your accounts, including the client you expect to sign next.
 2. Count the people who need their own login.
 3. Look at the four gaps above, and mark any that would stop you working.
-4. Choose the smallest plan that survives all three, then compare it with the plan below plus a few extra accounts.
+4. Choose the smallest plan that passes all three checks, then compare its price with the plan below it plus a few extra accounts.
 
-Start the trial on that plan, so you're testing what you'd really pay for. Our [SocialPilot review](/blog/socialpilot-review) covers how the tool holds up beyond the price, and if you're moving clients over, there's a [migration guide](/blog/socialpilot-migration-guide) as well. A few quiet minutes with a list can save you a couple of hundred dollars this year.
+Start the trial on that plan, so you're testing what you'd really pay for. Our [SocialPilot review](/blog/socialpilot-review) covers how the tool holds up beyond the price, and if you're moving clients over, there's a [SocialPilot migration guide](/blog/socialpilot-migration-guide) as well. A few minutes with that list can keep you from paying for more than you need.
 
 ## FAQ
 
@@ -106,6 +110,9 @@ Only during the 14-day trial, which doesn't ask for a card. After that you'd nee
 
 ### Do clients count as users in SocialPilot?
 No, clients have their own seats. Premium and Ultimate include unlimited client seats, while Essentials and Standard don't have any.
+
+### How much does SocialPilot white label cost?
+White label reports come with Premium, at $85 a month billed yearly. To put the whole platform under your own name, you'd need Ultimate at $170 a month.
 
 ### What are SocialPilot's AI credits for?
 They're used by AI Pilot, its writing helper, for things like captions and hashtags. You get 500 on Essentials, and Ultimate has no limit.

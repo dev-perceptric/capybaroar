@@ -8,7 +8,7 @@ product: libertino
 cover: {"type": "template", "bg": "yolk", "network": "linkedin"}
 publish: 2027-01-27T14:20:00Z
 ---
-The right questions on a first call help you set a fair price, and they can save you from rewriting the whole first month of posts. Here are 35 to choose from, each with a note on what the answer is good for, so you can follow up instead of reading from a list.
+The right client discovery questions help you set a fair price, and they can save you from rewriting the whole first month of posts. Here are 35 to ask on a first call, each with a note on what the answer is good for, so you'll know how to follow up.
 
 Please don't ask all 35 in one go. A friendly 45-minute call has room for about 12, and the rest can go in a short form or wait until the client has signed.
 
@@ -18,11 +18,11 @@ A discovery call should tell you five things: why the client wants social media 
 If you only have time for five questions, ask numbers **1, 7, 18, 27 and 32**. Those cover all five.
 ::end
 
-## Before the call: a short email
+## What to Send a Client Before a Discovery Call
 
-Sending two or three questions ahead gives people time to look things up, and it stops the call from turning into a memory test.
+Send the client two or three questions the day before the call, so they have time to look things up and don't have to answer from memory.
 
-::copy Email to send the day before
+::copy Email to send before a discovery call
 Hi [name], looking forward to talking on [day] at [time].
 
 So we can use the time well, would you have a quick look at these?
@@ -34,7 +34,9 @@ No need to prepare anything else. I'll bring the questions.
 [Your name]
 ::end
 
-## Questions about the business
+## Discovery Questions About the Client's Business
+
+Questions about the business tell you why the client wants help now and how they find customers today.
 
 **1. What made you look for help now?** Something happened: a slow season, a competitor, a person who left. The reason tells you what they're really buying.
 
@@ -48,7 +50,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **6. Which competitor's account do you secretly like?** People find it hard to describe taste, and easy to point at it.
 
-## Questions about the people they want to reach
+## Discovery Questions About the Target Audience
+
+Audience questions tell you who the posts are for and what those people worry about before they buy.
 
 **7. Who's your favorite kind of customer?** "Everyone" is a common first answer, so follow it with "who would you like ten more of?"
 
@@ -60,7 +64,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **11. Which questions does your team answer every single day?** The receptionist or the shop floor will know. Ask if you can talk to them for ten minutes.
 
-## Questions about their social media so far
+## Questions About the Client's Social Media History
+
+Before you suggest anything new, find out what's been tried, who has the logins and which topics are sensitive.
 
 **12. Who's been posting until now, and how did they feel about it?** If the owner's nephew ran the account for four years, you'd like to know before you criticize it.
 
@@ -74,7 +80,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **17. Do you have photos and videos we can use, and are the people in them happy to be shown?** The second half matters as much as the first.
 
-## Questions about goals and numbers
+## Questions About Social Media Goals and KPIs
+
+Goal questions help you agree on what success looks like and which numbers you'll both watch. Those numbers are often called KPIs, short for key performance indicators.
 
 **18. If this goes well, what's different in six months?** Keep asking "and what would that give you?" until you reach something they can see, such as bookings or job applicants.
 
@@ -86,7 +94,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **22. Do you track where leads come from?** If the answer is no, offer to set up [trackable links](/tools/utm-builder) first, or you'll be guessing about results together.
 
-## Questions about voice and content
+## Brand Voice and Content Questions for Clients
+
+Brand voice questions tell you how the posts should sound and what they can't say.
 
 **23. If your business were a person at a party, how would they talk?** It gets a laugh, and then it gets you a tone of voice.
 
@@ -96,7 +106,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **26. Is anyone at your company happy to be on camera?** One willing person changes what you can offer, and a "please, not me" is just as good to know.
 
-## Questions about working together
+## Client Questions About Approvals and Communication
+
+It helps to agree early on who approves a post, how long that takes and where the two of you will talk.
 
 **27. Who has the final yes on a post?** Hope for one name. If you hear three, talk about how they'll agree with each other before a post reaches you.
 
@@ -108,7 +120,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **31. Who answers comments that need inside knowledge?** You can thank people for a kind word, but only the client knows whether an order has shipped.
 
-## Questions about budget and next steps
+## Budget and Timeline Questions for New Clients
+
+Budget questions tell you what the client can spend, what the money has to cover and when they'd like to start.
 
 **32. What have you set aside for this each month?** If they'd prefer not to say, offer two ranges and ask which feels closer.
 
@@ -118,7 +132,9 @@ No need to prepare anything else. I'll bring the questions.
 
 **35. What would make you say no to us?** It takes a bit of courage to ask. People usually answer honestly, and you'll know what to put on page one of the proposal.
 
-## A plan for a 45-minute call
+## Discovery Call Agenda for 45 Minutes
+
+A 45-minute discovery call has room for about 12 questions, with a few minutes at the end to agree on what happens next.
 
 | Minutes | What to do | Questions that fit |
 |---|---|---|
@@ -129,13 +145,13 @@ No need to prepare anything else. I'll bring the questions.
 | 35 to 42 | Money and dates | 32, 33, 34 |
 | 42 to 45 | Say what happens next, and by which day | |
 
-It's easy to fill the silence after a question, especially when you're nervous. Try counting to four in your head first. The second half of an answer is often where the useful part is.
+It's easy to fill the silence after a question, especially when you're nervous. Try counting to four in your head first, because the second half of an answer is often where the useful part is.
 
-## After the call: turn your notes into a brief
+## How to Follow Up After a Discovery Call
 
-Write the follow-up while you still remember the exact words. It shows you listened, and it gives the client a chance to correct you while that's still cheap.
+Follow up with a short email that repeats what you heard, and write it while you still remember the exact words. It shows you listened, and it gives the client a chance to correct you before any work is done.
 
-::copy Follow-up email with what you heard
+::copy Discovery call follow-up email
 Hi [name], thanks for your time today. Here's what I took from it, so please tell me if I got anything wrong.
 
 Why now: [their reason, in their words]
@@ -148,7 +164,7 @@ I'll send a proposal by [day]. Two things would help me before then: [item] and 
 [Your name]
 ::end
 
-If your notes are long and messy, an AI app can sort them for you. Take out private details before you paste, and read the result against your own memory.
+If your notes are long and messy, an AI app can sort them into a brief for you. Take out private details before you paste, and read the result against your own memory.
 
 ::prompt Sort discovery notes into a brief
 <notes>
@@ -163,30 +179,30 @@ Don't fill gaps with guesses. Write "not discussed" instead.
 
 ::product libertino | Once the client says yes, the answers need a home that the whole team can open, next to the tasks and dates that came out of the call.
 
-## Put the answers to work
+## How to Use the Client's Answers in Your Posts
 
-Good answers get lost in a notes app, so it helps to move them to where the posts are written. In Capybaroar, which is our own scheduler, each client gets a brand with a voice note, a list of words to avoid and hashtags to add. That takes care of questions 23 and 24, and the AI follows them too when it drafts.
+Move the client's answers to the place where you write their posts, because good answers get lost in a notes app. In Capybaroar, which is our own scheduler, each client gets a brand with a voice note, a list of words to avoid and hashtags to add. That takes care of questions 23 and 24, and the AI follows them too when it drafts.
 
-Question 27 has a place as well. On Capybaroar's Pro and Agency plans you can turn on approvals for that client and send the person with the final yes a review link.
+Question 27, about who has the final yes, has a place as well. On Capybaroar's Pro and Agency plans you can turn on approvals for that client and send the person with the final yes a review link.
 
-::capy approvals | One link for the person who decides | Your client opens it without a Capybaroar account, reads each post as it will look, and approves it or says what should change. | /post-approval | See client approvals
+::capy approvals | One review link for the client who approves posts | Your client opens it without a Capybaroar account, reads each post as it will look, and approves it or says what should change. | /post-approval | See client approvals
 
 When you're ready to write the offer, our guide to [writing a social media proposal](/blog/how-to-write-a-social-media-proposal-that-wins-clients) picks up from here, and [onboarding a client in 7 days](/blog/how-to-onboard-a-new-social-media-client-in-7-days) covers what comes after the signature.
 
-## Pick your twelve tonight
+## Conclusion
 
-Copy the questions you like into a note, starting with the five from the top of this page, and say them out loud once. Change any wording that doesn't sound like you. The best discovery calls feel like a good chat, and you'll have one much sooner if the questions are already in your own words.
+Good client discovery questions show you why the client wants help, what success looks like to them and who has the final say. Pick about twelve, starting with the five from the top of this page, then copy them into a note and say them out loud once. Change any wording that doesn't sound like you. The best discovery calls feel like a good chat, and you'll have one much sooner if the questions are already in your own words.
 
 ## FAQ
 
 ### How long should a discovery call be?
 Somewhere between 30 and 45 minutes works for most small clients. If you need longer, a second call with the person who approves posts is often more useful than one very long one.
 
-### Should I charge for discovery?
+### Should I charge for a discovery call?
 A first call to see if you fit is usually free. If a client wants an audit or a written plan before deciding, that's real work, and many agencies charge for it.
 
-### Can I send the questions as a form instead?
+### Can I send client discovery questions as a form?
 Yes, for facts such as links, dates and logins. Keep the "why" questions for the call, because people say more out loud than they type.
 
-### What if a client can't answer most of these?
+### What if a client can't answer most discovery questions?
 That's common with young businesses. Offer a small first project, such as one month on one network, and find the answers together.

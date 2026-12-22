@@ -20,13 +20,13 @@ B2B social media marketing means using social networks to earn the trust of peop
 - Add a second network only when the first one runs smoothly.
 ::end
 
-## Write down who you're trying to reach
+## How to Define Your B2B Social Media Audience
 
-Start with people. "Manufacturing companies" can't read a post, but a maintenance manager in a factory of 300 can, probably on her phone during a slow meeting.
+Your B2B social media audience is the people who touch the buying decision, so it helps to describe them by job title. "Manufacturing companies" can't read a post, but a maintenance manager in a factory of 300 can, probably on her phone during a slow meeting.
 
-Try to list everyone who touches the decision. Say you sell scheduling software to dental clinics. The front desk lives with the problem all day, the practice manager looks for a solution, and the owner pays. Each of them worries about something different, so each needs different posts.
+Try to list everyone involved. Say you sell scheduling software to dental clinics. The front desk lives with the problem all day, the practice manager looks for a solution, and the owner pays. Each of them worries about something different, so each needs different posts.
 
-| Person | What keeps them up at night | A post they'd stop for |
+| Person | What worries them | A post they'd stop for |
 |---|---|---|
 | Front desk | Angry phone calls at 8 a.m. | "The three calls we could remove from your Monday" |
 | Practice manager | Empty slots and staff who quit | "How to fill a slot that's canceled at noon" |
@@ -34,11 +34,11 @@ Try to list everyone who touches the decision. Say you sell scheduling software 
 
 If you're not sure what worries them, ask whoever answers your sales calls. They hear it every day, and they'll be pleased someone wants to know.
 
-## Choose your networks
+## Best Social Media Platforms for B2B Marketing
 
-It's tempting to be everywhere, and that's how good teams burn out by March. One network done well is a fair goal for your first three months.
+LinkedIn is the natural first choice for most B2B companies, and one network done well is a fair goal for your first three months. It's tempting to be everywhere at once, but that can wear out a small team quickly.
 
-**LinkedIn** is the natural first choice for most B2B companies. It has [more than 1.4 billion members](https://news.linkedin.com/about-us), though that counts everyone registered, including people who rarely visit. People are there with their job title on, so work topics feel normal.
+**LinkedIn** has [more than 1.4 billion members](https://news.linkedin.com/about-us), though that counts everyone registered, including people who rarely visit. People are there with their job title on, so work topics feel normal.
 
 **YouTube** suits anything that's easier to show than to describe, such as how a machine is set up. A helpful video can be found through search for a long time.
 
@@ -46,11 +46,11 @@ It's tempting to be everywhere, and that's how good teams burn out by March. One
 
 **Instagram and TikTok** fit companies with something to look at, and they can help with hiring. We look closer in [TikTok for B2B](/blog/tiktok-for-b2b-does-it-work).
 
-To choose your second one, ask five customers which app they opened this morning.
+To choose your second network, ask five customers which app they opened this morning, so you go where they already are.
 
-## Find topics your buyers care about
+## B2B Social Media Content Ideas and Examples
 
-The strongest B2B posts come from inside the company. You only have to collect them, and these are good places to look:
+The strongest B2B social media posts come from inside the company, starting with the questions buyers ask your sales team. These are good places to look:
 
 - **Questions from sales calls.** If three prospects asked it this month, others are wondering and haven't asked.
 - **Support tickets.** They show where people get stuck, in their own words.
@@ -60,7 +60,7 @@ The strongest B2B posts come from inside the company. You only have to collect t
 
 Leave the product news for about one post in five. Your followers will accept it more easily when the other four have helped them.
 
-::copy A post from a sales question | linkedin
+::copy B2B LinkedIn post template: answer a sales question | linkedin
 "[The question a prospect asked, word for word]"
 
 I was asked this [number] times last month, so here's the answer I give.
@@ -75,9 +75,9 @@ The mistake I see most is [common slip], usually because [an understandable reas
 What would you add?
 ::end
 
-## Let people speak as well as the Page
+## LinkedIn Company Page vs Personal Profiles for B2B
 
-A company Page is your official home. It's where people check that you're real, so keep it complete and current. LinkedIn says Pages with complete information [get 30% more weekly views](https://business.linkedin.com/advertise/linkedin-pages/best-practices), and filling yours in takes an afternoon.
+Most B2B companies do well to use both: a company Page as the official home, and one or two experts posting from their own profiles. The Page is where people check that you're real, so keep it complete and current. LinkedIn says Pages with complete information [get 30% more weekly views](https://business.linkedin.com/advertise/linkedin-pages/best-practices), and filling yours in takes an afternoon.
 
 People tend to connect with people, though. A technician explaining why a pump fails can start a conversation that a logo can't. Pick one or two colleagues who know their subject and don't mind being visible, then make it easy for them:
 
@@ -86,11 +86,11 @@ People tend to connect with people, though. A technician explaining why a pump f
 3. Let them change anything, and give them the final say. It's their name on it.
 4. Ask them to answer the comments themselves, since that's where the trust gets built.
 
-Nobody should have to do this against their will. A reluctant post reads like one. When you're ready to invite more colleagues, our guide to [employee advocacy](/blog/employee-advocacy-how-to-get-your-team-posting) shows how to do it kindly.
+Keep it voluntary, because people can usually tell when a post was written reluctantly. When you're ready to invite more colleagues, our guide to [employee advocacy](/blog/employee-advocacy-how-to-get-your-team-posting) shows how to do it kindly.
 
-## Pick formats that suit the message
+## Best LinkedIn Post Formats for B2B Companies
 
-Some formats do better than others on LinkedIn company Pages. These are average engagement rates by impressions, which compare how many people interacted with how many times the post was shown.
+Document posts (PDFs people swipe through) had the highest average engagement rate on LinkedIn company Pages in 2025, at 7.00%, and link posts had the lowest, at 3.25%. These rates are measured by impressions, so they compare how many people interacted with how many times the post was shown.
 
 ::bars Engagement rate by format on LinkedIn company Pages, 2025 | % | Socialinsider LinkedIn benchmarks, 2026 | https://www.socialinsider.io/social-media-benchmarks/linkedin
 Document (PDF) | 7.00
@@ -102,15 +102,15 @@ Poll | 4.20
 Link | 3.25
 ::end
 
-Documents lead, perhaps because people swipe through them. They suit checklists, short how-tos and before-and-after examples. Links come last, so it often pays to put the useful part in the post itself and offer the link for people who want more.
+Documents suit checklists, short how-tos and before-and-after examples. With links, it often pays to put the useful part in the post itself and offer the link for people who want more.
 
 Treat the chart as a hint. A clear text post beats a dull PDF, and these figures come from company Pages, so they may not hold for personal profiles.
 
-## Plan a week two people can keep up
+## Weekly B2B Social Media Marketing Plan (Example)
 
-[Buffer compared accounts' busy and quiet weeks](https://buffer.com/resources/how-often-to-post-on-linkedin/) across more than 2 million LinkedIn posts. Going from one post a week to between two and five came with more impressions per post. It's a pattern in their data and can't promise the same for you, but two or three posts a week is a sensible place to begin.
+Two or three posts a week is a sensible place to begin for a B2B company on LinkedIn. [Buffer compared accounts' busy and quiet weeks](https://buffer.com/resources/how-often-to-post-on-linkedin/) across more than 2 million LinkedIn posts, and going from one post a week to between two and five came with more impressions per post. It's a pattern in their data and can't promise the same for you.
 
-Here's how that can look for our dental software company:
+Here's how a week can look for two people at our dental software company:
 
 | Day | Where | Post |
 |---|---|---|
@@ -121,13 +121,13 @@ Here's how that can look for our dental software company:
 
 Midweek afternoons are a fair first guess for timing, and [our LinkedIn timing guide](/blog/time-to-post-on-linkedin) goes through the studies.
 
-Block two hours every other week to write it all in one go. If you use Capybaroar, you can connect the Page and your colleagues' profiles as separate channels, write a version for each, and see two full weeks on one calendar. On the Pro plan, posts by editors can wait until someone [approves them](/post-approval), which helps when legal or a manager wants a look.
+Try to block two hours every other week to write it all in one go, so the plan survives a busy week. If you use Capybaroar, you can connect the Page and your colleagues' profiles as separate channels, write a version for each, and see two full weeks on one calendar. On the Pro plan, posts by editors can wait until someone [approves them](/post-approval), which helps when legal or a manager wants a look.
 
-::capy week | Your Page and your experts on one calendar | Plan company posts beside your colleagues' posts in Capybaroar, see where the gaps are, and spend the rest of the week answering people. | /linkedin-post-scheduler | See LinkedIn scheduling
+::capy week | LinkedIn Page and expert posts on one calendar | Plan company posts beside your colleagues' posts in Capybaroar, see where the gaps are, and spend the rest of the week answering people. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-## Turn attention into conversations
+## How to Get Leads From B2B Social Media
 
-A like from the right person is a small door. You can open it politely without turning into a pushy salesperson.
+Leads from B2B social media usually begin as conversations, so the first job is to answer the people who react to your posts. You can do that politely, without turning into a pushy salesperson.
 
 - **Answer every real comment,** ideally the same day. Buffer found that LinkedIn posts where the account replied had [about 30% more engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/). That's a pattern and doesn't prove the replies caused it, but answering people is good manners anyway.
 - **Comment on their posts, too.** A thoughtful sentence under a customer's update does more than another post of your own.
@@ -136,9 +136,9 @@ A like from the right person is a small door. You can open it politely without t
 
 There are more ideas in our guide to [LinkedIn lead generation for B2B](/blog/linkedin-b2b-lead-generation).
 
-## Measure what your boss will ask about
+## How to Measure B2B Social Media Marketing Results
 
-Reach and likes tell you whether people see and enjoy your posts. They won't settle a budget meeting. So track a few things from each stage, once a month:
+To measure B2B social media marketing, check once a month who sees your posts, who responds, who visits your site and how many new contacts mention you. Reach and likes only cover the first part, and your boss will probably ask about the rest. Here's what to look at for each stage:
 
 | Question | What to look at |
 |---|---|
@@ -151,24 +151,26 @@ For the last one, add a question to your contact form: "How did you hear about u
 
 If you use Capybaroar, its analytics show reach, clicks and top posts for your Page. For personal profiles it only gets likes and comments, so ask your experts to send you a screenshot of their LinkedIn stats once a month.
 
-Give it at least three months before you judge, and closer to six if your sales usually take that long.
+Give it at least three months before you judge, and closer to six if your sales usually take that long, because the results arrive at the speed your customers buy.
 
 ::product perceptric | B2B trust is built over months, so some companies keep the expert interviews in-house and let an agency write and run the LinkedIn and X posts that come out of them.
 
-## Ask sales for ten questions this week
+## How to Start B2B Social Media Marketing
+
+To start B2B social media marketing, spend one week collecting real questions and the next one writing your first four posts.
 
 In week one, ask sales and support for the ten questions they hear most, and tidy up your company Page. In week two, write four posts from the best four questions, two for the Page and two for a colleague, and book them for the two weeks after that. Then answer everyone who writes back. That's a whole B2B social program in its smallest form, and you can grow it one good question at a time.
 
 ## FAQ
 
-### Does social media work for B2B companies in dull industries?
+### Does social media marketing work for B2B companies in dull industries?
 Often very well, because fewer competitors bother. The people who buy industrial valves spend all day thinking about valves, and they rarely find anything useful about them online.
 
-### How much time does B2B social media take?
+### How much time does B2B social media marketing take?
 Plan for around three to five hours a week for one network, including replies. Writing in batches and reusing one idea in several formats keeps it closer to three.
 
 ### Should a B2B company pay for LinkedIn ads?
 You can wait. Learn first which posts people respond to without a budget, then put money behind those topics if you need to reach more people.
 
-### Is it okay to use AI for B2B posts?
+### Is it okay to use AI for B2B social media posts?
 Yes, for sorting notes, shortening and first drafts. Feed it real calls and questions, and have an expert check every claim, because your readers know the subject well enough to spot a mistake.

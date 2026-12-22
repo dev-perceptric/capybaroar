@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
 publish: 2027-03-26T19:30:00Z
 ---
-Give Claude a direct line to your social media numbers and it can tell you, in plain language, what changed last month and what it would try next. You won't have to export a file or copy figures into a chat, and you can ask follow-up questions for as long as you like.
+Claude can help with your social media analytics once it has a direct line to your numbers. It'll tell you, in plain language, what changed last month and what it would try next. You won't have to export a file or copy figures into a chat, and you can ask follow-up questions for as long as you like.
 
 The connection is the easy part. Getting answers you can trust takes a slightly different way of asking, so we'll spend most of our time there.
 
@@ -20,9 +20,9 @@ To use Claude for social media analytics, connect it to a tool that already coll
 - Ask for the figures first and the explanation second, so you can check one against the other.
 ::end
 
-## Which tools can share numbers with Claude
+## Tools That Connect Claude to Social Media Analytics
 
-Your Instagram or LinkedIn results usually reach Claude through a tool you've already linked those accounts to, such as a scheduler. Each tool shares something a little different, so it's good to know what you'll get.
+Capybaroar, Metricool, Buffer, Hootsuite, Agorapulse and Postiz can all share social media results with Claude. Your Instagram or LinkedIn results usually reach Claude through a tool you've already linked those accounts to, such as a scheduler. Each tool shares something a little different, so it's good to know what you'll get.
 
 | Tool | What Claude can read | Good to know |
 |---|---|---|
@@ -35,9 +35,9 @@ Your Instagram or LinkedIn results usually reach Claude through a tool you've al
 
 If you already pay for one of these, start with it, because your history is there. If you run ads on Facebook or Instagram, [Meta has an official server for ad accounts](https://developers.facebook.com/documentation/mcp) as well. It covers paid ads only, so your normal posts still need one of the tools above.
 
-## Connect Claude to your metrics
+## How to Connect Claude to Your Social Media Metrics
 
-Capybaroar is our own tool, so we'll use it as the example. For the others, look in Claude's directory first, or use the address from their help page.
+To connect Claude to your metrics, add the tool that collects them as a connector in Claude's settings, then sign in. Capybaroar is our own tool, so we'll use it as the example. For the others, look in Claude's directory first, or use the address from their help page.
 
 1. Open the connectors page in Claude's settings, click **Add**, then **Add custom connector**.
 2. Paste `https://app.capybaroar.com/api/mcp` and click **Continue**.
@@ -47,43 +47,45 @@ Capybaroar is our own tool, so we'll use it as the example. For the others, look
 
 [Claude's help page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) keeps these steps up to date, and our [Claude page](/claude) has the Capybaroar side. Custom connectors work on every Claude plan, and free users can add one.
 
-::capy analytics | The numbers behind Claude's answers | Capybaroar collects reach, engagement and top posts from ten kinds of channel, so you can check anything Claude tells you on one screen. | /social-media-analytics | See the analytics
+::capy analytics | Check Claude's answers against your analytics | Capybaroar collects reach, engagement and top posts from ten kinds of channel, so you can check anything Claude tells you on one screen. | /social-media-analytics | See the analytics
 
-## Ask for the figures before the story
+## How to Use Claude for Social Media Analysis
 
-Here's the habit that makes the biggest difference. If you open with "why did last month go badly?", Claude will look for reasons it went badly, even if it didn't. So split the work in two.
+Claude's analysis is easier to trust when you ask for the figures first and the explanation second. If you open with "why did last month go badly?", Claude may look for reasons it went badly, even if it didn't. So it helps to split the work in two.
 
 First, ask for the plain facts:
 
-::prompt Step 1: the figures
+::prompt Step 1: Claude prompt to get the figures
 Use Capybaroar. Show my results for the last 30 days next to the period before. Give me a table with posts, reach, engagements and engagement rate. Add a second table with my top five posts, their channel, date and engagements. No comments or advice yet.
 ::end
 
 Compare two or three of those figures with your analytics screen. When they match, ask for the meaning:
 
-::prompt Step 2: the meaning
+::prompt Step 2: Claude prompt to explain the figures
 Based only on those tables, what are the two most useful things I should know? For each one, say how many posts it rests on and what else could explain it. Then suggest one small test for next month.
 ::end
 
 The part about "what else could explain it" is there for a reason. Reach can drop because you posted less, because it was a holiday week, or because one lucky post made the month before look unusually good.
 
-## More questions to try
+## Claude Prompts for Social Media Analytics
 
-::prompt Best format, fairly judged
+These three prompts help you compare post formats, carry a good topic to another channel and write a summary for your manager.
+
+::prompt Claude prompt to compare post formats
 Use Capybaroar. For the last 90 days, compare my video, picture and text posts by average engagements, and show how many posts are in each group. If a group has fewer than five posts, tell me it's too early to say.
 ::end
 
-::prompt One idea, several channels
+::prompt Claude prompt to reuse top topics on other channels
 Use Capybaroar. Look at my top posts from the last 90 days. Is there a topic that did well on one channel that I haven't posted on another? Suggest two, and explain how you'd change each one for the new channel.
 ::end
 
-::prompt A summary for someone busy
+::prompt Claude prompt for a short summary for your manager
 Turn what we found into five sentences for my manager. Start with the most important change. Use round numbers, explain any social media term, and end with what we'll do next month.
 ::end
 
-## Where Claude can go wrong with metrics
+## Common Mistakes With Claude and Social Media Metrics
 
-Claude reads quickly and writes confidently, and that mix can hide small mistakes. These are the ones to look for.
+Claude can misread social media metrics when networks count things differently or when some of your data is missing. It reads quickly and writes confidently, and that mix can hide small mistakes. These are the ones to look for.
 
 **Different networks count differently.** A "view" on YouTube and an "impression" on LinkedIn aren't the same thing. Compare a channel with its own past, and be careful with claims that one channel "beats" another.
 
@@ -93,28 +95,30 @@ Claude reads quickly and writes confidently, and that mix can hide small mistake
 
 **It doesn't know your week.** Tell it about sales, holidays and that post a big account shared. One sentence of background can change the whole reading.
 
-## If you can't connect a tool
+## How to Analyze Social Media Data in Claude Without MCP
 
-You can still get a good deal of this with a file. Export your results from the network or your scheduler, attach the file to a chat, and use the same two steps. LinkedIn lets you download post results, and we show where in [how to export LinkedIn post analytics](/blog/how-to-export-linkedin-post-analytics). Take out names and email addresses first if the file has any, since Claude doesn't need them to find a pattern.
+You can analyze social media data in Claude without a connection by attaching a file. Export your results from the network or your scheduler, add the file to a chat, and use the same two steps. LinkedIn lets you download post results, and we show where in [how to export LinkedIn post analytics](/blog/how-to-export-linkedin-post-analytics). Take out names and email addresses first if the file has any, since Claude doesn't need them to find a pattern.
 
 The catch is that a file is a snapshot. You'll have to export again next month, which is fine for a yearly review and tiring as a weekly habit.
 
 ::product arrowsterr | Your social numbers show who found your posts, and a similar check for Google and AI answers shows who is finding your website.
 
-## Ask the same thing every month
+## Conclusion
 
-Save your two prompts somewhere handy and run them on the same day each month. Because the questions stay the same, the answers become easy to compare, and by the third month you'll start to see your own patterns. When you're ready to act on them, Claude can plan the next posts in the same chat, and our guide to [scheduling from Claude](/blog/how-to-schedule-posts-from-claude-with-the-capybaroar-mcp) picks up from there.
+Claude makes social media analytics easier to read, as long as you ask for the figures first and check a few of them yourself. A good next step is to save your two prompts somewhere handy and run them on the same day each month. Because the questions stay the same, the answers become easy to compare, and by the third month you'll start to see your own patterns.
+
+When you're ready to act on them, Claude can plan the next posts in the same chat, and our guide to [scheduling from Claude](/blog/how-to-schedule-posts-from-claude-with-the-capybaroar-mcp) picks up from there.
 
 ## FAQ
 
 ### Can Claude see my Instagram insights directly?
 No. It needs a tool in between that has permission to read them. Some networks also require a business or creator account before they share results.
 
-### Is it safe to let Claude read my analytics?
+### Is it safe to let Claude read my social media analytics?
 Reading can't change your posts, so it's a low-risk place to start. Use the tool's official connector, sign in on its own page, and remove the connector if you stop using it.
 
-### Can Claude make charts from my results?
+### Can Claude make charts from my social media results?
 Yes, it can usually draw a simple one from a table. For something clients see every month, a [report from your scheduler](/client-reports) is often neater, because it looks the same each time.
 
-### Do I need a paid Claude plan?
+### Do I need a paid Claude plan for social media analytics?
 It depends on the tool. Custom connectors also work on Claude's free plan, while Agorapulse, for example, asks for Claude Pro or above.

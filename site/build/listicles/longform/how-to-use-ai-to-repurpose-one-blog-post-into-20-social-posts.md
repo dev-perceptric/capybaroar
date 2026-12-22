@@ -1,6 +1,6 @@
 ---
 title: How to Use AI to Repurpose One Blog Post Into 20 Social Posts
-desc: A map of 20 social posts you can pull from one blog post, with AI prompts to find, write and check them, and a five-week plan so they don't feel repeated.
+desc: How to repurpose one blog post into 20 social posts with AI. Get a list of 20 post ideas, prompts to find, write and check them, and a five-week schedule.
 keyword: repurpose blog post into social posts with ai
 tags: repurposing, ai, content planning
 kind: guide
@@ -8,23 +8,23 @@ product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
 publish: 2027-02-15T15:25:00Z
 ---
-You spent hours on that article, and one post saying "new on the blog" doesn't do it justice. With the map below, a single article can give you five weeks of posts, four a week, and none of them has to say "new on the blog" at all.
+You can repurpose one blog post into up to 20 social posts with AI, which is enough for five weeks at four posts a week. You spent hours on that article, so it deserves more than a single post saying "new on the blog".
 
-AI does the digging and the first drafts. Your job is to choose which pieces are worth sharing, because an article with ten good ideas makes ten good posts, and the rest would be padding.
+AI finds the pieces and writes the first drafts. Your job is to choose which ones are worth sharing, because an article with ten good ideas makes ten good posts, and the rest would be padding.
 
 ::answer
 Ask AI to pull the raw parts out of your article first: tips, numbers, examples, quotes, mistakes and questions. Then have it write one post for each part, matched to a network, and spread them over about five weeks.
 
-- Extract first and write second, so every post rests on something you really said.
+- Pull out the parts before you write, so every post rests on something you really said.
 - Aim for up to 20, and stop sooner if the ideas run out.
 - Rewrite every first line yourself, because that's where AI drafts sound most alike.
 ::end
 
-## Step 1: Pull the parts out of the article
+## Step 1: Find Social Post Ideas in Your Blog Post With AI
 
-If you ask for 20 posts straight away, you'll usually get the same point in 20 outfits. Asking for the parts first gives you something to choose from. Anthropic suggests putting [long documents at the top of the prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and your question at the end, so that's how this one is arranged.
+Begin by asking AI to list every tip, number, example and question in your blog post that could stand alone. If you ask for 20 finished posts straight away, you'll usually get the same point 20 times, and a list of parts gives you something to choose from. Anthropic suggests putting [long documents at the top of the prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and your question at the end, so that's how this one is arranged.
 
-::prompt Take the article apart
+::prompt List every part of the article that could be a post
 <article>
 [paste the full text]
 </article>
@@ -34,11 +34,11 @@ List everything in this article that could stand alone as a social post. Use the
 For each item, copy the sentence it comes from. Mark the ones that would make sense to someone who hasn't read the article. Don't add anything that isn't in the text, and don't write any posts yet.
 ::end
 
-Read the list and cross out whatever feels thin. What's left is your material, and you'll know straight away whether this article has 8 posts in it or 20.
+Then read the list and cross out whatever feels thin. What's left is your material, and you'll know whether this article has 8 posts in it or 20.
 
-## The map: 20 posts from one article
+## 20 Social Posts You Can Make From One Blog Post
 
-Let's say you own a plant shop and you've written "How to keep houseplants alive while you're on vacation". Here's what each of the 20 posts could be.
+One blog post can become tips, polls, short videos, stories, checklists and more, each matched to a network. As an example, say you own a plant shop and you've written "How to keep houseplants alive while you're on vacation". This map shows what each of the 20 posts could be.
 
 | # | Kind of post | Network | From the plant article |
 |---|---|---|---|
@@ -63,13 +63,13 @@ Let's say you own a plant shop and you've written "How to keep houseplants alive
 | 19 | The checklist again, seasonal | Pinterest | The winter vacation version |
 | 20 | The link post | Every channel | A plain "save this before your next trip" |
 
-You'll notice that only a few of them point back to the article. That's on purpose, since a post that gives people the answer right there tends to earn more goodwill than one that sends them somewhere for it.
+Only a few of them point back to the article. That's on purpose, since a post that gives people the answer right there tends to earn more goodwill than one that sends them somewhere for it.
 
-## Step 2: Write them in small batches
+## Step 2: Write the Social Posts With AI in Small Batches
 
-Five at a time is a comfortable size. The drafts stay varied, and you can correct the tone before it spreads through all twenty.
+Ask AI for about five social posts at a time. The drafts stay more varied that way, and you can correct the tone before it spreads through all twenty.
 
-::prompt Write five posts
+::prompt Write five social posts from the list
 Using only the list of parts you made, write these five posts:
 [paste five rows from the map, with the network for each]
 
@@ -80,7 +80,7 @@ For each post, write a first line that would make sense to someone who's never h
 
 Here's how rows 3 and 11 could look after a light edit. The customer story is made up for this example, and yours should be a true one, shared with permission.
 
-::copy Row 3: the common mistake | threads
+::copy Row 3: a post about a common mistake | threads
 Please don't leave your plants standing in a full tray of water while you're away.
 
 It feels kind, but the roots can't breathe, and most houseplants would rather be a little dry for ten days than soaked for ten days.
@@ -90,7 +90,7 @@ A deep drink the day before and a spot out of the sun works better.
 What did your plants look like after your last trip?
 ::end
 
-::copy Row 11: a small story | linkedin
+::copy Row 11: a post that tells a small story | linkedin
 A customer came in last August and said, "I think I did something wrong. Everything grew."
 
 She'd been away for two weeks. Before she left, she'd watered everything, moved it all out of the sun and asked nobody for help. I'd told her the same thing I tell everyone in July, and I could see she hadn't quite believed me.
@@ -100,19 +100,19 @@ It reminded me how often looking after something means leaving it alone for a wh
 I wrote the whole routine down, since July is coming around again: [link]
 ::end
 
-## Step 3: Check them against the article
+## Step 3: Check the AI Posts Against Your Blog Post
 
-Once an AI has rewritten a sentence three times, small errors creep in. "Up to ten days" becomes "ten days", then "at least ten days". This prompt finds them, and it's quicker than rereading everything side by side.
+Before you schedule anything, ask AI to compare each social post with the blog post, because small errors can creep in when a sentence is rewritten a few times. "Up to ten days" becomes "ten days", then "at least ten days". This prompt helps you find them, and it's quicker than rereading everything side by side.
 
-::prompt Compare with the original
+::prompt Check each social post against the article
 Here is my article, followed by the social posts made from it. For each post, tell me whether every claim is supported by the article. Quote the sentence that supports it. If a number, time or promise got stronger than the original, flag it. Then list any two posts that make the same point.
 ::end
 
-If two posts turn out to be twins, keep the better one. Nineteen posts is still a very good month.
+If two posts turn out to be nearly the same, keep the better one. Nineteen posts is still plenty for five weeks.
 
-## Spread them over five weeks
+## Step 4: Schedule Your Repurposed Posts Over Five Weeks
 
-Four posts a week is a gentle pace, and it leaves room for news and everyday moments. It also means someone who follows you in two places won't see the same idea twice in a day.
+Four posts a week spreads 20 social posts over five weeks, and it leaves room for news and everyday moments. It also means someone who follows you in two places is less likely to see the same idea twice in a day.
 
 | Week | Rows | Why this order |
 |---|---|---|
@@ -122,28 +122,32 @@ Four posts a week is a gentle pace, and it leaves room for news and everyday mom
 | 4 | 6, 9, 13, 15 | Go back into detail for people who missed week 1 |
 | 5 | 16, 17, 18, 19 | Finish with the easy ones and look at what did best |
 
-Getting 20 posts onto a calendar by hand is the dull part. In Capybaroar you can put them in one spreadsheet, and the [bulk screen](/bulk-scheduling) reads up to 500 rows at once. Ask your AI for the finished posts as a CSV file (a plain spreadsheet format) with the columns `date`, `time`, `channels`, `text` and `campaign`, and check the times, because they follow your workspace's time zone. If every row has the same campaign name, you can [follow all 20 as one campaign](/blog/how-to-track-campaigns-across-channels) later on. Rows for Instagram, TikTok and Pinterest also need a picture or video, and an X poll is set up in the editor, so it's easiest to bring those in as drafts and finish them there.
+Getting 20 posts onto a calendar by hand takes a while. In Capybaroar, which is our own scheduler, you can put them in one spreadsheet, and the [bulk screen](/bulk-scheduling) reads up to 500 rows at once. Ask your AI for the finished posts as a CSV file (a plain spreadsheet format) with the columns `date`, `time`, `channels`, `text` and `campaign`, and check the times, because they follow your workspace's time zone.
 
-There's a shorter road too. Paste the article to the AI agent in Capybaroar, tell it which rows you want, and it'll save the drafts to your calendar.
+If every row has the same campaign name, you can [follow all 20 as one campaign](/blog/how-to-track-campaigns-across-channels) later on. Rows for Instagram, TikTok and Pinterest also need a picture or video, and an X poll is set up in the editor, so it's easiest to bring those in as drafts and finish them there.
 
-::capy calendar | Twenty posts, five weeks, one screen | Bring in the whole set from a spreadsheet or let the agent place the drafts, then drag them around until each week feels balanced. | /social-media-calendar | See the calendar
+There's a shorter way too. Paste the article to the AI agent in Capybaroar, tell it which rows you want, and it'll save the drafts to your calendar.
+
+::capy calendar | See all 20 posts on one calendar | Bring in the whole set from a spreadsheet or let the agent place the drafts, then drag them around until each week feels balanced. | /social-media-calendar | See the calendar
 
 ::product arrowsterr | All of this begins with an article worth reusing, and it helps to know which topics people already search for before you spend an afternoon writing one.
 
-## Choose your most useful article
+## Conclusion
 
-Go for the one that customers mention or that you keep sending to people, even if it's two years old. Run the first prompt on it today, and write only the five posts you like best. If those go down well, the other fifteen are waiting on your list. Videos, podcasts and talks can be reused in much the same way, and our [content repurposing guide](/blog/content-repurposing-the-full-guide) covers those. You did the hard part when you wrote the article, and it's nice to see that work get a longer life.
+To repurpose a blog post into social posts with AI, list the parts first, write a few posts at a time, check them against the article and spread them over about five weeks. A good article to begin with is one that customers mention or that you keep sending to people, even if it's two years old. Try the first prompt on it today, and write only the five posts you like best. If those go down well, the other fifteen are waiting on your list.
+
+Videos, podcasts and talks can be reused in much the same way, and our [content repurposing guide](/blog/content-repurposing-the-full-guide) covers those. You did the hard part when you wrote the article, and it's nice to see that work get a longer life.
 
 ## FAQ
 
-### Will people notice that all the posts come from one article?
+### Will followers notice that the social posts come from one article?
 Rarely, if each post makes its own point. Few of your followers see everything you publish, and those who do will mostly see you returning to a subject you know well.
 
-### Can I do this with an article I didn't write?
-Share it and add your own view, but don't break someone else's work into posts. [Instagram](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram) and [Facebook](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/) both limit how far they show unoriginal content, and the writer deserves the credit.
+### Can I repurpose a blog post I didn't write?
+It's best to share it and add your own view, and leave breaking it into posts to the person who wrote it. [Instagram](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram) and [Facebook](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/) both limit how far they show unoriginal content, and the writer deserves the credit.
 
-### How long should an article be to give 20 posts?
+### How long should a blog post be to make 20 social posts?
 Length matters less than the number of separate ideas. A short how-to with clear steps and examples can beat a long opinion piece. The first prompt will show you within a minute.
 
-### When can I repeat the best ones?
+### When can I repeat the best social posts?
 Give it a couple of months, then bring back the posts that did well, with a fresh first line if you can. Capybaroar's evergreen setting can post a good one again on a schedule from every week to every 26 weeks.

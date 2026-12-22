@@ -10,7 +10,7 @@ publish: 2027-03-01T13:41:00Z
 ---
 An AI social media agent can take the part of your week you keep putting off, such as filling an empty calendar, and hand you a set of drafts to read.
 
-The name gets used loosely, though, so it's worth knowing what one is before you let it near your channels. Below you'll see what happens when you give an agent a job, and how to choose one you can trust.
+The name gets used loosely, though, so it helps to know what an agent is before you let one near your channels. Below you'll see how one works, what it can do, and how to choose one you can trust.
 
 ::answer
 An AI social media agent is software that takes a goal in plain words, such as "plan next week for our spring sale", and works through the steps on its own. It reads your channels, decides what to post, writes it, and puts drafts on your calendar for you to check.
@@ -19,9 +19,9 @@ An AI social media agent is software that takes a goal in plain words, such as "
 - A good one asks before it publishes or deletes anything.
 ::end
 
-## What makes something an agent
+## What Is an AI Agent in Social Media?
 
-OpenAI's guide puts it in one line: ["Agents are systems that independently accomplish tasks on your behalf."](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) The same guide names three parts that every agent has, and they're easier to picture with a social media example beside them.
+An AI agent in social media is software that carries out a job for you, such as planning a week of posts and saving the drafts. OpenAI's guide describes agents in one line: ["Agents are systems that independently accomplish tasks on your behalf."](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) The same guide names three parts that every agent has, and they're easier to picture with a social media example beside them.
 
 | Part | What it is | For social media |
 |---|---|---|
@@ -29,11 +29,13 @@ OpenAI's guide puts it in one line: ["Agents are systems that independently acco
 | Tools | The actions it can take | See your channels, save a draft, find an open time, read results |
 | Instructions | What it should and shouldn't do | Your brand voice, words to avoid, "save drafts only" |
 
-The tools are what set it apart. Without them, even a very clever AI can only talk to you about your calendar. OpenAI's guide says simple chatbots don't count as agents for that reason: they don't control the work.
+The tools are what set an agent apart. Without them, even a very clever AI can only talk to you about your calendar. OpenAI's guide says simple chatbots don't count as agents, because they don't control the work.
 
-## What happens when you give it a job
+## How Does an AI Social Media Agent Work?
 
-Take a small bookshop. You write, "A local author is signing books on Friday. Plan the week around it." Here's what a social media agent typically does next:
+An AI social media agent works through a job in small steps: it checks your channels, decides what to post, writes it and saves drafts.
+
+Take a small bookshop. You write, "A local author is signing books on Friday. Plan the week around it." Here's what the agent typically does next:
 
 1. It looks up which channels you've connected, so it knows it's writing for Instagram and LinkedIn.
 2. It reads your recent posts and results, to pick up your style and avoid repeating last week.
@@ -41,11 +43,11 @@ Take a small bookshop. You write, "A local author is signing books on Friday. Pl
 4. It writes each post to fit its network.
 5. It saves the drafts at sensible times and tells you what it did.
 
-It may go back a step along the way. If a post turns out too long for X, it can shorten it and try again without asking you. That checking and retrying is called the agent loop, and we explain it in [how AI agents work](/blog/how-do-ai-agents-work-the-agent-loop-explained-for-marketers).
+The agent may go back a step along the way. If a post turns out too long for X, it can shorten it and try again without asking you. That checking and retrying is called the agent loop, and we explain it in [how AI agents work](/blog/how-do-ai-agents-work-the-agent-loop-explained-for-marketers).
 
-## What it can and can't do for you
+## What Can AI Agents Do for Social Media?
 
-Agents are at their best with work that has many small steps and a clear finish. Planning, rewriting one idea for several networks, summing up a month of results and tidying old drafts all fit well.
+AI agents are at their best with social media work that has many small steps and a clear finish. Planning, rewriting one idea for several networks, summing up a month of results and tidying old drafts all fit well.
 
 Some things stay with you, because the agent has no way of knowing them:
 
@@ -54,30 +56,34 @@ Some things stay with you, because the agent has no way of knowing them:
 - How a joke will land with your regulars
 - What to say to someone who's hurt or angry
 
-Agents can also be wrong in a very confident voice. The fix is simple enough to become a habit: put the facts in your request, and read every draft before you schedule it.
+Agents can also be wrong in a very confident voice. A good habit is to put the facts in your request and read every draft before you schedule it, so a mistake gets caught while it's still private.
 
-## AI social media agents to look at
+## Best AI Social Media Agents to Try
 
-These details come from each company's site, read in November 2026. Capybaroar is ours, so do weigh that.
+Four AI social media agents to look at are Capybaroar, Postiz, Vista Social and Sprout Social. These details come from each company's site, read in November 2026. Capybaroar is ours, so do weigh that.
 
 | Tool | Good for | Starting price |
 |---|---|---|
 | Capybaroar | Small teams that want a week of drafts from one message | $15 a month |
 | Postiz | Technical people who like open source and a command line | $29 a month |
-| Vista Social | Teams with many brands, starting at 15 profiles | $80 a month |
+| Vista Social | Teams with many brands, starting at 15 profiles | $80 a month, billed yearly |
 | Sprout Social | Larger teams with a bigger budget | $79 per seat a month, billed yearly |
 
-There's also a fifth route. If you already work in Claude or ChatGPT, you can connect it to a scheduler and let your own assistant act as the agent. Our guide to [connecting Claude to your calendar](/blog/how-to-connect-claude-to-your-social-media-calendar-with-mcp) shows how that's set up.
+### Claude or ChatGPT as a social media agent
 
-In Capybaroar, the agent is part of every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120, so the [Solo plan's](/pricing) 300 credits cover roughly two planned weeks a month.
+If you already work in Claude or ChatGPT, you can connect it to a scheduler and let your own assistant act as the agent. Our guide to [connecting Claude to your calendar](/blog/how-to-connect-claude-to-your-social-media-calendar-with-mcp) shows how that's set up.
 
-::capy agent | Ask for a week, get a calendar of drafts | Write one message about what's coming up. The agent reads your channels, writes the posts and leaves them for you to approve. | /ai-social-media-agent | See what the agent can do
+### The AI agent in Capybaroar
 
-## How to choose one
+Capybaroar includes the agent in every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120, so the [Solo plan's](/pricing) 300 credits cover roughly two planned weeks a month.
 
-Before you connect a channel to any agent, it helps to get clear answers to a few questions. Most are on the company's help pages, and a support team should be happy to answer the rest.
+::capy agent | An AI agent that plans a week of posts | Write one message about what's coming up. The agent reads your channels, writes the posts and leaves them for you to approve. | /ai-social-media-agent | See what the agent can do
 
-::checklist Questions to ask first
+## How to Choose an AI Agent for Social Media
+
+A good AI agent for social media saves drafts by default and lets you see and undo what it did. Before you connect a channel, it helps to get clear answers to a few questions. Most are on the company's help pages, and a support team should be happy to answer the rest.
+
+::checklist Questions to ask before you connect an AI agent
 - Does it save drafts by default, or can it publish straight away?
 - Can you see what it did, and undo it?
 - Does it respect approvals, so a teammate's work still gets checked?
@@ -87,9 +93,11 @@ Before you connect a channel to any agent, it helps to get clear answers to a fe
 
 ::product magpiereply | If the messages from customers are what fill your day, an agent made for support is the better match, because it answers from your own help pages.
 
-## Try it on one channel first
+## Conclusion
 
-Choose one small project with a clear end, such as next week's posts for a single channel. Write down the facts the agent will need, read what comes back, and note how much you changed. If you changed less each time by the third round, you've found a helper worth keeping. If you'd like to weigh both sides first, read our [pros and cons of AI agents](/blog/pros-and-cons-of-ai-social-media-agents). There's no hurry, and a calendar you fill by hand is still a perfectly good calendar.
+An AI social media agent can save you the slow parts of planning, as long as you give it good facts and read its drafts.
+
+To see if one suits you, choose a small project with a clear end, such as next week's posts for a single channel. Write down the facts the agent will need, read what comes back, and note how much you changed. If you changed less each time by the third round, you've found a helper worth keeping. If you'd like to weigh both sides first, read our [pros and cons of AI agents](/blog/pros-and-cons-of-ai-social-media-agents). There's no hurry, and a calendar you fill by hand is still a perfectly good calendar.
 
 ## FAQ
 
@@ -99,8 +107,8 @@ A scheduler sends out posts at the time you picked. An agent helps decide what t
 ### Can an AI agent reply to comments by itself?
 Some can. For most brands it's kinder and safer to let AI suggest a reply and have a person send it. That's how the Capybaroar inbox works.
 
-### Do I need to know how to code?
+### Do I need to code to use an AI social media agent?
 No. The tools above work with plain sentences. You'd only need code if you wanted to build your own agent with an API, which is a way for programs to talk to each other.
 
-### Will my followers know an agent wrote a post?
+### Will my followers know an AI agent wrote a post?
 They can't see it on a normal text post, but they may notice if it sounds unlike you. Editing each draft helps. Realistic AI pictures and videos are different, because several networks ask you to label those.

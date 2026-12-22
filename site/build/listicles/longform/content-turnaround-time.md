@@ -19,20 +19,20 @@ Content turnaround time is the time between someone asking for a piece of conten
 - To improve it, shorten the waits first. A complete brief and one named approver tend to help more than asking people to write faster.
 ::end
 
-## What the number includes
+## What Does Content Turnaround Time Include?
 
-The clock starts when a real request arrives, with enough detail for someone to begin. It stops when the post has its final yes. Some teams stop it at the moment the post goes live, but that can mislead you. A post that's finished on Monday and booked for Friday was done in time, and those four days on the calendar are a good sign.
+Content turnaround time includes all the work and all the waiting between a clear request and the final yes. The clock starts when a real request arrives, with enough detail for someone to begin, and it stops when the post is approved. Some teams stop it at the moment the post goes live, but that can mislead you. A post that's finished on Monday and booked for Friday was done in time, and those four days on the calendar are a good sign.
 
-Two kinds of time are hiding inside the total:
+The total is made up of two kinds of time:
 
 - **Working time** is when somebody is writing, filming, designing or fixing.
 - **Waiting time** is when the post sits in a chat, an inbox or a folder until the next person picks it up.
 
 There's no official definition, so agree with your team on a start and an end, then keep using the same ones.
 
-## A worked example
+## Content Turnaround Time Example
 
-Say you run social media for a small furniture shop, and you need an Instagram carousel about caring for oak tables. This is how it might go:
+In this example, one Instagram carousel takes 6 hours of work and 8 days of waiting. Say you run social media for a small furniture shop, and you need a carousel about caring for oak tables. This is how it might go:
 
 | Stage | Working time | Waiting time |
 |---|---|---|
@@ -44,9 +44,9 @@ Say you run social media for a small furniture shop, and you need an Instagram c
 
 If you and the designer worked twice as fast, you'd save three hours. If the owner answered the next morning both times, you'd save three days.
 
-## How to measure yours
+## How to Measure Content Turnaround Time
 
-A spreadsheet is enough. Make one row per post, with a date in each of these columns:
+To measure content turnaround time, write down when each post was requested and when it was approved, then count the days in between. A spreadsheet is enough. Make one row per post, and fill in these columns:
 
 | Column | When you fill it in |
 |---|---|
@@ -65,13 +65,15 @@ Then follow these steps:
 
 If you make videos as well as text posts, keep them in separate lists, because a filmed story will always need longer.
 
-## What's a good turnaround time?
+## What Is a Good Turnaround Time for Content?
 
-We don't know of a reliable benchmark. A dentist who approves every post herself and a bank with a legal team can't share a target anyway.
+A good content turnaround time is one your team can keep, a little shorter than what's typical for you today. We don't know of a reliable benchmark, and a dentist who approves every post herself can't share a target with a bank that has a legal team anyway.
 
-Your own ten rows give you a better one. Take the typical time for each kind of post, agree on a number that's a little lower, and promise it to the people who ask for content. For the furniture shop, that might be "a carousel takes five working days from a complete request". Then someone who asks on Thursday for "something tomorrow" gets a kind and clear answer.
+Your own ten rows give you a better target. Take the typical time for each kind of post, agree on a number that's a little lower, and promise it to the people who ask for content. For the furniture shop, that might be "a carousel takes five working days from a complete request". Then someone who asks on Thursday for "something tomorrow" gets a kind and clear answer.
 
-## Five ways to bring it down
+## How to Reduce Turnaround Time for Social Media Posts
+
+You can usually reduce content turnaround time fastest by shortening the waits between steps. These five changes all help with that:
 
 1. **Ask for the missing details at the start.** Half a request leads to a second round later. The short form below covers the questions that cause most of the back and forth.
 2. **Name one approver.** When three people can say yes, each of them waits for the others. Let the rest comment, and give one person the final word.
@@ -79,7 +81,7 @@ Your own ten rows give you a better one. Take the typical time for each kind of 
 4. **Review in batches.** Five posts in one sitting take an approver less effort than five separate messages.
 5. **Agree on a fast lane.** News or an apology can't wait five days, so decide now which posts may skip a step and who can say so.
 
-::copy A request form that saves a round
+::copy Content request form template
 What's the post about? [One sentence]
 Who should care about it? [Kind of customer]
 What should they do after reading? [Visit, book, comment, or nothing]
@@ -91,27 +93,27 @@ Who gives the final yes: [One name]
 
 If approvals turn out to be your longest gap, our guide to [setting up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up) goes through the roles. For the steps before that, see [managing a content pipeline](/blog/content-pipeline-management).
 
-## Where a tool can help
+## How Approval Software Helps With Turnaround Time
 
-Software can't decide for people, but it can stop posts from getting lost between them. In Capybaroar, which is ours, you can switch on **Posts need approval** for a brand on the Pro and Agency plans. An editor's post then shows as **In review**, and the people who can approve it get an email. Clients can say yes through a [review link](/post-approval) without making an account.
+Approval software can't decide for people, but it can stop posts from getting lost between them. In Capybaroar, which is ours, you can switch on **Posts need approval** for a brand on the Pro and Agency plans. An editor's post then shows as **In review**, and the people who can approve it get an email. Clients can say yes through a [review link](/post-approval) without making an account.
 
 If you have a developer around, Capybaroar's webhooks (automatic messages to another program) can report when a post enters review and when it's approved. That measures your approval gap without anybody writing down dates.
 
-::capy approvals | See which posts are waiting for a yes | Posts in review have their own color on the Capybaroar calendar, so you can spot the one that's been there since Tuesday and give someone a friendly nudge. | /post-approval | See approvals
+::capy approvals | See which posts are waiting for approval | Posts in review have their own color on the Capybaroar calendar, so you can spot the one that's been there since Tuesday and give someone a friendly nudge. | /post-approval | See approvals
 
 ::product libertino | If clients often write to ask how their content is coming along, a project board they can look at themselves saves both of you a message.
 
-## Your ten-row check
+## Conclusion
 
-This afternoon, open a blank sheet and fill in the first three posts you can remember. Three rows are often enough to show the widest gap. Change one thing about it for two weeks, then fill in a few more rows to see whether the days came down. Go easy on people while you do it, because a slow post usually comes down to a missing answer.
+Content turnaround time gets easier to improve once you can see where a post waits, so measure first and shorten the longest wait. This afternoon, open a blank sheet and fill in the first three posts you can remember. Three rows are often enough to show the widest gap. Change one thing about it for two weeks, then fill in a few more rows to see whether the days came down. Go easy on people while you do it, because a slow post usually comes down to a missing answer.
 
 ## FAQ
 
-### Is turnaround time the same as lead time?
+### Is content turnaround time the same as lead time?
 People use both words for this, and some teams give them separate meanings. If yours does, lead time usually covers everything from request to published, and turnaround covers one team's part.
 
-### Should weekends count?
+### Should weekends count in content turnaround time?
 Pick working days if your team is off at weekends, since that matches what you can promise. The important part is to count the same way every time.
 
-### Does a shorter turnaround hurt quality?
+### Does a shorter turnaround time hurt content quality?
 It can if you cut working time. Cutting waiting time leaves the writing and design hours alone, so the post itself doesn't suffer.

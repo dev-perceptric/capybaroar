@@ -97,7 +97,7 @@ POST = {
          'pros': ['Best times for Instagram, Facebook and TikTok', 'Smart scheduling with future trends on Growth', 'Competitive benchmarking on Scale', 'Brand Mentions and Brand Health on Scale', 'Link in Bio on every plan'],
          'cons': ['Starter keeps 3 months of analytics', 'Benchmarks may need the Scale plan', 'No free plan after the 14-day trial']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'Listening on your own profiles',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. For audience insights, reports come on every plan, and listening on your own profiles is free. To listen across social, web and news, Listening is an add-on at $75 a month, and Advanced adds advanced reporting. Enterprise adds sentiment detection and premium analytics. Professional costs $80 a month for 15 social profiles and 2 users, or $950 billed yearly.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. For audience insights, reports come on every plan, and listening on your own profiles is free. To listen across social, web and news, Listening is an add-on at $75 a month, and Advanced adds advanced reporting. Enterprise adds sentiment detection and premium analytics. Professional costs $80 a month for 15 social profiles and 2 users, billed yearly at $950.</p>',
          'pros': ['Reports on every plan', 'Free listening on your own profiles', 'Web and news listening for $75 a month', '15 profiles on Professional', 'Ask Vista AI and MCP on every plan'],
          'cons': ['X can cost $29 a month extra', 'Sentiment detection may need Enterprise', 'Professional includes only 2 users']},
     ],

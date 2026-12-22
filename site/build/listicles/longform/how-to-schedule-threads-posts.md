@@ -1,6 +1,6 @@
 ---
 title: How to Schedule Threads Posts
-desc: Schedule a Threads post in the app, find it again in your drafts, and plan a full week. With the limits, the best times by day and three posts to copy.
+desc: How to schedule Threads posts in the app, find them again in your drafts and plan a full week. With the limits, the best times by day and three templates.
 keyword: schedule threads posts
 tags: threads, scheduling, how to schedule
 kind: guide
@@ -8,18 +8,18 @@ product: arrowsterr
 cover: {"type": "channel", "network": "threads", "mix": true}
 publish: 2027-02-21T20:29:00Z
 ---
-Threads has a scheduler of its own, tucked into a small menu, and once you know where it is you can book your first post in about a minute. After that we'll look at planning a full week, because that's where a bit of preparation makes Threads feel light.
+You can schedule Threads posts for free in the app itself. The option is tucked into a small menu, and once you know where it is, you can book your first post in about a minute. After that we'll look at planning a full week, because a bit of preparation makes it much easier to keep posting.
 
 ::answer
 In the Threads app, start a new post, open the **three-dot menu** in the post box, tap **Schedule**, choose a date and time, then tap **Schedule** again. The post waits in your **Drafts**, where you can change or delete it.
 
 - It's free, and [MacRumors reported at launch](https://www.macrumors.com/2025/01/24/threads-now-lets-you-schedule-posts) that you can book up to 75 days ahead.
-- For several posts, a multi-part thread or other networks at once, a [Threads scheduler](/threads-scheduler) will be quicker.
+- For several posts, a multi-part thread or other networks at once, a [Threads scheduler](/threads-scheduler) is usually quicker.
 ::end
 
-## Schedule a post in the Threads app
+## How to Schedule a Post in the Threads App
 
-Threads added this in January 2025, and [TechCrunch described the steps](https://techcrunch.com/2025/01/23/threads-rolls-out-a-post-scheduler-markup-feature-and-more) at the time. The app has been updated since, so if a label has changed, the three dots are the thing to look for.
+To schedule a post in the Threads app, write it as usual, then open the three-dot menu and choose **Schedule**. Threads added this in January 2025, and [TechCrunch described the steps](https://techcrunch.com/2025/01/23/threads-rolls-out-a-post-scheduler-markup-feature-and-more) at the time. The app has been updated since, so if a label has changed, the three dots are the thing to look for.
 
 1. Open Threads and start a new post.
 2. Write it, and add your picture or video.
@@ -27,9 +27,13 @@ Threads added this in January 2025, and [TechCrunch described the steps](https:/
 4. Tap **Schedule** and choose the day and time.
 5. Tap **Schedule** to confirm.
 
-To check on it later, look in your **Drafts**. That's also where you'd fix a typo or remove the post. The name throws people off a little, since a scheduled post doesn't feel like a draft, but there's nothing wrong if you see it there.
+### How to see scheduled posts on Threads
 
-## Know the limits before you write
+Your scheduled Threads posts are in your **Drafts**. That's also where you'd fix a typo or remove a post. The name can be confusing, since a scheduled post doesn't feel like a draft, but there's nothing wrong if you see it there.
+
+## Threads Post Limits for Text, Photos and Videos
+
+A Threads post can have up to 500 characters of text and up to 20 pictures or videos. It helps to know the limits before you write, so you don't have to cut a post at the last step.
 
 | What | Limit |
 |---|---|
@@ -39,13 +43,13 @@ To check on it later, look in your **Drafts**. That's also where you'd fix a typ
 | Links | Up to 5 in a post |
 | Topic tag | 1 per post |
 
-These come from Threads' developer pages on [posts](https://developers.facebook.com/docs/threads/posts) and [media](https://developers.facebook.com/docs/threads/overview), so they're the rules a scheduling tool has to follow. Emoji take up more than one character each, which can push a post over the line when you didn't expect it.
+These limits come from Threads' developer pages on [posts](https://developers.facebook.com/docs/threads/posts) and [media](https://developers.facebook.com/docs/threads/overview), so they're the rules a scheduling tool has to follow. Emoji take up more than one character each, which can push a post over the line when you didn't expect it.
 
 A topic tag is Threads' version of a hashtag. You get one, so choose the subject people would actually look for, such as "home baking" for a sourdough post.
 
-## Plan a week in one sitting
+## How to Schedule a Week of Threads Posts at Once
 
-Booking posts one by one is fine for two or three. Once you're posting most days, it helps to see the week, so you don't end up with four questions in a row and nothing for the weekend.
+The easiest way to schedule a week of Threads posts is with a tool that shows them on a calendar, so you don't end up with four questions in a row and nothing for the weekend. Booking posts one by one in the app is fine for two or three.
 
 This is how it works in Capybaroar, our own scheduler:
 
@@ -55,13 +59,13 @@ This is how it works in Capybaroar, our own scheduler:
 4. Choose a time, or press **Add to queue** so it takes the next free slot from [your posting times](/posting-queue).
 5. Look over the week on the calendar and drag anything that feels crowded.
 
-There's no field for the topic tag in Capybaroar at the moment. If a tag matters for a certain post, that one's better booked in the Threads app. If you'd like to compare a few options before you choose, here are [7 Threads scheduling tools](/blog/threads-scheduling-tools).
+There's no field for the topic tag in Capybaroar at the moment. If a tag matters for a certain post, it's better to book that one in the Threads app. If you'd like to compare a few options before you choose, here are [7 Threads scheduling tools](/blog/threads-scheduling-tools).
 
-::capy week | A week of Threads posts at a glance | Write them together, spread them out, and see them next to Instagram and your other channels. | /threads-scheduler | See Threads scheduling
+::capy week | See a week of scheduled Threads posts | Write them together, spread them out, and see them next to Instagram and your other channels. | /threads-scheduler | See Threads scheduling
 
-## When to book them
+## Best Time to Schedule Threads Posts
 
-[Buffer studied 2.5 million Threads posts](https://buffer.com/resources/the-best-time-to-post-on-threads/) and published its results in February 2026. These were the strongest hours for each day:
+The best time to schedule Threads posts is usually between mid-morning and noon. [Buffer studied 2.5 million Threads posts](https://buffer.com/resources/the-best-time-to-post-on-threads/) and published its results in February 2026. These were the strongest hours for each day:
 
 | Day | Strongest time |
 |---|---|
@@ -73,21 +77,21 @@ There's no field for the topic tag in Capybaroar at the moment. If a tag matters
 | Saturday | 10 a.m., on the quietest day |
 | Sunday | 11 a.m. |
 
-Most of these fall between mid-morning and noon, and evenings from 6 to 11 p.m. did worst. That may not hold for your followers, so treat it as a place to begin and check your own numbers after a few weeks.
+Evenings from 6 to 11 p.m. did worst. Your own followers may be different, so treat these hours as a place to begin and check your own numbers after a few weeks.
 
-## Leave room for replies
+## Why Replies Matter for Scheduled Threads Posts
 
-Of all the networks, Threads is probably the one where turning up afterwards helps most. When Buffer compared accounts that reply with those that don't, [engagement was about 42% higher on Threads](https://buffer.com/resources/state-of-social-media-engagement-2026/), the biggest gap among the networks it checked. Buffer is careful to say this shows a link and doesn't prove a cause.
+Accounts that reply to comments tend to get more engagement on Threads, so it helps to be around after a scheduled post goes out. When Buffer compared accounts that reply with those that don't, [engagement was about 42% higher on Threads](https://buffer.com/resources/state-of-social-media-engagement-2026/), the biggest gap among the networks it checked. Buffer is careful to say this shows a link and doesn't prove a cause.
 
 Meta says something similar. In its [December 2026 guide](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/), replies count as posts of their own and can be shown to people who don't follow you. So a thoughtful reply can introduce you to someone new.
 
 A comfortable routine is to schedule the posts and do the replies live. Try to book posts for times when you'll have ten free minutes afterwards. If you can't be there, [Capybaroar's inbox](/social-media-inbox) gathers replies to your recent posts, so you can go through them later in one go.
 
-## Three posts to put on the calendar
+## Threads Post Templates You Can Schedule Ahead
 
-Meta's advice in that same guide is to be specific and share your own view or experience. These three do that, and none of them depends on the news, so they're safe to book days ahead.
+Threads posts about your own work or opinions are safe to schedule days ahead, because they don't depend on the news. They also follow Meta's advice in its December 2026 guide, which is to be specific and share your own view or experience.
 
-::copy A small lesson from your work | threads
+::copy Threads post about a lesson from your work | threads
 After [number] years of [your work], I've changed my mind about [topic].
 
 I used to think [old view]. Then [what happened].
@@ -95,7 +99,7 @@ I used to think [old view]. Then [what happened].
 Now I [what you do instead]. Has anyone else landed somewhere different?
 ::end
 
-::copy A question only your people can answer | threads
+::copy Threads question for your followers | threads
 [Type of person], settle something for us.
 
 When you [everyday situation], do you [option A] or [option B]?
@@ -103,7 +107,7 @@ When you [everyday situation], do you [option A] or [option B]?
 We do [your answer] and one of us is not happy about it.
 ::end
 
-::copy Behind the scenes | threads
+::copy Behind-the-scenes Threads post | threads
 Today's job: [what you're making or fixing].
 
 It looks simple, but [the part nobody sees] takes [time], because [reason].
@@ -115,9 +119,9 @@ If you'd like to build on these, [how to grow on Threads](/blog/how-to-grow-on-t
 
 ::product arrowsterr | A Threads post that starts a long conversation is often a sign you've found a good article topic, and this helps you see whether people search for it too.
 
-## Try three days in a row
+## Conclusion
 
-Pick three of the times above, fill in the templates, and book them in the app tonight. Then keep ten minutes free after each one. By the third day you'll have a feel for what your followers like to talk about, and that's the best plan for next week you could ask for.
+You can schedule Threads posts from the three-dot menu in the app, and a scheduling tool helps once you're planning a whole week. For an easy start, pick three of the times above, fill in the templates, and book them in the app tonight. Then keep ten minutes free after each one, so you can answer the first replies. By the third day you'll have a feel for what your followers like to talk about, and that's the best plan for next week you could ask for.
 
 ## FAQ
 

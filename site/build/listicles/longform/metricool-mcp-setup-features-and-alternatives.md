@@ -1,6 +1,6 @@
 ---
 title: Metricool MCP: Setup, Features and Alternatives
-desc: What Metricool's MCP can and can't do from Claude or ChatGPT, how to connect it, what the free plan covers, and which other schedulers offer the same thing.
+desc: What the Metricool MCP can and can't do, how to connect it to Claude or ChatGPT, what the free plan covers, and which other schedulers have an MCP too.
 keyword: metricool mcp
 tags: mcp, metricool, ai
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "metricool.com", "to": ["instagram", "linkedin", "tiktok"]}
 publish: 2027-01-22T14:11:00Z
 ---
-With Metricool's MCP connected, you can ask Claude or ChatGPT "how did last month go?" and get an answer from your own numbers. Below you'll find what it does, how to set it up in a few minutes, and where it stops.
+With the Metricool MCP connected, you can ask Claude or ChatGPT "how did last month go?" and get an answer from your own numbers. Below you'll find what it does, how to set it up in a few minutes, and what it can't do.
 
 We make Capybaroar, which has an MCP of its own, so please weigh our opinions with that in mind. What we say about Metricool comes from its own help pages and pricing page, read in November and December 2026.
 
@@ -19,15 +19,15 @@ Metricool's MCP is an official connection between your Metricool account and AI 
 - Your normal plan limits still apply, so Free stays at 20 scheduled posts a month.
 ::end
 
-## What is an MCP, in one minute?
+## What Is the Metricool MCP?
 
-MCP stands for Model Context Protocol. It's [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) that lets an AI app use other tools, and its makers compare it to a USB-C port: one plug that fits many devices. A company such as Metricool builds the plug once, and any AI app that supports the standard can use it.
+The Metricool MCP is an official connection that lets AI apps such as Claude and ChatGPT work with your Metricool account. MCP stands for Model Context Protocol, [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) for linking AI apps to other tools. Its makers compare it to a USB-C port: a company such as Metricool builds the plug once, and any AI app that supports the standard can use it.
 
-For you, that means the assistant stops guessing. It can look at your real calendar and your real results before it answers. If you'd like the longer version, we wrote [a plain guide to MCP for social media teams](/blog/what-is-mcp-a-guide-for-social-media-teams).
+For you, that means the assistant can look at your real calendar and your real results before it answers, so it has less to guess. If you'd like the longer version, we wrote [a plain guide to MCP for social media teams](/blog/what-is-mcp-a-guide-for-social-media-teams).
 
-## What can Metricool's MCP do?
+## What Can the Metricool MCP Do?
 
-Metricool publishes a clear list of what's in and what's out, which is kind of them. Here it is side by side, from [its help center](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/):
+The Metricool MCP can read your analytics, check your best times and create or edit scheduled posts, and it can't read or answer comments and messages. Metricool publishes a clear list of both sides in [its help center](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/):
 
 | It can | It can't |
 |---|---|
@@ -38,11 +38,11 @@ Metricool publishes a clear list of what's in and what's out, which is kind of t
 | Create and edit scheduled posts | Pull files from Canva or Google Drive |
 | Create posts for review, or send them for review | Manage ad campaigns or SmartLinks |
 
-The reading side is where it shines. Metricool puts a lot of care into analytics, and being able to ask about ad results and organic results in the same chat is a real strength.
+Reading data is what it does best. Metricool puts a lot of care into analytics, and being able to ask about ad results and organic (unpaid) results in the same chat is a real strength.
 
-## How to connect Metricool to Claude
+## How to Connect Metricool MCP to Claude
 
-Metricool is in Claude's directory of connectors, so you don't need a code or a key. These steps are right at the time of writing, and if a name has moved, search for "connectors" in Claude's settings.
+To connect Metricool to Claude, find it in Claude's directory of connectors and sign in, with no code or key to copy. These steps are right at the time of writing, and if a name has moved, search for "connectors" in Claude's settings.
 
 1. In Claude, open the connectors page in your settings.
 2. Look for Metricool in the directory and choose to connect it.
@@ -55,9 +55,9 @@ If you work in Claude Code, which runs in a terminal, one line adds it. Then typ
 claude mcp add --transport http metricool https://ai.metricool.com/mcp
 ::end
 
-## How to connect Metricool to ChatGPT
+## How to Connect Metricool to ChatGPT
 
-Metricool also has an official ChatGPT connector. ChatGPT has renamed this area a few times, from connectors to apps to plugins, so older guides may not match your screen. [OpenAI's current steps](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) look like this:
+To connect Metricool to ChatGPT, install its official connector from the ChatGPT directory and sign in with your Metricool account. ChatGPT has renamed this area a few times, from connectors to apps to plugins, so older guides may not match your screen. [OpenAI's current steps](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) look like this:
 
 1. Open **Plugins** in the ChatGPT sidebar. Metricool's own guide still calls it **Apps**.
 2. Search for Metricool and open it.
@@ -66,39 +66,39 @@ Metricool also has an official ChatGPT connector. ChatGPT has renamed this area 
 
 Which plugins you can install depends on your ChatGPT plan, your workspace and your region. If you can't see Metricool there, a work account's admin may need to allow it first.
 
-## Three prompts to try first
+## Claude and ChatGPT Prompts for Metricool
 
-It's a good idea to begin with questions that only read data. That way you learn how the connection behaves before it touches your calendar.
+Good first prompts for Metricool ask questions that only read data. That way you learn how the connection behaves before it touches your calendar.
 
-::prompt Monthly recap
+::prompt Compare last month's results with the month before
 Use Metricool. For [brand], compare last month with the month before on Instagram and Facebook. Show reach, engagement and my five best posts in a table. Then tell me in three sentences what changed, and say which conclusions are guesses.
 ::end
 
-::prompt Find the gaps in next week
+::prompt Find empty posting times next week
 Use Metricool. Show what's scheduled for [brand] next week by day and network. Then check my best times and tell me which good hours are still empty. Don't create anything yet.
 ::end
 
-::prompt Create one post for review
+::prompt Create one Instagram post for review
 Use Metricool. Write an Instagram caption for [brand] about [topic], under 600 characters, in a friendly tone. Show it to me first. After I say yes, create it for review on [day] at [time].
 ::end
 
 On the Free plan, change the first prompt to "the last 30 days", since that's as far back as Free goes.
 
-Always name the brand, the network and the day. When an account holds several brands, a vague request is the easiest way to end up with a post in the wrong place.
+It helps to name the brand, the network and the day in every request. When an account holds several brands, a vague request can easily put a post in the wrong place.
 
-## What does it cost?
+## How Much Does the Metricool MCP Cost?
 
-The MCP itself has no separate price. You pay for your Metricool plan, plus whatever your AI app costs.
+The Metricool MCP has no separate price, and it's included on every plan, Free too. You pay for your Metricool plan, plus whatever your AI app costs.
 
 ::pricing metricool
 
-Two details are worth knowing before you choose. The Free plan covers one brand and leaves out LinkedIn and X, and it keeps 30 days of metrics, so "compare this quarter with last" won't work there. And the MCP is different from the Metricool API, the version made for developers, which needs the Advanced or Custom plan. For most people the MCP is all they'll ever need.
+The Free plan covers one brand and leaves out LinkedIn and X, and it keeps 30 days of metrics, so "compare this quarter with last" won't work there. The MCP is also different from the Metricool API, the version made for developers, which needs the Advanced or Custom plan. If you only want to use Metricool from a chat, the MCP is enough.
 
 If price is your main question, our page on [Metricool pricing](/blog/what-is-metricool-pricing) goes through the plans brand by brand.
 
-## Alternatives to Metricool's MCP
+## Metricool MCP Alternatives
 
-Many schedulers now have something similar, and they differ mostly in what the assistant is allowed to touch.
+Buffer, Hootsuite, SocialPilot, Postiz, Agorapulse and Capybaroar all have an MCP too. They differ mostly in what the assistant is allowed to do.
 
 | Tool | Who gets it | What stands out |
 |---|---|---|
@@ -113,19 +113,19 @@ The one thing we'd point to in ours is the inbox. Capybaroar's MCP can list comm
 
 ::facts metricool, capybaroar
 
-::capy inbox | Answer comments from the same chat | Ask Claude or ChatGPT which comments are waiting, let it suggest replies, and send the ones you like. Your posts and results are in the same connection. | /mcp | See the Capybaroar MCP
+::capy inbox | Answer comments from Claude or ChatGPT | Ask Claude or ChatGPT which comments are waiting, let it suggest replies, and send the ones you like. Your posts and results are in the same connection. | /mcp | See the Capybaroar MCP
 
-## Which one should you pick?
+## Which Social Media MCP Should You Choose?
 
-Stay with Metricool if you already use it, if ads reporting matters to you, or if you want to try this for free with one brand. It's also the natural choice if you mostly want to talk to your analytics.
+The Metricool MCP is a good choice if you already use Metricool, if ads reporting matters to you, or if you want to try this for free with one brand. It also suits you if you mostly want to ask questions about your analytics.
 
 Buffer is a friendly place to begin when you have one to three channels. Capybaroar makes more sense if you want to plan, post and answer comments from the chat, or if you'd like flat plans that start at $15 a month for five channels. We don't have a free plan, but the 14-day trial needs no card.
 
 ::product arrowsterr | Once your assistant can read your social results, the next thing to ask is whether ChatGPT and Claude mention your brand when people ask for advice.
 
-## Ask it one question tonight
+## Conclusion
 
-Connect the account you already have and ask for last month's recap. You'll know within one answer whether talking to your numbers suits you, and your calendar will still be exactly as you left it.
+The Metricool MCP is a handy way to ask Claude or ChatGPT about your results and to create scheduled posts, and it works on every plan. A nice first step is to connect the account you already have and ask for a recap of the last 30 days. You'll soon know whether you like asking about your results this way, and your calendar will still be exactly as you left it.
 
 ## FAQ
 
@@ -135,8 +135,8 @@ Yes, it's included on every Metricool plan, and Free counts. The free plan's lim
 ### Can Claude publish a post right away through Metricool?
 Metricool's list covers creating and editing scheduled posts, and creating posts for review. For anything urgent, it's safest to publish inside Metricool so you can see it go out.
 
-### Does the Metricool MCP work with other AI apps?
-Metricool gives a server address, `https://ai.metricool.com/mcp`, so an AI app that accepts remote MCP servers may be able to use it. Claude and ChatGPT are the two with official connectors.
+### What is the Metricool MCP server URL?
+The server address is `https://ai.metricool.com/mcp`. Another AI app that accepts remote MCP servers may be able to use it, and Claude and ChatGPT are the two with official connectors.
 
 ### Can I use Metricool and Capybaroar in the same chat?
 Yes, as long as both are connected. Name the tool in each request, for example "use Metricool for the numbers", so the assistant doesn't mix them up.

@@ -1,6 +1,6 @@
 ---
 title: Bulk Scheduling: How to Personalize Posts Across Many Accounts
-desc: Schedule posts for many accounts in one go and still sound local. A worked example with a spreadsheet formula, a ready CSV, and the limits of five tools.
+desc: Bulk scheduling for many accounts with posts that still sound local: a worked example, a spreadsheet formula, a ready CSV and the limits of five tools.
 keyword: bulk scheduling
 tags: bulk scheduling, multiple accounts, csv
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
 publish: 2027-03-16T20:57:00Z
 ---
-It's possible to schedule posts for ten accounts in one sitting and still have each one sound as if it was written for the people who follow it. It works when you decide early which parts stay the same and which parts change, then let a spreadsheet do the repetitive bit.
+With bulk scheduling, you can book posts for ten accounts in one sitting and still have each one sound as if it was written for the people who follow it. It works when you decide early which parts stay the same and which parts change, then let a spreadsheet do the repetitive bit.
 
 This is for anyone who looks after several branches, client accounts or regional pages. If you've ever pasted the same post ten times and changed the town name by hand, you'll like the next part.
 
@@ -19,15 +19,15 @@ Write one core message, then list the details that differ for each account, such
 - Keep different clients or brands on separate rows, so their details can't mix.
 ::end
 
-## What bulk scheduling does well
+## What Is Bulk Scheduling?
 
 [Bulk scheduling](/social-media-terms/bulk-scheduling) means adding many posts to your calendar at once, usually from a file. It saves the most time on posts you can plan ahead: weekly offers, class times, tips and event reminders.
 
 It's a poor fit for anything that depends on the day, such as a reply to news or a photo from this morning. It helps to leave a few slots open each week for those, so the accounts stay steady without feeling automated.
 
-## Decide what changes and what stays
+## Which Parts of a Bulk Post Should You Personalize?
 
-Before you open a sheet, take your message apart. Say you run three gyms under one name and you're opening on a public holiday.
+The parts to personalize are the ones that belong to a single account: the place, the person, the picture and the link. The news and the tone can stay the same for everyone. Say you run three gyms under one name and you're opening on a public holiday.
 
 | Part of the post | Same for everyone | Different for each gym |
 |---|---|---|
@@ -40,9 +40,9 @@ Before you open a sheet, take your message apart. Say you run three gyms under o
 
 The person and the picture do the most to make a post feel local. A town name in the text is easy to spot as a fill-in, but followers know Coach Maya's face and the blue wall behind her. If you only have time to personalize two things, choose those.
 
-## Build the posts with one formula
+## How to Personalize Bulk Posts With a Spreadsheet Formula
 
-Make a sheet with one row for each account and a column for each detail:
+A spreadsheet formula can write most of each post for you by joining your fixed text to the details that change. Make a sheet with one row for each account and a column for each detail:
 
 | A: Gym | B: Coach | C: First line | D: Link |
 |---|---|---|---|
@@ -58,11 +58,11 @@ In the next column, join the pieces together. The `&` sign glues text to a cell:
 
 Drag it down and you have three posts. The first reads: "Northgate, we're keeping the lights on this Monday. Maya is teaching a free class at 10, and you can bring a friend. Save your spot: example.com/northgate"
 
-Notice that column C holds a whole first line, written by hand for each gym. That's the small cheat that makes this work. People decide from the first line whether to keep reading, so it's worth writing that part yourself and letting the formula handle the rest.
+Notice that column C holds a whole first line, written by hand for each gym. People often decide from the first line whether to keep reading, so it's worth writing that part yourself and letting the formula handle the rest.
 
-## Turn it into a file your scheduler can read
+## How to Make a CSV File for Bulk Scheduling
 
-Most tools read a CSV file, which is a spreadsheet saved as plain text. In Capybaroar, our own scheduler, the three gym posts would look like this:
+To make a file for bulk scheduling, save your spreadsheet as a CSV, which is a plain text version that most tools can read. In Capybaroar, our own scheduler, the three gym posts would look like this:
 
 ::code gym-holiday.csv
 date,time,channels,text,media url,campaign
@@ -77,9 +77,9 @@ If a post should go to more than one channel with the same words, list them in o
 
 ::capy composer | One post, a different version for each account | Write the shared text once, then open any channel and change its words without touching the others. | /bulk-scheduling | See bulk scheduling
 
-## How five tools handle a bulk file
+## Bulk Scheduling Tools: Post Limits Compared
 
-Each tool has its own template and limits, so download a fresh one before you begin.
+Most of these bulk scheduling tools take between 100 and 500 posts in a file on their paid plans. Each one has its own template, so download a fresh copy before you begin.
 
 | Tool | Posts per file | How you choose accounts |
 |---|---|---|
@@ -91,22 +91,22 @@ Each tool has its own template and limits, so download a fresh one before you be
 
 Buffer's way takes more clicks with many accounts, but it's easy to understand, and it suits people whose channels all say different things. Already have a file for Buffer or Hootsuite? Capybaroar's Bulk screen reads both as they are. For the full steps, see [how to bulk schedule from a CSV](/blog/how-to-bulk-schedule-social-posts-from-a-csv).
 
-## Keep it from feeling copied
+## How to Avoid Duplicate Posts Across Accounts
 
-Some of your followers will follow two branches. When both post the same sentence at 9:00, it looks a bit robotic, and it's easy to avoid:
+To keep posts on several accounts from looking like duplicates, change the time, the picture and a few of the words. Some of your followers will follow two branches, and when both post the same sentence at 9:00, it looks a bit robotic. These habits help:
 
 - **Leave some space.** Give each account its own time, even if it's only 15 minutes apart. Local habits differ anyway.
 - **Swap the picture first.** Two posts with different photos feel different, even when half of the text matches.
 - **Write three versions of the call to action.** "Save your spot", "Bring a friend" and "Come say hi" can rotate through your rows.
 - **Tag with care.** Typing @name in a sheet doesn't always make a link. On LinkedIn, for example, a mention has to be [tied to the exact account](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format?view=li-lms-2026-10), or it shows as plain text. Check the first one after it goes live before you use the same tag in thirty rows.
 
-As for reach, the official pages we've read about duplicate content are mostly about reusing other people's work. They don't say your own similar posts on sister accounts get punished, and they don't promise the opposite either. Different photos and first lines are a sensible middle road.
+As for reach, the official pages we've read about duplicate content are mostly about reusing other people's work. They don't say your own similar posts on sister accounts get punished, and they don't promise the opposite either. Different photos and first lines are a sensible choice either way.
 
-## Read it before you press the button
+## How to Check a Bulk Upload Before You Schedule It
 
-It's easy to send Harbor's link to Old Town by mistake. A slow read of the whole batch takes a few minutes and catches nearly everything.
+Read the whole bulk upload once, slowly, before you schedule it. It's easy to send Harbor's link to Old Town by mistake, and a few minutes of reading catches most slips like that.
 
-::checklist Before you import
+::checklist Checklist before you import a bulk file
 - Each account's name, link and picture belong together
 - Every date has the same format, and the times are in the right time zone
 - No cell still shows a formula error or an empty gap where a name should be
@@ -118,20 +118,20 @@ If a teammate or a client should check them too, save the batch as drafts first.
 
 ::product arrowsterr | If each of your branches has its own page on your website, the same local details can help people nearby find that page on Google.
 
-## Try it with three rows
+## Conclusion
 
-Pick one message for next week and make three rows for three accounts, with a first line you've written yourself for each. Import them as drafts and read them side by side. If you'd be happy to see all three in your own feed, you've got a system, and a fourth account is only one more row.
+Bulk scheduling can still sound personal when you write each first line yourself and let a spreadsheet fill in the rest. To try it, pick one message for next week and make three rows for three accounts. Import them as drafts and read them side by side. If you'd be happy to see all three in your own feed, you've got a system, and a fourth account is only one more row.
 
 ## FAQ
 
 ### Can each account have its own picture in a bulk upload?
 Yes, as long as the tool's file has a column for media. Each row carries its own link, and that link has to open the picture itself without a login.
 
-### How far ahead should I bulk schedule?
+### How far ahead should I bulk schedule posts?
 Two to four weeks is a comfortable range for many teams. Prices, staff and opening hours change, and a post from three months ago can be wrong without anyone noticing.
 
-### What happens if one row has a mistake?
+### What happens if one row in a bulk upload has a mistake?
 It depends on the tool. Capybaroar shows the problem in red before you import, Metricool skips rows with errors, and Buffer leaves out extra rows without a message, so count your posts afterwards.
 
-### Can AI help me personalize the posts?
+### Can AI help me personalize bulk posts?
 Yes. Give it your core message and the table of details, and ask for a different first line for each account. Check the names and links yourself, since that's where a small slip would hurt most.

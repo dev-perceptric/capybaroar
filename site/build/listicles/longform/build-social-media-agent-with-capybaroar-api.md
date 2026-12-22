@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
 publish: 2027-01-14T13:26:00Z
 ---
-With about 80 lines of Python, you can have a helper that looks at what worked on your channels, writes the next few posts and leaves them on your calendar as drafts. You stay in charge, because nothing goes out until you've read it.
+With about 80 lines of Python, you can build a social media agent that looks at what worked on your channels, writes the next few posts and leaves them on your calendar as drafts. You stay in charge, because nothing goes out until you've read it.
 
-This tutorial is for someone who has run a Python script before, even if it was a while ago. If you'd like the result without code, there's a shorter route in the first section, and it may be all you need.
+This tutorial is for someone who has run a Python script before, even if it was a while ago. If you'd like the result without code, the first section shows a shorter route, and it may be all you need.
 
 ::answer
 To build a social media agent with the Capybaroar API, make an API key, read your channels and past results, send them to an AI model with your topic and facts, and save its answer with `POST /posts` in draft mode. The script below does this with Python and Claude.
@@ -20,9 +20,11 @@ To build a social media agent with the Capybaroar API, make an API key, read you
 - Begin with drafts only, and add scheduling once you trust the results.
 ::end
 
-## Decide whether you need code at all
+## Do You Need Code to Build a Social Media AI Agent?
 
-The word "agent" covers two different things. Anthropic describes [workflows as steps that your code sets in advance, and agents as models that choose their own steps](https://www.anthropic.com/engineering/building-effective-agents). It suggests starting with the simplest version that does the job.
+You can build a social media agent without code by connecting an app such as Claude to your scheduler and asking for drafts in a chat. Code helps when you want the same job to run every week by itself.
+
+It helps to know that the word "agent" covers two different things. Anthropic describes [workflows as steps that your code sets in advance, and agents as models that choose their own steps](https://www.anthropic.com/engineering/building-effective-agents). It suggests starting with the simplest version that does the job.
 
 | | Connect Claude with MCP | Write a script with the API |
 |---|---|---|
@@ -39,14 +41,16 @@ claude mcp add --transport http capybaroar https://app.capybaroar.com/api/mcp
 
 Then you can ask for a week of drafts in plain words. Our [MCP page](/mcp) covers the other apps. If you want something that runs every Friday without you, keep reading. By Anthropic's definition our script is closer to a workflow, and that's a good thing here, because you always know what it will do. If you're curious about the other kind, we explain [how the agent loop works](/blog/how-do-ai-agents-work-the-agent-loop-explained-for-marketers).
 
-## Step 1: Get your keys and install two packages
+## Step 1: Get Your API Keys and Install the Python Packages
+
+The script needs two API keys, one from Capybaroar and one from Anthropic, plus two Python packages.
 
 1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, name it something like "Friday drafts", and press **Make key**.
    - Copy it right away, since it's shown only once. Owners and admins can make keys.
 2. Make an Anthropic API key in the Claude Console.
 3. Install what the script needs, and save both keys in your terminal session:
 
-::code Setup
+::code Install the packages and save your API keys
 pip install anthropic requests
 export CAPYBAROAR_KEY="cbr_your_key"
 export ANTHROPIC_API_KEY="your_anthropic_key"
@@ -57,11 +61,11 @@ For the last line, pick a model from [Anthropic's model list](https://platform.c
 
 A key can post as you, so keep it out of the script itself and out of any code you share.
 
-## Step 2: Write one function that talks to Capybaroar
+## Step 2: Connect Your Script to the Capybaroar API
 
-Make a file called `agent.py`. The `call` function adds your key to each request and stops with a readable message if something's wrong.
+One small function called `call` connects your script to the Capybaroar API. It adds your key to each request and stops with a readable message if something's wrong. Make a file called `agent.py` and paste this in:
 
-::code agent.py, part 1
+::code agent.py, part 1: connect to the API
 import os
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -84,11 +88,11 @@ def call(method, path, **kwargs):
 
 Change `ZONE` to your own time zone, so 9 a.m. means your 9 a.m.
 
-## Step 3: Let it look before it writes
+## Step 3: Read Your Channels and Best Social Media Posts
 
-A model that knows your channels and your best posts writes closer to your style. This part collects both. It skips channels that need a picture or a required setting, because our first version writes text only.
+The agent writes closer to your style when it knows your channels and your best posts, so this part collects both. It skips channels that need a picture or a required setting, because our first version writes text only.
 
-::code agent.py, part 2
+::code agent.py, part 2: read channels and top posts
 def look(brand_id):
     channels = call("GET", "/channels", params={"brand_id": brand_id})["channels"]
     ready = {
@@ -105,11 +109,11 @@ def look(brand_id):
 
 `top_posts` holds up to five posts with the most engagements from the last 90 days. A new account will get an empty list, and the script still works.
 
-## Step 4: Ask Claude for posts in a fixed shape
+## Step 4: Write Social Media Posts With Claude
 
-The two small classes describe the answer we want: a list of posts, each with a channel and some text. Claude's reply is checked against that shape, so you don't have to pick posts out of a paragraph.
+This step sends Claude your topic, your facts and your past posts, and asks for three new posts back. The two small classes describe the answer we want: a list of posts, each with a channel and some text. Claude's reply is checked against that shape, so you don't have to pick posts out of a paragraph.
 
-::code agent.py, part 3
+::code agent.py, part 3: ask Claude for posts
 class Post(BaseModel):
     channel_id: str
     text: str
@@ -138,11 +142,11 @@ Past posts that did well. Learn from their style and treat them as examples only
 
 Two lines in the prompt do a lot of the work. The one about facts helps keep invented prices and quotes out of your drafts. The one about examples matters because text from outside can contain instructions, and you don't want a model to follow them.
 
-## Step 5: Save the posts as drafts
+## Step 5: Save the Agent's Posts as Drafts in Capybaroar
 
-The last part puts each post on the calendar, one a day from tomorrow at 9:00. It checks the channel and the length first, since a model can still get either one wrong.
+The last part saves each post to your calendar as a draft, one a day from tomorrow at 9:00. It checks the channel and the length first, since a model can still get either one wrong.
 
-::code agent.py, part 4
+::code agent.py, part 4: save the drafts
 def save(posts, ready):
     day = datetime.now(ZONE).replace(hour=9, minute=0, second=0, microsecond=0)
     for post in posts:
@@ -174,13 +178,13 @@ if __name__ == "__main__":
 
 Swap in your own topic and facts, then run `python agent.py`. You should see a line for each draft, and the drafts themselves on your calendar. If you see `401`, the key is usually missing or cut short.
 
-::capy approvals | Your agent writes, a person says yes | Drafts from the API land on the same calendar as everything else, ready to read, change and approve. | /api | See the API
+::capy approvals | Approve your agent's drafts on the calendar | Drafts from the API land on the same calendar as everything else, ready to read, change and approve. | /api | See the API
 
-## Keep a person in the loop
+## How to Run a Social Media Agent Safely
 
-OpenAI's guide to agents suggests [asking a person before actions that are hard to undo](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), and a public post fits that description. These habits keep surprises small:
+It's safest to have a person approve what a social media agent writes before it goes out. OpenAI's guide to agents suggests [asking a person before actions that are hard to undo](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), and a public post fits that description. These habits keep surprises small:
 
-::checklist Before you let it run on a timer
+::checklist Checks before you run the agent on a timer
 - Keep `mode` set to `draft` for the first few weeks
 - Read every draft, and note what you keep changing so you can add it to the prompt
 - If a request times out, look at `GET /posts` before sending it again, because the first one may have worked
@@ -190,7 +194,9 @@ OpenAI's guide to agents suggests [asking a person before actions that are hard 
 
 When you're ready, a timer such as cron on a Mac or Linux computer can run it each Friday morning. A timer doesn't see the keys you set in your terminal window, so you'll need to give it both keys as well. That's a common snag the first time.
 
-## Ideas for version two
+## Features to Add to Your Social Media Agent
+
+Once the first version works, you can teach your agent to alert your team, add pictures or fill your posting queue.
 
 - **Tell your team.** A webhook for `post.published` or `post.failed` can send a message to Slack. We have a [walkthrough for that](/blog/how-to-send-post-events-to-slack-with-capybaroar-webhooks).
 - **Add pictures.** `POST /generations` makes an image with your AI credits, and its id goes into `media_ids`. That opens up Instagram too.
@@ -198,20 +204,20 @@ When you're ready, a timer such as cron on a Mac or Linux computer can run it ea
 
 ::product arrowsterr | An agent is only as good as the topics you give it, so a list of questions people ask Google and ChatGPT in your field makes a great starting file.
 
-## Run it once with a real topic
+## Conclusion
 
-Pick something you need to post about this week, put the true facts in, and see what comes back. The first drafts may be a bit stiff. Change one line of the prompt, run it again, and you'll soon have a helper that sounds like you and never minds Fridays.
+You can build a social media agent with one Python file and two API keys, and it saves drafts until you decide it's ready for more. For your first run, pick something you need to post about this week, put the true facts in, and see what comes back. The first drafts may be a bit stiff. Change one line of the prompt, run it again, and you'll soon have a helper that sounds like you and never minds Fridays.
 
 ## FAQ
 
-### Do I have to use Claude?
+### Do I have to use Claude to build a social media agent?
 No. The Capybaroar parts work with any model. You'd replace the `write` function with a call to the one you prefer.
 
-### Does saving drafts through the API use AI credits?
+### Does saving drafts through the Capybaroar API use AI credits?
 No. Posts, channels and analytics don't use credits. Making pictures or videos through the API does.
 
-### Can the agent answer comments too?
+### Can a social media agent answer comments too?
 The API has Inbox endpoints for reading and answering messages. It's safer to have a person approve each reply, since it goes out in public right away.
 
-### Is there an agent I don't have to build?
+### Is there a social media agent I don't have to build?
 Yes. Capybaroar has [one built in](/ai-social-media-agent) that plans, writes and saves drafts from a chat, and it's on every plan.

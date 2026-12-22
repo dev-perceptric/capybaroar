@@ -1,6 +1,6 @@
 ---
 title: How to Write a LinkedIn Post That Gets Comments
-desc: Write LinkedIn posts people want to answer: pick a topic they have a story about, ask one narrow question, and see a weak post rewritten line by line.
+desc: How to write a LinkedIn post that gets comments: pick a topic people have a story about, ask one narrow question, and see a weak post rewritten.
 keyword: how to write a linkedin post that gets comments
 tags: linkedin, comments, writing, engagement
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "thread", "network": "linkedin"}
 publish: 2027-03-15T17:17:00Z
 ---
-People comment when a post gives them something easy to say, and you can build that into almost any idea you already have. You'll see how with a shape you can reuse and a weak post rewritten line by line.
+People comment when a post gives them something easy to say, and you can build that into almost any idea you already have. This guide shows you how to write a LinkedIn post that gets comments, with a shape you can reuse and a weak post rewritten from start to finish.
 
 If your last few posts got some likes and no comments, that's very common, and it rarely means the writing was bad. Often the post was complete. It made its point, tied it up neatly, and left the reader with nothing to add.
 
@@ -20,15 +20,15 @@ To get comments on LinkedIn, write about something your readers have lived throu
 - **Avoid** lines like "Comment YES if you agree", because LinkedIn says it's showing less of that.
 ::end
 
-## Why people like a post and don't comment
+## Why Do LinkedIn Posts Get Likes but No Comments?
 
-A like costs nothing. A comment has a person's name and job title on it, and their boss may see it, so people stop and ask themselves two questions. Do I have something to say? Will I look silly saying it?
+LinkedIn posts often get likes and no comments because a like costs nothing, while a comment asks people to say something in public. It has their name and job title on it, and their boss may see it, so they stop and ask themselves two questions. Do I have something to say? Will I look silly saying it?
 
 Your job as the writer is to make both answers easy. That's why "What do you think about leadership?" gets silence, while "What's the first thing you do on a Monday before you open your email?" gets a row of answers. Everybody has a Monday, and nobody can be wrong about theirs.
 
-## Pick a topic people already have a story about
+## What to Write About to Get LinkedIn Comments
 
-Before you write, try this quick check: could five people you know answer it from memory, in one line, on their phone? If they'd have to look something up, it's a fine topic for an article and a hard one for comments.
+To get comments on LinkedIn, write about something your readers already have a story about. Before you write, try this quick check: could five people you know answer it from memory, in one line, on their phone? If they'd have to look something up, it's a fine topic for an article and a hard one for comments.
 
 | Hard to answer | Easy to answer |
 |---|---|
@@ -42,7 +42,9 @@ Each question on the right asks about one thing, and that thing comes from the r
 
 Where do these come from? Your own week is the best source. Look for something a customer asked you, a decision you argued about, or a habit you changed. If you're short on material, our guide to [finding content inspiration on LinkedIn](/blog/find-content-inspiration-on-linkedin) has more places to look.
 
-## A shape you can use again and again
+## How to Write a LinkedIn Post That Gets Comments
+
+A good shape for a LinkedIn post that gets comments is one real moment, what you did about it, what you're still unsure of, and one question. Here's how to write each part:
 
 1. **Open with the moment.** Start where something happened: "A customer sent back a cake on Saturday." People see only the first lines before they have to tap to read more, so the interesting part has to be up there.
 2. **Tell what you did, briefly.** Three to five short lines are enough. Include one real detail, like a price or what someone said, because details are what people respond to.
@@ -52,11 +54,11 @@ Where do these come from? Your own week is the best source. Look for something a
 
 A LinkedIn post can hold [3,000 characters](https://www.linkedin.com/help/linkedin/answer/a528176). You'll rarely need them all here, since a long post gives people more to read before they get to your question.
 
-## Before and after: one post, rewritten
+## LinkedIn Post Example: Before and After
 
-Here's an invented example. Say you run a small bakery and want to write about pricing.
+This LinkedIn post example shows how a real moment and a narrow question make the same idea easier to answer. It's invented: say you run a small bakery and want to write about pricing.
 
-::copy Before: complete, and hard to answer | linkedin
+::copy Before: a LinkedIn post that's hard to answer | linkedin
 Pricing is one of the biggest challenges for small businesses today.
 
 It's important to know your value and charge accordingly. Customers will respect you for it.
@@ -68,7 +70,7 @@ Do you agree?
 
 Nothing in it is wrong. But "Do you agree?" can only get a yes, and there's no story to hook into. Now the same idea with a moment in it:
 
-::copy After: a moment, a doubt, a question | linkedin
+::copy After: a LinkedIn post that's easy to answer | linkedin
 I raised the price of our sourdough by 80 cents on Monday, and I felt sick about it all weekend.
 
 Flour had gone up twice since spring. I'd been covering the difference myself and telling nobody.
@@ -82,9 +84,9 @@ If you've raised your prices, did you explain it to customers or change the numb
 
 The second version gives people three ways in. They can answer the question, share how they felt, or tell the baker something about the card.
 
-And here's the same shape with the blanks open, for you to fill in:
+And here's the same shape as a template, for you to fill in:
 
-::copy Your turn | linkedin
+::copy LinkedIn post template that invites comments | linkedin
 I [did something small but real] on [day], and [how you honestly felt about it].
 
 [What had been building up to it, in one or two lines.]
@@ -96,9 +98,9 @@ I still don't know [the part you're unsure about].
 If you've [been in the same spot], did you [option A] or [option B]?
 ::end
 
-## Questions that tend to get answers
+## Questions to Ask on LinkedIn to Get Comments
 
-When the story is done and the last line won't come, borrow one of these and adjust it:
+Good questions to ask on LinkedIn are about one thing your reader did, chose or changed their mind about. When the story is done and the last line won't come, borrow one of these and adjust it:
 
 - What did you try first, and would you do it again?
 - Which of these two would you pick, and what's the reason?
@@ -106,27 +108,27 @@ When the story is done and the last line won't come, borrow one of these and adj
 - When did you last change your mind about [topic]?
 - What would you tell someone in their first week of [job]?
 
-Then there are lines to leave behind. In March 2026, [LinkedIn said](https://news.linkedin.com/2026/ImprovingTheFeed) it's showing less engagement bait, such as posts asking people to comment to show they agree. Asking for a word in exchange for a PDF comes close to the same thing, so an open link is the kinder way to share a file.
+Some lines are better left out. In March 2026, [LinkedIn said](https://news.linkedin.com/2026/ImprovingTheFeed) it's showing less engagement bait, such as posts asking people to comment to show they agree. Asking for a word in exchange for a PDF comes close to the same thing, so an open link is the kinder way to share a file.
 
-## Does a picture help?
+## Do Pictures Help a LinkedIn Post Get Comments?
 
-It may. LinkedIn's own [advice for Pages](https://business.linkedin.com/advertise/linkedin-pages/best-practices) says images typically get twice the comment rate, though it doesn't say how that was measured. A plain photo from your real work, like the card on the counter, usually suits a story better than a stock picture.
+A picture may help a LinkedIn post get more comments. LinkedIn's own [advice for Pages](https://business.linkedin.com/advertise/linkedin-pages/best-practices) says images typically get twice the comment rate, though it doesn't say how that was measured. A plain photo from your real work, like the card on the counter, usually suits a story better than a stock picture.
 
 Polls are tempting because they're easy to answer. People can vote without writing a word, though, so if comments are what you're after, a question in the text gives them a better reason to type.
 
-## Stay for the replies
+## Does Replying to LinkedIn Comments Help?
 
-Try to post when you'll be free for a while afterward. The first person to comment is a little brave, and a real answer from you shows everyone else that somebody's home.
+Replying to LinkedIn comments goes with more engagement, so try to post when you'll be free for a while afterward. The first person to comment is a little brave, and a real answer from you shows everyone else that somebody's listening.
 
-There's some data behind this too. [Buffer looked at nearly 2 million posts](https://buffer.com/resources/state-of-social-media-engagement-2026/) and estimated about 30% more engagement on LinkedIn when the author replied to comments. It's a link and doesn't prove cause, but it's a pleasant way to spend ten minutes. If you get stuck on what to say, we have [eight comment templates](/blog/linkedin-comment-templates), two of them for your own posts.
+[Buffer looked at nearly 2 million posts](https://buffer.com/resources/state-of-social-media-engagement-2026/) and estimated about 30% more engagement on LinkedIn when the author replied to comments. It's a link and doesn't prove cause, but it's a pleasant way to spend ten minutes. If you get stuck on what to say, we have [eight comment templates](/blog/linkedin-comment-templates), two of them for your own posts.
 
 ::product arrowsterr | A question that fills your comments is often one people type into Google or ask ChatGPT too, so it's a promising topic for your next article.
 
-## When you have the idea and can't find the words
+## AI Prompt for a LinkedIn Post That Gets Comments
 
-An AI assistant can help you shape a post, as long as the story comes from you. This prompt asks for your facts first, so it doesn't fill the gaps with made-up ones:
+An AI assistant can help you write a LinkedIn post that gets comments, as long as the story comes from you. This prompt asks for your facts first, so it doesn't fill the gaps with made-up ones:
 
-::prompt Turn my story into a post people can answer
+::prompt Turn my story into a LinkedIn post that gets comments
 I want to write a LinkedIn post that my readers will want to comment on. My readers are [who they are].
 
 Here's what happened, in rough notes: [what happened, when, what was said, how you felt, what you're unsure about]
@@ -137,22 +139,22 @@ Then write the post in plain words, under 900 characters. Start in the middle of
 
 In Capybaroar, our own [LinkedIn scheduler](/linkedin-post-scheduler), you can do the same inside the post editor. The **Rewrite** menu has an option for a stronger first line, and you can tell it in your own words what to change. For company Pages, comments then arrive in Capybaroar's inbox, where you can like and answer them. Comments on a personal profile stay on LinkedIn.
 
-::capy composer | Write it, check the first lines, book it | Preview your LinkedIn post in Capybaroar, try a stronger opening, and pick a time when you'll be around to reply. | /linkedin-post-scheduler | See LinkedIn scheduling
+::capy composer | Preview and schedule your LinkedIn post | Preview your LinkedIn post in Capybaroar, try a stronger opening, and pick a time when you'll be around to reply. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-## Write one about this week
+## Conclusion
 
-Think back over the last five days and find one moment that made you laugh, worry or change your mind. Write it in six lines, add the part you're unsure about, and ask one narrow question. If you get two thoughtful comments, that's a real conversation, and it's a lovely place to build from.
+A LinkedIn post gets more comments when it gives people something easy and personal to say, so a small true story and one narrow question go a long way. To write yours, think back over the last five days and find one moment that made you laugh, worry or change your mind. Write it in six lines, add the part you're unsure about, and ask one narrow question. If you get two thoughtful comments, that's a real conversation, and it's a lovely place to build from.
 
 ## FAQ
 
-### How many comments is a good number?
+### How many comments is good for a LinkedIn post?
 Compare a post with your own last ten, since account sizes vary so much. Going from none to three is real progress, and three people who might buy from you beat thirty strangers.
 
-### Do hashtags help a post get comments?
+### Do hashtags help a LinkedIn post get comments?
 We haven't seen LinkedIn say that they do. One or two won't get in the way of a good story, but your time is better spent on the first line and the last one.
 
-### Should I comment on my own post?
+### Should I comment on my own LinkedIn post?
 You can add a first comment with a link or an extra detail, and it's handy for keeping the post tidy. Wait for other people before you say more, so the thread doesn't look like a conversation with yourself.
 
-### What if nobody comments at all?
+### What if nobody comments on my LinkedIn post?
 It happens to everyone, and nobody but you will remember it. Try the same story a month later with a narrower question, or send the post to one coworker who has been through it and ask what they think.

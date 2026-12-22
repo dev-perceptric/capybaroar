@@ -1,6 +1,6 @@
 ---
 title: What Is Postiz Pricing in 2027?
-desc: Postiz costs $29 to $99 a month, depending on your channels. See what each plan adds, how much AI you get, and what running it yourself means for cost.
+desc: Postiz pricing runs from $29 to $99 a month, depending on your channels. See what each plan adds, how much AI you get, and what self-hosting means for cost.
 keyword: postiz pricing
 tags: postiz, pricing, open source, ai
 kind: pricing
@@ -9,7 +9,7 @@ product: arrowsterr
 cover: {"type": "price", "tool": "postiz.com"}
 publish: 2027-01-22T20:29:00Z
 ---
-For $29 a month, Postiz gives you five channels and as many posts as you care to write. The next three plans add channels, people and AI, and this page will help you see which step is worth taking.
+Postiz pricing starts at $29 a month, and that gives you five channels and as many posts as you care to write. The next three plans add channels, people and AI, and this page will help you see which step is worth taking.
 
 Our numbers come from [Postiz's pricing page](https://postiz.com/pricing), read in November 2026. Capybaroar, the scheduler we make, costs exactly the same as Postiz on two of the four steps, so the comparison near the end is about what you get for equal money.
 
@@ -20,7 +20,9 @@ Postiz has four plans: Standard at $29 a month, Team at $39, Pro at $49 and Ulti
 - There's no free hosted plan, but Postiz is open source, so you can run it on your own server.
 ::end
 
-## The four plans
+## Postiz Pricing Plans
+
+Postiz has four plans, at $29, $39, $49 and $99 a month, and the main difference is how many channels you can connect.
 
 ::pricing postiz
 
@@ -28,9 +30,11 @@ The page has a switch for monthly and yearly billing, and it opened on monthly w
 
 ::shot postiz | pricing
 
-A channel here is one connected account, going by how the plans are described. If you run several Facebook Pages, ask whether each one counts. The question is on Postiz's own list, so you won't be the first.
+A channel here is one connected account, going by how the plans are described. If you run several Facebook Pages, ask whether each one counts before you pick a plan.
 
-## What each step adds
+## What's Included in Each Postiz Plan?
+
+Each Postiz plan adds channels and more AI than the one before it, and unlimited team members start on Team.
 
 | | Standard | Team | Pro | Ultimate |
 |---|---|---|---|---|
@@ -43,25 +47,27 @@ A channel here is one connected account, going by how the plans are described. I
 
 *Clipping* means the AI cuts a long video into short ones, and Postiz counts it in minutes.
 
-Look at how small the first two steps are. Ten dollars takes you from 5 channels to 10 and opens the door to your whole team, and ten more takes you to 30. If you're hesitating between Team and Pro and you have eight or nine channels already, Pro will probably save you a change of plan later.
+The first two steps up are small. Ten dollars takes you from 5 channels to 10 and lets your whole team in, and ten more takes you to 30. If you're hesitating between Team and Pro and you have eight or nine channels already, Pro will probably save you a change of plan later.
 
 Going from Pro to Ultimate roughly doubles the price. That one makes sense for an agency with more than 30 accounts, and for few others.
 
-## What every plan includes
+## How Much Does the Postiz API Cost?
 
-You don't have to pay more to get the technical parts, and that's unusual. All four plans come with the API, webhooks (messages that tell your other software when something happens), a command-line tool, and the connection that lets Claude, ChatGPT and other AI apps schedule for you.
+The Postiz API doesn't cost extra, because every plan includes it, starting with Standard at $29 a month. All four plans come with the API, webhooks (messages that tell your other software when something happens), a command-line tool, and the connection that lets Claude, ChatGPT and other AI apps schedule for you.
 
 The everyday features are the same on each plan too: analytics, repeated posts, automatic posts from an RSS feed, comments under your own posts, and a picture editor. So the choice comes down to channels, people and the amount of AI.
 
-## What does it cost to run Postiz yourself?
+## How Much Does It Cost to Self-Host Postiz?
 
-Postiz is open source, which means the code is public and you can install it on a server of your own. You'd pay a hosting company for that server, and you'd pay with your time for updates, backups and the odd evening of fixing things.
+Self-hosting Postiz costs whatever you pay a hosting company for a server, plus your own time. Postiz is open source, which means the code is public and you can install it on a server of your own. The time goes into updates, backups and the odd evening of fixing things.
 
 There's another part that newcomers don't always expect. Networks such as Facebook and LinkedIn usually want each app that posts to them to be approved, and when you host the tool yourself, that app is yours. Postiz's pricing page has questions about a self-hosted service and about paying for app approval, so it seems to offer some help with this. Ask for a price if you're tempted.
 
 If you're happy in a terminal, self-hosting can be a satisfying project. If you've never set up a server, $29 a month is likely cheaper than the hours you'd spend.
 
-## Postiz and Capybaroar at the same size
+## Postiz vs Capybaroar Pricing
+
+Capybaroar costs less than Postiz for 5 or 10 channels, and the two cost the same for 30 or 100.
 
 | Channels | Postiz | Capybaroar |
 |---|---|---|
@@ -70,7 +76,7 @@ If you're happy in a terminal, self-hosting can be a satisfying project. If you'
 | 30 | $49, unlimited people | $49, unlimited people |
 | 100 | $99, unlimited people | $99, unlimited people |
 
-We cost less on the two smaller sizes, and from 30 channels up the price is equal. So think about these differences instead:
+Price won't settle it from 30 channels up, so these differences will probably matter more:
 
 - **Networks.** Postiz lists more than 30, including Reddit, Google Business and Slack. Capybaroar posts to 14.
 - **AI video.** Postiz Pro includes 30 AI videos a month. Ours come out of a shared pool of credits, and 2,500 credits on Pro cover around 14 short videos if you spend them on nothing else. For a lot of AI video, Postiz gives you more.
@@ -79,13 +85,15 @@ We cost less on the two smaller sizes, and from 30 channels up the price is equa
 
 Our trial is 14 days without a card, and all the limits are on our [pricing page](/pricing).
 
-::capy inbox | Comments are part of the price | Every plan, the $15 one included, has an inbox where you can read and answer comments from the networks it covers. | /pricing | See what each plan includes
+::capy inbox | A comment inbox on every plan | Every plan, the $15 one included, has an inbox where you can read and answer comments from the networks it covers. | /pricing | See what each plan includes
 
 ::product arrowsterr | If AI is going to write a good share of your posts, give it topics people care about, and this shows you what they ask Google and ChatGPT.
 
-## Your trial week, planned
+## How to Test Postiz During the Free Trial
 
-Seven days go by quickly, so connect the accounts you'd really use on the first day and count them. That gives you your plan. Then use up a little of everything AI, one picture, one video and one clip, and ask yourself which of the three you'd miss. If the answer is none of them, a plan with a smaller AI allowance is fine for you. For the features themselves, have a look at our [Postiz review](/blog/postiz-review-features-pricing-pros-and-cons), and see whether they match how you like to work.
+The Postiz free trial lasts 7 days, so it helps to connect the accounts you'd really use on the first day and count them. That gives you your plan. Then use up a little of everything AI, one picture, one video and one clip, and ask yourself which of the three you'd miss. If the answer is none of them, a plan with a smaller AI allowance is fine for you.
+
+For the features themselves, have a look at our [Postiz review](/blog/postiz-review-features-pricing-pros-and-cons), and see whether they match how you like to work.
 
 ## FAQ
 
@@ -95,7 +103,7 @@ The hosted version has a 7-day free trial and then a paid plan. Running the open
 ### Is the Postiz MCP server included in the price?
 Yes, on every plan. If you'd like to set it up, our [guide to Postiz MCP](/blog/postiz-mcp) shows which of the three addresses to use.
 
-### Is there a limit on posts?
+### Is there a limit on posts in Postiz?
 No. All four plans list unlimited posts a month.
 
 ### Which Postiz plan do most people choose?

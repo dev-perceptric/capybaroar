@@ -1,6 +1,6 @@
 ---
 title: How to Bulk Schedule Social Posts From a CSV
-desc: Lay out a CSV file your scheduler can read, upload a month of social posts at once, and fix the row errors that come up most. Includes a sample file to copy.
+desc: How to bulk schedule social posts from a CSV: lay out the file, upload a month at once and fix the most common row errors. Includes a sample file to copy.
 keyword: bulk schedule social posts from csv
 tags: bulk scheduling, csv, how to schedule
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "calendar", "networks": ["tiktok", "instagram", "youtube", "x"], "mix": true}
 publish: 2027-01-04T07:39:00Z
 ---
-One spreadsheet can fill your calendar for a month, as long as it's laid out the way your scheduling tool expects. The layout is the fussy bit, so we'll spend most of our time there and get you through the upload without a screen full of red.
+You can bulk schedule social posts from a CSV and fill your calendar for a month, as long as the file is laid out the way your scheduling tool expects. The layout is the fussy bit, so we'll spend most of our time there and help you get through the upload with as few errors as possible.
 
 A CSV is a plain text file that holds a spreadsheet. Any spreadsheet app can make one, and each row becomes one post.
 
@@ -20,9 +20,9 @@ To bulk schedule posts from a CSV, download your scheduling tool's template and 
 - Test with three rows before you upload a full month.
 ::end
 
-## Check your tool's rules first
+## CSV Upload Limits and Rules by Social Media Tool
 
-Every scheduler has its own template, and a file made for one often won't load in another. These are the rules at the time of writing, from each tool's own help pages.
+Every social media scheduler has its own CSV template and limits, so a file made for one often won't load in another. These are the rules at the time of writing, from each tool's own help pages.
 
 | Tool | Posts per file | Good to know |
 |---|---|---|
@@ -35,9 +35,9 @@ Every scheduler has its own template, and a file made for one often won't load i
 
 Capybaroar is our own tool, and it's the one we'll use for the steps below. The advice on dates and links works anywhere.
 
-## What the file looks like
+## CSV Template for Social Media Posts
 
-Here's a small file with three posts in Capybaroar's columns. You can copy it into a text editor and save it with a name ending in .csv, or press **Template** in the app to download a blank one.
+A CSV for social media posts has a header row with the column names, then one row for each post. Here's a small file with three posts in Capybaroar's columns. You can copy it into a text editor and save it with a name ending in .csv, or press **Template** in the app to download a blank one.
 
 ::code sample-posts.csv
 date,time,channels,text,media url,first comment,campaign
@@ -48,7 +48,9 @@ date,time,channels,text,media url,first comment,campaign
 
 Text that contains a comma has to sit inside double quotes. Spreadsheet apps add those for you when you save as CSV, so you only need to think about it if you're typing the file by hand.
 
-## Fill in each column
+## What to Put in Each CSV Column
+
+Each row in the CSV needs a date, a time, a channel and the text, and you can add a picture, a first comment or a campaign when the post calls for it.
 
 1. **date** and **time.** Write the date like 2027-02-15 and the time like 09:30 or 2:30 PM. Both use your workspace's time zone, which you'll find in **Settings** under **General**.
 2. **channels.** Use the name you see on your Channels screen, an @handle, or a network name. Put a bar between two or more. Writing LinkedIn picks every channel you have on that network, so use the exact name if you have two.
@@ -58,15 +60,15 @@ Text that contains a comma has to sit inside double quotes. Spreadsheet apps add
 
 There's also an optional **title** column for the networks that use one, such as YouTube and Pinterest.
 
-::note About picture links
+::note How to check a picture link for your CSV
 The link has to open the file itself, for anyone, without signing in. A quick way to check is to paste it into a private browser window. If you see only the picture, it'll work. If you see a page around the picture or a login screen, it probably won't.
 ::end
 
-## Turn rough notes into rows
+## How to Turn Your Posts Into a CSV With AI
 
-If your posts live in a document or a chat with a colleague, copying them into cells is the dull part. Claude or ChatGPT can do it, as long as you check the dates afterwards.
+Claude or ChatGPT can turn a list of posts into CSV rows for you, as long as you check the dates afterwards. That helps when your posts live in a document or a chat with a colleague, because copying them into cells is the dull part.
 
-::prompt Turn my posts into CSV rows
+::prompt Prompt to turn your posts into CSV rows
 Turn the posts below into a CSV with exactly these columns, in this order: date,time,channels,text,media url,first comment,campaign
 
 Rules:
@@ -81,9 +83,11 @@ My posts:
 [paste them here]
 ::end
 
-## Upload it and check the rows
+## How to Upload a CSV and Bulk Schedule the Posts
 
-1. Open **Calendar** in Capybaroar, press **Bulk**, and pick **CSV file**.
+To bulk schedule the posts, upload the CSV, check every row in the preview and confirm. In Capybaroar it goes like this:
+
+1. Open **Calendar**, press **Bulk**, and pick **CSV file**.
 2. Drop your file in, or press **Choose file**. Nothing is saved yet, so it's safe to look around.
 3. Read down the list. Every row says **Ready**, says **Draft only**, or shows its problem in red.
 4. Fix any red rows in your spreadsheet, save it again, and press **Choose another file**.
@@ -91,11 +95,11 @@ My posts:
 
 **Draft only** means the words are fine but the network needs a setting that has no column, such as the board for a Pinterest Pin. Save the row as a draft, then open it and add what's missing.
 
-::capy week | Your spreadsheet, on a calendar | Upload up to 500 rows, see each one checked before it's saved, then drag posts around until the month looks right. | /bulk-scheduling | See bulk scheduling
+::capy week | Posts from your CSV on a calendar | Upload up to 500 rows, see each one checked before it's saved, then drag posts around until the month looks right. | /bulk-scheduling | See bulk scheduling
 
-## Fix the errors that come up most
+## Common CSV Upload Errors and How to Fix Them
 
-Almost everyone gets a few red rows the first time. These are the usual causes, and each takes a moment to put right.
+The usual cause of a CSV upload error is a date, a channel name or a picture link that the tool can't use. It's normal to get a few red rows the first time, and each one usually takes a moment to put right.
 
 | What you see | What to do |
 |---|---|
@@ -106,15 +110,17 @@ Almost everyone gets a few red rows the first time. These are the usual causes, 
 | Instagram needs a picture or video | Add a public link in the media url column |
 | Dates changed by themselves | Your spreadsheet app reformatted them. Set the column to year, month, day and save again |
 
-That last one catches people using Excel in particular. Hootsuite's help page warns that it can shorten years to two digits, and Buffer suggests Google Sheets because it handles dates more reliably. If you'd like to plan in Sheets from the start, here's how to build a [planner with a tab ready for upload](/blog/google-sheets-social-media-planner).
+That last one comes up in Excel in particular. Hootsuite's help page warns that it can shorten years to two digits, and Buffer suggests Google Sheets because it handles dates more reliably. If you'd like to plan in Sheets from the start, here's how to build a [planner with a tab ready for upload](/blog/google-sheets-social-media-planner).
 
-## Already have a file from Buffer or Hootsuite?
+## Can You Use a Buffer or Hootsuite CSV in Capybaroar?
 
-You can keep it. Capybaroar's bulk screen reads Buffer's upload template and Hootsuite's bulk file as they are, and you choose the channels on screen because neither file names them. Posts that have already gone out are skipped. If you're moving everything over, we wrote a separate walkthrough on [switching from Buffer](/blog/how-to-migrate-from-buffer-to-capybaroar).
+Yes, you can use a CSV made for Buffer or Hootsuite in Capybaroar without changing it. Capybaroar's bulk screen reads both templates as they are, and you choose the channels on screen because neither file names them. Posts that have already gone out are skipped. If you're moving everything over, we wrote a separate walkthrough on [switching from Buffer](/blog/how-to-migrate-from-buffer-to-capybaroar).
 
 ::product arrowsterr | If you've run out of things to put in the text column, a list of questions people ask Google and ChatGPT about your field will fill quite a few rows.
 
-## Test it with three rows
+## Conclusion
+
+Bulk scheduling social posts from a CSV goes smoothly when the file matches your tool's template and you try a few rows first.
 
 Before you load the whole month, upload three posts with dates a week or two away. You'll find out whether your dates and links are right while there are only three rows to fix. When all three say **Ready**, add the rest. [Bulk upload is on every Capybaroar plan](/pricing) and in the 14-day trial, so you can try it with your own posts and see the month fill up.
 
@@ -123,10 +129,10 @@ Before you load the whole month, upload three posts with dates a week or two awa
 ### Can I schedule videos from a CSV?
 In Capybaroar, yes, with a public link to the video in the media url column. Buffer's bulk upload doesn't take video or carousels, so check your own tool's rules first.
 
-### Can one row go to several networks?
+### Can one CSV row go to several social networks?
 It can in Capybaroar, where you list the channels with a bar between them. In tools that use one file per channel, such as Buffer, you'll need a file for each.
 
-### Do I have to choose a time for every post?
+### Does every post in the CSV need a time?
 In Capybaroar's file, yes. Buffer lets you leave the time blank, and the post takes the next slot in your queue.
 
 ### Can I bulk schedule carousels from a CSV?

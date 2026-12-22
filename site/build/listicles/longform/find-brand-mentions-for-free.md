@@ -1,6 +1,6 @@
 ---
 title: How to Find Brand Mentions for Free (2027)
-desc: Find out who's talking about your brand for free: set up Google Alerts, copy search lines for X and Reddit, check LinkedIn and reply with ready wording.
+desc: How to find brand mentions for free: set up Google Alerts, copy search lines for X and Reddit, check LinkedIn, and reply with messages you can copy.
 keyword: find brand mentions for free
 tags: brand mentions, social listening, google alerts
 kind: tutorial
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
 publish: 2027-02-01T18:09:00Z
 ---
-People may be recommending you, complaining about you or asking about you right now without tagging your account. In about 30 minutes you can set up free searches that catch a good share of those posts, and after that it takes 15 minutes a week.
+People may be recommending you, complaining about you or asking about you right now without tagging your account. You can find many of those brand mentions for free: it takes about 30 minutes to set up the searches, and then 15 minutes a week to read what they catch.
 
 A brand mention is any time somebody names your company, your product or your people in public. Free methods won't find every one, and for a small brand they usually find enough to act on.
 
@@ -20,9 +20,9 @@ To find brand mentions for free, set up a Google Alert for your name in quotatio
 - **A simple sheet** keeps track of who you've answered.
 ::end
 
-## Step 1: List every way people write your name
+## Step 1: List Every Spelling of Your Brand Name
 
-People get names wrong all the time. If you search only for the official one, you'll miss the cross customer who was typing fast. Say you own a tea shop called Leaf & Lantern. Your list might be:
+Before you search for brand mentions, list every way people might write your name, because it's easy to get a name wrong when you're typing fast. If you search only for the official one, you'll miss those posts. Say you own a tea shop called Leaf & Lantern. Your list might be:
 
 - Leaf & Lantern, Leaf and Lantern, LeafandLantern
 - Leaf and Lanturn (a typo you've seen before)
@@ -32,7 +32,7 @@ People get names wrong all the time. If you search only for the official one, yo
 
 If your brand is an everyday word, add something that belongs to you. "Lantern" alone will bring you camping gear, while "Lantern tea" won't.
 
-## Step 2: Set up a Google Alert
+## Step 2: Set Up a Google Alert for Your Brand
 
 Google Alerts is free and emails you when Google finds a new page with your words. The steps below follow [Google's help page](https://support.google.com/websearch/answer/4815696?hl=en), and names can move around over time.
 
@@ -45,9 +45,9 @@ Google Alerts is free and emails you when Google finds a new page with your word
 
 Three or four alerts are plenty. If one fills your inbox with nonsense, make it narrower or delete it.
 
-## Step 3: Search X with these lines
+## Step 3: Search for Brand Mentions on X (Twitter)
 
-Alerts miss a lot of what's said on social networks, so it helps to look there yourself. Paste these into X's search box and change the names:
+To find brand mentions on X, paste these lines into its search box and change the names. Alerts miss a lot of what's said on social networks, so it helps to look there yourself:
 
 | What it finds | Search line |
 |---|---|
@@ -60,7 +60,9 @@ Alerts miss a lot of what's said on social networks, so it helps to look there y
 
 X explains these in its [guide to search operators](https://docs.x.com/x-api/posts/search/integrate/operators), which is written for developers. The `since:` line comes from [Sendible's guide](https://www.sendible.com/insights/how-to-use-twitter-advanced-search). If a line finds nothing, take a piece away and try again.
 
-## Step 4: Check LinkedIn, Reddit and the rest
+## Step 4: Check LinkedIn, Reddit and Review Sites for Mentions
+
+You can also find brand mentions for free in LinkedIn's post search, on Reddit through Google, and on your own review pages.
 
 **LinkedIn.** Search your company name, then open the **Posts** tab. Under **All filters**, [LinkedIn's help page](https://www.linkedin.com/help/linkedin/answer/a523136) lists a filter for posts that mention a company, which helps if your name is a common word. Sort by date so you see the newest first.
 
@@ -70,15 +72,15 @@ X explains these in its [guide to search operators](https://docs.x.com/x-api/pos
 
 **Review sites.** Open your pages on Google and any site that matters in your trade. These are mentions as well, and future customers do read them.
 
-::note Ask an AI assistant about yourself
+::note How to check what ChatGPT says about your brand
 More people now ask ChatGPT or Gemini for suggestions. Once a month, ask one of them "What do you know about [your brand]?" and "Can you recommend a [what you sell] in [your city]?" The answers can be wrong or out of date, and it's useful to know what a customer might be told.
 ::end
 
 ::product arrowsterr | Asking an AI assistant by hand works for one question a month, and when you'd like to follow many questions across several assistants, that's what our tool is for.
 
-## Step 5: Write them down and sort them
+## Step 5: Track Brand Mentions in a Spreadsheet
 
-One small sheet stops you from answering the same person twice. Use five columns: date, link, who said it, how they felt (happy, unhappy or neutral) and what you did.
+You can track brand mentions in one small spreadsheet, and it stops you from answering the same person twice. Use five columns: date, link, who said it, how they felt (happy, unhappy or neutral) and what you did.
 
 Then decide what each one needs:
 
@@ -90,35 +92,37 @@ Then decide what each one needs:
 | An article that names you with no link | Thank the writer and ask kindly for a link |
 | A wrong fact | Correct it gently, with a source |
 
-## Step 6: Reply with something kind
+## Step 6: Reply to Brand Mentions
 
-Some people are surprised to hear from a brand they didn't tag. A short, human reply keeps that surprise pleasant.
+A short, personal reply suits most brand mentions, because people can be surprised to hear from a brand they didn't tag. A friendly tone keeps that surprise pleasant.
 
-::copy To someone who praised you without a tag
+::copy Reply to someone who praised your brand without a tag
 Hi [name], we came across this and it made our morning. Thank you! So glad the [product] worked out. Would you mind if we shared your post? Happy to credit you.
 ::end
 
-::copy To someone who's unhappy
+::copy Reply to an unhappy customer
 Hi [name], I'm sorry about [what happened], that's not how it should go. I'm [your name] from [brand]. If you send us your [order number] in a private message, I'll sort it out today.
 ::end
 
-::copy To a writer who mentioned you
+::copy Message asking a writer for a link
 Hi [name], thank you for including [brand] in your piece on [topic]. Would you be able to link our name to [your website]? It'd help readers who want to find us. Either way, I enjoyed the part about [a detail].
 ::end
 
 If a mention is very angry or touches on something legal, show it to somebody else before you answer. We have more wording in [handling negative comments](/blog/handling-negative-comments).
 
-## The mentions under your own posts
+## How to Track Brand Mentions in Your Own Comments
 
-Searches help with what people say elsewhere. Comments under your own posts are mentions too, and they're the easiest to miss when you're on five networks.
+Comments under your own posts are brand mentions too, and they're easy to miss when you're on five networks. An inbox that collects them saves you from opening each app.
 
-Capybaroar, our own tool, brings those together in [one inbox](/social-media-inbox): comments and replies from Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon, plus mentions of you on the last two. It doesn't search the web for your name, so you'd still need your alerts. Capybaroar is a paid tool, from $15 a month after a 14-day trial that doesn't ask for a card.
+Capybaroar, our own tool, brings them together in [one inbox](/social-media-inbox): comments and replies from Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon, plus mentions of you on the last two. It doesn't search the web for your name, so you'd still need your alerts. Capybaroar is a paid tool, from $15 a month after a 14-day trial that doesn't ask for a card.
 
 ::capy inbox | Comments from seven networks in one list | Open Capybaroar and the comments on your recent posts are together, where you can answer each one and mark it done. | /social-media-inbox | See the inbox
 
 If your brand gets hundreds of mentions a week, a paid listening tool can save you a lot of searching. Awario, for example, starts at $29 a month when you pay for a year. We compare a dozen in [social listening tools](/blog/social-listening-tools).
 
-## Your 15 minutes every Monday
+## Weekly Routine for Finding Brand Mentions
+
+Once the searches are set up, finding brand mentions takes about 15 minutes a week, and Monday is a good day for it:
 
 1. Read the alert emails from the past week.
 2. Run your two best X searches and look at LinkedIn posts.
@@ -132,11 +136,11 @@ Try it today with step 1 and a single alert. You may well find something you had
 ### Why does Google Alerts miss some mentions?
 It covers pages that Google finds, which leaves out many social posts and anything in a private group. Searching inside each network fills some of that gap.
 
-### Can I see mentions in private groups or messages?
+### Can I see brand mentions in private groups or messages?
 No, and that's how it should be. People also recommend you in chats you'll never see, so ask new customers how they heard about you.
 
-### Is it strange to reply to someone who didn't tag us?
-A friendly thank-you or real help is usually welcome. If it reads like a private chat between friends, leave them to it.
+### Should I reply to a brand mention when we weren't tagged?
+Usually, yes. A friendly thank-you or real help is welcome in most cases. If it reads like a private chat between friends, leave them to it.
 
-### How do I find out what people say about my competitors?
+### How do I find mentions of my competitors for free?
 Use the same steps with their names. Watch for questions and complaints that come up often, since they show you what buyers in your field care about.

@@ -1,6 +1,6 @@
 ---
 title: Buffer MCP: How It Works and Best Alternatives
-desc: Buffer's MCP server lets Claude or ChatGPT draft, queue and schedule your posts, even on the free plan. See the setup, the limits and four alternatives.
+desc: Buffer MCP lets Claude or ChatGPT draft, queue and schedule your posts, even on the free plan. See the server URL, setup, limits and four alternatives.
 keyword: buffer mcp
 tags: buffer, mcp, claude, chatgpt
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "buffer.com", "to": ["instagram", "linkedin", "tiktok"]}
 publish: 2027-01-29T19:18:00Z
 ---
-Buffer lets you plan your posts from Claude, ChatGPT or another AI app on every plan, the free one included. If you've been curious about running your calendar from a chat, that makes it one of the cheapest ways to find out whether you like it.
+Buffer MCP lets you plan your posts from Claude, ChatGPT or another AI app, and it comes with every Buffer plan, the free one included. If you've been curious about running your calendar from a chat, that makes it one of the cheapest ways to find out whether you like it.
 
 Below you'll find what the connection can do, how to set it up, and how to word a request so nothing goes out before you're ready. We make Capybaroar, which has an MCP server too, so please keep that in mind when you reach the alternatives.
 
@@ -20,9 +20,9 @@ Buffer MCP is Buffer's official connection for AI apps. You add `https://mcp.buf
 - Its list of actions doesn't include replying to comments.
 ::end
 
-## What you can do with it
+## What Can You Do With Buffer MCP?
 
-MCP stands for Model Context Protocol, a shared standard that lets AI apps use other software. Each thing the app can do is called a tool. [Buffer's developer page](https://developers.buffer.com/guides/integrations/mcp) lists quite a few, and they come down to these jobs:
+With Buffer MCP, you can ask an AI app to write and schedule posts, fix them, save ideas and check your results. MCP stands for Model Context Protocol, a shared standard that lets AI apps use other software. Each thing the app can do is called a tool. [Buffer's developer page](https://developers.buffer.com/guides/integrations/mcp) lists quite a few, and they come down to these jobs:
 
 | Job | What you could ask |
 |---|---|
@@ -36,9 +36,9 @@ MCP stands for Model Context Protocol, a shared standard that lets AI apps use o
 
 There's also a ready-made prompt for reviewing your week, called `review_weekly_posts`. Comments are the one everyday job we don't see on the list, so you'd still answer those in Buffer itself.
 
-## How to connect Buffer
+## How to Connect Buffer to Claude or ChatGPT With MCP
 
-There are two ways in, and both end with you signing in to Buffer and approving the connection. You don't need an API key for most apps.
+You can connect Buffer MCP from Buffer itself or from your AI app, and both ways end with you signing in to Buffer and approving the access. You don't need an API key for most apps.
 
 **Start from Buffer.** At the time of writing, you open **Apps & Integrations**, then **Integrations**, and pick your AI app.
 
@@ -59,21 +59,23 @@ claude mcp add --transport http buffer https://mcp.buffer.com/mcp
 Buffer asks people who connected earlier to disconnect and connect again, so the app gets permission to upload files.
 ::end
 
-## How to ask, so nothing goes out early
+## Buffer MCP Prompts for Drafts and Queued Posts
 
-Buffer's server can save a draft, add to your queue, schedule for a set time or publish right away. Buffer suggests saying which one you want, and that's good advice, because "post this about our sale" could fairly mean any of the four. A deleted post can't be brought back either, so it's kind to your future self to handle deleting in Buffer.
+A good Buffer MCP prompt says whether you want a draft, a queued post, a scheduled post or one that's published right away. Buffer suggests this too, because "post this about our sale" could fairly mean any of the four. A deleted post can't be brought back either, so it's safer to do your deleting in Buffer.
 
 These two requests leave little room for a mix-up:
 
-::prompt A week of drafts
+::prompt Write a week of drafts in Buffer
 Use Buffer. Look at my channels and my posts from the last two weeks, then write [number] posts for next week about [topic]. Save every one as a draft. Don't schedule or publish anything. When you're done, list each draft with its channel and first line.
 ::end
 
-::prompt Fill the gaps
+::prompt Fill empty days in your Buffer queue
 Use Buffer. Show me which days next week have no post on [channel]. Suggest one idea for each empty day and wait for me to choose. Add only the ones I pick to my queue.
 ::end
 
-## Limits to know about
+## Limits of Buffer's MCP Server
+
+Buffer MCP has a few limits: it sees your whole account, your plan's own limits still apply, and there's a cap on requests.
 
 **It sees your whole account.** If you look after several businesses in Buffer, the connection covers all of them, because access can't be limited to one organization. Naming the channel in each request helps a lot.
 
@@ -81,9 +83,9 @@ Use Buffer. Show me which days next week have no post on [channel]. Suggest one 
 
 **There's a cap on requests.** Buffer counts them over 15 minutes, a day and 30 days, and the amounts depend on your plan. If your AI app says it was told to slow down, waiting a little usually sorts it out.
 
-## Best Buffer MCP alternatives
+## Best Buffer MCP Alternatives
 
-All of these have an official MCP server. Prices are from each company's site, read in November 2026.
+Metricool, SocialPilot, Postiz and Capybaroar are four alternatives to Buffer MCP, and all of them have an official MCP server. Prices are from each company's site, read in November 2026.
 
 | Tool | MCP comes with | What's different | Starting price |
 |---|---|---|---|
@@ -102,28 +104,33 @@ All of these have an official MCP server. Prices are from each company's site, r
 
 ::capy inbox | Let your AI app help with comments too | Capybaroar's MCP server can list new comments, suggest an answer and send it once you've said yes. | /mcp | See what it can do
 
-## Who should stay with Buffer
+## Is Buffer MCP Worth It?
 
-If Buffer already holds your calendar, turn the connection on. It costs nothing extra, it works with a long list of apps, and your posts stay where your team expects them. It's also the natural pick if you have three channels or fewer.
+Buffer MCP is worth turning on if Buffer already holds your calendar. It costs nothing extra, it works with a long list of apps, and your posts stay where your team expects them. It's also the natural pick if you have three channels or fewer.
 
 A move starts to make sense when you add channels often, since Buffer charges for each one, or when most of your day goes into replies. Our [Buffer review](/blog/buffer-review-features-pricing-pros-and-cons) weighs the whole product if you're on the fence.
 
 ::product arrowsterr | Once posting takes less of your week, you could put an hour of it into articles that people find through Google and AI search.
 
-## Give it one planning session
+## Conclusion
 
-Choose a calm half hour, connect Buffer to the AI app you like, and ask for three drafts for next week. Edit them in Buffer as you normally would and notice how much you changed. If it was mostly small touches, you have a new planning habit. If it was nearly everything, add two of your best old posts to the request and try once more, because examples teach it your voice faster than any description.
+Buffer MCP is a low-cost way to plan your posts from a chat, as long as you ask for drafts and read them before they go out.
+
+To try it, choose a calm half hour, connect Buffer to the AI app you like, and ask for three drafts for next week. Edit them in Buffer as you normally would and notice how much you changed. If it was mostly small touches, you have a new planning habit. If it was nearly everything, add two of your best old posts to the request and try once more, because examples teach it your voice faster than any description.
 
 ## FAQ
 
 ### Is Buffer MCP free?
 Yes, it's included on every Buffer plan. Your AI app may have its own costs, and the free Buffer plan still limits how many posts you can schedule.
 
-### Which AI apps work with Buffer?
+### What is the Buffer MCP server URL?
+It's `https://mcp.buffer.com/mcp`. You add it to your AI app as a custom connector and then sign in to Buffer.
+
+### Which AI apps work with Buffer MCP?
 Buffer's page names ChatGPT, Claude, Claude Code, Codex, Cursor, Grok, Perplexity, Manus, Notion and Raycast, among others.
 
 ### Can Claude read my Buffer comments?
 We don't see a comment tool in Buffer's list as of December 2026. Buffer does have its own inbox for comments on all plans.
 
-### What happens if I disconnect it?
+### What happens if I disconnect Buffer MCP?
 Your posts live in Buffer, so removing the AI app takes away its access and leaves your calendar alone.

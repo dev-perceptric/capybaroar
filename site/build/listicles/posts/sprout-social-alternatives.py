@@ -73,7 +73,7 @@ POST = {
          'pros': ['Unlimited users on every plan', 'Unlimited AI credits', 'Client workspaces with approvals', 'Google Analytics in reports', 'Good fit for growing agencies'],
          'cons': ['Branded reports may need a pricier plan', 'No MCP server listed, unlike some tools', 'Inbox may not answer Instagram messages']},
         {'id': 'vistasocial', 'shot': 'home', 'best': '15 profiles to start',
-         'overview': '<p>Vista Social is an AI-powered Sprout Social alternative for teams and agencies that run many brands. Professional costs $80 a month for 15 social profiles, three times what Sprout\'s Essentials covers. Engagement tools, reports and Ask Vista, its AI agents for recurring social work, come on every plan. The platform also offers apps for iOS, Android, Mac and Windows, making it suitable for teams that reply on the go.</p>',
+         'overview': '<p>Vista Social is an AI-powered Sprout Social alternative for teams and agencies that run many brands. Professional costs $80 a month billed yearly for 15 social profiles, three times what Sprout\'s Essentials covers. Engagement tools, reports and Ask Vista, its AI agents for recurring social work, come on every plan. The platform also offers apps for iOS, Android, Mac and Windows, making it suitable for teams that reply on the go.</p>',
          'pros': ['15 profiles on Professional', 'Ask Vista AI agents', 'Engagement tools on every plan', 'Reports on every plan', 'Good fit for multi-brand teams'],
          'cons': ['X publishing can cost extra each month', 'Seat limits can push teams to pricier plans', 'White label may need the Scale plan']},
         {'id': 'socialpilot', 'shot': 'home', 'best': 'Accounts per dollar',

@@ -84,7 +84,7 @@ POST = {
          'pros': ['AI agent that knows your brand', 'AI Studio for text, images and video', 'Captions with emojis and hashtags', 'MCP on every plan', 'Unlimited posting on every plan'],
          'cons': ['No free plan, only a 7-day trial', 'Inbox may need Advanced', 'Only 1 user on Standard']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'AI agents for many brands',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Its AI sits inside a full suite for publishing, engagement and reports. Ask Vista adds AI agents that run your recurring social work, and it works with MCP too. Professional costs $80 a month for 15 social profiles and 2 users. It suits agencies that want AI agents on top of a deep management tool.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Its AI sits inside a full suite for publishing, engagement and reports. Ask Vista adds AI agents that run your recurring social work, and it works with MCP too. Professional costs $80 a month billed yearly for 15 social profiles and 2 users. It suits agencies that want AI agents on top of a deep management tool.</p>',
          'pros': ['Ask Vista AI agents', 'Ask Vista with MCP', '15 profiles on Professional', 'Engagement tools and reports on every plan', 'Apps for iOS and Android'],
          'cons': ['X can cost $29 a month extra', 'Lowest plan includes only 2 users', 'White label may need the Scale plan']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'AI inside a full suite',

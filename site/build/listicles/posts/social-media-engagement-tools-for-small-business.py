@@ -88,7 +88,7 @@ POST = {
          'pros': ['Comment-to-DM from a keyword', 'AI agent answers DMs in your voice', 'Smart inbox and CRM', 'Free plan with no card', 'Templates you can copy and go live'],
          'cons': ['Built around Instagram only', 'Price can rise with the contacts you message', 'Free plan stops at 100 active contacts']},
         {'id': 'vistasocial', 'shot': 'home', 'best': 'DM automations on every plan',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Every plan includes engagement tools and DM automations, and Advanced adds advanced DM automations. Apps for iOS, Android, Mac and Windows let you answer on the go. Professional costs $80 a month, or $950 a year billed yearly, for 15 social profiles and 2 users. It suits a growing business that runs more than one brand or page.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. Every plan includes engagement tools and DM automations, and Advanced adds advanced DM automations. Apps for iOS, Android, Mac and Windows let you answer on the go. Professional costs $80 a month, billed yearly at $950, for 15 social profiles and 2 users. It suits a growing business that runs more than one brand or page.</p>',
          'pros': ['DM automations on every plan', 'Engagement tools on every plan', 'Apps for phone and desktop', '15 profiles on Professional', 'Ask Vista AI agents'],
          'cons': ['X can cost $29 more each month', 'Professional includes only 2 users', 'May be more than a one-page shop needs']},
         {'id': 'agorapulse', 'shot': 'home', 'best': 'AI reply suggestions for DMs',

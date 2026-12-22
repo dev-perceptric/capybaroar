@@ -1,6 +1,6 @@
 ---
 title: Free Social Media Report Template for Agencies
-desc: A client report you can copy today, with what to write in each part, the formulas behind the numbers, a filled-in example and a way to send it on its own.
+desc: Copy a free social media report template for your agency's clients, with help for each part, the formulas behind the numbers and a filled-in example.
 keyword: social media report template
 tags: agencies, reporting, analytics, templates
 kind: template
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "template", "bg": "paper", "network": "youtube"}
 publish: 2027-02-25T13:27:00Z
 ---
-Copy this report, fill in the blanks, and your client will know in about a minute what happened on their channels and what you'd like to do next. It fits on one page, because that's usually all a busy owner will read.
+Copy this social media report template, fill in the blanks, and your client will know in about a minute what happened on their channels and what you'd like to do next. It fits on one page, because that's usually all a busy owner will read.
 
-The template comes first. After it you'll find help with each part, the formulas, and an example with numbers in it.
+The template comes first. After it you'll find help with each part, the formulas, and a filled-in example.
 
 ::answer
 A good client report answers four questions in this order: how did we do, why, what are we doing next, and what do you need from me? Put the answer to the first one in a single sentence at the top, and keep the full numbers in one place below it.
@@ -18,7 +18,9 @@ A good client report answers four questions in this order: how did we do, why, w
 You can copy the template on this page for free, with no sign-up.
 ::end
 
-## The template
+## Monthly Social Media Report Template
+
+This monthly template covers your client's goal, the numbers, what worked and what didn't, and the plan for next month.
 
 ::copy Monthly social media report
 [Client name] on social media, [month and year]
@@ -57,11 +59,13 @@ What we need from you
 [One request, with a date]
 ::end
 
-Paste it into a document or a slide, and turn the numbers into a small table if you like how that looks. For an email you may want something shorter, and we have six of those in our [monthly client update templates](/blog/monthly-client-social-media-update-template).
+Paste it into a Word or Google document, or onto a slide, and turn the numbers into a small table if you like how that looks. For an email you may want something shorter, and we have six of those in our [monthly client update templates](/blog/monthly-client-social-media-update-template).
 
-## How to fill in each part
+## What to Include in a Social Media Report
 
-**In one sentence.** Write this last. Imagine the client reads it in the car park between two meetings and nothing else. "More people saw us than in any month this year, and the open day post did most of it" is plenty.
+A social media report should include a one-sentence summary, the goal, the numbers, what worked, what didn't and what happens next. Here's how to fill in each part of the template.
+
+**In one sentence.** Write this last. Imagine the client reads only this line, in the car park between two meetings. "More people saw us than in any month this year, and the open day post did most of it" is plenty.
 
 **Our goal.** Use the same sentence every month. It reminds everybody what you agreed on, which helps a lot in the month when followers dip and bookings go up.
 
@@ -75,9 +79,9 @@ Paste it into a document or a slide, and turn the numbers into a small table if 
 
 **What we need from you.** One request only. If you ask for photos, a price list and a decision about TikTok, you'll usually get none of the three.
 
-## The formulas behind the numbers
+## Social Media Report Metrics and Formulas
 
-You can work these out by hand from the numbers in each network's app.
+The main metrics in a social media report are reach, engagement rate, follower growth and clicks. You can work out each rate by hand from the numbers in each network's app.
 
 | Number | How to work it out | Good to know |
 |---|---|---|
@@ -91,11 +95,11 @@ The two engagement rates give very different answers for the same post, so choos
 
 ::tool engagement-rate-calculator | Engagement rate calculator | Type in your numbers and see the rate, so there's no spreadsheet to check at 6 p.m.
 
-## An example with numbers in it
+## Social Media Report Example
 
-Say your client is a climbing gym, and the goal is more people at the beginners' evening. These numbers are invented to show the tone.
+Here's an example of a finished monthly report for a climbing gym that wants more people at its beginners' evening. The gym and the numbers are invented to show the tone.
 
-::note How a finished report might read
+::note Monthly report example for a climbing gym
 **In one sentence:** Beginners' evening was full twice in October, and one video brought in a good share of the people.
 
 **The numbers:** We published 14 posts, one more than in September. They reached 8,200 people, up from 6,900. Engagement rate by reach was 5.1%, about the same as before. The booking link was tapped 96 times, and the front desk counted 23 beginners who said they'd seen us on Instagram.
@@ -109,13 +113,13 @@ Say your client is a climbing gym, and the goal is more people at the beginners'
 
 Engagement rate stayed flat here, and the report says so without apologizing. The goal was people in the room, so that's what the first sentence is about.
 
-## Give your client something to compare with
+## Social Media Benchmarks for Client Reports
 
-Clients often ask "is that good?" The fairest comparison is their own last three months. If they'd like to see the outside world too, use one study and name it. [Buffer's 2026 report](https://buffer.com/resources/state-of-social-media-engagement-2026/), for example, puts the median for Instagram at about 5.4% in 2025, and Buffer divides by reach wherever it can. [Socialinsider's number](https://www.socialinsider.io/social-media-benchmarks) for the same year is 0.48%, because it divides by followers. Both can be right, and mixing them up would give your client a scare.
+The fairest benchmark for a client is their own last three months, so start there when they ask "is that good?" If they'd like to see the outside world too, use one study and name it. [Buffer's 2026 report](https://buffer.com/resources/state-of-social-media-engagement-2026/), for example, puts the median for Instagram at about 5.4% in 2025, and Buffer divides by reach wherever it can. [Socialinsider's number](https://www.socialinsider.io/social-media-benchmarks) for the same year is 0.48%, because it divides by followers. Both can be right, and mixing them up would give your client a scare.
 
-## Let the report fill itself in
+## How to Automate Social Media Reports
 
-The template is free and works by hand. Once you have six or seven clients, collecting the numbers can fill the first days of every month, and that's a good time to let a tool do it.
+You can automate the numbers in a social media report with a reporting tool and still write the explanation yourself. The template is free and works by hand. Once you have six or seven clients, though, collecting the numbers can fill the first days of every month, and that's a good time to let a tool do it.
 
 Capybaroar, our own scheduler, has [client reports](/client-reports) on the Pro and Agency plans. Here's how it works:
 
@@ -126,13 +130,15 @@ Capybaroar, our own scheduler, has [client reports](/client-reports) on the Pro 
 
 There's a limit to know about: TikTok, Discord and Telegram post results aren't in it yet, so you'd add those yourself. On Capybaroar's Agency plan the report carries your own logo and color.
 
-::capy analytics | Numbers ready, words from you | Reach, engagement, followers and top posts are filled in for each client, next to the period before. You add the sentence that explains them. | /client-reports | See client reports
+::capy analytics | Client report numbers filled in for you | Reach, engagement, followers and top posts are filled in for each client, next to the period before. You add the sentence that explains them. | /client-reports | See client reports
 
 ::product arrowsterr | Some clients will soon ask how often ChatGPT or Google mentions them, and that number can sit in the same report as the client's own number.
 
-## Check it before you send it
+## Social Media Report Checklist
 
-::checklist Two minutes before you press Send
+Before you send a report, take two minutes to check the dates, the links and the client's name, because those are easy to get wrong.
+
+::checklist What to check before you send a client report
 - The first sentence would make sense to someone who has never seen a report
 - Every percentage says what it was divided by
 - The dates of both periods are right, and they have the same length
@@ -143,20 +149,20 @@ There's a limit to know about: TikTok, Discord and Telegram post results aren't 
 
 That last one is there because it's so easy to start from another client's report and miss a name. It happens to careful people too.
 
-## Send your first one this month
+## Conclusion
 
-Take your easiest client and fill in the template for the month that's nearly over. If a number is missing, leave a dash and write "from next month on". A plain, honest page that arrives every month will do more for you than a beautiful one that comes twice a year, and you'll get faster each time.
+A good social media report fits on one page and tells the client how it went, why, and what you'll do next. For your first one, take your easiest client and fill in the template for the month that's nearly over. If a number is missing, leave a dash and write "from next month on". A plain, honest page that arrives every month will do more for you than a beautiful one that comes twice a year, and you'll get faster each time.
 
 ## FAQ
 
-### How often should an agency send a report?
+### How often should an agency send a social media report?
 Monthly suits most clients. During a launch or a sale, a few lines each week are helpful, and the monthly report can stay as it is.
 
-### Should the report be a PDF or a link?
+### Should a social media report be a PDF or a link?
 A PDF is easy to file and forward, and a link always shows the latest numbers. Capybaroar gives you both for the same report. If the client shares it with a board, send the PDF.
 
-### What if the numbers went down?
+### What should a social media report say when the numbers go down?
 Say so in the first sentence, add the likely reason and what you'll change. Clients tend to forgive a dip much sooner than a surprise.
 
-### How long should a client report be?
+### How long should a social media report be?
 One page for most clients. If someone wants more, add a second page with every post in a table, and keep the first page the same.

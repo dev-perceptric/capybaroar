@@ -20,9 +20,9 @@ Follower churn is the percentage of your followers who left during a period. Div
 - There's no official standard or benchmark that we know of, so compare each month with your own earlier ones.
 ::end
 
-## How to work it out
+## How to Calculate Follower Churn Rate
 
-You need three numbers for the same period, and a month is a comfortable length.
+To calculate your follower churn rate, divide the followers you lost by the followers you had at the start, then multiply by 100. You need three numbers for the same period, and a month is a comfortable length.
 
 1. Note your followers on the first day.
 2. Find how many new followers you gained during the month.
@@ -34,9 +34,9 @@ Say you run social media for a climbing gym. January began with 2,000 followers,
 
 The number of new followers is the one you may have to hunt for. LinkedIn's audience analytics, for example, show [both total and new followers](https://www.linkedin.com/help/linkedin/answer/a704175). Some networks only show the net change, which is new followers minus lost ones. If that's all you can find, write the net change down anyway and look for sudden dips, since a full churn figure won't be possible there.
 
-## Why growth can hide it
+## Follower Churn vs Follower Growth
 
-Here are three months at the same gym. The figures are invented, and the pattern is a common one.
+Follower growth can hide churn, because new followers fill the places of the ones who left. Here are three months at the same gym. The figures are invented, and the pattern is a common one.
 
 | Month | Start | New | Lost | End | Net growth | Churn |
 |---|---|---|---|---|---|---|
@@ -46,9 +46,9 @@ Here are three months at the same gym. The figures are invented, and the pattern
 
 If you only watched the total, March would look like any other month. Underneath, the gym found 65 more new followers than in February and lost 65 more as well. Something brought in people who didn't want to stay, and it would be good to know what before doing it again.
 
-## What usually sits behind a jump
+## Why Do Accounts Lose Followers?
 
-Unfollows don't come with a note, so you'll be working from timing. Look at the week when the dip happened and see what was going on.
+Accounts often lose followers after a change, such as a giveaway ending, a new topic or a sudden burst of posts. Unfollows don't come with a note, so you'll be working from timing. Look at the week when the dip happened and see what was going on.
 
 | What happened that week | What may be behind the unfollows | What to try |
 |---|---|---|
@@ -59,9 +59,11 @@ Unfollows don't come with a note, so you'll be working from timing. Look at the 
 | You were silent for weeks, then came back | People forgot why they followed | Return with something useful before you sell anything |
 | The number dropped in one step on one day | The network may have removed fake or closed accounts | You can leave it. The people who read you are still there |
 
-That last row worries a lot of people. If your reach and comments stay level after a sudden drop, the accounts that vanished probably weren't reading your posts.
+The last row can look alarming when it happens to you. If your reach and comments stay level after a sudden drop, the accounts that vanished probably weren't reading your posts.
 
-## Five gentle ways to keep more followers
+## How to Reduce Follower Churn
+
+To reduce follower churn, it helps to tell people what they'll get from you and then post it at a steady pace. These five habits are a good place to begin.
 
 **Say what people will get.** Make your bio a small promise, such as "Climbing tips on Mondays, gym news on Fridays". People who know what's coming are less likely to be surprised by it.
 
@@ -73,23 +75,23 @@ That last row worries a lot of people. If your reach and comments stay level aft
 
 **Balance asking and giving.** Count your last 20 posts and mark each one that asks people to buy or sign up. If more than about a third do, try swapping a few for something helpful. That share is our own rule of thumb, so adjust it to your crowd.
 
-## Some churn is good for you
+## Is It Normal to Lose Followers?
 
-It can sting to see people go, especially when you know roughly who they are. Still, a follower who moved to another city was never going to book a climbing class, and their leaving makes your numbers more honest. Your engagement rate by followers may even go up a little.
+Yes, it's normal to lose some followers, and a little churn happens on every account. It can sting to see people go, especially when you know roughly who they are. Still, a follower who moved to another city was never going to book a climbing class, and their leaving makes your numbers more honest. Your engagement rate by followers may even go up a little.
 
 So aim for a steady, low number that you understand. Zero isn't realistic, and chasing it can make your posts too careful to be interesting.
 
-## Where Capybaroar fits
+## How to Track Follower Changes in Capybaroar
 
-Capybaroar's [Analytics screen](/social-media-analytics) lists the followers of each connected channel that shares them, with the change over 7, 30 or 90 days and a small trend line. That's the net change, so you'd still take new followers from the network's own page to get your churn. It helps more with the next step, which is seeing which posts went out in the week when the line bent.
+Capybaroar's [Analytics screen](/social-media-analytics) lists the followers of each connected channel that shares them, with the change over 7, 30 or 90 days and a small trend line. That's the net change, so you'd still take new followers from the network's own page to get your churn. It helps more with the next step, which is seeing what you posted in the week when the line changed direction.
 
-::capy analytics | See the week when the line bent | Followers, reach and top posts for your channels sit on one screen, so you can match a dip to what you posted. | /social-media-analytics | See analytics
+::capy analytics | See follower changes next to your posts | Followers, reach and top posts for your channels sit on one screen, so you can match a dip to what you posted. | /social-media-analytics | See analytics
 
 ::product claritia | Followers can drift off without a word, so it's comforting to have a newsletter where the people who like you most have given you their address.
 
-## Work out last month's number
+## Conclusion
 
-Pick your biggest channel, find the three numbers for last month, and do the sum. One month won't tell you much, but by the third you'll know what normal looks like for you. If you'd like to bring new people in at the same time, have a look at [how to get more followers](/blog/how-to-get-more-followers). Be patient with the line, because it moves slowly for nearly everyone.
+Follower churn tells you how many people leave each month, and it's most useful when you compare it with your own earlier months. To begin, pick your biggest channel, find the three numbers for last month, and do the sum. One month won't tell you much, but by the third you'll know what normal looks like for you. If you'd like to bring new people in at the same time, have a look at [how to get more followers](/blog/how-to-get-more-followers). Be patient with the line, because it moves slowly for nearly everyone.
 
 ## FAQ
 
@@ -99,8 +101,8 @@ We haven't found a reliable published figure, so be careful with pages that quot
 ### Is follower churn the same as negative growth?
 They're different. Churn only counts people who left, while negative growth means more people left than joined. You can have high churn and still grow.
 
-### Should I try to win back people who unfollowed?
+### Should I try to win back followers who left?
 It's usually kinder to let them go. A message asking why they left can feel intrusive, and your time will do more good with the people who stayed.
 
-### How often should I check it?
+### How often should I check follower churn?
 Once a month is plenty. Weekly numbers jump around too much, particularly on a small account where three people can change the percentage.

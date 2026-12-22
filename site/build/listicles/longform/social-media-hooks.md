@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "thread", "network": "x", "take": 5}
 publish: 2027-03-10T19:28:00Z
 ---
-A hook is the first line of your post, or the first couple of seconds of your video, and it's where people decide whether to stay. Writing one gets much easier when you have a few shapes to start from, so here are 40, each with an example of what it looks like filled in.
+Social media hooks get much easier to write when you have a few patterns to start from, so here are 40, each with an example of what it looks like filled in. A hook is the first line of your post, or the first couple of seconds of your video, and it's where people decide whether to stay.
 
 They're sorted by the kind of post you're writing. Find your kind, try two or three on your topic, and keep whichever sounds most like something you'd say.
 
@@ -20,22 +20,22 @@ A good social media hook gives the right reader a specific reason to read the ne
 - If you wouldn't say it to a friend, change it until you would.
 ::end
 
-## What a good hook does
+## What Makes a Good Social Media Hook?
 
-Most feeds show a line or two of your text and hide the rest behind "more". Whoever is scrolling sees that line beside a dozen others, so it has to answer a silent question: is this for me?
+A good social media hook tells the right reader, in one line, that the post is for them. Most feeds show a line or two of your text and hide the rest behind "more", so that line has to earn the tap while someone is scrolling past a dozen others.
 
 Here are two openings for the same post, from a made-up piano teacher:
 
 - "Practice is important when you're learning the piano."
 - "Ten minutes a day beat my two-hour Sundays."
 
-The first is true, and nobody stops for it. The second has numbers, a small surprise and a person in it. You want to know what happened on those Sundays.
+The first is true, and it's easy to scroll past. The second has numbers, a small surprise and a person in it, so you want to know what happened on those Sundays.
 
 Research points the same way, with a small caution. A [2012 study of nearly 7,000 New York Times articles](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) found that readers were more likely to email ones that were useful, surprising or stirring, and less likely to email sad ones. It looked at news articles sent by email, so treat it as a nudge for social posts.
 
-## Hooks for posts that teach
+## Hooks for Educational Social Media Posts
 
-Use these when the post helps someone do something. The clearer you are about the result, the easier it is for people to know they're in the right place.
+A hook for an educational post should name the result the reader will get. The clearer you are about it, the easier it is for people to know they're in the right place.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -46,9 +46,9 @@ Use these when the post helps someone do something. The clearer you are about th
 | 5 | The part of [task] nobody explains: [part] | The part of moving nobody explains: the last box |
 | 6 | Do this before you [common step] | Do this before you wash a new wool sweater |
 
-## Hooks for stories
+## Storytelling Hooks for Social Media
 
-Begin in the middle, at the moment something happens. You can explain how you got there afterwards.
+A storytelling hook begins in the middle, at the moment something happens. You can explain how you got there afterwards.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -59,9 +59,9 @@ Begin in the middle, at the moment something happens. You can explain how you go
 | 11 | [Time] ago I [humble beginning]. Today [now] | Six years ago I sold jam from my car. Today we have a door with a bell |
 | 12 | The worst [thing] I ever made taught me [lesson] | The worst cake I ever made taught me to read the whole recipe |
 
-## Hooks for opinions
+## Hooks for Opinion Posts
 
-A calm disagreement gets better conversations than an angry one. Pick something you'd be happy to defend over coffee, and be fair to people who see it another way.
+A good hook for an opinion post disagrees calmly, because that usually gets better conversations than anger does. Pick something you'd be happy to defend over coffee, and be fair to people who see it another way.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -72,9 +72,9 @@ A calm disagreement gets better conversations than an angry one. Pick something 
 | 17 | I used to believe [old view]. Then [event] | I used to believe in big launches. Then came a tiny one that sold out |
 | 18 | Here's a polite case against [habit] | Here's a polite case against the Monday meeting |
 
-## Hooks for selling something
+## Sales Hooks for Social Media Posts
 
-People don't mind an offer when they can tell within a line what it is and whether it's for them.
+A sales hook says within one line what the offer is and who it's for. Most people don't mind an offer when they can tell that quickly.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -85,11 +85,11 @@ People don't mind an offer when they can tell within a line what it is and wheth
 | 23 | Who shouldn't buy [product] | Who shouldn't buy our winter boots |
 | 24 | The question we get before every order: "[question]" | The question we get before every order: "Will it fit through my door?" |
 
-Only use number 21 when it's true. Followers remember a "last chance" that comes back a week later.
+Only use hook 21 when it's true, because followers remember a "last chance" that comes back a week later.
 
-## Hooks for numbers and results
+## Social Media Hooks With Numbers and Results
 
-A number works because it's concrete. It has to be yours, and it's fine for it to be small.
+Social media hooks with numbers work because a number is concrete. It has to be yours, and it's fine for it to be small.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -99,9 +99,9 @@ A number works because it's concrete. It has to be yours, and it's fine for it t
 | 28 | This took [time]. It should have taken [time] | This took four hours. It should have taken 20 minutes |
 | 29 | What changed after [number] [weeks or tries] | What changed after 30 cold swims |
 
-## Hooks for questions and B2B posts
+## LinkedIn Hooks for B2B Posts and Questions
 
-These suit LinkedIn and anyone talking to other professionals. They work best when the reader recognizes their own week in them.
+LinkedIn hooks work best when the reader recognizes their own week in them. These suit B2B posts, and anyone else who's writing for other professionals.
 
 | No. | The hook | Filled in |
 |---|---|---|
@@ -111,9 +111,9 @@ These suit LinkedIn and anyone talking to other professionals. They work best wh
 | 33 | What I'd tell a new [role] in their first week | What I'd tell a new office manager in their first week |
 | 34 | [Role]s, how do you handle [everyday problem]? | Bookkeepers, how do you handle the shoebox of receipts? |
 
-## Hooks for video
+## Social Media Hooks for Reels and Short Videos
 
-In a video people see, hear and read at the same time, so a hook has three places to live. Start with movement or with the finished result, say the first words straight away, and put a few words on screen for those watching without sound. A greeting can wait.
+A hook for a Reel or another short video starts with movement or with the finished result, and the first words come straight away. People can see, hear and read at the same time, so it also helps to put a few words on screen for those watching without sound. A greeting can wait.
 
 | No. | The opening | What people see and hear |
 |---|---|---|
@@ -124,11 +124,11 @@ In a video people see, hear and read at the same time, so a hook has three place
 | 39 | Make a small promise | "Watch the left side, it changes at the end" |
 | 40 | Answer a comment | The comment on screen, and you: "Good point, let me show you" |
 
-The first moments count in the numbers as well. LinkedIn, for instance, [counts a video view](https://www.linkedin.com/help/linkedin/answer/a516971) after two seconds in a row, so an opening that takes five seconds to warm up loses people before they're even counted.
+The first moments count in the numbers as well. LinkedIn, for instance, [counts a video view](https://www.linkedin.com/help/linkedin/answer/a516971) after two seconds in a row, so an opening that takes five seconds to warm up can lose people before they're even counted.
 
-## Write your own hook in five minutes
+## How to Write Social Media Hooks
 
-Templates get you started. The hooks that sound most like you will come from your own drafts, and this is a gentle way to find them.
+To write a social media hook, write the whole post first and then move its liveliest sentence to the top. Templates get you started, and the hooks that sound most like you will come from your own drafts. It takes about five minutes.
 
 1. **Write the whole post first,** without worrying about the opening.
 2. **Look for the liveliest sentence.** It's often the third or fourth one, because most of us warm up before we say the good part.
@@ -136,41 +136,41 @@ Templates get you started. The hooks that sound most like you will come from you
 4. **Swap one general word for a real one.** "A customer" becomes "a retired bus driver", if that's who it was and they don't mind.
 5. **Read it with the next line.** They should sound like one person talking.
 
-If you get stuck on step 2, a second pair of eyes helps. Capybaroar's editor has a **Rewrite** menu with an option called **Stronger first line**, and you can choose or ignore what it suggests. We also have [prompts for AI-generated hooks](/blog/ai-generated-hooks) you can use in Claude or ChatGPT.
+If you get stuck on step 2, a second pair of eyes helps. Capybaroar's editor has a **Rewrite** menu with an option called **Stronger first line**, and you can choose or ignore what it suggests. We also have [AI prompts for writing hooks](/blog/ai-generated-hooks) you can use in Claude or ChatGPT.
 
-::capy composer | See your first line the way readers will | Write the post in Capybaroar, open the phone preview, and check where the text might get cut off on each network before you book it. | /social-media-scheduler | See the post editor
+::capy composer | Check how your hook looks on each network | Write the post in Capybaroar, open the phone preview, and check where the text might get cut off on each network before you book it. | /social-media-scheduler | See the post editor
 
-## Hooks that cost you trust
+## Social Media Hooks to Avoid
 
-Some openings do stop people, and then annoy them. It helps to know the common ones, because they're easy to slip into when you're tired.
+The social media hooks to avoid are the ones that stop people and then annoy them. It helps to know the common ones, because they're easy to slip into when you're tired.
 
 - **The promise you don't keep.** If the hook says "the one tool that fixed everything", the post has to name it. LinkedIn [says it now shows less](https://news.linkedin.com/2026/ImprovingTheFeed) of some engagement bait, including videos that don't match their text.
 - **The invented crisis.** "Stop everything" is a lot to ask for a post about paper clips.
 - **The insult.** "You're doing it wrong" makes people defensive. "I did this wrong for years" gives them the same lesson with nobody in trouble.
 - **The mystery with no clue.** "This changed my life" could be about anything, so few people wait to find out.
 
-## Find out which hooks work for you
+## How to Test Which Social Media Hooks Work
 
-Give it four weeks. Use two kinds of hook, such as stories and how-tos, on similar topics and at similar times. Then look at how many people saw each post and how many did something with it. You're looking for a clear gap, since small differences are usually luck.
+To test social media hooks, use two kinds for four weeks, such as stories and how-tos, on similar topics and at similar times. Then look at how many people saw each post and how many did something with it. You're looking for a clear gap, since small differences are usually luck.
 
-When you find a kind that suits your readers, make it your usual opening and keep one post in four for trying something new. The rest of the post matters as much as the start, so our guide to [captions that convert](/blog/how-to-write-social-media-captions-that-convert) picks up where the hook ends.
+When you find a kind that suits your readers, make it your usual opening and keep one post in four for trying something new. The rest of the post matters as much as the start, so our guide on [how to write captions that convert](/blog/how-to-write-social-media-captions-that-convert) picks up where the hook ends.
 
 ::product arrowsterr | A hook that starts lots of conversations often points to a question people also search for, so it may deserve a page of its own on your website.
 
-## Move one sentence today
+## Conclusion
 
-Open a post you've drafted but haven't published. Find the liveliest line in it, put that first, and delete the warm-up. In Capybaroar you can do this with anything on your [calendar](/social-media-calendar) that hasn't gone out yet. It takes a minute, and it's surprisingly satisfying to watch a sleepy post wake up.
+A good social media hook is usually a real detail that's already somewhere in your post, moved up to the first line. To try it, open a post you've drafted but haven't published. Find the liveliest line in it, put that first, and delete the warm-up. In Capybaroar you can do this with anything on your [calendar](/social-media-calendar) that hasn't gone out yet. It takes a minute, and it's surprisingly satisfying to watch a sleepy post wake up.
 
 ## FAQ
 
 ### How long should a social media hook be?
 Aim for one sentence that you can read in a glance, usually under 15 words. If you need two, make the first very short.
 
-### Can I use the same hook more than once?
-You can reuse the shape as often as you like, as long as the details change. If your regulars start to recognize the pattern, rest it for a month.
+### Can I use the same social media hook more than once?
+You can reuse the pattern as often as you like, as long as the details change. If your regulars start to recognize it, rest it for a month.
 
-### Do hooks matter on every network?
+### Do hooks matter on every social network?
 Yes, though they look different. On TikTok and Reels it's the first moment of the video, on Pinterest it's the picture and title, and on LinkedIn, X and Threads it's the opening line.
 
-### Is a question a good hook?
+### Is a question a good social media hook?
 It can be, when the reader wants to answer it. "Do you want more customers?" is easy to scroll past. "What did your last three customers have in common?" makes people think for a second.

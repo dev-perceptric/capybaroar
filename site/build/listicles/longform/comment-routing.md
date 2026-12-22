@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "inbox", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
 publish: 2027-01-01T20:25:00Z
 ---
-With a few routing rules in place, every comment on your posts reaches someone who can answer it, and nobody on your team has to wonder whose turn it is. Below you'll find what a rule needs, a set you can copy, and the point where a tool starts to earn its price.
+With a few comment routing rules in place, each comment on your posts reaches someone who can answer it, and nobody on your team has to wonder whose turn it is. Below you'll find what a rule needs, a set you can copy, and the point where a tool starts to earn its price.
 
 ::answer
 Comment routing means sending each new comment on your social media posts to the right person or team, based on rules you've agreed. A question about an order goes to support, a price question goes to sales, and spam gets hidden.
@@ -16,9 +16,9 @@ Comment routing means sending each new comment on your social media posts to the
 You can do it by hand with a shared list, or let a tool do it by reading keywords, sentiment (whether the comment sounds happy or upset) or the channel it came from.
 ::end
 
-## What it looks like on a normal Tuesday
+## Comment Routing Example for a Small Team
 
-Say you run a bike shop with three people. Mia manages the shop, Leo does repairs, and Ana looks after social media. Five comments come in before lunch.
+Here's how comment routing could work in a bike shop with three people. Mia manages the shop, Leo does repairs, and Ana looks after social media. Five comments come in before lunch:
 
 | Comment | Goes to | Why | Answer by |
 |---|---|---|---|
@@ -30,20 +30,20 @@ Say you run a bike shop with three people. Mia manages the shop, Leo does repair
 
 Without rules, Ana would have to walk over to Leo, wait for him to finish with a customer, and type his answer for him. With rules, Leo gets that comment himself.
 
-## The four parts of a routing rule
+## What Should a Routing Rule for Comments Include?
 
-A rule that's missing one of these tends to break in the first week.
+A comment routing rule needs four parts: a trigger, an owner, a time and a backup. If one of them is missing, comments tend to get stuck.
 
-1. **The trigger.** What the comment has to contain or come from. "Mentions a repair, brakes, gears or safety."
+1. **The trigger.** What the comment has to contain or come from, such as "mentions a repair, brakes, gears or safety".
 2. **The owner.** One named person. If you name a whole team, everyone can think someone else has it.
 3. **The time.** How soon it needs an answer. Not everything is urgent, and saying so takes pressure off people.
 4. **The backup.** Who takes it when the owner is on vacation or asleep.
 
 It's easy to forget the backup, and you'll only notice when somebody gets sick.
 
-## A set of rules to copy
+## Comment Routing Rules Template
 
-Paste this into a shared document and change the names. Five rules are enough for most small teams, and each extra one is another thing to remember.
+This template has five comment routing rules, which are enough for most small teams. Paste it into a shared document and change the names. You can add more later, but each extra rule is another thing to remember.
 
 ::copy Our comment routing rules
 1. Safety or injury: goes to [name] at once, day or night. Backup: [name].
@@ -57,13 +57,13 @@ If you're not sure, ask in [chat channel] and don't leave it.
 Spam and scams: hide. Criticism: never hide, always answer.
 ::end
 
-Some comments fit two rules. "I want a refund, this thing cut my hand" is both billing and safety, so the order of the list settles it.
+The order of the list matters when a comment fits two rules. "I want a refund, this thing cut my hand" is both billing and safety, so it goes to the safety contact.
 
 As for the times, about three quarters of people in the [2025 Sprout Social Index](https://sproutsocial.com/insights/social-media-customer-service-statistics/) expected a brand to respond on social within 24 hours or sooner. That makes 24 hours a sensible outer limit for your slowest rule.
 
-## By hand, with help, or automatic
+## Manual vs Automatic Comment Routing
 
-There are three levels, and it's fine to stay on the first one for years.
+You can route comments by hand, with a sorted inbox, or automatically, and it's fine to stay on the first level for years.
 
 **By hand.** One person reads everything and passes comments on in your team chat. This suits you if you get up to a few dozen comments a day.
 
@@ -71,7 +71,9 @@ There are three levels, and it's fine to stay on the first one for years.
 
 **Automatic.** A tool reads each comment and assigns, labels or hides it without anyone touching it. This makes sense when comments come in faster than one person can read them, or when they arrive at night.
 
-These tools list features for the second or third level on their own websites:
+### Comment routing tools and prices
+
+These tools list features for a sorted inbox or automatic routing on their own websites:
 
 | Tool | What it says it does | Price |
 |---|---|---|
@@ -82,7 +84,7 @@ These tools list features for the second or third level on their own websites:
 
 ::product magpiereply | If most of what you'd route is support questions that arrive in private messages and email, a helpdesk that answers the easy ones first leaves you fewer to pass around.
 
-## Where Capybaroar fits
+## Can You Route Comments in Capybaroar?
 
 Capybaroar doesn't assign comments to people or run automatic rules, so if that's what you need, one of the tools above is the better pick. What it gives you is the sorted inbox, and with a small team that often covers it.
 
@@ -92,17 +94,19 @@ Capybaroar doesn't assign comments to people or run automatic rules, so if that'
 - If you run several [brands](/brands-and-teams) on Pro or Agency, each has its own inbox, and an editor sees only the brands you've given them.
 - Capybaroar's Creator plan has three seats, and Pro has no limit on teammates.
 
-::capy inbox | One open list the whole team works from | Filter by channel, answer in the thread, and mark it done. Whatever's left in Capybaroar still needs somebody. | /social-media-inbox | See the inbox
+::capy inbox | One comment inbox for the whole team | Filter by channel, answer in the thread, and mark it done. Whatever's left in Capybaroar still needs somebody. | /social-media-inbox | See the inbox
 
-## When automatic routing gets it wrong
+## Common Problems With Automatic Routing Rules
 
-Keyword rules read words and miss meaning. "This coat is sick" is praise, and a rule that looks for "sick" may send it to your safety contact. "Great, another delay" sounds happy to a machine.
+Automatic comment routing usually goes wrong because keyword rules read words and miss meaning. "This coat is sick" is praise, and a rule that looks for "sick" may send it to your safety contact. "Great, another delay" sounds happy to a machine.
 
 So start any automatic rule with labels only. Let it sort for two weeks while a person checks, and fix the words that cause mix-ups. Once it's right nearly every time, you can let it assign or hide things without a check. Even then, keep safety and legal comments with a person, since a wrong guess there costs far more than a slow answer.
 
-## Write your first three rules
+## How to Set Up Comment Routing
 
-Read yesterday's comments and ask, for each one, who should have answered it. You'll see the same two or three names come up. Write a rule for each, add a backup, and share it with the team before the end of the day. If you'd like a daily routine around it, our guide to a [social media inbox process](/blog/social-media-inbox-process) picks up from here. Your team will thank you the next time two of you are on vacation at once.
+Comment routing can start small, with a few rules, one named owner for each and a backup.
+
+To write your first three, read yesterday's comments and ask, for each one, who should have answered it. You'll usually see the same two or three names come up. Write a rule for each, add a backup, and share it with the team before the end of the day. If you'd like a daily routine around it, our guide to a [social media inbox process](/blog/social-media-inbox-process) picks up from here. Your team will thank you the next time two of you are on vacation at once.
 
 ## FAQ
 
@@ -112,5 +116,5 @@ Moderation decides whether a comment stays visible. Routing decides who answers 
 ### Can I route comments and direct messages with the same rules?
 Yes, and it's easier for everyone if you do. The owners and times can stay the same, even when messages and comments sit in different apps.
 
-### Does a team of two need this?
+### Does a team of two need comment routing?
 A short version helps. Even "you take orders, I take everything else, and we cover each other on Fridays" is a routing rule.

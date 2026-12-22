@@ -1,14 +1,14 @@
 ---
 title: 3 Ways to Share Social Media Account Access With Your Team
-desc: Give teammates access to your social accounts without passing a password around. Steps for Facebook, LinkedIn, X, YouTube and Pinterest, plus two other ways.
-keyword: share social media account access
+desc: How to share social media account access with your team without sharing a password. Steps for Facebook, LinkedIn, X, YouTube and Pinterest, plus two other ways.
+keyword: share social media account access with team
 tags: teams, account access, security
 kind: tutorial
 product: claritia
 cover: {"type": "team", "bg": "yolk"}
 publish: 2027-01-31T14:15:00Z
 ---
-You can let a teammate post on your company's accounts today and still sleep well tonight. Most networks have a way to add a person with their own login, and for the ones that don't, there are two good backups.
+You can share social media account access with your team without passing a password around. Most networks have a way to add a person with their own login, and for the ones that don't, there are two good backups.
 
 Each way has its steps and its weak spots below, so you can pick the one that fits each account. You'll probably end up using two of them.
 
@@ -20,7 +20,9 @@ The three ways are: add people with the network's own roles, invite them to a sc
 - **A shared login** is a last resort, for accounts with no roles at all.
 ::end
 
-## Which way fits which account?
+## Which Social Networks Let You Share Account Access?
+
+Facebook Pages, LinkedIn Pages, X, YouTube and Pinterest all let you add people who use their own login. Instagram does it through Meta's business tools, and TikTok only does it for ads.
 
 | Account | Network's own roles | Good to know |
 |---|---|---|
@@ -32,13 +34,13 @@ The three ways are: add people with the network's own roles, invite them to a sc
 | Instagram | Through a Meta business portfolio | Works alongside your Facebook Page |
 | TikTok | Only for ads, through Business Center | Use a scheduling tool for everyday posts |
 
-## Way 1: Add people with the network's own roles
+## Way 1: Share Access With the Network's Own Roles
 
-This is the safest choice, because everyone logs in as themselves. You can see who's on the list, and when someone leaves you remove one person and nothing else changes.
+Adding people with the network's own roles is the safest way to share access, because everyone logs in as themselves. You can see who's on the list, and when someone leaves you remove one person and nothing else changes.
 
 Menus move around, so these are the steps at the time of writing. If a button isn't where we say, search the network's help pages for the bold words.
 
-### Facebook Page
+### How to share Facebook Page access
 
 You need full control of the Page to add someone. These steps follow [Leadsie's guide](https://www.leadsie.com/blog/give-facebook-page-access).
 
@@ -50,7 +52,7 @@ You need full control of the Page to add someone. These steps follow [Leadsie's 
 
 Our guide to [adding a Facebook Page admin](/blog/add-facebook-page-admin) explains each access level.
 
-### LinkedIn Page
+### How to share LinkedIn Page access
 
 LinkedIn has three main [Page roles](https://www.linkedin.com/help/linkedin/answer/a550647). You need to be a super admin to add people, and LinkedIn calls the screen for it **Manage admins**.
 
@@ -60,7 +62,7 @@ LinkedIn has three main [Page roles](https://www.linkedin.com/help/linkedin/answ
 
 For most teammates, content admin is the right one. Your own LinkedIn profile is different: it belongs to you, and it has no team roles.
 
-### X
+### How to share X account access
 
 1. Go to **Security and account access**, then **Delegate**.
 2. Choose **Invite a member** and pick the person.
@@ -68,7 +70,7 @@ For most teammates, content admin is the right one. Your own LinkedIn profile is
 
 [X says](https://help.x.com/en/managing-your-account/how-to-use-the-delegate-feature) members don't need your password for this.
 
-### YouTube
+### How to share YouTube channel access
 
 1. In YouTube Studio, open **Settings**, then **Permissions**.
 2. Click **Invite** and enter the person's email address.
@@ -76,7 +78,7 @@ For most teammates, content admin is the right one. Your own LinkedIn profile is
 
 [An Editor](https://support.google.com/youtube/answer/9481328) can work on videos but can't delete published ones or change who has access. If you'd like to keep your earnings private, choose **Editor (limited)**.
 
-### Pinterest
+### How to share Pinterest account access
 
 1. Open the menu and choose **Business Manager** under "Manage business".
 2. Click **Employees**, then **Add employee**.
@@ -84,13 +86,15 @@ For most teammates, content admin is the right one. Your own LinkedIn profile is
 
 [Pinterest's help page](https://help.pinterest.com/en/business/article/business-manager-access-roles-and-permissions) lists what each role can do.
 
-### Instagram
+### How to share access to an Instagram account
 
-A business Instagram account can sit in a Meta business portfolio, which is Meta's folder for a company's Page, Instagram and ad accounts. Once it's in there, someone with full control of the portfolio can invite people by email and assign them the account, according to [this copy of Meta's steps](https://support.chatarchitect.com/books/meta-business-portfolio-setup/page/add-people-to-a-business-portfolio-and-assign-a-business-asset). We couldn't check every screen with Meta itself, so look in its help center if yours seems different. It takes some setting up, and if your team only needs to post, Way 2 may be quicker.
+You can share access to a business Instagram account through a Meta business portfolio, which is Meta's folder for a company's Page, Instagram and ad accounts. Once the account is in there, someone with full control of the portfolio can invite people by email and assign it to them, according to [this copy of Meta's steps](https://support.chatarchitect.com/books/meta-business-portfolio-setup/page/add-people-to-a-business-portfolio-and-assign-a-business-asset). We couldn't check every screen with Meta itself, so look in its help center if yours seems different.
 
-## Way 2: Invite your team to a scheduling tool
+It takes some setting up. If your team only needs to post, a scheduling tool (Way 2) may be quicker.
 
-With a scheduling tool, one person connects the accounts once. Everyone else gets their own login to the tool and never touches the networks at all. It's a good fit for people who write and schedule posts, answer comments and check results.
+## Way 2: Share Access Through a Scheduling Tool
+
+With a scheduling tool, one person connects the social media accounts once, and everyone else gets their own login to the tool. They never touch the networks at all. It's a good fit for people who write and schedule posts, answer comments and check results.
 
 It also covers accounts with no posting roles of their own, such as a TikTok account. You add someone in one place, and you remove them in one place too.
 
@@ -109,9 +113,9 @@ The number of people depends on the plan. Capybaroar's Solo plan has 1 seat and 
 
 Some jobs still happen in the network's own app, such as changing a profile photo or going live, so one or two people will need Way 1 as well.
 
-## Way 3: Share one login through a password manager
+## Way 3: Share a Social Media Login With a Password Manager
 
-Some accounts have no roles, and sometimes a person really does need the app on their phone. In that case, a password manager is much safer than a chat message. It's an app that stores logins in a locked place and shares them with people you choose, often without showing them the password itself.
+A password manager is a much safer way to share a login than a chat message. It's an app that stores logins in a locked place and shares them with people you choose, often without showing them the password itself. You might need one when an account has no roles, or when a person really does need the app on their phone.
 
 1. Make a long new password that isn't used anywhere else.
 2. Save it in your team's password manager and share it with the few people who need it.
@@ -122,11 +126,11 @@ Some accounts have no roles, and sometimes a person really does need the app on 
 
 The weak spot is that you can't tell who posted what. It's also worth reading the network's rules on shared logins before you do this.
 
-## Keep it tidy as people come and go
+## How to Review Who Has Access to Your Social Media Accounts
 
-Access tends to pile up. The intern from two summers ago may still be on your Page, and nobody means any harm by it. A calendar reminder every three months is enough to keep the list short.
+Go through the people on each account every three months, because access tends to pile up. The intern from two summers ago may still be on your Page, and nobody means any harm by it. A calendar reminder is enough to keep the list short.
 
-::checklist A three-month access check
+::checklist Social media account access checklist
 - At least two people you trust have full control of each account
 - Everyone who left has been removed, from the networks and the tools
 - Nobody has more access than their job needs
@@ -138,17 +142,17 @@ If you only do one of these, make it the first. When the only person with full c
 
 ::product claritia | If the same teammates also send your newsletter and build your forms, it helps to give them one login for that work too.
 
-## One account in the next ten minutes
+## Conclusion
 
-Pick your most important account and look at who has access right now. Remove anyone who shouldn't be there, then add one trusted person as your backup. You can do the next account tomorrow, and by the end of the week the whole list will be tidy.
+The best way to share social media account access with your team is usually to give each person their own login, through the network's roles or a scheduling tool. If you have ten minutes now, pick your most important account and look at who has access. Remove anyone who shouldn't be there, then add one trusted person as your backup. You can do the next account tomorrow, and by the end of the week the whole list will be tidy.
 
 ## FAQ
 
-### Can someone with access see my private messages?
+### Can someone with access to my Page see my private messages?
 On your personal profile, no. Business messages are different: people with access to messages on your Page can read them, so check what a role includes before you give it out.
 
-### What should I do when a teammate leaves?
+### How do I remove access when a teammate leaves?
 Remove them from each network and tool on their last day, and change any password they knew. It takes a few minutes if you keep a short list of accounts and people.
 
-### Can I give an agency access the same way?
+### Can I give an agency access to my social media accounts?
 Yes. Add them with the lowest role that lets them work, and stay the owner yourself. That way you keep your accounts and history if you change agencies. If you're the agency, our [7-day onboarding plan](/blog/how-to-onboard-a-new-social-media-client-in-7-days) has a message you can send to ask for access.

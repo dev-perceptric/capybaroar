@@ -1,6 +1,6 @@
 ---
 title: LinkedIn Character Limits and Image Sizes (2027 Cheat Sheet)
-desc: LinkedIn limits in one place: posts, connection notes, photos, banners, video, PDFs and ads, with safe picture sizes and what happens when you go over.
+desc: LinkedIn character limits and image sizes in one place: posts, connection notes, photos, banners, video, PDFs and ads, and how to fix a file that's too big.
 keyword: linkedin character limits and image sizes
 tags: linkedin, image sizes, character limits, cheat sheet
 kind: guide
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "size", "network": "linkedin"}
 publish: 2027-03-29T18:12:00Z
 ---
-Every LinkedIn limit you're likely to bump into is on this page, from the length of a post to the size of a PDF. Bookmark it, and you can stop guessing whether a photo will be cropped.
+The LinkedIn character limits and image sizes you're most likely to need are all on this page, from the length of a post to the size of a PDF. If you bookmark it, you can stop guessing whether a photo will be cropped.
 
-The numbers come from LinkedIn's own help pages, read in December 2026, and each table links to its source. A few popular limits are missing on purpose. We'll list those near the end and tell you why.
+The numbers come from LinkedIn's own help pages, read in December 2026, and each table links to its source. A few popular limits are missing on purpose, and we'll tell you why near the end.
 
 ::answer
 A LinkedIn post can have up to 3,000 characters. For photos, use 1080 pixels wide, with a shape between 3:1 (very wide) and 4:5 (slightly tall), and keep each file under 5 MB.
@@ -21,7 +21,9 @@ A LinkedIn post can have up to 3,000 characters. For photos, use 1080 pixels wid
 - **Video:** up to 5 GB, from 3 seconds to 15 minutes on a computer.
 ::end
 
-## Text limits
+## LinkedIn Character Limits for Posts and Connection Notes
+
+A LinkedIn post can have up to 3,000 characters, and a connection note up to 200 on a free account.
 
 | Where | Limit | Good to know |
 |---|---|---|
@@ -34,9 +36,9 @@ You'll rarely need all 3,000. People see only the first lines before they have t
 
 ::tool character-counter | Free character counter | Paste a post or a connection note and see its length against LinkedIn's limit before you copy it over.
 
-## Photo sizes for posts
+## LinkedIn Image Sizes for Posts
 
-These are from LinkedIn's page on [posting photos](https://www.linkedin.com/help/linkedin/answer/a527229) and its list of [supported files](https://www.linkedin.com/help/linkedin/answer/a564109).
+LinkedIn recommends images 1080 pixels wide for posts, in a shape between 3:1 and 4:5. The numbers here are from its page on [posting photos](https://www.linkedin.com/help/linkedin/answer/a527229) and its list of [supported files](https://www.linkedin.com/help/linkedin/answer/a564109).
 
 | | LinkedIn's rule |
 |---|---|
@@ -61,20 +63,22 @@ If you only want to remember one, make it 1080 x 1350. It's the tallest shape Li
 
 Photos can't be changed after posting, so it's worth one last look at the preview. And please add alt text, a short description for people who use a screen reader. On a computer you click [**Alt text** below the picture](https://www.linkedin.com/help/linkedin/answer/a519856), and on a phone you tap **ALT**.
 
-## Banner sizes for your profile and Page
+## LinkedIn Banner Size for Profiles and Company Pages
+
+A LinkedIn profile banner is 1584 x 396 pixels, and a company Page cover is usually given as 1128 x 191.
 
 | Banner | Size | How sure is it? |
 |---|---|---|
 | Personal profile | 1584 x 396 pixels | From LinkedIn's own help |
 | Company Page cover | 1128 x 191 pixels | The size most guides give, and guides do disagree |
 
-Your profile photo covers part of the banner, and it sits in a different spot on phones and computers. Keep words and logos away from the lower left, and look at your profile on both before you call it finished.
+Your profile photo covers part of the banner, and it sits in a different spot on phones and computers. It helps to keep words and logos away from the lower left, and to look at your profile on both before you call it finished.
 
 ::tool linkedin-banner-size | LinkedIn banner checker | Drop in your banner to see where your profile photo will cover it, then crop it to the right size.
 
-## Video limits
+## LinkedIn Video Size and Length Limits
 
-From LinkedIn's [video help page](https://www.linkedin.com/help/linkedin/answer/a548372):
+A LinkedIn video can be up to 5 GB and 15 minutes long when you upload it from a computer, according to LinkedIn's [video help page](https://www.linkedin.com/help/linkedin/answer/a548372):
 
 | | Limit |
 |---|---|
@@ -87,18 +91,18 @@ From LinkedIn's [video help page](https://www.linkedin.com/help/linkedin/answer/
 
 Other LinkedIn pages mention 10 minutes for videos from the phone app and for company Pages. If yours is longer than that, upload it from a computer and leave yourself some time in case it's refused.
 
-## PDFs and slides
+## LinkedIn Carousel and PDF Size Limits
 
-Those swipeable posts everyone calls carousels are document posts. You upload a file, and each page becomes something to swipe through.
+A PDF for a LinkedIn carousel can be up to 100 MB and 300 pages. Carousels are document posts, so each page of your file becomes something to swipe through.
 
 - **File types:** PDF, PPT, PPTX, DOC and DOCX.
 - **Limits:** [100 MB, 300 pages and one million words](https://www.linkedin.com/help/linkedin/answer/a564109).
 
-LinkedIn doesn't give a page size that we could find. Many people use the same tall 4:5 shape as photos, which reads well on a phone. Keep every page the same size, and export to PDF, so your fonts don't shift.
+LinkedIn doesn't give a page size that we could find. Many people use the same tall 4:5 shape as photos, which reads well on a phone. It's best to keep every page the same size so nothing gets squeezed, and to export to PDF so your fonts don't shift.
 
-## Limits for ads
+## LinkedIn Ads Character Limits
 
-Skip this part if you don't run ads. If you do, there are two numbers for some fields: the most you can type, and the most people will see before it's cut.
+LinkedIn ads have two character limits for some fields: the most you can type, and the most people will see before it's cut. You can skip this part if you don't run ads.
 
 | Ad part | Most you can use | Before it's cut off |
 |---|---|---|
@@ -112,9 +116,9 @@ Skip this part if you don't run ads. If you do, there are two numbers for some f
 
 These apply to paid messages only, so an ordinary message to a friend isn't held to them.
 
-## Your headline, About section and comments
+## LinkedIn Headline, About Section and Comment Character Limits
 
-These are the ones most people ask about, and LinkedIn's help pages don't list them all in one place.
+The LinkedIn About section has a limit of 2,600 characters, and recent guides give 220 for the headline and about 1,250 for comments. LinkedIn's help pages don't list these all in one place.
 
 | Part of your profile | Limit | Where the number comes from |
 |---|---|---|
@@ -124,11 +128,11 @@ These are the ones most people ask about, and LinkedIn's help pages don't list t
 
 InMail and Page logos are harder, because the guides we read contradict each other, so we've left those out.
 
-If a number matters to you, there's an easy way to check. Paste your text into the real box on LinkedIn and see whether it accepts it. That takes a few seconds, and it's always up to date.
+If a number matters to you, you can check it yourself. Paste your text into the real box on LinkedIn and see whether it accepts it. That takes a few seconds, and it's always up to date.
 
-## When your text or file is too big
+## How to Fix a LinkedIn Post or File That's Too Big
 
-A few fixes that usually work:
+You can usually fix a LinkedIn post or file that's too big with a small cut or a new export:
 
 - **A post over 3,000 characters:** cut the introduction first, since the second paragraph is often the better opening. If you still need the room, publish the long version as an article and post a short summary.
 - **A photo over 5 MB:** resize it to 1080 pixels wide and save it as a JPEG. That alone brings most photos well under.
@@ -138,11 +142,11 @@ A few fixes that usually work:
 
 If you'd like something to watch the limits for you, Capybaroar, our own [LinkedIn scheduler](/linkedin-post-scheduler), does that as you write. Capybaroar's editor has a counter for each network, warns you before you schedule something that won't fit, and has crop shapes for 4:5, 1:1 and 16:9 built in. It takes up to 20 pictures, one video or one PDF for a LinkedIn post. If you only post now and then, [LinkedIn's scheduler](/blog/how-to-schedule-linkedin-posts) will do nicely.
 
-::capy composer | Know it fits before you book it | Capybaroar counts characters for LinkedIn and your other channels as you type, and tells you if a picture or PDF is too large. | /linkedin-post-scheduler | See LinkedIn scheduling
+::capy composer | Check LinkedIn limits as you write | Capybaroar counts characters for LinkedIn and your other channels as you type, and tells you if a picture or PDF is too large. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-## Make one template and reuse it
+## Conclusion
 
-Open your design tool, set up a blank page at 1080 x 1350, and save it as "LinkedIn post". Next time you need a picture, the size is already right and you can get on with the fun part. If a size ever looks off, the LinkedIn help pages linked above will have the newest number.
+For most LinkedIn posts, you only need two numbers: 3,000 characters for the text and 1080 x 1350 pixels for a tall image. To make the second one easy, open your design tool, set up a blank page at 1080 x 1350, and save it as "LinkedIn post". Next time you need a picture, the size is already right and you can get on with the fun part. If a size ever looks off, the LinkedIn help pages linked above will have the newest number.
 
 ## FAQ
 
@@ -155,5 +159,5 @@ It's usually a small picture that has been stretched. Start with one that's at l
 ### Can I post a GIF on LinkedIn?
 Yes, up to 500 frames. GIFs can't be used for your profile photo or your banner, though.
 
-### What size works for LinkedIn and Instagram together?
+### What image size works for LinkedIn and Instagram together?
 1080 x 1350 suits both feeds, so one design can do two jobs. If you post on more networks, we keep a list in [social media image sizes](/blog/social-media-image-sizes-for-every-platform).

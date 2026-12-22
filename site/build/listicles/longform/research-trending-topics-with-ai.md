@@ -1,6 +1,6 @@
 ---
-title: Research Trending Topics With AI and Capybaroar
-desc: Find trends worth posting about, check them with sources, and turn the best one into drafts. Uses Claude or ChatGPT for the search and Capybaroar for the posts.
+title: How to Research Trending Topics With AI for Social Media
+desc: How to research trending topics with AI in six steps: find trends with Claude or ChatGPT, check the sources, score each topic and turn the best into drafts.
 keyword: research trending topics with ai
 tags: ai, trends, capybaroar
 kind: tutorial
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "search", "network": "x"}
 publish: 2027-01-16T20:57:00Z
 ---
-A trend is only useful if you can say something about it while people still care. This tutorial shows you how to find a few candidates with AI, test whether they're real, and have drafts on your calendar the same day.
+This tutorial shows you how to research trending topics with AI, test whether they're real, and have drafts on your social media calendar the same day. Speed helps here, because a trend is only useful if you can say something about it while people still care.
 
-You'll use two tools together. An assistant with web search, such as Claude or ChatGPT, does the looking. Capybaroar holds your channels, your past results and your drafts. Its built-in agent works with what's in your account and what you tell it, and it doesn't browse the web for trends, so pairing the two gives you the full picture.
+You'll use two tools together. An assistant with web search, such as Claude or ChatGPT, does the looking. Capybaroar holds your channels, your past results and your drafts. Its built-in agent works with what's in your account and what you tell it, and it doesn't browse the web for trends, so you'll need both. (Capybaroar is our own tool.)
 
 ::answer
 Connect Capybaroar to Claude or another assistant that can search the web. Ask it for topics your audience is talking about this month, with a link and a date for each. Score the list for fit, timing and what you can add, then ask it to write drafts for the winner and save them to your calendar.
@@ -19,36 +19,38 @@ Connect Capybaroar to Claude or another assistant that can search the web. Ask i
 - One trend a week is plenty for most brands.
 ::end
 
-## What you'll need
+## What You Need to Research Trending Topics With AI
+
+To research trending topics this way, you need two tools, a short list and about twenty minutes.
 
 - A Capybaroar account. The [14-day trial](/pricing) works, and it doesn't ask for a card.
 - An assistant that can search the web. Claude's free plan includes web search and connectors at the time of writing.
-- Twenty minutes, plus a short list of topics you never want to touch.
+- A short list of topics you never want to touch.
 
-## Step 1: Connect the two
+## Step 1: Connect Capybaroar to Your AI Assistant
 
-In Claude, open the connectors page in your settings and add a custom connector with this address, then sign in to Capybaroar and choose your workspace.
+To connect Capybaroar to Claude, open the connectors page in Claude's settings and add a custom connector with this address. Then sign in to Capybaroar and choose your workspace.
 
-::code Server address
+::code Capybaroar MCP server address
 https://app.capybaroar.com/api/mcp
 ::end
 
 There's no key to copy this way. If you use another assistant, our [MCP page](/mcp) has the steps for each one, and [this guide to connecting Claude](/blog/how-to-connect-claude-to-your-social-media-calendar-with-mcp) explains every screen.
 
-## Step 2: Collect signals from places you trust
+## Step 2: Collect Topic Ideas From Comments and Search Data
 
-An assistant finds better trends when you point it at something. Spend five minutes gathering two or three of these first:
+AI finds better trending topics when you give it a few clues first, such as questions from your comments or your own search data. Try spending five minutes on two or three of these:
 
 - **Questions in your own comments.** Open your [Inbox](/social-media-inbox) and look for anything asked twice this week.
 - **Google Search Console.** If you've set up your social channels there, it shows [which query themes are trending up](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide) for your Instagram, TikTok, X and YouTube posts.
 - **Two or three trade sites.** In Capybaroar you can add their RSS feed under **Channels**, **Feeds**. Choose **Drafts** for new items, so each article waits for you as a draft and nothing goes out by itself. Treat these as reading, and delete the ones you don't use.
-- **What you scroll past.** If you've seen the same idea from four different people, write it down.
+- **Posts you scroll past.** If you've seen the same idea from four different people, write it down.
 
-## Step 3: Ask for topics, with proof
+## Step 3: Ask AI for Trending Topics With Sources
 
-Now give the assistant the job. The prompt asks for dates and links because old news often gets served up as a trend.
+Ask the AI for a list of trending topics with a link and a date for each one, because old news can easily look like a trend. This prompt does that:
 
-::prompt Find this week's topics
+::prompt Find eight trending topics with sources
 Use Capybaroar to look at my channels and my posts from the last 30 days, so you know what we cover.
 
 Then search the web for topics that [audience] is talking about right now, in the area of [subject]. Today is [date].
@@ -58,11 +60,11 @@ Give me eight topics in a table: the topic, what happened, a link, the date of t
 Leave out: [topics to avoid]. Leave out anything older than [number] days unless interest is growing. Don't write any posts yet.
 ::end
 
-Open the links for the ones you like. It takes a minute, and it's the step that keeps you from posting about something that never happened.
+Then open the links for the topics you like. It takes a minute, and it helps you avoid posting about something that never happened.
 
-## Step 4: Score the list
+## Step 4: Score Each Trending Topic
 
-Give each topic 0, 1 or 2 points for the four questions below. A score of 6 or more is worth a post this week.
+To choose a trending topic, give each one 0, 1 or 2 points for the four questions below. A score of 6 or more is worth a post this week.
 
 | Question | 0 points | 1 point | 2 points |
 |---|---|---|---|
@@ -71,15 +73,15 @@ Give each topic 0, 1 or 2 points for the four questions below. A score of 6 or m
 | Can you add something? | You'd repeat others | An opinion | Your own photos, numbers or story |
 | Is it safe for you? | Sad, divisive or legal | A little tricky | No worries |
 
-Say you run a small bike repair shop. A viral clip of a famous rider scores 0 for "can you add something", because you'd only be passing it on. A sudden wave of people asking about winter tire pressure scores 2 everywhere. The second one gets fewer views in the world, and it's far better for you.
+Say you run a small bike repair shop. A viral clip of a famous rider scores 0 for "can you add something", because you'd only be passing it on. A sudden wave of people asking about winter tire pressure scores 2 everywhere. Fewer people may care about tire pressure overall, and it's still far better for you, because they're people you can help.
 
 The fourth row can overrule the total. If a topic scores 0 for safety, it's kinder to everyone to let it go.
 
-## Step 5: Turn the winner into drafts
+## Step 5: Turn the Best Trending Topic Into Drafts
 
-Stay in the same chat, so the assistant remembers the sources.
+To turn your best topic into posts, stay in the same chat, so the assistant remembers the sources, and ask for one draft for each channel.
 
-::prompt Write the drafts
+::prompt Write one draft for each channel about the topic
 Take topic [number]. Write one post for each of these channels in Capybaroar: [channels].
 
 Our angle: [what we know or have seen that others haven't].
@@ -91,13 +93,13 @@ Save them as drafts at my next free queue times. Don't schedule anything.
 
 If you'd prefer to stay inside Capybaroar, paste the topic, your angle and the links into the agent under **Agents**, **New chat** and ask for the same thing. It writes from what you give it, follows your brand kit, and can make a picture for each post. A message usually uses about 8 to 32 AI credits.
 
-::capy week | From a trend to a full week | Drafts land on your calendar next to everything else you've planned, so you can see whether a timely post fits or whether something should move. | /social-media-calendar | See the calendar
+::capy week | See trend posts next to your planned posts | Drafts land on your calendar next to everything else you've planned, so you can see whether a timely post fits or whether something should move. | /social-media-calendar | See the calendar
 
-## Step 6: Read, move, schedule
+## Step 6: Check and Schedule Your Trending Topic Posts
 
-Timely posts deserve a slightly slower read than usual, because the facts may have changed since the morning.
+Before you schedule a post about a trending topic, read it a little more slowly than usual, because the facts may have changed since the morning.
 
-::checklist Before a trend post goes out
+::checklist What to check before a trend post goes out
 - You opened the source, and it says what your post says
 - The date still makes sense to someone reading tomorrow
 - Your own angle is in the first two lines
@@ -105,13 +107,13 @@ Timely posts deserve a slightly slower read than usual, because the facts may ha
 - Nothing else on your calendar that day clashes with it
 ::end
 
-If the topic is hot, drag another post to later in the week and give this one the good slot. Then open **Analytics** after a week and see how it did against your normal posts. That tells you whether your audience wants more of this from you.
+If the topic is moving fast, drag another post to later in the week and give this one the good slot. Then open **Analytics** after a week and see how it did against your normal posts. That tells you whether your audience wants more of this from you.
 
 ::product arrowsterr | When a trend turns into a question people keep asking for months, it deserves an article as well, and that's where search data helps you choose.
 
-## Make it a Monday habit
+## How Often Should You Research Trending Topics?
 
-Trends feel less stressful when they have a fixed spot in your week. Try running steps 3 and 4 every Monday morning, and be happy to skip a week when nothing scores a 6. Your regular topics will carry you through, and [other ways to find ideas with AI](/blog/find-content-ideas-with-ai) can fill the gaps.
+Once a week is usually enough to research trending topics with AI, and a fixed time makes it less stressful. Try running steps 3 and 4 every Monday morning, and feel free to skip a week when nothing scores a 6. Your regular topics will carry you through, and [other ways to find content ideas with AI](/blog/find-content-ideas-with-ai) can fill the gaps. Happy trend hunting.
 
 ## FAQ
 
@@ -124,5 +126,5 @@ It can guess, but the answer is often out of date. The network's own app is the 
 ### How quickly should I post about a trend?
 Within a day or two for news, and within a week or so for a question that's growing. If you need longer than that to say something good, it's fine to skip it.
 
-### Will posting about trends help me grow?
+### Does posting about trending topics help me grow?
 It can bring new people in, though they may not stay if the rest of your feed is about something else. Topics close to your daily work tend to bring the right people.

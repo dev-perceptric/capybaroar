@@ -1,14 +1,14 @@
 ---
-title: Claude for Social Media: 7 Workflows With Prompts and Examples
-desc: See seven ways to use Claude for social media, each with a prompt to copy and an example of the answer. Includes how to connect Claude to your calendar.
-keyword: claude for social media
+title: Claude for Social Media Marketing: 7 Workflows With Prompts
+desc: Seven ways to use Claude for social media marketing, each with a prompt to copy and an example answer. Includes how to connect Claude to your calendar.
+keyword: claude for social media marketing
 tags: claude, ai, prompts, workflows
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "paper"}
 publish: 2027-03-03T09:17:00Z
 ---
-Claude is a patient helper for the parts of social media that need reading and thinking: long documents, messy notes, a month of numbers. Here you'll find seven jobs to give it, each with a prompt you can copy and a short example of what comes back, so you know what a good answer looks like before you try.
+Claude is a patient helper for the parts of social media marketing that need reading and thinking, such as long documents, messy notes or a month of numbers. Here you'll find seven jobs to give it, each with a prompt you can copy and a short example of what comes back, so you know what a good answer looks like before you try.
 
 The examples all come from one made-up business, a pottery studio that runs evening classes. Four of the workflows need nothing but the chat window. The other three use a connection to your calendar, and that part takes a few minutes to set up.
 
@@ -19,19 +19,21 @@ You can use Claude for social media to find topics in customer questions, interv
 - Claude can't post to a network alone. It needs a connected tool for that.
 ::end
 
-## How to write a prompt Claude likes
+## How to Write Claude Prompts for Social Media
 
-Anthropic, the company behind Claude, suggests thinking of it as [a smart new employee who doesn't have your context](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Say what you want, say why, and put different kinds of material in labeled sections.
+A good Claude prompt says what you want and why, and it keeps different kinds of material in labeled sections. Anthropic, the company behind Claude, suggests thinking of it as [a smart new employee who doesn't have your context](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), so it helps to explain things you'd normally take for granted.
 
 Those labels look like `<notes>` and `</notes>`. They may remind you of code, but they work like folders with names on the front, so Claude can tell your instructions apart from the text you pasted. You'll see them in most of the prompts below.
 
-## Workflows 1 to 4: thinking and writing in the chat
+## Claude for Social Media Content Creation: Workflows 1 to 4
 
-### 1. Find your topics in customer questions
+You can use Claude for content creation with nothing but the chat window. These four workflows help you find topics, draft posts and check your writing.
 
-Your inbox already knows what people want to read. This one groups questions by the worry behind them, which gives you better topics than grouping by product.
+### 1. Find social media topics in customer questions
 
-::prompt Topics from real questions
+The questions customers send you are a good source of post topics. This prompt groups them by the worry behind them, which tends to give you better topics than grouping by product.
+
+::prompt Claude prompt for post topics from customer questions
 <questions>
 [Paste emails, comments and things people asked in person. Remove names.]
 </questions>
@@ -52,17 +54,17 @@ I'm doing this because our posts talk about our classes, and I'd like them to ta
 
 Notice the last lines of the prompt. Claude [can generalize from a reason](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), so a sentence about why you're asking often does more than another rule.
 
-### 2. Let Claude interview you
+### 2. Get post ideas by letting Claude interview you
 
 If blank pages make you freeze, answering questions is a lot easier. You talk, and Claude turns it into a post afterwards.
 
-::prompt Interview me first
+::prompt Claude prompt for a post interview
 You're a friendly reporter for a local paper, and I run [business].
 Ask me about [something that happened this week], one question at a time. Ask 5 questions at most, and follow up when I say something surprising.
 When we're done, write a post for [network] using mostly my own words. Leave out anything I said that was dull.
 ::end
 
-::note How that might go
+::note Example of a Claude interview
 **Claude:** What went wrong with the kiln on Tuesday?
 
 **You:** It shut itself off at 2 AM and we lost 11 mugs.
@@ -74,9 +76,9 @@ That second question is where the post is. The studio's draft opened with "Eleve
 
 ### 3. Turn a long document into a week of posts
 
-Claude handles long text well, and there's a small trick to it. Anthropic advises [putting the long document at the top and your request at the end](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), so the prompt runs in that order.
+Claude handles long text well, and the order of your prompt helps. Anthropic advises [putting the long document at the top and your request at the end](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), so this prompt runs that way.
 
-::prompt One document, five posts
+::prompt Claude prompt to turn a document into five posts
 <document>
 [Paste the guide, report, talk or article]
 </document>
@@ -103,11 +105,11 @@ Leave out ideas that need the rest of the document to make sense.
 
 There's a longer version of this method in [turning one blog post into 20 social posts](/blog/how-to-use-ai-to-repurpose-one-blog-post-into-20-social-posts).
 
-### 4. See your draft through other eyes
+### 4. Review a social media post before you publish
 
-You know your business too well to spot what's confusing about it. Claude can read a draft as people who don't.
+When you know your business well, it's hard to spot what might confuse a newcomer. Claude can read your draft as people who don't know it yet.
 
-::prompt Three readers, one draft
+::prompt Claude prompt to review a post as three readers
 <draft>
 [Paste your post]
 </draft>
@@ -123,9 +125,9 @@ Then suggest the smallest change that helps all three. Don't rewrite the whole p
 **Smallest change:** Replace "learn throwing" with "make your first bowl on the wheel", and add "aprons are here".
 ::end
 
-## Connect Claude to your calendar
+## How to Connect Claude to Your Social Media Calendar
 
-So far you've copied and pasted. With a connection, Claude can put drafts where they belong. It uses MCP (Model Context Protocol), [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) that lets AI apps work with other tools.
+You connect Claude to a social media calendar by adding your scheduler as a connector in Claude's settings. After that, Claude can save drafts there for you, so you don't have to copy and paste them. The connection uses MCP (Model Context Protocol), [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) that lets AI apps work with other tools.
 
 These are the steps for Capybaroar at the time of writing. Capybaroar is our own scheduler, and other tools with an MCP server connect in much the same way.
 
@@ -137,13 +139,15 @@ These are the steps for Capybaroar at the time of writing. Capybaroar is our own
 
 Claude's free plan has room for one custom connector, so you can try this without paying for Claude. If you're on a Team or Enterprise plan, an owner adds the connector first.
 
-::capy agent | Give Claude a calendar to work with | Once it's connected, Claude can see your channels, find open times and save drafts. Nothing goes out until you ask it to schedule. | /claude | See Claude and Capybaroar together
+::capy agent | Let Claude save drafts to your social media calendar | Once it's connected, Claude can see your channels, find open times and save drafts. Nothing goes out until you ask it to schedule. | /claude | See Claude and Capybaroar together
 
-## Workflows 5 to 7: working with your channels
+## Claude for Social Media Management: Workflows 5 to 7
 
-### 5. Fill next week with drafts
+With your calendar connected, Claude can plan a week of drafts, read your results and help you answer comments.
 
-::prompt A week of drafts
+### 5. Plan a week of social media drafts
+
+::prompt Claude prompt for a week of drafts
 Use Capybaroar. Look at my channels and at what I've posted in the last 30 days.
 Next week we have: [news, dates, anything people should know].
 Plan one post a day from Monday to Friday. Don't repeat a topic from the last two weeks. Write each post to fit its channel and that channel's length limit.
@@ -158,9 +162,9 @@ I left Friday's price out because you didn't give me one.
 
 Photos are the one thing to add yourself. Claude [can't send files through a custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), so upload your pictures in Capybaroar and drop them into the drafts there.
 
-### 6. Read last month's results
+### 6. Analyze last month's social media results
 
-::prompt What the numbers say
+::prompt Claude prompt to analyze monthly results
 Use Capybaroar to get my results for the last 30 days and the 30 days before that.
 Tell me in plain words what changed and which posts had the most to do with it.
 Separate what the numbers show from what you're guessing. If a channel has too few posts to judge, say so.
@@ -175,11 +179,11 @@ End with two things to try next month.
 **To try:** Two more hands photos on weekday mornings, and one post with no people in it to compare.
 ::end
 
-If results are what you came for, [Claude social media analytics](/blog/claude-social-media-analytics-with-mcp) goes further.
+If results are what you came for, our guide to [Claude social media analytics](/blog/claude-social-media-analytics-with-mcp) goes further.
 
-### 7. Work through your comments
+### 7. Answer social media comments
 
-::prompt Clear the comment list
+::prompt Claude prompt to sort and answer comments
 Use Capybaroar to list the open comments in my Inbox.
 Sort them into: needs an answer today, can wait, and just being nice.
 For the first group, draft a reply to each one in our voice, under 40 words. Show me the drafts and wait. Send only the ones I approve.
@@ -196,20 +200,22 @@ Shall I send it?
 
 This works for the networks [the Capybaroar Inbox](/social-media-inbox) covers, such as Instagram, Facebook, YouTube, Threads and LinkedIn Pages. It handles comments and replies, so your Instagram messages stay in the Instagram app for now.
 
-## Where Claude needs your help
+## What to Check When You Use Claude for Social Media
 
-Claude writes with the same calm confidence when it's right and when it's wrong, and that can catch you out. A few habits keep you safe:
+Claude writes with the same calm confidence when it's right and when it's wrong, so its drafts need a check from you before they go out. A few habits make that easier:
 
 - Check names, prices and dates in every draft, because a wrong opening time can cost someone a trip.
 - Ask it to separate facts from guesses, as in workflow 6. It'll usually be honest when you give it the room.
 - Keep apologies, bad news and anything legal for yourself. People deserve to hear those from a person.
-- Start with "save as drafts" and stay there for a few weeks. You can hand over more once you've seen how it does.
+- Start with "save as drafts" and stay there for a few weeks. You can let it do more once you've seen how it does.
 
 ::product arrowsterr | Workflow 3 turns an article into posts, and it's even more useful when that article also brings people in from Google and AI answers.
 
-## Begin with one question from a customer
+## Conclusion
 
-Take a question someone asked you this week and run it through workflow 1. If you like the topic it finds, let Claude interview you about it, and you'll have a post that nobody else could've written. When you're ready for more to copy, we've put together [12 Claude prompts](/blog/claude-prompts-for-social-media). Your first try may feel a bit clumsy, and that's fine. First bowls usually do.
+Claude is useful for social media marketing when you bring the facts and let it help with the sorting and drafting. For an easy start, take a question someone asked you this week and run it through workflow 1. If you like the topic it finds, let Claude interview you about it, and you'll have a post that nobody else could've written.
+
+When you're ready for more to copy, we've put together [12 Claude prompts for social media](/blog/claude-prompts-for-social-media). Your first try may feel a bit clumsy, and that's fine. First bowls usually do.
 
 ## FAQ
 

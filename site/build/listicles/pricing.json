@@ -210,22 +210,24 @@
   },
   "typefully": {
     "lines": [
-      "Free: $0/month (1 social set, 10 posts per month)"
+      "Free: $0/month (1 social set, 10 posts per month)",
+      "Creator: $99/year (annual billing only)",
+      "Business: $18/social set/month billed annually"
     ],
-    "start": "Price not shown",
+    "start": "$99/year",
     "free": true,
-    "note": "Creator (annual billing only) and Business (per social set, billed yearly) prices are blank in the capture, so those tiers are left out. Only 1 line."
+    "note": "Prices come from the screenshot typefully-pricing.webp; they are blank in the text capture. The month-to-month Business price was not captured."
   },
   "vistasocial": {
     "lines": [
-      "Professional: $950/year billed annually or $80/month billed monthly",
-      "Advanced: $1,910/year billed annually or $160/month billed monthly",
-      "Scale: $4,310/year billed annually or $360/month billed monthly",
+      "Professional: $80/month billed annually ($950/year)",
+      "Advanced: $160/month billed annually ($1,910/year)",
+      "Scale: $360/month billed annually ($4,310/year)",
       "Enterprise: Custom pricing, contact sales"
     ],
-    "start": "$80/month",
+    "start": "$80/month (annual)",
     "free": false,
-    "note": "Page labels $80/$160/$360 as monthly and $950/$1,910/$4,310 as yearly, but the yearly totals are only about 1% under 12 x monthly while the page says 'Save 20% with yearly billing'. Likely a capture or page inconsistency; check. Yearly written as totals."
+    "note": "The pricing page opens on the Yearly switch: $80, $160 and $360 a month with $950, $1,910 and $4,310 billed yearly (screenshot vistasocial-pricing.webp). It says yearly saves 20%; the month-to-month prices were not captured."
   },
   "zoho": {
     "lines": [
@@ -1411,7 +1413,7 @@
     ],
     "start": "$29/month (annual)",
     "free": true,
-    "note": "Prices in USD. Extra social profiles $5/mo each; an extra Professional seat $29/mo (limit 3 users). 14-day free trial on any plan. The site showed a Black Friday banner (\"CoSchedule For Over 70% Off\"); no sale price is used. Mastodon is listed in the plan comparison; the Mastodon announcement (coschedule-mastodon.txt) says posts publish to any Mastodon server you connect."
+    "note": "Prices in USD. Extra social profiles $5/mo each; an extra Professional seat $29/mo (limit 3 users). 14-day free trial on Starter and Professional, card needed. The site showed a Black Friday banner (\"CoSchedule For Over 70% Off\"); no sale price is used. Mastodon is listed in the plan comparison; the Mastodon announcement (coschedule-mastodon.txt) says posts publish to any Mastodon server you connect."
   },
   "linktree": {
     "lines": [

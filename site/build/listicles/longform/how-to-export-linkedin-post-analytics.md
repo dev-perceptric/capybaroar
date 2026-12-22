@@ -1,6 +1,6 @@
 ---
 title: How to Export LinkedIn Post Analytics
-desc: Download your LinkedIn post numbers from a profile or a company Page, then turn the file into answers with a few formulas and one simple monthly habit.
+desc: How to export LinkedIn post analytics from a profile or a company Page, then turn the file into answers with a few formulas and one monthly habit.
 keyword: export linkedin post analytics
 tags: linkedin, analytics, export, reporting
 kind: guide
@@ -8,9 +8,9 @@ product: perceptric
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
 publish: 2027-03-01T17:07:00Z
 ---
-Once your LinkedIn numbers are in a spreadsheet, you can answer questions that are hard to answer in the app, such as which topic brings people to your profile or whether March really was better than February.
+Once you export your LinkedIn post analytics to a spreadsheet, you can answer questions that are hard to answer in the app, such as which topic brings people to your profile or whether March really was better than February.
 
-LinkedIn has separate exports for profiles and company Pages, and a smaller one with a row for each post. You'll find the buttons for all of them below, along with what to do once the file is open. It's best to be at a computer for this.
+LinkedIn has separate exports for profiles and company Pages, and a smaller one with a row for each post. You'll find the steps for all of them below, along with what to do once the file is open. It's best to be at a computer for this.
 
 ::answer
 On a computer, open your profile, scroll to **Analytics**, click **Show all**, then click **Export** in the upper right corner. You'll get an .XLSX file with your post results for the dates you picked.
@@ -19,9 +19,9 @@ On a computer, open your profile, scroll to **Analytics**, click **Show all**, t
 - **For a row per post:** use the **Export** button on the Post performance table, which gives you a CSV file.
 ::end
 
-## Export from your personal profile
+## How to Export LinkedIn Post Analytics From Your Profile
 
-These steps follow [LinkedIn's creator analytics help page](https://www.linkedin.com/help/linkedin/answer/a704175) and are right at the time of writing.
+To export post analytics from your own LinkedIn profile, open **Analytics** on a computer, choose your dates and click **Export**. These steps follow [LinkedIn's creator analytics help page](https://www.linkedin.com/help/linkedin/answer/a704175) and are right at the time of writing.
 
 1. Click the **Me** icon and select your profile card.
 2. Scroll down to **Analytics** and click **Show all**.
@@ -31,21 +31,21 @@ These steps follow [LinkedIn's creator analytics help page](https://www.linkedin
 
 If you can't find a way to type your own dates, you haven't missed anything. LinkedIn says custom ranges are only in its mobile app. If the menus look different by the time you read this, find the **Analytics** area on your own profile and start from there.
 
-## Export a list with one row per post
+## How to Download LinkedIn Analytics for Each Post
 
-The first export is good for the big picture. When you'd like to compare posts with each other, look for the **Post performance** table in the same area. It's only there on a computer.
+To get a file with one row per LinkedIn post, use the **Export** button on the **Post performance** table. It's in the same area as the first export, and it's only there on a computer. The first file is good for the big picture, and this one makes it easier to compare posts with each other.
 
 1. Click **Load more** until all the posts you want are showing. The table begins with your five most recent posts, and it's easy to export too early and wonder where the rest went.
 2. Click **Export** on the table.
 3. Open the CSV and check which columns you got before you plan any charts around them.
 
-::note Only you can see these
+::note Who can see your LinkedIn post analytics
 Your post analytics are private, so nobody else can export them for you. If a colleague helps with your posts, you'll need to send them the file yourself.
 ::end
 
-## Export from a company Page
+## How to Export LinkedIn Company Page Analytics
 
-Super admins, content admins and analysts of a Page can all do this. The analyst role can't post, which makes it a comfortable choice for a client or a manager who only needs numbers.
+To export analytics from a LinkedIn company Page, open the admin view, go to **Analytics**, choose **Content** and click **Export**. Super admins, content admins and analysts of a Page can all do this. The analyst role can't post, which makes it a comfortable choice for a client or a manager who only needs numbers.
 
 1. Open your Page's admin view.
 2. Select **Analytics** in the left menu.
@@ -53,11 +53,11 @@ Super admins, content admins and analysts of a Page can all do this. The analyst
 4. Click **Export** in the upper right corner.
 5. Pick a timeframe and click **Export** once more.
 
-[This file](https://www.linkedin.com/help/linkedin/answer/a551206) is an XLS. Give it a clear name straight away, such as `acme-page-2027-03`, because files with nearly the same name are hard to tell apart later.
+[The Page export](https://www.linkedin.com/help/linkedin/answer/a551206) is an XLS file. Give it a clear name straight away, such as `acme-page-2027-03`, because files with nearly the same name are hard to tell apart later.
 
-## What the numbers mean
+## LinkedIn Post Analytics Explained
 
-LinkedIn's names sound alike, so here's what each one counts, based on [its own definitions](https://www.linkedin.com/help/linkedin/answer/a516971). Your file may not include every one of them.
+LinkedIn post analytics show how often your post was shown, how people reacted to it and what they did afterwards. The names sound alike, so here's what each one counts, based on [its own definitions](https://www.linkedin.com/help/linkedin/answer/a516971). Your file may not include every one of them.
 
 | Name | What it counts | A question it helps with |
 |---|---|---|
@@ -72,13 +72,13 @@ LinkedIn's names sound alike, so here's what each one counts, based on [its own 
 
 Impressions get the most attention, but the lower half of that table often tells you more. A post with 900 impressions and twelve profile viewers may have done more for your business than one with ten times the reach and no visits.
 
-## Turn the file into answers
+## How to Analyze LinkedIn Post Data in a Spreadsheet
 
-You don't need to be good at spreadsheets for this part. Add three columns beside each post: its topic, its format (text, picture, video or document) and its engagement rate. The rate evens things out, because a post shown to more people naturally collects more likes.
+To analyze your LinkedIn export, add three columns beside each post: its topic, its format (text, picture, video or document) and its engagement rate. You don't need to be good at spreadsheets for this part. The rate evens things out, because a post shown to more people naturally collects more likes.
 
-LinkedIn works it out as clicks, reactions, comments and shares, [divided by impressions](https://www.linkedin.com/help/linkedin/answer/a564051). If your columns are in the order shown here, you can paste these in:
+LinkedIn works out engagement rate as clicks, reactions, comments and shares, [divided by impressions](https://www.linkedin.com/help/linkedin/answer/a564051). If your columns are in the order shown here, you can paste these in:
 
-::code Formulas for Excel or Google Sheets
+::code LinkedIn engagement rate formulas for Excel or Google Sheets
 Columns: A Topic, B Format, C Impressions, D Clicks, E Reactions, F Comments, G Reposts, H Engagement rate
 
 In H2, then drag down:
@@ -97,7 +97,7 @@ As a rough yardstick, [Socialinsider's 2026 study](https://www.socialinsider.io/
 
 If you'd like a second pair of eyes, this prompt works with Claude or ChatGPT. It helps to delete any columns you don't want to share before you upload the file.
 
-::prompt Read my LinkedIn export with me
+::prompt Analyze a LinkedIn analytics export
 I've attached an export of my LinkedIn posts from [start date] to [end date]. I post for [who you want to reach] and my goal is [followers, enquiries, applications or something else].
 
 1. Tell me which columns you're using and what you think each one means. Ask me if any are unclear.
@@ -108,11 +108,11 @@ I've attached an export of my LinkedIn posts from [start date] to [end date]. I 
 If a group has fewer than five posts, say that it's too small to be sure about.
 ::end
 
-## Make it a monthly habit
+## How Often Should You Export LinkedIn Post Analytics?
 
-After three or four exports you'll begin to see a pattern. A good rule is to do it on the first working day of the month, while last month is still fresh, and to add the new rows to one main sheet. That way you never have to rebuild your history from ten old files.
+Once a month is a good rhythm for exporting LinkedIn post analytics, and after three or four exports you'll begin to see a pattern. Try doing it on the first working day of the month, while last month is still fresh, and add the new rows to one main sheet. That way you never have to rebuild your history from ten old files.
 
-::checklist Your monthly LinkedIn export
+::checklist Monthly LinkedIn export checklist
 - Load every post before exporting the table
 - Name the file with the month and year
 - Add topic and format to each new row
@@ -120,27 +120,31 @@ After three or four exports you'll begin to see a pattern. A good rule is to do 
 - Write one sentence about what you'll do differently
 ::end
 
-## When you'd like to stop exporting
+## How to See LinkedIn Page Analytics Without Exporting
 
-Exports are a good fit when you check in once a month. If you report to a client or add up several channels, the copying gets old. Our own tool, Capybaroar, can take that off your hands for company Pages: it collects impressions, reach, clicks, shares, likes and comments by itself, then shows your top posts and best times. On the Pro plan at $49 a month you can also send a [report](/client-reports) as a link, a PDF or a monthly email.
+You can see LinkedIn Page analytics without exporting them if you connect the Page to a tool that collects the numbers for you. Exports are a good fit when you check in once a month. If you report to a client or add up several channels, the copying gets old.
+
+Our own tool, Capybaroar, can take that off your hands for company Pages: it collects impressions, reach, clicks, shares, likes and comments by itself, then shows your top posts and best times. On the Pro plan at $49 a month you can also send a [report](/client-reports) as a link, a PDF or a monthly email.
 
 For personal profiles, Capybaroar can only read likes and comments, so LinkedIn's own export will tell you more there.
 
-::capy analytics | Your Page's numbers without the download | Capybaroar reads your LinkedIn Page results after each post goes out and shows them next to your other channels, with the best posts on top. | /social-media-analytics | See analytics
+::capy analytics | LinkedIn Page analytics without the download | Capybaroar reads your LinkedIn Page results after each post goes out and shows them next to your other channels, with the best posts on top. | /social-media-analytics | See analytics
 
 ::product perceptric | If the numbers are clear but nobody has time to act on them, a team can write and run your LinkedIn posts from what the export shows.
 
-## A good first export
+## Conclusion
 
-Try downloading about three months of posts, or the nearest range on offer, then sort by impressions and by comments and look at the top five of each. Any post on both lists is worth writing again from a new angle. From there, our guide to [LinkedIn Page KPIs](/blog/linkedin-page-kpis) can help you choose what to track. You may be surprised by which post comes out on top.
+You can export LinkedIn post analytics from a profile or a company Page in a few clicks, and the Post performance table gives you a row for each post. For your first export, try about three months of posts, or the nearest range on offer. Then sort by impressions and by comments, and look at the top five of each.
+
+Any post on both lists is worth writing again from a new angle. From there, our guide to [LinkedIn Page KPIs](/blog/linkedin-page-kpis) can help you choose what to track. You may be surprised by which post comes out on top.
 
 ## FAQ
 
-### Can I export who liked or commented on my posts?
+### Can I export who liked or commented on my LinkedIn posts?
 Post analytics give you counts and groups, such as job titles, and LinkedIn's help pages don't describe a file with names. We cover your options in [exporting LinkedIn comments and reactions](/blog/export-linkedin-post-comments-and-reactions).
 
-### Why don't my numbers match what I see on the post?
+### Why don't my LinkedIn analytics match what I see on the post?
 LinkedIn calls impressions an estimate, and the count on a post also includes views on other people's reposts of it. Small differences are normal, so pick one place to read from and stick with it.
 
-### How far back can I go?
+### How far back can I export LinkedIn analytics?
 LinkedIn's help pages don't give a clear limit, so open the date menu and look at the longest range on offer. That's another good reason to save a file each month.

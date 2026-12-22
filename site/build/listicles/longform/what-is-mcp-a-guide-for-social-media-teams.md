@@ -1,6 +1,6 @@
 ---
 title: What Is MCP? A Guide for Social Media Teams
-desc: MCP lets Claude, ChatGPT and other AI assistants use your social media tools. Learn what it is, what your team can do with it, and how to connect one safely.
+desc: What is MCP? It lets Claude, ChatGPT and other AI assistants use your social media tools. See how it works, what your team can do and how to connect one.
 keyword: what is mcp
 tags: mcp, ai, claude
 kind: guide
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
 publish: 2027-01-10T14:55:00Z
 ---
-If you've ever copied captions out of a chat with Claude or ChatGPT and pasted them one by one into your scheduler, MCP is about to save you some time. It lets the assistant put those posts on your calendar itself.
+MCP is a standard way for AI assistants to use your other tools, so Claude or ChatGPT can put posts on your calendar for you. If you've been copying captions out of a chat and pasting them one by one into your scheduler, it can save you some time.
 
-The name sounds more technical than the thing. This guide explains it in plain words, shows what a social media team can do with it on a normal week, and walks you through connecting your first tool with drafts only, so nothing can go out by accident.
+The name sounds more technical than it is. This guide explains MCP in plain words, shows what a social media team can do with it in a normal week, and walks you through connecting your first tool with drafts only, so you can read everything before it goes out.
 
 ::answer
 MCP (Model Context Protocol) is an open standard that lets AI assistants such as Claude and ChatGPT connect to other tools. For a social media team, that means you can ask in a chat for things like "plan next week and save it as drafts", and the assistant does it in your scheduler.
@@ -20,13 +20,15 @@ MCP (Model Context Protocol) is an open standard that lets AI assistants such as
 - Drafts are a safe place to begin.
 ::end
 
-## MCP in plain words
+## What Is MCP in AI?
 
-An assistant on its own only knows what you type. It can write a lovely caption, but it can't see which channels you have, what went out on Monday or when your next free slot is.
+In AI, MCP stands for Model Context Protocol, and it gives assistants a standard way to look things up and take action in other tools. Without a connection like that, an assistant can write a lovely caption, but it can't see which channels you have, what went out on Monday or when your next free slot is.
 
-MCP gives it a standard way to look things up and take action. [The project's own docs](https://modelcontextprotocol.io/docs/getting-started/intro) compare it to a USB-C port: one kind of plug, and many devices that fit. Before that, every pairing of an assistant and a tool needed its own connection. Now a scheduler can offer one MCP server, and Claude, ChatGPT, Cursor and others can all use it.
+[The project's own docs](https://modelcontextprotocol.io/docs/getting-started/intro) compare it to a USB-C port: one kind of plug, and many devices that fit. Before that, every pairing of an assistant and a tool needed its own connection. Now a scheduler can offer one MCP server, and Claude, ChatGPT, Cursor and others can all use it.
 
-You'll meet a few words along the way:
+## What Is an MCP Server?
+
+An MCP server is the connection a tool offers to AI apps, such as your scheduler's MCP link. You'll meet a few other words along the way, and this is what they mean:
 
 | Word | What it means | In your week |
 |---|---|---|
@@ -37,22 +39,22 @@ You'll meet a few words along the way:
 
 If you'd like to know more about the app side, we wrote a separate page on [what an MCP client is](/blog/mcp-client).
 
-## What a social media team can do with it
+## How Can Social Media Teams Use MCP?
 
-Here's a Monday morning for someone who runs social for a small garden center. Each line is something they type into a chat, and what the assistant does with it.
+Social media teams can use MCP to check the calendar, write drafts, read results and answer comments from one chat. For example, here's a Monday morning for someone who runs social for a small garden center. Each line is something they type, and what the assistant does with it.
 
 - "What's on our calendar this week?" It reads the scheduled posts and lists them.
 - "Thursday is empty. Write something about planting bulbs late, for Instagram and Facebook." It checks the character limits, writes two versions and saves both as drafts.
 - "Which posts did best last month?" It reads your results and points to the ones people saved.
 - "Any comments I should answer?" If your tool's MCP server covers its inbox, it lists them and suggests replies.
 
-You could do each of these by clicking around. The gain is that it's all one conversation, and the assistant already has the background when you ask the next thing.
+You could do each of these by clicking around. With MCP it's all one conversation, so the assistant already has the background when you ask the next thing.
 
 It has limits, too. It won't know that your owner hates the word "vibrant" unless you tell it, and it can be confidently wrong about a price. So the reading-over part stays with you.
 
-## Which social media tools have an MCP server?
+## Which Social Media Tools Have an MCP Server?
 
-More of them each month, it seems. These are official ones that we could confirm in December 2026:
+Buffer, Hootsuite, Metricool, SocialPilot, Notion and Capybaroar all have an official MCP server. More of them seem to appear each month, and these are the ones we could confirm in December 2026:
 
 | Tool | What it covers | Good to know |
 |---|---|---|
@@ -65,9 +67,9 @@ More of them each month, it seems. These are official ones that we could confirm
 
 People often ask about the networks themselves. Meta has [official MCP servers](https://developers.facebook.com/documentation/mcp) for ads, for developer tools and for WhatsApp, but none of them publishes ordinary Instagram or Facebook posts. We didn't find an official LinkedIn server for posting either. In practice you connect your scheduler, and the scheduler talks to the networks.
 
-## Connect your first tool
+## How to Connect an MCP Server to Claude
 
-We'll use Claude and Capybaroar as the example. The same idea works with other tools. Button names were right at the time of writing, so if one has moved, look for anything called connectors in the settings.
+To connect an MCP server to Claude, you add it as a custom connector, sign in and switch it on in a chat. We'll use Capybaroar as the example, and the same idea works with other tools. Button names were right at the time of writing, so if one has moved, look for anything called connectors in the settings.
 
 1. In Claude, open **Settings**, then **Connectors**. Click **+ Add**, then **Add custom connector**.
 2. Paste `https://app.capybaroar.com/api/mcp`, click **Continue**, and name it Capybaroar.
@@ -77,7 +79,7 @@ We'll use Claude and Capybaroar as the example. The same idea works with other t
 
 Claude's [free plan includes one custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), so you can try this without paying Anthropic. On ChatGPT, [OpenAI's help page](https://help.openai.com/en/articles/12584461) currently describes adding your own MCP server for Business and Enterprise or Edu plans on the web, while ready-made plugins are open to more people. Our [ChatGPT page](/chatgpt) has the setup for that side.
 
-::prompt A gentle first request
+::prompt Write three drafts from your recent posts
 Use Capybaroar. Look at my channels and the last 10 posts I published.
 
 Then write three posts for next week about [your topic]. Match the way I usually write, keep each one inside its network's limit, and don't use any fact I haven't given you.
@@ -87,38 +89,38 @@ Here's what you can use: [prices, dates, names].
 Save them as drafts at my next free queue times. Don't schedule or publish anything. When you're done, list the drafts and tell me anything you weren't sure about.
 ::end
 
-::capy agent | Rather stay in one app? | Capybaroar has its own agent built in, so you can ask for a week of posts without connecting anything first. | /ai-social-media-agent | Meet the agent
+::capy agent | Use an AI agent without setting up MCP | Capybaroar has its own agent built in, so you can ask for a week of posts without connecting anything first. | /ai-social-media-agent | Meet the agent
 
-## Is it safe to give an assistant access?
+## Is MCP Safe to Use?
 
-It's a fair worry, and the answer depends on what you connect and how. A few habits cover most of it.
+MCP can be safe to use when you connect tools from companies you trust and keep the confirmation step on. It's a fair worry, and a few habits cover most of it.
 
 **Know whose access you're sharing.** The assistant works through your login, so it can usually do whatever you can. In Capybaroar it goes through the same checks as you do, including your role, your brands and approvals. If a brand needs approval and an editor connects the assistant, its posts wait for a yes like any other.
 
 **Treat a link with a key in it like a password.** Some tools let you paste a link that already holds your key. It's convenient, and anyone who gets hold of that link can act as you. If one ends up in a screenshot, delete the key and make a new one.
 
-**Ask before the big steps.** ChatGPT [asks you to confirm](https://developers.openai.com/api/docs/guides/developer-mode) actions that change something by default. Leave that on. It's one extra click, and it'll save you the day it misreads "draft these".
+**Leave confirmations on.** ChatGPT [asks you to confirm](https://developers.openai.com/api/docs/guides/developer-mode) actions that change something by default. It's one extra click, and it can save you on the day it misreads "draft these".
 
-It's also wise to connect only tools from companies you trust. Unofficial servers for Instagram and LinkedIn exist, and they don't come from the networks.
+**Check who made the server.** Unofficial servers for Instagram and LinkedIn exist, and they don't come from the networks.
 
 ::product arrowsterr | Connecting your tools is one side of AI in marketing. The other is whether assistants mention your brand when someone asks them what to buy.
 
-## Try it with one empty day
+## Conclusion
 
-Find a day next week with nothing planned, connect your scheduler, and ask for one draft. Read it, change what sounds off, and notice how much of it you kept. If the answer is "most of it", hand over a second day. There's no rush, and the calendar will still be yours either way.
+MCP is a standard that lets Claude or ChatGPT work in your social media tools, and it's easiest to understand once you've tried it. A nice way to begin is to find a day next week with nothing planned, connect your scheduler, and ask for one draft. Read it, change what sounds off, and notice how much of it you kept. If you kept most of it, you could hand over a second day. There's no rush, and the calendar will still be yours either way.
 
 ## FAQ
 
 ### Is MCP free?
 The standard itself is open source and free to use. You may still need a paid plan for the assistant or for the tool you connect, so check both.
 
-### Do I need to be technical to use it?
+### Do I need to be technical to use MCP?
 For most tools, no. If you can sign in to a website and paste a link, you can connect one. Building your own server does take some code.
 
 ### Is MCP the same as an API?
 They're related. An API is what a developer writes code against, and MCP is a standard way for AI apps to find and use a tool's actions. We compare them in [API vs MCP for social media](/blog/api-vs-mcp-for-social-media-what-is-the-difference).
 
-### Can I disconnect it later?
+### Can I disconnect an MCP server later?
 Yes. Remove the connector in your assistant's settings. In Capybaroar you can also cut it off from the other side, under **Connected apps**.
 
 ### Does using MCP cost Capybaroar credits?

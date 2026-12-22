@@ -1,16 +1,16 @@
 ---
 title: Instagram Business Account Best Practices in 2027
-desc: Practical habits for an Instagram business account in 2027: a clear profile, a posting rhythm backed by data, the new hashtag limit, and numbers worth checking.
-keyword: instagram business account best practices
+desc: Instagram business best practices for 2027: a clear profile, a posting rhythm backed by data, the new hashtag limit, and the numbers worth checking weekly.
+keyword: instagram business best practices
 tags: instagram, instagram for business, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "settings", "network": "instagram"}
 publish: 2027-02-10T15:29:00Z
 ---
-A good Instagram business account answers a stranger's questions in ten seconds, posts often enough to be remembered, and replies when people talk to it. You can set most of that up in a week, and keep it going with a little planning after that.
+Most Instagram business best practices come down to a few habits: answer a stranger's questions in ten seconds, post often enough to be remembered, and reply when people talk to you. You can set most of that up in a week, and keep it going with a little planning after that.
 
-Some of the older advice has gone stale. The hashtag limit dropped, the profile grid got taller, and Instagram now counts views where it used to count impressions. So the list below uses the current rules, with a source for every number.
+Some of the older advice is out of date. The hashtag limit dropped, the profile grid got taller, and Instagram now counts views where it used to count impressions. So this guide uses the current rules, with a source for every number.
 
 ::answer
 Switch to a professional account, make your profile say what you sell and where, and post **3 to 5 times a week** with a mix of Reels and carousels.
@@ -20,9 +20,9 @@ Switch to a professional account, make your profile say what you sell and where,
 - Check **Account Status** now and then, so you'd know if your posts can't be recommended.
 ::end
 
-## Set the account up properly
+## How to Set Up an Instagram Business Account
 
-If you're still on a personal account, switching gets you Insights and lets you use scheduling tools. [Instagram's help page](https://help.instagram.com/502981923235522) describes it like this at the time of writing:
+You set up an Instagram business account by switching your personal one to a professional account, which gets you Insights and lets you use scheduling tools. [Instagram's help page](https://help.instagram.com/502981923235522) describes it like this at the time of writing:
 
 1. Go to your profile and open the menu to reach **Settings and activity**.
 2. Under "For professionals", tap **Account type and tools**.
@@ -33,9 +33,9 @@ One thing to know before you tap: if your account is private, switching makes it
 
 While you're there, make sure two people you trust can get into the account and that two-factor authentication is on. It's far easier than [recovering a hacked account](/blog/how-to-recover-a-hacked-instagram-or-facebook-business-account).
 
-## Write a profile that answers three questions
+## How to Write an Instagram Business Bio
 
-People who land on your profile want to know what you do, whether it's for them, and what to do next. A clever slogan rarely covers that. Compare these two for a made-up dog groomer:
+A good Instagram business bio says what you do, who it's for and what to do next, because that's what people who land on your profile want to know. A clever slogan rarely covers it. Compare these two for a made-up dog groomer:
 
 - "Where tails wag and hearts melt"
 - "Dog grooming in Leith, Edinburgh. Nervous dogs welcome. Book a slot below."
@@ -46,9 +46,9 @@ Then use the free space under it. You can [pin up to 3 posts](https://help.insta
 
 If one link isn't enough, a [link in bio page](/link-in-bio) can hold your booking page, menu and directions together.
 
-## Post at a pace you can keep
+## How Often Should a Business Post on Instagram?
 
-[Buffer studied 2.1 million feed posts](https://buffer.com/resources/how-often-to-post-on-instagram/) from 102K accounts and found that the ones that posted more grew faster. It suggests 3 to 5 posts a week as the sweet spot.
+Three to five feed posts a week is a good pace for a business on Instagram. [Buffer studied 2.1 million feed posts](https://buffer.com/resources/how-often-to-post-on-instagram/) from 102K accounts and found that the ones that posted more grew faster, and it suggests 3 to 5 posts a week as the sweet spot.
 
 ::bars Follower growth rate by posts a week | % | Buffer, 2025 | https://buffer.com/resources/how-often-to-post-on-instagram/
 1 to 2 posts | 0.12
@@ -59,11 +59,13 @@ If one link isn't enough, a [link in bio page](/link-in-bio) can hold your booki
 
 It's easy to look at that chart and aim for ten. Most small teams can't keep that up, and three good posts every week for a year will take you further than a month of ten followed by silence. So begin with three, and add one when three feels easy.
 
-For timing, [Buffer's 2026 study](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram) of 9.6 million posts found the most engagement on Thursday at 9 a.m., with Wednesday at noon and at 6 p.m. close by. Other studies get different answers, so treat those as a first guess and let your own results decide. We go into it more in [the best time to post on Instagram](/blog/time-to-post-on-instagram).
+### Best time for a business to post on Instagram
 
-## Choose formats for a reason
+For timing, [Buffer's 2026 study](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram) of 9.6 million posts found the most engagement on Thursday at 9 a.m., with Wednesday at noon and at 6 p.m. close by. Other studies get different answers, so treat those as a first guess and let your own results decide. You'll find more hours to try in [the best time to post on Instagram](/blog/time-to-post-on-instagram).
 
-In [Socialinsider's benchmark](https://www.socialinsider.io/blog/instagram-benchmark-report/), which uses data from 2025, carousels had an average engagement rate of 0.55%, Reels 0.52% and single images 0.37%. The gap between the first two is tiny, so pick by what you want to say.
+## Which Instagram Formats Are Best for a Business?
+
+Carousels and Reels are good main formats for a business on Instagram, because both get slightly more engagement on average than single photos. In [Socialinsider's benchmark](https://www.socialinsider.io/blog/instagram-benchmark-report/), which uses data from 2025, carousels had an average engagement rate of 0.55%, Reels 0.52% and single images 0.37%. The gap between the first two is tiny, so pick by what you want to say.
 
 | Format | Good for | An idea for a small business |
 |---|---|---|
@@ -76,31 +78,35 @@ For feed posts, 1080 by 1350 pixels is a safe size that scheduling tools can pub
 
 ::tool instagram-post-size | Free Instagram post size tool | Crop a photo to the right shape before you upload it, so nothing important gets cut off.
 
-## Write captions for people first
+## How to Write Instagram Captions for a Business
 
-Captions can be 2,200 characters long, and the feed only shows the first lines until someone taps for more. Put the useful part there, such as the price, or the answer to the question your picture raises.
+Put the useful part of an Instagram caption in the first lines, such as the price, or the answer to the question your picture raises. Captions can be 2,200 characters long, and the feed only shows the first lines until someone taps for more.
 
-Instagram [began limiting posts to 5 hashtags](https://betanews.com/2025/12/19/instagram-puts-a-limit-on-hashtag-usage/) in December 2025. Choose ones your customers would search for, such as your town plus your trade. Our [free way to look up hashtags](/blog/free-hashtag-lookup) helps you pick.
+### How many hashtags to use on Instagram
 
-It's also kind to add alt text, which is a short description of the picture for people who use a screen reader. "Plate of six almond croissants on a marble counter" is all it takes.
+You can use up to 5 hashtags. Instagram [began limiting posts to 5 hashtags](https://betanews.com/2025/12/19/instagram-puts-a-limit-on-hashtag-usage/) in December 2025. Choose ones your customers would search for, such as your town plus your trade. Our guide to [looking up hashtags for free](/blog/free-hashtag-lookup) helps you pick.
 
-## Post your own work, and say when it's an ad
+### Alt text for Instagram pictures
 
-Instagram's originality rules [cover photos and carousels as well as Reels](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram) since April 2026. Accounts that mostly share other people's work aren't recommended to people who don't follow them. If a customer takes a lovely photo of your shop, sharing it with their permission is fine, and it helps to keep most of your posts your own.
+It's kind to add alt text, which is a short description of the picture for people who use a screen reader. "Plate of six almond croissants on a marble counter" is all it takes.
+
+## Instagram Rules for Reposts and Paid Partnerships
+
+Instagram doesn't recommend accounts that mostly share other people's work to people who don't follow them. Its originality rules [cover photos and carousels as well as Reels](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram) since April 2026. If a customer takes a lovely photo of your shop, sharing it with their permission is fine, and it helps to keep most of your posts your own.
 
 If you pay a creator or send them free products, that needs a clear label. In the US, [the FTC's guide](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) says words such as "ad" or "sponsored" should sit with the recommendation, where people can't miss them. Other countries have their own rules, so check yours.
 
-## Reply while the conversation is fresh
+## Should a Business Reply to Instagram Comments?
 
-Customers read your replies to see what you're like to deal with. Replying may help your posts as well: [Buffer looked at nearly 2 million posts](https://buffer.com/resources/state-of-social-media-engagement-2026/) and estimated 21% more engagement on Instagram when the account replies. Buffer points out that this shows a link and doesn't prove that replying is the cause.
+Yes, it's a good idea to reply to Instagram comments, because customers read your answers to see what you're like to deal with. Replying may help your posts as well: [Buffer looked at nearly 2 million posts](https://buffer.com/resources/state-of-social-media-engagement-2026/) and estimated 21% more engagement on Instagram when the account replies. Buffer points out that this shows a link and doesn't prove that replying is the cause.
 
 A good rule is to block out fifteen minutes after a post goes live and another fifteen the next morning. Capybaroar gathers the comments and replies on your recent Instagram posts beside those from your other channels, and it can suggest an answer that you edit and send yourself.
 
 ::capy week | Three posts a week, planned in one sitting | In Capybaroar, put your posts and Stories on the calendar, let the free days show you what's missing, and answer the comments from the same place. | /instagram-post-scheduler | See Instagram scheduling
 
-## Look at four numbers once a week
+## Which Instagram Metrics Should a Business Track?
 
-You don't need every chart, and these four tell you most of it. The middle two are close to what Instagram's head, Adam Mosseri, [reportedly named as top signals](https://buffer.com/resources/instagram-algorithms/) in January 2025, which were watch time, likes and sends.
+Four numbers tell a business most of what it needs to know on Instagram, so you don't have to read every chart. The middle two are close to what Instagram's head, Adam Mosseri, [reportedly named as top signals](https://buffer.com/resources/instagram-algorithms/) in January 2025, which were watch time, likes and sends.
 
 - **Reach**, the number of separate accounts that saw your post. It tells you if you're meeting new people.
 - **Average watch time** on Reels. If it's short, work on your first two seconds.
@@ -113,9 +119,11 @@ Once a month, open **Account Status** from your profile's menu as well. It shows
 
 ::product arrowsterr | Instagram is one place people check before they buy, and Google and ChatGPT are two more, so it helps to know what they say about your business.
 
-## Your next seven days
+## 7-Day Checklist of Instagram Business Best Practices
 
-::checklist One small job a day
+You can put these Instagram business best practices in place in a week, with one small job a day.
+
+::checklist Instagram business tasks for one week
 - Monday: switch to a professional account and turn on two-factor authentication
 - Tuesday: rewrite your bio with your trade, your town and one clear action
 - Wednesday: choose three posts to pin
@@ -129,14 +137,14 @@ By next Sunday your account will look cared for, and you'll have a week of posts
 
 ## FAQ
 
-### Should I choose a Business or a Creator account?
+### Should I choose a Business or a Creator account on Instagram?
 Business fits shops, local companies, brands and organizations. Creator fits public figures, artists and influencers. You can change it later, so don't let the choice hold you up.
 
-### Does a business account get less reach than a personal one?
-We haven't seen Instagram say that. If your reach drops after you switch, look at Account Status and at what you've posted lately before you blame the account type.
+### Does an Instagram business account get less reach?
+We haven't seen Instagram say that it gets less than a personal one. If your reach drops after you switch, look at Account Status and at what you've posted lately before you blame the account type.
 
 ### Can I schedule Instagram posts for free?
 Yes, professional accounts can schedule posts and Reels in the Instagram app [up to 75 days ahead](https://help.instagram.com/iphone-app/439971288310029). A tool such as Capybaroar helps when you want Stories and other networks on the same calendar.
 
-### How many times a day should a business post?
+### How many times a day should a business post on Instagram?
 You don't need to post every day. Three to five feed posts a week is a sound target, with Stories in between when you have something to share.

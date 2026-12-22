@@ -91,7 +91,7 @@ POST = {
          'pros': ['Unlimited posting on every plan', 'AI Studio for text, images and video', 'MCP integration on every plan', 'Analytics on every plan', 'Good fit for content-heavy teams'],
          'cons': ['Lowest plan may suit one user only', 'Inbox and approvals may need Advanced', 'Trial can feel short, with no free plan']},
         {'id': 'vistasocial', 'shot': 'home', 'best': '15 profiles to start',
-         'overview': '<p>Vista Social is a Buffer alternative for teams that want many profiles on the first paid plan. Professional costs $80 a month for 15 social profiles and 2 users, with engagement tools, reports and a link in bio page. Ask Vista and MCP come with every plan, and the apps run on iOS and Android. It works well for growing brands that need room before the next price step.</p>',
+         'overview': '<p>Vista Social is a Buffer alternative for teams that want many profiles on the first paid plan. Professional costs $80 a month billed yearly for 15 social profiles and 2 users, with engagement tools, reports and a link in bio page. Ask Vista and MCP come with every plan, and the apps run on iOS and Android. It works well for growing brands that need room before the next price step.</p>',
          'pros': ['15 profiles on Professional', 'Ask Vista AI and MCP', 'Engagement tools on every plan', 'Link in bio page included', 'Good fit for growing brand teams'],
          'cons': ['X publishing can cost extra each month', 'Seat limits can push teams up a plan', 'White label may need the Scale plan']},
         {'id': 'later', 'shot': 'home', 'best': 'Instagram visual planner',

@@ -1,6 +1,6 @@
 ---
 title: How to Onboard a New Social Media Client in 7 Days
-desc: A day-by-day plan for a new social media client: the welcome note, account access, brand voice, first posts and sign-off, with messages you can copy.
+desc: How to onboard a new social media client in 7 days: the welcome email, account access, brand call, first posts and sign-off, with messages you can copy.
 keyword: onboard a new social media client
 tags: agencies, clients, onboarding
 kind: guide
@@ -8,7 +8,7 @@ product: libertino
 cover: {"type": "steps"}
 publish: 2027-01-24T07:16:00Z
 ---
-One calm week is enough to go from a signed contract to a client's first approved posts. Below is what to do on each of the seven days, along with four messages you can copy so the client always knows what's coming.
+You can onboard a new social media client in one calm week, from a signed contract to the first approved posts. Below is what to do on each of the seven days, along with four messages you can copy so the client always knows what's coming.
 
 Your client has just said yes, and it's normal for them to wonder a little whether that was a good idea. When you ask for things in a clear order, they can relax, and the rest of the work gets easier for both of you.
 
@@ -19,9 +19,9 @@ Spend day 1 on a welcome note and one person to approve things, days 2 and 3 on 
 - Aim for five approved posts by the end of the week, and leave the full strategy for later.
 ::end
 
-## The week on one page
+## 7-Day Social Media Client Onboarding Plan
 
-These are working days, so "7 days" is usually a week and a half on the wall calendar. If your client is slow to answer, let the dates slide and keep the order.
+The plan starts with a welcome email and account access, moves on to a brand call and five first posts, and ends with approval and scheduling. These are working days, so "7 days" is usually a week and a half on the wall calendar. If your client is slow to answer, let the dates slide and keep the order.
 
 | Day | What you do | What the client does |
 |---|---|---|
@@ -35,11 +35,11 @@ These are working days, so "7 days" is usually a week and a half on the wall cal
 
 The client's column is short on purpose, since most people hire you because they're out of time.
 
-## Day 1: welcome them and settle who says yes
+## Day 1: Send Your New Client a Welcome Email
 
-Start with a note that takes a minute to read. It should thank them, show the week, and ask for one thing: the name of the person who approves posts.
+On day 1, send a welcome email that thanks the client, shows them the week, and asks for one thing: the name of the person who approves posts. Keep it short enough to read in a minute.
 
-When three people can approve, two of them often disagree and you end up in the middle, so one name saves everyone some trouble.
+One name saves everyone some trouble. When three people can approve, two of them often disagree and you end up in the middle.
 
 ::copy Day 1 welcome email
 Hi [First name],
@@ -55,11 +55,11 @@ You can reach me at [email or phone]. I answer within [your real reply time].
 [Your name]
 ::end
 
-This is also a good day to read your own contract again. In a [2026 HeyOrca survey](https://www.heyorca.com/blog/how-to-price-social-media-services-2026) of almost 100 agencies and freelancers, 75% said their packages include answering comments and messages, and 18% said they include paid ads. Clients often assume both are in there, so if yours aren't, it's kinder to say so now.
+Day 1 is also a good time to read your own contract again. In a [2026 HeyOrca survey](https://www.heyorca.com/blog/how-to-price-social-media-services-2026) of almost 100 agencies and freelancers, 75% said their packages include answering comments and messages, and 18% said they include paid ads. Clients often assume both are in there, so if yours aren't, it's kinder to say so now.
 
-## Day 2: get access without anyone sharing a password
+## Day 2: Get Access to the Client's Social Media Accounts
 
-Asking for passwords feels quick, but if something goes wrong with the account, nobody can tell who did what. Most networks let the client add you as a person instead.
+On day 2, ask the client to add you to each account as a person, so nobody has to share a password. Most networks allow this. Asking for passwords feels quick, but if something goes wrong with the account, nobody can tell who did what.
 
 ::copy Day 2 access request
 Hi [First name], here's how to give us access. It takes about 15 minutes, and you never need to send a password.
@@ -72,17 +72,17 @@ Hi [First name], here's how to give us access. It takes about 15 minutes, and yo
 If anything looks different on your screen, send me a picture of it and I'll walk you through.
 ::end
 
-Those two roles are enough for daily work. A LinkedIn [content admin](https://www.linkedin.com/help/linkedin/answer/a550647) can post and comment as the Page but can't remove other admins, and on Facebook [partial control](https://www.facebook.com/help/289207354498410) covers posts, messages and insights without letting you delete the Page. Your client stays the owner, which is reassuring for both of you. We have the steps for more networks in [three ways to share account access](/blog/share-social-media-account-access-with-team).
+Those two roles are enough for daily work. A LinkedIn [content admin](https://www.linkedin.com/help/linkedin/answer/a550647) can post and comment as the Page but can't remove other admins, and on Facebook [partial control](https://www.facebook.com/help/289207354498410) covers posts, messages and insights without letting you delete the Page. Your client stays the owner, which is reassuring for both of you. We have the steps for more networks in our guide to [sharing social media account access](/blog/share-social-media-account-access-with-team).
 
-::note If access is stuck
+::note What to do if nobody has the login
 Sometimes the account was set up by a cousin or an old employee, and nobody knows the login. Carry on with days 3 to 5 while the client chases it. None of that work needs access.
 ::end
 
-## Day 3: learn how they talk
+## Day 3: Hold a Brand Call With Your New Client
 
-If the week gets crowded, protect this call, because it's what makes your first posts sound like them. It helps to ask for stories, since people tend to be more natural when they're telling one.
+On day 3, hold a 45-minute brand call, because it's what makes your first posts sound like the client. If the week gets crowded, protect this one. It helps to ask for stories, since people tend to be more natural when they're telling one.
 
-These eight questions fit into 45 minutes:
+These eight questions fit into the call:
 
 1. Who was your last really good customer, and how did they find you?
 2. What do people ask you before they buy?
@@ -95,17 +95,17 @@ These eight questions fit into 45 minutes:
 
 The last answer is the one you'll build your reports around, so write it down word for word. For more to choose from, see our [35 client discovery questions](/blog/client-discovery-questions-social-media-agencies).
 
-## Days 4 and 5: look back, then write five posts
+## Days 4 and 5: Write the Client's First Social Media Posts
 
-Give the look back a time limit of two hours. Open their last three months of posts and note three things: what got comments, what they posted but shouldn't have, and which questions nobody answered. That's plenty to begin with, and a proper [social media audit](/blog/social-media-audit-step-by-step-guide-and-template) can come in month two.
+On day 4, look back at the client's last three months of posts, and on day 5, write five new ones. Give the look back a time limit of two hours, and note three things: what got comments, what they posted but shouldn't have, and which questions nobody answered. That's plenty to begin with, and a proper [social media audit](/blog/social-media-audit-step-by-step-guide-and-template) can come in month two.
 
-Then write five posts. Say your new client is a family bakery. You might write one about the baker who starts at 3 a.m., one that answers "Do you make cakes without nuts?", one with a photo of Saturday's queue, one about the Easter order deadline, and one that thanks a regular. Each takes something from the call, so the client can see you were listening.
+For the five posts, say your new client is a family bakery. You might write one about the baker who starts at 3 a.m., one that answers "Do you make cakes without nuts?", one with a photo of Saturday's queue, one about the Easter order deadline, and one that thanks a regular. Each takes something from the call, so the client can see you were listening.
 
 Five is enough to show a style and few enough to change. If they don't like the tone, you've lost an afternoon.
 
-## Day 6: ask for a yes
+## Day 6: Ask the Client to Approve the First Posts
 
-Send all five together with a clear date. Open questions such as "What do you think?" tend to bring back essays, so ask for a yes or a change on each one.
+On day 6, send all five posts together and ask for a yes or a change on each one by a clear date. Open questions such as "What do you think?" tend to bring back essays, so a small, exact request is easier on both of you.
 
 ::copy Day 6 approval request
 Hi [First name], your first five posts are ready: [link].
@@ -119,11 +119,11 @@ In Capybaroar, which is our own tool, each client is a brand with its own channe
 
 The approval step holds posts written by people with the editor role, and posts from owners and admins skip it. If you're a team of one, you can put the five posts on the calendar as drafts and share them on a call instead. [Approvals](/post-approval) are on the Pro and Agency plans and in the 14-day trial.
 
-::capy approvals | A yes from your client, without the email thread | Capybaroar gives each client one review link. They approve a post or say what to change, and the note goes straight to whoever wrote it. | /post-approval | See how approvals work
+::capy approvals | Client approval without a long email thread | Capybaroar gives each client one review link. They approve a post or say what to change, and the note goes straight to whoever wrote it. | /post-approval | See how approvals work
 
-## Day 7: schedule and close the week
+## Day 7: Schedule the Posts and Send the Client a Summary
 
-Put the approved posts on the calendar, then send a short summary. It's easy to forget this note once you're on to the next job, and it tells the client their first week went to plan.
+On day 7, put the approved posts on the calendar, then send the client a short summary. It's easy to forget this email once you're on to the next job, and it tells them their first week went to plan.
 
 ::copy Day 7 summary
 Hi [First name], that's our first week done. Thank you for the quick answers.
@@ -137,7 +137,7 @@ Is there anything you expected this week that didn't happen? I'd love to hear it
 
 That final question can feel a little scary to send, but it helps you hear about a small worry while it's still small.
 
-::checklist Your client is onboarded when
+::checklist Client onboarding checklist for the end of the week
 - One person is named as the approver, with a normal reply time
 - You're a named person on every account, and the client still owns them all
 - The goal is written in the client's own words
@@ -147,20 +147,20 @@ That final question can feel a little scary to send, but it helps you hear about
 
 ::product libertino | Seven days of small tasks for you and the client are easier to follow on one shared board than in an email thread.
 
-## Save it for the next client
+## Conclusion
 
-Once the week is over, spend half an hour turning your emails and questions into a template, and change what felt clumsy while you still remember it. When the next client signs, you add them as [a new brand in Capybaroar](/brands-and-teams), open the template, and begin at day 1 with most of the writing already done. It really does get easier each time.
+Onboarding a new social media client goes well when you ask for access early, agree on one approver and finish the week with five approved posts. Once it's over, spend half an hour turning your emails and questions into a template, and change what felt clumsy while you still remember it. When the next client signs, you add them as [a new brand in Capybaroar](/brands-and-teams), open the template, and begin at day 1 with most of the writing already done. It really does get easier each time.
 
 ## FAQ
 
-### Can I onboard a client in less than a week?
+### Can I onboard a social media client in less than a week?
 Yes, if access comes through quickly. The brand call and five posts can fit into three days for a small business. It's still wise to give the client a full day to approve.
 
-### What if the client doesn't reply?
+### What if a new client doesn't reply during onboarding?
 Send one friendly reminder with a new date, then call. If posts can't go out without their answer, say that plainly and tell them which date is moving. Silence usually means they're busy.
 
-### Should I charge for onboarding?
+### Should I charge for social media client onboarding?
 You can, either as a setup fee or inside the first month's price. The work is real, so whichever you choose, put it in the contract where the client can see it.
 
-### When should the first report come?
+### When should a new client get their first social media report?
 After about four weeks of posting. Before that there's too little to learn from. It helps to agree on the date in week one, so nobody starts wondering in week three.

@@ -1,6 +1,6 @@
 ---
 title: How to Use AI for Social Media Lead Generation (2027 Guide)
-desc: What to hand to AI between a social post and a sale, with prompts to copy, the messaging rules to respect, and a simple way to see if it's bringing leads.
+desc: How to use AI for social media lead generation: which jobs to hand over, prompts to copy, the messaging rules to respect, and four numbers to track.
 keyword: ai for social media lead generation
 tags: ai, lead generation, prompts
 kind: guide
@@ -8,7 +8,7 @@ product: omniscient
 cover: {"type": "funnel"}
 publish: 2027-01-12T11:28:00Z
 ---
-AI can help you find the people in your comments who are thinking about buying, answer them sooner, and keep track of who's waiting for a reply. This guide shows you which parts of lead generation to hand over, which to keep, and what to paste into Claude or ChatGPT to get going today.
+AI can help you find the people in your comments who are thinking about buying, answer them sooner, and keep track of who's waiting for a reply. This guide to using AI for social media lead generation shows you which parts to hand over, which to keep, and what to paste into Claude or ChatGPT to get going today.
 
 A lead is someone who might buy from you and has shown it in some way: a question about price, a reply to your story, an email address in a form. Many small teams already get leads and then lose a few along the way. Someone asks "do you ship to Ireland?" on a Friday night, and by Monday they've bought from somebody else.
 
@@ -21,25 +21,25 @@ Use AI for the reading, sorting and first drafts, and keep people in charge of p
 - turn a conversation into a short note for your sales list.
 ::end
 
-## Where AI helps between a post and a sale
+## How Is AI Used in Social Media Lead Generation?
 
-It's easier to see where AI fits when you lay out the whole path. Here's how it looks for a small company that sells standing desks.
+AI can help at each step between a post and a sale, from planning the post to writing the note your sales team reads. Here's how that could look for a small company that sells standing desks.
 
 | Step | What usually goes wrong | What AI can do | What stays with you |
 |---|---|---|---|
 | Plan the post | You write about the product, and buyers ask about something else | Group real customer questions into post ideas | Choosing which ones are true and useful |
 | Spot interest | "How much for ten?" sits under 60 heart emojis | Sort comments by what the person wants | Checking the ones it wasn't sure about |
 | Reply | The answer comes two days later | Draft a reply in your voice | The price, the promise and the send button |
-| Qualify | You spend an hour with someone who can't buy | Suggest one friendly question to ask | Reading between the lines |
+| Qualify (check if they can buy) | You spend an hour with someone who can't buy | Suggest one friendly question to ask | Reading between the lines |
 | Hand over | The sales team gets a screenshot | Write a four-line summary | Deciding who calls, and when |
 
-Speed is the part worth fixing first. In Sprout Social's 2025 Index, [about three quarters of people](https://sproutsocial.com/insights/social-media-customer-service-statistics/) said they expect a brand to answer on social within 24 hours or sooner. An AI draft that's waiting when you open your laptop makes that a lot easier to keep up.
+Speed is a good thing to fix first, because people don't wait long. In Sprout Social's 2025 Index, [about three quarters of people](https://sproutsocial.com/insights/social-media-customer-service-statistics/) said they expect a brand to answer on social within 24 hours or sooner. An AI draft that's waiting when you open your laptop makes that a lot easier to keep up.
 
-## Plan posts that bring in buying questions
+## How to Plan Lead Generation Posts With AI
 
-Posts that get leads tend to answer something a buyer is already wondering about. You probably have those questions in your inbox, your call notes and your reviews. The slow part is reading them all, and that's a job AI is good at.
+To plan posts that bring in leads, give AI your real customer questions and ask it for post ideas that answer them. Posts that get leads tend to answer something a buyer is already wondering about. You probably have those questions in your inbox, your call notes and your reviews. The slow part is reading them all, and that's a job AI is good at.
 
-::prompt Turn customer questions into posts
+::prompt Turn customer questions into lead generation posts
 You're helping me plan social posts that attract people who may want to buy.
 
 We sell: [product or service, and who it's for].
@@ -58,9 +58,9 @@ The last line is there because AI likes to fill gaps. A blank in brackets is muc
 
 Once you like the ideas, put them on a calendar straight away, or they tend to stay in the chat. Capybaroar's [AI agent](/ai-social-media-agent) can write them as posts for each of your channels and save them as drafts. If you'd like more ideas for this stage, our [lead generation strategies](/blog/social-media-for-lead-generation-11-strategies) go wider than AI.
 
-## Find the buyers in your comments
+## How to Find Leads in Social Media Comments With AI
 
-Under a popular post, a real buying question can hide among dozens of friendly ones. Once or twice a day, you can paste the new comments into an assistant and ask it to sort them.
+To find leads in your comments, paste the new ones into an assistant once or twice a day and ask it to sort them by buying interest. It helps because a real buying question can hide among dozens of friendly comments under a popular post.
 
 ::prompt Sort comments by buying interest
 Here are the new comments on our posts: [paste comments].
@@ -77,13 +77,13 @@ Show "Ready to buy" first, with the exact words the person used. If you aren't s
 
 The words people use are often small. "Asking for my office", "is this available in oak" and "do you do trade prices" are all worth a quick reply. We list more of them in [buying signals in social media comments](/blog/buying-signals-in-social-media-comments).
 
-If you've connected Capybaroar to Claude through its MCP server, you can skip the pasting. The assistant can read the open comments on the channels Capybaroar's [Inbox](/social-media-inbox) covers, such as Instagram, Facebook, LinkedIn Pages and YouTube, and suggest a reply to each.
+If you've connected Capybaroar to Claude through its MCP server (the part that lets AI apps work with your account), you can skip the pasting. The assistant can read the open comments on the channels Capybaroar's [Inbox](/social-media-inbox) covers, such as Instagram, Facebook, LinkedIn Pages and YouTube, and suggest a reply to each.
 
-::capy inbox | Find the "how much is it?" before it goes cold | Comments from your channels arrive in one list, and Suggest reply writes a first draft in your brand's voice for you to edit and send. | /social-media-inbox | See the inbox
+::capy inbox | Find buying questions in your comments | Comments from your channels arrive in one list, and Suggest reply writes a first draft in your brand's voice for you to edit and send. | /social-media-inbox | See the inbox
 
-## Write replies that sound like you
+## How to Reply to Leads on Social Media With AI
 
-A good first reply does two small things: it answers the question in public, so others can see it, and it makes the next step easy. AI drafts often answer well and then add a sales pitch. Asking for a length usually fixes that.
+A good reply to a lead does two small things: it answers the question in public, so others can see it, and it makes the next step easy. AI can write the first draft. Its drafts often answer well and then add a sales pitch, and asking for a length usually fixes that.
 
 ::prompt Draft a reply to a buying question
 Write a reply to this comment: "[comment]"
@@ -93,21 +93,21 @@ Our answer is: [the facts, such as price, sizes, delivery times].
 Keep it under 40 words. Answer the question first. Then offer one next step: [send a link, book a call, message us]. Sound like a helpful shop owner, and leave out hashtags and emojis.
 ::end
 
-Read it out loud before you send it. If you'd feel odd saying it to someone at the counter, change that bit.
+Try reading it out loud before you send it. If you'd feel odd saying it to someone at the counter, change that bit.
 
-## Respect the rules on private messages
+## Rules for AI Messages to Leads on Instagram and LinkedIn
 
-This is where well-meant automation gets accounts into trouble, so it's worth going slowly. On Instagram, Meta lets a business app send [one private reply to a comment, within 7 days](https://developers.facebook.com/docs/messenger-platform/instagram/features/private-replies). You can only send more if the person writes back, and then you usually have [24 hours](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api) from their last message.
+Before you let AI send private messages to leads, check the network's rules, because this is where well-meant automation can get an account into trouble. On Instagram, Meta lets a business app send [one private reply to a comment, within 7 days](https://developers.facebook.com/docs/messenger-platform/instagram/features/private-replies). You can only send more if the person writes back, and then you usually have [24 hours](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api) from their last message.
 
 LinkedIn is stricter about tools. It says that using [unauthorized tools can lead to limits on your account](https://www.linkedin.com/help/linkedin/answer/a1340567), and a bot that sends connection requests or messages for you may well fall under that. AI that helps you write a message you send yourself is a much safer way to work.
 
 A comment also isn't a sign-up. If you'd like to email someone, ask them first, since privacy rules in many countries expect it.
 
-## Hand warm leads to sales with a useful note
+## How to Hand Social Media Leads to Your Sales Team
 
-When someone's ready to talk, the next person needs the story in a few seconds. This is a lovely small job for AI, because it only has to shorten what's already there.
+Give your sales team a four-line note for each lead: who the person is, what they want, what could stop them and what you promised next. When someone's ready to talk, your colleague needs that story in a few seconds. It's a lovely small job for AI, because it only has to shorten what's already there.
 
-::prompt Turn a chat into a handover note
+::prompt Turn a chat into a lead handover note
 Here's a conversation with a possible customer: [paste it].
 
 Write a note for our sales person in four lines:
@@ -123,9 +123,9 @@ Then put it in one place that everyone checks. A spreadsheet is fine at first. W
 
 ::product omniscient | Once replies and comments turn into real conversations, you'll want one place that shows who's waiting, what they asked for and who's calling them back.
 
-## Check whether it's working
+## How to Measure AI Lead Generation on Social Media
 
-It's tempting to count likes, because they're easy to see. For leads, four numbers tell you more, and you can keep them on a sticky note:
+Four numbers show whether AI is helping your lead generation, and you can keep them on a sticky note. It's tempting to count likes, because they're easy to see, but these tell you more about buyers:
 
 - How many buying questions you got this week
 - How long the first reply took, on average
@@ -136,20 +136,20 @@ Say you had 12 buying questions, replied to all of them within a day, and 5 peop
 
 ::tool utm-builder | Free UTM link builder | Label the links in your replies, so you can tell which post or comment brought someone to your site
 
-## Your first three evenings
+## How to Get Started With AI Lead Generation
 
-On the first evening, collect 20 customer questions and run the first prompt. On the second, sort last week's comments and answer anyone who's still waiting, with an honest "sorry for the slow reply". On the third, write down your four numbers. That's a real system already, and the people who asked will be glad you came back to them.
+You can get started with AI for social media lead generation in three evenings, because the first version only needs two prompts and a short list of numbers. On the first evening, collect 20 customer questions and run the first prompt. On the second, sort last week's comments and answer anyone who's still waiting, with an honest "sorry for the slow reply". On the third, write down your four numbers. That's a real system already, and the people who asked will be glad you came back to them.
 
 ## FAQ
 
 ### Can AI find leads on social media by itself?
 Some tools offer that, especially for LinkedIn. Check the network's rules before you connect one, because accounts can be limited for using tools the network hasn't approved.
 
-### Should I tell people they're talking to AI?
-If a bot is answering without a person, yes. Meta notes that automated chats may have to say so in some places, such as California and Germany, and it's a kind thing to do anywhere.
+### Should I tell leads they're talking to AI?
+Yes, if a bot is answering without a person. Meta notes that automated chats may have to say so in some places, such as California and Germany, and it's a kind thing to do anywhere.
 
-### Which AI is best for this?
+### Which AI is best for social media lead generation?
 Claude and ChatGPT can both handle the prompts on this page. What helps more is giving it real customer questions and your true prices to work from.
 
-### Is it safe to paste customer messages into an AI chat?
-Take out names, emails and phone numbers first. If your company has rules about customer data, check them, since some plans and settings treat your chats differently.
+### Is it safe to paste messages from leads into an AI chat?
+It's safer once you've taken out names, emails and phone numbers. If your company has rules about customer data, check them, since some plans and settings treat your chats differently.

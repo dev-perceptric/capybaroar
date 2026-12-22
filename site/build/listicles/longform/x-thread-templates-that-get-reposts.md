@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "thread", "network": "x"}
 publish: 2027-01-10T16:18:00Z
 ---
-Pick a template, fill in the blanks with something true from your own work, and you'll have a thread ready to post in about 20 minutes. There are 20 here, sorted by what you want the thread to do.
+Pick a template, fill in the blanks with something true from your own work, and you'll have a thread ready to post in about 20 minutes. There are 20 X thread templates here, sorted by what you want the thread to do.
 
-A thread is a row of posts connected to each other, so readers can follow one idea from start to finish. You don't need to be a writer to make a good one. You need a real detail or two, and a shape that carries people along.
+A thread is a row of posts connected to each other, so readers can follow one idea from start to finish. You don't need to be a writer to make a good one. A real detail or two is enough, and the template takes care of the order.
 
 ::answer
 A good X thread has a first post that makes a clear promise, one idea in each post after that, and a last post that sums it up or asks a question. Four to six posts is a comfortable length. Each post can have up to 280 characters, and links count as 23.
@@ -19,15 +19,15 @@ A good X thread has a first post that makes a clear promise, one idea in each po
 - **Fill the blanks with facts you can stand behind.** The details are what make people care.
 ::end
 
-## What makes people repost a thread
+## Why Do People Repost X Threads?
 
-Nobody can promise you reposts, but there's a helpful clue in older research. When [Berger and Milkman](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) studied which New York Times articles readers emailed to friends, practical usefulness and a sense of awe were both linked to clearly better odds. Those were articles and email, so treat it as a hint. Still, "this will help someone I know" is a feeling you can write for.
+People may be more likely to repost an X thread when it would help someone they know. Nobody can promise you reposts, but there's a clue in older research. When [Berger and Milkman](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) studied which New York Times articles readers emailed to friends, practical usefulness and a sense of awe were both linked to clearly better odds. Those were articles and email, so treat it as a hint.
 
-That's why these templates lean on steps, real numbers and honest stories. In each one, the numbers with a slash mark where a new post begins, and you can delete them if you prefer a cleaner look.
+That's why these templates use steps, real numbers and honest stories. In each one, a number with a slash (such as 2/) marks where a new post begins, and you can delete those if you prefer a cleaner look.
 
-## Threads that teach
+## X Thread Templates for Teaching and How-Tos
 
-Use these when you know how to do something your readers find hard.
+These X thread templates are for teaching something you know how to do and your readers find hard.
 
 ::copy 1. The how-to
 1/ How to [result] without [thing people dread].
@@ -101,9 +101,9 @@ It's easy to miss, and it takes [time] to fix.
 5/ Something I paid for and stopped using: [tool], because [reason]. What's on your list?
 ::end
 
-## Threads that tell a story
+## X Thread Templates for Stories
 
-Stories work when something changes. If nothing went wrong or surprised you, pick a different one.
+A story thread works when something changes between the first post and the last. If nothing went wrong or surprised you, a teaching or list template will be easier to fill in.
 
 ::copy 6. The lesson that cost something
 1/ [Time] ago I [mistake]. It cost me [money, time or a customer].
@@ -171,9 +171,9 @@ What didn't help at all: [thing you tried].
 5/ If you still do it the old way and it works for you, I'd love to hear why.
 ::end
 
-## Threads people save as lists
+## X Thread Templates for Lists
 
-Lists are the easiest to read on a phone. Keep each item short, and put your best one second, right after the opening.
+List threads are easy to read on a phone, because each post holds one short item. Try putting your best item second, right after the opening, so people have a reason to keep going.
 
 ::copy 11. Small things, big difference
 1/ [Number] small changes that made [task] easier for me. None takes more than [time].
@@ -238,9 +238,9 @@ This one's half true. It holds when [case].
 5/ From now on I'll [change]. It's only my data, so yours may look different.
 ::end
 
-## Threads that start a conversation or a sale
+## X Thread Templates for Launches, Sales and Questions
 
-These ask something of the reader, so use them once you've shared a few helpful ones.
+These X thread templates ask something of the reader, such as an opinion or a purchase, so it helps to share a few useful threads first.
 
 ::copy 16. The friendly disagreement
 1/ Popular advice in [field]: "[advice]"
@@ -312,11 +312,11 @@ Something I overheard at [place], and can't stop thinking about: [idea].
 4/ If you were there too, what did I miss?
 ::end
 
-## A finished example
+## X Thread Example With a Template Filled In
 
-Here's template 3 filled in by a made-up bike shop, so you can see how short each post is.
+Here's an X thread example made from template 3 for an invented bike shop, so you can see how short each post is.
 
-::copy The mistake and the fix, filled in
+::copy X thread example about a common mistake
 1/ I see this on almost every bike that comes in with a "bad" chain: it's bone dry.
 
 It's easy to miss, and it takes five minutes to fix.
@@ -332,13 +332,13 @@ It's easy to miss, and it takes five minutes to fix.
 
 Notice that it could only have been written by someone who fixes bikes. That's the part to copy.
 
-## Check it before it goes out
+## How to Check and Schedule an X Thread
 
-Your own words may be longer than our blanks, so check that each post is still under 280 characters.
+Before you schedule an X thread, check that each post is under 280 characters, because your own words may be longer than our blanks.
 
 ::tool character-counter | Free character counter | Paste one post at a time to see whether it fits on X. It counts links and emoji the way X does.
 
-::checklist Read it once more
+::checklist X thread checklist before you post
 - The first post makes sense to someone who has never heard of you
 - Each post holds one idea and still works if someone sees it alone
 - Every number and name is true, and customers have said yes to being mentioned
@@ -346,26 +346,26 @@ Your own words may be longer than our blanks, so check that each post is still u
 - You have 20 minutes free after it goes live, so you can reply
 ::end
 
-Tapping out five posts one by one at the right moment is fiddly, so it's nice to do it ahead of time. In Capybaroar, our [scheduler](/social-media-scheduler), you write the first post, press **Add to thread** for each of the others (up to 25), and choose a time. If you've already written something long, Capybaroar's Rewrite menu has **Write a thread**, which splits it into posts for you to edit. Our guide to [scheduling tweets and threads](/blog/how-to-schedule-tweets-and-threads-on-x) covers X's own scheduler too.
+Tapping out five posts one by one at the right moment is fiddly, so it's nice to do it ahead of time. In Capybaroar, our [scheduler](/social-media-scheduler), you write the first post, press **Add to thread** for each of the others (up to 25), and choose a time. If you've already written something long, Capybaroar's Rewrite menu has **Write a thread**, which splits it into posts for you to edit. Our guide on [how to schedule tweets and threads on X](/blog/how-to-schedule-tweets-and-threads-on-x) covers X's own scheduler too.
 
-::capy composer | Book the whole thread in one go | Paste each post into Capybaroar, see how the thread looks on a phone, and let it go out in order at the time you pick. | /x-post-scheduler | See X scheduling
+::capy composer | Schedule a whole X thread at once | Paste each post into Capybaroar, see how the thread looks on a phone, and let it go out in order at the time you pick. | /x-post-scheduler | See X scheduling
 
 ::product arrowsterr | A thread that people save is halfway to being an article, and an article can keep bringing readers from Google and ChatGPT long after the thread has scrolled away.
 
-## Fill in one tonight
+## Conclusion
 
-Choose the template that made you think of a real story, and write it before you read any more tips. It doesn't have to be perfect. If you'd like help with the first line, our [hooks guide](/blog/social-media-hooks) is a good companion, and the other 19 templates will be here next week.
+A good X thread makes one clear promise and keeps it in four to six short posts. Choose the template that made you think of a real story, and write it while it's fresh. It doesn't have to be perfect. If you'd like help with the first line, our [social media hooks](/blog/social-media-hooks) are a good companion, and the other 19 templates will be here next week.
 
 ## FAQ
 
 ### How many posts should an X thread have?
 Four to six suits most ideas. If you have more to say, that's fine, as long as each post adds something new. A short thread that people finish beats a long one they leave.
 
-### Should the first post say it's a thread?
+### Should the first post say it's an X thread?
 You can add "a thread" or a small 1/ so people know more is coming. A clear promise in the first line does the same job.
 
-### Where should I put a link in a thread?
+### Where should I put a link in an X thread?
 The last post is usually the kindest spot, since readers have already had something useful from you by then.
 
-### Can I use the same thread on Bluesky or Threads?
+### Can I use the same X thread on Bluesky or Threads?
 Yes, with small edits. Bluesky allows 300 characters a post and Threads 500, so these all fit. Change any @names, because people often use different ones on each network.

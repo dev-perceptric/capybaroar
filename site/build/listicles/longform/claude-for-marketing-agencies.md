@@ -1,6 +1,6 @@
 ---
-title: Claude for Marketing Agencies: 7 Workflows With Prompts and Examples
-desc: Seven jobs an agency can give Claude, from learning a client's voice to checking next week's posts, each with a prompt to copy and an example answer.
+title: Claude for Marketing Agencies: 7 Workflows With Prompts
+desc: How to use Claude for marketing agencies: seven jobs, from learning a client's voice to checking next week's posts, each with a prompt and an example answer.
 keyword: claude for marketing agencies
 tags: claude, agencies, ai, prompts, workflows
 kind: guide
@@ -8,7 +8,7 @@ product: libertino
 cover: {"type": "agent", "ai": "claude", "networks": ["instagram", "facebook", "linkedin"], "bg": "yolk", "mix": true}
 publish: 2027-03-10T16:36:00Z
 ---
-An agency's week is full of small translations: what the client said into what the writer needs, what the numbers show into what the client can use. Claude is good at that kind of work, and the seven jobs below are the ones where it gives an agency the most time back.
+Marketing agencies can hand Claude a lot of the small translations that fill the week, such as turning what a client said into what the writer needs, or what the numbers show into what the client can use. Below are seven of those jobs, each with a prompt to copy and an example of what comes back.
 
 The first four need only a chat window. The last three connect Claude to your calendar, so it can look at real posts and results. If you work for a single brand, our guide to [Claude for social media](/blog/claude-for-social-media-7-workflows-with-prompts-and-examples) will probably fit you better.
 
@@ -18,25 +18,25 @@ Marketing agencies can use Claude to write a voice guide from a client's old pos
 Claude has a free plan. Pro is $20 a month, or $17 a month when you pay for a year.
 ::end
 
-## Before you paste anything from a client
+## How to Protect Client Information When You Use Claude
 
-Client work comes with other people's information in it, so two minutes of care up front is worth it.
+Before you use Claude for client work, check what the contract says about AI tools and take out anything private. It only needs a couple of minutes, and it matters because client work comes with other people's information in it.
 
 - Look in your contract for a line about AI tools. If there isn't one, ask. Most clients appreciate the question, and some have a policy.
 - Take out names of customers, phone numbers, prices that aren't public and anything marked confidential.
 - Tell your team the same rules, because a shared habit is easier to keep than a private one.
 
-It also helps to start a new chat for each client. That way nobody's tone of voice or plans end up in somebody else's posts.
+It also helps to start a new chat for each client. That way one client's tone of voice or plans won't end up in another client's posts.
 
-## Workflows for the chat window
+## Claude Workflows for Marketing Agencies
 
-The examples come from an invented agency with a physiotherapy clinic, a cheese shop and a language school as clients.
+These four workflows need only a Claude chat, and they cover voice guides, proposals, client feedback and handovers. The examples come from an invented agency with a physiotherapy clinic, a cheese shop and a language school as clients.
 
-### 1. Write a voice guide from old posts
+### 1. Write a client voice guide from old posts
 
 New writers usually learn a client's voice by getting it wrong for a month. This prompt gives them a head start.
 
-::prompt A voice guide from what's already there
+::prompt Claude prompt for a client voice guide
 <posts>
 [Paste 10 to 15 posts the client liked, in their own words where possible]
 </posts>
@@ -59,11 +59,11 @@ Only describe what you can see in these posts.
 
 The 1,500-character limit is there because that's the size of the voice note in Capybaroar's brand kit, so you can paste it in there too, and the AI inside Capybaroar will follow it when it drafts for that client.
 
-### 2. Read a proposal as the client will
+### 2. Check a client proposal before you send it
 
-By the eleventh read, your own proposal looks perfect to you. Claude comes to it fresh.
+After you've read your own proposal ten times, it's hard to see what's missing. Claude can read it for the first time, the way your client will.
 
-::prompt Find the holes before the client does
+::prompt Claude prompt to check a proposal
 <proposal>
 [Paste your draft proposal]
 </proposal>
@@ -86,11 +86,11 @@ Quote the exact line for each point. Don't rewrite anything yet.
 
 Question 3 is the one to read twice, because different ideas of "included" can cost you hours later. If you'd like a structure to start from, we have a guide to [writing the proposal](/blog/how-to-write-a-social-media-proposal-that-wins-clients).
 
-### 3. Turn "I don't love it" into edits
+### 3. Turn vague client feedback into edits
 
-Clients can usually tell when something feels off, even when they can't find the words for it. Claude can offer you some likely readings to check.
+Clients can usually tell when something feels off, even when all they can say is "I don't love it". Claude can suggest what they might mean, and you can check with one question.
 
-::prompt What does this feedback mean?
+::prompt Claude prompt to understand client feedback
 <post>
 [Paste the post]
 </post>
@@ -115,11 +115,11 @@ Then write one friendly question I can send that would tell me which of the thre
 **Question to send:** "Is it the 'book now' at the start that bothers you, or the tone all the way through?"
 ::end
 
-### 4. Write a handover before someone's vacation
+### 4. Write a client handover before a vacation
 
-Agencies keep a surprising amount of knowledge in one person's head. This gets it onto a page while that person is still at their desk.
+A lot of what an agency knows about a client can sit in one person's head. This prompt gets it onto a page while that person is still at their desk.
 
-::prompt A one-page handover
+::prompt Claude prompt for a one-page client handover
 I look after [client] and I'll be away from [date] to [date]. A colleague who has never worked on this account will cover for me.
 
 Interview me with up to 8 short questions, one at a time. Cover: what's already scheduled, what's waiting for approval, who to contact and how they like to be contacted, what could go wrong while I'm gone, and what my colleague should leave alone until I'm back.
@@ -127,13 +127,13 @@ Interview me with up to 8 short questions, one at a time. Cover: what's already 
 Then write a handover that fits on one page, with the most urgent things first. Mark anything I was unsure about.
 ::end
 
-::note A line from the finished page
+::note Example line from a finished handover
 "Marta approves posts from her phone, usually after 8 p.m. If she hasn't answered by the next morning, call. She won't mind."
 ::end
 
-## Connect Claude to your calendar
+## How to Connect Claude to Your Clients' Social Media Calendar
 
-The remaining jobs need Claude to see your clients' posts. It does that through MCP, short for Model Context Protocol, [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) for connecting AI apps to other tools. Several schedulers support it. These steps are for Capybaroar, which is ours, and they're correct at the time of writing.
+To connect Claude to your clients' calendar, add your scheduler as a connector in Claude's settings and sign in. The last three workflows need this, because Claude has to see your clients' posts. The connection runs on MCP, short for Model Context Protocol, [an open standard](https://modelcontextprotocol.io/docs/getting-started/intro) for connecting AI apps to other tools. Several schedulers support it. These steps are for Capybaroar, which is ours, and they're correct at the time of writing.
 
 1. Open the [connectors page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) in Claude's settings, click **+ Add**, then **Add custom connector**.
    - On Claude's Team plan, an owner adds it first under **Organization settings**, and then everybody clicks **Connect** for themselves.
@@ -141,17 +141,19 @@ The remaining jobs need Claude to see your clients' posts. It does that through 
 3. Sign in to Capybaroar, choose your workspace and click **Allow**.
 4. In a chat, click **+**, choose **Connectors** and turn it on.
 
-::note Who signs in matters
+::note Which login to use when you connect Claude
 Claude can do what the person who signed in can do. Posts from an editor wait for approval in every client brand that asks for it. Posts from owners and admins don't, so agencies may want writers to connect with an editor login.
 ::end
 
-::capy agent | Every client's calendar, one chat away | Claude can look up a client's channels, save drafts and read results. It keeps posts as drafts until you ask it to schedule them. | /claude | See Claude and Capybaroar
+::capy agent | Work on every client's calendar from Claude | Claude can look up a client's channels, save drafts and read results. It keeps posts as drafts until you ask it to schedule them. | /claude | See Claude and Capybaroar
 
-## Workflows for your calendar
+## How to Use Claude for Agency Social Media Management
 
-### 5. Plan a client's month as drafts
+Once it's connected, Claude can plan a client's month as drafts, check the coming week for every client and explain the results.
 
-::prompt A month of drafts for one client
+### 5. Plan a client's month of posts as drafts
+
+::prompt Claude prompt for a month of client drafts
 Use Capybaroar. Work only on the brand [client], and tell me the channels you find there before you write anything.
 
 Look at the last 30 days of posts and results. Then plan [number] posts for [month]:
@@ -173,11 +175,11 @@ Show me the plan as a table with date, channel, topic and the first line. Wait f
 
 It helps to ask for the table first, because fixing a plan takes minutes and fixing 20 finished posts takes an afternoon.
 
-### 6. Check next week for every client
+### 6. Check next week's posts for every client
 
 Going through every client's calendar on a Friday is slow, careful work. Claude can do the first pass and leave you the short list.
 
-::prompt Friday check for all clients
+::prompt Claude prompt for a Friday check of all clients
 Use Capybaroar. Go through all my brands and look at the next 7 days.
 
 For each brand, tell me:
@@ -189,15 +191,15 @@ For each brand, tell me:
 Put the brands with problems first, and list the ones that are fine in a single line at the end. Don't change anything.
 ::end
 
-::note What Claude might answer
+::note What Claude might answer for the Friday check
 **Cheese shop:** Saturday's post is still waiting for approval. It's about the Saturday tasting, so it needs a yes by Friday evening.
 
 **Fine:** clinic, language school
 ::end
 
-### 7. Explain the month to a client
+### 7. Explain monthly results to a client
 
-::prompt Notes for a monthly report
+::prompt Claude prompt for monthly report notes
 Use Capybaroar. Get the results for the brand [client] for the last 30 days and the 30 days before.
 
 Write the notes for their report in under 150 words. The reader is [name], who [runs the shop and doesn't use marketing words].
@@ -213,9 +215,11 @@ You can paste those notes into the **Notes** section of a [client report](/clien
 
 ::product libertino | Claude can write the handover and the brief, and they'll do more good in the place where the client's tasks and deadlines already are.
 
-## Give it one client and one Friday
+## Conclusion
 
-Try the Friday check with your own calendar, or the feedback prompt with the last comment that made you sigh. Keep the prompts that earn their place in a shared document, each with a good answer next to it, so the whole team starts from the same point. In a month you'll have a small collection that sounds like your agency, and new people will be glad to find it.
+Claude can help a marketing agency with voice guides, client feedback, handovers and a weekly look at every calendar, and a person still checks what it writes. To see if it suits your team, try the Friday check with your own calendar, or the feedback prompt with the last comment that made you sigh.
+
+It helps to keep the prompts that work in a shared document, each with a good answer next to it, so the whole team starts from the same point. In a month you'll have a small collection that sounds like your agency, and new people will be glad to find it.
 
 ## FAQ
 
@@ -225,8 +229,8 @@ It's better for each person to have their own. Connections act as the person who
 ### Will Claude mix up my clients?
 It works with what's in the chat, so one chat per client lowers the risk a lot. Naming the brand in the prompt, and asking which channels it found, catches most of what's left.
 
-### Does Claude post by itself?
+### Can Claude post to a client's social media by itself?
 No, it needs a connected tool to reach your channels. With Capybaroar it saves drafts unless you ask it to schedule or publish.
 
-### Should we tell clients we use AI?
+### Should a marketing agency tell clients it uses Claude?
 We'd say yes. Explain what it does, such as drafts and checks, and who reads everything before it goes out. That's usually what they want to know.

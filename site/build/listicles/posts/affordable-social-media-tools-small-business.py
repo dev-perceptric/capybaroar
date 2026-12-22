@@ -96,7 +96,7 @@ POST = {
          'pros': ['7 social accounts on Essentials', 'AI Pilot credits on every plan', 'Inbox and analytics on Standard', 'Manager approval on Standard', '14-day trial with no card'],
          'cons': ['Extra accounts can cost $4 a month each', 'Lowest plan may lack the inbox', 'No free plan after the trial']},
         {'id': 'vistasocial', 'shot': 'home', 'best': '15 profiles to start',
-         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. It costs more to start than most tools here, at $80 a month, but Professional covers 15 social profiles and 2 users. Ask Vista AI agents, engagement tools and reports come on every plan. That makes it a fair value for a small business with several locations or brands. A 14-day free trial needs no credit card.</p>',
+         'overview': '<p>Vista Social is an AI-powered social media management platform for teams that run many brands. It costs more to start than most tools here, at $80 a month billed yearly, but Professional covers 15 social profiles and 2 users. Ask Vista AI agents, engagement tools and reports come on every plan. That makes it a fair value for a small business with several locations or brands. A 14-day free trial needs no credit card.</p>',
          'pros': ['15 profiles on Professional', 'Ask Vista AI agents', 'Engagement tools on every plan', 'Reports on every plan', 'iOS and Android apps'],
          'cons': ['Higher starting price than most tools here', 'X can cost $29 a month extra', 'Professional includes only 2 users']},
         {'id': 'loomly', 'shot': 'home', 'best': 'Approvals on the first plan',

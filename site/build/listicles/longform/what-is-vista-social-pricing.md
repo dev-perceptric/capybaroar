@@ -1,6 +1,6 @@
 ---
 title: What Is Vista Social Pricing in 2027?
-desc: Vista Social starts at $80 a month for 15 profiles, billed yearly. See all four plans, what X and other add-ons cost, and a few totals worked out for you.
+desc: Vista Social pricing starts at $80 a month for 15 profiles, billed yearly. See all four plans, what X and other add-ons cost, and three totals worked out.
 keyword: vista social pricing
 tags: vista social, pricing, agencies
 kind: pricing
@@ -9,9 +9,9 @@ product: arrowsterr
 cover: {"type": "price", "tool": "vistasocial.com", "bg": "yolk"}
 publish: 2027-04-01T20:14:00Z
 ---
-Here's everything you need to put a number on Vista Social: the four plans, the three add-ons that can change your total, and a detail on the pricing page that's easy to misread.
+Vista Social pricing has four plans and three add-ons that can change your total, plus a detail on the page that's easy to misread. Here's everything you need to work out your own number.
 
-It comes from [Vista Social's pricing page](https://vistasocial.com/pricing/), read in November 2026, plus a few of its help articles from December. Capybaroar, our own scheduler, competes for some of the same customers. We'll point out what you'd give up by choosing the cheaper one.
+The prices come from [Vista Social's pricing page](https://vistasocial.com/pricing/), read in November 2026, plus a few of its help articles from December. Capybaroar, our own scheduler, competes for some of the same customers. We'll point out what you'd give up by choosing the cheaper one.
 
 ::answer
 Vista Social costs $80 a month for Professional, $160 for Advanced and $360 for Scale, all when billed yearly. Enterprise is priced by quote.
@@ -21,7 +21,9 @@ Vista Social costs $80 a month for Professional, $160 for Advanced and $360 for 
 - There's a 14-day free trial with no card, and we didn't see a free plan.
 ::end
 
-## Vista Social plans and prices
+## Vista Social Pricing Plans
+
+Vista Social has three plans with public prices, from $80 to $360 a month on yearly billing, and an Enterprise plan priced by quote.
 
 | Plan | A month, on yearly billing | Billed for the year | Profiles | People |
 |---|---|---|---|---|
@@ -32,19 +34,21 @@ Vista Social costs $80 a month for Professional, $160 for Advanced and $360 for 
 
 ::shot vistasocial | pricing
 
-::note $80 is the yearly price
+::note The $80 price is for yearly billing
 Look closely at the picture and you'll see the switch is set to **Yearly**, with "$950 billed yearly" in small print under the $80. The page says yearly billing saves 20%, so paying month to month should come to roughly $100 on Professional. Click **Monthly** before you budget, because that's the number you'd see on your card.
 ::end
 
 A profile is one connected account. A Facebook Page, an Instagram account and a TikTok account for the same bakery are three.
 
-Do the division and you'll find that every plan costs a little over $5 per profile. The price for each account stays about the same as you move up, so the reasons to choose a bigger plan are its extra features and the one more person you get each time.
+If you divide the price by the profiles, every plan costs a little over $5 per profile a month. The price for each account stays about the same as you move up, so the reasons to choose a bigger plan are its extra features and the one extra person you get each time.
 
-## What the higher plans add
+## What Each Vista Social Plan Includes
+
+Professional covers the daily work, Advanced adds client approvals and scheduled AI jobs, and Scale adds your own branding and more profiles.
 
 **Professional** has the calendar, publishing, inbox, reports, a link in bio page and automatic replies to direct messages. Ask Vista, the built-in AI assistant, is included too, and one teammate can approve another's post.
 
-**Advanced**, marked as the most popular, is where agencies will feel at home. According to the help center, this is the first plan with:
+**Advanced**, marked as the most popular, suits agencies well. According to the help center, this is the first plan with:
 
 - Approvals in several steps, including clients who approve from a shared calendar without logging in
 - Ask Vista agents, which are jobs the AI repeats on a schedule, such as a Friday recap for each client
@@ -55,7 +59,9 @@ Do the division and you'll find that every plan costs a little over $5 per profi
 
 If client approval is the reason you're shopping, count on $160 a month. It's easy to see "approvals" in a feature list and pick the first plan, which only covers sign-off by a teammate.
 
-## The add-ons, and what they do to your total
+## Vista Social Add-On Costs: X, Listening and Advocacy
+
+Vista Social sells three add-ons on top of its plans: posting to X, listening and employee advocacy.
 
 | Add-on | Price | What you get |
 |---|---|---|
@@ -63,11 +69,11 @@ If client approval is the reason you're shopping, count on $160 a month. It's ea
 | Listening | $75 a month | Follows what people say on social media, the web and news. Tracking your own profiles is free |
 | Employee Advocacy | $199 a month for 25 employees | Helps staff share company posts. Free to try |
 
-The X fee makes sense to ask about, since the page doesn't say whether $29 covers one X account or all of them. For an agency with ten clients on X, that answer could matter more than the choice of plan.
+It's a good idea to ask about the X fee, since the page doesn't say whether $29 covers one X account or all of them. For an agency with ten clients on X, that answer could matter more than the choice of plan.
 
-## Three totals, worked out
+## How Much Does Vista Social Cost for a Team?
 
-These are made-up teams on the yearly rate, in US dollars a month:
+The three made-up teams below would pay between 80 and 189 dollars a month at the yearly rate, depending on their profiles and add-ons:
 
 - **A hotel with 8 profiles and 2 people, no X.** Professional covers it at 80.
 - **A small agency with 14 profiles and 2 people, posting to X.** Professional plus X is 109.
@@ -77,7 +83,9 @@ The hotel pays for 15 profiles and uses 8. If you're in that spot, a tool that c
 
 A team of six would need to ask about extra people, since even Scale includes only four. The page lists extra users and profiles as something you can adjust on some plans, without a public price.
 
-## How it compares with Capybaroar
+## Vista Social vs Capybaroar Pricing
+
+Capybaroar costs about half as much as Vista Social for around 15 profiles, and Vista Social does several jobs that we don't.
 
 | | Vista Social | Capybaroar |
 |---|---|---|
@@ -90,15 +98,17 @@ A team of six would need to ask about extra people, since even Scale includes on
 
 Both columns use yearly rates. Capybaroar's Pro plan is $49 if you pay by the month.
 
-So if your work is planning, [approving](/post-approval) and publishing posts, you can pay about half. If your clients expect you to answer their messages, look after reviews and run ads, Vista Social covers jobs that we don't, and the higher price is fair.
+So if your work is planning, [approving](/post-approval) and publishing posts, the cheaper plan may be all you need. If your clients expect you to answer their messages, look after reviews and run ads, Vista Social covers jobs that we don't, and the higher price is fair.
 
-::capy approvals | Client approval without the bigger plan | Send one link, and your client can approve a post or ask for a change without making an account. It's part of Pro. | /post-approval | See how approval works
+::capy approvals | Client approval by link on the Pro plan | Send one link, and your client can approve a post or ask for a change without making an account. It's part of Pro. | /post-approval | See how approval works
 
 ::product arrowsterr | Agencies often get asked "why doesn't ChatGPT mention us?", and this is how you can answer that with numbers and a plan.
 
-## Bring this list to the trial
+## What to Check During the Vista Social Free Trial
 
-::checklist Answers to have before day 14
+Use the 14-day trial to get the answers that the pricing page leaves out:
+
+::checklist Vista Social trial checklist
 - The monthly price, with the switch set to Monthly
 - How many X accounts the $29 covers
 - The price of one extra person and one extra profile
@@ -106,7 +116,7 @@ So if your work is planning, [approving](/post-approval) and publishing posts, y
 - How many AI credits you used in a normal week
 ::end
 
-Once those five are filled in, you'll have a total you can show your boss or your clients without any surprises later. If you'd like to know what the tool is like to work with, read our [Vista Social review](/blog/vista-social-review-features-pricing-pros-and-cons) next. Good luck with the numbers.
+Once those five are filled in, you'll have a total you can show your boss or your clients without any surprises later. If you'd like to know more about its features, read our [Vista Social review](/blog/vista-social-review-features-pricing-pros-and-cons) next. Good luck with the numbers.
 
 ## FAQ
 

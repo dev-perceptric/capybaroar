@@ -19,9 +19,9 @@ An MCP client is the part of an AI app that keeps a connection to one outside se
 - You don't install a client separately, because it comes inside the AI app.
 ::end
 
-## How the host, the client and the server fit together
+## MCP Client vs Server vs Host
 
-Say you use Claude, and you've connected it to your post scheduler and to Notion.
+The host is the AI app you type in, the MCP client is the connection inside it, and the server is the service at the other end. Say you use Claude, and you've connected it to your post scheduler and to Notion.
 
 | Part | What it is | In this example |
 |---|---|---|
@@ -31,9 +31,9 @@ Say you use Claude, and you've connected it to your post scheduler and to Notion
 
 A host [creates one client for each server it connects to](https://modelcontextprotocol.io/docs/learn/architecture). That's why you can switch Notion off for a chat and the scheduler carries on as before.
 
-## What the client does when you ask for something
+## How Does an MCP Client Work?
 
-Imagine you type: "Save a post for Friday at 9 about our new opening hours."
+An MCP client asks a server what it can do, passes your requests along and brings the answers back. Imagine you type: "Save a post for Friday at 9 about our new opening hours."
 
 1. When the connection starts, the client asks the server what it can do. This request is called `tools/list`, and a tool is one action, such as "save a draft".
 2. The server sends back its tools, each with a name, a description and the details it needs.
@@ -43,9 +43,9 @@ Imagine you type: "Save a post for Friday at 9 about our new opening hours."
 
 The AI chooses from the names and descriptions in step 2. So when several services are connected, it helps to say which one you mean: "Use Capybaroar to save a post for Friday."
 
-## Examples of MCP clients
+## MCP Client Examples and How to Add a Server
 
-These are apps you may already have, and each has its own way of adding a server.
+Examples of MCP clients are Claude, ChatGPT, Claude Code, Cursor and n8n. You may already have one of them, and each has its own way of adding a server.
 
 | App | Good for | How you add a server |
 |---|---|---|
@@ -57,9 +57,9 @@ These are apps you may already have, and each has its own way of adding a server
 
 Two details are useful to know before you choose. [Claude allows custom connectors on every plan](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), and free users can add one. ChatGPT has a plugin directory across its plans, but [its help page lists custom MCP servers for Business, Enterprise and Edu](https://help.openai.com/en/articles/12584461), on the web.
 
-## What a setup looks like
+## How to Connect an MCP Server in Cursor and Claude
 
-Here's Cursor connected to Capybaroar, our own scheduler. In Cursor you open **Cursor Settings**, then **MCP**, choose **Add new MCP server** and paste this:
+To connect an MCP server, you give your AI app the server's web address, then sign in or use a private key. Here's Cursor connected to Capybaroar, our own scheduler. In Cursor you open **Cursor Settings**, then **MCP**, choose **Add new MCP server** and paste this:
 
 ::code Cursor settings for one MCP server
 {
@@ -73,27 +73,27 @@ Here's Cursor connected to Capybaroar, our own scheduler. In Cursor you open **C
 
 The name on the third line is a label you choose. The `url` is where the server lives. This one has a private key inside it, so please treat it like a password, because anyone who has it can post as you.
 
-In Claude it's gentler. You paste `https://app.capybaroar.com/api/mcp`, sign in, choose your workspace and press **Allow**, so there's no key to look after. The [MCP page](/mcp) has the steps for each app.
+Claude is easier to set up. You paste `https://app.capybaroar.com/api/mcp`, sign in, choose your workspace and press **Allow**, so there's no key to look after. The [MCP page](/mcp) has the steps for each app.
 
-::capy calendar | Your AI app, connected to your calendar | Ask Claude or Cursor for a week of posts and find them on your Capybaroar calendar as drafts, ready for you to read. | /mcp | See the MCP setup
+::capy calendar | Connect Claude or Cursor to your social media calendar | Ask for a week of posts and find them on your Capybaroar calendar as drafts, ready for you to read. | /mcp | See the MCP setup
 
-## Servers on your computer and servers online
+## Local vs Remote MCP Servers
 
-Some servers run on your own computer, and others run on the internet. You can usually tell from what the setup page gives you: a web address means it's online (called remote), and a command to run means it's on your machine (called local).
+Local MCP servers run on your own computer, and remote ones run on the internet. You can usually tell from what the setup page gives you: a web address means it's remote, and a command to run means it's local.
 
 This matters when you pick a client. ChatGPT connects only to remote servers, and so does Claude on the web. Claude Desktop and Claude Code can use local ones too. If a server you like comes with a command, plan to use one of those two.
 
-## Which client to choose for social media
+## Best MCP Client for Social Media
 
-Start with the AI app you already open every day, because you've learned how it answers and your habits are there. If you haven't settled on one, Claude is an easy place to try a connection, since its free plan includes one custom connector.
+The best MCP client for social media is usually the AI app you already open every day, because you've learned how it answers and your habits are there. If you haven't settled on one, Claude is an easy place to try a connection, since its free plan includes one custom connector.
 
 Teams that want the same job done every Monday may prefer n8n, which runs on a schedule without anyone typing. Our guide to [n8n workflows for social media](/blog/n8n-social-media-automation-best-workflows-to-build) has ideas for that.
 
 ::product arrowsterr | People now ask these same AI apps which brands to buy from, so it's useful to know whether yours comes up in the answers.
 
-## Try a question that can't break anything
+## How to Test Your First MCP Connection
 
-For your first connection, add one service and ask it something that only reads, for example "Which channels are connected?" or "What's planned for next week?" Nothing changes, and you'll see the whole chain working. After that, asking it to save a draft feels like a small step. When you're curious about the other end of the line, [what MCP is](/blog/what-is-mcp-a-guide-for-social-media-teams) covers the bigger picture for social teams.
+An MCP client links your AI app to one outside service, and you can test that link safely with a question. Add one service and ask it something that only reads, for example "Which channels are connected?" or "What's planned for next week?" Nothing changes, and you'll see the whole chain working. After that, asking it to save a draft feels like a small step. When you're curious about the other end of the line, [what MCP is](/blog/what-is-mcp-a-guide-for-social-media-teams) covers the bigger picture for social teams.
 
 ## FAQ
 
@@ -103,7 +103,7 @@ Yes, in the everyday sense. ChatGPT is the host, and it opens a client for each 
 ### Do I pay extra for an MCP client?
 The standard itself is free and open. You pay for the AI app and for the service you connect, on whatever plan each one asks for.
 
-### Can one app connect to several servers at once?
+### Can one AI app connect to several MCP servers at once?
 Yes. Each server gets its own client inside the app. It helps to switch on only the ones you need for a chat, so the AI has fewer tools to choose between.
 
 ### Can an MCP client post without asking me?

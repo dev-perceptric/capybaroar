@@ -1,6 +1,6 @@
 ---
 title: What Is ContentStudio Pricing in 2027?
-desc: ContentStudio costs $19, $49 or $99 a month billed yearly. See what add-ons cost, three worked examples, and when Agency Unlimited is the better buy.
+desc: ContentStudio pricing is $19, $49 or $99 a month billed yearly. See what add-ons cost, three worked examples, and when Agency Unlimited is the better buy.
 keyword: contentstudio pricing
 tags: contentstudio, pricing, agencies
 kind: pricing
@@ -9,7 +9,7 @@ product: arrowsterr
 cover: {"type": "price", "tool": "contentstudio.io"}
 publish: 2027-03-21T13:38:00Z
 ---
-ContentStudio has three main plans and a handful of add-ons, and the add-ons are what make budgeting tricky. Here you'll find the price of each, plus three worked examples so you can spot the one closest to you.
+ContentStudio pricing has three main plans and a handful of add-ons, and the add-ons are what make budgeting tricky. Here you'll find the price of each, plus three worked examples so you can spot the one closest to you.
 
 It's all from [ContentStudio's pricing page](https://contentstudio.io/pricing), read in November 2026. (A quick disclosure: we make Capybaroar, which competes with it.)
 
@@ -21,7 +21,9 @@ ContentStudio starts at $19 a month for one person with 5 social accounts. Advan
 - On Advanced, you can add accounts for $5 a month each and people for $10 each.
 ::end
 
-## The plans side by side
+## ContentStudio Pricing Plans Compared
+
+ContentStudio's three main plans cost $19, $49 and $99 a month billed yearly. They differ mostly in how many accounts and people you get, and in whether the inbox and approvals are included.
 
 ::pricing contentstudio
 
@@ -38,22 +40,22 @@ ContentStudio starts at $19 a month for one person with 5 social accounts. Advan
 
 A workspace is a separate area for one brand or client, with its own accounts and calendar. Posts are unlimited on every plan.
 
-There's a quarterly option as well, which sits between monthly and yearly. ContentStudio says it saves about 14%, so it's a gentle middle step if a full year feels like a lot to promise.
+There's a quarterly option as well, which sits between monthly and yearly. ContentStudio says it saves about 14%, so it's a good middle step if a full year feels like a lot to promise.
 
-## What the add-ons cost
+## How Much Do ContentStudio Add-Ons Cost?
 
-Standard can't be extended, so if you need a sixth account or a second person, you'd move up to Advanced. From there you can add:
+An extra social account on ContentStudio's Advanced plan costs $5 a month, and an extra person or workspace costs $10. Standard can't be extended, so if you need a sixth account or a second person, you'd move up to Advanced first. From there you can add:
 
 - **Another social account:** $5 a month on Advanced
 - **Another person:** $10 a month on Advanced, and free on Agency
 - **Another workspace:** $10 a month on Advanced, and free on Agency
 - **Social listening:** $99 a month on Advanced or $150 on Agency, for following what people say about your brand
 
-Agency Unlimited starts at 25 accounts, and the page doesn't show what more would cost, so ask if you have a long client list. Agencies also have two more extras to think about. White-label, which puts your own logo and domain on the platform, is $50 a month. Signing in through your company login (SSO) is $150 a month.
+Agency Unlimited starts at 25 accounts, and the page doesn't show what more would cost, so ask if you have a long client list. There are also two extras made for agencies. White-label, which puts your own logo and domain on the platform, is $50 a month. Signing in through your company login (SSO) is $150 a month.
 
-## Three worked examples
+## ContentStudio Pricing Examples
 
-These use the yearly prices.
+On yearly billing, ContentStudio could cost a freelancer $19 a month, a growing team $69 and an agency $99.
 
 **A freelancer with one brand.** Say you look after a dentist's Instagram, Facebook, LinkedIn, TikTok and YouTube. That's five accounts and one person, so Standard covers it at **$19 a month**. You'd reply to comments inside each app, because the inbox isn't included.
 
@@ -61,29 +63,33 @@ These use the yearly prices.
 
 **An agency with eight clients.** Six people and 25 accounts fit inside Agency Unlimited at **$99 a month**. If the clients should see your logo, white-label brings it to $149.
 
-There's a handy rule hiding in those sums. Agency Unlimited costs $50 more than Advanced. So once your extras on Advanced add up to $50 a month, it's better value to move up, and you'd get unlimited people and workspaces with it.
+Those sums give you a handy rule. On yearly billing, Agency Unlimited costs $50 a month more than Advanced (it's $70 more month to month). So once your extras on Advanced add up to that much, it's better value to move up, and you'd get unlimited people and workspaces with it.
 
-## How the money side works
+## ContentStudio Refunds, Pausing and Plan Changes
 
-ContentStudio is fairly relaxed here, which is nice to see. You can upgrade or downgrade when you like and pay only for the difference. You can pause a subscription instead of canceling it. First-time subscribers also get a 30-day money-back guarantee, starting from the day of the first paid subscription.
+You can change or pause a ContentStudio plan when you like, and first-time subscribers get a 30-day money-back guarantee, starting from the day of the first paid subscription. When you upgrade, you pay only for the difference.
 
-If a subscription runs out, your data stays for up to 90 days and is then deleted for good. It's worth putting that date in your calendar if you take a break, because after that it can't be brought back.
+If a subscription runs out, your data stays for up to 90 days and is then deleted for good. If you take a break, put that date in your calendar, because the data can't be brought back afterwards.
 
-## ContentStudio's price next to ours
+## ContentStudio vs Capybaroar Pricing
+
+Capybaroar costs less than ContentStudio at the start: $15 a month for one person with 5 accounts, compared with $29 month to month. The inbox is already included in ours.
 
 ::facts contentstudio, capybaroar
 
-For one person, the starting prices are close. ContentStudio is $29 month to month with 5 accounts, and Capybaroar is $15 with 5, with the inbox already included.
+The gap grows with your team. Three people with 10 accounts pay $29 a month with us, while on ContentStudio they'd need Advanced plus one extra person, which is $79 month to month. Client approvals and reports are on our [Pro plan](/pricing) at $49, with 30 accounts and unlimited people.
 
-The picture changes with size. A team of three with 10 accounts pays $29 a month with us. Client approvals and reports are on our [Pro plan](/pricing) at $49, with 30 accounts and unlimited people. ContentStudio earns its higher price if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
+ContentStudio earns its higher price if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
 
-::capy analytics | Results without moving up a plan | See reach, engagement, followers and your best times to post on every plan, from Solo at $15 a month. | /social-media-analytics | See what you can measure
+::capy analytics | Post results on every Capybaroar plan | See reach, engagement, followers and your best times to post on every plan, from Solo at $15 a month. | /social-media-analytics | See what you can measure
 
 ::product arrowsterr | ContentStudio helps you share articles, and if you'd like help deciding which ones to write so people find them on Google, start here.
 
-## Work out your own total
+## How to Work Out Your ContentStudio Cost
 
-Write down three numbers: accounts, people and brands. Then ask whether you need an inbox or approvals. If the answer is no and you're on your own, Standard is enough. If it's yes, start from Advanced and add $5 and $10 until it fits. The 7-day trial opens the full product, so save it for a week when you have time to look around. For more on how the tool itself compares, here's our [ContentStudio review](/blog/contentstudio-review-features-pricing-pros-and-cons), and agencies may like this list of [social media tools for agencies](/blog/social-media-tools-for-agencies). You'll have your number before your coffee gets cold.
+To work out your ContentStudio cost, write down three numbers: accounts, people and brands. Then ask whether you need an inbox or approvals. If you don't, and you're on your own with up to five accounts, Standard is enough. If you do, start from Advanced, then add $5 for each extra account and $10 for each extra person or brand.
+
+The 7-day trial opens the full product, so save it for a week when you have time to look around. For more on how the tool itself compares, here's our [ContentStudio review](/blog/contentstudio-review-features-pricing-pros-and-cons), and agencies may like this list of [social media tools for agencies](/blog/social-media-tools-for-agencies). You'll have your number before your coffee gets cold.
 
 ## FAQ
 
@@ -93,8 +99,8 @@ No. ContentStudio says it doesn't offer lifetime deals or a free forever plan. T
 ### What counts as a social account in ContentStudio?
 Each profile you connect counts as one. A Facebook Page, an Instagram profile and a LinkedIn Page are three accounts.
 
-### Is there a cheaper plan for developers?
-There's a separate API plan at $15 a month billed yearly, for people who want to schedule posts from their own code or automations. It includes one workspace and one user.
+### How much does the ContentStudio API plan cost?
+The API plan is $15 a month billed yearly. It's for people who want to schedule posts from their own code or automations, and it includes one workspace and one user.
 
 ### Can I cancel ContentStudio at any time?
 Yes, from the billing settings. You keep access until the end of the time you've paid for.

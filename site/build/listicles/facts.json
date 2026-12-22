@@ -1642,13 +1642,13 @@
    },
    {
     "name": "Creator",
-    "price": null,
+    "price": "$99/year",
     "billing": "yearly",
     "limits": "1 social set, 1 user, 1000 posts/month"
    },
    {
     "name": "Business",
-    "price": null,
+    "price": "$18/month per social set",
     "billing": "yearly",
     "limits": "Up to 50 social sets, unlimited users, 1500 posts/month; priced per social set"
    }
@@ -1719,7 +1719,7 @@
    {
     "name": "Professional",
     "price": "$80/month",
-    "billing": "monthly",
+    "billing": "yearly",
     "limits": "15 social profiles, 2 users"
    },
    {
@@ -1731,7 +1731,7 @@
    {
     "name": "Advanced",
     "price": "$160/month",
-    "billing": "monthly",
+    "billing": "yearly",
     "limits": "30 social profiles, 3 users"
    },
    {
@@ -1743,7 +1743,7 @@
    {
     "name": "Scale",
     "price": "$360/month",
-    "billing": "monthly",
+    "billing": "yearly",
     "limits": "70 social profiles, 4 users"
    },
    {
@@ -1760,7 +1760,7 @@
    }
   ],
   "priceFrom": "$80/month",
-  "priceFromBilling": "monthly",
+  "priceFromBilling": "yearly",
   "freePlan": null,
   "trial": "14-day free trial, no credit card",
   "networks": [
@@ -1811,7 +1811,7 @@
   "domain": "vistasocial.com",
   "captured": "November 2026",
   "priceShort": "$80/mo",
-  "priceLine": "$80 a month",
+  "priceLine": "$80 a month, billed yearly",
   "freeShort": null,
   "freeLine": null,
   "trialShort": "14 days",
@@ -10377,7 +10377,7 @@
   "priceFrom": "$29/month",
   "priceFromBilling": "yearly",
   "freePlan": "Schedule up to 15 posts at a time on 1 profile",
-  "trial": "14-day free trial on any plan",
+  "trial": "14-day free trial on Starter and Professional, card needed",
   "networks": [
    "bluesky",
    "facebook",

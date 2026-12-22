@@ -19,9 +19,9 @@ A LinkedIn competitor analysis compares your company with three to five others o
 - Paid tools help when you report every month or want older numbers.
 ::end
 
-## Step 1: Pick the question you want answered
+## Step 1: Choose a Question for Your LinkedIn Competitor Analysis
 
-The question decides what you look at, so it saves you the most time. Here are four that small teams often have, and where each one leads:
+A LinkedIn competitor analysis goes faster when you start with one question, because the question decides what you look at. Here are four that small teams often have, and where each one leads:
 
 | Your question | What to look at |
 |---|---|
@@ -32,37 +32,37 @@ The question decides what you look at, so it saves you the most time. Here are f
 
 If your boss asked for "a competitor analysis" and nothing more, try sending them this table and asking which row matters most.
 
-## Step 2: Choose companies, and the people behind them
+## Step 2: Choose Which LinkedIn Competitors to Compare
 
-Three to five competitors is plenty. Include at least one that's close to your own size, because comparing yourself only with the market leader tends to be discouraging and doesn't teach you much.
+Three to five competitors is plenty for a LinkedIn analysis. Try to include at least one that's close to your own size, because comparing yourself only with the market leader tends to be discouraging and doesn't teach you much.
 
 Then add a step that many reports leave out. For each company, look up the founder or a senior person who posts. A company's strongest voice on LinkedIn is often a person, and a Page that looks sleepy may belong to a business whose CEO is in your customers' feed every morning.
 
-The Page and one person per company is enough.
+The Page and one person for each company is enough, so the list stays short.
 
-## Step 3: Collect the numbers from LinkedIn
+## Step 3: Collect LinkedIn Competitor Data
 
-Open your Page's admin view, choose **Analytics**, then **Competitors**. [Socialinsider's walk-through](https://www.socialinsider.io/linkedin-analytics) describes what's inside: your posts, engagement rate, total engagements and new followers next to each competitor's, over the last 30 days.
+To collect LinkedIn competitor data for free, open your Page's admin view, choose **Analytics**, then **Competitors**. [Socialinsider's walk-through](https://www.socialinsider.io/linkedin-analytics) describes what's inside: your posts, engagement rate, total engagements and new followers next to each competitor's, over the last 30 days.
 
-Thirty days is a short window, so save a copy each month. Click **Export** in the upper right corner, [choose a timeframe](https://www.linkedin.com/help/linkedin/answer/a551206), and keep the files in one folder. By the third month you'll have a trend that the tab won't show you by itself.
+Thirty days is a short window, so it helps to save a copy each month. Click **Export** in the upper right corner, [choose a timeframe](https://www.linkedin.com/help/linkedin/answer/a551206), and keep the files in one folder. By the third month you'll have a trend that the tab won't show you by itself.
 
 For the people on your list there's no such tab. Their public posts are all you'll see, so count how many they published in the last 30 days and note their three busiest ones.
 
-## Step 4: Make the comparison fair
+## Step 4: Compare Growth Rate and Share of Voice on LinkedIn
 
-Big Pages collect more likes, so raw totals nearly always make a small company look bad. These two sums fix that.
+To compare LinkedIn Pages of different sizes fairly, use growth rate and share of voice. Big Pages collect more likes, so raw totals nearly always make a small company look bad.
 
 **Growth rate.** Divide new followers by the number they started the month with, then multiply by 100. If you went from 1,500 to 1,560, that's 4%. A rival who went from 50,000 to 50,500 grew by 1%, even though they gained far more people.
 
 **Share of voice.** This is your slice of all the activity in your group. Add up everyone's engagements, including yours, and [divide your own by the total](https://sproutsocial.com/insights/share-of-voice/). Say you had 240 last month and your two competitors had 500 and 260. The total is 1,000, so your share is 24%.
 
-This one works well in a quarterly report, because it still means something when the whole market has a slow month.
+Share of voice works well in a quarterly report, because it still means something when the whole market has a slow month.
 
 ::tool engagement-rate-calculator | Free engagement rate calculator | Compare posts from Pages of different sizes on the same scale
 
-## Step 5: Read the posts behind the numbers
+## Step 5: Analyze Your Competitors' LinkedIn Posts
 
-Numbers show you who's ahead, and the posts show you why. Read the last 20 from each company and tag them with a topic and a format. Then compare the mix with what tends to work on company Pages in general.
+Your competitors' LinkedIn posts can show you why they're ahead, while the numbers only show you who is. Try reading the last 20 from each company and tag them with a topic and a format. Then compare the mix with what tends to work on company Pages in general.
 
 ::bars Average engagement rate for company Pages in 2025 | % | Socialinsider, 2026 | https://www.socialinsider.io/social-media-benchmarks/linkedin
 Document (PDF) | 7.00
@@ -78,9 +78,9 @@ These are averages across thousands of Pages, so treat them as a hint. If a comp
 
 While you read, watch for the comments that a company leaves unanswered. We show how to turn those into posts, with a prompt for sorting your notes, in [competitor insights from LinkedIn Pages](/blog/competitor-insights-linkedin-company-pages).
 
-## Tools for LinkedIn competitor analysis
+## Best LinkedIn Competitor Analysis Tools
 
-You can do all of the above for free. A paid tool starts to earn its place when you track more than five companies or report to clients every month. We read each company's own site in late 2026 to put this together, and we haven't compared the tools side by side.
+LinkedIn's own **Competitors** tab is a good competitor analysis tool to start with, because it's free with a Page and you can do all the steps above without paying. A paid tool starts to earn its place when you track more than five companies or report to clients every month. We read each company's own site in late 2026 to put this together, and we haven't compared the tools side by side.
 
 | Tool | What it says about competitors | Price from |
 |---|---|---|
@@ -95,11 +95,11 @@ Socialinsider is the most focused on this job, so it's the one we'd look at firs
 
 Capybaroar, which is ours, doesn't track competitors at all. It helps with the next part, when you act on what you found.
 
-## Fit it on one page, then act on it
+## LinkedIn Competitor Analysis Template
 
-A short summary gets read, and a twelve-tab spreadsheet usually doesn't. You can paste this into a document or an email and fill in the blanks.
+A LinkedIn competitor analysis template works best on one page, because a short summary gets read and a twelve-tab spreadsheet usually doesn't. You can paste this into a document or an email and fill in the blanks.
 
-::copy One-page competitor summary
+::copy One-page LinkedIn competitor analysis template
 LinkedIn competitor analysis: [month and year]
 
 Our question: [the question from step 1]
@@ -129,24 +129,26 @@ The line about what they do well is there on purpose, because it's often where t
 
 If you'd like help with the writing, the agent in Capybaroar can take a finding such as "nobody explains pricing in plain words" and draft a week of posts from it. They're saved as [drafts on your calendar](/social-media-calendar), so you can edit them before anything goes out. A month later, you can check your Page's reach and engagement against the month before.
 
-::capy agent | From a gap to a week of drafts | Tell the Capybaroar agent which topic your competitors skip and who it's for. It writes the posts, puts them on your calendar as drafts and waits for you to approve them. | /ai-social-media-agent | Meet the agent
+::capy agent | Turn a competitor gap into a week of drafts | Tell the Capybaroar agent which topic your competitors skip and who it's for. It writes the posts, puts them on your calendar as drafts and waits for you to approve them. | /ai-social-media-agent | Meet the agent
 
 ::product arrowsterr | Buyers compare companies in ChatGPT as well as on LinkedIn, so it's useful to know which competitors get recommended there and which of their pages are the reason.
 
-## Book your half day
+## Conclusion
 
-Spend the first hour on the question and the list, two hours on numbers and posts, and the last hour on the summary. Then put the next one in your calendar for three months from now, because the second report shows you what moved. If half a day is hard to find this week, checking [how fast a competitor's followers are growing](/blog/competitor-follower-growth) is a quick first piece of it.
+A useful LinkedIn competitor analysis answers one question, compares Pages fairly and ends with two changes to try.
+
+If you set aside half a day, spend the first hour on the question and the list, two hours on numbers and posts, and the last hour on the summary. Then put the next one in your calendar for three months from now, because the second report shows you what moved. If half a day is hard to find this week, checking [how fast a competitor's followers are growing](/blog/competitor-follower-growth) is a quick first piece of it.
 
 ## FAQ
 
 ### Is it okay to analyze competitors on LinkedIn?
 Yes, reading public posts and using LinkedIn's own comparison tab is ordinary research. Collecting data with bots or scraping extensions is different, and [LinkedIn doesn't allow it](https://www.linkedin.com/help/linkedin/answer/a1340567).
 
-### Can I see how many impressions a competitor's post got?
+### Can I see how many impressions a competitor's LinkedIn post got?
 No. Impressions are private to the person or Page that posted, so everyone works from reactions, comments and reposts instead.
 
-### What if I'm so small that every competitor is bigger?
+### What if all my LinkedIn competitors are bigger than me?
 Use growth rate and share of voice, and add one company your own size from another city or country. You'll get a far more helpful comparison than you would from the market leader alone.
 
-### Can ChatGPT or Claude do the analysis for me?
+### Can ChatGPT or Claude do a LinkedIn competitor analysis for me?
 They're good at sorting notes you've already collected and spotting themes. Paste in your own notes and ask them to use only those, since they can't see a competitor's LinkedIn numbers and may guess.
