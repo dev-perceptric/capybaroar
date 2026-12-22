@@ -1,0 +1,137 @@
+---
+title: ManyChat for Instagram Review: Features, Pricing, Alternatives
+desc: ManyChat changed its pricing in March 2026. See what it costs now, what Instagram lets a DM bot do, a message flow to copy, and four other tools.
+keyword: manychat for instagram review
+tags: manychat, instagram, dm automation
+kind: review
+tool: manychat
+product: magpiereply
+cover: {"type": "review", "tool": "manychat.com"}
+heroAlt: The Manychat logo beside a list of good points and weak points
+publish: 2027-03-23T08:58:00Z
+---
+When you ask people to comment a word to get your link, ManyChat can send that link for you, even at 3 in the morning. This review covers what it does for an Instagram account, what it costs since the prices changed in 2026, and which other tools do the same job for less.
+
+One thing to know before you read anyone's advice on this, ours included: a lot of articles still quote the old prices. We've used [ManyChat's help center](https://help.manychat.com/hc/en-us/articles/25800228332572-Pro-plan), read in December 2026. We couldn't read its main pricing page, so check there before you pay. We also make two products of our own that come up below, Capybaroar for planning posts and MagpieReply for answering customers.
+
+::answer
+ManyChat is a well-known tool for automatic Instagram replies, and it's worth it if comments and DMs bring you sales. Free covers 25 active contacts a month, which is enough for a test. Pro is $39 a month, or $29 on yearly billing, for up to 2,500 active contacts.
+
+- An active contact is anyone who interacts with you through ManyChat that month.
+- If you only want to send a link to commenters, simpler tools cost less.
+- ManyChat isn't a post scheduler, so you'll need something else to plan your content.
+::end
+
+## What ManyChat does on Instagram
+
+It lets you build small automatic conversations. Someone comments GUIDE on your Reel, and they get a message with a button. They tap it, and the link arrives. You can keep going from there by asking a question, or hand the chat to a person in ManyChat's shared inbox.
+
+That's handy for a free guide or a discount code. It also helps with the questions you answer over and over, such as your prices and opening hours.
+
+## The new pricing, in plain numbers
+
+A new pricing model [began on March 2, 2026](https://help.manychat.com/hc/en-us/articles/25800323349020-Active-Contacts), and it counts active contacts. If you've read about 1,000 free contacts, or a Pro plan from $15, that's the old system.
+
+| | Free | Pro |
+|---|---|---|
+| Price | $0 | $39 a month, or $29 on yearly billing |
+| Active contacts a month | 25 | 2,500 |
+
+Free also limits you to one user and 4 live automations, and leaves out WhatsApp, SMS and email. Pro has a 14-day free trial.
+
+ManyChat says each contact above 2,500 costs $0.05, and your automations keep running. One popular Reel can push you over, so here's what that looks like on the monthly plan:
+
+| Active contacts this month | Extra contacts | Your bill |
+|---|---|---|
+| 2,500 | 0 | 39 |
+| 3,000 | 500 | 64 |
+| 4,000 | 1,500 | 114 |
+| 6,000 | 3,500 | 214 |
+
+*US dollars. These are our own sums, and ManyChat's pages don't all agree on the extra-contact rate, so confirm it in your account.*
+
+The good news is that a busy month usually means a lot of interested people. It's still kinder to yourself to know the number before a post takes off.
+
+## What Instagram allows, whichever tool you use
+
+These limits come from Instagram, so no tool can get around them:
+
+- You need a Business or Creator account.
+- You can only message someone after they've contacted you or commented. Cold messages to strangers aren't possible this way.
+- A comment lets you send [one private reply, within 7 days](https://developers.facebook.com/docs/messenger-platform/instagram/features/private-replies). If the person answers, you can keep talking.
+- After someone messages you, you normally have [24 hours](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api) to reply. If a real person is answering, Meta's rules can stretch that to 7 days.
+- In some places, such as California and Germany, you may need to say that the chat is automated.
+
+Because you get only one private reply to a comment, that first message matters a lot. It should give people a reason to write back.
+
+## A first message flow you can copy
+
+Start with one keyword, a line for your caption and two short messages. Change the words so they sound like you.
+
+::copy In your caption
+Comment [KEYWORD] and I'll send you [what they get]. It takes about [number] minutes to read.
+::end
+
+::copy First message, sent after the comment
+Hi! This is an automatic message from [your name or shop], since you asked for [what they get]. Want me to send the link? Tap yes or write back and it's yours.
+::end
+
+::copy Second message, with the link
+Here it is: [link]. If you get stuck on [the hard part], reply here and I'll read it myself, usually by [time or day].
+::end
+
+The second message promises a human answer, so set aside a few minutes a day to keep that promise. People can tell very quickly when nobody's there.
+
+## Pros and cons
+
+| Pros | Cons |
+|---|---|
+| Handles full conversations, with questions and follow-ups | Free now stops at 25 active contacts a month |
+| A shared inbox where a person can take over | The bill can grow after a popular post |
+| 14-day trial of Pro | More to set up than a simple link sender |
+| Automations keep running past your limit | Older articles still show the old prices |
+
+## ManyChat alternatives
+
+| Tool | Price | Good to know |
+|---|---|---|
+| CreatorFlow | Free for 500 DMs a month, then $12 a month billed yearly | No charge per contact, Instagram only |
+| Inro | Free for 100 active contacts a month, Pro from €12.99 a month | An AI agent answers DMs in your voice |
+| Hypefury | $6 a month per platform | Unlimited auto DMs, and it schedules posts on six platforms |
+| Chatfuel | From $18 a month billed yearly | AI for WhatsApp, Instagram and Facebook chats |
+
+For sending one link to people who comment, CreatorFlow's free plan goes much further than ManyChat's. Hypefury is worth a look if you'd like DMs and scheduling together, and we've written a full [Hypefury review](/blog/hypefury-review-features-pricing-pros-and-cons). ManyChat makes the most sense when your conversations have several steps. Our list of [Instagram DM automation tools](/blog/instagram-dm-automation-tools) has more.
+
+## Where Capybaroar fits, and where it doesn't
+
+Capybaroar doesn't send automatic DMs, and Instagram messages don't reach our inbox today. So it won't replace ManyChat.
+
+It covers the steps around it. Your keyword campaign needs a post that people see, and then another next week. You can plan those Reels and carousels in our [Instagram scheduler](/instagram-post-scheduler), with the keyword line saved as a snippet you can reuse. Once they're live, public comments arrive in your Capybaroar inbox with a suggested reply. Answering a few in public shows everyone else that somebody's home.
+
+::capy inbox | Reply to the comments a bot shouldn't | Questions, compliments and complaints from Instagram, Facebook and YouTube land in one list. You read each suggested reply and change it before it's sent. | /social-media-inbox | See the inbox
+
+::product magpiereply | If most of your DMs are customers asking about orders, prices or opening hours, a helpdesk that answers from your own help pages may suit you better than a flow you build by hand.
+
+## Is ManyChat worth it?
+
+It is if DMs already lead to money for you. Say you're a yoga teacher who sells a $60 workshop, and ten people a week ask for the details. One extra booking a month pays for Pro.
+
+It's less convincing if you get a handful of comments per post. The free plan's 25 contacts will show you whether people respond, and until they do, better posts will help you more than faster replies.
+
+## Try it with one keyword
+
+Choose the post that people already ask questions about, add one keyword to it, and use the two messages above. Leave it for a week and count how many people wrote back after the first message. If it's more than a few, you have something to build on. If it's nobody, change the offer before you change the tool. Either way you've learned it for free.
+
+## FAQ
+
+### Is ManyChat free for Instagram?
+There's a free plan with up to 25 active contacts a month, 4 live automations and one user. It's best treated as a test.
+
+### Can ManyChat get my Instagram account banned?
+Tools that use Instagram's official messaging connection work within its rules. Your best protection is to message only people who asked, and to avoid sending the same promotion again and again.
+
+### Does ManyChat work with a personal Instagram account?
+No, Instagram's messaging connection is only for Business and Creator accounts. You can [switch in the Instagram app](https://help.instagram.com/502981923235522), though a private account becomes public when you do.
+
+### What happens if I go over my contact limit?
+On Pro, ManyChat says automations keep running and each extra active contact is charged. Keep an eye on the count during a month when a post does unusually well.

@@ -43,7 +43,7 @@
   "reports": "Reports by link, PDF or email on Pro and Agency, with your logo on Agency",
   "freePlan": null,
   "trial": "14 days of Pro with 200 AI credits, no card",
-  "mobileApp": null
+  "mobileApp": "No store app; add the website to your home screen"
  },
  "agorapulse": {
   "id": "agorapulse",
@@ -379,7 +379,7 @@
   "inbox": "One inbox for messages and comments on all plans; inbox automation from Professional",
   "analytics": "Competitor tracking and best times to post; trend forecasts from Professional",
   "reports": "Custom performance reports from Professional",
-  "mobileApp": null,
+  "mobileApp": "iPhone and Android app",
   "bestFor": "social media pros and brand teams",
   "pros": [
    "Unlimited scheduled posts on all plans",
@@ -879,7 +879,7 @@
   "inbox": "Paid add-on for comments and DMs on Basic and Pro; included on Enterprise",
   "analytics": "Paid add-on on Basic and Pro; included on Enterprise",
   "reports": "Custom reports for stakeholders, part of the analytics add-on",
-  "mobileApp": null,
+  "mobileApp": "iOS and Android apps",
   "bestFor": "teams that review posts together",
   "pros": [
    "Unlimited users on every plan",
@@ -1938,8 +1938,8 @@
   "approvals": "Post approval workflows on Scale",
   "analytics": "100+ real-time metrics, custom dashboards and best times to post; up to 2 years of history on Scale",
   "reports": "Automated reports from Launch; white-label reports on Custom",
-  "mcp": null,
-  "mobileApp": null,
+  "mcp": "MCP integration for Claude, ChatGPT, Gemini and other assistants",
+  "mobileApp": "iOS and Android companion app",
   "networks": [
    "instagram",
    "tiktok",
@@ -1955,7 +1955,7 @@
    "Competitor, hashtag and industry tracking on Scale"
   ],
   "cons": [
-   "Starter allows 30 posts a month across up to 5 profiles",
+   "Starter's plan card lists 30 posts a month",
    "The inbox and automated reports start on Launch at $39 a month, billed yearly"
   ],
   "quotes": {

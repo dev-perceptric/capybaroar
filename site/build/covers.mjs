@@ -75,7 +75,7 @@ function tile(cx, cy, s, kind, o = {}) {
   let out = "";
   if (o.glow) out += glow(cx, cy, s * 0.95, o.glowColor || colorOf(kind));
   if (kind === "capybaroar") return out + box(x, y, s, s, "tile mark", MARK, `border-radius:${r1(s * 0.27)}px`);
-  if (kind.includes(".")) return out + box(x, y, s, s, "tile fill", `<img src="${toolLogo(kind)}" alt="">`, `border-radius:${r1(s * 0.24)}px`);
+  if (kind.includes(".") || kind.startsWith("play-")) return out + box(x, y, s, s, "tile fill", `<img src="${toolLogo(kind)}" alt="">`, `border-radius:${r1(s * 0.24)}px`);
   const id = NET[kind] ? `n-${kind}` : `a-${kind}`;
   return out + box(x, y, s, s, "tile", `<svg viewBox="0 0 24 24" style="width:${o.pad ?? 54}%;height:${o.pad ?? 54}%"><use href="#${id}"/></svg>`, `border-radius:${r1(s * 0.24)}px`);
 }
@@ -101,6 +101,9 @@ const ICON = {
   swap: `<svg viewBox="0 0 24 24" class="ic"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>`,
   send: `<svg viewBox="0 0 24 24" class="ic"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>`,
   spark: `<svg viewBox="0 0 24 24" class="ic"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24" class="ic"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   reply: `<svg viewBox="0 0 24 24" class="ic"><path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`,
 };
 
@@ -176,23 +179,32 @@ function post(x, y, w, net, img, o = {}) {
 // ─── Scenes ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 // How to post on one network: the network's mark, a phone with the post, and the time it's booked for.
+const PICS = ["croissant", "loaf", "coffee", "rack", "shelf", "shape"];
+const FACES = ["ana", "dough", "jon", "leaf", "maya", "owner", "rae", "sam", "tom"];
+// mix: true in a spec gives a scene its own photos, faces and side, so two posts on one topic don't look the same.
+const mixer = (s) => (s.mix ? rngFor(`${s.slug}-mix`) : null);
+
 function channel(s, rnd) {
   const n = s.network;
+  const m = mixer(s);
+  const flip = m && m() > 0.5;
   let out = "";
   const tall = n === "instagram" || n === "tiktok" || n === "threads";
   const ph = 240 * (tall ? 1.25 : 1);
   const top = (H - (ph + 150)) / 2;
-  out += phone(450, top, 260, ph + 150, { photo: s.photo, face: s.face, tall });
-  out += tile(400, top + 80, 128, n, { glow: true });
+  const px = flip ? 500 : 450;
+  out += phone(px, top, 260, ph + 150, { photo: s.photo || (m && PICS[Math.floor(m() * 6)]), face: s.face || (m && FACES[Math.floor(m() * 9)]), tall });
+  out += tile(flip ? px + 310 : 400, top + 80, 128, n, { glow: true });
   // The booking card: a week, one day picked, a time.
   const days = [12, 13, 14, 15, 16, 17, 18];
   const pickAt = 2 + Math.floor(rnd() * 3);
   let week = "";
   days.forEach((d, i) => { week += box(16 + i * 34, 16, 28, 34, `day${i === pickAt ? " on" : ""}`, `<b>${d}</b>`); });
-  out += box(700, 316, 274, 128, "card big", week + pill(16, 70, "9:00", { icon: "clock" }) + pill(108, 70, "30", { icon: "cal" }));
-  out += check(974, 316, 17);
-  out += tile(740, 256, 64, "capybaroar");
-  return { bg: "paper", html: out };
+  const bx = flip ? 238 : 700;
+  out += box(bx, 316, 274, 128, "card big", week + pill(16, 70, m ? ["9:00", "8:15", "4:30", "1:10"][Math.floor(m() * 4)] : "9:00", { icon: "clock" }) + pill(108, 70, "30", { icon: "cal" }));
+  out += check(flip ? bx : 974, 316, 17);
+  out += tile(flip ? bx + 226 : 740, 256, 64, "capybaroar");
+  return { bg: s.bg || "paper", html: out };
 }
 
 // The best time to post: a week of hours, warmer where people are online, one best slot.
@@ -218,7 +230,7 @@ function time(s, rnd) {
   out += pill(bx + 30, by - 52, "9:00", { icon: "clock", y: true });
   out += tile(316, 150, 116, n, { glow: true });
   out += check(bx + 64, by - 2, 13);
-  return { bg: "paper", html: out };
+  return { bg: s.bg || "paper", html: out };
 }
 
 // Sizes: the formats a network takes, side by side, the best one picked, with their pixel sizes.
@@ -246,13 +258,15 @@ function size(s) {
     x += ws[i] + gap;
   });
   out += tile(Math.max(150, 600 - total / 2 - 40), 112, 96, n, { glow: true });
-  return { bg: "paper", html: out };
+  return { bg: s.bg || "paper", html: out };
 }
 
 // A plan for the week: a calendar window with posts in it, one being dragged into place.
 function calendar(s, rnd) {
   const nets = s.networks || ["instagram", "linkedin", "tiktok", "youtube", "facebook"];
+  const m = mixer(s);
   const pics = ["croissant", "loaf", "coffee", "rack", "shelf", "shape"];
+  const turn = m ? Math.floor(m() * 6) : 0;
   let inner = "";
   for (let i = 0; i < 7; i++) {
     inner += bar(24 + i * 104 + 30, 62, 40, 8, C.skInk);
@@ -262,40 +276,44 @@ function calendar(s, rnd) {
   const empty = 2 + Math.floor(rnd() * 3);
   slots.forEach(([d, r], k) => {
     if (d === empty && r === 1) return;
-    inner += post(24 + d * 104 + 8, 92 + r * 146, 80, nets[k % nets.length], pics[(k * 5) % pics.length], { h: 132 });
+    inner += post(24 + d * 104 + 8, 92 + r * 146, 80, nets[k % nets.length], pics[(k * 5 + turn) % pics.length], { h: 132 });
   });
   let out = win(222, 96, 756, 420, inner);
   // The post on its way in, picked.
   const dx = 222 + 24 + empty * 104 + 8;
   out += box(dx - 2, 96 + 92 + 146 - 2, 84, 136, "slot", "");
-  out += post(dx + 46, 96 + 92 + 146 + 66, 96, nets[0], "rack", { h: 150, on: true, rot: -6 });
+  out += post(dx + 46, 96 + 92 + 146 + 66, 96, nets[0], m ? pics[(turn + 4) % 6] : "rack", { h: 150, on: true, rot: -6 });
   out += box(dx + 132, 96 + 92 + 146 + 186, 26, 26, "cursor", `<svg viewBox="0 0 24 24"><path d="M5 3.5 19 11l-6.2 1.6L10 19z"/></svg>`);
   out += tile(222 + 756 - 6, 96 + 6, 76, "capybaroar");
-  return { bg: "paper", html: out };
+  return { bg: s.bg || "paper", html: out };
 }
 
 // Write from your AI: a chat in Claude or ChatGPT on the left, booked posts on the right.
 function agent(s) {
   const ai = s.ai || "claude";
   const nets = s.networks || ["instagram", "linkedin", "tiktok"];
+  const m = mixer(s);
+  const flip = m && m() > 0.5;
   let chat = "";
   chat += box(150, 70, 230, 64, "bub me", bar(18, 18, 170, 8, "#cfcfca") + bar(18, 34, 120, 8, "#cfcfca"));
   chat += box(24, 156, 34, 34, "tile sm", `<svg viewBox="0 0 24 24"><use href="#a-${ai}"/></svg>`);
   chat += box(70, 156, 300, 120, "bub", bar(18, 20, 240, 8, C.skInk) + bar(18, 38, 200, 8) + bar(18, 56, 226, 8) + bar(18, 74, 150, 8) + box(18, 92, 70, 14, "chip", ""));
   chat += box(24, 300, 356, 50, "input", bar(18, 20, 140, 8) + box(312, 9, 32, 32, "send", ICON.send));
-  let out = win(150, 120, 404, 380, chat);
-  out += tile(150 + 6, 120 + 6, 88, ai, { glow: true });
+  const wx = flip ? 646 : 150;
+  let out = win(wx, 120, 404, 380, chat);
+  out += tile(flip ? wx + 398 : 156, 120 + 6, 88, ai, { glow: true });
   // The flow from the chat to the calendar.
-  out += `<svg class="flow" width="${W}" height="${H}"><path d="M560 315 C 620 315, 640 230, 700 230 M560 315 C 630 315, 630 330, 700 330 M560 315 C 620 315, 640 430, 700 430" /></svg>`;
-  out += box(548, 303, 24, 24, "node", "");
-  const pics = ["croissant", "coffee", "loaf"];
+  out += `<svg class="flow" width="${W}" height="${H}">${flip ? `<path d="M640 315 C 580 315, 560 230, 500 230 M640 315 C 570 315, 570 330, 500 330 M640 315 C 580 315, 560 430, 500 430"/>` : `<path d="M560 315 C 620 315, 640 230, 700 230 M560 315 C 630 315, 630 330, 700 330 M560 315 C 620 315, 640 430, 700 430" />`}</svg>`;
+  out += box(flip ? 628 : 548, 303, 24, 24, "node", "");
+  const pics = m ? [...PICS].sort(() => m() - 0.5) : ["croissant", "coffee", "loaf"];
+  const rx = flip ? 170 : 700;
   nets.slice(0, 3).forEach((n, i) => {
     const y = 186 + i * 100;
-    out += box(700, y, 330, 88, "card row", box(10, 10, 68, 68, "ph", `<img src="${photo(pics[i])}" alt="">`) + bar(94, 22, 150, 9, C.skInk) + bar(94, 40, 110, 8) + pill(94, 54, ["9:00", "12:30", "18:00"][i], { icon: "clock", h: 24 }) + badge(290, 14, 26, n));
-    out += check(1030, y + 2, 13);
+    out += box(rx, y, 330, 88, "card row", box(10, 10, 68, 68, "ph", `<img src="${photo(pics[i])}" alt="">`) + bar(94, 22, 150, 9, C.skInk) + bar(94, 40, 110, 8) + pill(94, 54, ["9:00", "12:30", "18:00"][i], { icon: "clock", h: 24 }) + badge(290, 14, 26, n));
+    out += check(flip ? rx : 1030, y + 2, 13);
   });
-  out += tile(736, 140, 64, "capybaroar");
-  return { bg: "paper", html: out };
+  out += tile(flip ? rx + 294 : 736, 140, 64, "capybaroar");
+  return { bg: s.bg || "paper", html: out };
 }
 
 // Two tools face to face, Capybaroar on the left, with their channels lined up below.
@@ -316,7 +334,7 @@ function versus(s, rnd) {
     out += bar(634, y, lb, 14, colorOf(b));
     out += box(588, y - 5, 24, 24, "badge sm", `<svg viewBox="0 0 24 24"><use href="#n-${nets[i]}"/></svg>`);
   }
-  return { bg: "paper", html: out };
+  return { bg: s.bg || "paper", html: out };
 }
 
 // Alternatives: the tool sits in the middle, the others circle it, and a yellow path leads to Capybaroar.
@@ -343,7 +361,7 @@ function alternatives(s, rnd) {
   out += tile(cx, cy, 150, s.subject, { glow: true });
   out += tile(ex, ey, 104, "capybaroar", { glow: true });
   out += check(ex + 44, ey - 44, 15);
-  return { bg: "paper", html: out };
+  return { bg: s.bg || "paper", html: out };
 }
 
 // The best tools: a ranked list in a window, Capybaroar on top, picked.
@@ -375,26 +393,34 @@ function list(s) {
 // One inbox: comments from every network, one reply drafted and ready.
 function inbox(s) {
   const nets = s.networks || ["instagram", "facebook", "youtube", "tiktok"];
-  const faces = ["ana", "jon", "rae", "sam", "tom"];
+  const m = mixer(s);
+  const faces = m ? [...FACES].sort(() => m() - 0.5) : ["ana", "jon", "rae", "sam", "tom"];
+  const on = m ? Math.floor(m() * 3) : 1;
+  const flip = m && m() > 0.5;
   let inner = "";
   nets.slice(0, 4).forEach((n, i) => {
     const y = 60 + i * 84;
-    if (i === 1) inner += box(10, y - 8, 440, 78, "rowon", "");
+    if (i === on) inner += box(10, y - 8, 440, 78, "rowon", "");
     inner += box(24, y, 44, 44, "av", `<img src="${face(faces[i])}" alt="">`) + badge(52, y + 28, 20, n);
     inner += bar(84, y + 6, 120, 9, C.skInk) + bar(84, y + 24, 230 - i * 20, 8) + bar(84, y + 40, 170 - i * 10, 8);
   });
-  let out = win(200, 115, 460, 400, inner);
+  const wx = flip ? 560 : 200;
+  let out = win(wx, 115, 460, 400, inner);
   // The reply, ready to send.
   const rep = box(18, 18, 36, 36, "tile mark sm", MARK) + bar(66, 22, 190, 9, C.skInk) + bar(66, 40, 150, 8) + bar(18, 74, 300, 8) + bar(18, 92, 260, 8) + bar(18, 110, 200, 8) + box(232, 136, 112, 36, "btn", ICON.send);
-  out += box(700, 210, 362, 190, "card big", rep);
-  out += `<svg class="flow" width="${W}" height="${H}"><path d="M652 276 C 676 276, 676 250, 700 250"/></svg>`;
-  out += check(1062, 210, 15);
-  return { bg: "paper", html: out };
+  const ry = 210 + (m ? (on - 1) * 60 : 0);
+  const rx = flip ? 158 : 700;
+  out += box(rx, ry, 362, 190, "card big", rep);
+  out += `<svg class="flow" width="${W}" height="${H}">${m ? (flip ? `<path d="M568 ${206 + on * 84} C 544 ${206 + on * 84}, 544 ${ry + 60}, 520 ${ry + 60}"/>` : `<path d="M652 ${206 + on * 84} C 676 ${206 + on * 84}, 676 ${ry + 60}, 700 ${ry + 60}"/>`) : `<path d="M652 276 C 676 276, 676 250, 700 250"/>`}</svg>`;
+  out += check(flip ? rx : 1062, ry, 15);
+  return { bg: s.bg || "paper", html: out };
 }
 
 // Results: reach over time with the best post marked, and two numbers.
 function analytics(s, rnd) {
   const nets = s.networks || ["instagram", "tiktok", "linkedin"];
+  const m = mixer(s);
+  const flip = m && m() > 0.5;
   let inner = "";
   const n = 14;
   const best = 9 + Math.floor(rnd() * 3);
@@ -403,14 +429,16 @@ function analytics(s, rnd) {
     inner += box(28 + i * 38, 330 - v, 26, v, `col2${i === best ? " on" : ""}`, "");
   }
   inner += box(28, 334, 532, 1, "", "", `background:${C.line}`);
-  let out = win(170, 110, 590, 400, inner);
-  const bx = 170 + 28 + best * 38;
-  out += post(bx - 30, 110 + 34, 86, nets[0], "croissant", { h: 104, on: true });
-  out += box(800, 150, 230, 112, "card big", bar(18, 20, 90, 9, C.skInk) + box(18, 46, 0, 0, "num", "<b>12.4k</b>") + box(150, 50, 60, 26, "up", "<b>+38%</b>"));
+  const wx = flip ? 440 : 170;
+  const sx = flip ? 180 : 800;
+  let out = win(wx, 110, 590, 400, inner);
+  const bx = wx + 28 + best * 38;
+  out += post(bx - 30, 110 + 34, 86, nets[0], m ? PICS[Math.floor(m() * 6)] : "croissant", { h: 104, on: true });
+  out += box(sx, 150, 230, 112, "card big", bar(18, 20, 90, 9, C.skInk) + box(18, 46, 0, 0, "num", `<b>${m ? (2 + m() * 40).toFixed(1) : "12.4"}k</b>`) + box(150, 50, 60, 26, "up", `<b>+${m ? 9 + Math.floor(m() * 60) : 38}%</b>`));
   let netRow = "";
   nets.slice(0, 3).forEach((k, i) => { netRow += badge(18 + i * 34, 58, 26, k); });
-  out += box(800, 290, 230, 112, "card big", bar(18, 20, 110, 9, C.skInk) + netRow + bar(130, 66, 70, 9, C.y));
-  return { bg: "paper", html: out };
+  out += box(sx, 290, 230, 112, "card big", bar(18, 20, 110, 9, C.skInk) + netRow + bar(130, 66, 70, 9, C.y));
+  return { bg: s.bg || "paper", html: out };
 }
 
 // News: Capybaroar's mark on the night field, with the new thing next to it.
@@ -425,7 +453,243 @@ function news(s) {
   return { bg: "night", html: out };
 }
 
-const SCENES = { channel, time, size, calendar, agent, versus, alternatives, list, inbox, analytics, news };
+
+// ─── Scenes for guides, tutorials, reviews and templates ─────────────────────────────────────────────────────────
+
+const pickOf = (list, rnd) => list[Math.floor(rnd() * list.length)];
+const minus = (cx, cy, r = 11) => box(cx - r, cy - r, r * 2, r * 2, "minus", "<i></i>");
+
+// A review of one tool: its logo, a card of what works (checks) and what doesn't (minus signs).
+function review(s, rnd) {
+  const flip = rnd() > 0.5;
+  let rows = "";
+  const good = 3 + Math.floor(rnd() * 2);
+  for (let i = 0; i < 5; i++) {
+    const y = 74 + i * 54;
+    rows += i < good ? check(44, y + 10, 12) : minus(44, y + 10, 12);
+    rows += bar(74, y, 150 + ((i * 47) % 90), 9, C.skInk) + bar(74, y + 16, 110 + ((i * 61) % 80), 7);
+  }
+  rows += box(24, 26, 0, 0, "", "") + bar(24, 30, 120, 11, C.skInk);
+  const cx = flip ? 380 : 610;
+  let out = box(cx, 120, 340, 390, "card big", rows);
+  const tx = flip ? 830 : 440;
+  out += tile(tx, 270, 208, s.tool, { glow: true });
+  let st = "";
+  ["instagram", "linkedin", "tiktok", "youtube", "x"].sort(() => rnd() - 0.5).slice(0, 4).forEach((n, k) => { st += badge(16 + k * 40, 11, 30, n); });
+  out += box(tx - 92, 408, 184, 52, "card", st);
+  return { bg: s.bg || "paper", html: out };
+}
+
+// What a tool costs: three plans, one picked, the tool's logo on top.
+function price(s, rnd) {
+  const on = 1 + Math.floor(rnd() * 2);
+  let out = "";
+  [0, 1, 2].forEach((i) => {
+    const x = 270 + i * 230;
+    const up = i === on ? 24 : 0;
+    let inner = bar(24, 28, 84, 10, C.skInk) + box(24, 56, 0, 0, "num", `<b>${"$".repeat(i + 1)}</b>`);
+    for (let r = 0; r < 3 + i; r++) inner += check(36, 134 + r * 34, 9) + bar(56, 130 + r * 34, 92 + ((r * 29 + i * 17) % 40), 8);
+    out += box(x, 190 - up, 200, 300 + up, `card big${i === on ? " post picked" : ""}`, inner);
+  });
+  out += tile(270, 178, 132, s.tool, { glow: true });
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Copy and paste: a sheet with the blanks marked in yellow, more of them behind it, and a copy button.
+function template(s, rnd) {
+  let out = "";
+  const tilt = rnd() > 0.5 ? 1 : -1;
+  out += box(420, 104, 330, 410, "card big", "", `transform:rotate(${-7 * tilt}deg)`);
+  out += box(446, 100, 330, 410, "card big", "", `transform:rotate(${4 * tilt}deg)`);
+  let t = "";
+  if (s.network) t += badge(24, 22, 32, s.network) + bar(68, 33, 110, 10, C.skInk);
+  else t += bar(24, 33, 150, 10, C.skInk);
+  const lines = [[24, 90, 200], [24, 112, 130, 1], [24, 146, 240], [24, 168, 96, 1], [132, 168, 110], [24, 190, 210], [24, 226, 150, 1], [24, 260, 226], [24, 282, 180], [24, 316, 120, 1]];
+  lines.forEach(([x, y, w, hot]) => { t += bar(x, y, w, hot ? 14 : 9, hot ? C.y : i2(y)); });
+  out += box(432, 108, 336, 414, "card big", t);
+  out += box(704, 430, 112, 44, "btn", ICON.copy, "");
+  out += check(816, 430, 15);
+  if (s.network) out += tile(410, 236, 104, s.network, { glow: true });
+  else out += tile(420, 236, 92, "capybaroar");
+  return { bg: s.bg || "yolk", html: out };
+}
+const i2 = (y) => (y % 4 ? C.sk : C.skInk);
+
+// A post on its way through the team: writer, reviewer, calendar.
+function team(s, rnd) {
+  const who = [...FACES].sort(() => rnd() - 0.5).slice(0, 3);
+  let out = `<svg class="flow" width="${W}" height="${H}"><path d="M356 315 H 500 M700 315 H 840"/></svg>`;
+  out += box(240, 255, 120, 120, "av big", `<img src="${face(who[0])}" alt="">`);
+  out += phone(495, 118, 210, 380, { photo: pickOf(PICS, rnd), face: who[0] });
+  out += box(840, 200, 104, 104, "av big", `<img src="${face(who[1])}" alt="">`) + check(936, 288, 17);
+  out += box(870, 330, 104, 104, "av big", `<img src="${face(who[2])}" alt="">`) + check(966, 418, 17);
+  if (s.network) out += tile(490, 150, 84, s.network, { glow: true });
+  out += tile(300, 420, 70, "capybaroar");
+  out += pill(610, 468, "9:00", { icon: "clock", y: true });
+  return { bg: s.bg || "paper", html: out };
+}
+
+// From attention to a lead: likes and comments narrow down to one person.
+function funnel(s, rnd) {
+  const nets = s.networks || (s.network ? [s.network] : ["linkedin", "instagram", "x"]);
+  let out = `<svg class="funnel" width="${W}" height="${H}"><path d="M250 130 L600 250 L600 380 L250 500Z"/><path class="b" d="M600 250 L790 290 L790 340 L600 380Z"/></svg>`;
+  const at = [[290, 190], [286, 300], [294, 420], [392, 236], [388, 360], [486, 300]];
+  const f = [...FACES].sort(() => rnd() - 0.5);
+  at.forEach(([x, y], i) => {
+    const d = 74 - Math.floor(i / 3) * 4;
+    out += box(x - d / 2, y - d / 2, d, d, "av", `<img src="${face(f[i])}" alt="">`) + badge(x + d / 2 - 22, y + d / 2 - 22, 26, nets[i % nets.length]);
+  });
+  let card = box(22, 22, 62, 62, "av", `<img src="${face(f[7])}" alt="">`) + bar(100, 34, 120, 11, C.skInk) + bar(100, 56, 84, 8) + bar(22, 110, 200, 8) + bar(22, 128, 160, 8) + pill(22, 152, "+1", { y: true });
+  out += box(790, 210, 250, 210, "card big", card) + check(1040, 210, 17);
+  return { bg: s.bg || "paper", html: out };
+}
+
+// One library: a grid of pictures and clips, two of them picked for a post.
+function library(s, rnd) {
+  const on = [1 + Math.floor(rnd() * 2), 5 + Math.floor(rnd() * 2)];
+  let inner = "";
+  for (let i = 0; i < 8; i++) {
+    const x = 24 + (i % 4) * 136;
+    const y = 64 + Math.floor(i / 4) * 150;
+    inner += box(x, y, 122, 134, `card post${on.includes(i) ? " picked" : ""}`, box(6, 6, 110, 98, "ph", `<img src="${photo(PICS[(i * 5 + 1) % 6])}" alt="">`) + bar(10, 114, 60 + ((i * 23) % 30), 7, C.skInk));
+    if (on.includes(i)) inner += check(x + 118, y + 4, 12);
+  }
+  let out = win(230, 120, 582, 392, inner);
+  const nets = s.networks || (s.network ? [s.network] : ["instagram", "pinterest", "linkedin"]);
+  nets.slice(0, 3).forEach((n, i) => { out += tile(884, 200 + i * 112, 88, n, { glow: i === 0 }); });
+  if (s.app) out += tile(236, 140, 100, s.app, { glow: true });
+  else out += tile(236, 140, 84, "capybaroar");
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Things wired together: one app on the left, Capybaroar in the middle, networks or apps on the right.
+function flow(s, rnd) {
+  const to = s.to || ["instagram", "linkedin", "tiktok"];
+  const from = s.from || ["claude"];
+  let out = `<svg class="flow" width="${W}" height="${H}">`;
+  from.forEach((_, i) => { const y = 315 + (i - (from.length - 1) / 2) * 170; out += `<path d="M330 ${y} C 430 ${y}, 440 315, 520 315"/>`; });
+  to.forEach((_, i) => { const y = 315 + (i - (to.length - 1) / 2) * 132; out += `<path d="M680 315 C 760 315, 760 ${y}, 860 ${y}"/>`; });
+  out += "</svg>";
+  from.forEach((k, i) => { out += tile(270, 315 + (i - (from.length - 1) / 2) * 170, from.length > 1 ? 116 : 156, k, { glow: true }); });
+  out += tile(600, 315, 164, s.via || "capybaroar", { glow: true });
+  to.forEach((k, i) => { const y = 315 + (i - (to.length - 1) / 2) * 132; out += tile(916, y, 100, k) + (i === Math.floor(rnd() * to.length) || i === 0 ? check(964, y - 48, 14) : ""); });
+  return { bg: s.bg || "paper", html: out };
+}
+
+// What a thing is: one mark under a lens, small cards of the same kind around it.
+function define(s, rnd) {
+  let out = "";
+  const around = [[230, 170], [250, 420], [860, 150], [890, 410]];
+  around.forEach(([x, y], i) => {
+    const kind = i % 2;
+    const inner = kind ? bar(16, 20, 90, 9, C.skInk) + bar(16, 38, 120, 7) + bar(16, 54, 76, 7) : box(10, 10, 60, 60, "ph", `<img src="${photo(PICS[(i + Math.floor(rnd() * 6)) % 6])}" alt="">`) + bar(82, 22, 60, 9, C.skInk) + bar(82, 40, 44, 7);
+    out += box(x - 80 + rnd() * 24, y - 40 + rnd() * 24, 160, 80, "card", inner);
+  });
+  out += `<svg class="rings" width="${W}" height="${H}"><path class="handle" d="M706 424 L800 518"/><circle class="lens" cx="600" cy="315" r="152"/></svg>`;
+  out += tile(600, 315, 168, s.subject || "capybaroar", { glow: true });
+  return { bg: s.bg || "yolk", html: out };
+}
+
+// Growing on a network: a line that climbs, new people joining along the way.
+function growth(s, rnd) {
+  const pts = [[250, 452], [350, 430], [450, 440], [550, 372], [650, 340], [750, 250], [860, 190]].map(([x, y], i) => [x, y + (i && i < 6 ? (rnd() - 0.5) * 34 : 0)]);
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join(" ");
+  let grid = "";
+  for (let i = 0; i < 4; i++) grid += box(0, 60 + i * 86, 760, 1, "", "", `background:${C.line}`);
+  let out = box(220, 110, 760, 410, "card big win", grid);
+  out += `<svg class="line" width="${W}" height="${H}"><path class="fill" d="${d} L860 520 L250 520Z"/><path d="${d}"/></svg>`;
+  const f = [...FACES].sort(() => rnd() - 0.5);
+  [2, 4, 5].forEach((k, i) => { const [x, y] = pts[k]; out += box(x - 27, y - 66, 54, 54, "av", `<img src="${face(f[i])}" alt="">`); });
+  const [ex, ey] = pts[6];
+  out += box(ex - 11, ey - 11, 22, 22, "node", "");
+  out += box(ex - 34, ey - 62, 76, 32, "up", `<b>+${12 + Math.floor(rnd() * 60)}%</b>`);
+  out += tile(262, 168, 132, s.network || "capybaroar", { glow: true });
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Words: a run of short posts on one line, the first one picked.
+function thread(s, rnd) {
+  const n = s.network || "x";
+  let out = `<svg class="flow dim" width="${W}" height="${H}"><path d="M424 130 V 500"/></svg>`;
+  const f = pickOf(FACES, rnd);
+  [0, 1, 2].forEach((i) => {
+    const y = 104 + i * 144;
+    const w = 440 - i * 26;
+    let inner = box(18, 18, 44, 44, "av", `<img src="${face(f)}" alt="">`) + bar(78, 24, 120, 9, C.skInk) + bar(78, 42, w - 120, 8) + bar(78, 58, w - 170 - ((i * 37) % 40), 8);
+    if (i === 0) inner += bar(78, 74, 150, 12, C.y);
+    inner += `<div class="acts" style="left:78px;top:94px">${ICON.heart}${ICON.reply}${ICON.send}</div>`;
+    out += box(400, y, w, 128, `card${i === 0 ? " post picked" : ""}`, inner);
+  });
+  out += tile(372, 150, 124, n, { glow: true });
+  out += pill(790, 90, "1", { y: true }) + pill(770, 238, "2") + pill(744, 382, "3");
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Steps: three cards in order, joined by a path, the last one done.
+function steps(s, rnd) {
+  const n = s.network || s.tool || "capybaroar";
+  const ph = [pickOf(PICS, rnd), pickOf(PICS, rnd)];
+  let out = `<svg class="flow" width="${W}" height="${H}"><path d="M330 400 C 400 470, 440 210, 520 260 M680 260 C 760 300, 760 440, 850 380"/></svg>`;
+  const card1 = bar(20, 26, 110, 10, C.skInk) + bar(20, 48, 150, 8) + bar(20, 64, 120, 8) + box(20, 92, 160, 40, "input", bar(14, 16, 80, 8)) + bar(20, 152, 140, 8) + bar(20, 168, 90, 8);
+  const card2 = box(12, 12, 176, 124, "ph", `<img src="${photo(ph[0])}" alt="">`) + bar(16, 152, 120, 9, C.skInk) + bar(16, 170, 88, 8);
+  let days = "";
+  for (let i = 0; i < 9; i++) days += box(20 + (i % 3) * 56, 48 + Math.floor(i / 3) * 48, 46, 38, `day${i === 4 ? " on" : ""}`, "");
+  out += box(180, 210, 200, 210, "card big", card1) + box(500, 150, 200, 210, "card big", card2) + box(820, 220, 206, 210, "card big", bar(20, 22, 90, 10, C.skInk) + days);
+  [[180, 210], [500, 150], [820, 220]].forEach(([x, y], i) => { out += box(x - 18, y - 18, 40, 42, `day step${i === 2 ? " on" : ""}`, `<b>${i + 1}</b>`); });
+  out += check(1026, 220, 17);
+  out += tile(600, 452, 112, n, { glow: true });
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Settings and profiles on one network: a phone with switches and rows, one of them on.
+function settings(s, rnd) {
+  const on = 1 + Math.floor(rnd() * 3);
+  let rows = box(80, 26, 78, 78, "av", `<img src="${face(s.face || pickOf(FACES, rnd))}" alt="">`) + bar(70, 118, 98, 10, C.skInk) + bar(86, 136, 66, 7);
+  for (let i = 0; i < 4; i++) {
+    const y = 172 + i * 52;
+    if (i === on) rows += box(10, y - 8, 218, 46, "rowon", "");
+    rows += box(20, y, 30, 30, "day", "") + bar(62, y + 6, 84 - ((i * 13) % 26), 8, C.skInk) + bar(62, y + 20, 56, 6) + box(182, y + 5, 36, 20, `sw${i === on ? " on" : ""}`, "<i></i>");
+  }
+  let out = box(481, 90, 238, 420, "card big phone", rows);
+  out += tile(456, 196, 132, s.network, { glow: true });
+  out += check(738, 90 + 172 + on * 52 + 14, 17);
+  const side = bar(18, 20, 110, 9, C.skInk) + bar(18, 40, 160, 7) + bar(18, 56, 130, 7);
+  out += box(770, 200 + on * 30, 200, 80, "card", side);
+  out += tile(300, 400, 78, "capybaroar");
+  return { bg: s.bg || "paper", html: out };
+}
+
+// One piece becomes many: a clip or an article in the middle, posts for each network around it.
+function repurpose(s, rnd) {
+  const nets = s.networks || ["linkedin", "instagram", "x", "tiktok"];
+  let out = `<svg class="flow" width="${W}" height="${H}"><path d="M500 315 C 420 315, 420 200, 330 200 M500 315 C 420 315, 420 430, 330 430 M700 315 C 780 315, 780 200, 870 200 M700 315 C 780 315, 780 430, 870 430"/></svg>`;
+  const mid = s.from === "text"
+    ? bar(24, 30, 150, 12, C.skInk) + [62, 80, 98, 116].map((y, i) => bar(24, y, 192 - i * 17, 8)).join("") + box(24, 146, 192, 104, "ph", `<img src="${photo(pickOf(PICS, rnd))}" alt="">`) + [270, 288].map((y) => bar(24, y, 170, 8)).join("")
+    : box(12, 12, 216, 296, "ph", `<img src="${photo(pickOf(PICS, rnd))}" alt="">`) + box(90, 130, 60, 60, "playb", `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`);
+  out += box(480, 155, 240, 320, "card big", mid);
+  const at = [[205, 126], [205, 356], [870, 126], [870, 356]];
+  at.forEach(([x, y], i) => { out += post(x, y, 128, nets[i % nets.length], PICS[(i * 5 + 2) % 6], { h: 148, on: i === 0 }); });
+  out += tile(600, 480, 84, "capybaroar");
+  return { bg: s.bg || "paper", html: out };
+}
+
+// Finding people or posts: a search box with one good match.
+function search(s, rnd) {
+  const n = s.network || "linkedin";
+  const f = [...FACES].sort(() => rnd() - 0.5);
+  const on = Math.floor(rnd() * 3);
+  let out = box(330, 120, 540, 68, "card big", box(66, 19, 30, 30, "", ICON.search) + bar(108, 29, 190, 10, C.skInk) + box(412, 13, 112, 42, "btn", ICON.arrow));
+  [0, 1, 2].forEach((i) => {
+    const y = 214 + i * 100;
+    const inner = box(18, 16, 54, 54, "av", `<img src="${face(f[i])}" alt="">`) + bar(90, 24, 140, 10, C.skInk) + bar(90, 44, 230 - i * 22, 8) + box(424, 26, 78, 32, i === on ? "pill on" : "pill", `<b>${[98, 74, 61][(i - on + 3) % 3]}</b>`);
+    out += box(330, y, 540, 86, `card${i === on ? " post picked" : ""}`, inner);
+  });
+  out += tile(318, 154, 116, n, { glow: true });
+  out += check(870, 214 + on * 100, 16);
+  return { bg: s.bg || "paper", html: out };
+}
+
+const SCENES = { channel, time, size, calendar, agent, versus, alternatives, list, inbox, analytics, news, review, price, template, team, funnel, library, flow, define, growth, thread, steps, settings, repurpose, search };
 
 // ─── The page ────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -508,6 +772,25 @@ body{font-family:Inter,system-ui,sans-serif;color:${C.ink};-webkit-font-smoothin
 .btn{display:grid;place-items:center;border-radius:999px;background:#333;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.4)}
 .btn .ic{width:18px;height:18px}
 .num{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.minus{display:grid;place-items:center;border-radius:50%;background:${C.shell};box-shadow:0 0 0 1px ${C.line}}
+#c .minus i{width:42%;height:2.5px;border-radius:2px;background:${C.gray}}
+.av.big{box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(0,0,0,.06),0 24px 40px -18px rgba(0,0,0,.3)}
+.funnel{position:absolute;left:0;top:0}
+.funnel path{fill:${C.y3};stroke:${C.y6};stroke-width:2;stroke-linejoin:round}
+.funnel .b{fill:${C.y};stroke:${C.yh}}
+.rings circle.lens{fill:#fff;fill-opacity:.55;stroke:${C.ink};stroke-opacity:1;stroke-width:14}
+.rings .handle{fill:none;stroke:${C.ink};stroke-opacity:1;stroke-width:26;stroke-linecap:round}
+.line{position:absolute;left:0;top:0}
+.line path{fill:none;stroke:${C.yh};stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.line .fill{fill:${C.y1};stroke:none}
+.day.step{font-size:18px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 20px -8px rgba(0,0,0,.25);color:${C.ink};border-radius:11px}
+.day.step.on{background:${C.y};box-shadow:0 0 0 1px ${C.yh},0 10px 20px -8px rgba(0,0,0,.3)}
+.sw{border-radius:10px;background:#dcdcd8}
+#c .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+#c .sw.on{background:${C.y}}
+#c .sw.on i{left:18px}
+.playb{display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 12px 24px -8px rgba(0,0,0,.4)}
+.playb svg{width:50%;height:50%;fill:${C.ink};margin-left:8%}
 .up{display:grid;place-items:center;border-radius:6px;background:${C.y3};color:${C.yInk};font-size:13px;font-weight:600}
 `;
 
@@ -540,9 +823,10 @@ export async function render(specs) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const all = JSON.parse(readFileSync(join(HERE, "covers.json"), "utf8"));
-  const only = process.argv[2];
-  const specs = only ? all.filter((s) => s.slug === only) : all;
-  if (!specs.length) throw new Error(`No cover for "${only}" in covers.json`);
+  const only = process.argv.slice(2);
+  const missing = only.filter((x) => !all.some((s) => s.slug === x));
+  if (missing.length) throw new Error(`No cover in covers.json for: ${missing.join(", ")}`);
+  const specs = only.length ? all.filter((s) => only.includes(s.slug)) : all;
   await render(specs);
 }
 

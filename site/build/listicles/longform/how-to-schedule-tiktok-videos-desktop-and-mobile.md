@@ -1,0 +1,125 @@
+---
+title: How to Schedule TikTok Videos (Desktop and Mobile)
+desc: Schedule TikTok videos from your computer or phone with TikTok Studio, fix a post you've already booked, and see when a scheduling tool is worth it.
+keyword: how to schedule tiktok videos
+tags: tiktok, scheduling, how to schedule
+kind: guide
+product: libertino
+cover: {"type": "channel", "network": "tiktok", "mix": true}
+heroAlt: A TikTok post booked on a calendar
+publish: 2027-03-26T12:28:00Z
+---
+Film when you're in the mood, and let the videos go out when your viewers are awake. TikTok lets you do that for free, from a computer or a phone, once you know which app to open.
+
+That last part is what catches most people. The scheduling button isn't in the normal TikTok app, so if you've been hunting for it there, you didn't miss anything.
+
+::answer
+On a computer, go to **tiktok.com/tiktokstudio**, click **Upload**, add your video, then turn on **Schedule** under **Settings** and pick a date and time. On a phone, install the free **TikTok Studio** app, tap **Upload**, then **Schedule post**.
+
+- You can book a video from 15 minutes to 30 days ahead.
+- Any account can do it. You don't need a business account or a certain number of followers.
+- Once it's booked you can't edit it, so check the caption first.
+::end
+
+## Schedule a TikTok on your computer
+
+These steps come from [Buffer's guide](https://buffer.com/resources/how-to-schedule-tiktok-posts/), reviewed in November 2026. TikTok may rename a button now and then, so look for the closest match if one is missing.
+
+1. Go to tiktok.com, sign in and click **Upload**. This opens TikTok Studio, which is TikTok's free workspace for creators.
+2. Click **Upload** at the top left and choose your video, or your photos if you're making a photo post.
+3. Write the caption and pick a cover. The cover is what people see on your profile, so choose a frame that shows what the video is about.
+4. Under **Settings**, turn on **Schedule**.
+5. Pick the date and time. TikTok uses your computer's time zone.
+6. Read the caption once more, then click **Schedule**.
+
+A photo post can be scheduled the same way, with up to 35 photos in it.
+
+## Schedule a TikTok on your phone
+
+The main TikTok app doesn't offer scheduling, and neither does TikTok's website in a phone browser. You'll need TikTok's second app.
+
+1. Install **TikTok Studio** from the App Store or Google Play, and log in with your normal TikTok account.
+2. Tap **Upload** and add your video.
+3. Write your caption, then tap **Schedule post**.
+4. Choose the date and time, and confirm.
+
+If you edit your videos on your phone, this is the quicker way, because the file never has to travel to your computer.
+
+::note Read two different limits somewhere?
+Older articles say 10 days. That was the limit [when TikTok first announced its scheduler](https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance), and newer guides give 30. The date picker in your own account has the final word.
+::end
+
+## Fix a TikTok you've already scheduled
+
+This is the weak spot of TikTok's own scheduler. According to Buffer's guide, a scheduled TikTok can't be edited, so a typo means deleting it and uploading the video again.
+
+Two habits make that less painful:
+
+- **Keep your captions in a note or a sheet.** If you have to start over, you only need to paste.
+- **Save the finished video file** somewhere other than TikTok, so you're never stuck without it.
+
+Before you book anything, it's worth running through this list, since it covers the things people most often have to redo:
+
+::checklist Before you schedule a TikTok
+- The caption has no typos, and any @names are right
+- The cover shows the topic and isn't a blurry frame
+- Comments, Duet and Stitch are set the way you want them
+- The music is allowed for your account (business accounts can only use commercially licensed music)
+- An AI label is on, if you used realistic AI images, video or voices
+- The date, the time and the time zone are right
+::end
+
+## When a scheduling tool makes more sense
+
+If TikTok is your only channel and you post a couple of times a week, TikTok Studio is all you need, and we'd stay with it. A separate tool earns its price when the same videos also go to Reels and Shorts, when you plan more than a month ahead, or when somebody else has to approve them.
+
+| | TikTok Studio | Capybaroar |
+|---|---|---|
+| Price | Free | From $15 a month, after a 14-day trial with no card |
+| How far ahead | 30 days | Not tied to TikTok's 30 days |
+| Change a booked post | Delete it and upload again | Edit it on the calendar until it goes out |
+| Other networks on the same calendar | No | Yes, 14 networks |
+| Many videos in one go | Not covered in the guide we used | Up to 100 files at once |
+| Approvals from a client or boss | Not covered in the guide we used | On Pro and Agency |
+| TikTok view counts | Yes | No, TikTok doesn't send them to us yet |
+
+Capybaroar is our own product, so weigh the table with that in mind. The last row is a real reason to keep TikTok Studio around whichever way you go.
+
+Here's how it works in Capybaroar:
+
+1. In **Channels**, click **TikTok**, sign in and approve the connection.
+2. On the calendar, click **New post** and choose your TikTok channel.
+3. Add one video, or 1 to 35 pictures, and write a caption of up to 2,200 characters.
+4. Open the **TikTok** tab and choose **Who can watch**. There's no default, because TikTok wants you to decide each time, and the tab shows only the choices TikTok allows for your account. If you're planning a public launch, check that **Everyone** is on the list before the day.
+5. Turn on comments, Duet and Stitch if you want them. They start switched off.
+6. Pick a time and click **Schedule**, or click **Add to queue** to use your next free slot.
+
+::capy calendar | TikTok next to Reels and Shorts | Book the same video for each app with its own caption, and move any of them by dragging it to another day. | /tiktok-scheduler | See TikTok scheduling
+
+If you film in batches, the [bulk screen](/bulk-scheduling) turns a folder of videos into one post each. TikTok needs **Who can watch** on every post, so plan to save those as drafts and finish that one setting before you schedule them.
+
+## Choose a time worth booking
+
+Two big studies from 2026 agree on one stretch: Monday afternoon. [Buffer](https://buffer.com/resources/best-time-to-post-social-media/) has Monday at 1 p.m. among its top slots, and [Sprout Social](https://sproutsocial.com/insights/best-times-to-post-on-social-media/) lists Monday from 3 to 5 p.m. They disagree about weekends, so those are good to test yourself. The full tables are in [the best time to post on TikTok](/blog/time-to-post-on-tiktok).
+
+Try to be free for a quarter of an hour after a video goes out. Early comments are easier to answer while they're fresh, and people notice when a reply comes quickly.
+
+::product libertino | If you schedule TikToks for clients, the videos are only one part of the job, and it helps when they can see where the rest of the project stands without emailing you.
+
+## Book next week's two videos
+
+Pick two videos that are already sitting on your phone, open TikTok Studio, and book one for early in the week and one for the end. The first time is the slowest, since you're logging in and finding your way around. After that, you can take a Tuesday off and still show up for the people who watch you.
+
+## FAQ
+
+### Why don't I see the Schedule option in TikTok?
+You're probably in the main TikTok app or a phone browser, which don't have it. Open TikTok Studio on a computer, or install the TikTok Studio app.
+
+### Can I schedule TikTok Stories or lives?
+The guides we used only cover videos and photo posts. Check TikTok Studio for the options your account has, since new ones tend to appear there first.
+
+### Do scheduled TikToks get fewer views?
+TikTok built the scheduler itself and we haven't seen it say so. A video's chances depend mostly on whether people watch it to the end.
+
+### Does my phone or computer need to be on when the video goes out?
+No. Once it's booked, the video is with TikTok, or with your scheduling tool, and goes out without you.

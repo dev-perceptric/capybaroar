@@ -1,0 +1,107 @@
+/* Long-form posts: guides, tutorials, templates and reviews. Built by site/build/build_longform.py. */
+.lf>p:first-child{font-size:19px;line-height:1.65;color:var(--ink)}
+.lf h2{scroll-margin-top:88px;margin-top:56px}
+.lf h3{scroll-margin-top:88px;margin-top:32px}
+.lf h2+h3{margin-top:18px}
+.lf li ul{margin:8px 0 0}
+.lf-label{margin:0 0 8px!important;font-size:14px;line-height:1.4;font-weight:600;color:var(--ink)}
+.lf-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px!important;font-size:18px;line-height:1.35;color:var(--ink)}
+.lf-when{margin:10px 0 0!important;font-size:13.5px;line-height:1.5;color:var(--gray)}
+.lf .lf-table th[scope=row]{color:var(--ink);font-weight:500}
+.lf .lf-table td,.lf .lf-table th{vertical-align:top}
+.lf .lf-facts{min-width:640px;table-layout:fixed}
+.lf-tn{display:flex;align-items:center;gap:8px}
+.lf .scroll+.lf-when{margin:-8px 0 24px!important}
+
+/* The answer, first: what most people came for */
+.lf-answer{margin:26px 0 30px;padding:22px 26px 10px;border-radius:16px;background:var(--y-1);box-shadow:0 0 0 1px var(--y-6)}
+.lf-answer .lf-label{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--y);color:var(--y-ink)}
+.lf-answer p{color:var(--ink)}
+.lf-note{margin:20px 0 24px;padding:16px 20px 4px;border-radius:12px;background:var(--canvas);box-shadow:0 0 0 1px var(--line);font-size:16px}
+.lf-note p{margin-bottom:12px}
+
+/* Steps: each number sits in a day of the calendar, joined by the week's line */
+.lf ol.lf-steps{list-style:none;counter-reset:s;margin:18px 0 26px;padding:0}
+.lf-steps>li{position:relative;counter-increment:s;margin:0;padding:3px 0 20px 50px;min-height:52px}
+.lf-steps>li:last-child{padding-bottom:4px;min-height:36px}
+.lf-steps>li::before{content:counter(s);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:34px;height:36px;border-radius:9px;background:var(--y-3);box-shadow:0 0 0 1px var(--y-6);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--y-ink)}
+.lf-steps>li:first-child::before{background:var(--y);box-shadow:0 0 0 1px var(--y-h)}
+.lf-steps>li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:40px;bottom:4px;width:1px;background:var(--line)}
+
+/* Text to copy: a post in the composer, with its length against the network's limit */
+.lf-copy{margin:16px 0 24px;border-radius:14px;background:var(--panel);box-shadow:var(--sh-rest);overflow:hidden}
+.lf-copy figcaption{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 8px 7px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink)}
+.lf-copy figcaption b{font-weight:600}
+.lf-net{flex:none;width:18px;height:18px}
+.lf-copy .ico{flex:none;width:17px;height:17px;color:var(--ink-2)}
+.lf-count{color:var(--gray);font-size:13px;font-variant-numeric:tabular-nums}
+.lf-cp{flex:none;margin-left:auto;height:32px;min-width:76px;padding:0 14px;border:0;border-radius:999px;background:var(--panel);box-shadow:var(--sh-pill);font:500 13.5px/1 var(--font);color:var(--ink);cursor:pointer;transition:background-color var(--fast),box-shadow var(--fast)}
+.lf-cp:hover{background:var(--canvas)}
+.lf-cp:focus-visible{outline:none;box-shadow:var(--sh-focus)}
+.lf-cp.on{background:var(--y-3);box-shadow:0 0 0 1px var(--y-h);color:var(--y-ink)}
+.lf-text{padding:16px 18px 18px;font-size:16px;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.lf-text mark{padding:1px 3px;border-radius:4px;background:var(--y-3);color:var(--y-ink)}
+.lf-prompt .lf-text{background:var(--canvas)}
+.lf-code pre.lf-text{margin:0;border-radius:0;font:13.5px/1.6 var(--mono);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+
+/* A checklist people can tick on the page */
+.lf-check{margin:18px 0 26px;padding:18px 20px 12px;border-radius:14px;background:var(--panel);box-shadow:var(--sh-rest)}
+.lf .lf-check ul{list-style:none;margin:0;padding:0}
+.lf-check li{margin:0}
+.lf-check label{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;padding:7px 0;cursor:pointer;font-size:16px;line-height:1.5}
+.lf-check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:2px 0 0;border-radius:6px;background:var(--panel);box-shadow:0 0 0 1px rgba(0,0,0,.22);cursor:pointer}
+.lf-check input:checked{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23262209' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 1px var(--y-h)}
+.lf-check input:focus-visible{outline:none;box-shadow:var(--sh-focus)}
+.lf-check input:checked+span{color:var(--gray)}
+
+/* Benchmarks: one series, every bar labeled */
+.lf-bars{margin:18px 0 26px;padding:20px 22px 16px;border-radius:14px;background:var(--panel);box-shadow:var(--sh-rest)}
+.lf-bars table{width:100%;border-collapse:collapse}
+.lf-bars th{width:1%;padding:5px 16px 5px 0;text-align:left;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink);white-space:nowrap}
+.lf-bars td{padding:5px 0}
+.lf-bars td{display:flex;align-items:center;gap:10px;padding-right:92px;position:relative}
+.lf-bars i{flex:none;display:block;height:18px;border-radius:0 4px 4px 0;background:var(--y);box-shadow:inset 0 0 0 1px var(--y-h);max-width:100%}
+.lf-bars td span{flex:none;margin-right:-92px;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.lf-bars figcaption{margin-top:12px;font-size:13.5px;color:var(--gray)}
+.lf-bars figcaption a{color:inherit}
+
+/* Capybaroar at work: words on the left, the real screen on the right */
+.lf-capy{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin:30px 0 34px;border-radius:18px;box-shadow:0 0 0 1px var(--y-6);overflow:hidden}
+.lf-ct{align-self:center;padding:26px 0 26px 26px}
+.lf-ct p{font-size:16px;line-height:1.6}
+.lf-ct .lf-h{flex-wrap:nowrap;margin-bottom:10px!important;font-size:20px}
+.lf-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 0!important}
+.lf-more{font-size:15px}
+.lf-cs{position:relative;min-height:250px}
+.lf-cs img{position:absolute;left:0;top:26px;width:auto;height:calc(100% + 150px);max-width:none;object-fit:cover;object-position:left top;border-radius:12px 0 0 12px;box-shadow:var(--sh-lift);background:var(--panel)}
+
+/* The rest of the family */
+.lf-fam{display:grid;grid-template-columns:44px 1fr;gap:16px;margin:26px 0 30px;padding:20px 22px;border-radius:16px;background:var(--panel);box-shadow:var(--sh-rest)}
+.lf-fam img{border-radius:11px;box-shadow:var(--sh-chip)}
+.lf-fam p{font-size:16px;line-height:1.6;margin-bottom:0}
+.lf-fam .lf-h span{padding:2px 8px;border-radius:6px;background:var(--shell);font-size:12.5px;font-weight:500;color:var(--gray)}
+.lf-fam small{flex:1 1 240px;font-size:13.5px;line-height:1.45;color:var(--gray)}
+.lf-tool{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 24px;padding:14px 18px;border-radius:12px;background:var(--panel);box-shadow:var(--sh-rest);text-decoration:none;color:var(--ink-2);transition:box-shadow var(--fast)}
+.lf-tool:hover{box-shadow:var(--sh-lift)}
+.lf-tool b{display:block;font-size:16.5px}
+.lf-tool span{font-size:15px;line-height:1.5}
+.lf-tool em{flex:none;padding:3px 9px;border-radius:6px;background:var(--y-3);color:var(--y-ink);font-size:13px;font-style:normal;font-weight:500}
+.lf-price{margin:18px 0 26px;padding:20px 22px;border-radius:14px;background:var(--panel);box-shadow:var(--sh-rest)}
+.lf .lf-price ul{margin:10px 0 0;padding:0;list-style:none}
+.lf-price li{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.lf .lf-src{font-size:14.5px;color:var(--gray)}
+
+@media (max-width:700px){
+  .lf>p:first-child{font-size:17.5px}
+  .lf-answer{padding:18px 18px 6px}
+  .lf-capy{grid-template-columns:1fr;gap:0}
+  .lf-ct{padding:22px 20px 18px}
+  .lf-cs{min-height:210px}
+  .lf-cs img{left:20px;top:0;min-height:0;height:260px}
+  .lf-count{display:none}
+  .lf-bars{padding:18px 16px 14px}
+  .lf-bars th{white-space:normal;width:34%;padding-right:10px}
+  .lf-steps>li{padding-left:46px}
+  .lf-fam{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:640px){.lf .lf-table.lf-fit{min-width:0;width:100%;table-layout:auto}.lf .lf-fit td,.lf .lf-fit th{padding:12px 10px;font-size:14px;overflow-wrap:break-word}.lf .lf-fit td:first-child,.lf .lf-fit th:first-child{padding-left:14px}}

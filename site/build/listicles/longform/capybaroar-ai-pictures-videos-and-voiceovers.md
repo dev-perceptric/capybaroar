@@ -1,0 +1,130 @@
+---
+title: How to Use Capybaroar AI Pictures, Videos and Voiceovers
+desc: Make pictures, short videos and voiceovers for your posts in Capybaroar. See the steps, what each one costs in credits, and four prompts you can copy.
+keyword: capybaroar ai pictures
+tags: capybaroar, ai images, ai video, voiceover
+kind: tutorial
+product: claritia
+cover: {"type": "agent", "ai": "claude", "networks": ["instagram", "linkedin", "facebook"], "mix": true}
+heroAlt: A chat with Claude filling a calendar with posts
+publish: 2027-03-08T07:33:00Z
+---
+You can make a picture for a post in Capybaroar in the time it takes to describe it, and you'll always see the price before you spend a credit. This walkthrough covers pictures, short videos and voiceovers, with a few tips on when the cheaper choice does the job.
+
+It all starts from one button called **Generate**. You'll find it at the top right of **Media**, and again inside every post.
+
+::answer
+Open a post, press **Generate** in the Media area, pick what to make, write a prompt, check the price line and press **Generate**. Pictures start at 6 AI credits and take seconds. A 5-second video starts at 168 credits and takes a few minutes. A voiceover costs 1 credit for every 100 characters.
+
+- Start from a post, and the finished picture or video is added to it for you.
+- Sound can't be posted on its own, so a voiceover needs a video to go with it.
+::end
+
+## What you can make and what it costs
+
+Capybaroar gives each kind of file its own name. The names sound alike at first, so here's what they mean in practice:
+
+| Tool | Good for | Credits |
+|---|---|---|
+| CapyInfographic | Tips, stats and quotes in your brand's colors | 14, or 24 for a detailed design |
+| CapyImage | Photos, scenes and posters | 6 to 30 |
+| CapyMotion | Your words and numbers, animated for 6 to 30 seconds | 20 |
+| CapyVideo | Filmed-looking clips with sound, 5 or 10 seconds | 168 to 640 |
+| CapyAudio | Voiceovers, music and sound effects | From 1 |
+
+Video is the one to think about before you press the button. Solo comes with 300 credits a month, so a single 5-second clip takes more than half of them. If you mainly want something that moves in the feed, CapyMotion does that for 20 credits, and it's usually the better place to begin. You can see each plan's credits on the [pricing page](/pricing).
+
+## Make your first picture
+
+1. Open a post on the calendar, or press **New post**, then press **Generate** in the Media area.
+   - Want the picture for later? Press **Generate** in **Media**, and it waits there until you need it.
+2. Pick what to make in the menu at the top. It starts on CapyInfographic, so choose CapyImage if you'd like a photo or a scene.
+3. Write your prompt. The next section has some to copy.
+4. Choose a **Shape**: 1:1 for a square, 9:16 for Stories and Reels, or 16:9 for wide. Infographics and animations also come in 4:5.
+5. Read the line under the form. It names the model and the price, for example FLUX.2 Pro at 6 credits. If you'd like a different one, press **Other models**.
+6. Press **Generate**. A tile holds the place while it's being made, and then the picture appears.
+
+::note Teach it your brand once
+CapyInfographic and CapyMotion can use your own colors, fonts and logo. Go to **Settings**, then **Brands**, open the brand's menu and choose **Brand kit**. Type your site in **Look from website** and press **Read website**. After that, every graphic starts out looking like yours.
+::end
+
+## Four prompts you can copy
+
+Infographics and pictures need different kinds of prompts, and it's easy to mix them up. For an infographic, write the words you want to see on it. For a picture, describe the scene the way you'd describe a photo to a friend.
+
+::copy For CapyInfographic (tips)
+3 ways to [get a result your readers want]
+1. [First tip, in under 8 words]
+2. [Second tip]
+3. [Third tip]
+Small line at the bottom: [your website]
+::end
+
+::copy For CapyImage (a photo)
+A [product or subject] on [surface or place], [time of day] light, seen from [above, close up, eye level]. Calm background, nothing else in the frame.
+::end
+
+::copy For CapyMotion (a number that counts up)
+Headline: [the number and what it means]
+Source: [where the number comes from, with the year]
+Then 3 short steps: [step one], [step two], [step three]
+End with: [what to do next]
+::end
+
+::copy For CapyAudio (a voiceover)
+[Write the exact words you want to hear, the way you'd say them out loud. Short sentences are easier to follow.]
+::end
+
+If your picture needs words on it, such as a shop sign or a headline, put those words in quotation marks. Capybaroar then picks a model that's good at spelling.
+
+## Turn a picture into a short video
+
+Pick CapyVideo and use **Start from** to choose a picture from your library. The clip then opens on your real cake, chair or storefront, which usually looks more like you than a scene made from nothing. In the prompt, say what moves: "steam rises from the cup, slow push in" gives the model something to do.
+
+Your wording also decides the price, because Capybaroar reads the prompt to choose a model. Someone talking sends it to Seedance 2.0 Fast, at 242 credits for 5 seconds. Words such as "cinematic", "premium" or "trailer" send it to Veo 3.1, which starts at 480. Everything else goes to Kling 3 Pro at 168. So if the price line looks higher than you expected, check your adjectives first.
+
+## Record a voiceover
+
+Choose CapyAudio, paste your script and press **Generate**. A 600-character script costs 6 credits, so it's fine to make one, listen, change a word that sounds odd and make it again.
+
+The file lands in **Media**, where you can play it. Since a post can't hold sound alone, you'll need to lay it under a clip in a video editor first. Most browsers let you save the file from the player's own menu. When the edited video is ready, upload it to the post as usual. If you'd rather use your own voice, our guide to [recording a TikTok with a voiceover](/blog/record-tiktok-video-with-voiceover) shows how.
+
+## Let the agent make the pictures for you
+
+When you're planning several posts, it's quicker to ask in one go. Open **Agents**, press **New chat** and try something like this:
+
+::prompt A week of posts with pictures
+Plan next week for [your business]: one post a day, Monday to Friday, on [channel], about [topic].
+Make an infographic for each post and attach it.
+Save everything as drafts at my next queue times, and tell me how many credits you used.
+::end
+
+The agent saves drafts unless you ask it to schedule, so you can look at every picture before anyone else does.
+
+::capy agent | One chat for the words and the pictures | Tell the agent what's coming up, and it writes the posts, makes the pictures and leaves them on your calendar as drafts. | /ai-social-media-agent | Meet the agent
+
+## Add an AI label where it's needed
+
+Networks have become stricter about realistic AI content, and on Instagram a missing label can cost you reach. Since December 2, 2026, [Instagram stops recommending unlabeled realistic AI posts](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) to new people. Clearly stylized art doesn't need the label. [YouTube asks you to disclose](https://support.google.com/youtube/answer/14328491) realistic scenes that never happened.
+
+In Capybaroar, YouTube posts have an **Altered or synthetic content** setting, and X posts have **Made with AI**. For other networks, add the label in the app itself if your picture could be mistaken for a real photo.
+
+::product claritia | The picture you make for a launch post can sit at the top of the email about it too, so your announcement looks the same in both places.
+
+## A first picture for 14 credits
+
+Take a tip you've already posted as plain text and turn it into an infographic. You know the words work, and you'll see your brand's look right away. Once you like the style, [making a set of branded graphics](/blog/how-to-create-brand-styled-infographics-from-your-website) is a lovely next project.
+
+## FAQ
+
+### What happens if a picture or video fails?
+You get the credits back. The tile shows the reason, so you can change the prompt and try again.
+
+### Can I edit a photo I already have?
+Yes. Choose CapyImage, pick your photo under **Edit a picture**, and describe the change. An edit costs 16 credits.
+
+### Can I make these from Claude?
+Yes, if you connect with an MCP link from **Settings**, then **API and MCP**. (MCP is the standard that lets AI apps use other tools.) The version in Claude's own directory leaves pictures and videos out.
+
+### Do unused credits roll over to next month?
+Plan credits don't. They refill on your billing date each month. Credits you buy in a pack last 12 months, and they're used after your plan credits.

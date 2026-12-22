@@ -1,0 +1,112 @@
+---
+title: What Is Metricool Pricing in 2027?
+desc: Metricool is free for one brand, then $20 to $159 a month billed yearly. See the price for your number of brands, plus the X and analytics add-ons.
+keyword: metricool pricing
+tags: metricool, pricing, scheduling tools
+kind: pricing
+tool: metricool
+product: claritia
+cover: {"type": "price", "tool": "metricool.com"}
+heroAlt: Three price plans with the Metricool logo and one plan picked
+publish: 2027-02-14T09:18:00Z
+---
+Metricool can cost you nothing, $20 a month or $159 a month, and the difference is mostly how many brands you look after. We'll help you find your own number, including the add-ons that are easy to miss.
+
+All prices are from [Metricool's pricing page](https://metricool.com/pricing/), read in November 2026. Capybaroar is our own tool and charges by channel, so near the end you'll find a fair look at which of the two would cost you less.
+
+::answer
+Metricool is free for 1 brand with 20 scheduled posts a month. Starter costs $20 a month for up to 5 brands, and Advanced costs $53 a month for up to 15, both billed yearly. Month to month they're $25 and $67.
+
+- LinkedIn needs a paid plan.
+- X (Twitter) is an add-on at $10 a month for each account, on top of a paid plan.
+- VAT, a sales tax in many countries, isn't included in these prices.
+::end
+
+## What counts as a brand?
+
+A brand is one business, with one profile on each network. So a café with an Instagram, a Facebook Page, a TikTok and a Google Business Profile is one brand, and it pays for one.
+
+It gets less obvious when a business has two of something. Two Instagram accounts mean two brands. So do two shop locations with their own Google Business Profiles, because Metricool ties each brand to a single location. Count this way first, since it's the number everything else depends on.
+
+::pricing metricool
+
+## Your price by number of brands
+
+| Brands you need | Plan | On yearly billing | On monthly billing |
+|---|---|---|---|
+| 1, without LinkedIn or X | Free | 0 | 0 |
+| Up to 5 | Starter | 20 | 25 |
+| Up to 10 | Starter | 36 | 45 |
+| Up to 15 | Advanced | 53 | 67 |
+| Up to 25 | Advanced | 85 | 107 |
+| Up to 50 | Advanced | 159 | 210 |
+
+*US dollars a month.*
+
+The page says yearly billing saves up to 24%. That figure belongs to the 50-brand step. On Starter it works out at 20%, which still adds up to more than two free months.
+
+Notice that Starter costs the same for one brand as for five. If you have a single business and you're upgrading only to get LinkedIn, you'll be paying for four empty places. It's still a fair price for what's in it, and it helps to know before you compare.
+
+## The extras that change the bill
+
+| Extra | Price | Who tends to need it |
+|---|---|---|
+| X (Twitter) | $10 a month for each account | Anyone who posts to X |
+| Advanced Analytics | From $12 a month on Starter, from $36 on Advanced | People who build custom charts and many campaign dashboards |
+| Flows (automatic replies and messages) | $12 a month for 2,500 runs | Shops that turn comments into direct messages |
+| Hashtag tracker | $25 a day | Events and contests |
+
+The X add-on catches people out most often, because it's charged per account. Four clients on X add $40 a month, which is twice the price of the smallest Starter plan.
+
+## Three sample bills
+
+These use the yearly rates.
+
+**A bakery with four networks.** Instagram, Facebook, TikTok and Google Business Profile, and about four posts a week. That stays under 20 a month, so Free covers it. The bakery would only be able to look back 30 days in its results.
+
+**A consultant on LinkedIn and X.** Starter at $20, plus $10 for one X account, comes to $30 a month.
+
+**An agency with 12 clients, three of them on X.** Twelve brands put it on Advanced at $53. Three X accounts add $30. The agency also gets approvals and separate access for each client, which Starter doesn't have.
+
+## Starter or Advanced?
+
+Look at how you work with other people before you look at the brand count. Starter gives you unlimited posts, full history and reports as a PDF or slides, and for one person that's plenty. (Unlimited comes with a fair use policy.)
+
+Advanced is where other people come in. Team members, roles, client access and the approval step all start there, along with custom report templates and the API for connecting other software. So a studio with three clients that needs sign-off before posts go out will land on Advanced at $53, even though three brands would fit on Starter.
+
+If you want to talk to your numbers from Claude or ChatGPT, you can do that on any plan, and we explain how in our guide to [Metricool's MCP](/blog/metricool-mcp-setup-features-and-alternatives).
+
+## Would a price per channel cost you less?
+
+It depends on the shape of your work. Capybaroar charges a flat price for a number of channels, where a channel is one connected account. Here are both at the yearly rate, a month:
+
+| Your situation | Metricool | Capybaroar |
+|---|---|---|
+| 1 business, 5 accounts, LinkedIn included | $20 | $12 (Solo) |
+| The same, with one of them on X | $30 | $12 (Solo) |
+| 5 small brands, 3 accounts each | $20 | $39 (Pro) |
+| 12 brands with approvals | $53 | $79 (Agency) |
+
+So one business that posts to LinkedIn or X usually pays less with us, and several small brands pay less with Metricool. Metricool also has a free plan and we don't, only a 14-day trial that needs no card. Our prices are all on the [pricing page](/pricing).
+
+::capy analytics | LinkedIn and X without an add-on | Connect up to five accounts on Solo, X and LinkedIn included, and see which posts did best on the networks that share their numbers. | /social-media-analytics | See the analytics
+
+::product claritia | If your social posts mostly point people to a newsletter or a sign-up form, it may be easier to plan the emails and the forms in one place too.
+
+## Put your own total on paper
+
+Write down three numbers: your brands, your X accounts, and the people who need to log in. The first gives you the plan, the second adds $10 each, and the third tells you whether you need Advanced. If you're still torn, begin on Free with your busiest brand and let a normal month show you what you miss. Our [Metricool review](/blog/metricool-review-features-pricing-pros-and-cons) covers the product itself, so you can see whether you'd enjoy using it as well as affording it.
+
+## FAQ
+
+### Is Metricool really free forever?
+Metricool says yes. The Free plan has no end date and covers one brand, 20 scheduled posts a month and 30 days of results, without LinkedIn or X.
+
+### What happens when I cancel?
+You keep your paid plan until the end of the billing period, and then the account goes back to Free. The page doesn't mention a cancellation fee.
+
+### Can I upgrade in the middle of a month?
+Yes. Metricool takes the unused part of what you've already paid off the price of the new plan. Moving down takes effect at the end of your current period.
+
+### Does Metricool charge per user?
+No, it charges per brand. Team members start on Advanced, where the page lists them as unlimited.

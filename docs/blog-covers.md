@@ -42,6 +42,22 @@ Pick the type that matches the post. Each one is listed with the fields it takes
 | `inbox` | Comments, DMs, community | `networks` (up to 4) |
 | `analytics` | Reports, results, growth | `networks` (up to 3) |
 | `news` | Product updates | `network` (optional), `photo` |
+| `review` | A review of one tool | `tool` (a logo in `cover-logos`, or `capybaroar`) |
+| `price` | What one tool costs | `tool` |
+| `template` | Templates, prompts, caption ideas | `network` (optional) |
+| `thread` | Short posts, hooks, threads | `network` |
+| `team` | Approvals, roles, clients | `network` (optional) |
+| `funnel` | Leads and sales | `network` or `networks` |
+| `growth` | Followers, reach, algorithms | `network` |
+| `search` | Finding people, posts or topics | `network` |
+| `library` | Media, brand files, Canva | `app` (a logo) or `networks` |
+| `flow` | Apps wired together: MCP, API, moving over | `from`, `to` (lists of networks or logos), `via` (the tool in the middle, Capybaroar if you leave it out). When a post is about another company's connection, set `via` to that company |
+| `repurpose` | One piece into many | `from`: `text` for an article, otherwise a video |
+| `steps` | A plan or a how-to with no network | `network` or `tool` |
+| `settings` | Account and profile how-tos | `network` |
+| `define` | What a word means | `subject` |
+
+Two extras work on most scenes. `mix: true` gives a post its own photos, faces, numbers and side, so two posts on one topic look different. `bg: "yolk"` swaps the pale gray field for soft yellow; use it on about one cover in three.
 
 Networks: `instagram`, `facebook`, `tiktok`, `linkedin`, `youtube`, `x`, `threads`, `pinterest`, `bluesky`, `mastodon`, `discord`. Photos: `croissant`, `loaf`, `coffee`, `rack`, `shelf`, `shape`. Faces: `ana`, `dough`, `jon`, `leaf`, `maya`, `owner`, `rae`, `sam`, `tom`.
 
@@ -56,7 +72,7 @@ Networks: `instagram`, `facebook`, `tiktok`, `linkedin`, `youtube`, `x`, `thread
    ```bash
    npm run site:covers
    ```
-   or render one post with `node site/build/covers.mjs <slug>`.
+   or render only some with `node site/build/covers.mjs <slug> <slug>`.
 4. Use `/img/blog/<slug>.webp` in the post and the blog list, and `https://capybaroar.com/img/blog/<slug>.jpg` as the post's `og:image`.
 
 ## Running cost

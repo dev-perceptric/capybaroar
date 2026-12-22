@@ -1,0 +1,142 @@
+---
+title: How to Keep Track of Client Sign-Offs on Social Posts
+desc: Set up a simple record of who approved which post and when. Includes a sheet you can copy, messages to send, and what to do when a client goes silent.
+keyword: client sign-off on social posts
+tags: agency, approvals, clients, workflow
+kind: tutorial
+product: libertino
+cover: {"type": "analytics", "networks": ["x", "threads", "bluesky", "mastodon"], "mix": true}
+heroAlt: A results chart for X, Threads, Bluesky and Mastodon
+publish: 2027-02-13T07:33:00Z
+---
+"Did we ever get a yes on this one?" is a stressful question at 8:55 when the post goes out at 9:00. With a short record of every sign-off, you can answer it in seconds, and nobody has to search through a month of messages.
+
+A sign-off is your client saying that a post can go out as it is. You need to know four things about each one: which version they saw, who said yes, when, and whether anything changed afterward. We'll set up a place for that, then a routine that keeps it up to date.
+
+::answer
+Keep one list of posts with a status for each: draft, waiting, changes asked, or approved. For every approval, note the person, the date and the version they saw. If the post changes after that, it goes back to waiting.
+
+- Ask for approvals in one place, on one day a week, with a reply date.
+- Agree in writing who can approve, and what happens if nobody answers.
+- A scheduler with approvals can hold a post back until someone says yes.
+::end
+
+## Agree on the rules first
+
+Sign-offs often get lost because of a rule nobody discussed. It's easy to assume you both mean the same thing by "looks good", so spend ten minutes on these with the client:
+
+1. **Who can say yes?** Name one person, plus a stand-in for vacations. If two people must agree, decide whose word is final.
+2. **What counts as a yes?** Pick one form, such as a click on **Approve** or a reply with the word "approved". A thumbs-up on a chat message is easy to misread.
+3. **How long do they get?** Two or three working days suits most teams.
+4. **What if there's no answer?** The post can wait, or an agreed backup post can take its place. Choose this now, while everyone is relaxed.
+5. **What doesn't need approval?** Comment replies and small typo fixes are common exceptions.
+
+Put the answers in your contract or your welcome email. Here's wording you can adapt:
+
+::copy The approval rules, for a welcome email
+Hi [name],
+
+Here's how approvals will work, so posts go out on time and nothing surprises you.
+
+Every [day] we'll send you the posts for the week after. You or [stand-in] can approve them or ask for changes until [day and time].
+
+If a post hasn't been approved by then, we'll hold it back and use one from our agreed list of backup posts.
+
+If we change anything after you've approved it, we'll ask you again. We won't ask about [typos, comment replies].
+
+Does that suit you?
+::end
+
+## Choose where the record lives
+
+There are three common ways to do this. Each one works for a certain number of clients, so begin with the simplest that fits.
+
+| Method | Works well for | Where it gets hard |
+|---|---|---|
+| Email or chat | One client, a few posts a month | You search old threads, and "yes" may refer to an earlier version |
+| A shared sheet | Two to five clients, or posts you publish by hand | Someone has to update it each time |
+| Approvals in your scheduler | Several clients, or posts every day | Everyone needs to work in the same tool |
+
+Whichever you choose, use only one. Two half-filled records are harder to trust than none, because you never know which is right.
+
+## Set up a sign-off sheet
+
+A sheet takes about 15 minutes to make, and it's a good place to begin even if you move to a tool later. Copy these columns into Google Sheets or Excel. The rows are examples.
+
+::code sign-offs.csv
+post_id,client,post,channel,publish_date,version,sent_on,reply_by,status,decided_by,decided_on,notes
+HB-041,Harbor Bikes,Spring service offer,Instagram,2027-03-09,2,2027-03-02,2027-03-04,Approved,Maya,2027-03-03,
+HB-042,Harbor Bikes,Meet the mechanics,LinkedIn,2027-03-10,1,2027-03-02,2027-03-04,Changes asked,Maya,2027-03-03,Use Sam's new job title
+HB-043,Harbor Bikes,Lights before clocks change,Facebook,2027-03-11,1,2027-03-02,2027-03-04,Waiting,,,
+::end
+
+Three of those columns do most of the work:
+
+- **version** goes up by one whenever the text or the picture changes. An approval belongs to the version it was given for, so if you're on version 3 and the yes was for version 2, you still need a yes.
+- **reply_by** lets you sort the list by what's urgent.
+- **status** uses only four words: Draft, Waiting, Changes asked and Approved. More words make people stop and think about which one fits.
+
+Color the Waiting rows whose reply date has passed. That way your Monday check is a glance down one column.
+
+## Let the scheduler hold the post back
+
+A sheet tells you a post isn't approved, but it can't stop that post from going out. If you'd like something that can, approvals in a scheduler do it for you. In Capybaroar, our own tool, they're part of the Pro and Agency plans.
+
+1. Open **Settings**, then **Brands**, and switch on **Posts need approval** for the client.
+2. Invite your client under **Settings**, **Members** with the **Client** role. They can see the calendar and approve or reject posts for their own brand, and they don't use up a seat.
+   - If they'd prefer not to have a login, choose **Make a review link** in the brand's menu and send them that.
+3. Have an editor write and schedule the posts. Each one waits as **In review**, and nothing goes out until someone approves it.
+4. When a client presses **Reject**, they're asked what should change. The post goes back to a draft and its author gets an email with the reason.
+
+::note Two details worth knowing before you set this up
+Only posts from people with the **Editor** role wait for approval. Posts by owners and admins skip the step, so have an editor schedule anything the client needs to see. And anyone who has the review link can approve with it. If you need to know exactly which person said yes, give each of them their own Client login.
+::end
+
+::capy approvals | Nothing goes out without a yes | Posts wait in review until your client approves them, and a rejected post comes back to you with the reason. | /post-approval | See approvals
+
+On the Capybaroar calendar, posts in review are violet and approved ones are yellow, so one look at the week tells you what's still open. If an editor changes a post after it was approved, it goes back to review, so you don't need a column for versions. There's more in [how to build an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up).
+
+## Keep the approvals moving
+
+Busy clients rarely mean to hold you up. Usually the request landed at a bad moment, or it wasn't clear what you wanted from them.
+
+It helps to send posts in one weekly batch on the same day, so your client can plan ten minutes for it. Five to seven posts at a time is comfortable for most people. If you send twenty, the message tends to get saved for later, and later may not come.
+
+When the reply date is close, a short nudge is enough:
+
+::copy A friendly reminder
+Hi [name],
+
+[Number] posts are still waiting for your okay, and the first is planned for [day]: [link]
+
+If you only have a minute, please look at the one about [topic], since that date can't move. The others can wait until [day].
+::end
+
+::copy When the date has passed
+Hi [name],
+
+I haven't heard back about the post for [day], so I've held it and we'll run [backup post] in its place, as we agreed.
+
+It's still ready whenever you'd like it. Shall I move it to [new day]?
+::end
+
+That second message works because you agreed on the rule at the start, so nobody is surprised by it.
+
+Once a month, look back over your list for five minutes. If most changes are about tone, the client's voice needs a better description. If most delays come from one person, ask whether someone else could approve the everyday posts.
+
+::product libertino | Posts are only part of what clients sign off on, so if you also collect a yes for designs, videos or whole campaigns, it's nice to keep all of it in one client portal.
+
+## Start the list with next week's posts
+
+There's no need to go back and record the past. Put next week's posts in the sheet or in the [calendar](/social-media-calendar), send them today, and note each answer as it comes in. By this time next week you'll have a clean record, and you can enjoy your coffee at 8:55.
+
+## FAQ
+
+### How long should I keep a record of approvals?
+Keep it for as long as you work with the client and for some months after, in case a question comes up later. If the client is in a regulated field such as finance or health, ask them what their own rules say.
+
+### Can clients approve posts without making an account?
+Yes, with a Capybaroar review link they can read each post and approve or reject it in the browser. The link works for anyone who has it, so share it with care.
+
+### What if a client approved a post and then says they didn't?
+Send them the record in a friendly way, with the date and the version. Then offer to change the post where the network allows it, since the relationship usually matters more than being right.

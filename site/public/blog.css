@@ -10,6 +10,11 @@
 .lx-search input::placeholder{color:var(--faint)}
 .lx-search input:focus{box-shadow:var(--sh-focus)}
 
+.lx-kinds{display:flex;gap:6px;margin:16px -4px 0;padding:4px;overflow-x:auto;scrollbar-width:none}
+.lx-kinds button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--panel);box-shadow:var(--sh-pill);font:500 14px/1 var(--font);color:var(--ink-2);cursor:pointer;transition:background-color var(--fast),box-shadow var(--fast)}
+.lx-kinds button:hover{color:var(--ink)}
+.lx-kinds button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lx-kinds button[aria-pressed=true]{background:var(--y-1,#fff6c7);box-shadow:0 0 0 1px #e6bd00;color:var(--ink)}
 .lx-index .lx-cards{margin-top:20px;gap:24px}
 .lx-index .lx-cards a{gap:0;padding:8px;border-radius:16px}
 .lx-index .lx-cards img{aspect-ratio:2400/1260;object-fit:cover}

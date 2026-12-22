@@ -1,0 +1,149 @@
+---
+title: How to Delete or Edit a Scheduled Post on Every Platform
+desc: Find, change or remove a scheduled post on LinkedIn, Instagram, Facebook, TikTok, YouTube, X, Threads and Pinterest, and see what you can't change on each.
+keyword: edit or delete a scheduled post
+tags: scheduling, how to schedule, fix a post
+kind: guide
+product: claritia
+cover: {"type": "settings", "network": "facebook"}
+heroAlt: Facebook settings on a phone with one switch turned on
+publish: 2027-02-17T08:50:00Z
+---
+Spotted a typo in a post that hasn't gone out yet? You're in good time. Every network below lets you remove a scheduled post, most let you change it, and you'll find where each one keeps its list.
+
+If your post is due in the next few minutes, move its time first and fix the words after. That takes the pressure off, and it's usually quicker than editing against the clock.
+
+::answer
+Go back to the place where you booked the post, because that's where it's waiting. Open the list of scheduled posts, pick the one you want, then choose edit, reschedule or delete.
+
+- LinkedIn, X, Threads and Pinterest let you change the words.
+- TikTok needs you to delete the video and upload it again.
+- Pinterest won't let you swap the picture or video.
+::end
+
+## What each network lets you change
+
+| Network | Where scheduled posts wait | Words | Time | Delete |
+|---|---|---|---|---|
+| LinkedIn | Behind the clock icon in a new post | Yes | Yes | Yes |
+| Facebook Page | Meta Business Suite | Yes, according to Meta | Yes | Yes |
+| Instagram | Where you booked it: the app or Business Suite | Check the post's menu | Yes | Yes |
+| TikTok | TikTok Studio | No, upload again | No, upload again | Yes |
+| YouTube | YouTube Studio, under Content | Yes | Yes | Yes |
+| X | Unsent posts, in the compose box | Yes | Yes | Yes |
+| Threads | Drafts | Yes | Yes | Yes |
+| Pinterest | Your own profile, above your live Pins | Yes, but not the media | Yes | Yes |
+
+This is how things stood at the time of writing. Apps move their buttons now and then, so we've linked each network's own page where there is one.
+
+## LinkedIn
+
+[LinkedIn's steps](https://www.linkedin.com/help/linkedin/answer/a1347212) are nearly the same on a computer and a phone.
+
+1. Click **Start a post** (on a phone, tap **Post**), then the **clock icon**.
+2. Choose **View all scheduled posts**, which says **View all** on a phone.
+3. Find the post and open its **More** menu.
+4. Choose **Edit post** to change the words, or **Modify schedule** to change the time.
+5. To remove it, use the trash icon and confirm.
+
+For a company Page, open the Page's admin view first. [LinkedIn's Page help](https://www.linkedin.com/help/linkedin/answer/a548192) lists **Post now**, **Edit post**, **Modify schedule** and **Delete post**, and other admins can use them on your posts as well. Some older help text says Page posts can't be edited, so if you don't see that option, delete the post and [book a new one](/blog/how-to-schedule-linkedin-company-page-posts).
+
+## Facebook and Instagram
+
+If you booked the post in Meta Business Suite, that's where to look for both networks.
+
+1. On a computer, open Business Suite and go to the calendar. In the phone app, [open Posts & Stories, then Calendar](https://www.facebook.com/business/help/609176706604372).
+2. Find your post. If you're looking at a list and it's missing, switch from published posts to scheduled ones.
+3. Open the post's menu, then reschedule it or delete it. Guides call these options **Reschedule Post** and **Delete Post**, and your labels may be a little different.
+
+[Meta says](https://www.facebook.com/business/help/1252240869631062) that scheduled Page posts can be changed, moved and deleted. If you can't find a way to edit the words, copy the text, delete the post and book it again.
+
+Posts you scheduled inside the Instagram app stay in the Instagram app. The menu there has moved around between versions, so [Instagram's help page](https://help.instagram.com/iphone-app/439971288310029) is the safest place to check for the current name.
+
+## TikTok
+
+A scheduled TikTok is the least flexible of the group. According to [Buffer's guide](https://buffer.com/resources/how-to-schedule-tiktok-posts/), you can't edit one after it's booked. You delete it in TikTok Studio and upload the video again.
+
+Before you delete, make sure you still have the video file and copy your caption somewhere safe. It's a small step, and it saves you from writing it all twice.
+
+## YouTube
+
+A scheduled video sits in your channel as a private video until its time comes. To move it, follow [YouTube's steps](https://support.google.com/youtube/answer/1270709?hl=en):
+
+1. Open **YouTube Studio** and go to **Content**.
+2. Pick the video and open its **Visibility** settings.
+3. Leave it on Private and choose **Edit draft**.
+4. Set the new time under **Schedule**, then confirm.
+
+Take care with one option there. Choosing Public puts the video live right away. If you decide you don't want it at all, you can delete it in Studio. Treat that as permanent, and leave the video private while you're still making up your mind.
+
+## X
+
+Open the box where you write a new post and choose **Unsent posts**. [X's help page](https://help.x.com/en/using-x/how-to-post) says scheduled posts and drafts are both kept there. From there you should be able to open the scheduled one to change it, or select it to remove it.
+
+If the post was booked by your ads team in X Ads Manager, it won't be in that list. In Ads Manager, switch the list to **Scheduled**, hover over the post, and use the three dots to [edit or delete it](https://help.x.com/en/business-and-advertising/scheduled-tweets).
+
+## Threads
+
+A scheduled Threads post waits in your **Drafts**, where you can edit or delete it. That's how [TechCrunch described it](https://techcrunch.com/2025/01/23/threads-rolls-out-a-post-scheduler-markup-feature-and-more) when scheduling arrived in January 2025. Open a new post and look for your drafts from there.
+
+## Pinterest
+
+Scheduled Pins sit above your published ones on your own profile, so you won't need to dig for them.
+
+1. Go to your profile and find the Pin.
+2. Open its three dots.
+3. Edit the date, title, board, description or link, or choose **Delete**.
+
+[Pinterest doesn't let you change](https://help.pinterest.com/en/business/article/schedule-pins) the picture or video after scheduling, so for a wrong image you'll need to delete the Pin and make a new one.
+
+## Can't find the post?
+
+It's easy to lose track of one, and it's usually for one of these reasons:
+
+- **It was booked somewhere else.** A post scheduled in a tool such as Buffer or Capybaroar usually waits in that tool until its time, so the network's own list won't show it.
+- **You're in the wrong account.** Check whether you booked it from your profile or your company Page.
+- **It has already gone out.** Look at your live posts, especially if you've traveled and your time zone changed.
+- **A colleague moved it.** On a shared account, ask before you book it a second time.
+
+## Fix it once for every network
+
+If the same typo went to five networks, you'd have to repeat these steps five times. When you schedule through one tool, there's a single post to fix.
+
+In Capybaroar, click the post on your calendar and it opens in the editor. You can change the words for all channels or for only one, and swap the picture if you need to. To move it, drag it to another day. To remove it, press **Delete** and confirm, and nothing goes out.
+
+::capy composer | One typo, one fix | Open the scheduled post, correct it once, and Capybaroar sends the new version to every channel when it's time. | /social-media-calendar | See the calendar
+
+## What if it's already live?
+
+You can still fix quite a bit, though the rules get stricter once people have seen the post.
+
+| Network | After it's published |
+|---|---|
+| LinkedIn, Facebook | You can edit the text |
+| YouTube, Pinterest | You can edit the title and description |
+| Threads | Editing is open for about 15 minutes |
+| X | Paid subscribers get an hour and a limited number of edits |
+| Instagram, TikTok | Go to the post in the app and see what it offers |
+
+Capybaroar can also send text changes to live posts on the networks that let apps do that, including LinkedIn, Facebook, YouTube and Pinterest. For the others you'll edit in the app itself.
+
+::product claritia | Emails are less forgiving than posts, because you can't pull one back after it's sent, so your newsletter deserves the same calm check before it goes out.
+
+## Make typos rarer
+
+Most mistakes get caught by someone who didn't write the post. If you can, ask a colleague to read tomorrow's posts today, or read them aloud yourself, since your ear catches what your eye skips. A short [approval step](/post-approval) makes that automatic, and we show how to build one in [setting up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up). And if one slips through anyway, now you know where to find it.
+
+## FAQ
+
+### Will deleting a scheduled post notify my followers?
+No. Nobody has seen it yet, so it disappears without a trace. Other admins of a shared Page may notice it's gone from the list.
+
+### Does editing a scheduled post change its time?
+It shouldn't, as long as you leave the schedule settings alone. Still, glance at the date before you save, because it only takes a second.
+
+### Can I get a deleted scheduled post back?
+Usually not, so copy the text before you delete it. If you only need more time to think, move it a few weeks ahead or save it as a draft.
+
+### Should I delete a live post with a typo or leave it?
+If people have already liked or commented, it's usually kinder to edit it where you can or leave it be. Deleting a live post also removes its comments, and a small typo rarely bothers anyone.

@@ -1,0 +1,110 @@
+---
+title: What Is SocialBee Pricing in 2027?
+desc: SocialBee costs $29, $49 or $99 a month, with about two months free on yearly billing. See what each plan adds and what a second person really costs.
+keyword: socialbee pricing
+tags: socialbee, pricing, scheduling tools
+kind: pricing
+tool: socialbee
+product: arrowsterr
+cover: {"type": "price", "tool": "socialbee.com", "bg": "yolk"}
+heroAlt: Three price plans with the SocialBee logo and one plan picked
+publish: 2027-03-02T12:18:00Z
+---
+You can work out your SocialBee bill in about two minutes, and this page includes the part that's easiest to miss, which is what happens when a second person needs to log in.
+
+The prices come from [SocialBee's pricing page](https://socialbee.com/pricing/), read in November 2026. We're the team behind Capybaroar, a scheduler that competes with SocialBee, and we compare the two further down.
+
+::answer
+SocialBee has three standard plans. Bootstrap is $29 a month for 5 social profiles, Accelerate is $49 for 10, and Pro is $99 for 25. If you pay for a year, those drop to $24.20, $40.80 and $82.50 a month.
+
+- Bootstrap and Accelerate are for one person. Another person adds $10 a month.
+- There's no free plan, but you get 14 days of the full Pro plan without a card.
+- A 30-day money-back guarantee covers you after that.
+::end
+
+## The three plans, monthly and yearly
+
+::pricing socialbee
+
+| Plan | Monthly billing | Yearly billing | What a year saves you |
+|---|---|---|---|
+| Bootstrap | $29 a month | $290 a year | $58 |
+| Accelerate | $49 a month | $490 a year | $98 |
+| Pro | $99 a month | $990 a year | $198 |
+
+So paying yearly gives you twelve months for about the price of ten. If you're new to SocialBee, a month or two at the monthly price is still a reasonable way to start, because you'll know by then if its way of working suits you.
+
+::shot socialbee | pricing
+
+## What changes from plan to plan
+
+| | Bootstrap | Accelerate | Pro |
+|---|---|---|---|
+| Social profiles | 5 | 10 | 25 |
+| People | 1 | 1 | 3 in each workspace |
+| Workspaces | 1 | 1 | 5 |
+| Content categories | 10 | 50 | Unlimited |
+| How far back results go | 3 months | 2 years | 2 years |
+| Upload posts from a spreadsheet | No | Yes | Yes |
+| Edit many posts at once | No | Yes | Yes |
+| Approvals | No | Yes | Yes |
+| Download reports | No | No | Yes |
+
+Categories are the heart of SocialBee. You sort posts into groups such as "tips", "offers" and "customer stories", and each group gets its own times on your schedule. Ten is plenty for one small business. A person with one brand will rarely need fifty.
+
+AI writing has no monthly limit on any of the three, so you don't have to count credits when you compare them.
+
+## What a second person costs
+
+Accelerate includes approvals, yet it only has room for one person. Approving your own posts isn't much use, so if you're choosing Accelerate for that feature, plan for an extra user. It costs $10 a month on monthly billing, or $100 for a year.
+
+| Your team | Plan | Monthly billing |
+|---|---|---|
+| You, 5 profiles | Bootstrap | $29 |
+| You and a boss who approves, 10 profiles | Accelerate plus 1 user | $59 |
+| Three people, one brand, 10 profiles | Accelerate plus 2 users | $69 |
+| Three people, several clients, 25 profiles | Pro | $99 |
+
+For three people on one brand, Accelerate with extra users is cheaper than Pro. Pro starts to pay off when you need more than ten profiles, a separate workspace for each client, or reports you can download and send.
+
+SocialBee also sells extra workspaces, and more profiles in sets of five. The price of those didn't show on the page we read, so check it inside the app before you count on them.
+
+::note Do you run an agency?
+The pricing page has a second tab for agencies, with its own plans. We could only read the standard ones, so open that tab yourself before you settle on Pro. The right plan for you may be sitting there.
+::end
+
+## SocialBee's price next to a flat plan
+
+These are the month-to-month prices for similar needs:
+
+| What you need | SocialBee | Capybaroar |
+|---|---|---|
+| 5 accounts, one person | Bootstrap, $29 | Solo, $15 |
+| 10 accounts, 3 people | Accelerate plus 2 users, $69 | Creator, $29 |
+| 25 accounts, 5 brands, approvals | Pro, $99 | [Pro](/pricing), $49 |
+
+The gap is large, so it's only fair to say what SocialBee gives you for it. Its categories are a more complete way to recycle posts than anything we have. It answers direct messages, posts to Google Business Profile, and doesn't limit AI writing, while Capybaroar runs on monthly AI credits.
+
+If you want several channels on one calendar, spreadsheet uploads on every plan and a price that stays put when a colleague joins, ours is the better deal. We offer [bulk scheduling](/bulk-scheduling) from the smallest plan up, for example.
+
+::capy week | Three people, ten channels, $29 | Everyone works on the same calendar, and you can turn a good post into a repeating one with the Evergreen button. | /posting-queue | See how the queue works
+
+::product arrowsterr | A category full of helpful tips is also a list of article ideas, and this shows you which of them people search for.
+
+## Spend the 14 days on Pro with your plan in mind
+
+The trial opens everything in Pro, which is generous, and it can also make a smaller plan feel like a loss later. Try jotting down each feature you use. If your list has no approvals, no reports and no spreadsheet uploads by day ten, Bootstrap will probably make you happy. If you're still deciding whether the tool itself is right, our [SocialBee review](/blog/socialbee-review-features-pricing-pros-and-cons) looks at how it works, and this list of [tools for evergreen queues](/blog/evergreen-social-media-queue-tools) has some alternatives. Take your time, since nothing is charged until you say so.
+
+## FAQ
+
+### Is SocialBee free?
+No, there's no free plan. The 14-day trial is free and doesn't ask for a card.
+
+### Can I get my money back?
+SocialBee's pricing page promises a 30-day money-back guarantee, and there's no contract. It's a good idea to read the refund terms before you pay for a full year.
+
+### What counts as a social profile?
+Each account you connect. An Instagram account, a Facebook Page and a LinkedIn Page would use three of your five on Bootstrap.
+
+### Do I have to pay extra for AI in SocialBee?
+No. All three plans include unlimited AI text and Copilot, which drafts a content plan for you.

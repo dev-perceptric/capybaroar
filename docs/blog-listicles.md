@@ -1,5 +1,7 @@
 # Blog listicles
 
+This is for lists, alternatives and versus posts. Guides, tutorials, reviews, pricing posts, definitions and templates are Markdown files: see `docs/blog-longform.md`.
+
 Bottom-of-funnel posts at `/blog/<slug>`, each a ranked list of tools with real screenshots and prices checked on each vendor's own site. Built by `site/build/build_listicles.py` as part of `npm run site:build`.
 
 ## Files
