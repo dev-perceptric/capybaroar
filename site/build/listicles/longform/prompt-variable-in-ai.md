@@ -52,7 +52,7 @@ Try to stay under six or so, because more than that starts to feel like a tax fo
 ### How to name prompt variables
 Use short, plain names that a teammate would understand, such as `{event_date}`. Curly brackets are common, and some tools use double ones like `{{event_date}}`, so follow whatever your tool expects. In an ordinary chat, either style works.
 
-## AI Prompt Templates With Variables to Copy
+## AI Prompt Templates with Variables to Copy
 
 These three AI prompt templates have their variables in square brackets. Fill in the brackets, then paste the whole thing into Claude or ChatGPT.
 
@@ -109,7 +109,7 @@ Twenty captions from one prompt can share the same opening too, so it helps to a
 
 ::product claritia | Blanks like these are an old friend of email too, where a first name in the right place makes a message feel meant for one person.
 
-## How to Turn a Prompt Into a Template
+## How to Turn a Prompt into a Template
 
 A prompt variable turns a prompt you like into a template you can use again and again. Open the last prompt that gave you a post you liked, and put brackets around the parts you'd change next time. Save it somewhere you'll find it, with a filled-in example underneath. Your next post is then only a few blanks away. For more to work from, try our [Claude prompts for social media](/blog/claude-prompts-for-social-media) or [ChatGPT prompts for social media managers](/blog/chatgpt-prompts-for-social-media-managers). Your Tuesday self will be grateful to your Monday self.
 

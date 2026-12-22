@@ -1,14 +1,14 @@
 ---
-title: How Studios Can Manage Client Social Accounts From One Calendar
-desc: A setup for design, photo and video studios that also post for clients: one space per client, safe access, a month from one shoot, and a quick yes.
-keyword: manage client social accounts
+title: How to Manage Social Media Accounts for Clients: Studio Guide
+desc: How to manage social media accounts for clients as a design, photo or video studio: one space per client, safe access, and a month of posts from one shoot.
+keyword: how to manage social media accounts for clients
 tags: agencies, clients, approvals, calendar
 kind: guide
 product: libertino
 cover: {"type": "team"}
 publish: 2027-03-31T21:48:00Z
 ---
-A small design or photo studio can look after ten clients' social accounts without a social team, once every client has one home for their channels, their files and their approvals. Here's how to set that up, get a month of posts out of one shoot, and work out what it costs per client.
+A small design or photo studio can manage social media accounts for ten clients without a social team, once every client has one home for their channels, their files and their approvals. Here's how to set that up, get a month of posts out of one shoot, and work out what it costs per client.
 
 It's written for studios where social came along later. The client loved the rebrand or the photos, asked who was going to post them, and you heard yourself say "we could do that".
 
@@ -19,27 +19,27 @@ Keep all your clients in one calendar, and give each one a separate space inside
 - From the sixth client you'd need the Agency plan, at $99 a month for up to 100 channels.
 ::end
 
-## Why a studio works differently from a social agency
+## Design Studio vs Social Media Agency: What's Different?
 
-A social agency sells posting and makes pictures for it. You have it the other way round: the pictures exist, they're good, and posting is the extra. So your slow parts are usually the captions and the waiting, and those are the two places where a better setup gives you time back.
+A social media agency sells posting and makes pictures for it, while a studio already has the pictures and adds posting as an extra. So your slow parts are usually writing captions and waiting for approval, and those are the two places where a better setup gives you time back.
 
 Your name is on the work too, so a blurry crop or a missing credit will bother you more than most people. A quick look at each post in a phone-sized preview, before the client sees it, takes care of that.
 
-## Give every client a space of their own
+## How to Organize Social Media Accounts for Multiple Clients
 
-In Capybaroar, our own tool, that space is called a brand. Whatever tool you use, it helps to set up the same few things for each client on day one, so nobody has to go looking for them at 5 p.m. on a Friday.
+Give each client a separate space that holds only their channels, files, voice and approval link. In Capybaroar, our own tool, that space is called a brand. Whatever tool you use, it helps to set up the same few things for each client on day one, so nobody has to go looking for them at 5 p.m. on a Friday.
 
 | Keep in the client's space | Why it helps |
 |---|---|
 | Their channels, and nobody else's | A post can only go to one client's accounts |
 | A short note on how they talk | Captions sound like them, whoever writes them |
 | Words they don't want to see | You catch "luxury" before the client does |
-| Finished files only | Nobody posts version 3 of a logo that ended at version 9 |
+| Finished files only | Nobody posts version 3 of a logo when version 9 is the final one |
 | One approval link | The client always knows where to look |
 
 It's easy to skip the note on how they talk, and it's the one that saves the most rewriting. You can fill this in with the client on the phone in about five minutes.
 
-::copy A voice note for one client
+::copy Brand voice note for one client
 [Client] sounds like [a person or a type of person, for example "a patient shop owner who knows every product"].
 They'd say: "[a phrase they use]"
 They'd never say: "[a phrase that makes them wince]"
@@ -49,9 +49,9 @@ Credit for our studio: [@handle in the caption, in the first comment, or not at 
 Who says yes: [one name]
 ::end
 
-## Get access without collecting passwords
+## How to Get Access to a Client's Social Media Accounts
 
-A shared document full of client passwords feels handy until somebody leaves. These steps take one short call per client.
+On Facebook and LinkedIn Pages, a client can give your own login a role, so you never need their password. A shared document full of client passwords feels handy until somebody leaves. These steps take one short call per client.
 
 1. Ask the client to give your own login a role on their Facebook Page and LinkedIn Page. That way they can take it back whenever they like, without changing a password.
    - A LinkedIn Page has to be connected by one of its admins.
@@ -62,9 +62,9 @@ A shared document full of client passwords feels handy until somebody leaves. Th
 
 There's more on keeping clients apart in [how to manage multiple brands without mixing up accounts](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).
 
-## Turn one shoot into a month of posts
+## How to Get a Month of Client Posts from One Shoot
 
-You're probably sitting on more material than you think. Say you photographed a new chair for a furniture maker. One morning in the workshop could fill four weeks:
+One shoot can fill a month of client posts if you use the details and the making of it as well as the finished piece. Say you photographed a new chair for a furniture maker. One morning in the workshop could give you this:
 
 | Week | First post | Second post |
 |---|---|---|
@@ -77,11 +77,11 @@ That's eight posts, and most of the captions come from things the maker said whi
 
 When the files are ready, you can drop them into the calendar together. Capybaroar's [bulk screen](/bulk-scheduling) takes up to 100 pictures and videos at once, makes a post from each, and spreads them out for you.
 
-## Get one yes for the whole month
+## How to Get Client Approval for a Month of Posts
 
-Approving posts one at a time wears everybody out, and studio clients are often makers or shop owners who are on their feet all day. Try sending the full month as one batch, with a date.
+To get a month of posts approved in one go, send the client the full batch with a date to answer by. Approving posts one at a time wears everybody out, and studio clients are often makers or shop owners who are on their feet all day.
 
-::copy A message that asks for approval
+::copy Approval request message for a client
 Hi [name], your posts for [month] are ready: [number] of them, all from the [project] shoot.
 
 You can see them here, exactly as they'll look: [review link]
@@ -94,43 +94,45 @@ With Capybaroar you switch on **Posts need approval** for a client, then make a 
 
 One detail catches small studios out: posts by owners and admins skip approval. If everyone on your team is an admin, give the people who write the editor role, so their posts wait for the client as they should.
 
-::capy approvals | Clients say yes from a link | Each post waits until the client approves it, and a no comes back with the reason, so you're not searching your email for what to change. | /post-approval | See how approvals work
+::capy approvals | Client approval from a link | Each post waits until the client approves it, and a no comes back with the reason, so you're not searching your email for what to change. | /post-approval | See how approvals work
 
-## Run the week with nine clients
+## Weekly Schedule for Managing Nine Clients' Social Media
 
-Say you have nine clients and two people who share the posting. A week could go like this:
+If two people look after nine clients, it helps to give each day of the week its own job. A week could go like this:
 
 - **Monday:** open all clients together in the week view and look for empty days. Move things around before you write anything new.
 - **Tuesday and Wednesday:** write captions, half the clients each day. Staying in one client's voice for an hour is easier than switching every ten minutes.
 - **Thursday:** send what's ready for approval, and answer comments.
 - **Friday:** check that everything planned for the week went out, and note one thing worth telling each client.
 
-With its own days in the week, social is less likely to leak into every design day. If you'd like the same idea for a bigger list of clients, have a look at [managing 50 or more brands](/blog/the-agency-playbook-for-managing-50-brands-from-one-calendar).
+When social media has its own hours, it's less likely to spill into every design day. If you'd like the same idea for a bigger list of clients, have a look at [managing 50 or more brands](/blog/the-agency-playbook-for-managing-50-brands-from-one-calendar).
 
-## Work out the cost per client
+## How Much Does a Social Media Tool Cost per Client?
 
-Nine clients with three channels each comes to 27 channels. That would fit inside the 30 channels on Pro, but Pro stops at 5 brands, so nine clients need Agency. At $99 a month that's $11 per client, and it includes reports with your studio's own logo.
+With nine clients on Capybaroar's Agency plan, the tool costs $11 per client a month. Three channels each comes to 27 channels, which would fit inside the 30 channels on Pro. But Pro stops at 5 brands, so nine clients need Agency at $99 a month, and that includes reports with your studio's own logo.
 
 With one or two clients, a tool that charges per channel may cost you less. Our [pricing page](/pricing) has every limit, and the 14-day trial doesn't ask for a card.
 
-The part no scheduler covers is everything around the posts: the brief, the shoot dates, the round of retouching, the invoice.
+A scheduler doesn't cover the work around the posts, such as the brief, the shoot dates, the retouching and the invoice.
 
 ::product libertino | The posts are only one piece of what you make for a client, so it helps to have the shoot, the edits and the deadlines somewhere they can follow along too.
 
-## Move one client over first
+## Conclusion
 
-Pick your friendliest client, the one who answers messages. Set up their space, fill in the voice note together and plan two weeks from photos you already have. You'll find the small snags with somebody who's happy to be patient, and the second client will take a fraction of the time. Your pictures deserve to be seen, and this is how they get out of the folder.
+A small studio can manage social media accounts for clients by keeping each client separate, planning posts from finished work and asking for one approval a month.
+
+A good way to begin is with your friendliest client, the one who answers messages. Set up their space, fill in the brand voice note together and plan two weeks from photos you already have. You'll find the small snags with somebody who's happy to be patient, and the second client will take a fraction of the time. Your pictures deserve to be seen, and this is how they get out of the folder.
 
 ## FAQ
 
-### Should our studio be credited in client posts?
+### Should a studio be credited in client social media posts?
 That's between you and the client, so agree on it before the first post. Some clients are glad to tag you in the caption, and others prefer the first comment or no credit at all.
 
-### What if the client also posts by themselves?
+### What if a client also posts on their own social media accounts?
 That's fine, and often lovely, because their quick phone photos feel personal. Agree on which days are theirs, so two posts don't land in the same hour.
 
-### Can we stop a new team member from seeing every client?
+### Can I stop a team member from seeing every client's accounts?
 Yes. On Capybaroar's Pro and Agency plans you can choose which clients an editor works on.
 
-### What happens when a client leaves?
-Send them their last report and the finished files, then disconnect their channels. If they gave your login a role on their Pages, ask them to remove it, so nothing is left open on either side.
+### What should I do with social media accounts when a client leaves?
+Send the client their last report and the finished files, then disconnect their channels. If they gave your login a role on their Pages, ask them to remove it, so nothing is left open on either side.

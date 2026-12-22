@@ -54,7 +54,7 @@ So Essentials is the cheaper way to go up to 11 accounts, provided you work alon
 
 The step from Standard to Premium works the same way. Ten extra accounts bring Standard to $82.50 a month, close to Premium's $85, so accounts alone aren't a strong reason to move. If you need three more people as well, at $5 each, Premium is already cheaper. The better reasons to go up are the features in the next section.
 
-## What's Missing From Each SocialPilot Plan?
+## What's Missing from Each SocialPilot Plan?
 
 The smaller SocialPilot plans leave out analytics, bulk scheduling or client approvals. That's easy to miss when you compare account numbers, so check these four gaps first:
 

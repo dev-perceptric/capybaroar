@@ -96,7 +96,7 @@ Capybaroar doesn't assign comments to people or run automatic rules, so if that'
 
 ::capy inbox | One comment inbox for the whole team | Filter by channel, answer in the thread, and mark it done. Whatever's left in Capybaroar still needs somebody. | /social-media-inbox | See the inbox
 
-## Common Problems With Automatic Routing Rules
+## Common Problems with Automatic Routing Rules
 
 Automatic comment routing usually goes wrong because keyword rules read words and miss meaning. "This coat is sick" is praise, and a rule that looks for "sick" may send it to your safety contact. "Great, another delay" sounds happy to a machine.
 

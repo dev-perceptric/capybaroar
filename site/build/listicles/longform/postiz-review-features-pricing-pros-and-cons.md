@@ -20,7 +20,7 @@ Postiz is a scheduler made to work with AI agents, with a hosted version and an 
 - **Think twice if:** you need client approvals, or a place to answer comments.
 ::end
 
-## How Does Postiz Work With AI Agents?
+## How Does Postiz Work with AI Agents?
 
 Postiz lets AI agents plan and schedule posts for you, either inside its own app or from apps such as Claude and ChatGPT. Its homepage even lets you pick between "agentic scheduling" and "classic scheduling". *Agentic* means an AI can carry out several steps on its own, such as writing a post, choosing a time and booking it.
 

@@ -125,7 +125,7 @@ Try to block two hours every other week to write it all in one go, so the plan s
 
 ::capy week | LinkedIn Page and expert posts on one calendar | Plan company posts beside your colleagues' posts in Capybaroar, see where the gaps are, and spend the rest of the week answering people. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-## How to Get Leads From B2B Social Media
+## How to Get Leads from B2B Social Media
 
 Leads from B2B social media usually begin as conversations, so the first job is to answer the people who react to your posts. You can do that politely, without turning into a pushy salesperson.
 

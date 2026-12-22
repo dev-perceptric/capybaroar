@@ -38,7 +38,7 @@ LinkedIn doesn't allow tools that add contacts or send messages for you, so it's
 
 Getting help with the words is a different thing. When you read a post, copy the part that caught your eye, ask an AI to help you answer and then send it by hand, you're still the one doing the talking. Everything below works that way.
 
-## Step 1: Describe Your Ideal Buyer With Generative AI
+## Step 1: Describe Your Ideal Buyer with Generative AI
 
 Generative AI can describe your ideal buyer by finding what your best customers have in common. Say you sell payroll software to restaurant groups. You probably know those customers so well that you've never written it down.
 
@@ -51,7 +51,7 @@ Tell me where 8 examples are too few to be sure.
 
 The signs in someone's posts are the most useful part of the answer. "Just opened our fourth location" tells you more than a job title can.
 
-## Step 2: Research a Buyer With AI Before You Write
+## Step 2: Research a Buyer with AI Before You Write
 
 To research a buyer, read their last few posts yourself, then let AI help you think about what you read. It takes about five minutes. Copy in only what's public, and leave out anything personal that has nothing to do with work.
 
@@ -62,7 +62,7 @@ Tell me what they seem to care about at work right now, and quote the words that
 Suggest 3 honest questions I could ask that would interest them even if they never buy anything. Don't mention my product.
 ::end
 
-## Step 3: Write LinkedIn Comments With AI
+## Step 3: Write LinkedIn Comments with AI
 
 AI can turn your rough reaction to a post into a short, clear comment, as long as the thought in it is yours. A good comment is a gentle way to introduce yourself, because the person sees your name, learns that you know the subject, and owes you nothing. A line like "Great post, thanks for sharing" doesn't do that, and it's what you'll get from AI unless you add something of your own.
 
@@ -73,7 +73,7 @@ Turn my reaction into a comment of 2 or 3 sentences. Add nothing I didn't say. D
 If my reaction doesn't add anything new, tell me, and suggest a question I could ask in its place.
 ::end
 
-## Step 4: Write a LinkedIn Connection Note With AI
+## Step 4: Write a LinkedIn Connection Note with AI
 
 A LinkedIn connection note can be [up to 200 characters](https://www.linkedin.com/help/linkedin/answer/a563153) on a free account, so tell the AI that limit. You also get only a small number of personalized notes each month, so it's best to save them for people whose posts you've already read or who you've talked to. These three are examples to change, and all of them fit.
 
@@ -105,7 +105,7 @@ If writing in small gaps between calls never works out, try one longer session e
 
 ::capy week | Schedule two weeks of LinkedIn posts in one sitting | Write your LinkedIn posts together, set the times in Capybaroar, and spend your weekdays on the replies. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-## Daily Social Selling Routine With AI
+## Daily Social Selling Routine with AI
 
 A social selling routine with AI can take about twenty minutes a day, with one small job for each weekday. The plan is a suggestion, and skipping a day does no harm.
 

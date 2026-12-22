@@ -1,6 +1,6 @@
 ---
-title: How Startups Use Social Media to Support a Fundraise
-desc: What to post before, during and after a fundraise, with a simple timeline, post templates, a profile checklist and the point where a lawyer should look first.
+title: Social Media During a Fundraise: What Startups Should Post
+desc: What to post on social media before, during and after a fundraise, with a timeline, LinkedIn templates, a profile checklist and when to ask your lawyer.
 keyword: social media during a fundraise
 tags: startups, fundraising, founders, linkedin
 kind: guide
@@ -8,7 +8,7 @@ product: perceptric
 cover: {"type": "channel", "network": "linkedin", "photo": "shelf", "face": "owner", "bg": "yolk", "mix": true}
 publish: 2027-03-12T11:30:00Z
 ---
-When an investor hears your company's name, there's a good chance they'll look you up before they reply. Social media lets you decide what they find. It won't raise the round for you, but it can make your story easy to check and give people a reason to say yes to a first call.
+When an investor hears your company's name, there's a good chance they'll look you up before they reply. Using social media during a fundraise lets you decide what they find. It won't raise the round for you, but it can make your story easy to check and give people a reason to say yes to a first call.
 
 You already have enough to do during a raise, so everything here is built to take about two hours a week.
 
@@ -18,17 +18,19 @@ Startups use social media during a fundraise to show steady progress, so investo
 Say nothing in public about the round, the amount or the terms until your lawyer has told you what's allowed.
 ::end
 
-::note Talk to your lawyer first
+::note Ask your lawyer before you post about a raise
 In many countries, there are rules about advertising an investment to the public. A cheerful "we're raising, DM me!" can cause real trouble, depending on where you are and how your round is set up. Ask your lawyer before you post anything that mentions the raise, and follow their answer over anything you read here.
 ::end
 
-## What social media can and can't do for a raise
+## Does Social Media Help Startups Raise Money?
 
-It can help in a few ways. People who might introduce you will remember what you do. An investor who takes your call may already know your product. And candidates see you too, which is handy when the money arrives and you need to hire.
+Social media can help a fundraise by making your company easier to remember and check. People who might introduce you are more likely to remember what you do, and an investor who takes your call may already know your product. Candidates see you too, which is handy when the money arrives and you need to hire.
 
-It can't replace introductions, a clear deck or a business that's working. If your numbers aren't ready, posting more won't hide that, and your evenings are better spent on the product. We think of social media as good lighting for something that's already there.
+It can't replace introductions, a clear deck or a business that's working. If your numbers aren't ready, posting more won't hide that, and your evenings are better spent on the product.
 
-## A simple timeline
+## Fundraising Social Media Timeline
+
+Start posting about three months before you raise, keep the same pace during it, and share the news once the deal is signed.
 
 | When | What you're trying to do | What to post |
 |---|---|---|
@@ -38,13 +40,13 @@ It can't replace introductions, a clear deck or a business that's working. If yo
 | When it's signed | Share the news and thank people | The announcement, planned with your investors |
 | The month after | Use the attention | Open jobs, what's next, more progress |
 
-The hardest row is the third one. Raising takes over your days, so the posts stop, and your profile goes silent right when people are looking at it. That's the best argument for writing ahead. If you prepare eight posts before your first meeting, you're covered for a month at two a week.
+The hardest part is the raise itself. It takes over your days, so it's easy for the posts to stop right when people are looking at your profile. That's the best argument for writing ahead. If you prepare eight posts before your first meeting, you're covered for a month at two a week.
 
-## Get your profile ready first
+## How to Prepare Your LinkedIn Profile for Investors
 
-Do this before you post anything, because every good post sends people to your profile.
+Get your LinkedIn profile ready before you post anything, because every good post sends people there. This checklist covers what an investor is likely to look at:
 
-::checklist Before the first investor looks you up
+::checklist LinkedIn profile checklist before a fundraise
 - Your headline says what the company does in words your aunt would understand
 - The website link works, and the site matches what your deck says
 - Your company Page has a logo, a description and a post from the last two weeks
@@ -55,13 +57,13 @@ Do this before you post anything, because every good post sends people to your p
 
 Ask a friend outside your industry to look at your profile for ten seconds and tell you what your company does. If they can't, change the headline before anything else. There's a fuller walk-through in [improving your founder's LinkedIn presence](/blog/improve-your-founders-linkedin-presence).
 
-## What to post, with templates
+## What to Post on Social Media During a Fundraise
 
-Keep each one true and specific. It's fine to be small. "Our first ten customers" is a good story when you tell it plainly, and investors have seen plenty of big claims.
+During a fundraise, you can post progress updates, customer problems and your view of the market, and save the funding announcement until the round is signed. Keep each post true and specific. It's fine to be small. "Our first ten customers" is a good story when you tell it plainly, and investors have seen plenty of big claims.
 
-### A progress update
+### Startup progress update template
 
-::copy Monthly progress | linkedin
+::copy Monthly startup progress update | linkedin
 [Month] at [company]:
 
 - [One thing you shipped, in plain words]
@@ -75,9 +77,9 @@ Next month we're working on [focus]. If you deal with [problem], I'd love to hea
 
 Including something that didn't work takes a little courage. It also makes the good news easier to believe.
 
-### A customer's problem
+### Customer problem post template
 
-::copy The problem you solve | linkedin
+::copy Customer problem post | linkedin
 A [job title] told us they spend [amount of time] every [week or month] on [task].
 
 They'd tried [current workaround]. It worked until [the moment it stopped working].
@@ -89,9 +91,11 @@ If this sounds like your [week or month], I'm happy to show you how it works.
 
 Get the customer's permission first, even if you don't name them.
 
-### Something you believe
+### Founder opinion post template
 
-::copy Your view of the market | linkedin
+A clear opinion shows investors how you think, and the last lines leave room for people to disagree.
+
+::copy Your opinion about the market | linkedin
 Most people in [industry] believe [common view].
 
 After talking with [number] [type of customer], I think [your view].
@@ -101,7 +105,7 @@ Here's what changed my mind: [one specific thing you saw].
 I may be wrong about [honest doubt]. What are you seeing?
 ::end
 
-### The announcement
+### Funding announcement post template
 
 Agree on the date, the wording and who posts first with your investors, and have your lawyer read it.
 
@@ -117,17 +121,17 @@ What happens now: [one or two concrete plans].
 We're also hiring for [roles]. If that's you, or a friend, the link is in the comments.
 ::end
 
-## Post from the founder or from the company?
+## Should the Founder or the Company Post During a Fundraise?
 
 For most early startups, the founder's profile should do more of the talking, since investors back people and want to see how you think. The company Page still matters as a place people check, so give it a post every week or two.
 
-How often is enough? [Buffer looked at more than 2 million LinkedIn posts](https://buffer.com/resources/how-often-to-post-on-linkedin/) and found that in weeks with two to five posts, accounts got more impressions per post than in weeks with one. So two a week is a good place to be. If you'd like help finding things to say, our guide to [founder-led content](/blog/founder-led-content-actionable-strategies-for-early-stage-startups) is full of prompts.
+As for how often, [Buffer looked at more than 2 million LinkedIn posts](https://buffer.com/resources/how-often-to-post-on-linkedin/) and found that in weeks with two to five posts, accounts got more impressions per post than in weeks with one. So two a week is a good place to be. If you'd like help finding things to say, our guide to [founder-led content](/blog/founder-led-content-actionable-strategies-for-early-stage-startups) is full of prompts.
 
-## Write ahead, and have a second pair of eyes
+## How to Review Your Posts During a Fundraise
 
-During a raise, a post can say too much without meaning to. A line such as "big news coming soon" or a revenue number that doesn't match the deck can lead to an awkward question.
+Have a second person read every post before it goes out, because a post can say too much without meaning to. A line such as "big news coming soon" or a revenue number that doesn't match the deck can lead to an awkward question.
 
-A simple habit fixes this: nobody posts alone. In Capybaroar, you can turn on [approvals](/post-approval) for your brand on the Pro plan ($49 a month), so a teammate's posts wait until you or a cofounder says yes. Your lawyer can check them through a review link, with no account needed. One detail to know is that Capybaroar lets owners and admins post without that step, so ask your cofounder to read your own drafts before you schedule them.
+A scheduler with an approval step makes this easier to stick to. In Capybaroar, you can turn on [approvals](/post-approval) for your brand on the Pro plan ($49 a month), so a teammate's posts wait until you or a cofounder says yes. Your lawyer can check them through a review link, with no account needed. One detail to know is that Capybaroar lets owners and admins post without that step, so ask your cofounder to read your own drafts before you schedule them.
 
 ::capy approvals | A second look before anything goes public | Draft your posts early in Capybaroar, let the right person approve them, and have them go out on the days you picked while you're in meetings. | /post-approval | See approvals
 
@@ -135,25 +139,25 @@ If you only post on LinkedIn, its own free scheduler can book posts up to three 
 
 ::product perceptric | If you can't find the hours to write during a raise, you can hand your LinkedIn and X posts to a team while you keep the final say.
 
-## How to tell if the right people are reading
+## How to See If Investors Read Your LinkedIn Posts
 
-Likes won't tell you much here. LinkedIn's [post analytics](https://www.linkedin.com/help/linkedin/answer/a516971) can show the job titles, companies and industries of the people who saw a post, and what share of views came from outside your network. If you start to see investors, founders and future customers in that list, you're reaching the right crowd even when the numbers are small.
+LinkedIn's [post analytics](https://www.linkedin.com/help/linkedin/answer/a516971) can show the job titles, companies and industries of the people who saw a post, and what share of views came from outside your network. If you start to see investors, founders and future customers in that list, you're reaching the right crowd, even when the numbers are small and there aren't many likes.
 
 Keep a short note of every conversation that mentions a post. "I saw what you wrote about hospital scheduling" is worth more to you than a thousand views from strangers.
 
-## Two posts before your next investor meeting
+## Conclusion
 
-Tonight, fix your headline. This weekend, write one progress update and one customer story using the templates above, and book them for next week. You'll walk into your meetings knowing that whoever looks you up will find someone who's building something real. Good luck with the raise, we're rooting for you.
+Good social media during a fundraise is a steady record of real progress, and anything about the round itself goes to your lawyer first. If you'd like an easy place to begin, fix your headline tonight. Then this weekend, write one progress update and one customer story using the templates above, and book them for next week. You'll walk into your meetings knowing that whoever looks you up will find someone who's building something real. Good luck with the raise, we're rooting for you.
 
 ## FAQ
 
-### Should I say that I'm raising money on LinkedIn?
+### Should I post on LinkedIn that I'm raising money?
 Ask your lawyer first, because the rules depend on your country and on how the round is set up. Many founders keep it private and let their progress posts do the talking.
 
-### When should we announce the round?
+### When should a startup announce a funding round?
 After the documents are signed and your investors have agreed on the date and wording. Some teams wait a few weeks, so the news lines up with a launch or open jobs.
 
-### Do investors care about follower counts?
+### Do investors care about a startup's follower count?
 It depends on the investor and the business. For a consumer brand, an audience can be part of the story. For most business software, what you say and who reads it will likely matter more than the count.
 
 ### Is X or LinkedIn better for a fundraise?

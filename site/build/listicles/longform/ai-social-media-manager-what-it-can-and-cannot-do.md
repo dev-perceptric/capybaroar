@@ -30,7 +30,7 @@ An AI social media manager is good at jobs with a clear start and finish, where 
 - **Reading your numbers.** Ask "what did our best posts have in common?" and you'll get an answer in plain words, with the posts named.
 - **The small chores.** Finding a free slot, moving a post, making a second version of something.
 
-## What an AI Social Media Manager Needs From You
+## What an AI Social Media Manager Needs from You
 
 An AI social media manager needs your facts, a few of your real posts and a short update each week. It can do the jobs below, but only as well as the information you give it, and a lot of the disappointment with AI comes from skipping this part.
 

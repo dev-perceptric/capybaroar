@@ -97,7 +97,7 @@ Try to do your replies at the same time each day, with your coffee for example. 
 
 As for what decides who appears in Discover, we don't know the details, so we'd put your energy into things you control. Bluesky said in [January 2026](https://bsky.social/about/blog/01-26-2026-whats-next-at-bluesky) that it planned to improve Discover and its suggestions of who to follow, and both could help smaller accounts be found.
 
-## How to Stay Active on Bluesky With a Scheduler
+## How to Stay Active on Bluesky with a Scheduler
 
 You can write your Bluesky posts ahead and schedule them, which leaves your 15 minutes a day free for replies. The conversations still need you there.
 

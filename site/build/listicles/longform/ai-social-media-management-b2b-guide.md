@@ -75,7 +75,7 @@ Before AI writes your B2B posts, give it a voice note, a claims sheet and a list
 
 The claims sheet does the most for you. When the AI has a list of approved facts, you can ask it to use only those, and checking a draft becomes a matter of comparing two pages.
 
-## Weekly B2B Social Media Schedule With AI
+## Weekly B2B Social Media Schedule with AI
 
 A weekly B2B schedule can move from topics on Monday to approval on Thursday, with one marketer giving it about half an hour a day. Here's how the same dental software company might run its week. You can adjust the days to suit you.
 

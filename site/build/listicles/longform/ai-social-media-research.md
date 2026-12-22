@@ -52,7 +52,7 @@ You can get social media research data from your own posts, comments, reviews an
 
 If you want to understand people who don't follow you yet, that's a slightly different job, and we cover it in [audience research for social media](/blog/audience-research-social-media).
 
-## How to Do Social Media Research With AI
+## How to Do Social Media Research with AI
 
 To do social media research with AI, write one question, collect the comments that could answer it, ask for themes with quotes, and check a sample by hand. Here's how an afternoon could go. Say you run a small tea brand, sales of your sleepy blend are slowing, and you want to know what's behind it.
 

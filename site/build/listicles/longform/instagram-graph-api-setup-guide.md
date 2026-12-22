@@ -71,7 +71,7 @@ curl "https://graph.instagram.com/IG_ID/media?access_token=YOUR_TOKEN"
 
 Meta's own examples include a version number in the address. It's a good habit to add the current one from their docs, so your code keeps behaving the same when Meta releases a new version.
 
-## How to Publish an Instagram Post With the API
+## How to Publish an Instagram Post with the API
 
 Publishing an Instagram post with the API takes two calls. First you create a container, which is a post that's prepared and not yet visible. Then you publish it. Your token needs two permissions for this: `instagram_business_basic` and `instagram_business_content_publish`.
 

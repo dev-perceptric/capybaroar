@@ -1,5 +1,5 @@
 ---
-title: 3 Ways to Share Social Media Account Access With Your Team
+title: 3 Ways to Share Social Media Account Access with Your Team
 desc: How to share social media account access with your team without sharing a password. Steps for Facebook, LinkedIn, X, YouTube and Pinterest, plus two other ways.
 keyword: share social media account access with team
 tags: teams, account access, security
@@ -34,7 +34,7 @@ Facebook Pages, LinkedIn Pages, X, YouTube and Pinterest all let you add people 
 | Instagram | Through a Meta business portfolio | Works alongside your Facebook Page |
 | TikTok | Only for ads, through Business Center | Use a scheduling tool for everyday posts |
 
-## Way 1: Share Access With the Network's Own Roles
+## Way 1: Share Access with the Network's Own Roles
 
 Adding people with the network's own roles is the safest way to share access, because everyone logs in as themselves. You can see who's on the list, and when someone leaves you remove one person and nothing else changes.
 
@@ -113,7 +113,7 @@ The number of people depends on the plan. Capybaroar's Solo plan has 1 seat and 
 
 Some jobs still happen in the network's own app, such as changing a profile photo or going live, so one or two people will need Way 1 as well.
 
-## Way 3: Share a Social Media Login With a Password Manager
+## Way 3: Share a Social Media Login with a Password Manager
 
 A password manager is a much safer way to share a login than a chat message. It's an app that stores logins in a locked place and shares them with people you choose, often without showing them the password itself. You might need one when an account has no roles, or when a person really does need the app on their phone.
 

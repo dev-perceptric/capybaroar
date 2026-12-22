@@ -51,7 +51,7 @@ PDF carousels on LinkedIn are documents people swipe through. Typefully calls it
 X's [automation rules](https://help.x.com/en/rules-and-policies/x-automation) want people to opt in before they get automated replies, with an easy way to stop. If you use automatic messages, say in the post exactly what people will receive when they reply. It's polite, and it keeps your account out of trouble.
 ::end
 
-## How to Use Typefully With Claude or ChatGPT
+## How to Use Typefully with Claude or ChatGPT
 
 You can connect Typefully to Claude or ChatGPT through its MCP server, which is a safe connection between an AI app and your account. It works with Cursor and Notion too, and it's included even in the free plan, so Typefully is ahead of many tools here. You can write "Create a LinkedIn post and a tweet from this" and find both waiting as drafts.
 

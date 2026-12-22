@@ -1,5 +1,5 @@
 ---
-title: How to Check Client Account Health With Capybaroar
+title: How to Check Client Account Health with Capybaroar
 desc: A five-part client account health check for agencies, with where to look in Capybaroar, a prompt for the AI agent, and messages to send when things slip.
 keyword: client account health
 tags: capybaroar, agency, client management, reporting

@@ -1,5 +1,5 @@
 ---
-title: How to Schedule Social Posts From ChatGPT (2027)
+title: How to Schedule Social Posts from ChatGPT (2027)
 desc: How to schedule social posts from ChatGPT in three ways, with steps for plugins, custom MCP connections and a simple CSV file that works on any plan.
 keyword: schedule social posts from chatgpt
 tags: chatgpt, scheduling, mcp
@@ -20,7 +20,7 @@ ChatGPT can't publish to your social accounts by itself, so you pair it with a s
 - **CSV file:** works on any plan, and it's great for a whole month at once.
 ::end
 
-## 3 Ways to Schedule Social Posts From ChatGPT
+## 3 Ways to Schedule Social Posts from ChatGPT
 
 You can schedule posts from ChatGPT with a plugin, a custom MCP server or a CSV file. This table shows what each one needs, so you can see which fits your plan.
 
@@ -32,7 +32,7 @@ You can schedule posts from ChatGPT with a plugin, a custom MCP server or a CSV 
 | Works on your phone | Depends on the plugin | No, web only | Yes, if you can save the file |
 | Best for | Everyday planning | Teams with their own tools | Big batches |
 
-## How to Schedule Posts With a ChatGPT Plugin
+## How to Schedule Posts with a ChatGPT Plugin
 
 To schedule posts with a plugin, you install your scheduler from ChatGPT's plugin directory and sign in to it. Buffer, Metricool and Hootsuite are among the schedulers with an official one. You may also see older names in guides, because ChatGPT used to call plugins apps, and connectors before that.
 
@@ -46,7 +46,7 @@ These are [OpenAI's steps](https://help.openai.com/en/articles/20001256-plugins-
 
 If your scheduler isn't in the list, it may not have a plugin yet, or your workspace admin may have limited which ones you can add. Both are common, and one of the next two ways will usually work.
 
-## How to Connect ChatGPT to a Scheduler With MCP
+## How to Connect ChatGPT to a Scheduler with MCP
 
 If your scheduler isn't in the directory, you can add its server address to ChatGPT as a custom MCP server. MCP is a shared standard that lets AI apps use other tools. [OpenAI's help page](https://help.openai.com/en/articles/12584461) describes custom servers for Business and Enterprise or Edu workspaces, on the web version. On Business, an admin or owner has to add it.
 
@@ -66,7 +66,7 @@ Older guides, and our own setup page, describe a switch called **Developer mode*
 
 Our [ChatGPT page](/chatgpt) shows the Capybaroar side of the setup, along with a few things to ask for first.
 
-## How to Schedule ChatGPT Posts With a CSV File
+## How to Schedule ChatGPT Posts with a CSV File
 
 You can ask ChatGPT to write your posts as a CSV, which is a plain spreadsheet file, and upload it to your scheduler. ChatGPT puts the posts into the right columns and you save the file. It's a bit old-fashioned, and it works well for a full month at once.
 
@@ -117,7 +117,7 @@ Use [scheduler]. Show me next week's posts by day. Tell me where two similar pos
 
 By default, ChatGPT asks for a confirmation before actions that change something. It can feel slow, but it's worth reading each one, because that's your chance to spot a wrong date.
 
-## Common Problems When Scheduling Posts From ChatGPT
+## Common Problems When Scheduling Posts from ChatGPT
 
 When a post doesn't show up or has the wrong time, the cause is often a plugin that's off in that chat or a missing time zone. Here's what to check:
 

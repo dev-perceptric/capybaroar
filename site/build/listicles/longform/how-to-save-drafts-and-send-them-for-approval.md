@@ -47,7 +47,7 @@ Capybaroar also remembers what you type as you go, but only in the browser you'r
 
 **Save draft** never sends a request. If you've been waiting two days for an answer, check the color of the post first. Gray means your reviewer hasn't been asked yet.
 
-## How to Turn On Post Approval for a Brand
+## How to Turn on Post Approval for a Brand
 
 An owner or admin turns on post approval once for each brand, in the brand settings.
 

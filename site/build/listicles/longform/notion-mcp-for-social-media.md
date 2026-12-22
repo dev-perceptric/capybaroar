@@ -100,7 +100,7 @@ Find rows in "Social posts" with a publish date in the past and a status other t
 
 Three of the four ask the assistant to report first. It's a good habit in a shared workspace, because your teammates see every change too.
 
-## How to Publish Social Media Posts From Notion
+## How to Publish Social Media Posts from Notion
 
 To publish posts from Notion, you pass them to a scheduler, either through MCP or as a CSV file. The better one for you depends on how many posts you make.
 

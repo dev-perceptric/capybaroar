@@ -91,7 +91,7 @@ A team can share a LinkedIn company Page without mix-ups if everyone agrees on w
 
 If a client or a manager needs to approve every post, a shared document can work for a while. It gets tiring once people start asking which version is the latest.
 
-## How to Schedule LinkedIn Page Posts With Capybaroar
+## How to Schedule LinkedIn Page Posts with Capybaroar
 
 To schedule LinkedIn Page posts with Capybaroar, connect the Page as a channel, write your post on the calendar and choose a time. Capybaroar is our own scheduler, so please compare it with LinkedIn's free one before you pay for anything. It's worth a look when you have several people, several channels, or the kinds of post LinkedIn won't book.
 

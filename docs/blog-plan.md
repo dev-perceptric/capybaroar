@@ -481,8 +481,8 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | # | Title | Slug | Type | Status | Note |
 |---|---|---|---|---|---|
 | 291 | Capybaroar MCP Review: Schedule Posts From Claude and ChatGPT (2027) | `capybaroar-mcp-review-schedule-posts-from-claude-and-chatgpt` | guide | todo |  |
-| 292 | How to Connect Claude to Your Social Media Calendar With MCP | `how-to-connect-claude-to-your-social-media-calendar-with-mcp` | guide | scheduled 2027-04-06 10:12 UTC |  |
-| 293 | How to Schedule Social Posts From ChatGPT (2027) | `how-to-schedule-social-posts-from-chatgpt` | guide | scheduled 2027-01-24 12:46 UTC |  |
+| 292 | How to Connect Claude to Your Social Media Calendar with MCP | `how-to-connect-claude-to-your-social-media-calendar-with-mcp` | guide | scheduled 2027-04-06 10:12 UTC |  |
+| 293 | How to Schedule Social Posts from ChatGPT (2027) | `how-to-schedule-social-posts-from-chatgpt` | guide | scheduled 2027-01-24 12:46 UTC |  |
 | 294 | 10 Best MCP Servers for Marketing Teams in 2027 | `mcp-servers-for-marketing-teams` | guide | todo |  |
 | 295 | 9 Best Social Media MCP Servers (2027) | `social-media-mcp-servers` | guide | todo |  |
 | 296 | Best MCP Servers for Business, Sales and Marketing (2027) | `mcp-servers-for-business-sales-and-marketing` | guide | todo |  |
@@ -498,7 +498,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 301 | Later MCP: Does It Exist, and What to Use Instead | `later-mcp-how-it-works-and-alternatives` | guide | scheduled 2027-02-09 09:29 UTC |  |
 | 302 | Sprout Social MCP: Features, Setup and Alternatives | `sprout-social-mcp-features-setup-and-alternatives` | guide | scheduled 2027-02-14 17:05 UTC |  |
 | 303 | API vs MCP for Social Media: What Is the Difference? | `api-vs-mcp-for-social-media-what-is-the-difference` | guide | scheduled 2027-02-02 09:48 UTC |  |
-| 304 | How to Create an MCP Server for Social Posting: Step-by-Step Guide | `how-to-create-an-mcp-server-for-social-posting-step-by-step-guide` | guide | scheduled 2027-01-19 18:23 UTC |  |
+| 304 | How to Create an MCP Server for Social Posting (Step by Step) | `how-to-create-an-mcp-server-for-social-posting-step-by-step-guide` | guide | scheduled 2027-01-19 18:23 UTC |  |
 | 305 | 10 Best AI Agents for Social Media in 2027 | `ai-agents-for-social-media` | guide | todo |  |
 | 306 | 12 Examples of AI Agents Running Social Media in 2027 | `examples-of-ai-agents-running-social-media` | guide | todo |  |
 | 307 | How Do AI Agents Work? The Agent Loop Explained for Marketers | `how-do-ai-agents-work-the-agent-loop-explained-for-marketers` | guide | scheduled 2027-04-07 16:55 UTC |  |
@@ -510,14 +510,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | Note |
 |---|---|---|---|---|---|
-| 311 | Claude for Social Media: 7 Workflows With Prompts and Examples | `claude-for-social-media-7-workflows-with-prompts-and-examples` | guide | scheduled 2027-03-03 09:17 UTC |  |
+| 311 | Claude for Social Media Marketing: 7 Workflows with Prompts | `claude-for-social-media-7-workflows-with-prompts-and-examples` | guide | scheduled 2027-03-03 09:17 UTC |  |
 | 312 | ChatGPT for Social Media: 8 Workflows, Prompts and Tools | `chatgpt-for-social-media-8-workflows-prompts-and-tools` | guide | scheduled 2027-02-02 21:25 UTC |  |
 | 313 | n8n Social Media Automation: 6 Best Workflows to Build | `n8n-social-media-automation-best-workflows-to-build` | guide | scheduled 2027-03-10 15:36 UTC |  |
 | 314 | Social Media Webhooks: How They Work, Use Cases and Setup | `social-media-webhooks-how-they-work-use-cases-and-setup` | guide | scheduled 2027-03-23 20:56 UTC |  |
 | 315 | Zapier vs Make vs n8n for Social Media Automation | `zapier-vs-make-vs-n8n-for-social-media-automation` | guide | scheduled 2027-03-22 18:53 UTC |  |
 | 316 | Generative AI for Social Media Marketing (Use Cases and Tools) | `generative-ai-for-social-media-marketing-use-cases-and-tools` | guide | scheduled 2027-03-12 09:26 UTC |  |
-| 317 | How to Use AI to Repurpose One Blog Post Into 20 Social Posts | `how-to-use-ai-to-repurpose-one-blog-post-into-20-social-posts` | guide | scheduled 2027-02-15 15:25 UTC |  |
-| 318 | AI Infographics: How to Turn Brand Data Into Shareable Visuals | `ai-infographics-how-to-turn-brand-data-into-shareable-visuals` | guide | scheduled 2027-03-14 19:10 UTC |  |
+| 317 | How to Use AI to Repurpose One Blog Post into 20 Social Posts | `how-to-use-ai-to-repurpose-one-blog-post-into-20-social-posts` | guide | scheduled 2027-02-15 15:25 UTC |  |
+| 318 | AI Infographics: How to Make One from Your Own Data | `ai-infographics-how-to-turn-brand-data-into-shareable-visuals` | guide | scheduled 2027-03-14 19:10 UTC |  |
 | 319 | How to Keep Your Brand Voice When Using AI for Social Posts | `how-to-keep-your-brand-voice-when-using-ai-for-social-posts` | guide | scheduled 2027-03-28 12:17 UTC |  |
 | 320 | How to Schedule LinkedIn Posts (2027 Guide) | `how-to-schedule-linkedin-posts` | guide | scheduled 2027-02-26 10:47 UTC |  |
 
@@ -528,7 +528,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 321 | How to Schedule LinkedIn Company Page Posts | `how-to-schedule-linkedin-company-page-posts` | guide | scheduled 2027-01-27 13:20 UTC |  |
 | 322 | How to Schedule LinkedIn Carousels (PDF Posts) | `how-to-schedule-linkedin-carousels-pdf-posts` | guide | scheduled 2027-02-02 16:03 UTC |  |
 | 323 | How to Schedule Instagram Posts, Reels and Stories | `how-to-schedule-instagram-posts-reels-and-stories` | guide | scheduled 2027-01-23 18:24 UTC |  |
-| 324 | How to Schedule Instagram Carousels in 2027 | `how-to-schedule-instagram-carousels` | guide | scheduled 2027-02-15 17:20 UTC |  |
+| 324 | How to Schedule a Carousel Post on Instagram (2027) | `how-to-schedule-instagram-carousels` | guide | scheduled 2027-02-15 17:20 UTC |  |
 | 325 | How to Schedule TikTok Videos (Desktop and Mobile) | `how-to-schedule-tiktok-videos-desktop-and-mobile` | guide | scheduled 2027-03-26 12:28 UTC |  |
 | 326 | How to Schedule Tweets and Threads on X | `how-to-schedule-tweets-and-threads-on-x` | guide | scheduled 2027-03-27 14:52 UTC |  |
 | 327 | How to Schedule Facebook Posts and Reels (2027 Guide) | `how-to-schedule-facebook-posts-and-reels` | guide | scheduled 2027-02-05 08:42 UTC |  |
@@ -542,10 +542,10 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 331 | How to Schedule Bluesky Posts | `how-to-schedule-bluesky-posts` | guide | scheduled 2027-02-16 16:18 UTC |  |
 | 332 | How to Schedule Google Business Profile Posts | `how-to-schedule-google-business-profile-posts` | guide | scheduled 2027-03-25 14:07 UTC |  |
-| 333 | How to Post to Multiple Social Accounts at Once | `how-to-post-to-multiple-social-accounts-at-once` | guide | scheduled 2027-02-20 17:58 UTC |  |
-| 334 | Does the Algorithm Penalize Cross-Posting? How to Do It Well | `how-to-cross-post-without-getting-penalized-by-the-algorithm` | guide | scheduled 2027-03-31 13:51 UTC |  |
-| 335 | How to Bulk Schedule Social Posts From a CSV | `how-to-bulk-schedule-social-posts-from-a-csv` | guide | scheduled 2027-01-04 07:39 UTC |  |
-| 336 | How to Add a First Comment to Scheduled Posts | `how-to-add-a-first-comment-to-scheduled-posts` | guide | scheduled 2027-02-14 20:46 UTC |  |
+| 333 | How to Post to Multiple Social Media Accounts at Once | `how-to-post-to-multiple-social-accounts-at-once` | guide | scheduled 2027-02-20 17:58 UTC |  |
+| 334 | How to Cross-Post Without Getting Penalized by the Algorithm | `how-to-cross-post-without-getting-penalized-by-the-algorithm` | guide | scheduled 2027-03-31 13:51 UTC |  |
+| 335 | How to Bulk Schedule Social Posts from a CSV | `how-to-bulk-schedule-social-posts-from-a-csv` | guide | scheduled 2027-01-04 07:39 UTC |  |
+| 336 | How to Schedule a First Comment on Instagram and LinkedIn | `how-to-add-a-first-comment-to-scheduled-posts` | guide | scheduled 2027-02-14 20:46 UTC |  |
 | 337 | How to Tag People and Brands in Scheduled Posts | `how-to-tag-people-and-brands-in-scheduled-posts` | guide | scheduled 2027-03-06 14:03 UTC |  |
 | 338 | Best Time to Post on LinkedIn in 2027 | `time-to-post-on-linkedin` | guide | scheduled 2027-03-02 21:03 UTC |  |
 | 339 | Best Time to Post on Instagram in 2027 | `time-to-post-on-instagram` | guide | scheduled 2027-04-10 19:43 UTC |  |
@@ -558,9 +558,9 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 341 | Best Time to Post on X in 2027 | `time-to-post-on-x` | guide | scheduled 2027-02-08 15:51 UTC |  |
 | 342 | Best Time to Post on Facebook in 2027 | `time-to-post-on-facebook` | guide | scheduled 2027-01-09 07:53 UTC |  |
 | 343 | Best Time to Post on Pinterest in 2027 | `time-to-post-on-pinterest` | guide | scheduled 2027-04-08 08:49 UTC |  |
-| 344 | How Often Should You Post on Each Social Network? (2027) | `how-often-should-you-post-on-each-social-network` | guide | scheduled 2027-01-17 19:37 UTC |  |
+| 344 | How Often Should You Post on Social Media in 2027? | `how-often-should-you-post-on-each-social-network` | guide | scheduled 2027-01-17 19:37 UTC |  |
 | 345 | LinkedIn Character Limits and Image Sizes (2027 Cheat Sheet) | `linkedin-character-limits-and-image-sizes` | guide | scheduled 2027-03-29 18:12 UTC |  |
-| 346 | Instagram Image and Video Sizes (2027 Cheat Sheet) | `instagram-image-and-video-sizes` | guide | scheduled 2027-01-03 12:47 UTC |  |
+| 346 | Instagram Image Size Guide for 2027: Posts, Stories and Reels | `instagram-image-and-video-sizes` | guide | scheduled 2027-01-03 12:47 UTC |  |
 | 347 | TikTok Video Specs and Limits (2027) | `tiktok-video-specs-and-limits` | guide | scheduled 2027-01-12 15:58 UTC |  |
 | 348 | X Character Limits, Image Sizes and Video Specs (2027) | `x-character-limits-image-sizes-and-video-specs` | guide | scheduled 2027-02-07 17:35 UTC |  |
 | 349 | Social Media Image Sizes for Every Platform (2027) | `social-media-image-sizes-for-every-platform` | guide | scheduled 2027-03-14 10:45 UTC |  |
@@ -576,7 +576,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 354 | How to Grow on Threads in 2027 | `how-to-grow-on-threads` | guide | scheduled 2027-01-31 21:41 UTC |  |
 | 355 | How to Grow on Bluesky in 2027 | `how-to-grow-on-bluesky` | guide | scheduled 2027-03-17 20:09 UTC |  |
 | 356 | LinkedIn Content Strategy: 8-Step Guide (2027) | `linkedin-content-strategy-8-step-guide` | guide | scheduled 2027-04-10 12:18 UTC |  |
-| 357 | Instagram Content Strategy for B2B Brands | `instagram-content-strategy-for-b2b-brands` | guide | scheduled 2027-03-04 09:15 UTC |  |
+| 357 | B2B Instagram Strategy: What to Post, with a Sample Week | `instagram-content-strategy-for-b2b-brands` | guide | scheduled 2027-03-04 09:15 UTC |  |
 | 358 | TikTok for B2B: Does It Work in 2027? | `tiktok-for-b2b-does-it-work` | guide | scheduled 2027-02-12 19:42 UTC |  |
 | 359 | How to Use LinkedIn for Business in 2027 | `how-to-use-linkedin-for-business` | guide | scheduled 2027-03-05 12:10 UTC |  |
 | 360 | How to Write a LinkedIn Post That Gets Comments | `how-to-write-a-linkedin-post-that-gets-comments` | guide | scheduled 2027-03-15 17:17 UTC |  |
@@ -591,10 +591,10 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 364 | How to See Who Viewed Your LinkedIn Post | `how-to-see-who-viewed-your-linkedin-post` | guide | scheduled 2027-03-28 17:20 UTC |  |
 | 365 | How to Delete or Edit a Scheduled Post on Every Platform | `how-to-delete-or-edit-a-scheduled-post-on-every-platform` | guide | scheduled 2027-02-17 08:50 UTC |  |
 | 366 | How to Recover a Hacked Instagram or Facebook Business Account | `how-to-recover-a-hacked-instagram-or-facebook-business-account` | guide | scheduled 2027-03-24 14:38 UTC |  |
-| 367 | Social Media Content Calendar: Template and Guide (2027) | `social-media-content-calendar-template-and-guide` | guide | scheduled 2027-02-23 15:25 UTC |  |
-| 368 | How to Build a Social Media Content Plan From Scratch | `how-to-build-a-social-media-content-plan-from-scratch` | guide | scheduled 2027-02-01 08:55 UTC |  |
+| 367 | Social Media Content Calendar Template and Guide (2027) | `social-media-content-calendar-template-and-guide` | guide | scheduled 2027-02-23 15:25 UTC |  |
+| 368 | How to Build a Social Media Content Plan (with Template) | `how-to-build-a-social-media-content-plan-from-scratch` | guide | scheduled 2027-02-01 08:55 UTC |  |
 | 369 | Social Media Approval Workflow: How to Set One Up | `social-media-approval-workflow-how-to-set-one-up` | guide | scheduled 2027-03-23 16:16 UTC |  |
-| 370 | How to Manage Social Media for Multiple Clients | `how-to-manage-social-media-for-multiple-clients` | guide | scheduled 2027-03-16 17:45 UTC |  |
+| 370 | How to Manage Social Media Accounts for Multiple Clients | `how-to-manage-social-media-for-multiple-clients` | guide | scheduled 2027-03-16 17:45 UTC |  |
 
 ### Batch 38: Strategy and Workflow Guides
 
@@ -602,43 +602,43 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 371 | How to Onboard a New Social Media Client in 7 Days | `how-to-onboard-a-new-social-media-client-in-7-days` | guide | scheduled 2027-01-24 07:16 UTC |  |
 | 372 | Social Media Retainer Pricing: What Agencies Charge in 2027 | `social-media-retainer-pricing-what-agencies-charge` | guide | scheduled 2027-04-06 16:58 UTC |  |
-| 373 | How to Write a Social Media Proposal That Wins Clients | `how-to-write-a-social-media-proposal-that-wins-clients` | guide | scheduled 2027-01-18 10:14 UTC |  |
-| 374 | How to Build a Social Media Report Clients Actually Read | `how-to-build-a-social-media-report-clients-actually-read` | guide | scheduled 2027-02-07 06:59 UTC |  |
+| 373 | How to Write a Social Media Proposal (Template and Examples) | `how-to-write-a-social-media-proposal-that-wins-clients` | guide | scheduled 2027-01-18 10:14 UTC |  |
+| 374 | How to Make a Social Media Report for Clients (with Example) | `how-to-build-a-social-media-report-clients-actually-read` | guide | scheduled 2027-02-07 06:59 UTC |  |
 | 375 | 17 Social Media KPIs to Track in 2027 | `social-media-kpis-to-track` | guide | scheduled 2027-02-15 12:17 UTC |  |
 | 376 | What Is a Good Engagement Rate on Each Platform? (2027) | `what-is-a-good-engagement-rate-on-each-platform` | guide | scheduled 2027-02-24 15:12 UTC |  |
 | 377 | Social Media ROI: How to Measure and Prove It | `social-media-roi-how-to-measure-and-prove-it` | guide | scheduled 2027-03-25 07:46 UTC |  |
 | 378 | Social Media Audit: Step-by-Step Guide and Template | `social-media-audit-step-by-step-guide-and-template` | guide | scheduled 2027-01-04 10:20 UTC |  |
-| 379 | Content Repurposing: The Full Guide (2027) | `content-repurposing-the-full-guide` | guide | scheduled 2027-03-09 21:17 UTC |  |
-| 380 | Content Pillars: What They Are and How to Pick Yours | `content-pillars-what-they-are-and-how-to-pick-yours` | guide | scheduled 2027-01-19 14:40 UTC |  |
+| 379 | Content Repurposing: What It Is, Examples and How to Do It | `content-repurposing-the-full-guide` | guide | scheduled 2027-03-09 21:17 UTC |  |
+| 380 | Content Pillars: What They Are, Examples and How to Choose | `content-pillars-what-they-are-and-how-to-pick-yours` | guide | scheduled 2027-01-19 14:40 UTC |  |
 
 ### Batch 39: Strategy and Workflow Guides
 
 | # | Title | Slug | Type | Status | Note |
 |---|---|---|---|---|---|
 | 381 | Evergreen Content Queues: How to Recycle Your Best Posts | `evergreen-content-queues-how-to-recycle-your-best-posts` | guide | scheduled 2027-01-02 06:10 UTC |  |
-| 382 | How to Plan a Product Launch on Social Media | `how-to-plan-a-product-launch-on-social-media` | guide | scheduled 2027-03-20 06:37 UTC |  |
+| 382 | Product Launch Social Media Plan: 4-Week Timeline and Templates | `how-to-plan-a-product-launch-on-social-media` | guide | scheduled 2027-03-20 06:37 UTC |  |
 | 383 | How to Run a Social Media Campaign in 30 Days | `how-to-run-a-social-media-campaign-in-30-days` | guide | scheduled 2027-02-19 16:29 UTC |  |
 | 384 | Social Media Crisis Plan: Template and Examples | `social-media-crisis-plan-template-and-examples` | guide | scheduled 2027-02-25 16:22 UTC |  |
 | 385 | Social Media Policy for Employees: Template (2027) | `social-media-policy-for-employees-template` | guide | scheduled 2027-02-03 16:22 UTC |  |
-| 386 | Employee Advocacy: How to Get Your Team Posting | `employee-advocacy-how-to-get-your-team-posting` | guide | scheduled 2027-02-12 07:55 UTC |  |
+| 386 | Employee Advocacy: What It Is and How to Start a Program | `employee-advocacy-how-to-get-your-team-posting` | guide | scheduled 2027-02-12 07:55 UTC |  |
 | 387 | Founder-Led Content: Strategies for Early-Stage Startups (2027) | `founder-led-content-actionable-strategies-for-early-stage-startups` | guide | scheduled 2027-01-16 09:03 UTC |  |
 | 388 | Thought Leadership on LinkedIn: A Practical Guide (2027) | `thought-leadership-on-linkedin-the-expert-guide` | guide | scheduled 2027-01-20 07:07 UTC |  |
 | 389 | B2B Social Media Marketing: The Full Guide (2027) | `b2b-social-media-marketing-the-full-guide` | guide | scheduled 2027-01-14 21:29 UTC |  |
-| 390 | Social Selling: Strategies and Best Tools in 2027 | `social-selling-strategies-and-best-tools` | guide | scheduled 2027-03-16 11:40 UTC |  |
+| 390 | Social Selling Strategies: 6 Examples and the Best Tools (2027) | `social-selling-strategies-and-best-tools` | guide | scheduled 2027-03-16 11:40 UTC |  |
 
 ### Batch 40: Strategy and Workflow Guides
 
 | # | Title | Slug | Type | Status | Note |
 |---|---|---|---|---|---|
 | 391 | Social Media for Lead Generation: 11 Strategies (2027) | `social-media-for-lead-generation-11-strategies` | guide | scheduled 2027-01-25 17:36 UTC |  |
-| 392 | How to Turn Social Followers Into Email Subscribers | `how-to-turn-social-followers-into-email-subscribers` | guide | scheduled 2027-04-08 12:38 UTC |  |
+| 392 | How to Turn Social Followers into Email Subscribers | `how-to-turn-social-followers-into-email-subscribers` | guide | scheduled 2027-04-08 12:38 UTC |  |
 | 393 | Organic vs Paid Social: Where to Spend Your Budget | `organic-vs-paid-social-where-to-spend-your-budget` | guide | scheduled 2027-04-02 15:23 UTC |  |
 | 394 | User-Generated Content: How to Collect and Schedule It | `user-generated-content-how-to-collect-and-schedule-it` | guide | scheduled 2027-01-10 06:30 UTC |  |
 | 395 | Influencer Marketing for Small Brands: A Starter Guide | `influencer-marketing-for-small-brands-a-starter-guide` | guide | scheduled 2027-02-27 19:57 UTC |  |
 | 396 | Social Media Accessibility: Alt Text, Captions and Contrast | `social-media-accessibility-alt-text-captions-and-contrast` | guide | scheduled 2027-01-13 21:48 UTC |  |
 | 397 | Hashtag Strategy in 2027: Do Hashtags Still Matter? | `hashtag-strategy-do-hashtags-still-matter` | guide | scheduled 2027-01-30 21:24 UTC |  |
 | 398 | How to Write Social Media Captions That Convert | `how-to-write-social-media-captions-that-convert` | guide | scheduled 2027-01-13 09:31 UTC |  |
-| 399 | 40 Social Media Post Ideas for When You Run Dry | `social-media-post-ideas-for-when-you-run-dry` | guide | scheduled 2027-04-05 12:51 UTC |  |
+| 399 | 40 Social Media Post Ideas for Small Business (with Examples) | `social-media-post-ideas-for-when-you-run-dry` | guide | scheduled 2027-04-05 12:51 UTC |  |
 | 400 | 30 LinkedIn Post Templates for B2B Brands | `linkedin-post-templates-for-b2b-brands` | guide | scheduled 2027-02-23 14:30 UTC |  |
 
 ### Batch 41: Strategy and Workflow Guides
@@ -735,16 +735,16 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | Note |
 |---|---|---|---|---|---|
-| 461 | Capybaroar Review (2027): The Full Breakdown, From Its Makers | `capybaroar-review-the-full-breakdown` | review | scheduled 2027-02-22 17:18 UTC |  |
+| 461 | Capybaroar Review (2027): Features, Pricing, Pros and Cons | `capybaroar-review-the-full-breakdown` | review | scheduled 2027-02-22 17:18 UTC |  |
 | 462 | Capybaroar Pricing Explained (2027) | `capybaroar-pricing-explained` | review | scheduled 2027-03-29 21:57 UTC |  |
 | 463 | How to Use Capybaroar AI: Features Explained | `how-to-use-capybaroar-ai-features-explained` | review | scheduled 2027-02-08 21:47 UTC |  |
 | 464 | CapyInfographic: How to Make On-Brand Infographics in Minutes | `capyinfographic-how-to-make-on-brand-infographics-in-minutes` | review | todo |  |
 | 465 | How to Connect Your Social Channels to Capybaroar | `how-to-connect-your-social-channels-to-capybaroar` | tutorial | scheduled 2027-03-18 07:30 UTC |  |
-| 466 | How to Set Up Channel Groups for Each Client | `how-to-set-up-channel-groups-for-each-client` | tutorial | scheduled 2027-02-01 15:37 UTC |  |
-| 467 | How to Use the Queue and Next Available Slot | `how-to-use-the-queue-and-next-available-slot` | tutorial | scheduled 2027-01-11 16:29 UTC |  |
-| 468 | How to Save Drafts and Send Them for Approval | `how-to-save-drafts-and-send-them-for-approval` | tutorial | scheduled 2027-03-07 15:45 UTC |  |
+| 466 | How to Set Up Social Media Channel Groups for Each Client | `how-to-set-up-channel-groups-for-each-client` | tutorial | scheduled 2027-02-01 15:37 UTC |  |
+| 467 | How to Use a Social Media Queue and Next Available Slot | `how-to-use-the-queue-and-next-available-slot` | tutorial | scheduled 2027-01-11 16:29 UTC |  |
+| 468 | How to Save Social Media Drafts and Send Them for Approval | `how-to-save-drafts-and-send-them-for-approval` | tutorial | scheduled 2027-03-07 15:45 UTC |  |
 | 469 | How to Bulk Upload Media to Your Capybaroar Library | `how-to-bulk-upload-media-to-your-capybaroar-library` | tutorial | scheduled 2027-01-18 21:10 UTC |  |
-| 470 | How to Schedule One Post to Every Channel With Per-Network Edits | `how-to-schedule-one-post-to-every-channel-with-per-network-edits` | tutorial | scheduled 2027-01-04 06:10 UTC |  |
+| 470 | How to Schedule One Post to Every Channel with Per-Network Edits | `how-to-schedule-one-post-to-every-channel-with-per-network-edits` | tutorial | scheduled 2027-01-04 06:10 UTC |  |
 
 ### Batch 48: How-To With Capybaroar (Product Tutorials)
 
@@ -752,14 +752,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 471 | How to Track Campaigns Across Channels | `how-to-track-campaigns-across-channels` | tutorial | scheduled 2027-03-26 08:12 UTC |  |
 | 472 | How to Read Your Capybaroar Analytics Dashboard | `how-to-read-your-capybaroar-analytics-dashboard` | tutorial | scheduled 2027-03-05 08:37 UTC |  |
-| 473 | How to Send Post Events to Slack With Capybaroar Webhooks | `how-to-send-post-events-to-slack-with-capybaroar-webhooks` | tutorial | scheduled 2027-01-08 08:25 UTC |  |
-| 474 | How to Schedule Posts From Claude With the Capybaroar MCP | `how-to-schedule-posts-from-claude-with-the-capybaroar-mcp` | tutorial | scheduled 2027-03-01 08:26 UTC |  |
+| 473 | How to Send Post Events to Slack with Capybaroar Webhooks | `how-to-send-post-events-to-slack-with-capybaroar-webhooks` | tutorial | scheduled 2027-01-08 08:25 UTC |  |
+| 474 | How to Schedule Posts from Claude with the Capybaroar MCP | `how-to-schedule-posts-from-claude-with-the-capybaroar-mcp` | tutorial | scheduled 2027-03-01 08:26 UTC |  |
 | 475 | How to Manage Multiple Brands Without Mixing Up Accounts | `how-to-manage-multiple-brands-without-mixing-up-accounts` | tutorial | scheduled 2027-04-05 07:27 UTC |  |
-| 476 | How to Create Brand-Styled Infographics From Your Website | `how-to-create-brand-styled-infographics-from-your-website` | tutorial | scheduled 2027-01-28 10:46 UTC |  |
-| 477 | How to Migrate From Buffer to Capybaroar | `how-to-migrate-from-buffer-to-capybaroar` | tutorial | scheduled 2027-02-13 17:42 UTC |  |
-| 478 | How to Migrate From Hootsuite to Capybaroar | `how-to-migrate-from-hootsuite-to-capybaroar` | tutorial | scheduled 2027-04-09 08:01 UTC |  |
-| 479 | How to Migrate From Later to Capybaroar | `how-to-migrate-from-later-to-capybaroar` | tutorial | scheduled 2027-01-26 11:59 UTC |  |
-| 480 | How to Migrate From Sprout Social to Capybaroar | `how-to-migrate-from-sprout-social-to-capybaroar` | tutorial | scheduled 2027-02-18 21:49 UTC |  |
+| 476 | How to Create Brand-Styled Infographics from Your Website | `how-to-create-brand-styled-infographics-from-your-website` | tutorial | scheduled 2027-01-28 10:46 UTC |  |
+| 477 | How to Migrate from Buffer to Capybaroar | `how-to-migrate-from-buffer-to-capybaroar` | tutorial | scheduled 2027-02-13 17:42 UTC |  |
+| 478 | How to Migrate from Hootsuite to Capybaroar | `how-to-migrate-from-hootsuite-to-capybaroar` | tutorial | scheduled 2027-04-09 08:01 UTC |  |
+| 479 | How to Migrate from Later to Capybaroar | `how-to-migrate-from-later-to-capybaroar` | tutorial | scheduled 2027-01-26 11:59 UTC |  |
+| 480 | How to Migrate from Sprout Social to Capybaroar | `how-to-migrate-from-sprout-social-to-capybaroar` | tutorial | scheduled 2027-02-18 21:49 UTC |  |
 
 ### Batch 49: Featured / Thought Leadership
 
@@ -767,9 +767,9 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 481 | Top 27 Social Media Tools for SMBs in 2027 | `27-social-media-tools-for-smbs` | guide | todo |  |
 | 482 | How to Win and Keep Social Media Clients for Your Agency | `how-to-win-and-keep-social-media-clients-for-your-agency` | guide | scheduled 2027-02-16 18:19 UTC |  |
-| 483 | The Future of B2B Marketing Is Social-First: What That Means | `the-future-of-b2b-marketing-is-social-first` | guide | scheduled 2027-02-21 12:50 UTC |  |
+| 483 | Social-First Marketing Strategy for B2B: How It Works | `the-future-of-b2b-marketing-is-social-first` | guide | scheduled 2027-02-21 12:50 UTC |  |
 | 484 | Market Map of Social Media Management Tools (2027) | `market-map-of-social-media-management-tools` | guide | todo |  |
 | 485 | Social Media Is a Team Sport | `social-media-is-a-team-sport` | guide | todo |  |
-| 486 | Why One Content Calendar Beats Five Native Schedulers | `why-one-content-calendar-beats-five-native-schedulers` | guide | scheduled 2027-01-07 18:27 UTC |  |
-| 487 | The Agency Playbook for Managing 50+ Brands From One Calendar | `the-agency-playbook-for-managing-50-brands-from-one-calendar` | guide | scheduled 2027-03-04 18:16 UTC |  |
+| 486 | One Content Calendar vs Native Schedulers: Which Is Better? | `why-one-content-calendar-beats-five-native-schedulers` | guide | scheduled 2027-01-07 18:27 UTC |  |
+| 487 | Managing Multiple Brands on Social Media: A Guide for Agencies | `the-agency-playbook-for-managing-50-brands-from-one-calendar` | guide | scheduled 2027-03-04 18:16 UTC |  |
 | 488 | How We Built Capybaroar: One Calendar for Every Channel | `how-we-built-capybaroar-one-calendar-for-every-channel` | guide | todo |  |

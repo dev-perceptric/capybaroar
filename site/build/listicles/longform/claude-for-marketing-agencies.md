@@ -1,5 +1,5 @@
 ---
-title: Claude for Marketing Agencies: 7 Workflows With Prompts
+title: Claude for Marketing Agencies: 7 Workflows with Prompts
 desc: How to use Claude for marketing agencies: seven jobs, from learning a client's voice to checking next week's posts, each with a prompt and an example answer.
 keyword: claude for marketing agencies
 tags: claude, agencies, ai, prompts, workflows

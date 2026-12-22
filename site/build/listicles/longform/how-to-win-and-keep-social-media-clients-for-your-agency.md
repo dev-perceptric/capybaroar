@@ -32,7 +32,7 @@ Look at the clients or jobs you've enjoyed so far and choose one group. A few qu
 
 You can still say yes to a florist when your focus is dentists. Your website and your messages just need one clear reader.
 
-## How to Get Social Media Clients With a One-Page Review
+## How to Get Social Media Clients with a One-Page Review
 
 A one-page review of a business's social accounts can start a conversation, because it gives them something useful and shows you've really looked. Many cold messages get ignored because they only ask. Keep the review to three parts: one thing they do well, one thing that's costing them, and one idea they can use without you.
 

@@ -90,7 +90,7 @@ Here's what that might look like, with made-up numbers. Your Wednesday posts ave
 Whichever hour wins, choose one when you can answer people for ten minutes or so. [Buffer's engagement report](https://buffer.com/resources/state-of-social-media-engagement-2026/) links replying to comments with about 30% more engagement on LinkedIn. It isn't proof of cause, but it's a good reason to skip the slot that falls in your school run.
 ::end
 
-## Does Posting Frequency Matter More Than Time on LinkedIn?
+## Does Posting Frequency Matter More than Time on LinkedIn?
 
 How often you post on LinkedIn may matter more than the exact hour. [Buffer compared busy weeks and slow weeks](https://buffer.com/resources/how-often-to-post-on-linkedin/) for more than 94,000 accounts, using over 2 million posts. Compared with weeks that had a single post, weeks with 2 to 5 posts came with about 1,182 more impressions per post.
 

@@ -54,7 +54,7 @@ Here's how that might look for someone who sells bread to cafes:
 | A cafe owner you'd like to sell to | Follow, then connect later | Give them a reason to recognize your name first |
 | Someone you spoke to at a trade fair | Connect, with a note | They may need a reminder of where you met |
 
-## How to Send a LinkedIn Connection Request With a Note
+## How to Send a LinkedIn Connection Request with a Note
 
 You can add a note to a LinkedIn connection request before you send it, which helps when the person might not place your name. On a computer:
 

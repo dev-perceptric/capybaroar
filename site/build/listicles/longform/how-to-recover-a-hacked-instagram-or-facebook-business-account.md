@@ -93,7 +93,7 @@ If you use a scheduling tool, it's a good idea to pause what's coming up too. A 
 
 ::product magpiereply | While an account is out of your hands, customers still have questions, so it helps to have a second door open on your website, email or WhatsApp.
 
-## How to Protect Your Instagram and Facebook From Hackers
+## How to Protect Your Instagram and Facebook from Hackers
 
 Two-factor authentication for everyone and separate access for each person make a business account much harder to hack. Most of this fits into one afternoon, and it's easiest to do while the memory is fresh.
 

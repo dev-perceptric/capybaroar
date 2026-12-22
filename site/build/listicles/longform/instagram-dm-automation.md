@@ -21,7 +21,7 @@ Instagram DM automation sends a message by itself when someone does something fi
 - **Tell people it's automated,** and offer a way to reach a person.
 ::end
 
-## Instagram DM Automation Rules From Meta
+## Instagram DM Automation Rules from Meta
 
 Meta only lets a tool send an automatic Instagram DM after the other person has acted first, for example by writing to you or commenting. These rules come from [Meta's messaging documentation](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api), and every tool on Instagram's official API has to follow them. Knowing them helps you spot a promise that's too good to be true, such as "message all your followers".
 
@@ -130,7 +130,7 @@ A comment-to-DM flow brings in more comments, so someone still needs to look out
 
 ::capy inbox | Find real questions among trigger-word comments | Capybaroar shows comments from your newest Instagram posts in one list, drafts a reply when you'd like one, and never sends it without you. | /social-media-inbox | See the inbox
 
-## How to Tell if Your Automated Instagram DMs Work
+## How to Tell If Your Automated Instagram DMs Work
 
 To tell if your automated Instagram DMs work, look at two numbers after two weeks: how many people opened the link, and how many wrote something back. If plenty get the message and few tap the link, the offer or the first sentence needs another go. If people write back and nobody answers, pause the flow until someone has the time, since a slow human after a fast bot is a letdown.
 

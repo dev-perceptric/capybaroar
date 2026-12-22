@@ -96,7 +96,7 @@ Search outside the app works separately. If you'd like to be found by people who
 
 ::product arrowsterr | Instagram decides who sees a post this week, while Google and ChatGPT can send people to a good article for years, so it helps to know what they show for your topic.
 
-## How to Test the Instagram Algorithm With Your Own Posts
+## How to Test the Instagram Algorithm with Your Own Posts
 
 To see how the Instagram algorithm treats your own posts, try one topic in two formats over two weeks. Pick a topic your followers already like. In the first week, publish it as a carousel with a line worth saving. In the second, turn the same idea into a short Reel. Then compare sends per reach and likes per reach, since those show which version people enjoyed and passed on.
 

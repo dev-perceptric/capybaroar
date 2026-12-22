@@ -110,7 +110,7 @@ If you're facing the same choice, start by asking [the question that helped you 
 
 Both are short on purpose. A LinkedIn post can run to [3,000 characters](https://www.linkedin.com/help/linkedin/answer/a528176), and most opinions need a third of that.
 
-## How to Build Trust With Thought Leadership Posts
+## How to Build Trust with Thought Leadership Posts
 
 Readers trust a thought leadership post more when it shows how you earned your opinion, because anyone can sound sure of themselves online. These habits help:
 

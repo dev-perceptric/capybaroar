@@ -1,5 +1,5 @@
 ---
-title: How to Grow Brand Advocacy With Social Media Listening
+title: How to Grow Brand Advocacy with Social Media Listening
 desc: How to grow brand advocacy with social listening: find people who already recommend you, thank them, and ask to share. With four messages and gift rules.
 keyword: brand advocacy social listening
 tags: brand advocacy, social listening, community, ugc
@@ -32,7 +32,7 @@ The brand advocates you're most likely to find are recommenders, defenders, teac
 
 The defender is easy to miss, because the conversation starts with a complaint. When someone answers a complaint for you, they've put their own name behind yours, and that deserves a personal note.
 
-## How to Find Brand Advocates With Free Social Listening
+## How to Find Brand Advocates with Free Social Listening
 
 You can find brand advocates for free by reading your own comments, searching each network for your name, and checking reviews and support messages. Doing this once a week covers a lot of ground.
 
@@ -46,7 +46,7 @@ The time is well spent, because people look for recommendations on social media.
 
 If your name comes up too often to search by hand, a paid listening tool can collect mentions for you. We compare them in our list of [social listening tools](/blog/social-listening-tools).
 
-## How to Turn Happy Customers Into Brand Advocates
+## How to Turn Happy Customers into Brand Advocates
 
 To turn a happy customer into a brand advocate, thank them first, ask before you share their words, and later invite them into something small. There's no hurry to reach the last step, and many people will be happy to stop after the first.
 
@@ -94,7 +94,7 @@ In the US, the [FTC's guide to endorsements](https://www.ftc.gov/business-guidan
 
 Telling people up front also takes the awkwardness away for them. Many fans have never heard of the rule, and they'd hate to get it wrong.
 
-## How to Turn a Complaint Into Brand Advocacy
+## How to Turn a Complaint into Brand Advocacy
 
 A person who complained can become one of your warmest brand advocates if you answer early and fix the problem. They've seen how you behave when something breaks, and that's a stronger story than "it arrived on time".
 

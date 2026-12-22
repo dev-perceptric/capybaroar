@@ -1,5 +1,5 @@
 ---
-title: How to Personalize Social Media Posts With AI by Network
+title: How to Personalize Social Media Posts with AI by Network
 desc: How to personalize social media posts with AI for LinkedIn, Instagram, X, Threads and Pinterest: a network cheat sheet, two prompts and a full example.
 keyword: personalize social media posts with ai
 tags: ai, cross-posting, copywriting
@@ -79,7 +79,7 @@ Plain version:
 
 Asking what it changed may look like extra reading, but it's how you improve your rules. After a few rounds you'll notice that you agree with most of the reasons, and you'll know which ones to correct in your rules.
 
-## Examples of Social Media Posts Personalized With AI
+## Examples of Social Media Posts Personalized with AI
 
 These example posts for LinkedIn, Instagram and X all come from the same plain version, and each one opens with a different part of the story. Here's the Spanish class after a light edit.
 
@@ -131,7 +131,7 @@ Here are my posts for several networks and the plain version they came from. Lis
 [paste everything]
 ::end
 
-## How to Create Social Media Posts With AI in Capybaroar
+## How to Create Social Media Posts with AI in Capybaroar
 
 In Capybaroar, our own scheduler, you can keep one post with a separate text per network and let AI rewrite each one. Many schedulers offer something similar, and it saves you from copying between a chat window and five apps. Here's how it goes:
 

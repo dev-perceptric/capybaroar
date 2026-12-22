@@ -45,7 +45,7 @@ So collect raw material through the week. Customer questions, small mistakes and
 
 One thing to watch for is that AI tends to add claims that sound nice. If a draft says "sourced directly from family farms" and you never said so, take it out.
 
-## How to Repurpose Content With Generative AI
+## How to Repurpose Content with Generative AI
 
 Repurposing is often the best return for your time with generative AI, because a blog article, a podcast or a customer email already has the thinking in it. The AI only has to reshape it for each network.
 
@@ -97,7 +97,7 @@ Instagram, YouTube and TikTok ask you to label or disclose realistic AI content,
 
 Text that AI helped you write doesn't need a label under those rules, and neither do cartoons or clearly stylized art on Instagram. If a picture could fool a friend, label it. It costs you nothing, since Instagram says the label itself doesn't change how far a post travels.
 
-## How to Keep Your Brand Voice With Generative AI
+## How to Keep Your Brand Voice with Generative AI
 
 To keep your brand voice, give the AI a few of your own best posts to copy the feel of, put one real detail in every request, and rewrite the first line by hand. It's common to worry that everything will start to sound the same, and these habits help with that. Our guide to [keeping your brand voice with AI](/blog/how-to-keep-your-brand-voice-when-using-ai-for-social-posts) has a voice sheet you can fill in.
 

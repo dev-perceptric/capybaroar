@@ -1,5 +1,5 @@
 ---
-title: How to Engage With a Prospect's LinkedIn Posts (With Examples)
+title: How to Engage with a Prospect's LinkedIn Posts (with Examples)
 desc: How to engage with prospect LinkedIn posts without being pushy: a two-week plan, comment examples you can adapt, and short messages to send later.
 keyword: engage with prospect linkedin posts
 tags: linkedin, social selling, outreach, comments
@@ -20,7 +20,7 @@ Follow the person, then leave two or three thoughtful comments on their posts ov
 - Stop if they don't respond after a few tries.
 ::end
 
-## How to Choose Prospects to Engage With on LinkedIn
+## How to Choose Prospects to Engage with on LinkedIn
 
 Choose about 10 to 20 prospects at a time, because good comments take thought and that only works with a small number of people. Look for people who match the customers you already help well, and who've posted or commented in the last month, so there's something to respond to.
 
@@ -62,7 +62,7 @@ Compare those with "Great post, thanks for sharing!" It's a friendly thing to sa
 
 Some comments can work against you even when they're well meant. Mentioning your product is the big one, since readers can tell why you're there. Commenting within a minute on every post can feel a little intense, and so can praising a family photo when you've never met.
 
-## Two-Week Plan to Engage With Prospects on LinkedIn
+## Two-Week Plan to Engage with Prospects on LinkedIn
 
 In this two-week plan, you follow a prospect, comment on two of their posts and then connect. You can stretch it out if the person posts rarely, since the order matters more than the exact days.
 

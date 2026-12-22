@@ -34,7 +34,7 @@ The app also has a share option of its own on your profile. Instagram moves and 
 Your link has your username inside it, so a new name means a new link. Make a short list of the places where you've put it, and updating them later will be much less of a chore.
 ::end
 
-## How to Share Your Instagram Profile With a QR Code
+## How to Share Your Instagram Profile with a QR Code
 
 To share your Instagram profile on paper, print a QR code, which is the square pattern a phone camera can read. It's a big help because nobody enjoys typing a long username from a poster. Instagram has [a help page about scanning QR codes](https://help.instagram.com/2030685476997658/) to find a profile, and it's the best place to check the current steps in your app.
 

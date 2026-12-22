@@ -84,7 +84,7 @@ If you can't share an Instagram post to your Story, the usual reason is that the
 
 If you ask someone for permission and they say yes, they can send you the photo, and you can use method 2 with a mention of their account.
 
-## How to Share an Instagram Post to Your Story With a Caption
+## How to Share an Instagram Post to Your Story with a Caption
 
 To share an Instagram post to your Story with a caption, add one line of text that tells followers what's in it for them. A shared post with nothing added only says "I posted something". You could copy one of these and change it:
 

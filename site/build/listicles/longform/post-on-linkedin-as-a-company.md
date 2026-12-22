@@ -19,7 +19,7 @@ Open your company Page in its admin view, click **Page posts** in the left menu,
 - On a phone, tap **Dashboard** in the Page's admin view, choose **Page posts**, then tap **Post**.
 ::end
 
-## How to Post on LinkedIn From a Company Page
+## How to Post on LinkedIn from a Company Page
 
 To post from a LinkedIn company Page, open the Page's admin view, choose **Page posts** and start a new post there. The steps below are right at the time of writing, based on [LinkedIn's help page for Page admins](https://www.linkedin.com/help/linkedin/answer/a1419179). If a label has moved, look for the admin view of your Page first, since everything starts there.
 

@@ -45,7 +45,7 @@ Still nothing? Try the spelling without accents, or an old surname. Small busine
 
 A regular web search is a good second try. Type their name, the word "Instagram" and one more detail, for example "Lena Ortiz Instagram tattoo Austin". Public profiles do appear in search engines, and the extra detail does most of the work.
 
-## How to Find an Instagram Account With a QR Code
+## How to Find an Instagram Account with a QR Code
 
 Instagram profiles can be [found by scanning a QR code](https://help.instagram.com/2030685476997658/), which works well when you're face to face, for example at a market stall or a conference. You point your phone's camera at their code and the profile opens, so nobody has to spell out a username over loud music.
 
@@ -61,7 +61,7 @@ You can scroll through your recent posts and look, though that gets slow once yo
 
 Capybaroar's inbox covers public comments and replies on Instagram. For direct messages, open the chat in Instagram itself.
 
-## How to Tell if an Instagram Account Is Real or Fake
+## How to Tell If an Instagram Account Is Real or Fake
 
 A real Instagram account usually has a username that matches the person's website or business card, and posts from different months. Copycat accounts are common for businesses and for people with a following. They tend to use a real photo and a username that's one letter off, which is easy to miss when you're in a hurry.
 

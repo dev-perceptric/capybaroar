@@ -1,5 +1,5 @@
 ---
-title: How to Get Competitor Insights From LinkedIn Company Pages
+title: How to Get Competitor Insights from LinkedIn Company Pages
 desc: How to get competitor insights from LinkedIn company Pages: see what rivals post, how fast they grow and what readers ask, then plan better posts.
 keyword: competitor insights linkedin company pages
 tags: linkedin, competitor analysis, analytics
@@ -94,7 +94,7 @@ You can't see another Page's impressions (the number of times a post was shown),
 
 If a rival with 80,000 followers grew 15% last year and you grew 22% from 3,000, you're both close to the average for your size.
 
-## How to Turn Competitor Insights Into LinkedIn Posts
+## How to Turn Competitor Insights into LinkedIn Posts
 
 To turn competitor insights into LinkedIn posts, look for one topic that readers ask about and competitors skip, then plan three or four posts on it. If your notes are long, Claude or ChatGPT can help you sort them.
 

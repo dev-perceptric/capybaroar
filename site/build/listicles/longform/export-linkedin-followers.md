@@ -79,7 +79,7 @@ We'd leave LinkedIn follower export tools alone, even though it's easy to see th
 
 There's also the question of what you'd do with the list. People who followed you for your posts didn't sign up for your emails, and in many places you need their permission first.
 
-## How to Turn LinkedIn Followers Into an Email List
+## How to Turn LinkedIn Followers into an Email List
 
 To turn LinkedIn followers into an email list, invite them to join it. People who sign up themselves are expecting to hear from you, and the list stays yours if you ever stop using LinkedIn.
 

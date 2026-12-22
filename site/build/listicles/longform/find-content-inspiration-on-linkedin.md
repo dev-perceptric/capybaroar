@@ -1,5 +1,5 @@
 ---
-title: LinkedIn Content Ideas: 8 Ways to Find Them With Search
+title: LinkedIn Content Ideas: 8 Ways to Find Them with Search
 desc: How to find LinkedIn content ideas with LinkedIn search: eight methods with examples, a table to log what you find, and a prompt that turns notes into ideas.
 keyword: linkedin content ideas
 tags: linkedin, content ideas, linkedin search
@@ -120,7 +120,7 @@ Don't copy wording from the posts I found, and don't invent examples for me.
 [Paste your notes]
 ::end
 
-## How to Turn LinkedIn Content Ideas Into Scheduled Posts
+## How to Turn LinkedIn Content Ideas into Scheduled Posts
 
 To turn LinkedIn content ideas into posts, put a rough draft of each favorite on a day, even if it's only one line. An idea without a date tends to stay in the table. Capybaroar, our own tool, keeps [drafts on the calendar](/social-media-calendar) in gray, so they're easy to spot and they never go out until you schedule them. If you'd like a head start, Capybaroar's AI agent can turn your notes into first drafts for you to rewrite.
 

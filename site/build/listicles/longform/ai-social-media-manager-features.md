@@ -1,5 +1,5 @@
 ---
-title: AI Social Media Manager Features: 26 to Look For in 2027
+title: AI Social Media Manager Features: 26 to Look for in 2027
 desc: A checklist of 26 AI social media manager features, what good looks like for each, which ones to insist on for your team size, and a 30-minute trial test.
 keyword: ai social media manager features
 tags: ai tools, features, social media management

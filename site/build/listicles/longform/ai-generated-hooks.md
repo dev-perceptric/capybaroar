@@ -32,7 +32,7 @@ You can fix that by handing over something that isn't out there already. Here's 
 
 The second one works because you can see it. It also belongs to her, so no other bookkeeper will post it tomorrow.
 
-## 6 Types of Hooks With Examples
+## 6 Types of Hooks with Examples
 
 Six types of hooks to ask AI for are a scene, a plain answer, a number, a confession, a quote and a gentle disagreement. Try asking for a mix, since you often don't know which kind suits a post until you see it. These examples come from the same bookkeeper.
 

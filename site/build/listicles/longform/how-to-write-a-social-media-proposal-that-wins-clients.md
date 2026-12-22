@@ -84,7 +84,7 @@ Each batch of posts comes with [1] round of changes. After that we charge [amoun
 
 If you're wondering what's normal to include, [HeyOrca's 2026 survey](https://www.heyorca.com/blog/how-to-price-social-media-services-2026) of almost 100 agencies and freelancers gives a feel for it: content creation is in 97% of packages, scheduling in 96%, strategy in 93%, reports in 81% and community management in 75%. Paid social is in only 18%.
 
-## Page 4: Explain How You'd Work With the Client
+## Page 4: Explain How You'd Work with the Client
 
 On page 4, tell the client how approvals work and how much of their week you'll need. They may not ask, but they often wonder. For example: you'll send the month's posts on the 20th, they look through them once, and nothing goes out without a yes.
 

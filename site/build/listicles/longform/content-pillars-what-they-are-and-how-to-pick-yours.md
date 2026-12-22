@@ -1,5 +1,5 @@
 ---
-title: Content Pillars: What They Are and How to Pick Yours
+title: Content Pillars: What They Are, Examples and How to Choose
 desc: Content pillars are the 3 to 5 topics your account is known for. See examples, pick yours in an hour, test them with ten ideas and plan a week around them.
 keyword: content pillars
 tags: content pillars, content planning, strategy
@@ -18,11 +18,11 @@ Content pillars are the three to five topics you post about again and again. Tog
 A good pillar passes three checks: your customers ask about it, you know it well enough to say something specific, and it connects to what you sell. If you can write ten post ideas for a topic in ten minutes, it's a pillar. If you run dry at four, it's a single post or a series.
 ::end
 
-## What a pillar looks like, and what gets mistaken for one
+## Content Pillar Examples for a Small Business
 
-People often write down formats or moods when they're asked for pillars. "Reels", "inspiring" and "behind the scenes" tell you how a post looks or feels. A pillar tells you what it's about.
+A content pillar is a topic your posts are about, such as "looking after your bike at home" for a bike repair shop. It's easy to write down a format or a mood instead. "Reels", "inspiring" and "behind the scenes" tell you how a post looks or feels, so they don't help you decide what to say.
 
-Say you run a bike repair shop. Here's the difference.
+Here's how that could look for the bike shop:
 
 | Sounds like a pillar | Why it's hard to use | A pillar you could use |
 |---|---|---|
@@ -33,21 +33,23 @@ Say you run a bike repair shop. Here's the difference.
 
 The last column is more specific, and that's what makes it easier to write. "Looking after your bike at home" already has posts inside it: pumping tires, oiling a chain, storing a bike for winter.
 
-## How many pillars do you need?
+## How Many Content Pillars Do You Need?
 
-Three to five is a good rule. With one or two, your account can start to feel repetitive. With seven or eight, each topic comes up so rarely that new followers can't tell what you do.
+Three to five content pillars is a good rule. With one or two, your account can start to feel repetitive. With seven or eight, each topic comes up so rarely that new followers can't tell what you do.
 
 If you post twice a week, stick to three. That way every topic comes around about every ten days, and people get a chance to connect you with it. A daily account has room for five.
 
-## Pick yours in four steps
+## How to Choose Content Pillars in 4 Steps
 
-### 1. Collect thirty real questions
+To choose content pillars, collect real customer questions, sort them into topics, score each topic and test it with ten post ideas.
 
-Look through your comments, your messages, your emails and your reviews. Ask whoever answers the phone. Write the questions in the customer's own words, because "why does my chain keep falling off?" is a better post title than "drivetrain maintenance".
+### 1. Collect thirty customer questions
+
+Look through your comments, messages, emails and reviews, and ask whoever answers the phone. Write the questions in the customer's own words, because "why does my chain keep falling off?" is a better post title than "drivetrain maintenance".
 
 You can also type your main topic into a search bar on Instagram, TikTok or YouTube and note what it suggests. Many people look things up there now. In a [Sprout Social survey from spring 2025](https://sproutsocial.com/insights/press/new-research-from-sprout-social-finds-social-media-is-the-top-place-gen-z-turns-to-for-search-surpassing-traditional-search-engines/), 41% of Gen Z said they turn to social platforms first when they're looking for information.
 
-### 2. Sort them into groups
+### 2. Sort the questions into topics
 
 Put questions that feel related next to each other until you have five to eight groups. Give each group a plain name a customer would understand. If you have a few hundred questions, an AI assistant can do the first sort for you.
 
@@ -64,7 +66,7 @@ Use only the questions below. Don't add topics I haven't been asked about.
 [Paste your questions]
 ::end
 
-### 3. Score each group
+### 3. Score each topic
 
 Give every group a score from 1 to 3 on each of the questions below, then add them up. The groups with the highest totals are your candidates.
 
@@ -75,21 +77,21 @@ Give every group a score from 1 to 3 on each of the questions below, then add th
 | Does it lead to what we sell? | Hardly | People often buy after asking |
 | Will we enjoy it for a year? | It sounds like homework | We talk about it anyway |
 
-The fourth row may look soft, and it matters more than you'd think. A pillar you dread is one you'll skip, and then the plan falls apart.
+The fourth row matters more than it may seem to, because a pillar you dread is one you'll skip.
 
-### 4. Try to write ten ideas for each
+### 4. Write ten post ideas for each pillar
 
-Set a timer for ten minutes per pillar and write post ideas. If ten come easily, keep it. If they don't, see if the topic fits inside a neighbor. This step can shrink a list of six down to four, and that's a good result.
+Set a timer for ten minutes per pillar and write post ideas. If ten come easily, keep it. If they don't, see if the topic fits inside another one. This step can shrink a list of six down to four, and that's a good result.
 
-## Saying goodbye to the leftover topics
+## What to Do with Topics That Don't Fit a Pillar
 
-You'll have two or three topics that you like and that didn't make it. Keep them in a note called "later". You can still post about them once in a while, and a surprise now and then keeps an account human.
+Keep the topics that didn't make it in a note called "later", and post about them once in a while. There are usually two or three you'll be sorry to leave out, and a surprise now and then keeps an account human.
 
-What helps is deciding on a share. For example, four posts out of five come from your pillars and the fifth can be anything. Then nobody has to argue about the office dog.
+It helps to decide on a share. For example, four posts out of five come from your pillars and the fifth can be anything, so there's still room for the office dog.
 
-## A sample week with four pillars
+## Content Pillars for Social Media: Example Week
 
-Here's how the bike shop could fill a week with four posts, one from each pillar.
+A week with four content pillars can have one post from each. Here's how the bike shop could fill it:
 
 | Day | Pillar | Post |
 |---|---|---|
@@ -100,7 +102,7 @@ Here's how the bike shop could fill a week with four posts, one from each pillar
 
 You don't have to tie each pillar to a weekday, although it makes planning easier at the start. If one format works well inside a pillar, you can turn it into a [regular series](/blog/content-series-for-social-media), such as "worth repairing?" every Friday.
 
-::capy week | See whether your week is balanced | Give each pillar its own color, then look across the week. If Tuesday to Friday is all one topic, drag a post to another day. | /social-media-calendar | See the calendar
+::capy week | See if your content pillars are balanced | Give each pillar its own color, then look across the week. If Tuesday to Friday is all one topic, drag a post to another day. | /social-media-calendar | See the calendar
 
 In Capybaroar, the easy way to do this is to make one campaign per pillar. A campaign is a colored label for posts, and you can filter the calendar by it. The Campaigns panel also adds up the engagements for each one, so you can compare your pillars without a spreadsheet. A post can only be in one campaign, so this works best if you don't need campaigns for launches as well.
 
@@ -108,22 +110,22 @@ If ideas are your sticking point, you can write your pillars into a message to C
 
 ::product arrowsterr | A strong social pillar often makes a good blog topic too, and seeing what people search for around it tells you which article to write first.
 
-## Check your pillars after 90 days
+## How to Measure Your Content Pillars
 
-Give each pillar about ten posts before you judge it, because one slow post says very little. Then compare their average engagement. If you've set your pillars up as campaigns in Capybaroar, that's the engagements in the panel divided by the number of posts. Look at which pillars brought real questions or orders too.
+After about 90 days, compare the average engagement of each content pillar. It's best to give each one about ten posts before you judge it, because one slow post says very little. If you've set your pillars up as campaigns in Capybaroar, that's the engagements in the panel divided by the number of posts. Look at which pillars brought real questions or orders too.
 
 Sometimes the pillar with the fewest likes brings the most customers. The price breakdowns at our bike shop might never go viral, and yet they could be the reason people book. If a pillar does poorly on both, swap it for something from your "later" note.
 
-## Collect your thirty questions first
+## Conclusion
 
-Before you decide anything, make the list. You can do it in a coffee break, and you'll probably see your pillars forming before you reach the end. When you're ready to turn them into dates, our guide to [building a content plan from scratch](/blog/how-to-build-a-social-media-content-plan-from-scratch) picks up from here. Enjoy the sorting, it's oddly satisfying.
+Content pillars work best when they come from things your customers already ask you. So before you decide on yours, make the list of thirty questions. You can do it in a coffee break, and you'll probably see your pillars forming before you reach the end. When you're ready to turn them into dates, our guide to [building a content plan from scratch](/blog/how-to-build-a-social-media-content-plan-from-scratch) picks up from here. Enjoy the sorting, because it's oddly satisfying.
 
 ## FAQ
 
 ### What's the difference between content pillars and content buckets?
 Most people use the two words for the same thing. If someone separates them, pillars are usually the topics and buckets are the types of post, such as tutorials or customer stories.
 
-### Should every network have its own pillars?
+### Should every social network have its own content pillars?
 Usually not. Keep the same topics everywhere and change how you present them, so people who follow you in two places recognize you.
 
 ### Can a personal brand use content pillars?

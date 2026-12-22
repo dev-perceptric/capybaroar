@@ -60,7 +60,7 @@ Over a year, the yearly plans come to $225, $450 and $990.
 One person on the App Store says they missed the cancellation date and were charged for a full year. It's an easy thing to do. If you choose yearly billing, set a reminder for day 12, or begin with a monthly plan until you're sure.
 ::end
 
-## Later Growth vs Scale With Extra Social Sets
+## Later Growth vs Scale with Extra Social Sets
 
 Later Growth with extra sets costs less than Scale until you need six sets, where both come to $82.50 a month. These are the extras you can add to either plan:
 

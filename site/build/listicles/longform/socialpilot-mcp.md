@@ -99,7 +99,7 @@ The SocialPilot MCP is a strong fit for agencies that mostly schedule posts, and
 
 ::capy inbox | An MCP server that also covers comments | Capybaroar's MCP server can list new comments, suggest a reply and send it once you agree, as well as plan and schedule your posts. | /mcp | See the MCP server
 
-## Best SocialPilot Alternatives With an MCP Server
+## Best SocialPilot Alternatives with an MCP Server
 
 Capybaroar, Buffer, Metricool and Agorapulse all have an official MCP server, and each does something a little differently.
 
@@ -116,7 +116,7 @@ Capybaroar is the closest match for an agency that wants posting and comments in
 
 ::product arrowsterr | Once your clients' posts run from a chat, the next thing they tend to ask is whether ChatGPT recommends them, and that's a different kind of tracking.
 
-## Should You Use SocialPilot With Claude?
+## Should You Use SocialPilot with Claude?
 
 If you already pay for SocialPilot, connecting it to Claude is worth an hour of your time. Ask for your account list, and let it draft a week for your easiest client. After that week, you'll have a good idea of whether it saves you time.
 

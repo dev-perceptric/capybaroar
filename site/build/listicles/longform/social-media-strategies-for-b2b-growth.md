@@ -47,7 +47,7 @@ We sound like: [two or three words, and one sentence as an example]
 
 For the construction company, the third line could be "Most delays start with a message somebody didn't see." That one sentence can feed posts for months. If picking subjects is the hard part, our guide to [content pillars](/blog/content-pillars-what-they-are-and-how-to-pick-yours) will help.
 
-## Strategy 2: Collect Content Ideas From Sales and Support
+## Strategy 2: Collect Content Ideas from Sales and Support
 
 The people in sales and support are a steady source of B2B content ideas, because they hear customers' questions every day. Without their help, the marketer has to invent things.
 

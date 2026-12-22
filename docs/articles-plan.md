@@ -531,14 +531,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 331 | ManyChat for Instagram Review: Features, Pricing, Alternatives | `manychat-for-instagram-review` | review | scheduled 2027-03-23 08:58 UTC | `kommo-crm-for-whatsapp-review-features-alternatives-and-more` |
+| 331 | ManyChat Review for Instagram: Features, Pricing, Alternatives | `manychat-for-instagram-review` | review | scheduled 2027-03-23 08:58 UTC | `kommo-crm-for-whatsapp-review-features-alternatives-and-more` |
 | 332 | Linktree Review (2027): Plans, Features, Pros and Cons | `linktree-review` | review | scheduled 2027-03-30 12:45 UTC | `lightfield-crm-review` |
 | 333 | Supergrow Review: Features, Pricing and Use Cases Explained | `supergrow-review` | review | scheduled 2027-03-24 19:35 UTC | `linkedhelper-review-features-pricing-and-use-cases-explained` |
 | 334 | Canva Review: Design and Schedule Social Posts (2027) | `canva-review` | review | scheduled 2027-04-05 14:27 UTC | `phantombuster-review-lead-generation-through-automation` |
 | 335 | CapCut Review: Features, Pricing, Alternatives (2027) | `capcut-review` | review | scheduled 2027-03-08 15:08 UTC | `pipedrive-review` |
 | 336 | Descript Review: Features, Pricing, Pros and Cons (2027) | `descript-review` | review | scheduled 2027-02-27 06:33 UTC | `salesflow-review` |
 | 337 | Instagram Edits App Review: Features, Pros, Cons and Alternatives | `instagram-edits-app-review` | review | scheduled 2027-02-22 10:26 UTC | `streak-crm-review` |
-| 338 | Mixpost Review (2027): Is It a Good Option for You? | `mixpost-review` | review | scheduled 2027-02-27 16:11 UTC | `zero-crm-review` |
+| 338 | Mixpost Review (2027): Features, Pricing, Pros and Cons | `mixpost-review` | review | scheduled 2027-02-27 16:11 UTC | `zero-crm-review` |
 | 339 | Adobe Express Review: Pricing, Features, Alternatives | `adobe-express-review` | review | scheduled 2027-02-21 06:58 UTC | `zoho-crm-review` |
 | 340 | Capybaroar vs Publer: Which Social Media Tool for Agencies Wins? | `capybaroar-vs-publer-agencies` | versus | todo | `close-vs-folk-crm-agencies` |
 
@@ -674,52 +674,52 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 426 | Social Media vs Email Marketing: Which One Is the Best? | `social-media-vs-email-marketing` | versus | todo | `whatsapp-vs-email-marketing` |
 | 427 | Social Media Management vs Social Media Marketing: Key Differences Explained | `social-media-management-vs-social-media-marketing` | versus | todo | `xrm-vs-crm-whats-the-difference-and-why-it-matters` |
 | 428 | Canva vs Adobe Express: Which Is the Best Design Tool for Small Business Social Media? | `canva-vs-adobe-express` | versus | todo | `zoho-mail-vs-neo-mail` |
-| 429 | 16 Social Media Metrics Founders and Agency Owners Should Track | `social-media-metrics-founders-agency-owners` | guide | scheduled 2027-02-20 21:31 UTC | `16-sales-metrics-founders-agency-owners-should-track` |
-| 430 | 3 Essential Social Media Reports for a Growing Business | `essential-social-media-reports` | guide | scheduled 2027-01-07 21:58 UTC | `3-essential-crm-reports-every-business-needs-to-drive-growth` |
+| 429 | 16 Social Media Metrics to Track for Founders and Agencies | `social-media-metrics-founders-agency-owners` | guide | scheduled 2027-02-20 21:31 UTC | `16-sales-metrics-founders-agency-owners-should-track` |
+| 430 | 3 Essential Social Media Reports for Business (with Examples) | `essential-social-media-reports` | guide | scheduled 2027-01-07 21:58 UTC | `3-essential-crm-reports-every-business-needs-to-drive-growth` |
 
 ### Batch 44: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 431 | 5 Benefits of Bulk Scheduling Social Posts (and How to Start) | `benefits-of-bulk-scheduling-social-posts` | guide | scheduled 2027-01-13 13:21 UTC | `5-benefits-of-using-mail-merge-on-outlook-to-get-more-replies` |
-| 432 | 5 Social Media DM Outreach Strategies (With Messages to Copy) | `social-media-dm-outreach-strategies` | guide | scheduled 2027-03-08 16:15 UTC | `5-examples-of-social-media-outreach-strategies` |
-| 433 | 6 Ways to Find New Opportunities With Social Listening | `generate-opportunities-with-social-listening` | guide | scheduled 2027-02-03 11:42 UTC | `6-tips-for-how-to-generate-new-opportunities-with-context-based-business-development` |
-| 434 | A Guide to Social Media Marketing for Consumer Brands in France | `social-media-marketing-consumer-brands-france` | guide | scheduled 2027-02-16 17:12 UTC | `a-guide-to-angel-investors-in-consumer-brands-in-france` |
-| 435 | A Guide to Social Media Marketing for Education Brands | `social-media-marketing-education-brands` | guide | scheduled 2027-02-09 21:38 UTC | `a-guide-to-angel-investors-in-education` |
-| 436 | Account-Based Marketing on Social Media 101 | `account-based-marketing-on-social-media` | guide | scheduled 2027-04-07 18:56 UTC | `account-based-marketing-101-everything-you-need-to-know-to-get-started` |
+| 432 | 5 Social Media DM Outreach Strategies (with Messages to Copy) | `social-media-dm-outreach-strategies` | guide | scheduled 2027-03-08 16:15 UTC | `5-examples-of-social-media-outreach-strategies` |
+| 433 | How to Generate Opportunities with Social Listening (6 Ways) | `generate-opportunities-with-social-listening` | guide | scheduled 2027-02-03 11:42 UTC | `6-tips-for-how-to-generate-new-opportunities-with-context-based-business-development` |
+| 434 | Social Media Marketing in France: A Guide for Consumer Brands | `social-media-marketing-consumer-brands-france` | guide | scheduled 2027-02-16 17:12 UTC | `a-guide-to-angel-investors-in-consumer-brands-in-france` |
+| 435 | Social Media Marketing for Education: Strategy and Post Ideas | `social-media-marketing-education-brands` | guide | scheduled 2027-02-09 21:38 UTC | `a-guide-to-angel-investors-in-education` |
+| 436 | Account-Based Marketing on Social Media: A Beginner's Guide | `account-based-marketing-on-social-media` | guide | scheduled 2027-04-07 18:56 UTC | `account-based-marketing-101-everything-you-need-to-know-to-get-started` |
 | 437 | Social Selling on LinkedIn 101: A Beginner's Guide for 2027 | `social-selling-on-linkedin-101` | guide | scheduled 2027-01-06 19:05 UTC | `account-based-selling` |
 | 438 | AI Agent for Social Media Comments: Use Cases, Tools, and Setup | `ai-agent-for-social-media-comments` | guide | scheduled 2027-02-24 07:28 UTC | `ai-agent-for-sales-calls` |
 | 439 | AI Social Listening Signals: Examples, Tools, and Playbooks | `ai-social-listening-signals` | guide | scheduled 2027-01-15 21:07 UTC | `ai-buying-signals` |
-| 440 | AI Comment Summary: How to Make One You Can Trust | `ai-comment-summary` | guide | scheduled 2027-03-06 15:09 UTC | `ai-call-summary` |
+| 440 | AI Comment Summary: How to Summarize Comments with AI | `ai-comment-summary` | guide | scheduled 2027-03-06 15:09 UTC | `ai-call-summary` |
 
 ### Batch 45: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 441 | AI Alt Text Generation: A Guide With Prompts (2027) | `ai-alt-text-generation` | guide | scheduled 2027-02-10 11:25 UTC | `ai-crm-enrichment` |
-| 442 | 5 Tactics to Drive Revenue From Social Media Using AI in 2027 | `drive-revenue-from-social-media-with-ai` | guide | scheduled 2027-02-23 07:20 UTC | `ai-crm-use-cases` |
+| 441 | AI Alt Text Generator: Prompts for Claude and ChatGPT | `ai-alt-text-generation` | guide | scheduled 2027-02-10 11:25 UTC | `ai-crm-enrichment` |
+| 442 | How to Drive Revenue from Social Media with AI: 5 Tactics | `drive-revenue-from-social-media-with-ai` | guide | scheduled 2027-02-23 07:20 UTC | `ai-crm-use-cases` |
 | 443 | AI Social Media Management for B2B: A Practical Guide | `ai-social-media-management-b2b-guide` | guide | scheduled 2027-02-06 15:57 UTC | `ai-crm` |
-| 444 | AI Social Customer Care: How It Works, What's Next, and Tips | `ai-social-customer-care` | guide | scheduled 2027-01-04 13:45 UTC | `ai-customer-experience` |
+| 444 | AI Social Customer Care: How It Works and How to Set It Up | `ai-social-customer-care` | guide | scheduled 2027-01-04 13:45 UTC | `ai-customer-experience` |
 | 445 | AI DM Replies: How They Work, the Rules and Best Tools | `ai-dm-replies` | guide | scheduled 2027-03-05 07:29 UTC | `ai-lead-follow-up` |
 | 446 | AI Comment Moderation: A Guide to Sorting, Tagging and Routing | `ai-comment-moderation` | guide | scheduled 2027-01-01 19:17 UTC | `ai-lead-qualification` |
 | 447 | AI-Native Social Media Management: Guide and Best Tools in 2027 | `ai-native-social-media-management` | guide | scheduled 2027-01-11 15:33 UTC | `ai-native-crm` |
 | 448 | AI Competitor Research on Social Media: A Practical Guide | `ai-competitor-research-social-media` | guide | scheduled 2027-02-04 08:49 UTC | `ai-prospect-research` |
-| 449 | AI Social Media Manager Features: 26 to Look For in 2027 | `ai-social-media-manager-features` | guide | scheduled 2027-02-13 12:38 UTC | `ai-sdr-features` |
-| 450 | How Does the LinkedIn API Work for Posting? | `linkedin-posting-api` | guide | scheduled 2027-04-01 13:34 UTC | `attio-crm-api` |
+| 449 | AI Social Media Manager Features: 26 to Look for in 2027 | `ai-social-media-manager-features` | guide | scheduled 2027-02-13 12:38 UTC | `ai-sdr-features` |
+| 450 | LinkedIn Posting API: Access, Limits and a Code Example | `linkedin-posting-api` | guide | scheduled 2027-04-01 13:34 UTC | `attio-crm-api` |
 
 ### Batch 46: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 451 | SocialPilot Features Explained | `socialpilot-features` | guide | scheduled 2027-02-24 19:35 UTC | `attio-crm-features` |
+| 451 | SocialPilot Features: What You Get on Each Plan (2027) | `socialpilot-features` | guide | scheduled 2027-02-24 19:35 UTC | `attio-crm-features` |
 | 452 | SocialPilot Reporting: What Each Plan Gives You (2027 Guide) | `socialpilot-reporting` | guide | scheduled 2027-01-17 10:03 UTC | `attio-crm-reporting` |
-| 453 | B2B Content Marketing Explained: Reach, Leads and Examples (2027) | `b2b-content-marketing-explained` | guide | scheduled 2027-03-07 08:53 UTC | `b2b-sales` |
-| 454 | SMART Social Media Goals: The Practical Guide | `smart-social-media-goals` | guide | scheduled 2027-01-08 12:53 UTC | `bant-lead-qualification` |
+| 453 | B2B Content Marketing: What It Is, Strategy and Examples (2027) | `b2b-content-marketing-explained` | guide | scheduled 2027-03-07 08:53 UTC | `b2b-sales` |
+| 454 | SMART Social Media Goals: Examples and How to Write Them | `smart-social-media-goals` | guide | scheduled 2027-01-08 12:53 UTC | `bant-lead-qualification` |
 | 455 | 5 Benefits of Social Media Scheduling for Consistent Posting | `benefits-of-social-media-scheduling` | guide | scheduled 2027-01-24 16:01 UTC | `benefits-of-mail-merge` |
 | 456 | Social Media Strategy for Coaching Businesses: A Simple Plan | `social-media-strategy-coaching-businesses` | guide | scheduled 2027-03-19 07:10 UTC | `best-crm-coaching-businesses` |
-| 457 | The 9 Social Media Management Features That Matter Most (2027) | `social-media-management-features` | guide | scheduled 2027-01-20 12:15 UTC | `best-crm-features` |
+| 457 | 9 Social Media Management Features to Look for in 2027 | `social-media-management-features` | guide | scheduled 2027-01-20 12:15 UTC | `best-crm-features` |
 | 458 | Generate LinkedIn Posts Instantly With an AI LinkedIn Post Generator | `ai-linkedin-post-generator` | guide | todo | `best-email-generators` |
-| 459 | Best Practices for Scheduling Social Media Posts | `social-media-scheduling-best-practices` | guide | scheduled 2027-01-30 08:01 UTC | `best-practice-for-sending-email-sequences` |
+| 459 | Social Media Scheduling Best Practices (with a Checklist) | `social-media-scheduling-best-practices` | guide | scheduled 2027-01-30 08:01 UTC | `best-practice-for-sending-email-sequences` |
 | 460 | How to Customize Posts for Multiple Audiences (Plus 5 Tools) | `how-to-customize-posts-for-multiple-audiences` | guide | scheduled 2027-03-02 17:16 UTC | `best-tools-for-ultra-personalized-emails-multiple-recipients` |
 
 ### Batch 47: Guides
@@ -728,14 +728,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 461 | ChatGPT for Community Management: 8 Workflows and Prompts | `chatgpt-for-community-management` | guide | scheduled 2027-02-18 17:42 UTC | `chatgpt-for-sales` |
 | 462 | ChatGPT Apps for Marketers: The Full 2027 Guide | `chatgpt-apps-for-marketers` | guide | todo | `chatgpt-integrations` |
-| 463 | Claude Social Media Analytics: Connect Your Metrics With MCP | `claude-social-media-analytics-with-mcp` | guide | scheduled 2027-03-26 19:30 UTC | `claude-crm-mcp` |
-| 464 | Claude for Marketing Agencies: 7 Workflows With Prompts and Examples | `claude-for-marketing-agencies` | guide | scheduled 2027-03-10 16:36 UTC | `claude-for-sales` |
-| 465 | Social Media Prospecting 101: Tips and Best Practices for B2B in 2027 | `social-media-prospecting-101` | guide | scheduled 2027-01-04 18:16 UTC | `client-prospecting-101-tips-and-best-practices-in-b2b` |
+| 463 | Claude Social Media Analytics: Connect Your Metrics with MCP | `claude-social-media-analytics-with-mcp` | guide | scheduled 2027-03-26 19:30 UTC | `claude-crm-mcp` |
+| 464 | Claude for Marketing Agencies: 7 Workflows with Prompts | `claude-for-marketing-agencies` | guide | scheduled 2027-03-10 16:36 UTC | `claude-for-sales` |
+| 465 | Social Media Prospecting 101: How to Find B2B Leads (2027) | `social-media-prospecting-101` | guide | scheduled 2027-01-04 18:16 UTC | `client-prospecting-101-tips-and-best-practices-in-b2b` |
 | 466 | Canva MCP: Setup, Features and Alternatives | `canva-mcp-setup-features-and-alternatives` | guide | scheduled 2027-03-20 11:07 UTC | `close-crm-mcp` |
 | 467 | Co-Marketing 101: What It Is, Benefits and Best Practices | `co-marketing-101` | guide | scheduled 2027-03-14 07:04 UTC | `co-selling-101-what-it-is-benefits-and-best-practices` |
 | 468 | Short-Form vs Long-Form Video: What to Choose | `short-form-vs-long-form-video` | guide | scheduled 2027-03-18 18:32 UTC | `cold-calling-vs-cold-emailing` |
-| 469 | Social Media A/B Testing: The Complete Beginner's Guide | `social-media-ab-testing` | guide | scheduled 2027-03-22 15:46 UTC | `cold-email-a-b-testing` |
-| 470 | How to Write a Social Media CTA (With 20 Examples) | `how-to-write-a-social-media-cta` | guide | scheduled 2027-01-12 10:12 UTC | `cold-email-cta` |
+| 469 | Social Media A/B Testing: What It Is and How to Do It | `social-media-ab-testing` | guide | scheduled 2027-03-22 15:46 UTC | `cold-email-a-b-testing` |
+| 470 | How to Write a Social Media CTA (with 20 Examples) | `how-to-write-a-social-media-cta` | guide | scheduled 2027-01-12 10:12 UTC | `cold-email-cta` |
 
 ### Batch 48: Guides
 
@@ -745,19 +745,19 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 472 | Social Media Automation: AI Scheduling Guide & Best Tools | `social-media-automation-ai-scheduling` | guide | todo | `crm-automation-ai-data-entry` |
 | 473 | Social Media Management Basics: Everything You Need to Know to Get Started | `social-media-management-basics` | guide | todo | `crm-basics-everything-you-need-to-know-to-get-started` |
 | 474 | 3 Social Media Funnel Stages and the Best Tools of 2027 | `social-media-funnel-stages` | guide | todo | `crm-funnel` |
-| 475 | Social Media Management Guide 2027: Tools, Features, Best Practices | `social-media-management-guide` | guide | scheduled 2027-02-25 09:48 UTC | `crm-guide` |
+| 475 | Social Media Management Guide 2027: Tools and Best Practices | `social-media-management-guide` | guide | scheduled 2027-02-25 09:48 UTC | `crm-guide` |
 | 476 | 5 Social Media Strategies for Agencies in 2027 | `social-media-strategies-for-agencies` | guide | scheduled 2027-03-20 17:35 UTC | `crm-strategy-for-agencies` |
 | 477 | 7 Social Media Strategies for Sales Teams in 2027 | `social-media-strategies-for-sales-teams` | guide | scheduled 2027-02-28 13:54 UTC | `crm-strategy-for-sales-teams` |
 | 478 | 8 Social Media Strategies for Startups in 2027 | `social-media-strategies-for-startups` | guide | scheduled 2027-03-28 14:06 UTC | `crm-strategy-for-startups` |
-| 479 | 6 Social Media Strategies for B2B Growth That Scale With Your Team | `social-media-strategies-for-b2b-growth` | guide | scheduled 2027-03-21 18:51 UTC | `crm-strategy` |
+| 479 | 6 Social Media Strategies for B2B Growth (2027 Guide) | `social-media-strategies-for-b2b-growth` | guide | scheduled 2027-03-21 18:51 UTC | `crm-strategy` |
 | 480 | Social Media API: How It Works, Use Cases, and Setup | `social-media-api` | guide | scheduled 2027-03-17 07:37 UTC | `crm-webhook` |
 
 ### Batch 49: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 481 | How to Check Client Account Health With Capybaroar | `client-account-health-capybaroar-ai` | guide | scheduled 2027-02-11 14:44 UTC | `customer-health-folk-ai-crm` |
-| 482 | Campaign Management: Structure, Track, Launch (2027) | `campaign-management-structure-track-launch` | guide | scheduled 2027-03-15 10:54 UTC | `deal-management` |
+| 481 | How to Check Client Account Health with Capybaroar | `client-account-health-capybaroar-ai` | guide | scheduled 2027-02-11 14:44 UTC | `customer-health-folk-ai-crm` |
+| 482 | Campaign Management: How to Structure, Track and Launch (2027) | `campaign-management-structure-track-launch` | guide | scheduled 2027-03-15 10:54 UTC | `deal-management` |
 | 483 | Missed Posting Deadlines: Causes, Prevention, and Tools | `missed-posting-deadlines` | guide | scheduled 2027-02-18 14:32 UTC | `deal-slippage` |
 | 484 | First-Party Data for Social Media: How to Use It for Better Posts | `social-content-first-party-data` | guide | scheduled 2027-03-25 16:21 UTC | `empty-and-filled-products` |
 | 485 | Everything You Need to Know About Creator Funds in the US | `creator-funds-in-the-us` | guide | todo | `everything-you-need-to-know-about-angel-investors-in-the-us` |
@@ -765,66 +765,66 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 487 | Outsourcing Social Media Management: Costs, Options, First Steps | `outsourcing-social-media-management` | guide | scheduled 2027-02-22 20:45 UTC | `everything-you-need-to-know-about-outsourcing-lead-generation` |
 | 488 | Using AI for B2B Social Media: What to Know in 2027 | `using-ai-for-b2b-social-media` | guide | scheduled 2027-04-04 18:31 UTC | `everything-you-need-to-know-about-using-ai-for-b2b-lead-management` |
 | 489 | How to Find Brand Collaborations on Instagram: 9 Ways | `find-brand-collaborations-on-instagram` | guide | scheduled 2027-03-06 08:51 UTC | `find-email-address-on-instagram` |
-| 490 | How to Find Creators to Partner With on LinkedIn in 2027 | `find-creators-to-partner-with-on-linkedin` | guide | scheduled 2027-01-24 21:31 UTC | `find-phone-numbers-from-linkedin` |
+| 490 | How to Find Creators to Partner with on LinkedIn in 2027 | `find-creators-to-partner-with-on-linkedin` | guide | scheduled 2027-01-24 21:31 UTC | `find-phone-numbers-from-linkedin` |
 
 ### Batch 50: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 491 | How to Write a Follow-Up Post After a Webinar (2027) | `follow-up-post-after-a-webinar` | guide | scheduled 2027-02-05 06:26 UTC | `follow-up-email-after-a-demo` |
-| 492 | Founder-Led Social 101: How Founders Should Post on LinkedIn and X | `founder-led-social-101` | guide | scheduled 2027-01-27 15:50 UTC | `founder-led-sales-101-actionable-strategies-for-early-stage-startup-founders` |
-| 493 | 5 Ways Accelerators Use Social Media, From Scouting to Demo Day | `how-accelerators-use-social-media` | guide | scheduled 2027-01-07 14:08 UTC | `from-finding-founders-to-raising-funds-for-them-5-ways-techstars-toronto-maximizes-their-network-with-folk` |
+| 492 | Founder-Led Social: How Founders Should Post on LinkedIn and X | `founder-led-social-101` | guide | scheduled 2027-01-27 15:50 UTC | `founder-led-sales-101-actionable-strategies-for-early-stage-startup-founders` |
+| 493 | Social Media for Accelerators: 5 Ways to Use It, with Templates | `how-accelerators-use-social-media` | guide | scheduled 2027-01-07 14:08 UTC | `from-finding-founders-to-raising-funds-for-them-5-ways-techstars-toronto-maximizes-their-network-with-folk` |
 | 494 | From Follower to Customer: What Happens Before the First Purchase | `from-follower-to-customer` | guide | scheduled 2027-03-19 18:05 UTC | `from-linkedin-lead-to-verified-contact` |
 | 495 | Generative AI for Content Marketing (Use Cases, Tools) | `generative-ai-for-content-marketing` | guide | todo | `generative-ai-for-marketing` |
 | 496 | Generative AI for Social Selling: A Practical 2027 Guide | `generative-ai-for-social-selling` | guide | scheduled 2027-03-15 13:38 UTC | `generative-ai-for-sales` |
-| 497 | Instagram Limits 101: Common Error Messages and Daily Posting Limits | `instagram-limits-error-messages-and-daily-posting-limits` | guide | scheduled 2027-01-10 12:29 UTC | `gmail-limit-101-common-error-messages-and-daily-send-limits` |
-| 498 | A Guide to Social Media Marketing for Real Estate Professionals | `social-media-marketing-for-real-estate-professionals` | guide | scheduled 2027-02-09 06:05 UTC | `guide-best-crms-real-estate` |
-| 499 | High-Ticket Social Media Clients 101: Winning Big Retainers | `high-ticket-social-media-clients-101` | guide | scheduled 2027-04-09 06:28 UTC | `high-ticket-sales-101-how-to-build-a-personalized-approach-for-significant-deals` |
+| 497 | Instagram Limits: Daily Posting Limits and Error Messages | `instagram-limits-error-messages-and-daily-posting-limits` | guide | scheduled 2027-01-10 12:29 UTC | `gmail-limit-101-common-error-messages-and-daily-send-limits` |
+| 498 | Social Media Marketing for Real Estate: A Guide for Agents | `social-media-marketing-for-real-estate-professionals` | guide | scheduled 2027-02-09 06:05 UTC | `guide-best-crms-real-estate` |
+| 499 | How to Get High-Ticket Social Media Clients for Your Agency | `high-ticket-social-media-clients-101` | guide | scheduled 2027-04-09 06:28 UTC | `high-ticket-sales-101-how-to-build-a-personalized-approach-for-significant-deals` |
 | 500 | How Can B2B Brands Use AI on Social Media? | `how-b2b-brands-can-use-ai-on-social-media` | guide | todo | `how-b2b-businesses-can-use-ai` |
 
 ### Batch 51: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 501 | How Can AI Help a Brand Do Deeper Social Media Research? | `ai-social-media-research` | guide | scheduled 2027-03-20 18:20 UTC | `how-can-ai-help-company-do-deeper-market-research` |
-| 502 | How to Grow Brand Advocacy With Social Media Listening | `brand-advocacy-with-social-listening` | guide | scheduled 2027-02-17 13:15 UTC | `how-can-social-media-listening-increase-customer-advocacy` |
+| 501 | AI Social Media Research: How to Do It, Prompts and Tools | `ai-social-media-research` | guide | scheduled 2027-03-20 18:20 UTC | `how-can-ai-help-company-do-deeper-market-research` |
+| 502 | How to Grow Brand Advocacy with Social Media Listening | `brand-advocacy-with-social-listening` | guide | scheduled 2027-02-17 13:15 UTC | `how-can-social-media-listening-increase-customer-advocacy` |
 | 503 | How Do AI Social Media Agents Plan a Week of Posts? | `how-ai-social-media-agents-plan-posts` | guide | scheduled 2027-01-08 20:04 UTC | `how-do-ai-agents-work` |
-| 504 | How to Launch on Product Hunt With a Social Media Plan | `product-hunt-launch-social-media-plan` | guide | scheduled 2027-04-06 19:47 UTC | `how-folk-used-folk-to-become-1-product-of-the-month-on-product-hunt` |
+| 504 | Product Hunt Launch Social Media Plan (with Templates) | `product-hunt-launch-social-media-plan` | guide | scheduled 2027-04-06 19:47 UTC | `how-folk-used-folk-to-become-1-product-of-the-month-on-product-hunt` |
 | 505 | How Capybaroar Uses Capybaroar for Marketing (Part I): Your Social Profile Is a Funnel | `capybaroar-uses-capybaroar-for-marketing-part-1` | guide | todo | `how-folk-uses-folk-for-sales-inbound-focus-part-1` |
-| 506 | How Is an AI Agent Different From Social Media Automation? | `ai-agent-vs-social-media-automation` | guide | scheduled 2027-02-11 10:27 UTC | `how-is-ai-different-from-automation` |
+| 506 | AI Agent vs Social Media Automation: What's the Difference? | `ai-agent-vs-social-media-automation` | guide | scheduled 2027-02-11 10:27 UTC | `how-is-ai-different-from-automation` |
 | 507 | Employer Branding on Social Media: How to Attract Top Talent | `employer-branding-on-social-media` | guide | scheduled 2027-04-09 16:22 UTC | `how-marble-recruits` |
 | 508 | How Creative Agencies Personalize Social Content at Scale | `creative-agencies-personalize-social-content-at-scale` | guide | scheduled 2027-03-09 10:48 UTC | `how-owow-agency-personalizes-sales-at-scale-with-folk` |
-| 509 | How Studios Can Manage Client Social Accounts From One Calendar | `studios-manage-client-social-accounts` | guide | scheduled 2027-03-31 21:48 UTC | `how-sparkmate-optimizes-all-their-client-relationships-using-folk` |
-| 510 | How Startups Use Social Media to Support a Fundraise | `social-media-during-a-fundraise` | guide | scheduled 2027-03-12 11:30 UTC | `how-switchboard-raised-25-million-using-folk` |
+| 509 | How to Manage Social Media Accounts for Clients: Studio Guide | `studios-manage-client-social-accounts` | guide | scheduled 2027-03-31 21:48 UTC | `how-sparkmate-optimizes-all-their-client-relationships-using-folk` |
+| 510 | Social Media During a Fundraise: What Startups Should Post | `social-media-during-a-fundraise` | guide | scheduled 2027-03-12 11:30 UTC | `how-switchboard-raised-25-million-using-folk` |
 
 ### Batch 52: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 511 | How VC Firms Can Use Social Media to Help Portfolio Companies | `vc-firms-social-media-for-portfolio` | guide | scheduled 2027-04-02 07:38 UTC | `how-techmind-uses-folk-to-create-value-for-its-portfolio` |
-| 512 | How to Engage With a Prospect's LinkedIn Posts Before Reaching Out | `engage-prospects-linkedin-posts` | guide | scheduled 2027-02-25 11:14 UTC | `how-to-approach-a-prospect-on-linkedin` |
+| 512 | How to Engage with a Prospect's LinkedIn Posts (with Examples) | `engage-prospects-linkedin-posts` | guide | scheduled 2027-02-25 11:14 UTC | `how-to-approach-a-prospect-on-linkedin` |
 | 513 | How to Build a Centralized Brand Asset Library | `centralized-brand-asset-library` | guide | scheduled 2027-02-28 06:10 UTC | `how-to-build-a-centralized-contact-database` |
-| 514 | Google Drive Content Library: How to Build One, Plus 6 Alternatives | `google-drive-content-library` | guide | scheduled 2027-04-01 16:41 UTC | `how-to-build-a-google-contacts-list-and-alternative-solutions` |
-| 515 | How to Build a Content Pipeline From Scratch | `build-a-content-pipeline-from-scratch` | guide | scheduled 2027-01-23 07:36 UTC | `how-to-build-a-sales-pipeline` |
-| 516 | How to Build an Effective Influencer Outreach Strategy | `influencer-outreach-strategy` | guide | scheduled 2027-04-05 06:08 UTC | `how-to-build-an-effective-cold-email-sales-outreach-strategy` |
-| 517 | How to Build an Audience Persona to Drive Social Engagement | `audience-persona-for-social-media` | guide | scheduled 2027-02-13 14:04 UTC | `how-to-build-an-ideal-customer-profile-icp-to-drive-sales` |
-| 518 | Custom Post Statuses: How to Track Your Team's Steps in Capybaroar | `custom-post-statuses-for-your-team` | guide | scheduled 2027-03-14 16:15 UTC | `how-to-create-a-custom-pipeline` |
+| 514 | Google Drive Content Library: Setup Guide and 6 Alternatives | `google-drive-content-library` | guide | scheduled 2027-04-01 16:41 UTC | `how-to-build-a-google-contacts-list-and-alternative-solutions` |
+| 515 | How to Build a Content Pipeline from Scratch | `build-a-content-pipeline-from-scratch` | guide | scheduled 2027-01-23 07:36 UTC | `how-to-build-a-sales-pipeline` |
+| 516 | How to Build an Influencer Outreach Strategy in 6 Steps | `influencer-outreach-strategy` | guide | scheduled 2027-04-05 06:08 UTC | `how-to-build-an-effective-cold-email-sales-outreach-strategy` |
+| 517 | How to Build an Audience Persona for Social Media (Template) | `audience-persona-for-social-media` | guide | scheduled 2027-02-13 14:04 UTC | `how-to-build-an-ideal-customer-profile-icp-to-drive-sales` |
+| 518 | Custom Post Statuses: 3 Ways to Track Your Team's Social Posts | `custom-post-statuses-for-your-team` | guide | scheduled 2027-03-14 16:15 UTC | `how-to-create-a-custom-pipeline` |
 | 519 | How to Create a Social Media Funnel That Converts | `social-media-funnel-that-converts` | guide | todo | `how-to-create-a-social-selling-funnel-that-converts` |
-| 520 | How to Design an AI Social Media Strategy (With Prompts) | `ai-social-media-strategy` | guide | scheduled 2027-01-30 19:39 UTC | `how-to-design-an-ai-marketing-strategy` |
+| 520 | AI Social Media Strategy: How to Create One (with Prompts) | `ai-social-media-strategy` | guide | scheduled 2027-01-30 19:39 UTC | `how-to-design-an-ai-marketing-strategy` |
 
 ### Batch 53: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 521 | How to Find Leads on X (2027 Guide) | `find-leads-on-x` | guide | scheduled 2027-02-01 09:54 UTC | `how-to-find-leads-on-twitter` |
-| 522 | How to Find Content Ideas With AI: 6 Places to Look | `find-content-ideas-with-ai` | guide | scheduled 2027-01-03 15:39 UTC | `how-to-find-leads-with-ai-tools-strategies` |
-| 523 | How to Generate Leads for Your Social Media Agency | `lead-generation-for-social-media-agencies` | guide | scheduled 2027-01-25 14:57 UTC | `how-to-generate-leads-and-close-clients-for-your-agency` |
-| 524 | How to Generate Leads With LinkedIn Carousels (2027 Guide) | `generate-leads-with-linkedin-carousels` | guide | scheduled 2027-01-29 17:28 UTC | `how-to-generate-leads-on-linkedin` |
+| 522 | How to Find Content Ideas with AI: 6 Places to Look | `find-content-ideas-with-ai` | guide | scheduled 2027-01-03 15:39 UTC | `how-to-find-leads-with-ai-tools-strategies` |
+| 523 | Lead Generation for Social Media Agencies: How to Get Clients | `lead-generation-for-social-media-agencies` | guide | scheduled 2027-01-25 14:57 UTC | `how-to-generate-leads-and-close-clients-for-your-agency` |
+| 524 | How to Generate Leads with LinkedIn Carousels (2027 Guide) | `generate-leads-with-linkedin-carousels` | guide | scheduled 2027-01-29 17:28 UTC | `how-to-generate-leads-on-linkedin` |
 | 525 | How to Improve Your Founder's LinkedIn Presence | `improve-your-founders-linkedin-presence` | guide | scheduled 2027-03-21 15:02 UTC | `how-to-improve-your-founder-led-sales-strategy` |
 | 526 | How to Increase B2B Social Media Engagement in 2027 | `increase-b2b-social-media-engagement` | guide | scheduled 2027-01-30 11:02 UTC | `how-to-increase-b2b-sales` |
-| 527 | How to Use Social Media Engagement to Warm Up Leads | `use-social-engagement-to-warm-up-leads` | guide | scheduled 2027-03-01 19:37 UTC | `how-to-leverage-social-media-activities-to-outreach-leads` |
+| 527 | How to Warm Up Leads on Social Media (with Templates) | `use-social-engagement-to-warm-up-leads` | guide | scheduled 2027-03-01 19:37 UTC | `how-to-leverage-social-media-activities-to-outreach-leads` |
 | 528 | How to Use Social Selling on LinkedIn to Drive New Business | `social-selling-on-linkedin` | guide | todo | `how-to-leverage-social-selling-on-linkedin-to-drive-new-business` |
-| 529 | How to Make the Most of Your LinkedIn Followers List | `make-the-most-of-your-linkedin-followers` | guide | scheduled 2027-03-09 20:23 UTC | `how-to-make-the-most-out-of-your-linkedin-people-directory` |
+| 529 | LinkedIn Followers List: How to See, Check and Use It | `make-the-most-of-your-linkedin-followers` | guide | scheduled 2027-03-09 20:23 UTC | `how-to-make-the-most-out-of-your-linkedin-people-directory` |
 | 530 | How to Reply to Comments on LinkedIn: B2B Engagement Strategies | `reply-to-comments-on-linkedin` | guide | scheduled 2027-02-21 11:48 UTC | `how-to-message-someone-on-linkedin` |
 
 ### Batch 54: Guides
@@ -835,26 +835,26 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 532 | How to Post on LinkedIn as a Company: Steps and 2027 Strategy | `post-on-linkedin-as-a-company` | guide | scheduled 2027-03-26 13:52 UTC | `how-to-prospect-on-linkedin` |
 | 533 | How to Scale a Social Media Team: 8 Practical Strategies | `scale-a-social-media-team` | guide | scheduled 2027-01-07 15:01 UTC | `how-to-scale-a-startup-sales-team` |
 | 534 | How to Set Social Media Goals | `set-social-media-goals` | guide | scheduled 2027-01-09 06:16 UTC | `how-to-set-sales-quotas` |
-| 535 | How to Set Up Your Social Media Inbox Process | `social-media-inbox-process` | guide | scheduled 2027-01-20 11:21 UTC | `how-to-setup-your-inbound-sales-process` |
+| 535 | How to Set Up a Social Media Inbox Process in 5 Steps | `social-media-inbox-process` | guide | scheduled 2027-01-20 11:21 UTC | `how-to-setup-your-inbound-sales-process` |
 | 536 | How to Spot Buying Signals in Social Media Comments | `buying-signals-in-social-media-comments` | guide | scheduled 2027-02-27 11:13 UTC | `how-to-spot-buying-signals-on-linkedin` |
 | 537 | Influencer Tracking: How to Measure Campaigns as a Team | `influencer-tracking` | guide | scheduled 2027-01-27 10:07 UTC | `how-to-track-outreach-efforts-with-an-outreach-tracker` |
 | 538 | How to Track Social Media Performance in 5 Steps | `track-social-media-performance` | guide | scheduled 2027-03-11 07:22 UTC | `how-to-track-sales` |
-| 539 | How to Use AI to Personalize Posts for Each Network | `ai-social-post-personalization-by-network` | guide | scheduled 2027-03-07 10:07 UTC | `how-to-use-ai-for-email-personalization` |
-| 540 | How to Use AI in a Social Media Scheduler (2027 Guide) | `ai-in-a-social-media-scheduler` | guide | scheduled 2027-01-21 08:37 UTC | `how-to-use-ai-in-crm` |
+| 539 | How to Personalize Social Media Posts with AI by Network | `ai-social-post-personalization-by-network` | guide | scheduled 2027-03-07 10:07 UTC | `how-to-use-ai-for-email-personalization` |
+| 540 | AI Social Media Scheduler: How It Works and How to Use It | `ai-in-a-social-media-scheduler` | guide | scheduled 2027-01-21 08:37 UTC | `how-to-use-ai-in-crm` |
 
 ### Batch 55: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 541 | How to Use AI for Social Media Lead Generation (2027 Guide) | `ai-for-social-media-lead-generation` | guide | scheduled 2027-01-12 11:28 UTC | `how-to-use-ai-lead-generation` |
-| 542 | AI-Generated Hooks: How to Get First Lines Worth Reading | `ai-generated-hooks` | guide | scheduled 2027-04-02 20:32 UTC | `how-to-use-ai-to-generate-email-icebreaker` |
-| 543 | How to Get Competitor Insights From LinkedIn Company Pages | `competitor-insights-linkedin-company-pages` | guide | scheduled 2027-02-08 17:51 UTC | `how-to-use-linkedin-as-a-company-directory` |
+| 542 | AI-Generated Hooks: Prompts, Examples and How to Test Them | `ai-generated-hooks` | guide | scheduled 2027-04-02 20:32 UTC | `how-to-use-ai-to-generate-email-icebreaker` |
+| 543 | How to Get Competitor Insights from LinkedIn Company Pages | `competitor-insights-linkedin-company-pages` | guide | scheduled 2027-02-08 17:51 UTC | `how-to-use-linkedin-as-a-company-directory` |
 | 544 | LinkedIn Search: How to Find Creators in Your Niche | `linkedin-search-find-creators-in-your-niche` | guide | scheduled 2027-04-03 15:20 UTC | `how-to-use-linkedin-as-a-public-directory` |
 | 545 | How to Use LinkedIn Newsletters Effectively in 2027? | `linkedin-newsletters` | guide | todo | `how-to-use-linkedin-effectively` |
 | 546 | How to Use Threads for Business in 2027 | `threads-for-business` | guide | scheduled 2027-02-24 18:32 UTC | `how-to-use-linkedin-for-business` |
 | 547 | How to Use Instagram DM Automation for Your Brand | `instagram-dm-automation` | guide | scheduled 2027-01-08 21:26 UTC | `how-to-use-whatsapp-automation-for-your-crm` |
 | 548 | How to Use Facebook Messenger for Lead Management | `facebook-messenger-for-lead-management` | guide | scheduled 2027-01-26 14:33 UTC | `how-to-use-whatsapp-for-lead-management` |
-| 549 | How to Write a Good Content Series for Social Media (2027 Guide) | `content-series-for-social-media` | guide | scheduled 2027-01-17 06:36 UTC | `how-to-write-good-email-sequences` |
+| 549 | How to Create a Content Series for Social Media (with Examples) | `content-series-for-social-media` | guide | scheduled 2027-01-17 06:36 UTC | `how-to-write-good-email-sequences` |
 | 550 | This Is How Our Team Used Capybaroar to Launch on 14 Networks | `how-our-team-launched-on-14-networks` | guide | todo | `how-using-our-own-product-helped-us-streamline-our-fundraising-process` |
 
 ### Batch 56: Guides
@@ -862,42 +862,42 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 551 | How to Get 5,000+ Monthly Sign-Ups From Organic Social | `monthly-sign-ups-from-organic-social` | guide | todo | `how-we-consistently-achieve-5-000-sign-ups-per-month-at-folk-our-systematic-growth-approach` |
-| 552 | How to Hire Your First Social Media Manager | `hire-your-first-social-media-manager` | guide | scheduled 2027-03-30 07:09 UTC | `how-were-growing-our-team-at-folk-using-folk` |
+| 552 | How to Hire a Social Media Manager for the First Time | `hire-your-first-social-media-manager` | guide | scheduled 2027-03-30 07:09 UTC | `how-were-growing-our-team-at-folk-using-folk` |
 | 553 | How to Organize Brand Partnerships and Sponsored Posts | `organize-brand-partnerships-and-sponsored-posts` | guide | scheduled 2027-03-21 16:02 UTC | `how-wpmarmite-organizes-its-partners-efficiently` |
 | 554 | What Is Canva MCP? + Best Alternatives | `canva-mcp` | guide | todo | `hubspot-mcp` |
-| 555 | Inbound Social Media Strategy: Best Practices Explained | `inbound-social-media-strategy` | guide | scheduled 2027-02-20 06:44 UTC | `inbound-sales-strategies-and-best-practices` |
+| 555 | Inbound Social Media Strategy: What It Is and 6 Best Practices | `inbound-social-media-strategy` | guide | scheduled 2027-02-20 06:44 UTC | `inbound-sales-strategies-and-best-practices` |
 | 556 | Instagram Lead Generation: 8 Strategies for B2B Brands | `instagram-lead-generation` | guide | scheduled 2027-02-04 06:32 UTC | `instagram-lead-generation` |
 | 557 | Instagram Community Management: A Practical Guide (2027) | `instagram-community-management` | guide | scheduled 2027-03-25 11:24 UTC | `instagram-prospecting` |
 | 558 | X Lists: What They Are and 7 Useful Ways to Use Them | `x-lists` | guide | scheduled 2027-04-03 18:21 UTC | `its-time-to-level-up-on-email-lists` |
-| 559 | How Social Media Teams Find a Sustainable Posting Cadence | `sustainable-posting-cadence` | guide | scheduled 2027-02-14 19:30 UTC | `la-cadence-or-how-folks-tech-team-found-its-balance` |
-| 560 | Building an Organic Social Growth Machine With Capybaroar | `organic-social-growth-machine` | guide | scheduled 2027-01-24 10:36 UTC | `learnings-from-setting-up-a-inbound-sales-machine-at-folk` |
+| 559 | Sustainable Posting Cadence: How to Set One for Your Team | `sustainable-posting-cadence` | guide | scheduled 2027-02-14 19:30 UTC | `la-cadence-or-how-folks-tech-team-found-its-balance` |
+| 560 | Organic Social Growth: How to Build a Weekly System | `organic-social-growth-machine` | guide | scheduled 2027-01-24 10:36 UTC | `learnings-from-setting-up-a-inbound-sales-machine-at-folk` |
 
 ### Batch 57: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 561 | Build Your LinkedIn Advertising Strategy in 2027 | `linkedin-advertising-strategy` | guide | scheduled 2027-01-15 16:14 UTC | `linkedin-advertising-strategy` |
+| 561 | LinkedIn Advertising Strategy: How to Build One in 2027 | `linkedin-advertising-strategy` | guide | scheduled 2027-01-15 16:14 UTC | `linkedin-advertising-strategy` |
 | 562 | LinkedIn B2B Lead Generation: 11 Strategies (2027) | `linkedin-b2b-lead-generation` | guide | scheduled 2027-01-11 06:52 UTC | `linkedin-b2b-lead-generation` |
 | 563 | Facebook Content Strategy: 8-Step Guide (2027) | `facebook-content-strategy` | guide | scheduled 2027-02-28 18:06 UTC | `linkedin-content-strategy` |
 | 564 | LinkedIn for Recruiters: Best Content Strategies in 2027 | `linkedin-for-recruiters` | guide | scheduled 2027-02-06 17:54 UTC | `linkedin-for-recruiters` |
 | 565 | LinkedIn Launch Strategy: A Simple 6-Step Framework | `linkedin-launch-strategy` | guide | scheduled 2027-01-22 18:51 UTC | `linkedin-go-to-market-strategy` |
-| 566 | LinkedIn Inbound: How to Turn Profile Visitors Into Leads | `linkedin-inbound` | guide | scheduled 2027-01-12 13:17 UTC | `linkedin-inbound` |
-| 567 | LinkedIn Sponsored Messages: An Overview and Some Alternatives | `linkedin-sponsored-messages` | guide | scheduled 2027-01-01 14:37 UTC | `linkedin-inmail---an-overview-and-some-alternatives` |
+| 566 | LinkedIn Inbound: How to Turn Profile Visitors into Leads | `linkedin-inbound` | guide | scheduled 2027-01-12 13:17 UTC | `linkedin-inbound` |
+| 567 | LinkedIn Sponsored Messages: How They Work and Alternatives | `linkedin-sponsored-messages` | guide | scheduled 2027-01-01 14:37 UTC | `linkedin-inmail---an-overview-and-some-alternatives` |
 | 568 | LinkedIn Document Ads: Examples and Best Practices | `linkedin-document-ads-examples` | guide | scheduled 2027-03-24 06:14 UTC | `linkedin-inmail-examples` |
-| 569 | 7 LinkedIn Page KPIs Explained (Guide) | `linkedin-page-kpis` | guide | scheduled 2027-04-05 09:16 UTC | `linkedin-kpis` |
+| 569 | LinkedIn Page KPIs: 7 to Track, with Formulas | `linkedin-page-kpis` | guide | scheduled 2027-04-05 09:16 UTC | `linkedin-kpis` |
 | 570 | LinkedIn Company Page Strategy: The 8-Step Playbook | `linkedin-company-page-strategy` | guide | scheduled 2027-01-03 20:31 UTC | `linkedin-marketing-strategy` |
 
 ### Batch 58: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 571 | LinkedIn Engagement Tips: Build a Following That Comments | `linkedin-engagement-tips` | guide | scheduled 2027-03-22 12:39 UTC | `linkedin-networking-tips` |
+| 571 | LinkedIn Engagement Tips: How to Get More Comments | `linkedin-engagement-tips` | guide | scheduled 2027-03-22 12:39 UTC | `linkedin-networking-tips` |
 | 572 | LinkedIn Posting Automation: Best Tools and Strategies | `linkedin-posting-automation` | guide | scheduled 2027-02-04 20:03 UTC | `linkedin-outreach-automation` |
-| 573 | LinkedIn Premium Company Page 101: Cost and Use Cases | `linkedin-premium-company-page` | guide | scheduled 2027-02-19 08:31 UTC | `linkedin-premium-101-cost-and-use-cases` |
+| 573 | LinkedIn Premium Company Page: Cost, Features and Who Needs It | `linkedin-premium-company-page` | guide | scheduled 2027-02-19 08:31 UTC | `linkedin-premium-101-cost-and-use-cases` |
 | 574 | Social Media Retargeting: Step-by-Step Guide (2027) | `social-media-retargeting` | guide | scheduled 2027-01-03 18:50 UTC | `linkedin-retargeting` |
-| 575 | LinkedIn Page Features Every Brand Should Use (2027 Guide) | `linkedin-page-features` | guide | scheduled 2027-02-14 12:25 UTC | `linkedin-sales-navigator-features` |
-| 576 | LinkedIn Newsletters: The Complete Guide (2027) | `linkedin-newsletters-guide` | guide | scheduled 2027-02-12 15:49 UTC | `linkedin-sales-navigator-guide` |
-| 577 | LinkedIn MCP: A Complete Guide to Setup and Safe Options | `linkedin-mcp` | guide | scheduled 2027-02-20 11:45 UTC | `linkedin-sales-navigator-mcp` |
+| 575 | LinkedIn Company Page Features: 12 Worth Using in 2027 | `linkedin-page-features` | guide | scheduled 2027-02-14 12:25 UTC | `linkedin-sales-navigator-features` |
+| 576 | LinkedIn Newsletters: How They Work and How to Create One | `linkedin-newsletters-guide` | guide | scheduled 2027-02-12 15:49 UTC | `linkedin-sales-navigator-guide` |
+| 577 | LinkedIn MCP: How to Connect LinkedIn to Claude and ChatGPT | `linkedin-mcp` | guide | scheduled 2027-02-20 11:45 UTC | `linkedin-sales-navigator-mcp` |
 | 578 | LinkedIn Competitor Analysis: Full Guide and Best Tools | `linkedin-competitor-analysis` | guide | scheduled 2027-04-08 13:23 UTC | `linkedin-scraping-everything-you-need-to-know` |
 | 579 | Bulk Scheduling: How to Personalize Posts Across Many Accounts | `bulk-scheduling-personalized-posts` | guide | scheduled 2027-03-16 20:57 UTC | `mail-merge-outlook` |
 | 580 | Market Map of Social Listening Tools: Why Audience Insight Needs a Data System | `market-map-of-social-listening-tools` | guide | todo | `market-map-of-research-tools` |
@@ -906,31 +906,31 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 581 | RACE Framework for Social Media Marketing 101 | `race-framework-social-media` | guide | scheduled 2027-03-23 19:26 UTC | `meddpicc-sales-methodology-101` |
+| 581 | RACE Framework for Social Media: What It Is and How to Use It | `race-framework-social-media` | guide | scheduled 2027-03-23 19:26 UTC | `meddpicc-sales-methodology-101` |
 | 582 | 8 Methods to Forecast Social Media Growth in 2027 | `methods-to-forecast-social-media-growth` | guide | scheduled 2027-02-20 08:16 UTC | `methods-of-sales-forecasting` |
-| 583 | Multichannel Content Distribution: Strategy, Sequences and Best Tools | `multichannel-content-distribution` | guide | scheduled 2027-01-11 12:53 UTC | `multichannel-outreach` |
+| 583 | Multichannel Content Distribution: Strategy, Examples and Tools | `multichannel-content-distribution` | guide | scheduled 2027-01-11 12:53 UTC | `multichannel-outreach` |
 | 584 | Make Social Media Integration: What to Automate First (2027) | `make-social-media-integration` | guide | scheduled 2027-03-04 12:45 UTC | `n8n-crm-integration` |
 | 585 | Our In-House Playbook on Creating a Winning Social Media Pitch Deck | `social-media-pitch-deck-playbook` | guide | todo | `our-in-house-playbook-on-creating-a-winning-sales-deck` |
 | 586 | Influencer Outreach Guide: Definition, Strategies and Tools | `influencer-outreach` | guide | todo | `outreach-marketing` |
 | 587 | How to Run Co-Marketing Campaigns on Social Media | `co-marketing-campaigns-on-social` | guide | scheduled 2027-01-16 20:11 UTC | `partnering-like-a-pro-how-slite-uses-folk-for-winning-partnerships` |
 | 588 | Find Anyone: The Ultimate Influencer Directory | `influencer-directory` | guide | todo | `people-directory-a-comprehensive-guide` |
-| 589 | How to Turn Videos Into Text Posts: A Practical Guide | `turn-videos-into-text-posts` | guide | scheduled 2027-03-07 12:58 UTC | `phone-calls-turned-into-text` |
-| 590 | Audience Research for Social Media: Best Tools and Guide | `audience-research-social-media` | guide | scheduled 2027-03-31 20:55 UTC | `phone-number-enrichment` |
+| 589 | How to Turn Videos into Text Posts: A Practical Guide | `turn-videos-into-text-posts` | guide | scheduled 2027-03-07 12:58 UTC | `phone-calls-turned-into-text` |
+| 590 | Social Media Audience Research: How-To Guide and Best Tools | `audience-research-social-media` | guide | scheduled 2027-03-31 20:55 UTC | `phone-number-enrichment` |
 
 ### Batch 60: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 591 | 3 Clear Signs It's Time to Switch From Hootsuite | `signs-to-switch-from-hootsuite` | guide | scheduled 2027-03-01 11:07 UTC | `pipedrive-problems-here-are-3-signs-its-time-to-consider-an-alternative` |
+| 591 | 3 Clear Signs It's Time to Switch from Hootsuite | `signs-to-switch-from-hootsuite` | guide | scheduled 2027-03-01 11:07 UTC | `pipedrive-problems-here-are-3-signs-its-time-to-consider-an-alternative` |
 | 592 | Content Pipeline Management: 7 Strategies for 2027 | `content-pipeline-management` | guide | scheduled 2027-02-06 20:47 UTC | `pipeline-management` |
 | 593 | The Popcorn Machine Strategy for Social Media Content | `popcorn-machine-content-strategy` | guide | todo | `popcorn-machine` |
-| 594 | Tricks Startups Use on Social Media to Get Press Coverage | `social-media-tricks-for-press-coverage` | guide | scheduled 2027-03-30 17:30 UTC | `pr-tricks-efounders-startups-press-coverage` |
-| 595 | From Schedulers to AI Agents: Second-Gen Social Media Management | `second-generation-social-media-management` | guide | scheduled 2027-02-27 10:24 UTC | `productivity-2-0` |
+| 594 | How to Get Startup Press Coverage Through Social Media | `social-media-tricks-for-press-coverage` | guide | scheduled 2027-03-30 17:30 UTC | `pr-tricks-efounders-startups-press-coverage` |
+| 595 | The Second Generation of Social Media Management: AI Agents | `second-generation-social-media-management` | guide | scheduled 2027-02-27 10:24 UTC | `productivity-2-0` |
 | 596 | Pros and Cons of AI Social Media Agents for Content Teams | `pros-and-cons-of-ai-social-media-agents` | guide | scheduled 2027-01-28 17:50 UTC | `pros-and-cons-of-ai-sdrs-everything-you-need-to-know-about-how-ai-is-changing-sales-development` |
-| 597 | Recording Talking-Head Videos for Social: Methods and Tools | `recording-talking-head-videos` | guide | scheduled 2027-02-28 15:40 UTC | `recording-business-phone-calls` |
+| 597 | How to Make Talking Head Videos: Setup, Script and Tools | `recording-talking-head-videos` | guide | scheduled 2027-02-28 15:40 UTC | `recording-business-phone-calls` |
 | 598 | The Role of AI in Social Media Management (2027) | `role-of-ai-in-social-media-management` | guide | scheduled 2027-03-12 06:33 UTC | `role-of-ai-in-crm` |
-| 599 | SaaS Social Media Strategies That Help Revenue Grow | `saas-social-media-strategies` | guide | scheduled 2027-01-27 09:05 UTC | `saas-sales-methodologies` |
-| 600 | Social Media Activity Tracking for Teams: The Full Guide | `social-media-activity-tracking` | guide | scheduled 2027-04-06 11:52 UTC | `sales-activity-tracking` |
+| 599 | SaaS Social Media Strategy: 6 Approaches and a 2-Week Plan | `saas-social-media-strategies` | guide | scheduled 2027-01-27 09:05 UTC | `saas-sales-methodologies` |
+| 600 | Social Media Activity Tracking for Teams: What to Track | `social-media-activity-tracking` | guide | scheduled 2027-04-06 11:52 UTC | `sales-activity-tracking` |
 
 ### Batch 61: Guides
 
@@ -941,11 +941,11 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 603 | Social Media Post Review: 6 Steps and Examples | `social-media-post-review` | guide | scheduled 2027-04-04 14:24 UTC | `sales-call-review` |
 | 604 | Social Media Efficiency: Meaning, Formula and Strategies | `social-media-efficiency` | guide | scheduled 2027-02-01 11:39 UTC | `sales-efficiency` |
 | 605 | Social Media for SEO: How It Helps Traffic and Conversions | `social-media-for-seo` | guide | scheduled 2027-01-02 15:20 UTC | `sales-funnel-for-seo` |
-| 606 | Social Media Funnels for Agency Owners 101 | `social-media-funnels-for-agency-owners` | guide | scheduled 2027-02-07 20:07 UTC | `sales-funnels-for-agency-owners-101` |
+| 606 | Social Media Funnel for Agencies: 6 Stages with Examples | `social-media-funnels-for-agency-owners` | guide | scheduled 2027-02-07 20:07 UTC | `sales-funnels-for-agency-owners-101` |
 | 607 | Community Management Is a Multiplayer Game | `community-management-is-a-multiplayer-game` | guide | todo | `sales-is-a-multiplayer-game` |
 | 608 | How to Get More Followers: 10 Tools and Strategies | `how-to-get-more-followers` | guide | scheduled 2027-01-25 11:36 UTC | `sales-leads` |
-| 609 | Instagram Metrics 101: 17 Numbers to Follow in 2027 | `instagram-metrics` | guide | scheduled 2027-04-07 20:10 UTC | `sales-metrics-101-key-sales-metrics-to-follow` |
-| 610 | Handling Negative Comments: A Practical Guide (2027) | `handling-negative-comments` | guide | scheduled 2027-02-03 21:46 UTC | `sales-objection-handling` |
+| 609 | Instagram Metrics Explained: 17 Numbers to Track in 2027 | `instagram-metrics` | guide | scheduled 2027-04-07 20:10 UTC | `sales-metrics-101-key-sales-metrics-to-follow` |
+| 610 | How to Handle Negative Comments on Social Media (2027 Guide) | `handling-negative-comments` | guide | scheduled 2027-02-03 21:46 UTC | `sales-objection-handling` |
 
 ### Batch 62: Guides
 
@@ -953,29 +953,29 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 611 | Social Media Performance: How to Measure and Improve It | `social-media-performance` | guide | scheduled 2027-01-23 13:50 UTC | `sales-performance-how-to-measure-it-and-more` |
 | 612 | Social Media Customer Journey: Stages, Strategy and Frameworks | `social-media-customer-journey` | guide | scheduled 2027-01-05 20:48 UTC | `sales-pipeline` |
-| 613 | Social Media Team Onboarding 101: A 30-Day Plan That Scales | `social-media-team-onboarding` | guide | scheduled 2027-03-02 18:24 UTC | `sales-ramp-up-101-a-guide-to-onboarding-and-scaling-sales-teams` |
-| 614 | Social Media Content Workflow: How to Build, Automate and Scale It | `social-media-content-workflow` | guide | scheduled 2027-01-14 15:01 UTC | `sales-workflow` |
+| 613 | Social Media Team Onboarding: A 30-Day Plan for New Hires | `social-media-team-onboarding` | guide | scheduled 2027-03-02 18:24 UTC | `sales-ramp-up-101-a-guide-to-onboarding-and-scaling-sales-teams` |
+| 614 | Social Media Content Workflow: How to Build and Automate It | `social-media-content-workflow` | guide | scheduled 2027-01-14 15:01 UTC | `sales-workflow` |
 | 615 | Community Manager to Social Media Manager: How to Make the Move | `community-manager-to-social-media-manager` | guide | scheduled 2027-03-22 21:33 UTC | `sdr-to-ae` |
-| 616 | Community Engagement Strategy 101 | `community-engagement-strategy` | guide | scheduled 2027-01-21 14:09 UTC | `social-media-outreach-strategy-101` |
+| 616 | How to Build a Community Engagement Strategy (with Template) | `community-engagement-strategy` | guide | scheduled 2027-01-21 14:09 UTC | `social-media-outreach-strategy-101` |
 | 617 | LinkedIn Personal Branding: A Step-by-Step Guide for 2027 | `linkedin-personal-branding` | guide | scheduled 2027-01-15 09:44 UTC | `social-selling-on-linkedin` |
 | 618 | How to Grow on X: 2027 Guide | `how-to-grow-on-x` | guide | scheduled 2027-02-22 15:11 UTC | `social-selling-on-twitter` |
-| 619 | Stay Consistent: 5 Ways to Never Miss a Posting Day | `ways-to-never-miss-a-posting-day` | guide | scheduled 2027-02-06 16:47 UTC | `the-5-best-ways-to-set-a-reminder` |
-| 620 | The Best Approach to Posting on LinkedIn: A Guide for Founders | `linkedin-posting-guide-for-founders` | guide | scheduled 2027-01-09 09:27 UTC | `the-best-approach-to-social-selling-on-linkedin-a-guide-for-founders` |
+| 619 | How to Never Miss a Posting Day on Social Media: 5 Habits | `ways-to-never-miss-a-posting-day` | guide | scheduled 2027-02-06 16:47 UTC | `the-5-best-ways-to-set-a-reminder` |
+| 620 | LinkedIn Posting for Founders: Post Ideas and a Weekly Plan | `linkedin-posting-guide-for-founders` | guide | scheduled 2027-01-09 09:27 UTC | `the-best-approach-to-social-selling-on-linkedin-a-guide-for-founders` |
 
 ### Batch 63: Guides
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 621 | The Future of Social Media Management Is Agentic | `future-of-social-media-management-is-agentic` | guide | scheduled 2027-01-05 18:19 UTC | `the-future-of-b2b-selling-is-social-selling` |
+| 621 | The Future of Social Media Management with AI Agents | `future-of-social-media-management-is-agentic` | guide | scheduled 2027-01-05 18:19 UTC | `the-future-of-b2b-selling-is-social-selling` |
 | 622 | Social Media Marketing in India: Platforms, Creators and Trends | `social-media-marketing-in-india` | guide | scheduled 2027-01-29 21:29 UTC | `the-guide-to-angel-investors-in-india-get-the-full-list` |
 | 623 | The Psychology of Viral Posts: 5 Strategies for More Engagement | `psychology-of-viral-posts` | guide | scheduled 2027-03-11 14:46 UTC | `the-psychology-behind-sales-techniques-explained-5-sales-strategies-for-better-results` |
 | 624 | A Content Framework for Product Demo Videos on Social | `content-framework-for-product-demos` | guide | scheduled 2027-01-31 17:43 UTC | `the-sales-framework-for-successful-demos-discovery-demo-closing` |
-| 625 | Social Media Browser Extensions: A Practical Guide (2027) | `social-media-browser-extensions` | guide | scheduled 2027-03-04 07:38 UTC | `the-ultimate-guide-to-linkedin-chrome-extensions` |
-| 626 | Partner Marketing on Social Media: 8 Ways to Keep Partners Happy | `social-media-for-partner-marketing` | guide | scheduled 2027-03-17 17:58 UTC | `the-ways-lumeeo-uses-folk-to-keep-their-partners-happy` |
+| 625 | Social Media Browser Extensions: 9 Options Compared (2027) | `social-media-browser-extensions` | guide | scheduled 2027-03-04 07:38 UTC | `the-ultimate-guide-to-linkedin-chrome-extensions` |
+| 626 | Social Media for Partner Marketing: 8 Ways to Support Partners | `social-media-for-partner-marketing` | guide | scheduled 2027-03-17 17:58 UTC | `the-ways-lumeeo-uses-folk-to-keep-their-partners-happy` |
 | 627 | How Startups Use Social Media to Raise Their Next Round | `social-media-for-fundraising` | guide | todo | `this-is-how-our-team-used-folk-to-raise-3-3m` |
 | 628 | How to Avoid a Shadowban: 3 Best Practices That Help | `avoid-shadowban` | guide | scheduled 2027-03-05 18:54 UTC | `top-3-best-practices-to-avoid-landing-in-spam` |
 | 629 | 9 B2B Social Media Techniques to Try in 2027 | `b2b-social-media-techniques` | guide | scheduled 2027-03-06 18:16 UTC | `top-b2b-lead-generation-techniques` |
-| 630 | Trigger-Based Posting: Signals, Examples, and Setup | `trigger-based-posting` | guide | scheduled 2027-02-15 13:19 UTC | `trigger-based-outreach` |
+| 630 | Trigger-Based Posting: What It Is, Examples and Setup | `trigger-based-posting` | guide | scheduled 2027-02-15 13:19 UTC | `trigger-based-outreach` |
 
 ### Batch 64: Guides
 
@@ -985,12 +985,12 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 632 | 7 Threads Marketing Strategies for Small Brands (2027) | `threads-marketing-strategies` | guide | scheduled 2027-01-21 11:03 UTC | `twitter-lead-generation-strategies` |
 | 633 | X Lead Generation: 8 Strategies for 2027 | `x-lead-generation` | guide | scheduled 2027-01-21 12:59 UTC | `twitter-lead-generation` |
 | 634 | 10 Types of Social Media Tools and Their Benefits | `types-of-social-media-tools` | guide | scheduled 2027-03-13 07:09 UTC | `types-of-crm-software` |
-| 635 | All-in-One Social Media Software: What to Expect | `all-in-one-social-media-software` | guide | scheduled 2027-03-23 06:42 UTC | `understanding-crm` |
-| 636 | Social Media Roles Explained: Who Does What on a Team | `social-media-roles` | guide | scheduled 2027-01-09 12:55 UTC | `understanding-different-sales-roles` |
-| 637 | Community-Led Growth: The Full Guide (2027) | `community-led-growth` | guide | scheduled 2027-04-10 21:31 UTC | `warm-outreach` |
-| 638 | Content Waterfall Strategy: Turn One Piece Into Many Posts | `content-waterfall-strategy` | guide | scheduled 2027-03-27 12:25 UTC | `waterfall-enrichment` |
+| 635 | All-in-One Social Media Software: Features, Costs and Limits | `all-in-one-social-media-software` | guide | scheduled 2027-03-23 06:42 UTC | `understanding-crm` |
+| 636 | Social Media Roles and Responsibilities: Who Does What | `social-media-roles` | guide | scheduled 2027-01-09 12:55 UTC | `understanding-different-sales-roles` |
+| 637 | Community-Led Growth: What It Is and How to Start (2027) | `community-led-growth` | guide | scheduled 2027-04-10 21:31 UTC | `warm-outreach` |
+| 638 | Content Waterfall Strategy: Turn One Piece into Many Posts | `content-waterfall-strategy` | guide | scheduled 2027-03-27 12:25 UTC | `waterfall-enrichment` |
 | 639 | What Is a Social Media Funnel and How to Build One | `social-media-funnel` | guide | scheduled 2027-02-22 12:27 UTC | `what-is-a-sales-funnel` |
-| 640 | Social Commerce: Strategies and Best Tools in 2027 | `social-commerce` | guide | scheduled 2027-02-11 09:19 UTC | `what-is-social-selling` |
+| 640 | Social Commerce: What It Is, Strategies and Best Tools (2027) | `social-commerce` | guide | scheduled 2027-02-11 09:19 UTC | `what-is-social-selling` |
 
 ### Batch 65: Guides / Tutorials
 
@@ -998,14 +998,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 641 | Instagram Business Account Best Practices in 2027 | `instagram-business-account-best-practices` | guide | scheduled 2027-02-10 15:29 UTC | `whatsapp-business-best-practices` |
 | 642 | Discord for Business: Features, Strategies and Tools | `discord-for-business` | guide | scheduled 2027-03-10 08:10 UTC | `whatsapp-for-business` |
-| 643 | Why Every Creator Needs a Personal Content Calendar | `why-creators-need-a-content-calendar` | guide | scheduled 2027-04-06 06:57 UTC | `why-you-need-personal-crm` |
-| 644 | Track Why Your Posts Underperform and Fix the Next One | `track-underperforming-posts` | guide | scheduled 2027-04-01 12:00 UTC | `why-you-should-track-your-lost-deal-reasons` |
+| 643 | Content Calendar for Creators: Why It Helps and How to Make One | `why-creators-need-a-content-calendar` | guide | scheduled 2027-04-06 06:57 UTC | `why-you-need-personal-crm` |
+| 644 | Why Posts Underperform on Social Media and How to Track It | `track-underperforming-posts` | guide | scheduled 2027-04-01 12:00 UTC | `why-you-should-track-your-lost-deal-reasons` |
 | 645 | Notion MCP for Social Media Teams: How It Works and Alternatives | `notion-mcp-for-social-media` | guide | scheduled 2027-01-13 21:00 UTC | `zoho-crm-mcp` |
-| 646 | 3 Ways to Download Your LinkedIn Posts and Build a Content Library | `download-linkedin-posts-content-library` | tutorial | scheduled 2027-01-31 11:02 UTC | `3-easy-ways-to-download-linkedin-contacts-and-build-your-own-crm-system` |
-| 647 | 3 Ways to Share Social Media Account Access With Your Team | `share-social-media-account-access-with-team` | tutorial | scheduled 2027-01-31 14:15 UTC | `3-ways-to-share-your-google-contacts-with-your-team` |
-| 648 | Turn Video Transcripts Into Social Posts With Capybaroar | `turn-video-transcripts-into-social-posts` | tutorial | scheduled 2027-01-26 09:04 UTC | `ai-call-transcripts-folk-crm` |
-| 649 | Research Trending Topics With AI and Capybaroar | `research-trending-topics-with-ai` | tutorial | scheduled 2027-01-16 20:57 UTC | `ai-sales-research-folk-crm` |
-| 650 | Analyze Your Social Media Performance With AI in Capybaroar | `analyze-social-performance-with-ai` | tutorial | scheduled 2027-04-09 09:10 UTC | `analyze-sales-pipeline-folk-ai-crm` |
+| 646 | How to Download LinkedIn Posts: 3 Ways to Save Your Content | `download-linkedin-posts-content-library` | tutorial | scheduled 2027-01-31 11:02 UTC | `3-easy-ways-to-download-linkedin-contacts-and-build-your-own-crm-system` |
+| 647 | 3 Ways to Share Social Media Account Access with Your Team | `share-social-media-account-access-with-team` | tutorial | scheduled 2027-01-31 14:15 UTC | `3-ways-to-share-your-google-contacts-with-your-team` |
+| 648 | How to Turn Video Transcripts into Social Posts with Capybaroar | `turn-video-transcripts-into-social-posts` | tutorial | scheduled 2027-01-26 09:04 UTC | `ai-call-transcripts-folk-crm` |
+| 649 | How to Research Trending Topics with AI for Social Media | `research-trending-topics-with-ai` | tutorial | scheduled 2027-01-16 20:57 UTC | `ai-sales-research-folk-crm` |
+| 650 | How to Analyze Social Media Performance with AI in Capybaroar | `analyze-social-performance-with-ai` | tutorial | scheduled 2027-04-09 09:10 UTC | `analyze-sales-pipeline-folk-ai-crm` |
 
 ### Batch 66: Tutorials
 
@@ -1013,14 +1013,14 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 651 | SocialPilot Demo: How to Book One or Run Your Own | `socialpilot-demo` | tutorial | scheduled 2027-02-13 06:23 UTC | `attio-crm-demo` |
 | 652 | SocialPilot Migration Guide (2027) | `socialpilot-migration-guide` | tutorial | scheduled 2027-02-06 09:11 UTC | `attio-crm-migration-guide` |
-| 653 | How to Centralize Comments and DMs Into One Social Inbox | `how-to-centralize-comments-and-dms-into-one-inbox` | tutorial | scheduled 2027-04-04 15:32 UTC | `calendly-meetings-folk` |
-| 654 | How to Send Client Approval Requests When a Post Is Ready for Review | `send-client-approval-requests-when-post-tagged` | tutorial | scheduled 2027-02-05 17:29 UTC | `docusign-folk-how-to` |
-| 655 | How to Enrich Post Drafts With Capybaroar AI | `enrich-post-drafts-capybaroar-ai` | tutorial | scheduled 2027-03-24 09:50 UTC | `enrich-lead-data-folk-ai` |
+| 653 | How to Centralize Comments and DMs into One Social Inbox | `how-to-centralize-comments-and-dms-into-one-inbox` | tutorial | scheduled 2027-04-04 15:32 UTC | `calendly-meetings-folk` |
+| 654 | How to Send Client Approval Requests for Social Media Posts | `send-client-approval-requests-when-post-tagged` | tutorial | scheduled 2027-02-05 17:29 UTC | `docusign-folk-how-to` |
+| 655 | How to Enrich Post Drafts with Capybaroar AI | `enrich-post-drafts-capybaroar-ai` | tutorial | scheduled 2027-03-24 09:50 UTC | `enrich-lead-data-folk-ai` |
 | 656 | How to Export LinkedIn Followers: What Works in 2027 | `export-linkedin-followers` | tutorial | scheduled 2027-02-10 20:27 UTC | `export-linkedin-contacts` |
 | 657 | How to Use Capybaroar AI Pictures, Videos and Voiceovers | `capybaroar-ai-pictures-videos-and-voiceovers` | tutorial | scheduled 2027-03-08 07:33 UTC | `folk-crm-ai-features` |
-| 658 | Capybaroar: How to Create Personalized Comment Replies | `capybaroar-personalized-comment-replies` | tutorial | scheduled 2027-03-21 07:56 UTC | `folk-crm-ai-how-to-create-personalized-icebreakers` |
-| 659 | Free Hashtag Lookup: How to Find Hashtags Worth Using | `free-hashtag-lookup` | tutorial | scheduled 2027-02-07 15:28 UTC | `free-email-lookup-find-anyones-email-address-quickly` |
-| 660 | Saved Replies 101: How to Use Canned Responses for Comments and DMs | `saved-replies-for-comments-and-dms` | tutorial | scheduled 2027-03-24 17:34 UTC | `gmail-canned-responses-101-how-to-have-canned-email-and-canned-responses-in-gmail` |
+| 658 | How to Write Personalized Comment Replies in Capybaroar | `capybaroar-personalized-comment-replies` | tutorial | scheduled 2027-03-21 07:56 UTC | `folk-crm-ai-how-to-create-personalized-icebreakers` |
+| 659 | Free Hashtag Search: How to Find Hashtags Worth Using | `free-hashtag-lookup` | tutorial | scheduled 2027-02-07 15:28 UTC | `free-email-lookup-find-anyones-email-address-quickly` |
+| 660 | Saved Replies for Comments and DMs: Setup and 10 Examples | `saved-replies-for-comments-and-dms` | tutorial | scheduled 2027-03-24 17:34 UTC | `gmail-canned-responses-101-how-to-have-canned-email-and-canned-responses-in-gmail` |
 
 ### Batch 67: Tutorials
 
@@ -1032,8 +1032,8 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 664 | How to Access the Instagram Graph API: Complete Setup Guide | `instagram-graph-api-setup-guide` | tutorial | scheduled 2027-01-02 19:28 UTC | `how-to-access-whatsapp-business-api-complete-setup-guide` |
 | 665 | How to Add a Collaborator on Instagram: iPhone and Android (2027) | `add-collaborator-on-instagram` | tutorial | scheduled 2027-03-30 08:13 UTC | `how-to-add-a-contact-to-whatsapp` |
 | 666 | How to Add a Facebook Page Admin | `add-facebook-page-admin` | tutorial | scheduled 2027-01-19 10:40 UTC | `how-to-add-google-contacts` |
-| 667 | How to Connect Claude to Instagram With MCP (2027) | `connect-claude-to-instagram-with-mcp` | tutorial | scheduled 2027-01-18 16:35 UTC | `how-to-connect-claude-to-a-crm` |
-| 668 | How to Build a Social Media Agent With the Capybaroar API | `build-social-media-agent-with-capybaroar-api` | tutorial | scheduled 2027-01-14 13:26 UTC | `how-to-create-an-mcp-server` |
+| 667 | How to Connect Claude to Instagram with MCP (2027) | `connect-claude-to-instagram-with-mcp` | tutorial | scheduled 2027-01-18 16:35 UTC | `how-to-connect-claude-to-a-crm` |
+| 668 | How to Build a Social Media Agent with the Capybaroar API | `build-social-media-agent-with-capybaroar-api` | tutorial | scheduled 2027-01-14 13:26 UTC | `how-to-create-an-mcp-server` |
 | 669 | How to Download Screen Recording Apps for Social Videos on Your Phone | `screen-recording-apps-for-social-videos` | tutorial | todo | `how-to-download-call-recording-software-mobile-phone` |
 | 670 | How to Download Your Instagram Data | `download-your-instagram-data` | tutorial | scheduled 2027-04-03 07:26 UTC | `how-to-download-contacts-from-google` |
 
@@ -1041,15 +1041,15 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 671 | How to Export Post Data in Bulk From Meta Business Suite | `export-post-data-in-bulk-from-meta-business-suite` | tutorial | scheduled 2027-03-10 08:57 UTC | `how-to-export-email-addresses-in-bulk-from-linkedin-sales-navigator` |
+| 671 | How to Export Post Data in Bulk from Meta Business Suite | `export-post-data-in-bulk-from-meta-business-suite` | tutorial | scheduled 2027-03-10 08:57 UTC | `how-to-export-email-addresses-in-bulk-from-linkedin-sales-navigator` |
 | 672 | How to Export Instagram Followers (2027) | `export-instagram-followers` | tutorial | scheduled 2027-02-09 19:12 UTC | `how-to-export-instagram-followers` |
 | 673 | How to Export LinkedIn Post Comments and Reactions | `export-linkedin-post-comments-and-reactions` | tutorial | scheduled 2027-03-05 16:15 UTC | `how-to-export-linkedin-post-comments-and-likes` |
 | 674 | How to Export X Followers, Likes and Posts | `export-x-followers-likes-and-posts` | tutorial | scheduled 2027-01-02 17:19 UTC | `how-to-export-twitter-followers` |
 | 675 | How to Export Instagram DMs (2027) | `export-instagram-dms` | tutorial | scheduled 2027-03-08 10:23 UTC | `how-to-export-whatsapp-chat` |
-| 676 | How to Export Your Facebook Page Insights | `export-facebook-page-insights` | tutorial | scheduled 2027-04-02 09:33 UTC | `how-to-export-your-outlook-contacts` |
-| 677 | How to Turn Call Transcripts Into Social Posts | `turn-call-transcripts-into-social-posts` | tutorial | scheduled 2027-01-26 10:57 UTC | `how-to-extract-client-information-from-call-transcripts` |
+| 676 | How to Export Facebook Page Insights (2027) | `export-facebook-page-insights` | tutorial | scheduled 2027-04-02 09:33 UTC | `how-to-export-your-outlook-contacts` |
+| 677 | How to Turn Call Transcripts into Social Posts | `turn-call-transcripts-into-social-posts` | tutorial | scheduled 2027-01-26 10:57 UTC | `how-to-extract-client-information-from-call-transcripts` |
 | 678 | How to Find Someone on Threads (2027) | `find-someone-on-threads` | tutorial | scheduled 2027-03-19 20:35 UTC | `how-to-find-a-contact-on-whatsapp` |
-| 679 | How to Find Who Shared Your LinkedIn Post | `find-who-shared-your-linkedin-post` | tutorial | scheduled 2027-03-17 15:08 UTC | `how-to-find-an-email-address-on-linkedin` |
+| 679 | How to See Who Shared Your LinkedIn Post | `find-who-shared-your-linkedin-post` | tutorial | scheduled 2027-03-17 15:08 UTC | `how-to-find-an-email-address-on-linkedin` |
 | 680 | How to Find Old Posts on Facebook: 5 Ways That Work | `find-old-posts-on-facebook` | tutorial | scheduled 2027-03-30 14:21 UTC | `how-to-find-contacts-in-gmail` |
 
 ### Batch 69: Tutorials
@@ -1058,28 +1058,28 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 |---|---|---|---|---|---|
 | 681 | How to Find Viral Posts on X in 2027 | `find-viral-posts-on-x` | tutorial | scheduled 2027-03-03 10:27 UTC | `how-to-find-email-address-twitter` |
 | 682 | How to Find Brand Mentions for Free (2027) | `find-brand-mentions-for-free` | tutorial | scheduled 2027-02-01 18:09 UTC | `how-to-find-employees-of-a-company` |
-| 683 | How to Find Your Instagram Saved Posts and Collections | `find-instagram-saved-posts` | tutorial | scheduled 2027-01-25 08:01 UTC | `how-to-find-google-contacts` |
-| 684 | How to Find Out How Fast a Competitor's Followers Are Growing | `competitor-follower-growth` | tutorial | scheduled 2027-01-23 09:22 UTC | `how-to-find-out-how-many-employees-a-company-has` |
+| 683 | How to Find Saved Posts on Instagram and Organize Them | `find-instagram-saved-posts` | tutorial | scheduled 2027-01-25 08:01 UTC | `how-to-find-google-contacts` |
+| 684 | How to Track Competitor Follower Growth (Free Method) | `competitor-follower-growth` | tutorial | scheduled 2027-01-23 09:22 UTC | `how-to-find-out-how-many-employees-a-company-has` |
 | 685 | How to Find Someone's Instagram Account | `find-someones-instagram-account` | tutorial | scheduled 2027-01-18 08:01 UTC | `how-to-find-someones-phone-number` |
 | 686 | How to Find Unread Comments and DMs Across Every Network | `find-unread-comments-and-dms` | tutorial | scheduled 2027-03-27 19:47 UTC | `how-to-find-unread-mail-in-your-gmail-inbox` |
-| 687 | How to Import Posts Into a Social Media Calendar: 5 Methods | `import-posts-into-a-social-media-calendar` | tutorial | scheduled 2027-03-07 18:30 UTC | `how-to-import-linkedin-contacts` |
-| 688 | How to Integrate ChatGPT With Your Social Inbox (2027) | `integrate-chatgpt-with-your-social-inbox` | tutorial | scheduled 2027-02-26 13:57 UTC | `how-to-integrate-chatgpt-to-crm` |
+| 687 | How to Import Posts into a Social Media Calendar: 5 Methods | `import-posts-into-a-social-media-calendar` | tutorial | scheduled 2027-03-07 18:30 UTC | `how-to-import-linkedin-contacts` |
+| 688 | How to Integrate ChatGPT with Your Social Inbox (2027) | `integrate-chatgpt-with-your-social-inbox` | tutorial | scheduled 2027-02-26 13:57 UTC | `how-to-integrate-chatgpt-to-crm` |
 | 689 | How to Keep Track of Client Sign-Offs on Social Posts | `track-client-sign-offs-on-social-posts` | tutorial | scheduled 2027-02-13 07:33 UTC | `how-to-keep-track-of-your-esignatures-with-yousign-folk` |
-| 690 | How to Manage Instagram on Two Phones Without Switching Accounts | `manage-instagram-on-two-phones` | tutorial | scheduled 2027-01-15 18:38 UTC | `how-to-link-whatsapp-to-another-phone-without-switching-accounts` |
+| 690 | How to Use Instagram on Two Phones, with One or Two Accounts | `manage-instagram-on-two-phones` | tutorial | scheduled 2027-01-15 18:38 UTC | `how-to-link-whatsapp-to-another-phone-without-switching-accounts` |
 
 ### Batch 70: Tutorials
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 691 | How to Record Instagram Live Sessions (2027) | `record-instagram-live` | tutorial | scheduled 2027-02-12 16:44 UTC | `how-to-record-whatsapp-calls` |
-| 692 | How to Record a TikTok Video With Voiceover in 2027 | `record-tiktok-video-with-voiceover` | tutorial | scheduled 2027-01-03 21:59 UTC | `how-to-record-whatsapp-video-calls` |
+| 692 | TikTok Voiceover: How to Add Your Voice to a Video (2027) | `record-tiktok-video-with-voiceover` | tutorial | scheduled 2027-01-03 21:59 UTC | `how-to-record-whatsapp-video-calls` |
 | 693 | How to Schedule Social Media Posts on Any Device (2027) | `schedule-social-media-posts-on-any-device` | tutorial | scheduled 2027-03-27 08:32 UTC | `how-to-schedule-your-whatsapp-messages` |
-| 694 | How to Find Content Inspiration on LinkedIn: 8 Search Methods | `find-content-inspiration-on-linkedin` | tutorial | scheduled 2027-01-06 08:40 UTC | `how-to-search-for-and-find-people-on-linkedin-best-practices-to-optimize-your-linkedin-search` |
+| 694 | LinkedIn Content Ideas: 8 Ways to Find Them with Search | `find-content-inspiration-on-linkedin` | tutorial | scheduled 2027-01-06 08:40 UTC | `how-to-search-for-and-find-people-on-linkedin-best-practices-to-optimize-your-linkedin-search` |
 | 695 | How to See Who Viewed Your Instagram Story | `see-who-viewed-your-instagram-story` | tutorial | scheduled 2027-03-13 15:28 UTC | `how-to-see-if-someone-read-your-email` |
 | 696 | How to Use Instagram Broadcast Channels: A Quick Guide | `instagram-broadcast-channels` | tutorial | scheduled 2027-02-26 09:48 UTC | `how-to-send-broadcast-message-on-whatsapp-a-quick-guide` |
 | 697 | How to Share Canva Designs Between Accounts | `share-canva-designs-between-accounts` | tutorial | scheduled 2027-03-13 13:54 UTC | `how-to-share-google-contacts-between-accounts` |
-| 698 | How to Share a Social Media Calendar With Clients | `share-social-media-calendar-with-clients` | tutorial | scheduled 2027-01-05 10:44 UTC | `how-to-share-google-contacts` |
-| 699 | Share Instagram Posts to Stories: 3 Simple Methods | `share-instagram-posts-to-stories` | tutorial | scheduled 2027-03-03 08:25 UTC | `how-to-share-outlook-contacts` |
+| 698 | How to Share a Social Media Calendar with Clients | `share-social-media-calendar-with-clients` | tutorial | scheduled 2027-01-05 10:44 UTC | `how-to-share-google-contacts` |
+| 699 | How to Share Instagram Posts to Stories: 3 Methods | `share-instagram-posts-to-stories` | tutorial | scheduled 2027-03-03 08:25 UTC | `how-to-share-outlook-contacts` |
 | 700 | How to Share Your Instagram Profile (2027) | `share-your-instagram-profile` | tutorial | scheduled 2027-02-18 13:26 UTC | `how-to-share-your-whatsapp` |
 
 ### Batch 71: Tutorials
@@ -1087,26 +1087,26 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 701 | How to Sync Instagram Leads to Your CRM | `sync-instagram-leads-to-your-crm` | tutorial | scheduled 2027-02-19 13:24 UTC | `how-to-sync-whatsapp-contacts-to-your-crm` |
-| 702 | How to Sync Facebook Messages With Your Team Inbox | `sync-facebook-messages-with-team-inbox` | tutorial | scheduled 2027-03-12 16:38 UTC | `how-to-sync-whatsapp-messages-with-a-crm` |
-| 703 | How to Track Clicks and Conversions From Social Posts | `track-clicks-and-conversions-from-social-posts` | tutorial | scheduled 2027-01-28 19:28 UTC | `how-to-track-win-rate-and-conversion-in-a-crm` |
-| 704 | How to Use AI to Clean Up Your Social Media Analytics Data | `ai-to-clean-social-media-analytics-data` | tutorial | scheduled 2027-03-25 20:16 UTC | `how-to-use-ai-for-data-cleaning` |
+| 702 | How to Sync Facebook Messages with Your Team Inbox | `sync-facebook-messages-with-team-inbox` | tutorial | scheduled 2027-03-12 16:38 UTC | `how-to-sync-whatsapp-messages-with-a-crm` |
+| 703 | How to Track Clicks and Conversions from Social Posts | `track-clicks-and-conversions-from-social-posts` | tutorial | scheduled 2027-01-28 19:28 UTC | `how-to-track-win-rate-and-conversion-in-a-crm` |
+| 704 | How to Use AI to Clean Social Media Analytics Data | `ai-to-clean-social-media-analytics-data` | tutorial | scheduled 2027-03-25 20:16 UTC | `how-to-use-ai-for-data-cleaning` |
 | 705 | How to Save Reusable LinkedIn Post Templates in Capybaroar | `capybaroar-reusable-linkedin-post-templates` | tutorial | scheduled 2027-01-05 08:40 UTC | `how-to-use-folk-x-to-build-linkedin-message-templates` |
-| 706 | Turn Google Sheets Into a Social Media Planner in 5 Steps | `google-sheets-social-media-planner` | tutorial | scheduled 2027-01-18 17:39 UTC | `how-to-use-gmail-as-a-crm` |
+| 706 | How to Make a Google Sheets Social Media Planner in 5 Steps | `google-sheets-social-media-planner` | tutorial | scheduled 2027-01-18 17:39 UTC | `how-to-use-gmail-as-a-crm` |
 | 707 | Bulk Scheduling in Meta Business Suite: 4 Steps, 5 Alternatives | `bulk-scheduling-in-meta-business-suite` | tutorial | scheduled 2027-02-15 09:09 UTC | `how-to-use-mail-merge-in-outlook-and-5-alternatives` |
-| 708 | How to Use Notion as a Content Calendar: Step-by-Step Guide | `notion-as-a-content-calendar` | tutorial | scheduled 2027-03-29 11:00 UTC | `how-to-use-notion-as-a-crm` |
+| 708 | How to Create a Notion Content Calendar: Step-by-Step Guide | `notion-as-a-content-calendar` | tutorial | scheduled 2027-03-29 11:00 UTC | `how-to-use-notion-as-a-crm` |
 | 709 | How to Use Trello as a Social Media Planner for Your Business | `trello-as-a-social-media-planner` | tutorial | scheduled 2027-01-17 16:02 UTC | `is-trello-crm` |
-| 710 | How to Score Posts With Capybaroar AI Before You Publish | `post-scoring-capybaroar-ai` | tutorial | scheduled 2027-04-04 06:37 UTC | `lead-scoring-folk-ai-crm` |
+| 710 | Social Media Post Scoring: How to Rate Your Posts with AI | `post-scoring-capybaroar-ai` | tutorial | scheduled 2027-04-04 06:37 UTC | `lead-scoring-folk-ai-crm` |
 
 ### Batch 72: Tutorials / Templates
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 711 | How to Send New Comments to Slack When a Post Gets Engagement | `send-new-comments-to-slack` | tutorial | scheduled 2027-01-07 20:50 UTC | `leads-slack-folk` |
+| 711 | How to Send New Comments to Slack from Social Media (3 Ways) | `send-new-comments-to-slack` | tutorial | scheduled 2027-01-07 20:50 UTC | `leads-slack-folk` |
 | 712 | How to Share Mailchimp Newsletters on Social Media Automatically | `share-mailchimp-newsletters-to-social-media` | tutorial | scheduled 2027-04-09 17:16 UTC | `newsletters-from-mailchimp` |
-| 713 | How to Turn Form Responses Into Social Posts With Paperform | `paperform-form-responses-to-social-posts` | tutorial | scheduled 2027-03-02 21:51 UTC | `papeform-folk` |
-| 714 | Comment Follow-Ups With the Capybaroar Inbox Explained | `comment-follow-ups-capybaroar-inbox` | tutorial | scheduled 2027-02-23 11:52 UTC | `sales-follow-ups-folk-ai-crm` |
-| 715 | How to Create a UGC Submission System With Tally | `ugc-submission-system-with-tally` | tutorial | scheduled 2027-03-14 20:32 UTC | `tally` |
-| 716 | How to Turn Your Social Analytics Into a Client Report Deck | `social-analytics-into-client-report-deck` | tutorial | scheduled 2027-03-15 07:30 UTC | `turn-crm-data-into-winning-sales-deck` |
+| 713 | How to Turn Paperform Responses into Social Media Posts | `paperform-form-responses-to-social-posts` | tutorial | scheduled 2027-03-02 21:51 UTC | `papeform-folk` |
+| 714 | How to Manage Comment Follow-Ups in the Capybaroar Inbox | `comment-follow-ups-capybaroar-inbox` | tutorial | scheduled 2027-02-23 11:52 UTC | `sales-follow-ups-folk-ai-crm` |
+| 715 | How to Create a UGC Submission Form with Tally | `ugc-submission-system-with-tally` | tutorial | scheduled 2027-03-14 20:32 UTC | `tally` |
+| 716 | How to Make a Client Report Deck from Social Media Analytics | `social-analytics-into-client-report-deck` | tutorial | scheduled 2027-03-15 07:30 UTC | `turn-crm-data-into-winning-sales-deck` |
 | 717 | 12 Claude Prompts for LinkedIn Posts (Copy and Paste) | `claude-prompts-linkedin-posts` | templates | scheduled 2027-02-28 10:35 UTC | `best-claude-prompts-for-sales` |
 | 718 | 25 Instagram Caption Ideas for Cleaning Businesses | `instagram-caption-ideas-cleaning-businesses` | templates | scheduled 2027-04-01 17:35 UTC | `best-cold-email-subject-lines-for-commercial-cleaning-leads` |
 | 719 | 9 Best Notion Templates for Social Media Planning in 2027 | `notion-templates-social-media-planning` | templates | todo | `best-crm-notion-users` |
@@ -1119,7 +1119,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | 721 | Social Media Hooks: 40 Examples and How to Write Your Own | `social-media-hooks` | templates | scheduled 2027-03-10 19:28 UTC | `cold-email-subject-lines` |
 | 722 | Top 9 Free Google Sheets Social Media Tracker Templates | `google-sheets-social-media-tracker-templates` | templates | todo | `crm-template-google-sheets` |
 | 723 | 10 Free Social Media Strategy Templates for Excel, Google Sheets, Notion | `social-media-strategy-templates` | templates | todo | `crm-templates` |
-| 724 | Social Post Templates for 8 Marketing Goals (and How to Make Yours) | `social-post-template-for-marketing-goals` | templates | scheduled 2027-02-10 17:10 UTC | `how-to-craft-the-perfect-sales-email-template-for-your-sales-goals` |
+| 724 | Social Post Templates for 8 Marketing Goals | `social-post-template-for-marketing-goals` | templates | scheduled 2027-02-10 17:10 UTC | `how-to-craft-the-perfect-sales-email-template-for-your-sales-goals` |
 | 725 | Monthly Client Social Media Update Template: 6 Versions to Copy | `monthly-client-social-media-update-template` | templates | scheduled 2027-03-27 09:59 UTC | `investor-update-template` |
 | 726 | 8 Best LinkedIn Comment Templates (2027) | `linkedin-comment-templates` | templates | scheduled 2027-02-19 21:09 UTC | `linkedin-cold-message-template` |
 | 727 | 12 LinkedIn Connection Request Message Templates (2027) | `linkedin-connection-request-message-templates` | templates | scheduled 2027-03-08 18:21 UTC | `linkedin-connection-request-message-template` |
@@ -1147,13 +1147,13 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
 | 741 | What Is the LinkedIn Social Selling Index (SSI)? | `linkedin-social-selling-index` | definition | scheduled 2027-03-19 10:06 UTC | `social-selling-index` |
-| 742 | Virtual Social Media Assistant: Meaning, Uses and Best Options (2027) | `virtual-social-media-assistant` | definition | scheduled 2027-03-18 12:19 UTC | `virtual-sales-assistant` |
-| 743 | What Are Followers vs Connections on LinkedIn? | `linkedin-followers-vs-connections` | definition | scheduled 2027-02-03 07:46 UTC | `what-are-degree-connections-on-linkedin` |
-| 744 | What Is a B2B Influencer? | `b2b-influencer` | definition | scheduled 2027-03-11 12:58 UTC | `what-is-a-b2b-angel-investor` |
-| 745 | What Does a Community Manager Do? | `what-does-a-community-manager-do` | definition | scheduled 2027-01-15 11:02 UTC | `what-is-a-bdm` |
+| 742 | Virtual Social Media Assistant: What It Is, Costs and Options | `virtual-social-media-assistant` | definition | scheduled 2027-03-18 12:19 UTC | `virtual-sales-assistant` |
+| 743 | LinkedIn Followers vs Connections: What's the Difference? | `linkedin-followers-vs-connections` | definition | scheduled 2027-02-03 07:46 UTC | `what-are-degree-connections-on-linkedin` |
+| 744 | What Is a B2B Influencer? Types and How to Find One | `b2b-influencer` | definition | scheduled 2027-03-11 12:58 UTC | `what-is-a-b2b-angel-investor` |
+| 745 | What Does a Community Manager Do? Daily Tasks and Skills | `what-does-a-community-manager-do` | definition | scheduled 2027-01-15 11:02 UTC | `what-is-a-bdm` |
 | 746 | What Is a Digital Asset Library? (2027) | `digital-asset-library` | definition | scheduled 2027-04-04 20:21 UTC | `what-is-a-digital-rolodex` |
 | 747 | What Is Follower Churn and How to Reduce It | `follower-churn` | definition | scheduled 2027-03-03 19:24 UTC | `what-is-a-no-show-rate-and-how-to-reduce-it` |
-| 748 | What Is a Social Media Coordinator? Duties, Skills, Sample Week | `social-media-coordinator` | definition | scheduled 2027-01-01 21:43 UTC | `what-is-a-sales-associate` |
+| 748 | What Is a Social Media Coordinator? Job Description and Skills | `social-media-coordinator` | definition | scheduled 2027-01-01 21:43 UTC | `what-is-a-sales-associate` |
 | 749 | What Is a Vanity Metric? Meaning, Examples and What to Track | `vanity-metric` | definition | scheduled 2027-02-08 08:41 UTC | `what-is-a-tire-kicker` |
 | 750 | What Is a Prompt Variable in AI? Definition, Examples and Tools | `prompt-variable-in-ai` | definition | scheduled 2027-02-05 10:39 UTC | `what-is-a-variable-in-ai` |
 
@@ -1161,7 +1161,7 @@ $0 a month at Beta (50 teams) and Growth (500 teams). Posts are static pages; sc
 
 | # | Title | Slug | Type | Status | folk source |
 |---|---|---|---|---|---|
-| 751 | What Is Audience Mapping? | `audience-mapping` | definition | scheduled 2027-02-08 13:24 UTC | `what-is-account-mapping` |
+| 751 | What Is Audience Mapping? Example and Template | `audience-mapping` | definition | scheduled 2027-02-08 13:24 UTC | `what-is-account-mapping` |
 | 752 | What Is AI Social Media Automation? | `ai-social-media-automation` | definition | todo | `what-is-ai-marketing-automation` |
 | 753 | What Is AI Content Assistant Software? 2027 Definition | `ai-content-assistant-software` | definition | todo | `what-is-ai-sales-assistant-software` |
 | 754 | What Is an AI Social Media Agent? How It Works and Best Tools | `ai-social-media-agent` | definition | scheduled 2027-03-01 13:41 UTC | `what-is-ai-sdr` |

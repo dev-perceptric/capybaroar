@@ -26,7 +26,7 @@ The Threads algorithm looks at what someone has engaged with before, how often t
 
 So your follower count is only one part of the picture. What you talk about, and whether people answer, matters a great deal. Meta also says it can't promise anyone a certain reach, so it's fair to keep that in mind when you read advice about Threads, ours included.
 
-## 7 Threads Marketing Strategies With Examples
+## 7 Threads Marketing Strategies with Examples
 
 A good Threads marketing strategy for a small brand usually starts with one clear topic, specific posts and useful replies. The first four ideas cover that, and the last three help you build on it.
 

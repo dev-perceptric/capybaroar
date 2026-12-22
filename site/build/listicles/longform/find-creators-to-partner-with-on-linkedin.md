@@ -1,5 +1,5 @@
 ---
-title: How to Find Creators to Partner With on LinkedIn in 2027
+title: How to Find Creators to Partner with on LinkedIn in 2027
 desc: How to find creators to partner with on LinkedIn: five places to look, a way to check their audience before you pay, and first messages you can copy.
 keyword: find creators to partner with on linkedin
 tags: linkedin, creators, partnerships, influencer marketing
@@ -32,7 +32,7 @@ Four common LinkedIn creator partnerships are a sponsored post, a short series, 
 
 If this is your first time, a single post or a guest spot is a comfortable start, because neither of you is tied to anything long.
 
-## Where to Find Creators to Partner With on LinkedIn
+## Where to Find Creators to Partner with on LinkedIn
 
 You can find LinkedIn creators by asking customers, searching posts, and looking at who mentions you, who comments and who speaks in your field.
 

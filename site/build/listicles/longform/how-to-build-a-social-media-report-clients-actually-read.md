@@ -1,5 +1,5 @@
 ---
-title: How to Make a Social Media Report for Clients (With Example)
+title: How to Make a Social Media Report for Clients (with Example)
 desc: How to make a social media report for clients that opens with the answer, uses four or five numbers and ends with a plan. Includes a filled-in example and email.
 keyword: social media report for clients
 tags: agency, reporting, clients, analytics
@@ -96,7 +96,7 @@ What we need from you
 
 The question at the end is easy to forget, and it's often the most useful part. A client who has something to answer will usually read to the end, and you'll get your filming day.
 
-## Should You Compare Clients With Industry Averages?
+## Should You Compare Clients with Industry Averages?
 
 It's fairer to compare a client with their own last three months than with an industry average, because studies count in different ways. Clients like to ask "is that good?", so it's tempting to reach for an average anyway. Look at three published figures for Instagram's engagement rate, all based on posts from 2025:
 

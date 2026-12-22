@@ -1,6 +1,6 @@
 ---
 title: Evergreen Content Queues: How to Recycle Your Best Posts
-desc: Choose the posts worth repeating, decide how often they return, and set up a queue that brings them back for you without your feed starting to feel stale.
+desc: Build an evergreen content queue: choose the posts worth repeating, decide how often they return, and bring them back without your feed feeling stale.
 keyword: evergreen content queue
 tags: evergreen, queue, repurposing
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
 publish: 2027-01-02T06:10:00Z
 ---
-The best post you wrote last spring can keep working for you all year. Only part of your audience saw it the first time, and new followers have joined since, so bringing it back is a kindness to them and a day off for you.
+With an evergreen content queue, the best post you wrote last spring can keep working for you all year. Only part of your audience saw it the first time, and new followers have joined since, so bringing it back helps them and saves you some writing.
 
 It works best with the right posts and enough space between repeats. We'll show you how to pick them, do some easy math for the gaps, and then set the queue running.
 
@@ -16,9 +16,9 @@ It works best with the right posts and enough space between repeats. We'll show 
 An evergreen content queue is a list of posts that stay true for months and go out again on a schedule. Pick your strongest posts that don't mention dates or prices. Set each one to return every 8 to 12 weeks, and keep most of your slots for new posts. Check the list every few months, and rewrite or retire anything that has gone stale.
 ::end
 
-## Which posts are worth repeating?
+## Which Posts Belong in an Evergreen Content Queue?
 
-"Evergreen" is borrowed from trees that stay green all winter. For a post, it means someone could read it in six months and nothing in it would be wrong.
+The posts to put in an evergreen content queue are the ones that did well and will still be true in six months. "Evergreen" is borrowed from trees that stay green all winter. For a post, it means someone could read it months from now and nothing in it would be wrong.
 
 | Good to repeat | Better left alone |
 |---|---|
@@ -31,9 +31,9 @@ Then look at results, because a post can be evergreen and still be dull. Sort th
 
 Saves and shares are a good clue when you're torn between two. They suggest people found the post useful enough to keep or pass on.
 
-## Is it okay to post the same thing twice?
+## Is It Okay to Repost the Same Content?
 
-It's a fair worry. We read the originality rules from Instagram, Facebook, TikTok and YouTube, and they're mainly about reusing other people's work. We didn't find one that says repeating your own post now and then is punished, and we can't promise it never affects reach.
+Reposting your own content now and then is usually okay, because the networks' originality rules are mainly about reusing other people's work. We read the ones from Instagram, Facebook, TikTok and YouTube and didn't find one that says repeating your own post now and then is punished. We can't promise it never affects reach, though.
 
 There are a few places to be a bit more careful:
 
@@ -41,19 +41,19 @@ There are a few places to be a bit more careful:
 - **YouTube.** If you earn money from your channel, know that [YouTube's rules](https://support.google.com/youtube/answer/1311392?hl=en) on "inauthentic content" cover mass-produced or repetitive videos.
 - **Small, close-knit audiences.** The same 200 people will recognize a post sooner than 20,000 will, so leave a longer gap.
 
-Text posts and single pictures are the easiest place to start.
+With those in mind, text posts and single pictures are the easiest place to start.
 
-## How often should a post come back?
+## How Often Should You Repost Evergreen Content?
 
-Eight to twelve weeks is a comfortable gap for most small accounts. By then a regular reader has seen a lot of other things, and a repeat feels like a reminder.
+Every eight to twelve weeks is a comfortable gap for most small accounts to repost evergreen content. By then a regular reader has seen a lot of other things, and a repeat feels like a reminder.
 
 It helps to do a little math so repeats don't crowd out new posts. Say you post every weekday, which gives you 40 slots in eight weeks. If ten evergreen posts each return once in that time, they fill 10 of the 40 slots, or a quarter. That leaves 30 for new ideas, which is a healthy mix.
 
 If you only post twice a week, you have 16 slots in the same eight weeks. Four evergreen posts would already take a quarter of them, so start with four.
 
-## Freshen a post before it returns
+## How to Refresh an Evergreen Post Before You Repost It
 
-You don't have to repeat a post word for word. Changing the first line and the picture takes a couple of minutes, and it gives you a chance to say the thing better.
+To refresh an evergreen post, change the first line and the picture. It takes a couple of minutes, and it gives you a chance to say the same thing better.
 
 Say you own a plant shop and this post did well: "Yellow leaves usually mean too much water. Let the soil dry out before you water again." Here are four ways to bring it back:
 
@@ -66,16 +66,16 @@ Say you own a plant shop and this post did well: "Yellow leaves usually mean too
 
 If you have a stack of these to get through, an AI assistant can draft the options and you can choose.
 
-::prompt Rewrite an old post for another run
+::prompt Rewrite an evergreen post in four new versions
 Here is a social post that did well for me. Write four new versions for [network], each with a different way in: a question, a common mistake, a quick test the reader can try, and a tiny story. Keep every fact exactly as it is and don't add new ones. If a version needs a detail I haven't given you, such as a customer or a date, put it in [square brackets] for me to fill in. Keep each version under [number] characters and in a friendly, plain voice.
 
 The post:
 [paste it here]
 ::end
 
-## Set up an evergreen queue in Capybaroar
+## How to Set Up an Evergreen Content Queue in Capybaroar
 
-In Capybaroar, evergreen is a switch on each published post, and it's included in every plan. The copies go into your posting queue, which is a set of weekly times that fill up in order.
+To set up an evergreen content queue in Capybaroar, open a published post, press **Evergreen** and choose how often it should come back. It's included in every plan. The copies go into your posting queue, which is a set of weekly times that fill up in order.
 
 1. Open **Settings**, then **Queue**, and make sure you have enough times for new posts and repeats together.
 2. Go to **Analytics**, set the period to 90 days, and scroll to **Top posts** to find your candidates.
@@ -91,11 +91,11 @@ Each copy is exactly the same as the original. When you'd like to change the wor
 
 If you'd like to compare tools first, we keep a list of [tools for evergreen social media queues](/blog/evergreen-social-media-queue-tools). And if you only need repeats on your Google Business Profile, Google has a [Repeats option](https://support.google.com/business/answer/7342169) built into its own post scheduler.
 
-## Keep the queue honest
+## How to Keep an Evergreen Content Queue Up to Date
 
-An evergreen queue is easy to forget, and that's when an old phone number or a retired product goes out again. Put a reminder in your calendar for every three months and run through this list.
+Check your evergreen content queue every three months, and rewrite or remove anything that's no longer right. A queue is easy to forget, and that's when an old phone number or a retired product goes out again. A reminder in your calendar helps, and then you can run through this list.
 
-::checklist Quarterly evergreen check
+::checklist Evergreen content queue check for every three months
 - Every fact is still right, and the links open
 - The picture still shows how things look today
 - The latest run did about as well as the one before it
@@ -103,24 +103,24 @@ An evergreen queue is easy to forget, and that's when an old phone number or a r
 - Repeats take up around a quarter of your slots, or less
 ::end
 
-When a post's results drop two runs in a row, let it rest. You can bring it back next year with a new picture, or use the idea in another form. Our guide to [content repurposing](/blog/content-repurposing-the-full-guide) has more ways to do that.
+When a post's results drop two runs in a row, it's a good time to let it rest. You can bring it back next year with a new picture, or use the idea in another form. Our guide to [content repurposing](/blog/content-repurposing-the-full-guide) has more ways to do that.
 
 ::product arrowsterr | A tip that keeps doing well every time it returns is often worth a full article, because people are probably searching for the same answer on Google.
 
-## Give one old post a second run
+## Conclusion
 
-Scroll back about three months and find one post you're still proud of that's still true. Rewrite its first line and book it for next week. If it does well again, you've found the first member of your queue, and the next one will be easier to choose.
+An evergreen content queue saves you work when you fill it with posts that stay true, leave eight to twelve weeks between repeats and check it a few times a year. To begin, scroll back about three months and find one post you're still proud of that's still true. Rewrite its first line and book it for next week. If it does well again, you've found the first member of your queue, and the next one will be easier to choose.
 
 ## FAQ
 
 ### How many evergreen posts do I need to start?
 Four or five is enough. Add one whenever a new post does unusually well and has nothing in it that will expire.
 
-### Will followers be annoyed by repeated posts?
+### Will followers be annoyed by repeated evergreen posts?
 Most followers only see some of what you post, so few are likely to notice after two or three months. If someone does mention it, take it as a sign that they're paying attention, and stretch the gap a little.
 
-### Can I repeat the same post on every network at once?
+### Can I repeat an evergreen post on every network at once?
 You can, but it's nicer to stagger them. Let the post return on LinkedIn in one week and on Facebook in the next, so people who follow you in both places don't see double.
 
-### What's the difference between evergreen and repurposing?
+### What's the difference between evergreen and repurposed content?
 Evergreen brings back the same post, sometimes with a new first line. Repurposing turns it into something else, such as a carousel, a short video or an article.

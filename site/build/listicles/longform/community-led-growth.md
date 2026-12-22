@@ -1,5 +1,5 @@
 ---
-title: Community-Led Growth: The Full Guide (2027)
+title: Community-Led Growth: What It Is and How to Start (2027)
 desc: What community-led growth means, an honest test of whether it suits you, where to host it and what that costs, a 90-day plan, and the numbers to track.
 keyword: community-led growth
 tags: community, growth, strategy, startups
@@ -8,9 +8,9 @@ product: magpiereply
 cover: {"type": "inbox", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
 publish: 2027-04-10T21:31:00Z
 ---
-If your happiest customers would enjoy talking to each other, they can become one of the steadiest ways your business grows. This guide explains how that works, helps you check whether it fits you, and gives you a plan for the first 90 days.
+If your happiest customers would enjoy talking to each other, they can become one of the steadiest ways your business grows. That's called community-led growth. This guide explains how it works, helps you check whether it fits you, and gives you a plan for the first 90 days.
 
-It's a slow start, and it's better to say so now. For the first few months you'll put in more than you get back. What you're building is a place that keeps answering questions and bringing people in on days when you don't post at all.
+It does start slowly, and it's better to know that now. For the first few months you'll put in more than you get back. What you're building is a place that keeps answering questions and bringing people in on days when you don't post at all.
 
 ::answer
 Community-led growth means your business grows because customers help, teach and invite each other. You give them a place to talk and reasons to return. They answer questions, share how they use your product, and bring in people you'd never have reached.
@@ -20,9 +20,9 @@ Community-led growth means your business grows because customers help, teach and
 - Plan to give it about six months before you judge it by sales.
 ::end
 
-## How it differs from other ways to grow
+## Community-Led Growth vs Product-Led and Sales-Led Growth
 
-These terms get thrown around a lot, so here's what each one means in practice.
+Community-led growth lets other customers convince a new buyer, while product-led growth leaves that to the product and sales-led growth leaves it to a person who calls.
 
 | Way to grow | What does the convincing | A made-up example |
 |---|---|---|
@@ -31,9 +31,11 @@ These terms get thrown around a lot, so here's what each one means in practice.
 | Marketing-led | Ads, articles and posts | A mattress you keep seeing online |
 | Community-led | Other customers | A sewing pattern shop whose members show off what they made |
 
-Most companies mix two or three of them. A community rarely replaces the others. It makes them work better, because a buyer who's unsure can go and ask somebody who isn't paid to say yes.
+Most companies mix two or three of them. A community rarely replaces the others. It can make them work better, though, because a buyer who's unsure can go and ask somebody who isn't paid to say yes.
 
-## The four ways a community brings growth
+## How Does Community-Led Growth Work?
+
+A community helps a business grow when members answer questions, show results, invite people and share ideas.
 
 **Answers.** A new customer gets stuck on Sunday night, and another member helps before you wake up. The customer stays, and you have one less email on Monday.
 
@@ -43,11 +45,11 @@ Most companies mix two or three of them. A community rarely replaces the others.
 
 **Ideas.** Members tell you what's confusing and what's missing, often before they'd bother writing to support. Fixing those things helps every future customer.
 
-## Will it work for you?
+## Is a Customer Community Right for Your Business?
 
-Give yourself one point for each line that's true today. Go with what you've seen, and leave out what you hope for.
+Community-led growth tends to suit a business whose customers use the product often and already ask each other things. To check yours, give yourself one point for each line that's already true today.
 
-::checklist Your community fit test
+::checklist Community-led growth fit test
 - Customers use what you sell at least once a week
 - People get better at it with practice, and like showing progress
 - Customers already ask each other things in your comments or reviews
@@ -58,9 +60,9 @@ Give yourself one point for each line that's true today. Go with what you've see
 
 With five or six points, go ahead. Three or four means it could work if you start small. With fewer than that, your time is probably better spent on your comment sections first, and our [community engagement strategy](/blog/community-engagement-strategy) shows how to do that well.
 
-## Where to host it
+## Where to Host Your Community: Platforms and Costs
 
-Try the lightest place your customers already use. A quiet forum on a beautiful new platform is harder to rescue than a busy comment section.
+The best place to host a community is usually the lightest one your customers already use. A silent forum on a beautiful new platform is harder to rescue than a busy comment section.
 
 | Place | Good for | What it costs |
 |---|---|---|
@@ -73,15 +75,17 @@ Try the lightest place your customers already use. A quiet forum on a beautiful 
 
 Prices come from each tool's own site, so check them before you decide. One question settles most cases: do your members want to chat now, or find an answer later? Chat feels alive and is hard to search. A forum feels slower, and its answers are still useful in two years.
 
-If Discord sounds right, we've written about [setting up Discord for a business](/blog/discord-for-business).
+If Discord sounds right, we have a guide to [setting up Discord for a business](/blog/discord-for-business).
 
-## Your first 90 days
+## 90-Day Community-Led Growth Strategy
 
-### Days 1 to 30: twenty people you know
+A good first 90 days starts with about twenty customers you know, adds one weekly habit and a helper, and only then opens to everyone else.
+
+### Days 1 to 30: invite twenty customers you know
 
 Invite customers one at a time, by name. A mass email brings a crowd who all look around, see nobody talking, and leave. Twenty people who each got a personal note behave more like guests.
 
-::copy Invitation to a first member
+::copy Invitation to a first community member
 Hi [name],
 
 I'm starting a small group for people who [what they have in common], and you were one of the first I thought of because [specific reason].
@@ -93,25 +97,25 @@ Would you like to join? Here's the link: [link]. If it isn't your thing, that's 
 [Your name]
 ::end
 
-Write the first ten posts yourself. Ask questions you'd like the answers to, and reply to everything within a day.
+It helps to write the first ten posts yourself, so nobody walks into an empty room. Ask questions you'd like the answers to, and reply to everything within a day.
 
-### Days 31 to 60: one habit and one helper
+### Days 31 to 60: set one weekly habit and find a helper
 
 Pick a single weekly moment, such as "show us your week" on Fridays, and keep it even when only three people join. Around this time you'll notice someone who answers before you do. Thank them privately, and ask whether they'd like to welcome new people. Many will say yes, because somebody noticed.
 
-### Days 61 to 90: open the door
+### Days 61 to 90: promote your community
 
-Now tell people about it. Add a line to your order emails, your receipt and your bio. Share good moments from the group on your social channels, with permission. A real answer from a member is a stronger invitation than "join our community".
+Now you can tell more people about it. Add a line to your order emails, your receipt and your bio. Share good moments from the group on your social channels, with permission. A real answer from a member is a stronger invitation than "join our community".
 
 In Capybaroar you can write that post once and send it to your social channels and your Discord server together, with [different wording for each](/discord-message-scheduler). The Discord version might say "look what Priya worked out", while the Instagram one explains the trick for people who aren't members yet.
 
-::capy composer | Tell every channel what your members did | Write a member's story once in Capybaroar, change the words for Discord, Instagram and LinkedIn, and pick a time for all of them. | /social-media-scheduler | See the scheduler
+::capy composer | Share member stories on every channel | Write a member's story once in Capybaroar, change the words for Discord, Instagram and LinkedIn, and pick a time for all of them. | /social-media-scheduler | See the scheduler
 
 Capybaroar posts to Discord, but it can't read messages or run the server, so the conversations there stay with you and your helpers.
 
-## Numbers that tell you it's working
+## How to Measure Community-Led Growth
 
-Member count is the least useful number, because joining costs nothing. Look at these once a month.
+To measure community-led growth, look at these four numbers once a month. Member count tells you less than any of them, because joining costs nothing.
 
 | Number | How to count it | Why it helps |
 |---|---|---|
@@ -124,21 +128,23 @@ Here's how that might look for a made-up company that sells sourdough kits. In m
 
 Be careful with the last row in the table. People who join a community often liked you more to begin with, so some of the difference would be there anyway.
 
-## Mistakes that are easy to make
+## Common Mistakes When You Build a Community
 
-**Selling in the room.** One offer now and then is fine. If every second post is a promotion, people stop reading all of them. Try giving members first look at something new, with no discount attached.
+It's easy to sell too often in a new community, or to let it grow faster than you can welcome people. Here are four slips to watch for.
+
+**Selling too often.** One offer now and then is fine. If every second post is a promotion, people stop reading all of them. Try giving members first look at something new, with no discount attached.
 
 **Leaving it to one person.** Whoever runs it will get sick, tired or a new job. Two people who share the work can keep it going through any of those.
 
-**Turning it into the complaints desk.** Members can solve a lot for each other, but nobody should have to post an order number in public. Give those questions a private route and mention it in your rules.
+**Using it as a complaints desk.** Members can solve a lot for each other, but nobody should have to post an order number in public. Give those questions a private route and mention it in your rules.
 
 ::product magpiereply | Billing and account questions need a private answer, so it helps to have a helpdesk beside the group that catches them day and night.
 
-**Growing too soon.** Two hundred strangers who arrive in one week can drown the twenty who gave the place its tone. Let people in at a pace your helpers can greet.
+**Growing too fast.** Two hundred strangers who arrive in one week can drown out the twenty who gave the place its tone. Let people in at a pace your helpers can greet.
 
-## Write to your three most curious customers
+## Conclusion
 
-You know who they are. They ask odd questions, send photos, or tell you how they use your product in a way you never planned. Write to those three today, ask whether they'd enjoy meeting each other, and introduce them in one message. If the chat goes on without you, you've found your community, and it's already the right size for week one.
+Community-led growth starts with a few customers who enjoy talking to each other, and it takes some patience. A nice first step is to think of your three most curious customers, the ones who ask odd questions, send photos, or use your product in a way you never planned. Write to them today, ask whether they'd enjoy meeting each other, and introduce them in one message. If the chat goes on without you, you've found your community, and it's already the right size for week one.
 
 ## FAQ
 

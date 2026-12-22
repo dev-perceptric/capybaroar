@@ -45,7 +45,7 @@ Start with your price. In [HeyOrca's 2026 survey](https://www.heyorca.com/blog/h
 
 The shares in the last column are made up for the example, so replace them with your own after a month or two. Still, about four people a week is a number you can manage beside client work.
 
-## How to Get Leads From Referrals and Partners
+## How to Get Leads from Referrals and Partners
 
 Referrals are a good place to start, because a lead who comes through a friend arrives half convinced. So before you write to strangers, make three short lists: past and current clients, people you've worked with, and businesses that serve the same customers as you.
 
@@ -73,7 +73,7 @@ Would you be open to a 20-minute call to see if we can send people to each other
 
 Please only write that number if it's true, because a partner who feels misled is unlikely to send you anyone.
 
-## How to Do Cold Outreach With a Mini-Audit
+## How to Do Cold Outreach with a Mini-Audit
 
 A mini-audit is a short look at one business's channels, with two or three things they could change this week. Cold messages have a poor name because most of them could have been sent to anyone. With a mini-audit, you've done a little work before asking for anything.
 
@@ -105,7 +105,7 @@ Some people will thank you and do it themselves. That's fine, because they'll re
 
 It's a good idea to check the rules on unasked-for business emails where your contacts live, since they differ by country. Asking for an introduction or replying to a public post avoids most of that question.
 
-## How to Get Leads From Your Agency's Own Social Media
+## How to Get Leads from Your Agency's Own Social Media
 
 Your agency's own social media helps with leads because many people will look at your profiles before they answer. They want to know whether you do for yourself what you'd do for them.
 

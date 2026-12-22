@@ -148,7 +148,7 @@ For Claude Desktop, open its settings file. On a Mac it's `~/Library/Application
 }
 ::end
 
-## Step 4: Test Your MCP Server With a Draft Post
+## Step 4: Test Your MCP Server with a Draft Post
 
 To test the server, begin with a request that only reads: "Which social channels can you see?" If that works, ask for one draft.
 
@@ -184,7 +184,7 @@ def next_free_slot() -> dict:
 
 Before you add a tool that publishes or deletes, think about who else will use the server. A good rule is to keep those two actions in the scheduler's app, where a person presses the button.
 
-## How to Use Your MCP Server With ChatGPT
+## How to Use Your MCP Server with ChatGPT
 
 To use your MCP server with ChatGPT or with Claude on the web, it has to run online, because those apps connect only to remote servers. That means a different transport (Streamable HTTP), a host with a public web address, and a proper sign-in so strangers can't post as you. The [MCP documentation on sign-in](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) covers the last part, and it's the one to take slowly.
 

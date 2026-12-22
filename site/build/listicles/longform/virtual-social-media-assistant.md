@@ -74,7 +74,7 @@ And if there are hardly any lines, because you never got to it, a person who gen
 
 ::capy agent | An assistant that fills the calendar | Tell the agent what's coming up and it plans the week, writes the posts and saves them as drafts. You read them, change what you like and schedule. | /ai-social-media-agent | Meet the agent
 
-## How to Hand Over Tasks to a Social Media Assistant
+## How to Hand over Tasks to a Social Media Assistant
 
 To hand over social media tasks, start with one job and describe it properly once. This brief works for a person and also as the first message to an AI tool.
 

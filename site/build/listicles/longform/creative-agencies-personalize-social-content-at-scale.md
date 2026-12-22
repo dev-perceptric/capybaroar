@@ -98,7 +98,7 @@ A post that didn't: [paste one, and say why]
 
 In Capybaroar, our own tool, each client is a brand with its own brand kit. The **Voice** field (up to 1,500 characters) and the list of words to avoid go there, and the AI follows them whenever it rewrites a post or drafts one for that brand. There's more on this in [keeping your brand voice when AI helps](/blog/how-to-keep-your-brand-voice-when-using-ai-for-social-posts).
 
-## How to Personalize Social Content With AI
+## How to Personalize Social Content with AI
 
 To personalize social content with AI, give it the approved post and your table of details, and ask it to use only those facts. AI is quick at turning a table into drafts, and poor at knowing what's true in Hillcrest.
 

@@ -91,7 +91,7 @@ Comments:
 On Messenger, [Meta's rules](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy) give a business a standard window of 24 hours to reply through a connected tool. A person, though not a bot, can get up to 7 days in some cases. A message left over a long weekend can be harder to answer, so it helps to check messages before you log off on Friday.
 ::end
 
-## When to Move a Customer From Comments to Private Messages
+## When to Move a Customer from Comments to Private Messages
 
 Move a customer to private messages once you've answered in public and need something personal, such as an order email. Many people want to be acknowledged where they wrote, so it helps to have a short public line ready. Here are two you can adapt to most problems.
 

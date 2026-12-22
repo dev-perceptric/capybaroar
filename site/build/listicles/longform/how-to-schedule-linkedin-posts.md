@@ -19,7 +19,7 @@ Start a post on LinkedIn, click the **clock icon**, choose a date and time, clic
 - LinkedIn schedules one post at a time. If you plan a week or more, a [scheduling tool](/linkedin-post-scheduler) will save you a lot of clicking.
 ::end
 
-## How to Schedule LinkedIn Posts From Your Profile
+## How to Schedule LinkedIn Posts from Your Profile
 
 To schedule a LinkedIn post from your profile, write it in the post box, click the **clock icon**, choose a date and time, and click **Schedule**. These are the steps at the time of writing, from [LinkedIn's help page](https://www.linkedin.com/help/linkedin/answer/a1347212). Buttons do move now and then, so if one isn't where you expect, look for the small clock.
 

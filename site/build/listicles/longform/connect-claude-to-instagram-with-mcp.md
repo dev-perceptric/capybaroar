@@ -1,5 +1,5 @@
 ---
-title: How to Connect Claude to Instagram With MCP (2027)
+title: How to Connect Claude to Instagram with MCP (2027)
 desc: How to connect Claude to Instagram with MCP in a few minutes, so it can plan posts, save drafts and read results. With clear steps, limits and two prompts.
 keyword: connect claude to instagram
 tags: claude, instagram, mcp, how to

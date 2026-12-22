@@ -1,5 +1,5 @@
 ---
-title: B2B Instagram Strategy: What to Post, With a Sample Week
+title: B2B Instagram Strategy: What to Post, with a Sample Week
 desc: A simple B2B Instagram strategy: what to post, which formats to use, a sample week, and how to turn quiet followers into real conversations and leads.
 keyword: b2b instagram strategy
 tags: b2b, instagram, content strategy
@@ -92,7 +92,7 @@ Filming all of it in one morning is easier than finding time every day. Many tea
 
 If more than one person needs to agree on what goes out, it's kind to settle that early. Capybaroar is our own tool, and its [approvals](/post-approval) hold a teammate's post until a manager says yes, so nobody has to chase screenshots. They come with the Pro and Agency plans.
 
-## How to Get B2B Leads From Instagram
+## How to Get B2B Leads from Instagram
 
 You get B2B leads (people who may buy from you) on Instagram by giving quiet followers a clear next step and a quick answer. Business buyers tend to watch for a long time before they speak up, so you can make it easy for them when the moment comes:
 
@@ -119,7 +119,7 @@ It's fairest to judge a B2B Instagram strategy by saves, shares, profile visits 
 
 The last line is easy to skip, since no app reports it. Add "How did you hear about us?" to your contact form and ask new hires too. In B2B, one or two good inquiries can make a year of posting worthwhile.
 
-## How to Start a B2B Instagram Strategy With Nine Posts
+## How to Start a B2B Instagram Strategy with Nine Posts
 
 A good first step in a B2B Instagram strategy is to plan nine posts, because they fill the top of your profile, and that's what a curious buyer sees first. Try three teaching carousels, three looks behind the scenes, two people and one customer story. Put them on a calendar over three weeks, and you've started. The first few may feel slow to make, and it does get easier once you have a template and a rhythm.
 

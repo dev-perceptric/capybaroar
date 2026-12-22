@@ -280,7 +280,7 @@ Come if you like [thing] or if you've always wanted to try [thing]. You don't ne
 Who are you bringing? Tag them.
 ::end
 
-## How to Write Instagram Captions With ChatGPT or Claude
+## How to Write Instagram Captions with ChatGPT or Claude
 
 To write a caption with ChatGPT or Claude, paste in a template along with your own facts. Without facts, they tend to make some up, so the prompt below asks them to leave a gap instead.
 

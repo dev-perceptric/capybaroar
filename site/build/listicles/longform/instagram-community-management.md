@@ -128,7 +128,7 @@ You can measure Instagram community management with two or three numbers, and on
 
 Add one line about what people asked most. Your product team will thank you for it, since customers often explain a problem in plainer words than any survey.
 
-## How to Get Started With Instagram Community Management
+## How to Get Started with Instagram Community Management
 
 To get started with Instagram community management, open your last five posts and answer every question that's still sitting there, even the old ones. "Sorry this took us a while" works fine, and people are usually pleased. Then set two short times in your calendar for the rest of the week. It'll feel like a chore for a few days, and then it starts to feel like knowing your neighbors.
 

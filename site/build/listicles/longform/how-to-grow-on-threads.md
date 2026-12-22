@@ -28,7 +28,7 @@ The strongest clues are the posts that person has engaged with before, how often
 
 For you, that means being useful to one group of people, often enough that Threads learns who they are. If you post about bread on Monday, football on Tuesday and politics on Wednesday, it's hard for anyone to guess who should see you next.
 
-## How to Get Followers on Threads With Replies
+## How to Get Followers on Threads with Replies
 
 Good replies can bring you followers on Threads, because Threads can recommend a reply by itself to people who don't follow you yet. Meta says it values the ones that add detail, experience or a different view, so a "so true!" doesn't give it much to work with.
 

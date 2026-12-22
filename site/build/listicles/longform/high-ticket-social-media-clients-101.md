@@ -33,7 +33,7 @@ The survey doesn't break down the last few percent. For full-service packages, w
 
 You don't need many such clients. Two at $5,000 bring in as much as ten at $1,000, with far fewer calendars, calls and passwords to look after. The other side of that is risk: if one of two clients leaves, half your income goes with them. Many agencies keep a mix for that reason.
 
-## What Do High-Ticket Clients Expect From an Agency?
+## What Do High-Ticket Clients Expect from an Agency?
 
 High-ticket clients tend to expect an agency that knows their market, avoids surprises and can prove its work to their boss. More posts won't justify a higher price on their own, since a large company could hire someone to make more posts. Here's what they usually value, and what each one looks like in practice.
 

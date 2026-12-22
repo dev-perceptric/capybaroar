@@ -1,5 +1,5 @@
 ---
-title: How to Enrich Post Drafts With Capybaroar AI
+title: How to Enrich Post Drafts with Capybaroar AI
 desc: How to enrich post drafts with Capybaroar AI. Follow one example from a one-line note to a full post, with words to type, a prompt and the credit cost.
 keyword: enrich post drafts
 tags: capybaroar, ai writing, drafts, rewrite
@@ -83,7 +83,7 @@ A clear rewrite prompt names one change and tells the AI what to keep. You can t
 
 If you find yourself asking for the same thing every time, put it in your [brand kit](/brands-and-teams). It holds your brand's voice, words to avoid and favorite hashtags, and every rewrite follows it. We share more on this in [keeping your brand voice with AI](/blog/how-to-keep-your-brand-voice-when-using-ai-for-social-posts).
 
-## How to Enrich a Week of Drafts With the AI Agent
+## How to Enrich a Week of Drafts with the AI Agent
 
 The Capybaroar agent can read what's on your calendar and enrich several drafts in one chat. That helps when there are five or ten to work on, because opening each one gets slow. This prompt makes the agent ask before it writes, which helps keep invented details out:
 

@@ -1,6 +1,6 @@
 ---
 title: How to Connect Your Social Channels to Capybaroar
-desc: Connect Instagram, LinkedIn, TikTok, YouTube and ten more to Capybaroar. What to have ready, the steps for each network, and what to do if a sign-in fails.
+desc: How to connect your social channels to Capybaroar: what to have ready, the steps for Instagram, LinkedIn, TikTok and more, and how to fix a failed sign-in.
 keyword: connect social channels to capybaroar
 tags: capybaroar, channels, setup
 kind: tutorial
@@ -8,7 +8,7 @@ product: claritia
 cover: {"type": "flow", "from": ["instagram", "linkedin"], "to": ["tiktok", "youtube", "facebook"]}
 publish: 2027-03-18T07:30:00Z
 ---
-Most accounts connect to Capybaroar with one sign-in on the network's own page, and you never type your social password into our app. The few that work differently ask for a code or a link, and we'll show you where to find each one.
+You can connect most social channels to Capybaroar with one sign-in on the network's own page, and you never type your social password into our app. The few that work differently ask for a code or a link, and we'll show you where to find each one.
 
 If something goes wrong, it's usually because the account is the wrong type or you're signed in as someone else. A quick check before you start will save you most of that trouble.
 
@@ -20,11 +20,13 @@ Open **Channels** in Capybaroar, press **Add channel**, find the network and pre
 - You need to be an owner, admin or editor in the workspace. Clients can't add channels.
 ::end
 
-## Get these ready before you press Connect
+## What You Need to Connect Social Channels to Capybaroar
 
-A channel is one account you post from. Your LinkedIn profile and your LinkedIn Page are two channels, for example, and so are two Facebook Pages. It helps to write the list down first, because then you'll know how many you need and who holds each login. If a client or coworker holds one, our guide to [sharing account access with a team](/blog/share-social-media-account-access-with-team) shows how to get in without passing passwords around.
+You need a login that's allowed to manage each account, and on Instagram the account has to be a business or creator one. A channel is one account you post from. Your LinkedIn profile and your LinkedIn Page are two channels, for example, and so are two Facebook Pages. It helps to write the list down first, because then you'll know how many you need and who holds each login.
 
-::checklist Have these ready
+If a client or coworker holds one, our guide to [sharing account access with a team](/blog/share-social-media-account-access-with-team) shows how to get in without passing passwords around.
+
+::checklist What to have ready before you connect
 - Instagram: the account is set to business or creator, and it's linked to a Facebook Page
 - Facebook: you can manage the Page (Capybaroar posts to Pages)
 - LinkedIn Page: you're one of its admins
@@ -35,7 +37,9 @@ A channel is one account you post from. Your LinkedIn profile and your LinkedIn 
 
 The last one is easy to miss. If your browser is still signed in to your personal account, the network may connect that one without asking. Signing out of it first is the simplest fix.
 
-## Connect your first channel
+## How to Connect a Social Channel to Capybaroar
+
+To connect a social channel, add it from the **Channels** screen and sign in on the network's own page. Here are the steps:
 
 1. Click **Channels** in the sidebar.
 2. Press **Add channel** at the top right. On your first visit, the networks are already listed on the page.
@@ -45,7 +49,9 @@ The last one is easy to miss. If your browser is still signed in to your persona
 
 If a network says **Soon** where the button should be, it can't be connected yet. Reddit and Google Business are paused at the moment, so those two aren't available either.
 
-## How each network connects
+## How to Connect Instagram, LinkedIn, TikTok and Other Networks
+
+These ten networks connect with a sign-in on their own page, and a few of them need a certain type of account.
 
 | Network | How you connect | Good to know |
 |---|---|---|
@@ -62,9 +68,9 @@ If a network says **Soon** where the button should be, it can't be connected yet
 
 These are the steps at the time of writing. The sign-in pages belong to the networks, and they change now and then, so if a screen looks different, read what it's asking for and look for the button that approves it.
 
-## The four networks that use a form
+## How to Connect Bluesky, Discord, Telegram and WordPress
 
-These take an extra step, because you first make a code or a link on the network's side. It can feel fiddly the first time, and you'll only do it once per account.
+Bluesky, Discord, Telegram and WordPress connect with a short form, because you first set up a code, a link or a bot on the network's side. It can feel fiddly the first time, and you'll only do it once per account.
 
 **Bluesky.** In Bluesky, open **Settings**, then **Privacy and security**, then **App passwords**, and add one. An app password is a separate code that lets a tool post for you, so your real password stays private. Enter it in Capybaroar with your handle.
 
@@ -74,23 +80,25 @@ These take an extra step, because you first make a code or a link on the network
 
 **WordPress.** In WordPress, open **Users**, then **Profile**, and find **Application Passwords**. Add one, then enter your site address, your username and that password.
 
-::note Treat these codes like keys
+::note Keep app passwords and webhook links private
 Anyone who has your Discord webhook link can post in that channel, so keep it out of shared documents. If one ever leaks, you can delete it on the network's side and make a new one.
 ::end
 
-## Put each channel with the right brand
+## How to Connect a Channel to the Right Brand
 
-If you look after more than one company, pick the brand in the menu at the top of the sidebar before you connect anything. New channels join the brand you're in, and that's how a client's accounts stay away from everyone else's.
+To connect a channel to the right brand, pick that brand in the menu at the top of the sidebar before you press **Add channel**. This helps if you look after more than one company, because new channels join the brand you're in, and a client's accounts stay away from everyone else's.
 
-Did one land in the wrong place? An owner or admin can change it in the **Brand** column on the Channels screen, and its scheduled posts keep going out. We go through the full setup in [managing several brands without mixing up accounts](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).
+If a channel lands in the wrong brand, an owner or admin can change it in the **Brand** column on the Channels screen, and its scheduled posts keep going out. We go through the full setup in [managing several brands without mixing up accounts](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).
+
+### How many social channels can you connect to Capybaroar?
 
 Your plan sets how many channels you can have: 5 on Solo, 10 on Creator, 30 on Pro and 100 on Agency. The 14-day trial gives you Pro's 30, so there's room to connect everything and then choose [the plan that fits](/pricing).
 
-::capy calendar | All your accounts on one calendar | Once your channels are in, write a post once, pick where it goes, and see every network side by side. | /social-media-calendar | See the calendar
+::capy calendar | See all your social channels on one calendar | Once your channels are in, write a post once, pick where it goes, and see every network side by side. | /social-media-calendar | See the calendar
 
-## If a connection doesn't work
+## How to Fix Capybaroar Channel Connection Errors
 
-Capybaroar shows the reason in red at the top of the Channels screen. These are the ones people run into most.
+When a channel won't connect, Capybaroar shows the reason in red at the top of the Channels screen. Here's what the common messages mean and what to do about each one.
 
 | What it says | What to do |
 |---|---|
@@ -101,24 +109,26 @@ Capybaroar shows the reason in red at the top of the Channels screen. These are 
 | Wrong handle or app password | Make a new app password in Bluesky, because your normal one won't work here |
 | Your plan allows a set number of channels | Remove one you don't use, or move up a plan |
 
+### What to do when a channel says Reconnect
+
 Months from now, a channel may turn red and say **Reconnect**. Networks sign apps out from time to time, often after a password change. Press **Reconnect** and sign in with the same account, then open any post that failed in the meantime and schedule it again. Owners and admins get an email when this happens, so you'll hear about it early.
 
 ::product claritia | Your email list is one more place people hear from you, so once the social accounts are connected, it can share the same campaign plan.
 
-## Send one post you won't mind people seeing
+## Conclusion
 
-Connect the account you use most, then schedule something small for an hour from now, such as your opening times or a photo of your desk. Seeing it arrive tells you the connection works, and it makes adding the others feel much less mysterious. After that, [the calendar](/social-media-calendar) is yours to fill, one friendly post at a time.
+Connecting your social channels to Capybaroar mostly takes the right account type and one sign-in for each network. A good way to begin is to connect the account you use most, then schedule something small for an hour from now, such as your opening times or a photo of your desk. Seeing it arrive tells you the connection works, and it makes adding the others feel much less mysterious. After that, [the calendar](/social-media-calendar) is yours to fill, one friendly post at a time.
 
 ## FAQ
 
 ### Does Capybaroar see my social media passwords?
 No. You sign in on the network's own page, or you use a separate app password or link that you can cancel at any time.
 
-### Can I connect a personal Instagram account?
+### Can I connect a personal Instagram account to Capybaroar?
 No, Instagram only lets apps post to professional accounts. Switching to a creator or business account is free, and you do it in the Instagram app's settings.
 
-### Can I connect the same account to two tools at once?
+### Can I connect the same social account to two schedulers at once?
 In most cases, yes. That's handy while you're moving from another scheduler, as long as you check that the same post isn't booked in both.
 
-### What happens if I remove a channel?
+### What happens if I remove a channel from Capybaroar?
 Scheduled posts stop going to it, and its results and Inbox items are deleted for good. If you only need to sign in again, use **Reconnect**, because that keeps everything.

@@ -1,14 +1,14 @@
 ---
-title: Post Scoring for Social Media: How to Rate Posts With AI
-desc: Post scoring helps you catch weak social media posts before they go out. Get a ten-point scorecard, an AI prompt to rate your drafts and a worked example.
-keyword: post scoring
+title: Social Media Post Scoring: How to Rate Your Posts with AI
+desc: Social media post scoring helps you catch weak posts before they go out. Get a ten-point scorecard, an AI prompt to rate your drafts and a worked example.
+keyword: social media post scoring
 tags: capybaroar, post scoring, ai agent, content quality
 kind: tutorial
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
 publish: 2027-04-04T06:37:00Z
 ---
-Post scoring means giving a social media draft a score out of ten before you publish it, so you can catch a weak post while it's still easy to fix. It also makes feedback clearer, because "the first line got a zero" is much easier to act on than "I don't love it".
+Social media post scoring means giving a draft a score out of ten before you publish it, so you can catch a weak post while it's still easy to fix. It also makes feedback clearer, because "the first line got a zero" is much easier to act on than "I don't love it".
 
 Capybaroar, our own scheduler, doesn't put a score on your posts by itself, and we'd like to be upfront about that. It does have an AI agent that can read your drafts and follow rules you give it, plus your real results to compare with later. Together they make scoring a habit that takes a few minutes a week.
 
@@ -34,7 +34,7 @@ To score a social media post out of 10, give it 0, 1 or 2 points on each of thes
 
 If you score a teammate's draft, it helps to share the lowest row and one idea for fixing it. That keeps the talk about the post and makes the feedback easier to use.
 
-## Post Scoring Example for a Facebook Post
+## Social Media Post Scoring Example
 
 In this example, a Facebook draft goes from 4 points to 9 after the owner adds a few real details. It helps to score a few by hand like this before you ask AI, so you know what a fair score looks like. Say you run a small gym, and this is the draft:
 
@@ -61,7 +61,7 @@ Comment "bike" and we'll save you one.
 
 The missing point is for the picture, and a photo of the bikes at dawn would earn it.
 
-## How to Score Your Posts With AI in Capybaroar
+## How to Score Your Posts with AI in Capybaroar
 
 To score your posts with AI, give the Capybaroar agent the same five rules and ask it to rate every draft for the week. Open **Agents** in the sidebar, press **New chat** and paste this:
 
@@ -83,7 +83,7 @@ An AI score is an opinion about the writing. It doesn't know your readers the wa
 
 ::capy agent | Ask the AI agent to review your drafts | The agent reads the drafts on your calendar, tells you what's weak, and changes only what you agree to. | /ai-social-media-agent | Meet the agent
 
-## Automatic Post Checks in the Capybaroar Editor
+## Automatic Post Checks In the Capybaroar Editor
 
 The Capybaroar editor already checks length, required fields and words to avoid, so you can leave those off your scorecard:
 
@@ -94,7 +94,7 @@ The Capybaroar editor already checks length, required fields and words to avoid,
 
 For the rows you do score, the **Rewrite** menu has a matching fix. **Stronger first line** helps with a low first row, and **Fit to this network** helps with the fourth. Each costs 4 credits.
 
-## How to Compare Post Scores With Your Analytics
+## How to Compare Post Scores with Your Analytics
 
 After a month or so, compare your post scores with what readers did, so you learn which checks matter most for your audience.
 

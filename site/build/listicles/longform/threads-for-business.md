@@ -121,7 +121,7 @@ If you also post on Instagram, Facebook or LinkedIn, it's easier to plan everyth
 
 ::capy composer | One idea, written for each network | Write your post once in Capybaroar, then give Threads its own shorter text. The counter shows how many of the 500 characters you have left. | /threads-scheduler | See Threads scheduling
 
-## How to Tell if Threads Works for Your Business
+## How to Tell If Threads Works for Your Business
 
 After four weeks, Threads is worth keeping if you can say yes to at least two of these questions. Views are nice, but they can swing a lot from one post to the next, so the questions will tell you more:
 

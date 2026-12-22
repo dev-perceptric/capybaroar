@@ -1,6 +1,6 @@
 ---
 title: How to Share New Webflow Blog Posts to Social Media Automatically
-desc: Turn on your Webflow blog's RSS feed, connect it to a social media tool, and each new article becomes a post. Clear steps, templates and common fixes.
+desc: How to share Webflow blog posts to social media: turn on your blog's RSS feed, connect it to a tool, and each new article becomes a post. With templates.
 keyword: share webflow blog posts to social media
 tags: webflow, rss, blogging, automation
 kind: tutorial
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
 publish: 2027-02-18T10:46:00Z
 ---
-Once this is set up, you'll publish an article in Webflow and a post about it will appear on your social calendar, usually within the hour. You need two things: the feed Webflow can make for your blog, and a tool that reads it.
+You can share Webflow blog posts to social media without copying a single link by hand. Once this is set up, you'll publish an article in Webflow and a post about it will appear on your social calendar, usually within the hour. You need two things: the feed Webflow can make for your blog, and a tool that reads it.
 
 The whole setup takes about 15 minutes, most of it in one settings screen in Webflow. You don't need any code, and you only do it once.
 
@@ -20,9 +20,9 @@ In Webflow, open the settings of your blog's Collection page, turn on **Enable R
 - Instagram, TikTok and Pinterest need a picture or video, so plan those by hand.
 ::end
 
-## Turn on the feed in Webflow
+## How to Turn on the RSS Feed in Webflow
 
-RSS is an old and simple idea. Your site keeps a small file with your newest articles in it, and other tools check that file for something new. Webflow makes one for each CMS Collection, which is its name for a set of similar pages like blog posts.
+You turn on a Webflow RSS feed in the settings of your blog's Collection page. RSS is an old and simple idea: your site keeps a small file with your newest articles in it, and other tools check that file for something new. Webflow can make one for each CMS Collection, which is its name for a set of similar pages like blog posts.
 
 These steps come from [Webflow's help center](https://help.webflow.com/hc/en-us/articles/33961360200723-Set-up-an-RSS-feed), as we read it in December 2026.
 
@@ -36,9 +36,9 @@ These steps come from [Webflow's help center](https://help.webflow.com/hc/en-us/
 
 To check it, paste the address into your browser. You should see a page of plain text with your article titles in it. It looks messy, and that's exactly right.
 
-## Choose fields that make good posts
+## Which Webflow RSS Fields to Use for Social Posts
 
-Your social posts will be built from this feed, so a little care here pays off with every article.
+The feed fields that matter most for social posts are the title, the description and the publication date. Your posts will be built from them, so a little care here pays off with every article.
 
 | Feed field | What to connect it to | Why it matters for your posts |
 |---|---|---|
@@ -48,9 +48,9 @@ Your social posts will be built from this feed, so a little care here pays off w
 
 If your blog has no summary field, it's worth adding one to the Collection. Try writing it as if you were telling a friend why the article is useful: "Three checks that stop your sourdough from going flat." You can use the same sentence on your blog page.
 
-## Connect the feed to your channels
+## How to Connect a Webflow RSS Feed to Social Media
 
-We'll show this in Capybaroar, because it's our tool and feeds are on every plan. Other services can read the same address. Webflow names Zapier and Mailchimp as examples, so if you already use one of those, start there.
+To connect the feed to social media, paste its address into a tool that reads RSS and choose the channels that should get your posts. We'll show this in Capybaroar, because it's our tool and feeds are on every plan. Other services can read the same address. Webflow names Zapier and Mailchimp as examples, so if you already use one of those, start there.
 
 1. Open **Channels**, then the **Feeds** tab, and click **Add feed**.
 2. Paste the address under **Feed URL**.
@@ -62,11 +62,11 @@ Your newest article becomes a draft right away, so you can see what the template
 
 ::capy week | Publish in Webflow, see it on your calendar | Each new article becomes a draft or takes the next open slot, and its short link counts the clicks. | /social-media-automation | See RSS feeds
 
-## Write a template that sounds like a person
+## Social Media Post Templates for Webflow Blog Posts
 
-The basic template is `{title} {link}`. It works, but it reads like a machine wrote it. A few extra words make a real difference:
+The most basic template for a new blog post is `{title} {link}`, and a few extra words make it sound much more like a person wrote it. Here are four to try:
 
-::code Templates to try
+::code Post templates for new blog articles
 New on the blog: {title} {link}
 
 {summary} We wrote it all down here: {link}
@@ -80,15 +80,17 @@ The same template is used for every article, so avoid words that only fit some o
 
 Capybaroar shortens the summary first, and then the title, when the text is too long for one of your channels. If you post to X or Bluesky, where the limits are 280 and 300 characters, a short summary field saves you from cut-off sentences.
 
-## Read the first few, then let it run
+## When to Post New Webflow Articles Automatically
 
-For the first week or two, open each draft before it goes out. Look at the title on its own, click the link, and check that the link goes to the live page. It's also a good moment to add a sentence of your own.
+You can let new Webflow articles post automatically once three drafts in a row needed no changes. Until then, usually for the first week or two, it helps to open each draft before it goes out. Read the title on its own, and click the link to check that it goes to the live page. It's also a good moment to add a sentence of your own.
 
-When three in a row needed no changes, press **Edit** on the feed and switch **New items** to **Add to queue**. New articles then take the next free time in your [posting queue](/posting-queue).
+When you're ready, press **Edit** on the feed and switch **New items** to **Add to queue**. New articles then take the next free time in your [posting queue](/posting-queue).
 
 Some people prefer to stay on drafts forever, and that's a sensible choice too.
 
-## If something doesn't work
+## Webflow RSS Feed Not Working: Common Fixes
+
+When a Webflow RSS feed doesn't work, it's often because the wrong address was pasted or the site wasn't published after a change. Find what you see in the first column:
 
 | What you see | What's usually wrong | What to do |
 |---|---|---|
@@ -98,11 +100,11 @@ Some people prefer to stay on drafts forever, and that's a sensible choice too.
 | The summary is missing | The description field in the feed isn't connected | Fix the field in Webflow and publish |
 | The post goes to the wrong page | The placeholder domain is still in the address | Replace it with your own domain and add the feed again |
 
-## Give each article more than one post
+## How Many Social Posts to Share for Each Blog Post
 
-An automatic post tells people the article exists. That's useful, and it's also over in a day. The articles you're proud of deserve two or three more posts, each about one idea from the text.
+The articles you're proud of deserve two or three more posts after the automatic one, each about one idea from the text. An automatic post tells people the article exists, which is useful, but it's usually over in a day.
 
-A simple rhythm could look like this:
+A simple plan could look like this:
 
 - **Day 1:** the automatic post with the link.
 - **Day 4:** one tip from the article, written out in full, with a picture for Instagram.
@@ -113,20 +115,20 @@ If you'd like help finding those ideas, see [turning one blog post into 20 socia
 
 ::product arrowsterr | Social posts give a new article its first readers, while a page that ranks on Google or shows up in AI answers keeps finding new ones long after that.
 
-## Publish something small to test it
+## Conclusion
 
-Pick a short article you've been meaning to put up, publish it, and watch your calendar for the draft. It's a nice little moment when it appears by itself. From there, you can keep your energy for the writing.
+To share Webflow blog posts to social media, you turn on the RSS feed once, connect it to a tool, and let each new article become a post. A good way to test it is to pick a short article you've been meaning to put up, publish it, and watch your calendar for the draft. It's a nice little moment when it appears by itself. From there, you can keep your energy for the writing.
 
 ## FAQ
 
 ### Can Webflow post to social media without another tool?
 The help page we used describes the feed and names other services that read it. So plan on a second tool that turns the feed into posts.
 
-### Will my old blog posts be shared too?
+### Will my old Webflow blog posts be shared too?
 In Capybaroar, only the newest one is when you add the feed. If you'd like to bring back older articles, schedule those by hand and give each a fresh first line.
 
-### Can I stop the feed while I redesign my site?
+### Can I pause the feed while I redesign my Webflow site?
 Yes. Turn off the **Active** switch beside the feed. When you turn it on again, articles from the break are posted up to three at a time, so set it to drafts first if you changed a lot.
 
-### Does the post include my cover image?
+### Do automatic posts include my blog post's cover image?
 A feed post is text with a link. If you want a large picture, open the draft and add the image before you schedule it.

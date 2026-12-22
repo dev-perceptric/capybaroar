@@ -16,7 +16,7 @@ A creator here means anyone who posts regularly about a subject. They might have
 Type a topic into LinkedIn's search bar the way your customers would say it, open the **Posts** category, and filter by **Date posted** and **Author industry**. Write down any name that appears in two different searches. Then read that person's last ten posts and the comments under them before you follow, connect or get in touch.
 ::end
 
-## How to Find Creators With LinkedIn Search
+## How to Find Creators with LinkedIn Search
 
 The easiest way to find creators with LinkedIn search is to search posts instead of people. If you search people for "payroll", you'll get everyone with payroll in their job title, and most of them may never post. Search posts for the same word, and every result is somebody who has something to say about it. You also see how they write and who answers them.
 
@@ -94,7 +94,7 @@ You'll notice that the same faces keep coming back. That's the moment to stop, b
 Free accounts can run into what LinkedIn calls the [commercial use limit](https://www.linkedin.com/help/linkedin/answer/a564226). Profile searches count towards it, and LinkedIn doesn't show how many you have left. It resets on the 1st of each month. That's one more reason to follow the comments, and to keep your list somewhere safe.
 ::end
 
-## How to Connect With Creators on LinkedIn
+## How to Connect with Creators on LinkedIn
 
 A friendly way to connect with a creator is to follow them first, comment for a couple of weeks, and only then send a note. On LinkedIn, [following is one-way](https://www.linkedin.com/help/linkedin/answer/a567364), while connecting needs the other person to agree, so a follow asks nothing of them. Then leave a few real comments that add something to their posts. By the time you send a note, they've probably seen your name.
 

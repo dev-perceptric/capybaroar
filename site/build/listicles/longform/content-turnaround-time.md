@@ -93,7 +93,7 @@ Who gives the final yes: [One name]
 
 If approvals turn out to be your longest gap, our guide to [setting up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up) goes through the roles. For the steps before that, see [managing a content pipeline](/blog/content-pipeline-management).
 
-## How Approval Software Helps With Turnaround Time
+## How Approval Software Helps with Turnaround Time
 
 Approval software can't decide for people, but it can stop posts from getting lost between them. In Capybaroar, which is ours, you can switch on **Posts need approval** for a brand on the Pro and Agency plans. An editor's post then shows as **In review**, and the people who can approve it get an email. Clients can say yes through a [review link](/post-approval) without making an account.
 

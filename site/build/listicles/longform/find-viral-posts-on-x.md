@@ -1,6 +1,6 @@
 ---
 title: How to Find Viral Posts on X in 2027
-desc: Use X's search to find posts in your field that people loved, with ten search lines to copy, and learn how to work out why each one took off.
+desc: How to find viral posts on X in your field with its free search: ten search lines to copy, and a simple way to work out why each post took off.
 keyword: find viral posts on x
 tags: x, search, content ideas
 kind: tutorial
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "search", "network": "x"}
 publish: 2027-03-03T10:27:00Z
 ---
-One short line in X's search box can show you the posts in your field that hundreds or thousands of people liked. It's free, it takes about ten minutes, and it's a much better source of ideas than staring at an empty screen.
+You can find viral posts on X with one short line in the search box, which shows you the posts in your field that hundreds or thousands of people liked. It's free, it takes about ten minutes, and it's a much better source of ideas than staring at an empty screen.
 
-The searching is the easy half. The other half is working out why a post did well, so you can make something of your own. We'll do both.
+Searching is the easier half. The other half is working out why a post did well, so you can make something of your own. We'll do both.
 
 ::answer
 Type your topic into X's search, followed by `min_faves:500` to see only posts with at least 500 likes, and `since:` with a date to keep them recent. For example: `sourdough min_faves:500 since:2027-01-01`.
@@ -19,7 +19,9 @@ Type your topic into X's search, followed by `min_faves:500` to see only posts w
 - Add `-filter:links` to hide posts that contain links, which removes many ads.
 ::end
 
-## Find your first ten
+## How to Find Viral Posts on X Step by Step
+
+To find viral posts on X, search for your topic with a minimum number of likes and a recent start date. These steps will give you your first ten:
 
 1. Open X on a computer and click the search box.
 2. Type your topic in the words people really use. Put phrases in quotation marks, such as `"home coffee"`.
@@ -28,15 +30,15 @@ Type your topic into X's search, followed by `min_faves:500` to see only posts w
 5. Read down the results. If there are hundreds, raise the number. If there are none, halve it until posts appear.
 6. Save the ten that make you stop, with a link to each.
 
-There's no official number of likes that makes a post "viral". What you're after is a post that did far better than usual for its topic or its author, and the next section helps you see that.
+There's no official number of likes that makes a post "viral". What you're after is a post that did far better than usual for its topic or its author, and we'll check for that further down.
 
-::note A small naming trap
+::note Old and new names for X's search filters
 X's search on the web uses `min_faves` and `min_retweets`, which are the old names. X's [guide for developers](https://docs.x.com/x-api/posts/search/integrate/operators) uses `min_likes` and `min_reposts`. If a line you found online gives you nothing, try the other name.
 ::end
 
-## Ten search lines to copy
+## 10 X Search Operators to Find Viral Posts
 
-Swap in your own topic, names and dates.
+X search operators are short filters you add to a search, and these ten examples find viral posts by likes, reposts, replies or date. You can swap in your own topic, names and dates.
 
 | What you'll find | Search line |
 |---|---|
@@ -55,15 +57,15 @@ The date and like filters for the web are described in [Sendible's guide](https:
 
 Of the three counts, replies and reposts often tell you more than likes. A like takes a second, while a repost means someone was happy to put the post in front of their own followers.
 
-## Compare each post with its author's normal
+## How to Tell If a Post on X Really Went Viral
 
-An account with a million followers may get 2,000 likes for saying good morning. A small account that gets 2,000 likes has written something remarkable, and that second post will teach you far more.
+To tell if a post really went viral, compare its likes with the author's other recent posts. An account with a million followers may get 2,000 likes for saying good morning. A small account that gets 2,000 likes has written something remarkable, and that second post will teach you far more.
 
-So for each post you saved, open the author's page and look at their last ten posts. If this one has about the same likes as the rest, you're looking at a big audience. If it has five or ten times as many, the post itself did the work, and it earns a place in your collection.
+So for each post you saved, open the author's page and look at their last ten posts. If this one has about the same likes as the rest, you're looking at a big audience. If it has five or ten times as many, the post itself probably did the work, and it earns a place in your collection.
 
-## Work out why people shared it
+## Why Do Posts Go Viral?
 
-There's some solid research to lean on here. Jonah Berger and Katherine Milkman studied [nearly 7,000 New York Times articles](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) to see what made people email them to a friend. It was 2008 and it was articles sent by email, so don't expect it to match X exactly. As a list of reasons people pass things on, it's still a helpful place to begin.
+People seem more likely to pass on something that's useful, interesting or stirs up a strong feeling such as awe or anger, going by a study of news articles. Jonah Berger and Katherine Milkman studied [nearly 7,000 New York Times articles](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) to see what made people email them to a friend. The articles were from 2008 and people sent them by email, so it won't match X exactly. As a list of reasons people pass things on, it's still a helpful place to begin.
 
 ::bars How much each quality raised an article's odds of being widely emailed | % | Berger and Milkman, 2012 | https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf
 Anger | 34
@@ -78,7 +80,7 @@ Sadness went the other way and made sharing less likely. For a business, awe, us
 
 Go through your ten posts and answer these for each:
 
-::checklist Five questions for every post you saved
+::checklist Questions to ask about each viral post
 - What does the first line promise, or what question does it open?
 - What would a person feel right after reading it?
 - Who would they send it to, and why?
@@ -86,13 +88,13 @@ Go through your ten posts and answer these for each:
 - Would it still work with my topic in place of theirs?
 ::end
 
-## Turn the pattern into your own post
+## How to Turn Viral Posts into Your Own Post Ideas
 
-Copying someone's post is unfair to them, and readers notice. What you can borrow is the shape. "A mistake I made, what it cost, what I do now" belongs to nobody, and it works for a baker as well as a software founder.
+You can turn a viral post into your own idea by borrowing its shape (how it opens and how it's built) and filling it with your own story. Copying someone's words is unfair to them, and readers notice. A shape such as "A mistake I made, what it cost, what I do now" belongs to nobody, and it works for a baker as well as a software founder.
 
 An AI app is good at pulling out the shape if you give it the text and your own facts.
 
-::prompt Find the shape, then use my story
+::prompt Prompt to turn viral X posts into your own ideas
 Here are three X posts that did well in my field:
 [paste the text of each post]
 
@@ -103,30 +105,30 @@ Then use one of those structures to help me write my own post about this: [your 
 Rules: don't reuse any sentence or image from the examples. Use only facts I gave you, and leave [blanks] where you need more. Keep it under 280 characters. Give me three versions with different first lines.
 ::end
 
-Once a draft feels right, don't let it get lost in a note. Save it straight to a day on your [calendar](/social-media-calendar). In Capybaroar, our scheduler, the AI agent can do this step too: paste the shape and your facts into the chat, and it saves the drafts for you to read. Later, Capybaroar's analytics show which of your own posts did best, and those are the most useful "viral posts" you'll ever study.
+Once a draft feels right, don't let it get lost in a note. Save it straight to a day on your [calendar](/social-media-calendar). In Capybaroar, our scheduler, the AI agent can do this step too: paste the shape and your facts into the chat, and it saves the drafts for you to read. Later, Capybaroar's analytics show which of your own posts did best, and those are well worth studying too.
 
-::capy agent | From a good idea to a draft on a day | Tell the agent what you noticed and what you know. It writes the posts as drafts in Capybaroar, so you can change a word or two and pick a time. | /ai-social-media-agent | See the agent
+::capy agent | Turn a post idea into a scheduled draft | Tell the agent what you noticed and what you know. It writes the posts as drafts in Capybaroar, so you can change a word or two and pick a time. | /ai-social-media-agent | See the agent
 
-## Tools that save you the searching
+## Tools to Find Viral Posts on X
 
-You can do everything above for free. If you want ready-made collections, Tweet Hunter says its library holds more than 12 million viral posts, and its plans start at $29 a month with a 7-day trial. X's own Premium+ tier includes something called Radar Search, listed on [its Premium page](https://help.x.com/en/using-x/x-premium). We cover more in our list of [X growth tools](/blog/x-twitter-growth-tools).
+A paid tool can save you some of the searching, though you can do everything above for free. If you want ready-made collections, Tweet Hunter says its library holds more than 12 million viral posts, and its plans start at $29 a month with a 7-day trial. X's own Premium+ tier includes something called Radar Search, listed on [its Premium page](https://help.x.com/en/using-x/x-premium). We cover more in our list of [X growth tools](/blog/x-twitter-growth-tools).
 
 ::product arrowsterr | A topic that keeps taking off on X is often one people also search for, so it may deserve a full article that Google and ChatGPT can point to.
 
-## Ten minutes every Friday
+## Conclusion
 
-Pick your two favorite lines from the table and run them at the end of each week. Save what stands out, and write down one shape to try on Monday. After a month or so you'll have a small collection made for your field, and coming up with ideas will feel a good deal lighter.
+You can find viral posts on X for free with a topic, a minimum number of likes and a date. Try picking your two favorite lines from the table and running them at the end of each week. Save what stands out, and write down one shape to try on Monday. After a month or so you'll have a small collection made for your field, and coming up with ideas will feel a good deal lighter.
 
 ## FAQ
 
 ### How many likes count as viral on X?
 There's no fixed number. Compare a post with what's normal for that account and topic. Five to ten times the usual is a good sign that something special happened.
 
-### Why does my search show nothing?
+### Why does my X search show no viral posts?
 Usually the like count is too high or the phrase is too exact. Lower the number first, then take out the quotation marks, then widen the dates.
 
-### Can I repost a viral post from someone else?
+### Can I repost someone else's viral post on X?
 You can use X's repost or quote buttons, since those keep the author's name on it. Copying the text into your own post takes away their credit.
 
-### Will copying a viral format work for me?
+### Does copying the format of a viral post work?
 Sometimes, and it's best seen as practice. The structure helps people read to the end, while your own facts are what make them care.

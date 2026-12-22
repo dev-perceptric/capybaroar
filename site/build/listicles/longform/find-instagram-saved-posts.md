@@ -30,7 +30,7 @@ To find your saved posts, go to your Instagram profile, tap the menu icon and ch
 
 If you look after more than one account, check which one you're using first. Saves belong to the account that made them, so the post you saved from your personal account won't be in the shop's list.
 
-## How to Organize Instagram Saved Posts Into Collections
+## How to Organize Instagram Saved Posts into Collections
 
 You organize Instagram saved posts with collections, which are folders you can name anything. Two or three are enough at first, because a list of twenty folders is as hard to use as no folders at all.
 
@@ -62,7 +62,7 @@ A saved post usually goes missing for an ordinary reason, such as being in anoth
 
 Because a post can vanish whenever its owner changes something, saving works as a bookmark and can't replace a backup. If a recipe or a set of instructions matters to you, it helps to write the useful part down in your own notes.
 
-## How to Turn Saved Posts Into Content Ideas
+## How to Turn Saved Posts into Content Ideas
 
 Half an hour a month is enough to turn your saved posts into content ideas. If you post for a business, your saved list is a record of what stopped you mid-scroll, so it's a good place to look:
 

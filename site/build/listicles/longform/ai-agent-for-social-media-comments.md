@@ -36,7 +36,7 @@ The third row is the reason to go slowly. A good agent knows when to stop, and y
 
 If you're still deciding between rules and agents in general, we compare them in [AI agents vs automation](/blog/ai-agent-vs-social-media-automation).
 
-## What Can an AI Agent Do With Social Media Comments?
+## What Can an AI Agent Do with Social Media Comments?
 
 An AI agent can sort comments, answer simple questions, watch the comments under ads and spot people who may want to buy.
 
@@ -95,7 +95,7 @@ Hide only clear spam: get-rich offers, fake prizes and repeated links. Never hid
 
 The last line protects you more than it might seem. When people notice that honest criticism disappears, they tend to come back louder.
 
-## How to Answer Comments With Claude and Capybaroar
+## How to Answer Comments with Claude and Capybaroar
 
 You can connect Claude to Capybaroar, then ask it in a chat to sort your comments and suggest replies. It's a small way to see an agent work before you commit to a bigger tool. The connection uses Capybaroar's [MCP server](/mcp), which lets AI apps work with your account, and it takes a link and a sign-in.
 
@@ -119,7 +119,7 @@ You could write something like: "Hi Dana, I'm sorry about this. I'm Priya, I man
 
 ::product riselocale | For a local business, plenty of people skip the comments and call, so it helps to have the phone answered with the same care.
 
-## How to Tell if an AI Agent Helps With Your Comments
+## How to Tell If an AI Agent Helps with Your Comments
 
 To tell if an AI agent helps, look at three things after a month: how long people waited for a first reply, how many suggestions you sent without changing them, and how many times you had to apologize for one. If the second number is climbing and the third is zero, you can give it a little more to do. If it isn't, better notes usually help more than a different tool. You know your customers, and the agent gets better each time you write down what you know.
 

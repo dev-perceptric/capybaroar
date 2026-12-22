@@ -34,7 +34,7 @@ You can export the comments you've written on LinkedIn, but LinkedIn doesn't des
 
 It's easy to pick the wrong one. The **Comments** file sounds like the replies from your readers, and it's really a record of the comments you wrote.
 
-## How to Copy LinkedIn Comments Into a Spreadsheet
+## How to Copy LinkedIn Comments into a Spreadsheet
 
 To copy LinkedIn comments into a spreadsheet, open the post on a computer and paste each comment into its own row. This is the slow part, so choose a post that earned it. For most posts, you're looking at a few minutes of copying.
 
@@ -79,7 +79,7 @@ To download the LinkedIn comments and reactions you've made, request them under 
 
 LinkedIn emails you when it's ready. [Its help page](https://www.linkedin.com/help/linkedin/answer/a1339364) gives a few different waiting times, so allow up to a couple of days. After that you have 72 hours to download it.
 
-## How to Collect Comments From a LinkedIn Company Page
+## How to Collect Comments from a LinkedIn Company Page
 
 To collect comments from a LinkedIn company Page, connect the Page to an inbox tool, so new ones come to you. Capybaroar, our own tool, collects comments and replies on your LinkedIn Page posts in one [inbox](/social-media-inbox), where you can search them, answer them and mark them done. It looks back up to seven days, so it's a way to keep up from now on and won't bring in last year's posts.
 
@@ -93,7 +93,7 @@ It's best to be careful with LinkedIn comment export extensions, because LinkedI
 
 It's also kind to think about the people on your list. They commented on a post and didn't sign up for a sales campaign, so a personal reply is fine, and adding them to a mailing list without asking isn't.
 
-## How to Analyze LinkedIn Comments With AI
+## How to Analyze LinkedIn Comments with AI
 
 To analyze LinkedIn comments with AI, paste them into an assistant such as Claude or ChatGPT once your sheet has 20 rows or more, and ask it to find the patterns. Take out names first if you don't need them, since the assistant only needs the words.
 

@@ -97,7 +97,7 @@ You'll want labels on your links too. Here's a slip that's easy to make: if you 
 
 ::tool utm-builder | Free UTM link builder | Adds the right labels to your ad links, so paid and free visits don't get mixed up
 
-## How to Test LinkedIn Ads With a Small Budget
+## How to Test LinkedIn Ads with a Small Budget
 
 To test LinkedIn ads with a small budget, change one thing at a time and make the two versions clearly different. Small differences take a surprising number of views to prove.
 

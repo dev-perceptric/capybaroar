@@ -100,7 +100,7 @@ Take gaps [numbers]. For each, suggest two posts we could make with our own phot
 Pick three claims from the first answer and find the rows yourself. If all three are right, carry on. If one is wrong, ask the assistant to redo the count and show its working, because long sheets are where mistakes creep in.
 ::end
 
-## How to Turn Competitor Research Into Posts
+## How to Turn Competitor Research into Posts
 
 To turn competitor research into posts, choose two gaps, plan four posts that fill them, and put those on the calendar before you close the sheet. Research tends to die in a document, so it helps to give it a small job right away.
 

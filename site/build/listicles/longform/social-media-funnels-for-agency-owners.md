@@ -1,5 +1,5 @@
 ---
-title: Social Media Funnel for Agencies: 6 Stages With Examples
+title: Social Media Funnel for Agencies: 6 Stages with Examples
 desc: How a social media funnel for agencies works: the six stages, a worked example that starts from the clients you want, and what to post and send at each one.
 keyword: social media funnel for agencies
 tags: agency, funnel, lead generation, clients
@@ -103,7 +103,7 @@ Post it once or twice a month, so it stays special. It also helps to honor the n
 
 In Capybaroar, our own scheduler, campaigns are labels with a color. If you make three of them, "Notice", "Follow" and "Raise a hand", you'll spot an empty stage before the month begins. The calendar also counts how many posts in each campaign are scheduled and how much engagement they got.
 
-## How to Follow Up With Leads From Social Media
+## How to Follow Up with Leads from Social Media
 
 Send leads what they asked for within a day or two if you can, because they're interested today. After that, a few short messages, spaced out, will do more than one long one:
 

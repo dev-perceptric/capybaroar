@@ -37,7 +37,7 @@ Begin with your LinkedIn profile, then choose about two more strategies that fit
 | 10. Write posts with two colleagues | 1 hour a month | Your experts are friendly but busy |
 | 11. Pay for reach with Document Ads | A few hours, plus budget | One topic already works without ads |
 
-## How to Attract B2B Leads With Your LinkedIn Profile and Posts
+## How to Attract B2B Leads with Your LinkedIn Profile and Posts
 
 To attract B2B leads on LinkedIn, write your profile and your posts for one kind of buyer, so the right people see that you can help them.
 
@@ -55,7 +55,7 @@ Say you sell payroll help to restaurants. "Opening a second location? Here's wha
 
 After each call, note one question the buyer asked. Every Friday, turn one of them into a post. That gives you a steady supply of ideas, and future buyers arrive with that question already answered. If you use Capybaroar, save the question as a draft right after the call, so it's waiting for you on Friday.
 
-## How to Start Conversations With B2B Buyers on LinkedIn
+## How to Start Conversations with B2B Buyers on LinkedIn
 
 A friendly way to start conversations with B2B buyers on LinkedIn is to help in the comments first, and send a message once your name is familiar.
 
@@ -135,7 +135,7 @@ Capybaroar is our scheduler, and this is where it fits. You can plan posts for y
 
 To measure LinkedIn lead generation, count conversations as well as leads, because it can take months for a B2B buyer to decide. A simple weekly note of four numbers is enough: new conversations with the right people, guides sent, calls booked, and deals won. If conversations go up and calls don't, your follow-up needs work. If nothing moves after eight weeks, change the topic before you change the channel.
 
-## How to Get Started With LinkedIn B2B Lead Generation
+## How to Get Started with LinkedIn B2B Lead Generation
 
 LinkedIn B2B lead generation starts with a clear profile, one useful post and a few minutes of comments each day. In your first week, try giving Monday to your profile and Tuesday to writing one answer from a sales call. For the rest of the week, spend 15 minutes a day on the posts of people you'd like to work with. You'll have started a few friendly conversations by Friday, and those tend to grow into the good kind of customers.
 

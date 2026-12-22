@@ -1,5 +1,5 @@
 ---
-title: AI Comment Summary: How to Summarize Comments With AI
+title: AI Comment Summary: How to Summarize Comments with AI
 desc: How to make an AI comment summary that fits on half a page: four prompts to copy, a sample summary, and a quick way to check that the AI got it right.
 keyword: ai comment summary
 tags: ai, comments, prompts, analytics

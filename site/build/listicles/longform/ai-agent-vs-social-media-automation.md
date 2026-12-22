@@ -57,7 +57,7 @@ Use automation for jobs that one clear rule can cover, and an AI agent for jobs 
 
 [OpenAI's guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) says something similar. It suggests agents for complex decisions, for rules that have become hard to maintain, and for work with lots of messy text. For everything else, it says plain automation may be enough.
 
-## Common Problems With AI Agents and Automation
+## Common Problems with AI Agents and Automation
 
 Automation can post at a bad moment, and an AI agent can get a fact wrong while sounding sure of itself. A few simple habits help with both.
 

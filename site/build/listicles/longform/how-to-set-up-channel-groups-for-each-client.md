@@ -79,7 +79,7 @@ To update a channel group, save a new one and delete the old one in **Manage gro
 - **They leave you.** Delete their groups in **Manage groups**. Deleting a group never disconnects a channel, so remember to remove their channels as well.
 - **A channel says Reconnect.** The group still works, but posts to that channel won't go out until someone signs in again.
 
-## How to Use Channel Groups With AI
+## How to Use Channel Groups with AI
 
 When you ask AI to write posts, you can name a channel group and skip listing every account. Capybaroar's agent knows your groups by name, and so do Claude and ChatGPT if you've [connected them](/mcp). Here's a request you could use:
 

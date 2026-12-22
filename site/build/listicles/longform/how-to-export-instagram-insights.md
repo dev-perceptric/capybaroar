@@ -44,7 +44,7 @@ To export Instagram insights to Excel, download them from Meta Business Suite as
 
 If Instagram doesn't appear in the switcher at all, the account probably isn't linked to a Facebook Page yet. Personal accounts have no insights to export, so you may need to [switch to a professional account](https://help.instagram.com/502981923235522) first. Switching makes a private account public, so think it over if you share family photos there.
 
-## How to Export Insights From the Instagram App
+## How to Export Insights from the Instagram App
 
 You can export insights from the Instagram app if you pay for Meta One. [Meta's help page](https://www.meta.com/help/subscriptions/882345181477896/) says eligible public accounts on the Advanced, Expert or Max plan can do it from their phone.
 
@@ -102,7 +102,7 @@ I'm attaching a CSV with my Instagram post results for [month and year]. My acco
 Use only the numbers in the file. Don't compare me with industry averages.
 ::end
 
-## How to Turn Instagram Insights Into a Client Report
+## How to Turn Instagram Insights into a Client Report
 
 A client report works best as a PDF or a link that says what went well and what happens next, because most clients don't want rows of numbers. Reports in Capybaroar, our own tool, do this part on the Pro and Agency plans. You choose a brand, a range such as last month and the sections you'd like, then add a note in your own words. You can download it as a PDF, copy a link, or have it emailed every week or month.
 

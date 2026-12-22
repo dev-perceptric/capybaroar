@@ -34,7 +34,7 @@ TikTok compares two signals to show the difference. Someone watching a longer vi
 
 It also names two things that aren't direct factors: how many followers you have, and whether your earlier videos did well. Bigger accounts still tend to get more views, because they start with more people watching. Even so, a video from a brand new account can reach a lot of people.
 
-## How TikTok Picks Videos for the For You Page
+## How TikTok Picks Videos for the for You Page
 
 TikTok also keeps the For You page varied, which can explain odd results that people often take personally:
 
@@ -44,7 +44,7 @@ TikTok also keeps the For You page varied, which can explain odd results that pe
 
 The last point is good news if your topic is narrow. Someone who has never watched a video about beekeeping may be shown yours one evening, and what they do next tells TikTok a little more about who it's for.
 
-## Why Some TikTok Videos Don't Reach the For You Page
+## Why Some TikTok Videos Don't Reach the for You Page
 
 TikTok may keep a video off the For You page when it isn't original. Its [originality policy](https://www.tiktok.com/creator-academy/article/tiktok-originality-policy) says that includes posts with somebody else's visible watermark or logo. They also can't earn money through programs such as Creator Rewards.
 

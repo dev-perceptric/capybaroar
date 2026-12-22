@@ -1,6 +1,6 @@
 ---
 title: Social Media Glossary: 100 Terms Explained
-desc: 100 social media terms in plain words, sorted into ten groups from the basics to ads and tools. Each has a one-line meaning, and most link to a full page.
+desc: A social media glossary with 100 terms in plain words, sorted into ten groups from the basics to ads and tools. Most terms link to a full page with examples.
 keyword: social media glossary
 tags: glossary, social media terms, beginners, definitions
 kind: guide
@@ -8,9 +8,9 @@ product: arrowsterr
 cover: {"type": "define"}
 publish: 2027-01-10T09:00:00Z
 ---
-Keep this page open the next time a meeting or a tool throws a word at you that you don't know. It explains 100 social media terms in a sentence or two each, in everyday words.
+This social media glossary explains 100 terms in a sentence or two each, in everyday words. Keep it open the next time a meeting or a tool throws a word at you that you don't know.
 
-The words are grouped by when you're likely to meet them, so the basics come first and the technical ones come last. A small bakery called Fernway turns up in some of the examples, because a word is easier to remember when someone is using it.
+The terms are grouped by when you're likely to meet them, so the basics come first and the technical ones come last. A small bakery called Fernway turns up in some of the examples, because a word is easier to remember when someone is using it.
 
 ::answer
 A social media glossary explains the words people use to plan, publish and measure posts. If you're new, these four will get you through most conversations:
@@ -21,13 +21,13 @@ A social media glossary explains the words people use to plan, publish and measu
 - **Call to action:** the line that asks them to do something next.
 ::end
 
-## How to use this glossary
+## How to Use This Social Media Glossary
 
-Use your browser's search (Ctrl and F, or Command and F on a Mac) to jump to a word. Terms with a link have a page of their own with examples and related words. If you can't find something here, our [full list of social media terms](/social-media-terms) is about twice as long and goes from A to Z.
+To find a term quickly, use your browser's search (Ctrl and F, or Command and F on a Mac) and type the word. Terms with a link have a page of their own with examples and related words. If you can't find something here, our [full list of social media terms](/social-media-terms) is about twice as long and goes from A to Z.
 
-## The basics
+## Basic Social Media Terms
 
-These are the words you'll see in the first five minutes on any network.
+The basic terms name the parts of an account and the things people post there. They're the words you'll see in the first five minutes on any network.
 
 | Term | What it means |
 |---|---|
@@ -42,9 +42,9 @@ These are the words you'll see in the first five minutes on any network.
 | [Hashtag](/social-media-terms/hashtag) | A word with # in front that groups posts on one topic. Instagram has been limiting posts to five of them. |
 | [Algorithm](/social-media-terms/algorithm) | The set of rules a network uses to decide which posts each person sees, and in what order. |
 
-## Kinds of posts and their parts
+## Social Media Content and Post Terms
 
-Useful when someone asks you to "make a carousel with a better hook".
+These terms name the kinds of posts you can make and the parts inside them. They help when someone asks you to "make a carousel with a better hook".
 
 | Term | What it means |
 |---|---|
@@ -59,9 +59,9 @@ Useful when someone asks you to "make a carousel with a better hook".
 | [Call to action (CTA)](/social-media-terms/call-to-action) | The line that says what to do next, such as "Save this for Sunday" or "Book a table". |
 | [Thumbnail](/social-media-terms/thumbnail) | The still picture people see before they play a video. |
 
-## What people do with your posts
+## Social Media Engagement Terms
 
-Each of these is a small signal, and some take more effort than others.
+Engagement terms describe what people do with your posts, such as liking, saving or sharing them. Each of these is a small signal, and some take more effort than others.
 
 | Term | What it means |
 |---|---|
@@ -76,9 +76,9 @@ Each of these is a small signal, and some take more effort than others.
 | [Direct message (DM)](/social-media-terms/direct-message) | A private message between accounts. |
 | [Lurker](/social-media-terms/lurker) | Someone who reads everything and never likes or comments. Most of your audience is probably like this, and they still buy bread. |
 
-## Numbers that show how a post did
+## Social Media Metrics and Analytics Terms
 
-These are the ones you'll find in every results screen, and in every report.
+Social media metrics are the numbers that show how a post did. You'll find most of these in results screens and reports.
 
 | Term | What it means |
 |---|---|
@@ -93,9 +93,9 @@ These are the ones you'll find in every results screen, and in every report.
 | Follower growth rate | New followers as a percent of the followers you had at the start. Gaining 200 on top of 10,000 is 2%. |
 | [Vanity metric](/social-media-terms/vanity-metrics) | A number that looks good and doesn't help you decide anything. Followers can be one, if none of them ever buy. |
 
-## Results and money
+## Social Media ROI and Sales Terms
 
-This is where social media meets the rest of your business.
+These terms help you connect your posts to sales, leads and the rest of your business.
 
 | Term | What it means |
 |---|---|
@@ -110,9 +110,9 @@ This is where social media meets the rest of your business.
 | [Social commerce](/social-media-terms/social-commerce) | Selling inside a social app, so people can buy without visiting your website. |
 | [Share of voice](/social-media-terms/share-of-voice) | How much of the talk about your field is about you, compared with your competitors. |
 
-## Planning and publishing
+## Content Planning and Scheduling Terms
 
-You'll meet these as soon as you work ahead or work with other people.
+Planning terms cover how posts are prepared, timed and checked before they go out. You'll meet them as soon as you work ahead or work with other people.
 
 | Term | What it means |
 |---|---|
@@ -127,9 +127,9 @@ You'll meet these as soon as you work ahead or work with other people.
 | [Evergreen content](/social-media-terms/evergreen-content) | Posts that stay true for a long time, so you can share them again. |
 | [Approval workflow](/social-media-terms/approval-workflow) | The steps a post goes through before it's published, such as a check by a client. |
 
-## Advertising
+## Social Media Advertising Terms
 
-You can skip this group until you decide to pay for reach.
+Advertising terms are about paying a network to show your posts to more people, so you can skip this group until you decide to do that.
 
 | Term | What it means |
 |---|---|
@@ -144,9 +144,9 @@ You can skip this group until you decide to pay for reach.
 | [Lookalike audience](/social-media-terms/lookalike-audience) | New people a network picks because they resemble your customers. |
 | Pixel | A bit of code on your website that tells the ad platform what visitors did there. |
 
-## People and partnerships
+## Social Media Job and Influencer Terms
 
-Job titles vary from company to company, so treat these as a rough guide.
+These terms name the people who work on social media and the partners a brand may pay. Job titles vary from company to company, so treat them as a rough guide.
 
 | Term | What it means |
 |---|---|
@@ -161,9 +161,9 @@ Job titles vary from company to company, so treat these as a rough guide.
 | Disclosure | Saying clearly that a post is paid for or that something was a gift. In the US, the FTC expects it where people will see it. |
 | [Social proof](/social-media-terms/social-proof) | The way people trust something more when they see that others already do. |
 
-## Looking after your community
+## Community Management Terms
 
-These come up when people start talking back.
+Community management terms come up when people start talking back in your comments, messages and groups.
 
 | Term | What it means |
 |---|---|
@@ -178,9 +178,9 @@ These come up when people start talking back.
 | [Broadcast channel](/social-media-terms/broadcast-channel) | A one-way message channel, where followers choose to hear from you. |
 | [Social media policy](/social-media-terms/social-media-policy) | A short set of rules for how staff use social media, at work and about work. |
 
-## Tools and technical words
+## Social Media Tool and Technical Terms
 
-You don't need these to post. They help when you choose software.
+Technical terms help when you choose software or connect one tool to another. You don't need them to post.
 
 | Term | What it means |
 |---|---|
@@ -195,9 +195,9 @@ You don't need these to post. They help when you choose software.
 | Prompt | The instruction you type for an AI assistant. |
 | [MCP](/social-media-terms/mcp) | Short for Model Context Protocol, a shared way to connect AI apps such as Claude to other tools. |
 
-## Five pairs that are easy to mix up
+## Commonly Confused Social Media Terms
 
-Even people who do this for a living swap some of these, so there's no need to be shy about checking.
+Reach and impressions are easy to mix up, and so are the four other pairs in this table. Even people who do this for a living swap some of them, so there's no need to be shy about checking.
 
 | Pair | How to tell them apart |
 |---|---|
@@ -209,28 +209,28 @@ Even people who do this for a living swap some of these, so there's no need to b
 
 If the first pair matters for a report you're writing, our guides to [Instagram reach](/blog/instagram-reach-definition-and-strategies) and [LinkedIn impressions](/blog/linkedin-impressions-definition-and-how-to-boost-them) go further. There's a longer page on [what a handle is](/blog/social-media-handle) too.
 
-## Meeting the words in a real tool
+## Social Media Terms in a Scheduling Tool
 
-Definitions stick better once you've seen the thing itself. In Capybaroar, which is our own scheduling tool, you'd find a dozen of these on your first day: the calendar, the queue, evergreen posts, approvals, the inbox and a link in bio page. The numbers for reach and engagement are on the analytics screen.
+A scheduling tool shows you many of these terms at work, and definitions stick better once you've seen the thing itself. In Capybaroar, which is our own scheduling tool, you'd find about a dozen of them on your first day: the calendar, the queue, evergreen posts, approvals, the inbox and a link in bio page. The numbers for reach and engagement are on the analytics screen.
 
-::capy analytics | See reach and engagement with your own posts | Capybaroar shows the numbers from this glossary next to the posts they belong to, which makes them much easier to remember. | /social-media-analytics | See analytics
+::capy analytics | Reach and engagement for your own posts | Capybaroar shows the numbers from this glossary next to the posts they belong to, which makes them much easier to remember. | /social-media-analytics | See analytics
 
 ::product arrowsterr | If your own field has words that puzzle your customers, a small glossary on your website can bring in people who search for exactly those terms.
 
-## Learn four words this week
+## How to Learn Social Media Terms
 
-A hundred terms is a lot, and nobody needs them all at once. Try picking one group, choose four words from it, and find each of them in your own account. When you've seen your own reach and your own saves, you'll remember what they mean, and the next meeting will feel a little friendlier.
+A good way to learn social media terms is to take a few at a time and find them in your own account. A hundred is a lot, and nobody needs them all at once. Try picking four words from one group this week. When you've seen your own reach and your own saves, you'll remember what they mean, and the next meeting will feel a little friendlier.
 
 ## FAQ
 
 ### What are the most important social media terms for beginners?
 Reach, engagement, caption, hashtag and call to action cover most early conversations. Add content calendar once you begin to plan ahead.
 
-### Do all networks use the same words?
+### Do all social networks use the same terms?
 No, and it can be confusing. Instagram says views where others say impressions, and LinkedIn has connections as well as followers. When you compare networks, check what each one is counting.
 
-### What's the difference between organic and paid social?
+### What's the difference between organic and paid social media?
 Organic is everything you post without paying for it to be shown. Paid is advertising. A boosted post sits in between: it starts as a normal post, and then you pay to show it to more people.
 
-### How often do these terms change?
+### How often do social media terms change?
 The basics rarely do. Feature names and the ways networks count things change more often, so check the network's own help page when an exact definition matters.

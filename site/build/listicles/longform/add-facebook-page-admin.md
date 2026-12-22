@@ -61,7 +61,7 @@ You need full control of the portfolio for this, and the Page has to be in the p
 
 This route takes a little longer to set up, and it pays off when you have several Pages or an agency helping you, since you manage everyone from one list.
 
-## How to Keep Your Facebook Page Safe With Several Admins
+## How to Keep Your Facebook Page Safe with Several Admins
 
 A Facebook Page stays safer when two people have full control, everyone uses their own account and you check the access list now and then.
 

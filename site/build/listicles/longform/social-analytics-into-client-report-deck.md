@@ -1,5 +1,5 @@
 ---
-title: How to Make a Client Report Deck From Social Media Analytics
+title: How to Make a Client Report Deck from Social Media Analytics
 desc: How to make a client report deck from your social media analytics: a six-slide outline, a prompt for the headlines, and a quick check before you send it.
 keyword: client report deck
 tags: agency, reporting, clients, analytics, presentations
@@ -57,7 +57,7 @@ A monthly report deck can follow the same six slides each time, from the short a
 
 Read the six headlines in a row, without the slides. If they tell the story of the month on their own, your deck is nearly done.
 
-## Step 3: Write the Report Headlines With AI
+## Step 3: Write the Report Headlines with AI
 
 Claude and ChatGPT are good at drafting report headlines, because the facts are all in your table. Paste the table under this prompt:
 

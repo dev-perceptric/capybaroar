@@ -1,5 +1,5 @@
 ---
-title: How to Connect Claude to Your Social Media Calendar With MCP
+title: How to Connect Claude to Your Social Media Calendar with MCP
 desc: How to connect Claude to your social media calendar in about five minutes, with steps for personal and team plans, server addresses, safe prompts and fixes.
 keyword: connect claude to social media calendar
 tags: claude, mcp, content calendar
@@ -107,7 +107,7 @@ Connecting Claude to your calendar is safest when you ask for drafts, read each 
 
 A post that's already live is harder to fix than a draft, because several networks don't allow edits after publishing. So the draft stage is where a careful read helps most.
 
-## How to Plan Weekly Social Media Posts With Claude
+## How to Plan Weekly Social Media Posts with Claude
 
 To plan a week with Claude, tell it what happened in your business, let it find the empty days, and ask for drafts to fill them. It's tempting to ask for a whole month at once, but a small weekly routine tends to give better posts, because you bring something real to it each time.
 

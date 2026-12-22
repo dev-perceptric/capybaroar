@@ -78,7 +78,7 @@ Those two roles are enough for daily work. A LinkedIn [content admin](https://ww
 Sometimes the account was set up by a cousin or an old employee, and nobody knows the login. Carry on with days 3 to 5 while the client chases it. None of that work needs access.
 ::end
 
-## Day 3: Hold a Brand Call With Your New Client
+## Day 3: Hold a Brand Call with Your New Client
 
 On day 3, hold a 45-minute brand call, because it's what makes your first posts sound like the client. If the week gets crowded, protect this one. It helps to ask for stories, since people tend to be more natural when they're telling one.
 

@@ -1,5 +1,5 @@
 ---
-title: Claude for Social Media Marketing: 7 Workflows With Prompts
+title: Claude for Social Media Marketing: 7 Workflows with Prompts
 desc: Seven ways to use Claude for social media marketing, each with a prompt to copy and an example answer. Includes how to connect Claude to your calendar.
 keyword: claude for social media marketing
 tags: claude, ai, prompts, workflows

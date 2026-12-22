@@ -1,5 +1,5 @@
 ---
-title: How to Bulk Schedule Social Posts From a CSV
+title: How to Bulk Schedule Social Posts from a CSV
 desc: How to bulk schedule social posts from a CSV: lay out the file, upload a month at once and fix the most common row errors. Includes a sample file to copy.
 keyword: bulk schedule social posts from csv
 tags: bulk scheduling, csv, how to schedule
@@ -64,7 +64,7 @@ There's also an optional **title** column for the networks that use one, such as
 The link has to open the file itself, for anyone, without signing in. A quick way to check is to paste it into a private browser window. If you see only the picture, it'll work. If you see a page around the picture or a login screen, it probably won't.
 ::end
 
-## How to Turn Your Posts Into a CSV With AI
+## How to Turn Your Posts into a CSV with AI
 
 Claude or ChatGPT can turn a list of posts into CSV rows for you, as long as you check the dates afterwards. That helps when your posts live in a document or a chat with a colleague, because copying them into cells is the dull part.
 

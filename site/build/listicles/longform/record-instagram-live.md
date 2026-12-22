@@ -50,7 +50,7 @@ If you closed the screen too soon, there's still hope. Go to your archive in Ins
 
 Keep in mind that the saved video may not include the comments people wrote. If the questions matter, copy the good ones into a note right after the session, while you can still remember who asked what.
 
-## How to Record Instagram Live With or Without Comments
+## How to Record Instagram Live with or Without Comments
 
 To record an Instagram Live with the comments, use your phone's screen recorder. To record it without comments, film yourself with a second phone or a camera.
 
@@ -80,7 +80,7 @@ And if you're the host, tell your guest before the day:
 Hi [name], thank you for joining me on [day] at [time]. I'd like to record our Live and share a few short clips on [networks] afterwards. Are you happy with that? If there's anything you'd like me to leave out, tell me before or after, and I'll cut it.
 ::end
 
-## How to Turn an Instagram Live Recording Into Reels
+## How to Turn an Instagram Live Recording into Reels
 
 To turn an Instagram Live into Reels, cut the best minutes into short upright clips that each make sense alone. An hour of talking often has a handful of really good minutes in it. You'll find them faster if you note the time during the session whenever people laugh or a lot of them ask the same thing.
 

@@ -1,5 +1,5 @@
 ---
-title: How to Share a Social Media Calendar With Clients
+title: How to Share a Social Media Calendar with Clients
 desc: How to share a social media calendar with clients from Google Sheets, Notion or a scheduler, with clear steps, the right permissions and a message to copy.
 keyword: share social media calendar with clients
 tags: agencies, clients, calendar, approvals
@@ -49,7 +49,7 @@ If you'd like your own view of the same sheet, make a filter view under **Data**
 
 The tricky part comes later, because every caption a client changes in the sheet has to be copied into your scheduler by hand. It's easy to miss one, so choose one person who does it every time.
 
-## How to Share a Notion Calendar With a Client
+## How to Share a Notion Calendar with a Client
 
 To share a Notion calendar, make a card for each post and invite your client by email. Notion often looks nicer to a client than a sheet, because they see a real month with cards on it. [At the time of writing](https://www.notion.com/help/calendars), you do it like this:
 
@@ -61,7 +61,7 @@ To share a Notion calendar, make a card for each post and invite your client by 
 
 There's a small catch with the public link: [people have to log in before they can comment](https://www.notion.com/help/sharing-and-permissions). So for a client who'll want to give feedback, the invitation works better. If you'd like to build the calendar itself from scratch, we have a [guide to Notion as a content calendar](/blog/notion-as-a-content-calendar).
 
-## How to Share a Calendar From a Social Media Scheduler
+## How to Share a Calendar from a Social Media Scheduler
 
 A scheduler lets you share posts with a client in the same tool that publishes them, so what they say yes to is exactly what goes out. That helps most when a client approves posts every month.
 

@@ -1,6 +1,6 @@
 ---
 title: Social Media Post Review: 6 Steps and Examples
-desc: Check a social post before it goes live in six short steps, with before-and-after examples, a checklist, an AI prompt and kind ways to give feedback.
+desc: How to do a social media post review in six short steps, with before-and-after examples, a checklist, an AI prompt and kind ways to give feedback.
 keyword: social media post review
 tags: approvals, workflow, editing, quality
 kind: guide
@@ -8,9 +8,9 @@ product: claritia
 cover: {"type": "team"}
 publish: 2027-04-04T14:24:00Z
 ---
-The wrong day, a link that goes nowhere, a joke that reads badly without your voice behind it: most mistakes in social posts are small, and nearly all of them can be caught before anyone else sees them. A short review does that, and it usually makes the post better as well.
+A short social media post review helps you catch small mistakes before anyone else sees them, such as the wrong day, a link that goes nowhere or a joke that reads badly without your voice behind it. It usually makes the post better as well.
 
-You can use these six steps on your own posts, or as the shared list your team works through. After a week or two you'll do most of them without looking.
+You can use these six steps on your own posts, or as the shared list your team works through. After a week or two you'll probably do most of them from memory.
 
 ::answer
 A social media post review is a quick check of a post before it's published. Look at six things in this order: the purpose, the first line, the facts and links, the tone, the format and accessibility, and finally permissions and sign-off.
@@ -20,20 +20,20 @@ A social media post review is a quick check of a post before it's published. Loo
 - Give small posts a small review, and save the full one for prices, news and sensitive topics.
 ::end
 
-## Step 1: Ask what the post is for
+## Step 1: Check the Purpose of the Post
 
-Finish this sentence: "After reading this, someone will..." If you can't, the post may be trying to do two things. That's very common, because we all want to make the most of a post we've worked on.
+A post is easier to act on when it asks readers for one thing. To check yours, try finishing this sentence: "After reading this, someone will..." If you can't, the post may be trying to do two things. That's very common, because we all want to make the most of a post we've worked on.
 
 | | Example from an imaginary bike shop |
 |---|---|
 | Before | "Spring is here! Come see our new helmets, book a service, and don't forget we're hiring." |
 | After | "Your brakes had a long winter. We have service slots free on Tuesday and Wednesday mornings. Book here: [link]" |
 
-The helmets and the job each get their own day. One post with one request is easier to act on, and you've gained two more posts for the week.
+The helmets and the job each get their own day, so you've gained two more posts for the week.
 
-## Step 2: Read the first line on its own
+## Step 2: Review the First Line of the Post
 
-On most networks, people see a line or two before they have to tap for more. So cover the rest with your hand and ask whether the first line would make you stop. Openings about yourself tend to be the weakest, and the good line is often hiding in your third sentence.
+The first line has to be interesting by itself, because on most networks people see only a line or two before they have to tap for more. Try covering the rest with your hand, and ask whether that line would make you stop. Openings about yourself tend to be the weakest, and the good line is often hiding in your third sentence.
 
 | | First line |
 |---|---|
@@ -42,9 +42,9 @@ On most networks, people see a line or two before they have to tap for more. So 
 
 Our [guide to hooks](/blog/social-media-hooks) has more examples if first lines are where you get stuck.
 
-## Step 3: Check facts, names and links by hand
+## Step 3: Check the Post's Facts, Names and Links
 
-This is the dull step, and it saves the most trouble. Go through the post and touch each fact, from the price to the spelling of a name. Open the link on your phone, because that's where most people will. For a date, check that the weekday matches, since "Thursday the 12th" goes wrong all the time.
+Check every price, name, date and link in the post yourself. This is the dull step, and it often saves the most trouble. Go through one fact at a time, down to the spelling of a name. Open the link on your phone, because that's where most people will. For a date, check that the weekday matches, since "Thursday the 12th" goes wrong all the time.
 
 | | Example |
 |---|---|
@@ -53,9 +53,9 @@ This is the dull step, and it saves the most trouble. Go through the post and to
 
 If AI helped with the draft, give this step a few more minutes. These tools can write a confident number that nobody gave them, so ask where each fact came from and cut the ones without an answer.
 
-## Step 4: Read it out loud for tone
+## Step 4: Read the Post Out Loud to Check the Tone
 
-Your ear notices things your eyes skip. Read the post out loud as if to one customer standing in front of you. If you'd feel silly saying a sentence, change it to what you'd say.
+Reading a post out loud is a good way to check its tone, because your ear notices things your eyes skip. Try reading it as if to one customer standing in front of you. If you'd feel silly saying a sentence, change it to what you'd say.
 
 Then read it as someone having a hard day. Would a joke about being broke or lonely hurt? Has something sad happened in the news that changes how this sounds? You don't have to make every post serious. It only takes a moment to notice the one that should wait until next week.
 
@@ -64,9 +64,9 @@ Then read it as someone having a hard day. Would a joke about being broke or lon
 | Before | "Still riding a rusty old thing? It's embarrassing. Upgrade now." |
 | After | "Love your old bike? So do we. Here's how to get another five years out of it." |
 
-## Step 5: Look at it the way readers will
+## Step 5: Review the Post's Format, Length and Accessibility
 
-A post can be perfect in your document and broken on a phone. Check the preview for the network you're posting to, and look at the crop and the line breaks. (Capybaroar's editor has a phone and a desktop preview for this.) Then check the length. These are the text limits for a normal post:
+Look at the post in a preview before you publish, because it can be perfect in your document and broken on a phone. Use the preview for the network you're posting to, and check the crop and the line breaks. (Capybaroar's editor has a phone and a desktop preview for this.) Then check the length. These are the text limits for a normal post:
 
 | Network | Characters |
 |---|---|
@@ -86,9 +86,9 @@ This is also the moment to think about people who can't see or hear the post. Gi
 | Before | "IMG_4482" |
 | After | "A mechanic in a blue apron tightens the back wheel of a red bike" |
 
-## Step 6: Check permissions and get the yes
+## Step 6: Check Permissions and Approve the Post
 
-The last step is about other people. Has everyone in the photo, or anyone you're quoting, agreed to be there? Are you allowed to use the song and the logo?
+The last step is to make sure that everyone involved has agreed and that someone has approved the post. Has everyone in the photo, or anyone you're quoting, agreed to be there? Are you allowed to use the song and the logo?
 
 If the post is paid for, or someone got a product for free, it needs a clear label near the start. In the US, the [FTC suggests](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) plain words such as "Ad" at the beginning.
 
@@ -99,9 +99,9 @@ If the post is paid for, or someone got a product for free, it needs a clear lab
 
 Then someone says yes. For a small team that can be you, on a different day from the one you wrote it.
 
-## How much review does each post need?
+## How Much Review Does Each Social Media Post Need?
 
-If every post needs three signatures, people stop posting. If none do, one bad afternoon can cost you a customer. Sorting posts by risk keeps both from happening.
+A social media post needs more review when a mistake would do more harm, so it helps to sort posts by risk. If every post needs three signatures, people stop posting. If none do, one bad afternoon can cost you a customer.
 
 | Post | Who checks it | How long to allow |
 |---|---|---|
@@ -110,17 +110,17 @@ If every post needs three signatures, people stop posting. If none do, one bad a
 | Partners, customers, paid posts | A second person and the partner | Two or three days |
 | Layoffs, complaints, accidents, legal topics | The owner or a lawyer | As long as it takes |
 
-## Give feedback people can use
+## How to Give Feedback on a Social Media Post
 
-Reviewing someone else's words is delicate, because they were proud enough to send them to you. "This doesn't work for me" leaves the writer guessing. It's kinder to say what you noticed, why it matters to the reader, and what might fix it.
+Helpful feedback says what you noticed, why it matters to the reader, and what might fix it. Reviewing someone else's words is delicate, because they were proud enough to send them to you, and "This doesn't work for me" leaves the writer guessing.
 
 - In place of "too long", try: "I got lost around the third paragraph. Could we end after the example?"
 - In place of "make it pop", try: "The best part is the line about winter brakes. Could it go first?"
 - In place of rewriting it yourself, try asking one question: "Who's this for?"
 
-Mark what must change and what's only your taste. "Must fix: the date. Up to you: I'd drop the emoji." The writer then knows where they can push back.
+It also helps to mark what must change and what's only your taste, as in "Must fix: the date. Up to you: I'd drop the emoji." The writer then knows where they can push back.
 
-::prompt Ask AI for a first review
+::prompt AI prompt for a social media post review
 Review this social media post before I publish it. Don't rewrite it yet.
 
 Network: [LinkedIn, Instagram, X or other]
@@ -135,11 +135,13 @@ The post:
 [paste it here]
 ::end
 
-## Keep the review where the post is
+## Tools for Social Media Post Review
 
-Reviews get messy when the draft is in a chat, the picture is in an email and the comments are in someone's head. It's calmer when one place holds all of it.
+A scheduler with approvals keeps the draft, the picture and the comments in one place while you review a post. It's harder when the draft is in a chat, the picture is in an email and the comments are in someone's head.
 
-In Capybaroar, the scheduler we make, the post editor counts characters for each network and won't let you schedule a post that breaks a network's limit. You can list words your brand avoids, and it'll warn you if one slips in. On the Pro and Agency plans you can turn on [approvals](/post-approval) for a brand. An editor's post then waits for an owner, an admin or a client, and if they send it back, they're asked what should change, so the writer gets a reason with it.
+In Capybaroar, the scheduler we make, the post editor counts characters for each network and won't let you schedule a post that breaks a network's limit. You can list words your brand avoids, and it'll warn you if one slips in.
+
+On the Pro and Agency plans you can turn on [approvals](/post-approval) for a brand. An editor's post then waits for an owner, an admin or a client, and if they send it back, they're asked what should change, so the writer gets a reason with it.
 
 ::capy approvals | Send a post for review without leaving the calendar | In Capybaroar, an editor's post waits for a yes, and a client can answer from a link. A rejected post goes back to its writer with a note. | /post-approval | See how approval works
 
@@ -147,7 +149,7 @@ If you want to set up the whole path from idea to sign-off, we wrote a separate 
 
 ::product claritia | If the post is part of a campaign with emails and a form, the same six steps work for those too, and it helps to have all of them in one place while you check.
 
-::checklist The six steps on one card
+::checklist Social media post review checklist
 - It asks for one thing, and I can say what that is
 - The first line makes sense without the rest
 - I opened the link on my phone, and checked every name, date and number
@@ -156,20 +158,22 @@ If you want to set up the whole path from idea to sign-off, we wrote a separate 
 - Everyone involved has agreed, and paid posts are labeled at the start
 ::end
 
-## Practice on last week's posts
+## Conclusion
 
-Take three posts you published last week and run them through the card. They're already out, so there's no pressure, and you'll soon see which step you tend to miss. Most people have one favorite blind spot. Once you know yours, you can check it first.
+A social media post review checks six things, from the purpose of the post to who has approved it, and it takes only a few minutes for a simple post.
+
+To practice, take three posts you published last week and run them through the checklist. They're already out, so there's no pressure, and you'll soon see which step you tend to miss. Most people have one favorite blind spot. Once you know yours, you can check it first.
 
 ## FAQ
 
-### How long should a post review take?
+### How long should a social media post review take?
 A simple post takes a few minutes. Set aside longer for anything with prices or partners, because opening links and checking facts can't be rushed.
 
-### Should the writer review their own post?
+### Should the writer review their own social media post?
 Yes, as a first pass, and ideally after a break. A second person is still helpful for bigger posts, since they'll read what you wrote and you'll read what you meant.
 
-### What if I find a mistake after it's published?
+### What if I find a mistake after a post is published?
 If the network lets you edit, fix it and mention the change if it matters. If it doesn't, a short correction in the comments is often better than deleting a post people have already answered.
 
-### Can AI replace a human reviewer?
+### Can AI replace a human reviewer for social media posts?
 It's good at spotting typos, long sentences and missing alt text. It can't know whether the date is right or whether a customer agreed to be quoted, so keep a person for those.

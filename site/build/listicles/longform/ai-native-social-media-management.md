@@ -27,7 +27,7 @@ In an AI-native tool, the owner writes one message: "Our beginner class starts o
 
 Both are useful. If you post twice a week and enjoy writing, a small helper beside the text box may be all you want. The AI-native kind starts to pay off when the planning itself takes up your evenings.
 
-## How to Tell if a Social Media Tool Is AI-Native
+## How to Tell If a Social Media Tool Is AI-Native
 
 A social media tool is probably AI-native if you can say yes to most of the six questions below. Marketing pages won't always tell you, because "AI-powered" covers everything from spelling fixes to full agents. So try to answer these during a free trial:
 
@@ -90,7 +90,7 @@ That Friday question makes the next week easier. A brief that says "the behind-t
 
 ::capy agent | A week of drafts from one message | Tell the agent what's coming up. It reads your channels and past posts, writes the week, and leaves the drafts on your calendar for you to check. | /ai-social-media-agent | Meet the agent
 
-## Social Media Tasks to Keep Away From AI
+## Social Media Tasks to Keep Away from AI
 
 Replies to upset customers still go better with a person, even when you have an AI-native tool. So does anything where a wrong detail could cost somebody money or trust, such as prices, health advice or legal terms.
 

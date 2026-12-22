@@ -49,7 +49,7 @@ Yes, you can sell digital products and online courses from a Linktree page, take
 
 That's a fair deal for someone starting out. Say you sell a $12 sewing pattern. Setting up a whole shop for one file is a lot of work, while a button on a page people already visit takes an afternoon. Once you have ten products and returns or shipping to think about, a real shop will usually serve you better.
 
-## Can You Collect Emails With Linktree?
+## Can You Collect Emails with Linktree?
 
 Yes, visitors can sign up on your Linktree page, and Linktree can pass their addresses to Mailchimp, Kit, Klaviyo or Beehiiv. The mailing list connections are listed from Pro.
 

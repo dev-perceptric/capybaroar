@@ -45,7 +45,7 @@ You can design your pages in Canva, PowerPoint, Keynote, Google Slides or anythi
 
 Most of that list comes from [LinkedIn's rules for Document Ads](https://www.linkedin.com/help/lms/answer/a493903), where links only work after someone downloads the file and animations turn into still pictures. It's sensible to expect the same in an ordinary post. If your PDF looks odd after uploading, try "flattening" it, which means saving it so all the layers become one. Exporting it again as a new PDF often does the trick.
 
-## LinkedIn Carousel Template With 8 Pages
+## LinkedIn Carousel Template with 8 Pages
 
 A simple LinkedIn carousel has a promise on page 1, who it's for on page 2, one idea on each page from 3 to 7, and a next step on page 8. The example here is for a bookkeeper who writes for freelancers.
 
@@ -82,7 +82,7 @@ For a [company Page](/blog/how-to-schedule-linkedin-company-page-posts), begin f
 
 After booking, open your scheduled posts and look at the preview. Swipe through a page or two, so you catch a wrong file while there's still time to swap it.
 
-## How to Schedule a LinkedIn Carousel With Capybaroar
+## How to Schedule a LinkedIn Carousel with Capybaroar
 
 Capybaroar, our own scheduler, can book a LinkedIn carousel from a PDF of up to 100 MB and 300 pages. It takes PDF files only, so save a PowerPoint as a PDF first. It's a good fit when you want carousels planned next to your other posts, or when you'd like the first comment to go out with them.
 

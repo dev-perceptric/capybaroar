@@ -131,7 +131,7 @@ The job titles and industries are worth a look too, because they tell you if you
 
 Some good signs won't show up in any chart, such as a stranger mentioning your post on a call. Write those down when they happen, since in the first 90 days they may arrive before the numbers move.
 
-## How to Stay Consistent With LinkedIn Posts
+## How to Stay Consistent with LinkedIn Posts
 
 It's easier to stay consistent on LinkedIn when you write three posts in one sitting and schedule them, because a bad Thursday no longer means a silent week. The hard part tends to come around week five, when work gets busy.
 

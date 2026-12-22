@@ -85,7 +85,7 @@ If you can't find someone on Threads, they may never have joined, or they may ha
 
 If you do think you've been blocked, the kind thing is to leave it there. They've made a choice, and looking for them from a second account usually makes matters worse.
 
-## How to Connect With Someone on Threads After You Find Them
+## How to Connect with Someone on Threads After You Find Them
 
 Once you've found someone on Threads, a thoughtful reply to one of their posts is a friendly way to start talking. This helps most if you're there for work, perhaps to reach a customer or a creator.
 

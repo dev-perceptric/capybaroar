@@ -27,7 +27,7 @@ Without one, Claude and ChatGPT can still help you think and write. They can't s
 
 Later does have AI of its own. Its plans come with 5, 50 or 100 AI credits a month for its content tools, so it's worth trying those before you look elsewhere.
 
-## How to Check if Later Has an MCP Server Now
+## How to Check If Later Has an MCP Server Now
 
 To check, look for Later in Claude's connector directory, ChatGPT's plugin directory and Later's own help center. Companies add these connections all the time, so Later may have one by the time you read this, and it takes a couple of minutes to find out.
 
@@ -52,7 +52,7 @@ A third-party Later MCP server is only worth using if you know who runs it and h
 
 If two or more of those stay blank, it's safer for your accounts to wait for something official.
 
-## How to Use Later With Claude or ChatGPT Without MCP
+## How to Use Later with Claude or ChatGPT Without MCP
 
 You can use Later with Claude or ChatGPT by asking the AI for a table of posts and pasting each one into Later. It helps to ask for the columns in the same order as the boxes you fill in, so pasting is quick.
 
@@ -70,7 +70,7 @@ A few habits make the copying easier:
 
 With five posts a week this is quite manageable. At twenty or more, the copying starts to eat the time you saved.
 
-## Later Alternatives With an Official MCP Server
+## Later Alternatives with an Official MCP Server
 
 Buffer, Metricool, SocialPilot and Capybaroar all have an official MCP server that lets Claude work with your calendar directly. Prices were read in November 2026.
 
@@ -87,7 +87,7 @@ We'd point you to [Buffer](/blog/buffer-mcp-how-it-works-and-best-alternatives) 
 
 ::capy week | See the posts Claude saves on your calendar | Your AI app saves each post as a draft on your Capybaroar calendar. You read them, change what you like and press Schedule. | /claude | Use it with Claude
 
-## What to Know Before You Switch From Later
+## What to Know Before You Switch from Later
 
 If you leave Later for a tool with an MCP server, you'd give up Snapchat scheduling and the Link in Bio page your followers may know. Later covers Snapchat, and none of the four tools above lists it. Its Link in Bio page comes with every plan. If either of those matters to you, that's a solid reason to stay and keep pasting.
 

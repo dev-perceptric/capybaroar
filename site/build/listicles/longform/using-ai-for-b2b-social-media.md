@@ -25,7 +25,7 @@ In B2B social media, AI is good at reading long documents and at putting the sam
 
 It's less reliable with specifics. Ask about flow rates, tax rules or how your product connects to another system, and AI may give you an answer that reads well and isn't right. Your readers do this for a living, so they'll notice. You can avoid most of that by giving AI the technical facts yourself and asking it only to help you say them.
 
-## How to Turn an Expert Interview Into B2B Posts With AI
+## How to Turn an Expert Interview into B2B Posts with AI
 
 To turn an expert's knowledge into posts, record a ten-minute interview, turn it into text and give that text to AI. Say your company makes pumps for food factories. Your service engineer, Priya, has seen hundreds of them fail, and she'd rather take one apart than write about it. Here's how you could get a post from her:
 

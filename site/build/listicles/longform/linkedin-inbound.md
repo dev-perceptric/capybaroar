@@ -1,5 +1,5 @@
 ---
-title: LinkedIn Inbound: How to Turn Profile Visitors Into Leads
+title: LinkedIn Inbound: How to Turn Profile Visitors into Leads
 desc: How LinkedIn inbound marketing works: fix your profile, give visitors one clear next step, and follow up with interested people in a friendly way.
 keyword: linkedin inbound
 tags: linkedin, lead generation, inbound marketing, profile
@@ -61,7 +61,7 @@ Comments bring visitors too, and they take less time to write. When you leave a 
 
 You can see which of your posts brought visitors. LinkedIn's [post analytics](https://www.linkedin.com/help/linkedin/answer/a516971) include **Profile viewers from this post** and **Followers gained from this post**. Look at those two before you look at likes, then write more of whatever sends people to your profile.
 
-## How to Follow Up With LinkedIn Inbound Leads
+## How to Follow Up with LinkedIn Inbound Leads
 
 A good way to follow up is to send a short, personal message once a week to a few people who've already shown interest. Set aside twenty minutes and look at:
 

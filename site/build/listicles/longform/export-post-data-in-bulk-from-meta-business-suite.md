@@ -1,5 +1,5 @@
 ---
-title: How to Export Post Data in Bulk From Meta Business Suite
+title: How to Export Post Data in Bulk from Meta Business Suite
 desc: Export all your post data from Meta Business Suite, clean the spreadsheet, and find your best format, day and topic with ready formulas and AI prompts.
 keyword: export post data from meta business suite
 tags: facebook, instagram, analytics, meta business suite
@@ -19,7 +19,7 @@ Open Meta Business Suite, go to **Insights**, then **Content**. Set your date ra
 - Keep the original file, and do your cleaning in a copy.
 ::end
 
-## What Can You Learn From Meta Business Suite Post Data?
+## What Can You Learn from Meta Business Suite Post Data?
 
 Post data from Meta Business Suite can show you which formats, days and topics your readers respond to. A bulk export can hold hundreds of rows, so it helps to begin with one clear question that tells you which dates and columns matter. For example:
 
@@ -30,7 +30,7 @@ Post data from Meta Business Suite can show you which formats, days and topics y
 
 Write yours at the top of the sheet. If you'd rather track your Page's totals month by month, our guide on [how to export Facebook Page insights](/blog/export-facebook-page-insights) covers that side.
 
-## How to Export Post Data From Meta Business Suite
+## How to Export Post Data from Meta Business Suite
 
 To export post data from Meta Business Suite, open **Insights** and then **Content**, set the date range and click **Export data**. You'll need access to the Page that includes insights. At the time of writing, [this university guide](https://uada.edu/employees/communications/social-media/getting-started/meta-analytics.aspx) describes the steps like so:
 

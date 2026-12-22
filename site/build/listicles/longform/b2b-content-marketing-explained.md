@@ -76,7 +76,7 @@ Search is the other half of being seen. An article that answers a question fully
 
 ::product arrowsterr | If you'd like to know which questions your buyers ask Google and ChatGPT before you write the next article, that's what we made this one for.
 
-## How to Get Leads From B2B Content Marketing
+## How to Get Leads from B2B Content Marketing
 
 To get leads from B2B content, give each page one next step that fits the question on it. When a reader takes that step, such as asking for a quote, it's called a conversion. Someone reading about burnt coffee isn't ready for a contract, though they may well want the cleaning checklist. The reader comparing contracts is a good person to offer a quote.
 

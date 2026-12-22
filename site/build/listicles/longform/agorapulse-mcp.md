@@ -31,7 +31,7 @@ Agorapulse MCP lets your AI app look things up in your Agorapulse account and ac
 
 Say you look after a small hotel group. On Monday morning you could ask, "Which messages from the weekend sound unhappy, and what would you say to each?" You'd get a short list with suggested answers, and you'd decide what to send.
 
-## Can You Schedule Agorapulse Posts From Claude or ChatGPT?
+## Can You Schedule Agorapulse Posts from Claude or ChatGPT?
 
 At launch, you couldn't schedule Agorapulse posts from Claude or ChatGPT. There was no "publish now" either, and you couldn't change or delete a post from the AI app. Agorapulse wrote that these would follow "in the coming days". We haven't been able to confirm from its public pages which of them have arrived, so ask support or look at the connector's list of actions once you've added it.
 

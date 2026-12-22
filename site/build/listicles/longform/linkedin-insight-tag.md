@@ -93,7 +93,7 @@ The Insight Tag collects information about your visitors, so where you put it an
 
 In many places you also need visitors' consent before you track them. The rules depend on where they live, so please check with whoever handles privacy for your company before you switch the tag on.
 
-## How to Test LinkedIn Ad Ideas With Normal Posts
+## How to Test LinkedIn Ad Ideas with Normal Posts
 
 Normal LinkedIn posts are a cheap way to test a message before you pay to promote it. You can publish two versions, see which one people respond to, and put your budget behind that one.
 

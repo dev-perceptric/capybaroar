@@ -1,6 +1,6 @@
 ---
 title: How to Customize Posts for Multiple Audiences (Plus 5 Tools)
-desc: Learn what to change when one message has to reach different groups, see one post written three ways, and compare five tools that let you edit per channel.
+desc: How to customize posts for multiple audiences: what to change for each group, one post written three ways, and five tools that let you edit per channel.
 keyword: customize posts for multiple audiences
 tags: audience, content planning, cross-posting, scheduling tools
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "take": 5}
 publish: 2027-03-02T17:16:00Z
 ---
-One announcement can speak to three different groups of people without you writing three posts from scratch. You mostly need to know which parts to change and which to leave alone, and in most cases you'll only touch four things.
+You can customize posts for multiple audiences without writing each one from scratch. You mostly need to know which parts to change and which to leave alone, and in most cases you'll only touch four things.
 
 If you've been sending the same text everywhere and hoping it fits, you're in good company. It's the fastest way to post. It also tends to come out a bit bland, because a line that has to work for everyone can't mention anyone's real situation.
 
@@ -18,11 +18,11 @@ To customize a post for multiple audiences, keep the facts the same and change f
 Start with two or three groups at most. Write the version for your most important group first, then adapt it. A scheduler that lets you edit the text per channel, such as Capybaroar, Publer or SocialPilot, saves you from copying and pasting between apps.
 ::end
 
-## Decide who your groups are
+## How to Divide Your Followers into Audience Groups
 
-Groups that differ in what they need are worth writing for separately. Age or job title on its own often doesn't change what you'd say.
+Divide your followers by what they need from you, because groups with different needs are worth writing for separately. Age or job title on its own often doesn't change what you'd say.
 
-Say you run a coworking space. You could split your followers by age, and the posts would come out nearly the same. Split them by why they come in, and it's a different story.
+Say you run a coworking space. You could split your followers by age, and the posts would come out nearly the same. If you split them by why they come in, each group needs something different.
 
 | Group | What they want | What worries them |
 |---|---|---|
@@ -32,9 +32,9 @@ Say you run a coworking space. You could split your followers by age, and the po
 
 If you can fill in the two right-hand columns, you've got a real group. When two rows look alike, join them. Our guide to [audience personas](/blog/audience-persona-for-social-media) can help if you're not sure what your people want yet.
 
-## Give each group a place
+## Where to Post for Each Audience
 
-You can't choose exactly who sees a normal post on most networks. What you can do is put each version where that group already is, and there are a few ways to do that.
+Put each version of a post where that audience already is, since you can't choose exactly who sees a normal post on most networks. There are a few ways to do that.
 
 - **By network.** Freelancers may follow you on Instagram while team managers find you on LinkedIn.
 - **By account.** Your founder's LinkedIn profile can speak to peers, and the company Page can speak to customers.
@@ -43,7 +43,9 @@ You can't choose exactly who sees a normal post on most networks. What you can d
 
 If two groups live on the same network, take turns. Tuesday's post can be for one and Thursday's for the other, so nobody feels the account has stopped being for them.
 
-## The four things to change
+## What to Change When You Customize a Post for Each Audience
+
+Change four parts of the post for each audience: the first line, the example, the ask at the end and the time it goes out.
 
 **The first line.** It decides whether someone thinks "this is for me". Name the situation they're in, such as "working from the kitchen table again?" for freelancers.
 
@@ -53,11 +55,11 @@ If two groups live on the same network, take turns. Tuesday's post can be for on
 
 **The time.** Pick an hour when that group is free to act on it. Our free [best time to post planner](/tools/best-time-to-post) helps if they're in another time zone.
 
-Leave the facts alone. Prices, dates and conditions have to match across every version, because people do compare, and a different price in two places is a hard thing to explain.
+The facts stay the same. Prices, dates and conditions have to match across every version, because people do compare, and a different price in two places is a hard thing to explain.
 
-## One announcement, written three ways
+## Example: One Post Customized for Three Audiences
 
-The news is the same each time: the coworking space now has a day pass for $25 that includes a meeting room for an hour. It's an invented example, so swap in your own details.
+These three posts share the same news for three audiences: the coworking space now has a day pass for $25 that includes a meeting room for an hour. It's an invented example, so swap in your own details.
 
 ::copy Version 1: for freelancers | instagram
 Working from the kitchen table again?
@@ -92,11 +94,11 @@ We're open [days and hours]. Pop in and we'll show you around, even if you're on
 
 The price, the room and the hour are the same in all three. What changed is the first line, the example and the last sentence.
 
-## Let AI write the second and third versions
+## How to Customize Posts for Different Audiences with AI
 
-Once your first version is good, an AI assistant can adapt it quickly. It helps to give it the two columns from your table, because "make it for small teams" on its own gives you a vague answer.
+Once your first version is good, an AI assistant can adapt it for your other audiences quickly. It helps to give it the two columns from your table, because "make it for small teams" on its own gives you a vague answer.
 
-::prompt Adapt one post for another group
+::prompt AI prompt to adapt a post for another audience
 Here's a post I wrote for [group 1]:
 [paste post]
 
@@ -107,9 +109,9 @@ Change only the first line, the example and the last line. Keep every price, dat
 Then list what you changed, so I can check it.
 ::end
 
-## Five tools that let you edit per channel
+## 5 Tools to Customize Social Media Posts per Channel
 
-These all let you start from one post and change it for each place it goes. The details come from each tool's own pricing page, read in November and December 2026. Capybaroar is ours, so weigh that as you read.
+Capybaroar, Publer, SocialPilot, ContentStudio and SocialBee all let you start from one post and change it for each place it goes. The details come from each tool's own pricing page, read in November and December 2026. Capybaroar is ours, so weigh that as you read.
 
 | Tool | How it handles versions | Starting price |
 |---|---|---|
@@ -133,26 +135,26 @@ Capybaroar has two limits to know about here. All the versions in one post go ou
 
 ::product arrowsterr | If your groups ask different questions, each one may deserve its own page on your website, and it helps to see which of those questions people already type into Google.
 
-## When one version is enough
+## When Can You Use the Same Post for Every Audience?
 
-Some posts don't need this at all. Opening hours, a holiday closure or a job ad can go everywhere as they are, apart from trimming the length. Save your effort for the posts where you're asking someone to choose you.
+You can use the same post for every audience when it's simple news. Opening hours, a holiday closure or a job ad can go everywhere as they are, apart from trimming the length. That saves your effort for the posts where you're asking someone to choose you.
 
 A fair test is to ask whether the reader's worry changes. If it does, write a second version. If it doesn't, one good post is plenty.
 
-## Rewrite one post tomorrow
+## Conclusion
 
-Take your best post from last month and write a new first line for a different group. If it reads as though it was meant for them, you've already got the hang of it, and the rest gets easier each time.
+To customize posts for multiple audiences, keep the facts the same and change the first line, the example, the ask and the time for each group. If you'd like to practice tomorrow, take your best post from last month and write a new first line for a different group. If it reads as though it was meant for them, you've already got the hang of it, and the rest gets easier each time.
 
 ## FAQ
 
 ### How many audiences should a small business write for?
 Two is a good start, and three is the most that's comfortable for one person. More groups than that usually means some of them get neglected.
 
-### Is it bad to post the same text on every network?
+### Is it bad to post the same text on every social network?
 It's allowed, and for simple news it's fine. The main cost is that hashtags, tags and length rules differ, so a post that looks tidy on one network can look odd on another.
 
 ### Can I show a post only to certain followers?
 On a few networks, partly. Mastodon has a followers-only setting and LinkedIn profiles can limit a post to connections. For anything more exact, you'd usually need ads.
 
-### Should I make separate accounts for each audience?
+### Should I make separate social media accounts for each audience?
 Only when the groups have almost nothing in common, such as two countries with different languages. Every extra account needs its own posts and replies, so it's a big step.

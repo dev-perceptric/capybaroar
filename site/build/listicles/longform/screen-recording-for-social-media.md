@@ -1,6 +1,6 @@
 ---
 title: Screen Recording for Social Media: A Beginner's Guide (2027)
-desc: Record your screen for TikTok, Reels, Shorts, LinkedIn and X. Learn what to film, how to hide private details, which shape to use and how to edit it.
+desc: Screen recording for social media: what to film for TikTok, Reels, Shorts, LinkedIn and X, how to hide private details, which size to use and how to edit.
 keyword: screen recording for social media
 tags: screen recording, video, tutorials, how to
 kind: guide
@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "repurpose", "bg": "yolk"}
 publish: 2027-04-08T07:51:00Z
 ---
-A short screen recording can answer a question in half a minute that would take you five emails to explain. If you sell software, teach something on a computer, or help customers find the right button, this is one of the easiest videos you can make, and nobody has to see your face.
+A short screen recording for social media can answer a question in half a minute that would take you five emails to explain. If you sell software, teach something on a computer, or help customers find the right button, this is one of the easiest videos you can make, and nobody has to see your face.
 
 Below you'll learn what's worth recording, how to get your screen ready so nothing private slips out, and how to make small text readable on a phone.
 
@@ -20,9 +20,9 @@ Use the recorder built into your phone or computer, or a tool such as Descript o
 - **Keep it to one task.** A second task is a second video.
 ::end
 
-## What to record
+## What Is Screen Recording Used for on Social Media?
 
-The best ideas are already in your inbox. Any time you've typed "click the menu, then..." to a customer or a colleague, you've found a video. A few kinds that work well on social media:
+On social media, screen recordings are often used to show people how to do something on a computer or phone. You probably have ideas in your inbox already, because any time you've typed "click the menu, then..." to a customer or a colleague, you've found a video. A few kinds that work well:
 
 - **One small how-to**, such as setting a filter in a spreadsheet
 - **Before and after**, such as a messy page turning into a tidy one
@@ -30,11 +30,11 @@ The best ideas are already in your inbox. Any time you've typed "click the menu,
 - **A mistake and its fix**, since people look those up while they're stuck
 - **A shortcut** that saves you a minute every day
 
-Say you run a small accounting firm. "Where to find last year's invoices" may sound dull to you, and it's exactly what a client is looking for in March.
+Say you run a small accounting firm. "Where to find last year's invoices" may sound dull to you, but it's exactly what a client is looking for in March.
 
-## Pick your recorder
+## How to Screen Record on a Phone or Computer
 
-Most phones and computers made in recent years can record their own screen. The quickest way to find it is to open your settings and search for "screen record". On many phones it's also a tile in the panel you pull down from the top.
+Most phones and computers made in recent years can record their own screen, so you may not need another tool. The quickest way to find the recorder is to open your settings and search for "screen record". On many phones it's also a tile in the panel you pull down from the top.
 
 A separate tool makes sense when you want your face in a corner, or when you'd like to edit in the same place. These two offer free plans, and the details come from their own sites in late 2026:
 
@@ -47,11 +47,11 @@ A separate tool makes sense when you want your face in a corner, or when you'd l
 
 If you talk while you click, Descript's way of editing is pleasant, because removing an "um" feels like fixing a typo. If your videos are short and mostly silent, your built-in recorder will do.
 
-## Get your screen ready
+## How to Hide Private Details in a Screen Recording
 
-This part is a little boring, and it protects you from the most common accident in screen recording, which is showing something private.
+To keep private details out of a screen recording, turn off notifications, close anything you don't need, and use made-up data where you can. This part is a little boring, but it's easy to show something private by accident, and it's much harder to fix once the video is out.
 
-::checklist Before you press record
+::checklist Screen recording checklist before you press record
 - Notifications are off, on your computer and on your phone
 - Email, chat and other tabs are closed
 - Names, addresses, prices and account numbers are hidden, or you're using a demo account with made-up data
@@ -62,15 +62,15 @@ This part is a little boring, and it protects you from the most common accident 
 
 If customers' details have to be on screen, blur them in the editor and check every frame before you post. A recording of a video call or a group chat needs a yes from the people in it, so ask first.
 
-## Choose the shape before you record
+## Best Screen Recording Size for Social Media
 
-A wide computer screen shrinks to a thin strip on a phone held upright. That's the main reason screen recordings are hard to read on TikTok or Reels, and it's much easier to solve before you record than after.
+The best size for TikTok, Reels and Shorts is vertical, 1080 x 1920, while a wide recording works on LinkedIn and X if you zoom in on the part that matters. A wide computer screen shrinks to a thin strip on a phone held upright, so it helps to choose the shape before you record.
 
-You have three good options:
+You have three good ways to get a vertical recording:
 
 1. **Make the window narrow.** Drag your browser into a tall, slim shape and record only that part. Many websites switch to their phone layout, which is made for this.
 2. **Record on your phone.** If the thing you're showing has an app or a mobile page, the recording comes out vertical by itself.
-3. **Stack it.** Put the recording in the top half and your face, or a big line of text, in the bottom half.
+3. **Stack two parts.** Put the recording in the top half and your face, or a big line of text, in the bottom half.
 
 Each network also has its own limits. These are the ones to keep in mind for one recording that goes to several places:
 
@@ -81,9 +81,11 @@ Each network also has its own limits. These are the ones to keep in mind for one
 | LinkedIn | From very wide to tall | [Up to 15 minutes](https://www.linkedin.com/help/linkedin/answer/a548372), with a lower limit in some places |
 | Pinterest | Vertical 9:16 is recommended | [4 seconds to 5 minutes](https://help.pinterest.com/en/article/review-pin-specs) |
 
-TikTok and Instagram work best with 9:16 too. Our [TikTok video specs guide](/blog/tiktok-video-specs-and-limits) goes through that one in detail.
+TikTok and Instagram work best with 9:16 too. For TikTok, our [guide to TikTok video specs](/blog/tiktok-video-specs-and-limits) has the details.
 
-## Record it in one calm take
+## How to Record Your Screen Step by Step
+
+Recording your screen goes more smoothly when you plan the clicks, practice once and then do the whole task in one take. Here are the steps:
 
 1. Write down the clicks in order, so you don't have to remember them while you talk.
 2. Do the whole task once without recording. You'll find the slow page or the pop-up now, when it doesn't matter.
@@ -93,27 +95,29 @@ TikTok and Instagram work best with 9:16 too. Our [TikTok video specs guide](/bl
 
 If talking and clicking together makes you tense, record the clicks first and add your voice afterwards. The tips in [recording a TikTok with a voiceover](/blog/record-tiktok-video-with-voiceover) work for screen recordings as well.
 
-## Edit for someone holding a phone
+## How to Edit a Screen Recording for Social Media
 
-Start with the result. Show the finished report for a second or two, then go back and show how you made it. People stay when they know what they're waiting for.
+To edit a screen recording for social media, put the result first, cut the waiting and make each step easy to see on a phone. Show the finished report for a second or two, then go back and show how you made it. People are more likely to stay when they know what they're waiting for.
 
 Next, cut everything that isn't a step: loading, scrolling around, typing a long address. Speed up the bits that have to stay. Zoom in on each button as you mention it, and add a few words of text on screen for people watching without sound.
 
-## Post it where your question came from
+## Where to Post Your Screen Recording
 
-If the question came from LinkedIn, begin there. If customers find you on YouTube, make the Short first. Then use the same recording on the other networks with a caption that fits each one.
+Post your screen recording first on the network where people asked the question. If it came from LinkedIn, begin there, and if customers find you on YouTube, make the Short first. Then use the same recording on the other networks with a caption that fits each one.
 
 In Capybaroar, our scheduler, you upload the video once and write a separate text for each channel. You can also trim the start or end of an MP4 or MOV right in the post editor, which is handy when you notice a stray second at the last minute.
 
-Each recording stays in your [media library](/media-library), so when a customer asks the same thing next spring, you can post it again without digging through folders. Files in Capybaroar can be up to 250 MB, and most short screen recordings are well under that.
+Each recording stays in your [media library](/media-library), so when a customer asks the same thing next spring, you can post it again without searching through folders. Files in Capybaroar can be up to 250 MB, and most short screen recordings are well under that.
 
-::capy composer | One recording, a caption for every network | Add your video in Capybaroar, pick the channels, and write what each audience needs to read before it goes out. | /social-media-scheduler | See the post editor
+::capy composer | Post one screen recording to every network | Add your video in Capybaroar, pick the channels, and write what each audience needs to read before it goes out. | /social-media-scheduler | See the post editor
 
 ::product magpiereply | Every how-to you record is also an answer someone will ask for again, so it's worth putting the same steps in the help content your support replies are built from.
 
-## Your next support question is a video
+## Conclusion
 
-The next time a customer asks how to do something, answer them as usual, then record your screen doing it. You'll have the wording ready and you'll know at least one person needed it. After five or six of these you have a small library, and [turning the videos into text posts](/blog/turn-videos-into-text-posts) gives you a second round of posts from the same work. That's a lovely return on a few minutes with your own screen.
+A good screen recording for social media shows one task, hides anything private and is large enough to read on a phone. For your first one, wait until a customer asks how to do something, answer them as usual, then record your screen doing it. You'll have the wording ready and you'll know at least one person needed it.
+
+After five or six of these you have a small library, and [turning the videos into text posts](/blog/turn-videos-into-text-posts) gives you a second round of posts from the same work. That's a lovely return on a few minutes with your own screen.
 
 ## FAQ
 
@@ -126,5 +130,5 @@ It's often because small text was shrunk to fit a phone. Zoom in before you reco
 ### Am I allowed to post a recording of someone else's app or website?
 Showing how to use a tool is common, but rules differ by country and by the company's terms. Avoid recording films, music or paid content, and leave out other people's private details.
 
-### Should I use my real account or a demo account?
+### Should I use a real or a demo account for screen recordings?
 A demo account is safer when customer data is involved. If you only have your real account, hide or blur anything that belongs to someone else.

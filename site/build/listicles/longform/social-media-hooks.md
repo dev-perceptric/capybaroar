@@ -87,7 +87,7 @@ A sales hook says within one line what the offer is and who it's for. Most peopl
 
 Only use hook 21 when it's true, because followers remember a "last chance" that comes back a week later.
 
-## Social Media Hooks With Numbers and Results
+## Social Media Hooks with Numbers and Results
 
 Social media hooks with numbers work because a number is concrete. It has to be yours, and it's fine for it to be small.
 

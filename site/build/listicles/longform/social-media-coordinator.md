@@ -101,7 +101,7 @@ Pay: [range]. To apply, send us [a short note and one post you wish you'd made] 
 
 Putting the pay range in saves time on both sides, and naming the number of posts helps people picture the job.
 
-## How to Become a Social Media Coordinator With No Experience
+## How to Become a Social Media Coordinator with No Experience
 
 A good sample can help you become a social media coordinator without experience, because some employers accept one in its place. Plan two weeks of posts for a local business you like, put them in a [simple content calendar](/blog/social-media-content-calendar-template-and-guide), and write one line about why each is there. It shows more than a list of apps on your résumé would.
 

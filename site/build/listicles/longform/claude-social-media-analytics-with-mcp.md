@@ -1,5 +1,5 @@
 ---
-title: Claude Social Media Analytics: Connect Your Metrics With MCP
+title: Claude Social Media Analytics: Connect Your Metrics with MCP
 desc: Connect Claude to your social media metrics and ask what worked. See which tools share numbers, how to set it up, and prompts that keep the answers honest.
 keyword: claude social media analytics
 tags: claude, mcp, analytics
@@ -83,7 +83,7 @@ Use Capybaroar. Look at my top posts from the last 90 days. Is there a topic tha
 Turn what we found into five sentences for my manager. Start with the most important change. Use round numbers, explain any social media term, and end with what we'll do next month.
 ::end
 
-## Common Mistakes With Claude and Social Media Metrics
+## Common Mistakes with Claude and Social Media Metrics
 
 Claude can misread social media metrics when networks count things differently or when some of your data is missing. It reads quickly and writes confidently, and that mix can hide small mistakes. These are the ones to look for.
 

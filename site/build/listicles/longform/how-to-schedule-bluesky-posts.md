@@ -88,7 +88,7 @@ Capybaroar costs from $15 a month after a 14-day trial, so it makes more sense w
 
 ::capy composer | Write for Bluesky and your other networks together | Start with one post, give Bluesky its own shorter version, and schedule them all from the same screen. | /bluesky-scheduler | See the Bluesky scheduler
 
-## How to Cross-Post From X to Bluesky
+## How to Cross-Post from X to Bluesky
 
 A post for X usually fits on Bluesky, since you have 20 more characters to work with. The style can be a bit different, though. Bluesky readers tend to enjoy a question or an unfinished thought more than an announcement with a link.
 

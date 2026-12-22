@@ -91,7 +91,7 @@ You'd miss some things, though. Our inbox has no automatic rules, we don't cover
 
 ::product arrowsterr | The questions people leave under your ads make very good article topics, and this shows you which ones are also asked on Google and ChatGPT.
 
-## How to Decide if You Need Statusbrew
+## How to Decide If You Need Statusbrew
 
 To decide if you need Statusbrew, open your accounts and count the comments and messages from the past seven days, including the ones under your ads. If there were only a dozen or two, a lighter tool will do, and you can keep the difference. If you lost count, start the 14-day trial and set up one comment rule on the first day, so you can see how much sorting it saves you.
 

@@ -78,7 +78,7 @@ End with: [what to do next]
 
 If your picture needs words on it, such as a shop sign or a headline, put those words in quotation marks. Capybaroar then picks a model that's good at spelling.
 
-## How to Turn a Picture Into an AI Video
+## How to Turn a Picture into an AI Video
 
 To turn a picture into a short video, pick CapyVideo and use **Start from** to choose a picture from your library. The clip then opens on your real cake, chair or storefront, which usually looks more like you than a scene made from nothing. In the prompt, say what moves: "steam rises from the cup, slow push in" gives the model something to do.
 

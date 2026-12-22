@@ -1,5 +1,5 @@
 ---
-title: LinkedIn Page KPIs: 7 to Track, With Formulas
+title: LinkedIn Page KPIs: 7 to Track, with Formulas
 desc: Seven LinkedIn Page KPIs in plain words, with the formula, a worked example, where to find each number and what to change when one of them drops.
 keyword: linkedin page kpis
 tags: linkedin, kpis, analytics, company page
@@ -91,7 +91,7 @@ The **Followers** tab shows the groups you need. Suppose you sell to clinics in 
 
 **If it drops:** look for a post that traveled far outside your field. A viral joke can bring in hundreds of people who'll never buy from you. It's nothing to regret, and the next few posts can speak to your customers again. There's more on this in our guide to [checking your LinkedIn followers list](/blog/make-the-most-of-your-linkedin-followers).
 
-## 7. Website Leads From LinkedIn
+## 7. Website Leads from LinkedIn
 
 The website leads KPI shows how many visits from LinkedIn turned into leads, and it's probably the number your boss or client will ask about. LinkedIn can tell you about clicks, and your website has to tell you what happened next.
 

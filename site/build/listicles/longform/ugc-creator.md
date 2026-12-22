@@ -75,7 +75,7 @@ If you like the idea, I can send a price and a delivery date this week. If someo
 
 If you'd like more places to look for paid work, we list nine in our guide to [finding brand collaborations on Instagram](/blog/find-brand-collaborations-on-instagram).
 
-## UGC Rates: What to Agree On Before You Film
+## UGC Rates: What to Agree on Before You Film
 
 UGC rates change with the country, the format and the usage (where and for how long the brand can show your work), so we don't have an average we'd trust enough to print. What helps more is agreeing on the parts that are easy to leave vague:
 

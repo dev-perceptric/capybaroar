@@ -89,7 +89,7 @@ Then tell me how many rows each file has.
 
 Answer its questions as you read. You might tell it, "All our dates are day first" or "IG and instagram are the same account".
 
-## Step 5: Clean the Analytics Data With AI
+## Step 5: Clean the Analytics Data with AI
 
 To clean the data, give the AI the rules you wrote in step 2, along with the answers you gave a moment ago.
 
@@ -124,7 +124,7 @@ Compare row counts and totals in the clean table with your original files. AI ch
 
 Use a spreadsheet formula such as `=SUM()` for the totals and compare those with the AI's. If they differ, tell it which channel is off and ask it to find the reason in the log.
 
-## Step 7: Analyze Your Social Media Data With AI
+## Step 7: Analyze Your Social Media Data with AI
 
 Once the data is clean, you can ask AI questions about it in plain words and get far better answers.
 

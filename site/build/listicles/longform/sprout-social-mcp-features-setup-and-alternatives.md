@@ -55,7 +55,7 @@ Don't create, change or send anything. If something I ask for isn't available th
 
 This is a useful first question because it tests the connection, and the answer shows you what the server covers, which fills in the gap from the table above.
 
-## Does Sprout Social MCP Work With Claude?
+## Does Sprout Social MCP Work with Claude?
 
 Sprout Social MCP isn't officially supported in Claude, according to Sprout's own FAQ. It says the company hasn't built, tested or documented the connection for Claude, Gemini or other assistants. The server address is a standard one, so it might work for some people, but you'd have no support if it didn't.
 

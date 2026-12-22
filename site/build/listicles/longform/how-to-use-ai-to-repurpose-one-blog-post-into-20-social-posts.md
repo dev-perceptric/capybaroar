@@ -1,5 +1,5 @@
 ---
-title: How to Use AI to Repurpose One Blog Post Into 20 Social Posts
+title: How to Use AI to Repurpose One Blog Post into 20 Social Posts
 desc: How to repurpose one blog post into 20 social posts with AI. Get a list of 20 post ideas, prompts to find, write and check them, and a five-week schedule.
 keyword: repurpose blog post into social posts with ai
 tags: repurposing, ai, content planning
@@ -20,7 +20,7 @@ Ask AI to pull the raw parts out of your article first: tips, numbers, examples,
 - Rewrite every first line yourself, because that's where AI drafts sound most alike.
 ::end
 
-## Step 1: Find Social Post Ideas in Your Blog Post With AI
+## Step 1: Find Social Post Ideas in Your Blog Post with AI
 
 Begin by asking AI to list every tip, number, example and question in your blog post that could stand alone. If you ask for 20 finished posts straight away, you'll usually get the same point 20 times, and a list of parts gives you something to choose from. Anthropic suggests putting [long documents at the top of the prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and your question at the end, so that's how this one is arranged.
 
@@ -36,7 +36,7 @@ For each item, copy the sentence it comes from. Mark the ones that would make se
 
 Then read the list and cross out whatever feels thin. What's left is your material, and you'll know whether this article has 8 posts in it or 20.
 
-## 20 Social Posts You Can Make From One Blog Post
+## 20 Social Posts You Can Make from One Blog Post
 
 One blog post can become tips, polls, short videos, stories, checklists and more, each matched to a network. As an example, say you own a plant shop and you've written "How to keep houseplants alive while you're on vacation". This map shows what each of the 20 posts could be.
 
@@ -65,7 +65,7 @@ One blog post can become tips, polls, short videos, stories, checklists and more
 
 Only a few of them point back to the article. That's on purpose, since a post that gives people the answer right there tends to earn more goodwill than one that sends them somewhere for it.
 
-## Step 2: Write the Social Posts With AI in Small Batches
+## Step 2: Write the Social Posts with AI in Small Batches
 
 Ask AI for about five social posts at a time. The drafts stay more varied that way, and you can correct the tone before it spreads through all twenty.
 
@@ -110,7 +110,7 @@ Here is my article, followed by the social posts made from it. For each post, te
 
 If two posts turn out to be nearly the same, keep the better one. Nineteen posts is still plenty for five weeks.
 
-## Step 4: Schedule Your Repurposed Posts Over Five Weeks
+## Step 4: Schedule Your Repurposed Posts over Five Weeks
 
 Four posts a week spreads 20 social posts over five weeks, and it leaves room for news and everyday moments. It also means someone who follows you in two places is less likely to see the same idea twice in a day.
 

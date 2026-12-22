@@ -1,5 +1,5 @@
 ---
-title: How to Build a Social Media Agent With the Capybaroar API
+title: How to Build a Social Media Agent with the Capybaroar API
 desc: Build a small social media agent in Python with the Capybaroar API and Claude. It reads your results, writes posts and saves them as drafts to approve.
 keyword: build social media agent
 tags: api, ai agent, python, capybaroar
@@ -109,7 +109,7 @@ def look(brand_id):
 
 `top_posts` holds up to five posts with the most engagements from the last 90 days. A new account will get an empty list, and the script still works.
 
-## Step 4: Write Social Media Posts With Claude
+## Step 4: Write Social Media Posts with Claude
 
 This step sends Claude your topic, your facts and your past posts, and asks for three new posts back. The two small classes describe the answer we want: a list of posts, each with a channel and some text. Claude's reply is checked against that shape, so you don't have to pick posts out of a paragraph.
 

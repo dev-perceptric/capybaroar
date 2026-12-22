@@ -1,16 +1,16 @@
 ---
-title: Social Media Activity Tracking for Teams: The Full Guide
-desc: Track what your social media team does each week without watching over anyone's shoulder. What to log, a weekly template, and how to read it together.
-keyword: social media activity tracking
+title: Social Media Activity Tracking for Teams: What to Track
+desc: Social media tracking for teams: what to log each week, a filled-in weekly example, and how to introduce it without watching over anyone's shoulder.
+keyword: social media tracking
 tags: teams, workflow, reporting, inbox
 kind: guide
 product: libertino
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
 publish: 2027-04-06T11:52:00Z
 ---
-If someone asks what the social media team did last week, a good activity log lets you answer in two minutes, with no hunting through chats. It also shows you where work gets stuck, which is often the more interesting discovery.
+With simple social media tracking, you can say what your team did last week in two minutes, without hunting through chats. It also shows you where work gets stuck, which is often the more useful thing to know.
 
-It should feel helpful to the people in it, too. If a log looks like surveillance, people fill it with whatever makes them look busy. So we'll cover how to introduce it as well as what goes in.
+It should feel helpful to the people in it, too. If a log of their work looks like surveillance, people tend to fill it with whatever makes them look busy. So we'll cover how to introduce it as well as what goes in.
 
 ::answer
 Social media activity tracking means keeping a simple record of the work your team does on social channels: posts planned, posts published, comments answered, approvals given and problems fixed. A small team can do it with one shared sheet and a ten-minute look every week.
@@ -20,9 +20,9 @@ Social media activity tracking means keeping a simple record of the work your te
 - **Pair it with results:** activity tells you what you did, and reach or clicks tell you what came of it.
 ::end
 
-## Activity and results answer different questions
+## Social Media Activity vs Results: What's the Difference?
 
-Activity is the part you control. Results are how people responded. A team can have a wonderful week of work and quiet numbers, or a lucky video and four forgotten comments.
+Social media activity is the work you control, such as posts and replies, and results are how people responded to it. A team can have a wonderful week of work and low numbers, or a lucky video and four forgotten comments.
 
 Seeing them next to each other helps you react sensibly:
 
@@ -32,9 +32,9 @@ Seeing them next to each other helps you react sensibly:
 
 If you only track results, you can't tell the first two apart.
 
-## What to track
+## What Should You Track on Social Media?
 
-You don't need all of these. The first four are plenty to begin with.
+To begin with, track posts published, failed posts, comments answered and time to first reply. Those are the first four rows here, and you can add the others later if they'd help.
 
 | Activity | How to count it | What it tells you |
 |---|---|---|
@@ -48,9 +48,9 @@ You don't need all of these. The first four are plenty to begin with.
 
 For time to first reply, there's an outside yardstick. In the [2025 Sprout Social Index](https://sproutsocial.com/insights/social-media-customer-service-statistics/), about three quarters of people said they expect a brand to answer within 24 hours or sooner. "By the end of the next working day" is a promise most small teams can keep, and it's close enough to that to feel polite.
 
-## A week's log, filled in
+## Social Media Activity Tracker Example
 
-Say you look after social media for a small museum. There are three of you: Ana writes, Ben films and Chloe gives the final yes. A finished log might look like this, with invented numbers.
+A weekly social media activity tracker can be one small table with a column for notes. Say you look after social media for a small museum. There are three of you: Ana writes, Ben films and Chloe gives the final yes. A finished week might look like this, with invented numbers.
 
 | | This week | Last week | Note |
 |---|---|---|---|
@@ -64,11 +64,11 @@ Say you look after social media for a small museum. There are three of you: Ana 
 
 The notes show two things the museum can fix. It needs a second person who can say yes, and somebody to glance at comments on Saturday morning. Without the log, that week might have been remembered as "Ben's videos were late".
 
-## Introduce it in a way people like
+## How to Introduce Activity Tracking to Your Team
 
-People worry, quite reasonably, that numbers will be used against them. It helps to say out loud what the log is for and what it will never be used for, and to do it before the first week begins.
+Before the first week begins, tell your team what the activity log is for and what it will never be used for. People worry, quite reasonably, that numbers will be used against them, so it helps to say this out loud.
 
-::copy A message to the team
+::copy Message to introduce activity tracking to your team
 Hi everyone,
 
 Starting [Monday], I'd like us to keep a short log of our social media work: what went out, what's waiting, and which comments are still open. It should take about [10] minutes a week.
@@ -82,18 +82,20 @@ We'll look at it together on [Mondays at 10]. After [four weeks], we'll decide w
 
 Two habits keep the trust you've built. Fill in your own row first, including the week when you were the one holding things up. And when a number looks bad, ask "what was in the way?" before anything else.
 
-## Set it up in about an hour
+## How to Set Up a Social Media Activity Tracker
 
-1. **Choose four things to track** from the table above, and write one sentence for each that says how you count it. "Answered" could mean any reply, or a reply that solved the problem, so pick one.
+You can set up a social media activity tracker in about an hour with one shared sheet.
+
+1. **Choose four things to track** from the first table, and write one sentence for each that says how you count it. "Answered" could mean any reply, or a reply that solved the problem, so pick one.
 2. **Make a sheet with one row per week.** Leave a wide column for notes, since that's where the useful part goes.
 3. **Decide who fills in what.** The person closest to the number is the best choice, and each number needs only one owner.
 4. **Pull what you can from your tools.** Published posts and open comments are already counted somewhere, so please don't ask people to type them again.
 5. **Book ten minutes a week.** Look for one thing to fix. If you find three, choose the oldest.
 6. **Review it after a month.** Drop any column that hasn't led to a decision.
 
-## What Capybaroar keeps track of for you
+## How to Track Social Media Activity in Capybaroar
 
-If your team already plans posts in Capybaroar, a good part of the log fills itself:
+Capybaroar keeps track of post status, failed posts, open comments and account changes, so if your team already plans posts there, a good part of the log fills itself:
 
 - **Every post has a status** on the [calendar](/social-media-calendar): draft, in review, scheduled, published, partly published or failed. The List view shows four weeks at once, so planned against published is a quick count.
 - **Failed posts don't hide.** Owners and admins get an email when a post fails after its retries.
@@ -108,20 +110,20 @@ If drafts keep piling up in front of one person, our guide to [setting up an app
 
 ::product libertino | When the log also has to show clients what you did for them, a shared project page can save you from writing the same update every Friday.
 
-## Start with last week
+## Conclusion
 
-Try filling in one row for the week that's behind you, from memory and whatever your tools show. It takes about 15 minutes, and the gaps you can't fill will tell you which numbers are worth collecting. Show it to one colleague before you roll it out, and let them improve it with you.
+Social media tracking can be as small as four numbers in a shared sheet and a ten-minute look every week. To see if it helps, try filling in one row for the week that's behind you, from memory and whatever your tools show. It takes about 15 minutes, and the gaps you can't fill will tell you which numbers are worth collecting. Show it to one colleague before you roll it out, and let them improve it with you.
 
 ## FAQ
 
 ### What's the difference between activity tracking and social media monitoring?
 Activity tracking looks at your own team's work. Monitoring looks outward, at what other people say about your brand.
 
-### Should freelancers and agencies be in the log too?
+### Should freelancers and agencies be in the social media log?
 Yes, for the work they do on your channels. Share the sheet with them and agree on the same definitions, so their "published" means the same as yours.
 
-### Is it legal to track what my team does online?
+### Is it legal to track my team's social media activity?
 Logging finished work, such as posts and replies on company accounts, is an ordinary part of running a team. Software that watches screens or personal accounts is a different matter with its own rules in many places, so ask a local adviser before considering it.
 
-### How long should we keep the log?
+### How long should we keep a social media activity log?
 A year is a good length, because it lets you compare a busy season with the same one before. After that, a few lines of summary are usually enough.

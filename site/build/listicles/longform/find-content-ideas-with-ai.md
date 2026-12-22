@@ -1,5 +1,5 @@
 ---
-title: How to Find Content Ideas With AI: 6 Places to Look
+title: How to Find Content Ideas with AI: 6 Places to Look
 desc: How to find content ideas with AI using six sources you already have. You get a prompt for each one, a quick way to choose the best ideas, and tools to try.
 keyword: find content ideas with ai
 tags: content ideas, ai, content planning
@@ -31,7 +31,7 @@ AI content ideas tend to sound the same when you ask for them without giving any
 
 The second list could only belong to your gym. Each of the six sources below works on the same principle: you bring the raw material, and AI does the sorting.
 
-## 6 Ways to Find Content Ideas With AI
+## 6 Ways to Find Content Ideas with AI
 
 You can find content ideas with AI by giving it customer questions, your best posts, searches, public conversations, your calendar or your own answers. Here's how each one works.
 
@@ -107,7 +107,7 @@ To choose the best content ideas, give each one a point for every "yes" on this 
 
 You could ask AI to do the scoring, but these answers depend on things it can't see. Five minutes with a pen works better here.
 
-## Tools to Find Content Ideas With AI
+## Tools to Find Content Ideas with AI
 
 A free chat assistant such as ChatGPT or Claude can run all six prompts, and the other tools here add material you may not have yourself. Prices come from each company's site, read in November and December 2026.
 

@@ -58,7 +58,7 @@ LinkedIn's figure includes clicks, which can make it look higher next to the oth
 
 ::tool engagement-rate-calculator | Engagement rate calculator | Work out the rate for a post by reach or by followers.
 
-## Website Traffic Metrics From Social Media (8 and 9)
+## Website Traffic Metrics from Social Media (8 and 9)
 
 Traffic metrics show whether people go from your posts to your website.
 

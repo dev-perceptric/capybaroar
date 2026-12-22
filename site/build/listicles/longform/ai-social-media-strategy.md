@@ -1,5 +1,5 @@
 ---
-title: AI Social Media Strategy: How to Create One (With Prompts)
+title: AI Social Media Strategy: How to Create One (with Prompts)
 desc: How to create an AI social media strategy on one page: what to gather first, four prompts to copy, which jobs to keep for yourself, and a monthly check.
 keyword: ai social media strategy
 tags: ai, strategy, content planning
@@ -119,7 +119,7 @@ We'll know it works when: [number to watch]
 
 As an example, say you run a climbing gym and want 40 people in the beginner course by April. Your themes might be first-visit nerves, simple technique, member stories and what a class looks like. Your number to watch would be course bookings from social, because likes won't fill the course on their own.
 
-## How to Turn a Social Media Strategy Into a Content Calendar
+## How to Turn a Social Media Strategy into a Content Calendar
 
 To turn your strategy into a content calendar, write dated drafts for each theme, so you can see the gaps. A plan that stays in a document is easy to forget by week two.
 

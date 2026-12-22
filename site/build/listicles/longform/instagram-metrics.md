@@ -70,7 +70,7 @@ One thing to know if you use a reporting tool: Instagram only hands Story number
 
 ::product magpiereply | If replies and messages turn out to be the number that keeps climbing, it helps to have a calm way to answer them all.
 
-## How to Track Link Clicks From Instagram
+## How to Track Link Clicks from Instagram
 
 Instagram counts clicks on Story links for you, and for your bio you'll need a page or a tagged link that counts them.
 

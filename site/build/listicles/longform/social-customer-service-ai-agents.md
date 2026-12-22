@@ -47,7 +47,7 @@ An AI agent reads the customer's message, looks for the answer in the places you
 
 Step five is the one to test most carefully, because a smooth handover feels like good service, and a clumsy one makes people explain everything twice.
 
-## When Should an AI Agent Hand Over to a Person?
+## When Should an AI Agent Hand over to a Person?
 
 An AI agent should hand over to a person when it can't answer, and for anything that's high risk or hard to undo. That's the advice in [OpenAI's guide to agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), and here's a starting set of rules for customer service.
 

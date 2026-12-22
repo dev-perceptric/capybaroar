@@ -1,5 +1,5 @@
 ---
-title: How to Schedule Posts From Claude With the Capybaroar MCP
+title: How to Schedule Posts from Claude with the Capybaroar MCP
 desc: How to schedule posts from Claude with the Capybaroar MCP. Connect in about five minutes, then draft, queue and schedule from a chat, with prompts to copy.
 keyword: schedule posts from claude
 tags: claude, mcp, scheduling, capybaroar
@@ -53,7 +53,7 @@ The second one is easy to misread. "Queue" sounds like a waiting room, but queue
 
 It helps to mention a city whenever you give an hour. Capybaroar tells Claude which time zone your workspace uses, and that may differ from where you're sitting today.
 
-## Example: How to Plan a Week of Posts From Claude
+## Example: How to Plan a Week of Posts from Claude
 
 To plan a week of posts, give Claude your facts, your channels and the times you want, and ask for drafts. Say you run a bike repair shop with a LinkedIn Page and a Facebook Page. Spring is coming and you'd like people to book early. You might write:
 
@@ -74,7 +74,7 @@ The prompt includes real facts for a reason. Capybaroar tells Claude never to ma
 
 Then you can give feedback the way you would with a colleague: "Tuesday's is too salesy, start with the three-week wait" or "swap Wednesday and Thursday". Claude can change the drafts that are already on your calendar, so there's no need to make new ones.
 
-## How to Schedule Drafts From Claude
+## How to Schedule Drafts from Claude
 
 You can schedule the drafts yourself in Capybaroar, or ask Claude to schedule them after it reads them back to you.
 
@@ -109,7 +109,7 @@ Use Capybaroar. Did any posts fail in the last 7 days? For each one, tell me the
 
 If you'd like prompts for the writing itself, try our [Claude prompts for LinkedIn posts](/blog/claude-prompts-linkedin-posts).
 
-## How to Add Pictures to Posts From Claude
+## How to Add Pictures to Posts from Claude
 
 To add a picture, upload it to Capybaroar or give Claude a public link, because Claude can't pass a file from your chat to a custom connector. It's still a bit clumsy, and here are both ways:
 
@@ -128,7 +128,7 @@ Claude can't connect a new account, make a brand, or edit a post that's already 
 
 If you ever want to end the connection, open **Settings**, then **API and MCP**, find Claude under **Connected apps** and remove it. It stops working right away, and your posts stay where they are.
 
-## Common Errors When Scheduling Posts From Claude
+## Common Errors When Scheduling Posts from Claude
 
 Most errors mean something is missing, such as queue times or a picture.
 

@@ -25,7 +25,7 @@ People with full or partial control of a Facebook Page can see its insights, and
 
 If Insights is missing from your menu, that's the first thing to check. The person with full control can change your access, and our guide on [how to add a Facebook Page admin](/blog/add-facebook-page-admin) shows them where.
 
-## How to Export Facebook Page Insights From Meta Business Suite
+## How to Export Facebook Page Insights from Meta Business Suite
 
 To export Facebook Page insights, open **Insights** and then **Content** in Meta Business Suite, set your dates and click **Export data**. These are the steps at the time of writing, based on [a university's guide for its staff](https://uada.edu/employees/communications/social-media/getting-started/meta-analytics.aspx). Meta changes these screens now and then, so treat the names as signposts.
 

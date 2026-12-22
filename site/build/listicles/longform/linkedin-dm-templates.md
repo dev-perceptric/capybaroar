@@ -199,7 +199,7 @@ Yes, you can DM a LinkedIn company Page if it has messages turned on, so creator
 
 ::product magpiereply | A good creator post can send questions to your website chat, Instagram and email all at once, so it helps to have someone, or something, ready to answer them.
 
-## How to Plan and Approve LinkedIn Posts With a Creator
+## How to Plan and Approve LinkedIn Posts with a Creator
 
 Once you've both said yes, move the dates, drafts and approvals into a calendar, because a chat thread is a hard place to keep track of them. Capybaroar, our own scheduler, doesn't send LinkedIn messages, but it can help from here. A brand can plan its own posts around the creator's, group them in a campaign, and see the whole launch on one calendar.
 

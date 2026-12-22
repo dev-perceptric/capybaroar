@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true, "bg": "yolk"}
 publish: 2027-03-05T08:37:00Z
 ---
-You can get a clear answer from the Analytics screen in a few minutes when you read it in the right order. The order matters, because a big number at the top often has a small story behind it further down.
+You can get a clear answer from Capybaroar Analytics in a few minutes when you read the screen in the right order. The order matters, because a big number at the top often has a small story behind it further down.
 
 We'll go from top to bottom with an example cafe, explain what each part counts, and finish with a table of common patterns and what to try for each one.
 
@@ -19,15 +19,15 @@ In Capybaroar, open **Analytics**, set **Period** to 30 days, and read the four 
 - Compare each channel with its own past.
 ::end
 
-## Choose the period and the channel first
+## How to Filter Capybaroar Analytics by Period and Channel
 
-Everything on the screen follows two menus. **Period** gives you 7, 30 or 90 days, and **Channel** shows all of them or just one. If you look after several brands, the brand menu in the sidebar narrows things down to one client.
+To filter Capybaroar Analytics, use its two menus, because everything on the screen follows them. **Period** gives you 7, 30 or 90 days, and **Channel** shows all of them or just one. If you look after several brands, the brand menu in the sidebar narrows things down to one client.
 
 Thirty days is the best place to begin. A week can swing because of one lucky post, and 90 days is better for bigger questions, such as whether video is worth your time.
 
-## Read the four cards together
+## What Do Reach, Engagements and Engagement Rate Mean?
 
-One card alone can fool you, so it helps to read them as a set. Say your cafe's cards look like this for the last 30 days:
+In Capybaroar, reach counts the people your posts reached, engagements add up likes, comments, shares, saves and clicks, and the engagement rate is engagements divided by reach. One card alone can mislead you, so it helps to read all four as a set. Say your cafe's cards look like this for the last 30 days:
 
 | Card | Your number | What it counts |
 |---|---|---|
@@ -38,11 +38,11 @@ One card alone can fool you, so it helps to read them as a set. Say your cafe's 
 
 The percent under each number compares it with the 30 days before. Suppose reach is down 20% and the rate is up. Fewer people saw your posts, and those who did liked them more. If you also posted half as often as last month, that drop in reach is probably about quantity, and the posts themselves are fine.
 
-One thing that puzzles people is a rate that doesn't match their own math. Some networks, Bluesky and Mastodon among them, send likes and replies but no reach. Those likes count in Engagements, and the rate leaves those posts out, so dividing one card by the other can give you a slightly different answer.
+It can be puzzling when the rate doesn't match your own math. Some networks, Bluesky and Mastodon among them, send likes and replies but no reach. Those likes count in Engagements, and the rate leaves those posts out, so dividing one card by the other can give you a slightly different answer.
 
-## Is your engagement rate any good?
+## What Is a Good Engagement Rate for Your Channels?
 
-Your own past is the fairest thing to compare with. If you'd like an outside number too, Buffer's yearly study also divides engagements by reach (or by views where there's no reach), which makes it a closer match than studies that divide by followers.
+A good engagement rate is one that holds up against your own past results, because that's the fairest comparison. If you'd like an outside number too, Buffer's yearly study also divides engagements by reach (or by views where there's no reach), which makes it a closer match than studies that divide by followers.
 
 ::bars Median engagement rate by network, 2025 | % | Buffer, State of Social Media Engagement in 2026 | https://buffer.com/resources/state-of-social-media-engagement-2026/
 LinkedIn | 6.1
@@ -56,9 +56,9 @@ X | 2.8
 
 Read these as "about", since they're rounded medians across many kinds of accounts. It also helps to pick one channel in the **Channel** menu before you compare, because a mix of LinkedIn and X won't match either bar. We go further into this in [what a good engagement rate looks like](/blog/what-is-a-good-engagement-rate-on-each-platform).
 
-## Find the posts behind the numbers
+## How to Find Your Top Posts in Capybaroar
 
-Now you know what changed. The next two parts of the screen help you see why.
+To see which posts changed your numbers, look at **What works** and **Top posts**, the next two parts of the screen.
 
 **What works** shows the average engagements for video, picture and text posts. If pictures average 20 and text averages 6, you've got a hint about next month. Check how many posts are behind each average first, since two videos can't tell you much.
 
@@ -66,17 +66,17 @@ Now you know what changed. The next two parts of the screen help you see why.
 
 If one of them is still true and useful, you can press **Evergreen** on the post to have it go out again every few weeks.
 
-::capy analytics | See what your followers liked, on one screen | Reach, engagements, best posts and best times for all your channels, on every plan. | /social-media-analytics | See analytics
+::capy analytics | See results for all your channels on one screen | Reach, engagements, best posts and best times for all your channels, on every plan. | /social-media-analytics | See analytics
 
-## Check your followers and your best times
+## How to Check Follower Growth and Best Times in Capybaroar
 
-The **Channels** table has a row for each account with its followers, the change over the period and a small trend line. Growth here is usually slow, so look at the direction of the line more than at the exact number.
+To check follower growth, look at the **Channels** table, which has a row for each account with its followers, the change over the period and a small trend line. Growth here is usually slow, so look at the direction of the line more than at the exact number.
 
-**Best time to post** is a grid of the week by hour. Darker hours are the ones where your posts did better. It needs some history before it means much: once 10 of your posts have results, the best time chips in the post editor start using your own hours too. The grid uses your workspace's time zone, which you can check in **Settings**, then **General**. If you'd like the bigger picture, our free page on the [best time to post](/tools/best-time-to-post) has it.
+For your best times, look at **Best time to post**, a grid of the week by hour. Darker hours are the ones where your posts did better. It needs some history before it means much: once 10 of your posts have results, the best time chips in the post editor start using your own hours too. The grid uses your workspace's time zone, which you can check in **Settings**, then **General**. If you'd like general times for each network, our free page on the [best time to post](/tools/best-time-to-post) has them.
 
-## Why some numbers are missing or late
+## Why Are Some Capybaroar Analytics Missing or Late?
 
-Capybaroar asks each network for a post's numbers 1 hour, 1 day, 7 days and 30 days after it goes out. A post from this morning will look small, and that's normal.
+Numbers are usually missing because a post is still new or because its network doesn't share them. Capybaroar asks each network for a post's numbers 1 hour, 1 day, 7 days and 30 days after it goes out. A post from this morning will look small, and that's normal.
 
 Some gaps come from the networks themselves:
 
@@ -84,9 +84,9 @@ Some gaps come from the networks themselves:
 - LinkedIn profiles share only likes and comments. LinkedIn Pages share reach, clicks and more.
 - Clicks aren't reported everywhere. If they matter to you, press **Shorten links** in the post editor, because short links count clicks on any network.
 
-## What common patterns usually mean
+## How to Read Common Social Media Analytics Patterns
 
-These are likely explanations, and your own situation may be different. Try one change at a time so you can tell what helped, and if a post fell flat, here's [how to find out why](/blog/track-underperforming-posts).
+Changes in your analytics often come from how much you posted and who ended up seeing it. The table lists likely explanations, and your own situation may be different. Try one change at a time so you can tell what helped, and if a post fell flat, here's [how to find out why](/blog/track-underperforming-posts).
 
 | What you see | What it often means | What to try next |
 |---|---|---|
@@ -98,20 +98,20 @@ These are likely explanations, and your own situation may be different. Try one 
 
 ::product arrowsterr | Your top posts also show which topics people care about, and those are often the best ones to turn into an article that Google and ChatGPT can point to.
 
-## Make it a ten-minute monthly habit
+## Conclusion
 
-On the first working day of the month, set the period to 30 days and write down three things: the engagement rate, your best post, and one change for the weeks ahead. Next month, start by reading that note. After a few rounds you'll have your own small record of what your followers like, and no benchmark can give you that.
+Capybaroar Analytics is easiest to read from top to bottom, with each channel compared with its own past. To make it a habit, take ten minutes on the first working day of the month, set the period to 30 days and write down three things: the engagement rate, your best post, and one change for the weeks ahead. Next month, start by reading that note. After a few rounds you'll have your own small record of what your followers like, and no benchmark can give you that.
 
 ## FAQ
 
 ### How far back does Capybaroar Analytics go?
 You can look at the last 7, 30 or 90 days, each compared with the period before it.
 
-### Can I export my analytics?
+### Can I export my Capybaroar analytics?
 There's no export button on the Analytics screen. On Pro and Agency you can make a report and download it as a PDF, and the API can read the same numbers on every plan.
 
-### Why is a number different from the one in the Instagram app?
+### Why do Capybaroar analytics differ from the Instagram app?
 Usually because of timing. The app shows the count right now, and Capybaroar shows the count from its last reading, which may be a few days old.
 
-### Do deleted posts still count?
+### Do deleted posts still count in Capybaroar Analytics?
 If you delete a post everywhere from Capybaroar, its results stay in Analytics. If you choose **Remove from Capybaroar only**, they leave.

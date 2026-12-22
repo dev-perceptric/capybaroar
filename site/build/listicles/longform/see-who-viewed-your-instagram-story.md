@@ -67,7 +67,7 @@ No, the viewer list only covers Stories. For your profile, Instagram's Insights 
 
 If someone who used to watch your Stories has vanished from the list, they may be busy, or taking a break from the app. A block is possible too, since [a blocked person can't find your Story](https://help.instagram.com/447613741984126/), but it's only one of many reasons.
 
-## How to Get More Replies From Instagram Story Viewers
+## How to Get More Replies from Instagram Story Viewers
 
 To get more replies from your Instagram Story viewers, ask something easy to answer and write back to everyone who does. For a business, the people who watch most of your Stories are often your warmest audience, so they may only need a small nudge.
 

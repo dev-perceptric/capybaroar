@@ -49,7 +49,7 @@ A vanity metric looks good without helping you decide anything, and an actionabl
 
 Views work the same way, because the goal decides what counts. If your goal this quarter is for more people in town to know your new shop exists, the number of people who saw your posts is exactly what you should track. It turns into vanity when the goal is bookings and the report still opens with views. If two people on your team disagree about a number, they may really disagree about the goal, and it's good to find that out early.
 
-## How to Turn Likes and Followers Into Actionable Metrics
+## How to Turn Likes and Followers into Actionable Metrics
 
 One small change is usually enough to turn a vanity metric into an actionable one, so you rarely have to throw a number away. Try one of these:
 

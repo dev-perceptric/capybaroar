@@ -1,5 +1,5 @@
 ---
-title: The Future of Social Media Management With AI Agents
+title: The Future of Social Media Management with AI Agents
 desc: What the future of social media management looks like with AI agents: what changed in 2026, what we expect next, and four small jobs that help you get ready.
 keyword: future of social media management
 tags: ai agents, ai, future
@@ -35,7 +35,7 @@ SocialPilot and Agorapulse aren't alone. [Buffer](https://buffer.com/mcp), [Hoot
 
 So two things are growing side by side. AI is getting more ways to act, and there are clearer rules about labeling it and approving what it does. We expect both to continue over the next few years.
 
-## Example of Social Media Management With an AI Agent
+## Example of Social Media Management with an AI Agent
 
 With an AI agent, you describe the week in a chat, the agent writes the drafts, and you check them before anything goes out. Here's a made-up example. You look after social media for a garden center with four channels.
 

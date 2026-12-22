@@ -312,7 +312,7 @@ Something I overheard at [place], and can't stop thinking about: [idea].
 4/ If you were there too, what did I miss?
 ::end
 
-## X Thread Example With a Template Filled In
+## X Thread Example with a Template Filled In
 
 Here's an X thread example made from template 3 for an invented bike shop, so you can see how short each post is.
 

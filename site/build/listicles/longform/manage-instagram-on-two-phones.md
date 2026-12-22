@@ -1,5 +1,5 @@
 ---
-title: How to Use Instagram on Two Phones, With One or Two Accounts
+title: How to Use Instagram on Two Phones, with One or Two Accounts
 desc: How to use Instagram on two phones, with the same account on both or one on each. See how to set it up, avoid double replies and keep both phones safe.
 keyword: how to use instagram on two phones
 tags: instagram, teams, account access
@@ -77,7 +77,7 @@ Anything odd: [complaint, spam, or "nothing"]
 
 It also helps to agree what each person may decide alone. Opening hours are easy, while a refund or an angry review might need a second pair of eyes.
 
-## How to Schedule Instagram Posts From Two Phones
+## How to Schedule Instagram Posts from Two Phones
 
 To schedule Instagram posts from two phones, write them somewhere both of you can see, such as a shared calendar. A lot of the trouble with two phones comes from half-finished posts that only live on one of them. With a shared plan, either phone will do.
 

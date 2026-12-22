@@ -1,5 +1,5 @@
 ---
-title: How to Analyze Social Media Performance With AI in Capybaroar
+title: How to Analyze Social Media Performance with AI in Capybaroar
 desc: How to analyze social media performance with AI in Capybaroar: the steps to follow, five prompts to copy, and how to check that the answers hold up.
 keyword: analyze social media performance with ai
 tags: analytics, ai agents, capybaroar
@@ -76,7 +76,7 @@ Write a short update about our social media for the last 30 days, for someone wh
 Based on my top posts and best times from the last 90 days, plan [number] posts for next week about [topic]. Say which past post inspired each one. Save them as drafts and don't schedule anything.
 ::end
 
-## Common Mistakes When You Analyze Performance With AI
+## Common Mistakes When You Analyze Performance with AI
 
 A common mistake is to trust an average that comes from only a couple of posts. Say you run a flower shop and the agent tells you video is your best format. You ask how many posts that's based on and get this (the figures are made up for the example):
 

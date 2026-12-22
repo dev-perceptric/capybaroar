@@ -1,5 +1,5 @@
 ---
-title: AI Infographics: How to Make One From Your Own Data
+title: AI Infographics: How to Make One from Your Own Data
 desc: How to make AI infographics from your own business data: two prompts to copy, a chart picker, AI infographic makers with prices, and readable sizes.
 keyword: ai infographics
 tags: infographics, ai, visual content

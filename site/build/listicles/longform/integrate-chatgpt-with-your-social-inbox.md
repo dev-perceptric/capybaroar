@@ -1,5 +1,5 @@
 ---
-title: How to Integrate ChatGPT With Your Social Inbox (2027)
+title: How to Integrate ChatGPT with Your Social Inbox (2027)
 desc: How to connect ChatGPT to your social inbox so it can sort comments and suggest replies while you decide what to send. Three ways, with steps and prompts.
 keyword: chatgpt social inbox
 tags: chatgpt, inbox, mcp, comments

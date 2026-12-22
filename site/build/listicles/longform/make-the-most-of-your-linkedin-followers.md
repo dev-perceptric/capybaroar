@@ -62,7 +62,7 @@ To check your followers list, write down the two or three kinds of people you'd 
 
 Finding out that your followers are mostly people in your own line of work is really common. They enjoy the same topics you do, so shop talk pulls them in. There's no harm in it, and those colleagues may send work your way. But if you want customers, the posts have to be about customers.
 
-## How to Attract the Right LinkedIn Followers With Posts
+## How to Attract the Right LinkedIn Followers with Posts
 
 To attract the followers you're missing, try writing one post a week that starts with that group. Small changes in topic and wording are usually enough. You don't have to drop what your current followers like, so keep those posts going too.
 
@@ -115,7 +115,7 @@ Pick one thing to offer your LinkedIn followers, such as a newsletter or a live 
 
 One offer at a time is plenty. When a post asks people to subscribe, download and book a call all at once, most of them do nothing.
 
-## How to Analyze Your LinkedIn Followers With AI
+## How to Analyze Your LinkedIn Followers with AI
 
 If spreadsheets aren't your thing, you can attach your exported follower file to Claude or ChatGPT and ask what it shows. Check the file first, and take out anything you wouldn't want to share.
 

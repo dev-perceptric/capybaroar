@@ -1,6 +1,6 @@
 ---
-title: How to Build an Audience Persona to Drive Social Engagement
-desc: Build an audience persona from real comments and short chats, with a template, an example, an AI prompt, and a way to turn each line into posts people answer.
+title: How to Build an Audience Persona for Social Media (Template)
+desc: How to build an audience persona for social media from real comments and short chats, with a template, an example, an AI prompt and ideas for your posts.
 keyword: audience persona for social media
 tags: audience, persona, engagement, strategy
 kind: guide
@@ -8,7 +8,7 @@ product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
 publish: 2027-02-13T14:04:00Z
 ---
-Captions get easier to write when you can picture one person reading them. A good audience persona gives you that person on half a page, and because it's built from things real customers said, it also tells you what they're likely to answer.
+Captions get easier to write when you can picture one person reading them. A good audience persona for social media gives you that person on half a page, and because it's built from things real customers said, it also tells you what they're likely to answer.
 
 You won't need a designer or a workshop for this. An afternoon of reading and two or three short conversations will give you a persona you'll use every week.
 
@@ -19,9 +19,9 @@ To build an audience persona for social media, pick one group of customers and c
 - Keep only the details that would change a post.
 ::end
 
-## Decide what belongs on the page
+## What to Include in a Social Media Audience Persona
 
-Many persona templates ask for a stock photo, a favorite coffee and a clever name. Those are fun to fill in, but they rarely help on a Tuesday when you need a caption. A simple test for each line is to ask, "Would this change what I post?"
+An audience persona only needs the details that would change what you post. Many templates ask for a stock photo, a favorite coffee and a clever name. Those are fun to fill in, but they rarely help on a Tuesday when you need a caption. A simple test for each line is to ask, "Would this change what I post?"
 
 | Keep it | Why it helps you |
 |---|---|
@@ -34,9 +34,9 @@ Many persona templates ask for a stock photo, a favorite coffee and a clever nam
 
 Age, job title and city can go in if they change something real. A shop that only delivers in one town needs the town. A shop that ships everywhere may not.
 
-## Collect what people have said
+## How to Research Your Audience Persona
 
-This is where the persona earns your trust later, so try not to skip it. Make a blank document and copy in exact sentences, without names, from places such as:
+To research a persona, collect 20 to 30 things real customers have said, then talk to two or three of them. It's tempting to skip this part, but it's what makes the persona worth trusting later. Start with a blank document and copy in exact sentences, without names, from places such as:
 
 - comments and questions under your own posts
 - the first message new customers send you
@@ -44,9 +44,9 @@ This is where the persona earns your trust later, so try not to skip it. Make a 
 - notes from sales or support calls
 - your followers' details in each app. LinkedIn, for example, shows the [top five demographics](https://www.linkedin.com/help/linkedin/answer/a704175) of the people who follow you.
 
-Twenty to thirty lines are plenty. Then talk to two or three people from the group, because a chat gives you the reasons behind the comments. Here's a message you can send:
+Twenty to thirty lines are plenty. The chats come next, because they give you the reasons behind the comments. Here's a message you can send:
 
-::copy A message that asks for ten minutes
+::copy Message to ask a customer for a short chat
 Hi [name], I'm trying to make our posts more useful for people like you. Could I ask you five quick questions by phone or message this week? It takes about ten minutes, there's nothing to buy, and I'd be grateful for honest answers. Would [day] or [day] suit you?
 ::end
 
@@ -60,11 +60,11 @@ These five questions work in most fields:
 
 The fifth one is easy to forget, and it's the most helpful for engagement. People often can't tell you what they'd like to see, but they can show you what they sent to a friend last week.
 
-## Write the persona card
+## Audience Persona Template and Example
 
-Now look for what repeats. If a worry shows up five times in 25 lines, it goes on the card. If it shows up once, leave it in your notes.
+This audience persona template fits on one card, and you fill it with whatever repeats in your notes. If a worry shows up five times in 25 lines, it goes on the card. If it shows up once, leave it in your notes.
 
-::copy Persona card
+::copy Audience persona template
 Who: [one sentence about their situation]
 Wants to: [the job they're trying to get done]
 Worries about: [the thing that makes them wait]
@@ -85,11 +85,11 @@ Here's an invented one, so you can see the level of detail. Say you sell refilla
 - **Replies when:** Someone admits that something didn't work.
 - **Scrolls past:** Perfect white kitchens.
 
-Notice how much that rules out. You'd stop posting tidy product shots and start posting greasy pans.
+A card like this rules a lot out. You'd stop posting tidy product shots and start posting greasy pans.
 
-## Turn each line into a post people answer
+## How to Use an Audience Persona for Social Media Posts
 
-A persona only helps with engagement if it changes what you publish. Going line by line is a good way to get there:
+To use your persona, go through the card and turn each line into a post. It only helps with engagement if it changes what you publish, so here's how the cleaning example could look:
 
 | Line on the card | A post it could become | Why they might reply |
 |---|---|---|
@@ -100,9 +100,9 @@ A persona only helps with engagement if it changes what you publish. Going line 
 
 There's some research behind the practical ones. A [2012 study of nearly 7,000 New York Times articles](https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf) found that useful articles were more likely to be emailed to others, and so were ones that stirred strong feelings such as awe or anger. Emailed news isn't the same as a Reel, so take it as a hint that "useful" and "felt something" are both good places to aim.
 
-## Then answer the people who reply
+## Does Replying to Your Audience Increase Engagement?
 
-The persona gets you the first comment, and your reply often gets you the next one. Buffer compared posts from more than 220,000 accounts and saw higher engagement when the account answered its comments:
+Posts tend to get more engagement when the account answers its comments. Buffer compared posts from more than 220,000 accounts and saw this difference on each network:
 
 ::bars Engagement lift linked to replying to comments | % | Buffer, 2026 | https://buffer.com/resources/state-of-social-media-engagement-2026/
 Threads | 42
@@ -113,13 +113,13 @@ X | 8
 Bluesky | 5
 ::end
 
-Buffer says this is a link and doesn't prove that replying causes the lift. Still, it's a kind thing to do, and every reply also gives you another line for your notes. If you'd like a routine for it, we've written about [community engagement](/blog/community-engagement-strategy).
+Buffer says the two go together, and that this doesn't prove replying causes the lift. Still, it's a kind thing to do, and every reply also gives you another line for your notes. If you'd like a routine for it, we've written about [community engagement](/blog/community-engagement-strategy).
 
-## Let AI sort the notes for you
+## How to Create an Audience Persona with AI
 
-If reading 30 comments for patterns makes your eyes glaze over, an assistant such as Claude or ChatGPT can do the first sort. Take out names and private details before you paste anything.
+AI can sort your customer notes and fill in a first version of the persona card. That's handy if reading 30 comments for patterns makes your eyes glaze over, and an assistant such as Claude or ChatGPT will do. Please take out names and private details before you paste anything.
 
-::prompt Find the patterns in my notes
+::prompt AI prompt to turn customer notes into a persona
 Below are real comments, messages and interview notes from one group of our customers. We sell [product].
 
 1. List the wants, worries and phrases that appear more than once. For each, give the number of times and quote two lines word for word.
@@ -132,21 +132,25 @@ Below are real comments, messages and interview notes from one group of our cust
 
 The "we don't know yet" part matters, because a made-up detail looks as convincing as a real one once it's on the card.
 
-## Put the persona where you write
+## Where to Keep Your Audience Persona and How to Check It
 
-A persona in a forgotten folder can't help you. In Capybaroar, our own scheduler, each brand has a Voice box of up to 1,500 characters that the AI reads before it writes. You can paste the short version of your card there, along with how you sound, so a rewrite or a draft already has your reader in mind.
+Keep your audience persona in the tool where you write your posts, and check it against your results after about 30 days. A persona in a forgotten folder can't help you. In Capybaroar, our own scheduler, each brand has a Voice box of up to 1,500 characters that the AI reads before it writes. You can paste the short version of your card there, along with how you sound, so a rewrite or a draft already has your reader in mind.
 
-::capy agent | Tell the agent who it's writing for | Add your persona to the brand's voice, ask for a week of posts, and the drafts wait on your calendar until you've read them. | /ai-social-media-agent | Meet the agent
+::capy agent | Give the AI agent your audience persona | Add your persona to the brand's voice, ask for a week of posts, and the drafts wait on your calendar until you've read them. | /ai-social-media-agent | Meet the agent
 
-After about 30 days, check whether the card was right. Open [Capybaroar's analytics](/social-media-analytics), or your app's own insights, and look at your top posts. Then read who commented. If the people replying sound like your persona, keep going. If a different group turned up, that's good news too, since you've found a second persona by accident.
+When the 30 days are up, open [Capybaroar's analytics](/social-media-analytics), or your app's own insights, and look at your top posts. Then read who commented. If the people replying sound like your persona, keep going. If a different group turned up, that's good news too, since you've found a second persona by accident.
+
+### Common audience persona mistakes
 
 A few slips are easy to make along the way. One is writing down the customer you wish you had. Another is leaning on a stereotype, such as "Gen Z has no patience", when your notes don't say so. And making four personas in one go usually means none of them gets used.
 
 ::product arrowsterr | Your persona types questions into Google and ChatGPT too, and knowing which ones gives you topics they were already looking for.
 
-## Write one caption to your new person
+## Conclusion
 
-Take the strongest worry on your card and write one post that answers it, as if you were sending it to that person alone. Read it out loud, swap any word they wouldn't use, and put it on the calendar. If you're not sure which group to describe first, an [audience map](/blog/audience-mapping) will help you choose. Enjoy meeting them properly.
+An audience persona for social media is most useful when it's built from real customer words and you look at it while you write.
+
+To put yours to work, take the strongest worry on your card and write one post that answers it, as if you were sending it to that person alone. Read it out loud, swap any word they wouldn't use, and put it on the calendar. If you're not sure which group to describe first, an [audience map](/blog/audience-mapping) will help you choose. Enjoy meeting them properly.
 
 ## FAQ
 
@@ -156,8 +160,8 @@ One is a good start, and two or three is usually the most a small team can use. 
 ### What's the difference between a buyer persona and an audience persona?
 A buyer persona describes someone who might purchase, including budget and who else decides. An audience persona describes someone who might read, watch or reply, and that can include people who'll never buy but will share your posts.
 
-### How often should I update a persona?
+### How often should I update an audience persona?
 Twice a year works for most people, or whenever your product or prices change a lot. Reading 20 fresh comments is usually enough to see what's different.
 
-### Can AI create a persona without any research?
+### Can AI create an audience persona without any research?
 It can write one that sounds right, but it'll be based on averages and guesses. Use AI to sort what your customers said, and Capybaroar or your own notes to keep the result close at hand.

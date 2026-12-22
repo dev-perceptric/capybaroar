@@ -82,7 +82,7 @@ group,need,place,distance,next step,known or guessed
 
 The last column is worth the extra typing, because every "guessed" becomes a question for your [audience research](/blog/audience-research-social-media).
 
-## How to Plan Social Media Posts From an Audience Map
+## How to Plan Social Media Posts from an Audience Map
 
 To plan posts from your audience map, choose one channel, two topics and one next step for each group you circled. The swim school might pick Instagram for nervous parents, with first-lesson videos, and its Facebook Page for current families, with dates and small wins.
 

@@ -87,7 +87,7 @@ That's why a short review works better than none. Try reading in this order, sin
 - The week still makes sense if something changes on Wednesday
 ::end
 
-## How to Plan a Week of Posts With Capybaroar's AI Agent
+## How to Plan a Week of Posts with Capybaroar's AI Agent
 
 To plan a week of posts in Capybaroar, open **Agents**, start a **New chat** and send your brief. This is the job our own agent was made for. The agent reads your channels and recent posts, checks your results, and saves drafts on the calendar unless you've asked it to schedule. It follows your brand's voice notes, and it asks before it deletes anything or posts right away.
 

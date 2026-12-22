@@ -40,7 +40,7 @@ The parts to personalize are the ones that belong to a single account: the place
 
 The person and the picture do the most to make a post feel local. A town name in the text is easy to spot as a fill-in, but followers know Coach Maya's face and the blue wall behind her. If you only have time to personalize two things, choose those.
 
-## How to Personalize Bulk Posts With a Spreadsheet Formula
+## How to Personalize Bulk Posts with a Spreadsheet Formula
 
 A spreadsheet formula can write most of each post for you by joining your fixed text to the details that change. Make a sheet with one row for each account and a column for each detail:
 

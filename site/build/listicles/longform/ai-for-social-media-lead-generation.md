@@ -35,7 +35,7 @@ AI can help at each step between a post and a sale, from planning the post to wr
 
 Speed is a good thing to fix first, because people don't wait long. In Sprout Social's 2025 Index, [about three quarters of people](https://sproutsocial.com/insights/social-media-customer-service-statistics/) said they expect a brand to answer on social within 24 hours or sooner. An AI draft that's waiting when you open your laptop makes that a lot easier to keep up.
 
-## How to Plan Lead Generation Posts With AI
+## How to Plan Lead Generation Posts with AI
 
 To plan posts that bring in leads, give AI your real customer questions and ask it for post ideas that answer them. Posts that get leads tend to answer something a buyer is already wondering about. You probably have those questions in your inbox, your call notes and your reviews. The slow part is reading them all, and that's a job AI is good at.
 
@@ -58,7 +58,7 @@ The last line is there because AI likes to fill gaps. A blank in brackets is muc
 
 Once you like the ideas, put them on a calendar straight away, or they tend to stay in the chat. Capybaroar's [AI agent](/ai-social-media-agent) can write them as posts for each of your channels and save them as drafts. If you'd like more ideas for this stage, our [lead generation strategies](/blog/social-media-for-lead-generation-11-strategies) go wider than AI.
 
-## How to Find Leads in Social Media Comments With AI
+## How to Find Leads in Social Media Comments with AI
 
 To find leads in your comments, paste the new ones into an assistant once or twice a day and ask it to sort them by buying interest. It helps because a real buying question can hide among dozens of friendly comments under a popular post.
 
@@ -81,7 +81,7 @@ If you've connected Capybaroar to Claude through its MCP server (the part that l
 
 ::capy inbox | Find buying questions in your comments | Comments from your channels arrive in one list, and Suggest reply writes a first draft in your brand's voice for you to edit and send. | /social-media-inbox | See the inbox
 
-## How to Reply to Leads on Social Media With AI
+## How to Reply to Leads on Social Media with AI
 
 A good reply to a lead does two small things: it answers the question in public, so others can see it, and it makes the next step easy. AI can write the first draft. Its drafts often answer well and then add a sales pitch, and asking for a length usually fixes that.
 
@@ -136,7 +136,7 @@ Say you had 12 buying questions, replied to all of them within a day, and 5 peop
 
 ::tool utm-builder | Free UTM link builder | Label the links in your replies, so you can tell which post or comment brought someone to your site
 
-## How to Get Started With AI Lead Generation
+## How to Get Started with AI Lead Generation
 
 You can get started with AI for social media lead generation in three evenings, because the first version only needs two prompts and a short list of numbers. On the first evening, collect 20 customer questions and run the first prompt. On the second, sort last week's comments and answer anyone who's still waiting, with an honest "sorry for the slow reply". On the third, write down your four numbers. That's a real system already, and the people who asked will be glad you came back to them.
 

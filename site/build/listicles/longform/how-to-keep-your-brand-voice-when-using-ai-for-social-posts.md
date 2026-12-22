@@ -85,7 +85,7 @@ A line that's nothing like us: "[paste it]"
 
 The last line, the one that's nothing like you, helps more than you'd expect. One clear miss shows the AI what to stay away from.
 
-## How to Write Social Posts in Your Brand Voice With AI
+## How to Write Social Posts in Your Brand Voice with AI
 
 To write in your brand voice, the AI needs to see your voice sheet every time you ask for a post. In a chat app, paste it at the start. In a tool with a brand kit, such as Capybaroar, you save it once and the AI reads it for you. Then make the request itself specific, so the AI has something real to write about.
 

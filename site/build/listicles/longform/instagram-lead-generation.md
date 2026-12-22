@@ -77,7 +77,7 @@ A 20-second Reel of your team loading a van at 6 a.m. can say more about reliabi
 
 A Collab post appears on both accounts, so you reach a second audience that's close to yours. Suppliers, trade shows and clients are all worth asking. If you fit out cafés, the company that installs the coffee machines knows many of the owners you'd like to meet.
 
-## How to Turn Instagram Followers Into Leads
+## How to Turn Instagram Followers into Leads
 
 Followers usually become leads through a conversation, so give them an easy way to start one.
 

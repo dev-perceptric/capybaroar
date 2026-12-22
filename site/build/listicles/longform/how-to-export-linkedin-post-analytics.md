@@ -19,7 +19,7 @@ On a computer, open your profile, scroll to **Analytics**, click **Show all**, t
 - **For a row per post:** use the **Export** button on the Post performance table, which gives you a CSV file.
 ::end
 
-## How to Export LinkedIn Post Analytics From Your Profile
+## How to Export LinkedIn Post Analytics from Your Profile
 
 To export post analytics from your own LinkedIn profile, open **Analytics** on a computer, choose your dates and click **Export**. These steps follow [LinkedIn's creator analytics help page](https://www.linkedin.com/help/linkedin/answer/a704175) and are right at the time of writing.
 

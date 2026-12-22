@@ -1,5 +1,5 @@
 ---
-title: How to Sync Facebook Messages With Your Team Inbox
+title: How to Sync Facebook Messages with Your Team Inbox
 desc: How to sync Facebook messages with your team inbox without sharing a password: two ways to set it up, the reply rules to know, and a test to run first.
 keyword: sync facebook messages with team inbox
 tags: facebook, messenger, inbox, teams
@@ -50,7 +50,7 @@ This order usually goes smoothly:
 
 If a teammate can open Business Suite but sees no messages, their access probably doesn't include that task. Someone with full control can change it.
 
-## Option 2: Sync Facebook Messages With a Helpdesk
+## Option 2: Sync Facebook Messages with a Helpdesk
 
 To sync Facebook messages with a helpdesk, connect your Page in the helpdesk's settings and allow it to read and send messages. A helpdesk is a tool that puts customer messages from several places into one shared list, where each conversation has an owner. Menus differ from tool to tool, but the connection nearly always follows the same path:
 
@@ -92,7 +92,7 @@ We never: ask for card numbers or passwords in a chat.
 
 Short, saved answers help too, as long as people adjust them before sending. We collected examples in [saved replies for comments and DMs](/blog/saved-replies-for-comments-and-dms).
 
-## How to Share Facebook Comments With Your Team
+## How to Share Facebook Comments with Your Team
 
 Facebook comments can go into a shared inbox too, with a tool that collects them from your posts. The same person might message you on Monday and ask again under a photo on Tuesday, and if only one of those gets an answer, they may feel ignored.
 

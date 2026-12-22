@@ -109,7 +109,7 @@ There's one limit to plan for. If a Reel depends on a trending sound from Instag
 
 ::product arrowsterr | When people keep asking the same question under your Reels, it often deserves an article as well, so the ones who search for it can find you too.
 
-## How to Get Started With the Instagram Edits App
+## How to Get Started with the Instagram Edits App
 
 To get Edits, download it from the App Store or Google Play and make one short Reel as a test. Film something you do every day at work, 20 seconds or so, and cut it with captions on. Post it even if it isn't perfect, because a real Reel gives you numbers to learn from.
 

@@ -20,7 +20,7 @@ Meta Business Suite is Meta's own tool for running Facebook and Instagram from o
 - **Biggest limit:** it's made for Facebook and Instagram, so LinkedIn, TikTok or YouTube need another tool.
 ::end
 
-## What is Meta Business Suite?
+## What Is Meta Business Suite?
 
 Meta Business Suite is the tool Meta makes for running your Facebook Page and Instagram account together. [Meta describes it](https://creators.facebook.com/tools/meta-business-suite) as one place to publish, talk with fans, see insights about your audience and content, manage earnings and run ads. There's a website and a phone app.
 

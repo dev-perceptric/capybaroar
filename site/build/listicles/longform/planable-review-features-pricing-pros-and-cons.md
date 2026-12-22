@@ -103,7 +103,7 @@ A person who works alone will probably pay for things they don't use. With no on
 
 ::product arrowsterr | Teams that review posts this carefully usually have articles to plan as well, and this shows which topics people are already asking Google and ChatGPT about.
 
-## How to Test Planable With Your Free Posts
+## How to Test Planable with Your Free Posts
 
 The 50 free posts are enough to test Planable properly, and one of them can tell you most of it. Use it for something that would normally cause a long email chain, such as a price change or a new offer. Invite everyone who'd usually have an opinion, and ask them to keep every comment inside Planable. If the post gets its yes with less fuss than usual, you'll know it works for your people, and that's the part no review can tell you. We're rooting for a short thread.
 

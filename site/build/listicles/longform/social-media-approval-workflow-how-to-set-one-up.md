@@ -116,7 +116,7 @@ Everything else is good to go, so no need to send it to me again after that. / P
 
 The second one asks for the exact change and the reason. "Can this be more fun?" sends a writer in circles, while "Could the first line mention the free coffee, because that's why people come?" gets fixed in a minute.
 
-## Step 6: Choose a Social Media Tool With an Approval Workflow
+## Step 6: Choose a Social Media Tool with an Approval Workflow
 
 The safest place for approvals is the tool you schedule from, because the post that was approved is the same one that goes out. A small team can still start with what it has. A shared spreadsheet with a status column works for a while, though anyone with edit access can change a post after it was approved. For pictures, Canva lets you share a design with a comment link, so people can point at the thing they mean. [They'll need to log in](https://www.canva.com/help/collaborate-with-anyone/) to add a comment.
 

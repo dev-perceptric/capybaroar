@@ -1,6 +1,6 @@
 ---
 title: Social Media Performance: How to Measure and Improve It
-desc: See how your social media is really doing. Find your own normal, read two numbers together, spot what your best posts share, and choose what to change next.
+desc: How to measure social media performance: find your own normal, read two numbers together, spot what your best posts share, and choose what to change next.
 keyword: social media performance
 tags: performance, analytics, metrics, engagement
 kind: guide
@@ -8,7 +8,7 @@ product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
 publish: 2027-01-23T13:50:00Z
 ---
-"Is our social media doing well?" is a hard question until you decide what it's meant to do. Once you have, you can answer it with a handful of numbers and know what to change next month.
+You can measure social media performance with a handful of numbers, once you've decided what each channel is meant to do. That gives you an answer to "Is our social media doing well?", and it tells you what to change next month.
 
 This page is for the moment after you've opened your analytics, when there are 30 numbers on the screen and none of them says "good" or "bad". We'll turn them into an answer, step by step, with a small clinic as our example.
 
@@ -21,9 +21,9 @@ Social media performance is how well your posts do the job you gave them, compar
 - Compare your best and worst five posts, and change one thing next month.
 ::end
 
-## Decide what each channel is for
+## How to Set a Goal for Each Social Media Channel
 
-The same post can be a success on one channel and a disappointment on another, because the channels have different jobs. A clear job also protects you from chasing numbers that don't matter to you.
+Give each social media channel one job, because the same post can be a success on one channel and a disappointment on another. A clear job also protects you from chasing numbers that don't matter to you.
 
 Say you run a physiotherapy clinic. Your list might be this short:
 
@@ -35,11 +35,11 @@ Say you run a physiotherapy clinic. Your list might be this short:
 
 Two numbers a channel is plenty. If you'd like more to choose from, there's a longer list in [17 social media KPIs](/blog/social-media-kpis-to-track).
 
-## Find your own normal
+## How to Measure Social Media Performance
 
-You can't tell whether 3% is good until you know what you usually get. Take your last 20 posts on one channel and write down the number you chose for each. Then put them in order and look at the middle.
+To measure social media performance, find your normal result first, and then compare each new post with it. You can't tell whether 3% is good until you know what you usually get. Take your last 20 posts on one channel and write down the number you chose for each. Then put them in order and look at the middle.
 
-Why the middle and not the average? Here are seven posts from the clinic, with invented engagement rates:
+The middle is safer than the average, because one unusual post can pull an average up. Here are seven posts from the clinic, with invented engagement rates:
 
 **2.1%, 2.8%, 3.0%, 3.2%, 3.4%, 4.1%, 11.5%**
 
@@ -47,9 +47,9 @@ The average is 4.3%, and six of the seven posts are below it. One lucky video pu
 
 Write your middle value down with the date. That's your normal, and it's worth updating every three months.
 
-## Read two numbers together
+## How to Read Performance Metrics Together
 
-Single numbers mislead in both directions. Pairs tell you where the trouble is, so you can fix the right thing.
+Read your performance metrics in pairs, one for reach and one for response, because a single number can mislead you. A pair tells you where the trouble is, so you can fix the right thing.
 
 | Reach | Response | What it often means | What to try |
 |---|---|---|---|
@@ -61,9 +61,9 @@ Single numbers mislead in both directions. Pairs tell you where the trouble is, 
 
 The fourth row deserves a second look. When both numbers fall, it's natural to blame the algorithm. Quite often the simple reason is that a busy month had half as many posts.
 
-## Compare with others, carefully
+## Engagement Rate Benchmarks by Social Network
 
-Outside numbers are useful for one thing in particular: telling you whether a change was about you or about everyone. Buffer compared the same networks in two years, and the typical account moved quite a lot.
+The typical engagement rate in 2025 ran from 2.8% on X to 6.1% on LinkedIn in Buffer's data. Outside numbers like these are useful for one thing in particular: telling you whether a change was about you or about everyone. Buffer compared the same networks in two years, and the typical account moved quite a lot.
 
 | Network | 2024 | 2025 |
 |---|---|---|
@@ -75,13 +75,13 @@ Outside numbers are useful for one thing in particular: telling you whether a ch
 | Threads | 4.4% | 3.6% |
 | X | 2.0% | 2.8% |
 
-These are rounded median engagement rates from [Buffer's 2026 report](https://buffer.com/resources/state-of-social-media-engagement-2026/), which covers more than 52 million posts. If your Instagram rate slipped from 7% to 5.5% in that time, you kept pace with the typical account. If your X rate slipped, there may be something in your own posts to look at.
+These are rounded median (middle) engagement rates from [Buffer's 2026 report](https://buffer.com/resources/state-of-social-media-engagement-2026/), which covers more than 52 million posts. If your Instagram rate slipped from 7% to 5.5% in that time, you kept pace with the typical account. If your X rate slipped, there may be something in your own posts to look at.
 
 Before you compare, check the formula. Buffer mostly divides by reach. Studies that divide by followers give much smaller numbers for the same posts, and [what is a good engagement rate](/blog/what-is-a-good-engagement-rate-on-each-platform) puts them next to each other.
 
-## Learn from your best five and your worst five
+## How to Analyze Social Media Performance
 
-Set aside half an hour for this one, because it's where most of the good ideas come from. Open your last 20 to 30 posts and pull out the top five and the bottom five by the number you chose. Then ask the same questions about both piles:
+To analyze social media performance, compare your five best posts with your five worst and look for what's different. It's worth half an hour, because it's where most of the good ideas come from. Open your last 20 to 30 posts and pull out the top five and the bottom five by the number you chose. Then ask the same questions about both piles:
 
 - What does the first line do? (asks, promises, announces)
 - Who's in the picture, if anyone?
@@ -95,7 +95,7 @@ If the two piles look the same, that's an answer as well. It suggests the differ
 
 An AI assistant can do the sorting for you, and it's good at noticing patterns in text. Paste your posts with their numbers and use this:
 
-::prompt Find what my best posts share
+::prompt Analyze my best and worst social media posts
 Here are my last [20] posts on [Instagram], each with its first line, format, day, hour, reach and [saves and shares]: [paste them].
 
 The job of this channel is to [help local people get to know our team].
@@ -108,9 +108,9 @@ The job of this channel is to [help local people get to know our team].
 Only use what I pasted. If 20 posts are too few to be sure of something, say so.
 ::end
 
-## Four changes to try first
+## How to Improve Social Media Performance
 
-Once you know your weak spot, pick one of these. They're in the order we'd try them, since the first two need no extra planning.
+Once you know your weak spot, you can improve your social media performance with one of these four changes. They're in the order we'd try them, since the first two need no extra planning.
 
 1. **Make more of what's in the top pile.** If exercises with a named therapist work, do one every week. Most of us get bored with a good idea long before our followers do.
 2. **Reply to comments on the day they arrive.** Buffer found around 21% more engagement on Instagram posts where the account replied. It's a link and no proof of cause, but people like being answered.
@@ -119,32 +119,34 @@ Once you know your weak spot, pick one of these. They're in the order we'd try t
 
 Try to change one of them at a time and give it a full month. That's slower than changing everything, and at the end you'll know what helped.
 
-## Look at it all on one screen
+## How to Track Social Media Performance in One Dashboard
 
-Capybaroar is our own tool, and performance is one of the things we made it for. Its [Analytics screen](/social-media-analytics) shows posts out, reach, engagements and engagement rate for the last 7, 30 or 90 days. Below that you'll find your top posts, how video, pictures and text compare, and your best hours once 10 posts have results.
+You can track social media performance for most of your channels on one screen in Capybaroar, which is our own tool. Its [Analytics screen](/social-media-analytics) shows posts out, reach, engagements and engagement rate for the last 7, 30 or 90 days. Below that you'll find your top posts, how video, pictures and text compare, and your best hours once 10 posts have results.
 
 You can also ask Capybaroar's AI agent in plain words, for example "Which posts did best on Instagram this month, and what do they have in common?". It reads your results and can draft the next posts for you to check. The agent uses AI credits, which come with every plan.
 
 A few numbers are missing. TikTok posts have no results in Capybaroar yet, and bookings live in your own system. Personal LinkedIn profiles only send likes and comments.
 
-::capy analytics | Your best posts, already sorted | See which posts and which formats got the most reactions, next to the change from the period before. | /social-media-analytics | See analytics
+::capy analytics | Social media performance dashboard | See which posts and which formats got the most reactions, next to the change from the period before. | /social-media-analytics | See analytics
 
 ::product claritia | When a channel's job is to fill a class, its performance also depends on the form and the reminder email that follow the click.
 
-## Give each channel its job this week
+## Conclusion
 
-Write one line per channel that begins with "This is here to...". If you can't finish the sentence for one of them, you may have found the channel to pause for a while, and that's a perfectly good outcome. For the others, find your middle value and put the date beside it. Next month you'll have something real to compare with, and the question we started with gets a lot easier.
+Social media performance gets much easier to judge when each channel has one job and you know your own middle value.
+
+This week, try writing one line per channel that begins with "This is here to...". If you can't finish the sentence for one of them, you may have found the channel to pause for a while, and that's a perfectly good outcome. For the others, find your middle value and put the date beside it. Next month you'll have something real to compare with, and you'll be able to say how it's going with a lot more confidence.
 
 ## FAQ
 
-### How long does it take to see an improvement?
+### How long does it take to improve social media performance?
 Give a change at least a month, or around ten posts. Reactions to a single post vary so much that a week can't tell you anything reliable.
 
-### What's the most important number for performance?
+### What's the most important social media performance metric?
 It's the one closest to the channel's job. For a channel that should bring bookings, that's bookings or clicks, even if the likes are more fun to look at.
 
-### Why does my performance differ between two tools?
+### Why does my social media performance differ between two tools?
 They may count different things as engagement, divide by reach or by followers, or read the numbers at a different time. Choose one tool for comparing months and stay with it.
 
-### Can a small account perform well?
+### Can a small social media account perform well?
 Yes. With 400 followers who live nearby and save your posts, a clinic can do better than an account with 40,000 followers scattered across the world.

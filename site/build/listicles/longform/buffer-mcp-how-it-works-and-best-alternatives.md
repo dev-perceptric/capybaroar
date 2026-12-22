@@ -20,7 +20,7 @@ Buffer MCP is Buffer's official connection for AI apps. You add `https://mcp.buf
 - Its list of actions doesn't include replying to comments.
 ::end
 
-## What Can You Do With Buffer MCP?
+## What Can You Do with Buffer MCP?
 
 With Buffer MCP, you can ask an AI app to write and schedule posts, fix them, save ideas and check your results. MCP stands for Model Context Protocol, a shared standard that lets AI apps use other software. Each thing the app can do is called a tool. [Buffer's developer page](https://developers.buffer.com/guides/integrations/mcp) lists quite a few, and they come down to these jobs:
 
@@ -36,7 +36,7 @@ With Buffer MCP, you can ask an AI app to write and schedule posts, fix them, sa
 
 There's also a ready-made prompt for reviewing your week, called `review_weekly_posts`. Comments are the one everyday job we don't see on the list, so you'd still answer those in Buffer itself.
 
-## How to Connect Buffer to Claude or ChatGPT With MCP
+## How to Connect Buffer to Claude or ChatGPT with MCP
 
 You can connect Buffer MCP from Buffer itself or from your AI app, and both ways end with you signing in to Buffer and approving the access. You don't need an API key for most apps.
 

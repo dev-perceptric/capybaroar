@@ -1,6 +1,6 @@
 ---
-title: How to Use the Queue and Next Available Slot
-desc: Set your posting times once in Capybaroar, then add posts to the next free slot. See how the slot is picked and how to fix the two queue errors.
+title: How to Use a Social Media Queue and Next Available Slot
+desc: How to use a social media queue: set your posting times once in Capybaroar, add posts to the next available slot, and fix the two queue errors you may see.
 keyword: social media queue
 tags: capybaroar, posting queue, scheduling, best time to post
 kind: tutorial
@@ -8,19 +8,21 @@ product: arrowsterr
 cover: {"type": "calendar", "networks": ["threads", "pinterest", "instagram", "bluesky"], "mix": true}
 publish: 2027-01-11T16:29:00Z
 ---
-A posting queue takes one small decision off your plate: when should this go out? You choose your times once, and after that every finished post can take the next free one with a single button.
+A social media queue is a set of posting times you choose once. After that, every finished post can take the next free time with a single button, so you don't have to stop and wonder when it should go out.
 
 Setting it up takes about five minutes. It's also helpful to know how Capybaroar picks the slot, because that explains almost every "why did it go there?" moment.
 
 ::answer
-In Capybaroar, open **Settings**, then **Queue**, add the times you want to post each week, and press **Save**. When a post is ready, press **Add to queue** in the editor. It's scheduled for the earliest saved time that doesn't already have a post, looking up to 8 weeks ahead.
+To use a social media queue in Capybaroar, open **Settings**, then **Queue**, add the times you want to post each week, and press **Save**. When a post is ready, press **Add to queue** in the editor. It's scheduled for the earliest saved time that doesn't already have a post, looking up to 8 weeks ahead.
 
 - Drafts don't hold a slot. Only scheduled posts do.
 - The times follow your workspace's time zone.
 - Owners and admins set the times, and editors can use them.
 ::end
 
-## Set your posting times
+## How to Set Up a Social Media Queue
+
+To set up your queue, save the times you want to post each week in your workspace settings.
 
 1. Open **Settings**, then **General**, and check the time zone. Queue times use this one, so it's worth ten seconds before you go on.
 2. Go to **Settings**, then **Queue**.
@@ -41,9 +43,9 @@ A preset replaces the times you had, and Capybaroar asks before it does that. **
 
 If you're unsure how many times to pick, go for fewer than you think. Three slots you can fill feel good every week, and empty ones tend to feel like homework.
 
-## Add a post to the next free slot
+## How to Add a Post to the Next Available Slot
 
-When a post is written and looks right in the preview, press **Add to queue**. The post shows up on your calendar at its new time, where you can still open it, change it or drag it to another day.
+To add a post to the next available slot, press **Add to queue** in the editor once it looks right in the preview. The post shows up on your calendar at its new time, where you can still open it, change it or drag it to another day.
 
 The queue works in a few other places too, which saves you from choosing times over and over:
 
@@ -52,11 +54,11 @@ The queue works in a few other places too, which saves you from choosing times o
 - **Evergreen posts.** A repeat of an older post takes a queue slot when its turn comes. Here's [how evergreen posts work](/blog/evergreen-content-queues-how-to-recycle-your-best-posts).
 - **The AI agent.** Ask it to plan posts "at my next queue times".
 
-::capy calendar | Your queue fills the calendar for you | Set the times once, press Add to queue, and watch each post land in the next open spot. | /posting-queue | See the posting queue
+::capy calendar | See your queued posts on the calendar | Set the times once, press Add to queue, and watch each post land in the next open spot. | /posting-queue | See the posting queue
 
-## How the next slot is chosen
+## How Does Capybaroar Choose the Next Available Slot?
 
-Capybaroar walks through your saved times, starting a minute from now, and takes the first one that has no scheduled post at that exact minute. Say it's Monday at 10:00, and your queue has 9:00 and 17:00 every weekday:
+The next available slot is the first of your saved times that has no scheduled post at that exact minute. Capybaroar looks through your times in order, starting a minute from now. Say it's Monday at 10:00, and your queue has 9:00 and 17:00 every weekday:
 
 | Queue time | What's there | Result |
 |---|---|---|
@@ -69,9 +71,9 @@ The draft on Tuesday is the one to watch. Drafts don't hold their time, because 
 
 The exact minute matters too. A post you scheduled by hand for 9:05 doesn't fill the 9:00 slot, so two posts could go out five minutes apart. When you pick a time by hand, use one of your queue times to avoid that.
 
-## When it's better to choose the time yourself
+## Queue vs Scheduling by Hand: When to Use Each
 
-The queue is great for posts that are good any day. Some posts need a certain moment, and those are better scheduled by hand:
+Use the queue for posts that are good any day, and schedule by hand when a post needs a certain moment. These are usually better by hand:
 
 - News, launches and event reminders
 - Anything that says "today" or "tomorrow"
@@ -80,11 +82,13 @@ The queue is great for posts that are good any day. Some posts need a certain mo
 
 In the editor, the **Best time** chips offer a few good hours, and pressing one fills in the date and time for you. If you'd like the general patterns by network, we keep a free page on the [best time to post](/tools/best-time-to-post).
 
-::note One queue for the whole workspace
+::note Your brands and channels share one queue
 All your brands and channels share the same queue times. If you manage several clients, a post for client A takes a slot that client B could have used. Adding more times each day solves it for most teams. You can also use the queue for one client and pick times by hand for the others.
 ::end
 
-## Fix the messages you might see
+## How to Fix Common Queue Errors
+
+You can fix both queue errors by adding times to your queue in **Settings**. The last two rows cover things that can look like an error and usually aren't.
 
 | What you see | Why | What to do |
 |---|---|---|
@@ -93,22 +97,22 @@ All your brands and channels share the same queue times. If you manage several c
 | The time looks an hour or more off | The editor shows times in your browser's time zone, and the queue uses the workspace's | Check the workspace's time zone in **Settings**, then **General**. If you're traveling, that's usually the reason |
 | The post says In review | Its brand needs approval, and you're an editor | Nothing's wrong. It goes out at its time once it's approved |
 
-## Fill a whole week in one sitting
+## How to Queue a Week of Social Media Posts
 
-A queue is most useful when you write several posts together, because you stay in one mood and don't stop to think about dates. That's one of the [benefits of working in batches](/blog/benefits-of-bulk-scheduling-social-posts).
+To queue a week of posts, count your free slots, write that many posts in one sitting and add each one to the queue. Writing them together helps because you stay in one mood and don't stop to think about dates. That's one of the [benefits of scheduling posts in bulk](/blog/benefits-of-bulk-scheduling-social-posts).
 
 1. Look at the calendar and count your free slots for next week.
 2. Write that many posts, and press **Add to queue** after each one.
-3. Open the week view and read them in order. Two similar posts in a row? Drag one to another day.
+3. Open the week view and read them in order. If two similar posts are in a row, drag one to another day.
 4. Leave one slot empty if you can, so there's room for something that comes up.
 
-Put the easiest post first. Seeing one land on the calendar makes the next one feel lighter. If you already have a stack of photos ready, [bulk scheduling](/bulk-scheduling) goes even faster.
+Try writing the easiest post first, because seeing one land on the calendar makes the next one feel lighter. If you already have a stack of photos ready, [bulk scheduling](/bulk-scheduling) goes even faster.
 
 ::product arrowsterr | If you run out of ideas for your slots, a list of what people search for in your field gives you topics for articles and posts alike.
 
-## Three slots are plenty for now
+## Conclusion
 
-Save three times for next week and queue one post today. You can always add more once those feel comfortable, and a calm rhythm you can keep up is a lovely place to start. Happy queueing.
+A social media queue works best when it only holds times you can fill. For a gentle start, save three times for next week and queue one post today. You can always add more once those feel comfortable, and a calm rhythm you can keep up is a lovely place to start. Happy queueing.
 
 ## FAQ
 
@@ -118,8 +122,8 @@ No. Queued posts keep the date and time they were given. New times apply to the 
 ### What happens if I delete a queued post?
 Its slot opens up, and the next post you add can take it. The other posts stay where they are.
 
-### Can each channel have its own queue?
+### Can each social media channel have its own queue?
 Not today. The queue belongs to the whole workspace. For different times per channel, make separate posts and pick each time yourself.
 
-### Which plans have the queue?
+### Which Capybaroar plans have the queue?
 All of them, starting with [Solo at $15 a month](/pricing), and it's in the 14-day trial too.

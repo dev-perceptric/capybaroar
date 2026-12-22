@@ -1,5 +1,5 @@
 ---
-title: How to Generate Leads With LinkedIn Carousels (2027 Guide)
+title: How to Generate Leads with LinkedIn Carousels (2027 Guide)
 desc: How to use LinkedIn carousels for lead generation: topics that attract buyers, a slide-by-slide outline, post text to copy, and how to follow up.
 keyword: linkedin carousels lead generation
 tags: linkedin, carousels, lead generation, document posts
@@ -120,7 +120,7 @@ With Capybaroar, our own scheduler, you can do this ahead of time. Attach the PD
 
 Pick a time when you'll be free for half an hour afterwards, because a quick answer to the first comments shows people there's someone friendly behind the pages.
 
-## How to Follow Up With Leads From a LinkedIn Carousel
+## How to Follow Up with Leads from a LinkedIn Carousel
 
 To follow up with leads from a LinkedIn carousel, answer the comments and write to the people who fit within a day or two. It's easy to publish, enjoy the likes and move on, but the customers usually come from this part:
 

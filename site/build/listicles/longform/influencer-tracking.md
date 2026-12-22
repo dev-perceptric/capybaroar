@@ -34,7 +34,7 @@ The right influencer tracking metrics depend on your goal, so agree on one goal 
 
 Try to keep one goal per campaign. A creator who's wonderful at making people laugh may send few clicks, and that's fine if you hired them so people would remember you.
 
-## How to Track Influencer Sales With Links and Codes
+## How to Track Influencer Sales with Links and Codes
 
 To track influencer sales, give each creator their own labeled link and discount code. Instagram won't tell you which creator sent a buyer to your shop. A labeled link does, because the label travels with the visitor into your website analytics. The labels are called UTM tags, and [Google asks for three of them](https://support.google.com/analytics/answer/10917952): source, medium and campaign. A fourth, content, is handy for telling creators apart.
 
@@ -65,7 +65,7 @@ An influencer tracking spreadsheet works better with one row per post than one r
 
 The last column may look soft, but it's often the one that decides. A creator with average numbers who answers quickly and follows the brief can be worth more to you than a star who doesn't.
 
-## How to Get Instagram Insights From Influencers
+## How to Get Instagram Insights from Influencers
 
 Reach, saves and Story results are private to the influencer, so you'll have to ask for them. You can only count likes and comments on a public post yourself. Even on a Collab post, where you both appear as authors, [Meta says collaborators generally can't get that post's data through its API](https://developers.facebook.com/docs/instagram-platform/overview).
 
@@ -140,7 +140,7 @@ A paid influencer tracking tool starts to make sense once you're past ten or so 
 
 Modash says it collects creator content automatically without creators signing up, which removes the screenshot step. That's a real help with fifty creators, and more than you need for three.
 
-## How to Get Started With Influencer Tracking
+## How to Get Started with Influencer Tracking
 
 The easiest way to start influencer tracking is with your next creator, so you don't need to rebuild past campaigns. Make one labeled link and one code for the next person you work with, add their row to a fresh sheet, and send the message above a week after they post. After four or five rows you'll see a pattern, and choosing who to call next will feel a lot less like guessing. If you're still looking for those people, our [starter guide to influencer marketing](/blog/influencer-marketing-for-small-brands-a-starter-guide) picks up right there.
 

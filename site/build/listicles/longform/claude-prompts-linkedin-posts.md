@@ -74,7 +74,7 @@ We carried it back down two flights of stairs. The new one took 9 days, and the 
 I measure twice now: once to order, and once the morning after the plasterer leaves.
 ::end
 
-## How to Write LinkedIn Advice Posts With Claude
+## How to Write LinkedIn Advice Posts with Claude
 
 The easiest advice posts start from something you already explain to people, so these three prompts ask for your own answers and steps.
 

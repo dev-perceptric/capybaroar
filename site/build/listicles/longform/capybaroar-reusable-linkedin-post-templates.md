@@ -19,7 +19,7 @@ In Capybaroar's post editor, write your template with blanks in brackets, select
 - To reuse a post you've already published, press **Post again**, which makes a fresh draft from it.
 ::end
 
-## How to Turn Your Own Posts Into LinkedIn Templates
+## How to Turn Your Own Posts into LinkedIn Templates
 
 The best LinkedIn template is usually a post that already worked for you, with the details taken out. Look through your last few months and choose two or three that [got real comments](/blog/how-to-write-a-linkedin-post-that-gets-comments), or that you enjoyed writing.
 
@@ -133,7 +133,7 @@ To save a LinkedIn post template in Capybaroar, write it in a new post, select t
 
 It's a slightly dull job, and you only need to do it once for each template.
 
-## How to Avoid Posting a Template With Empty Blanks
+## How to Avoid Posting a Template with Empty Blanks
 
 To avoid posting an unfinished template, end each one with XX and let Capybaroar warn you when the XX is still there. That makes it much less likely that a post goes out saying "Hi [first name]", and it takes one setting.
 

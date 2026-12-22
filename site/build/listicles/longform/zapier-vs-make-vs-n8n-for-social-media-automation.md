@@ -85,7 +85,7 @@ If you're leaning toward n8n, our list of [workflows worth building](/blog/n8n-s
 
 ::shot n8n | home
 
-## Do You Need Zapier, Make or n8n With a Scheduler?
+## Do You Need Zapier, Make or n8n with a Scheduler?
 
 You may not need any of the three, because your social media scheduler sometimes has the job built in already, and that's one less thing to look after. In Capybaroar (our own tool), these run without any outside help:
 

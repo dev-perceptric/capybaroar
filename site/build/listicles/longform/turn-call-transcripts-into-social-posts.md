@@ -1,6 +1,6 @@
 ---
-title: How to Turn Call Transcripts Into Social Posts
-desc: Turn sales and customer calls into social posts in six steps, with a consent message, two AI prompts, an example and a privacy check before you publish.
+title: How to Turn Call Transcripts into Social Posts
+desc: How to turn call transcripts into social posts in six steps, with a consent message, two AI prompts, an example post and a privacy check to run first.
 keyword: turn call transcripts into social posts
 tags: transcripts, repurposing, ai
 kind: tutorial
@@ -10,7 +10,7 @@ publish: 2027-01-26T10:57:00Z
 ---
 Your best post this month may already exist, somewhere around minute 23 of a call you had last week. People explain things more clearly when they're talking to one person, and a transcript lets you keep that explanation and share it.
 
-This works for sales calls, onboarding calls, interviews and even a voice memo to yourself. Other people's privacy needs the most care, so we'll begin there.
+You can turn call transcripts into social posts from sales calls, onboarding calls, interviews and even a voice memo to yourself. Other people's privacy needs the most care, so we'll begin there.
 
 ::answer
 Record the call with permission, turn it into text, take out anything private, then ask an AI assistant to find the moments worth sharing. Pick two or three, write each as a short post in your own words, and check them against the transcript before you publish.
@@ -19,19 +19,19 @@ Record the call with permission, turn it into text, take out anything private, t
 - One hour of talk usually holds a few good posts, so don't force ten.
 ::end
 
-## 1. Ask before you record
+## Step 1: Ask for Permission to Record the Call
 
-Rules about recording calls differ between countries, and in some places everyone on the call has to agree. Asking everyone, every time, keeps you on the safe side and it's also polite. Try putting a line in the calendar invite, then saying it once more at the start.
+Ask everyone on the call for permission before you record it. The rules differ between countries, and in some places everyone has to agree, so asking every time keeps you on the safe side. It's also polite. Try putting a line in the calendar invite, then saying it once more at the start.
 
-::copy For the calendar invite
+::copy Call recording notice for the calendar invite
 A quick note: I'd like to record this call so I can listen properly instead of typing. The recording stays inside [company]. I sometimes write short posts about questions that come up, and I never mention names or details. If you'd prefer no recording, tell me and I'll take notes by hand.
 ::end
 
 If you'd like to quote someone by name later, that's a separate question. Send them the exact words and ask for a yes in writing.
 
-## 2. Get the call into text
+## Step 2: Get a Transcript of the Call
 
-Your meeting tool may already make transcripts, so check there first. If it doesn't, these can help. Prices are from each company's site, read in December 2026.
+To get a call transcript, check your meeting tool first, because it may already make them. If it doesn't, these tools can help. Prices are from each company's site, read in December 2026.
 
 | Tool | What it does | Free plan | Paid from |
 |---|---|---|---|
@@ -42,17 +42,17 @@ Your meeting tool may already make transcripts, so check there first. If it does
 
 If you'd also like short clips of yourself talking, Descript is the handiest of these, because deleting a sentence in the text cuts it from the video too.
 
-## 3. Take out what isn't yours to share
+## Step 3: Remove Private Details from the Transcript
 
-Do this before you paste anything into an AI tool. Search the transcript for names, companies, prices, email addresses and phone numbers, and swap each for a plain word: "the customer", "their supplier", "a mid-sized firm".
+Remove names and other private details before you paste a transcript into an AI tool. Search the text for names, companies, prices, email addresses and phone numbers, and swap each for a plain word: "the customer", "their supplier", "a mid-sized firm".
 
 Then read it once for the details that search won't catch. "The only vegan bakery in Leiden" is as good as a name. If a story can't survive without that kind of detail, it needs the person's permission, or it stays private.
 
-## 4. Find the moments worth sharing
+## Step 4: Find Social Post Ideas in the Call Transcript
 
-Good moments tend to share a shape. A customer asks something you've heard before. You explain a tricky idea with a comparison that lands. Somebody disagrees, and both of you learn something. This prompt looks for those.
+Good post ideas in a transcript often start with a question you've heard before or a tricky idea you explained well. A moment where somebody disagreed and you both learned something can work too. This prompt looks for all of these.
 
-::prompt Find the good moments
+::prompt Find post ideas in a call transcript
 <transcript>
 [paste the cleaned transcript]
 </transcript>
@@ -67,13 +67,13 @@ I run [what you do] and I post for [who you want to reach]. Read the transcript 
 For each moment, give the exact words from the transcript, who said it (me or the customer), and one line on why it's interesting. If you find fewer than 6, give me fewer. Don't write the posts yet.
 ::end
 
-Asking for the exact words is what keeps this honest. Without it, an AI will sometimes give you a lovely quote that nobody said.
+Asking for the exact words matters, because without it an AI will sometimes give you a lovely quote that nobody said.
 
-## 5. Write the post around one moment
+## Step 5: Write a Social Post from One Call Moment
 
-Choose the moment that made you nod, and give the AI only that part of the transcript. The rest of the call would pull the post in too many directions.
+Write each social post around one moment from the call, and give the AI only that part of the transcript. The rest of the call would pull the post in too many directions.
 
-::prompt Write it up
+::prompt Turn one call moment into a social post
 Turn this moment from a call into a post for [network].
 
 What was said: [paste the exact words]
@@ -89,7 +89,7 @@ Here's an example with an invented call. Imagine you're a bookkeeper, and the tr
 
 Most of the post is already there:
 
-::copy From the call | linkedin
+::copy Example post from a call transcript | linkedin
 "I keep all my receipts, so I should be fine, right?"
 
 A customer asked me that last week, and I hear it a lot.
@@ -103,9 +103,11 @@ What's the oddest thing in your receipt box right now?
 
 The comparison came straight from the call. An AI wouldn't have come up with it, and it's the part people are likely to remember.
 
-## 6. Check it, then give it a slot
+## Step 6: Check and Schedule Your Call Post
 
-::checklist Before you schedule it
+Before you schedule the post, check it against the transcript and make sure nobody can be recognized.
+
+::checklist Checks before you schedule a post from a call
 - The customer couldn't recognize themselves, or they've said yes in writing
 - Every quote is in the transcript, word for word
 - The advice still holds for people in a different situation from this customer
@@ -117,24 +119,26 @@ It's also kind to wait a couple of weeks before posting. If the post goes out th
 
 A backlog helps with that. In Capybaroar you can save each finished moment as a draft, then press **Add to queue** when you're ready, and it takes the next free slot from [your posting times](/posting-queue). If you like working in Claude or ChatGPT, you can [connect them to Capybaroar](/mcp) and have the drafts saved to your calendar from the same chat where you wrote them. The steps are in [scheduling posts from Claude](/blog/how-to-schedule-posts-from-claude-with-the-capybaroar-mcp).
 
-::capy week | A few call moments, spread over your week | Save each post as a draft in Capybaroar, then give it a day when your readers are around. You'll see at a glance if two similar stories sit too close together. | /social-media-calendar | See the calendar
+::capy week | Spread your posts from calls over the week | Save each post as a draft in Capybaroar, then give it a day when your readers are around. You'll see at a glance if two similar stories sit too close together. | /social-media-calendar | See the calendar
 
 ::product omniscient | If most of your calls are sales calls, a CRM that keeps the meeting, the contact and the deal together makes it much easier to find that good moment again.
 
-## Make it a Friday habit
+## Conclusion
 
-Block 20 minutes at the end of the week, pick the one call you enjoyed most, and pull a single moment out of it. After a month you'll have four posts that no competitor could have written, since they weren't in the room. If you record video as well, [turning video transcripts into posts](/blog/turn-video-transcripts-into-social-posts) picks up where this leaves off. Enjoy listening back, because you probably explain things better than you think.
+To turn call transcripts into social posts, you need permission to record, a cleaned transcript and one good moment at a time.
+
+It's easier to keep up as a small habit, so try blocking 20 minutes at the end of the week, pick the one call you enjoyed most, and pull a single moment out of it. After a month you'll have four posts that no competitor could have written, since they weren't in the room. If you record video as well, [turning video transcripts into posts](/blog/turn-video-transcripts-into-social-posts) picks up where this leaves off. Enjoy listening back, because you probably explain things better than you think.
 
 ## FAQ
 
-### Can I post about a customer without asking?
+### Can I post about a customer call without asking?
 You can share a general lesson if nobody could work out who it was. For a name, a quote that points to them, or any detail that gives them away, ask first and keep their written yes.
 
-### Is it safe to paste a transcript into ChatGPT or Claude?
+### Is it safe to paste a call transcript into ChatGPT or Claude?
 Clean it first, and check your account's privacy settings and your company's rules. If the call covered health, legal or financial details, ask whoever is responsible for privacy before you use an AI tool.
 
-### The transcript is full of mistakes. Does that matter?
+### Does it matter if a call transcript has mistakes?
 A little. AI copes well with missing commas, but names, numbers and technical words are often wrong, so check those against the recording before you use them.
 
-### What if I don't have any calls?
+### What if I don't have any calls to transcribe?
 Record yourself answering a common question out loud for five minutes, as if a friend had asked. The transcript works the same way, and there's nobody's privacy to worry about.

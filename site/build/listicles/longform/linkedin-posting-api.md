@@ -38,7 +38,7 @@ The company Page route takes patience. You begin on a development tier, and movi
 
 One more thing for Pages: the person who signs in needs a role that can post there, such as admin or content admin. If a request is refused for no clear reason, that role is a good first place to look.
 
-## How to Post With the LinkedIn API
+## How to Post with the LinkedIn API
 
 Posting with the LinkedIn API takes six steps, from an empty app to a live post:
 
@@ -81,7 +81,7 @@ Three details are easy to miss:
 - **Special characters.** Brackets, asterisks, underscores and a few others mean something in LinkedIn's text format. If you don't put a backslash in front of them, your text can come out wrong or be refused.
 - **Mentions.** Typing @Name only makes plain text. A real mention [needs the person's or company's ID](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format?view=li-lms-2026-10), and the name has to match exactly, capitals included.
 
-## What Can You Post With the LinkedIn API?
+## What Can You Post with the LinkedIn API?
 
 LinkedIn's Posts API takes text, single images, several images, videos, documents, articles, polls and celebration posts. For documents, the limits are [100 MB and 300 pages](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api), the same as on the website.
 
@@ -92,7 +92,7 @@ A few limits surprise people, so it helps to know them before you plan your app:
 - **Scheduling.** A new post can only be created as published, and the page describes no time setting. To post on Thursday, your code has to wait until Thursday.
 - **Edits.** You can change the text and a few ad fields afterward. Swapping a picture means deleting the post and sending a new one.
 
-## Can You Get LinkedIn Post Analytics From the API?
+## Can You Get LinkedIn Post Analytics from the API?
 
 You can get post analytics from the LinkedIn API for company Pages, once LinkedIn has approved your app. The same access covers follower and visitor statistics. For personal profiles it's much tighter. Reading a member's own posts needs a permission called `r_member_social`, and [LinkedIn says](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview) it isn't taking requests for it at the moment.
 
@@ -123,7 +123,7 @@ If you'd rather not write code at all, the same actions are available to AI apps
 
 ::product perceptric | If the reason for the API was that nobody has time to post, handing LinkedIn to a team may solve it sooner than code will.
 
-## How to Get Started With the LinkedIn Posting API
+## How to Get Started with the LinkedIn Posting API
 
 To get started with the LinkedIn posting API, decide first whether you'll post to a profile or a Page, because that tells you which access you need. It helps to write down one sentence: "When [this happens], post [this] to [profile or Page]." If it says profile, add Share on LinkedIn to a new app and try the request above with a short test post, then delete it. If it says Page, start the access request today, since the waiting is the slow part.
 

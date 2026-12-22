@@ -113,7 +113,7 @@ LinkedIn Premium Company Page is a paid plan that adds features such as a list o
 
 It tends to make sense when one new customer covers the yearly price and someone on your team will look at the visitor list every week. If you're still working out what to post, that money will do more elsewhere. We go through the costs and benefits in our guide to [LinkedIn Premium Company Page](/blog/linkedin-premium-company-page).
 
-## How a Scheduling Tool Works With Your LinkedIn Page
+## How a Scheduling Tool Works with Your LinkedIn Page
 
 A scheduling tool takes care of regular posting, and you keep using LinkedIn's own features for the rest. Capybaroar, our own tool, is made for that posting side. It posts to your Page with up to 20 pictures or a PDF and adds the first comment. It also brings comments on your Page posts into one inbox, so you can like and answer them there.
 

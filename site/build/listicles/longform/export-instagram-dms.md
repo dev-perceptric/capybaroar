@@ -58,7 +58,7 @@ Screenshots are the quickest way to save one Instagram conversation, because a f
 
 Then write two lines about what was agreed. In six months you'll read those two lines first and may not need the pictures at all.
 
-## How to Keep a Log of Instagram Messages From Customers
+## How to Keep a Log of Instagram Messages from Customers
 
 A small table holds what customers told you better than a long export does. If you run a business, what you usually want from old messages is the handful of facts inside them: who asked, what they needed, and what you promised. You can paste this into any spreadsheet:
 
@@ -70,7 +70,7 @@ date,username,name,what they asked,what we agreed,follow up on,done
 
 Both rows are examples, so delete them before you start. If the same names keep coming back, it may be time to [send your Instagram leads to a CRM](/blog/sync-instagram-leads-to-your-crm), which is a program that keeps contacts and their history together.
 
-## Can You Export Instagram DMs With the API?
+## Can You Export Instagram DMs with the API?
 
 A developer can collect Instagram DMs through Meta's messaging API, and it suits ongoing records better than a one-time copy. An API is a way for one program to ask another for data. This one has some limits in [Meta's messaging docs](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api):
 

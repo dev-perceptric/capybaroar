@@ -97,7 +97,7 @@ If most of your posts are made to be repeated, SocialBee is the better tool. If 
 
 ::product claritia | Tips that do well on social can go straight into a newsletter, and this is where you'd write it and send it.
 
-## How to Tell if SocialBee Is Right for You
+## How to Tell If SocialBee Is Right for You
 
 SocialBee is right for you if a good share of your old posts are worth sharing again, and you can check that before you pay for anything. Copy your last 30 or so posts into a document, and let this prompt sort them.
 

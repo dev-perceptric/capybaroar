@@ -1,6 +1,6 @@
 ---
 title: How to Track Campaigns Across Channels
-desc: Track one campaign on every social channel: name it, tag each post and link, then compare engagements, clicks and sales in one simple sheet.
+desc: How to track campaigns across channels: choose one name, tag each post and link, then compare engagements, clicks and sign-ups in one simple sheet.
 keyword: track campaigns across channels
 tags: campaigns, utm links, analytics, capybaroar
 kind: tutorial
@@ -8,7 +8,7 @@ product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
 publish: 2027-03-26T08:12:00Z
 ---
-When a campaign runs on four channels at once, the hard part is telling which one brought people in. A small amount of setup before the first post goes out gives you that answer, and it's much easier than piecing it together afterward.
+When you track campaigns across channels, the hard part is telling which channel brought people in. A small amount of setup before the first post goes out gives you that answer, and it's much easier than piecing it together afterward.
 
 You'll need two labels. One goes on your posts, so you can see all of them as a group. The other goes on your links, so your website knows where each visitor came from.
 
@@ -20,15 +20,15 @@ To track a campaign across channels, give it one short name and use that name ev
 - Decide what counts as success before you start.
 ::end
 
-## Pick one goal and one name
+## How to Choose a Campaign Goal and Name
 
-A campaign usually exists to get people to do one thing, such as sign up, buy or visit. Choose that thing first, because it decides which number matters at the end. (If you're still planning, start with [how to structure a campaign](/blog/campaign-management-structure-track-launch).) If the goal is sign-ups, a post with few likes and twelve sign-ups is your best post.
+Before you track a campaign, choose the one thing you want people to do, such as sign up, buy or visit, and a short name to use everywhere. The goal comes first, because it decides which number matters at the end. If the goal is sign-ups, a post with few likes and twelve sign-ups is your best post. (If you're still planning, our guide to [campaign management](/blog/campaign-management-structure-track-launch) has a one-page brief to copy.)
 
 Then pick a name you'll still understand next year. A good rule is the thing plus the date, in lowercase with hyphens: `spring-class-apr27`. Short names are easier to type the same way every time, and that matters more than it sounds. Google Analytics treats `Spring-Class` and `spring-class` as [two different campaigns](https://support.google.com/analytics/answer/10917952).
 
-## Put every post in the campaign
+## How to Group Posts by Campaign in Your Scheduler
 
-In Capybaroar, a campaign is a colored label that holds a set of posts together, whichever channels they go to.
+To see all of a campaign's posts together, give each one the same campaign label in your scheduler. In Capybaroar, a campaign is a colored label that holds a set of posts together, whichever channels they go to.
 
 1. Open the calendar and press **Campaigns**, then **New campaign**. Type the name.
 2. When you write a post, choose the campaign from the **Campaign** menu in the post editor. You can make a new one there too.
@@ -37,13 +37,13 @@ In Capybaroar, a campaign is a colored label that holds a set of posts together,
 
 A post can belong to one campaign at a time. If you look after several brands, you can tie a campaign to one of them, so another client's post can't end up in it by accident.
 
-::capy week | Every campaign post in its own color | Filter the calendar to one campaign, and gaps on any channel are easy to see. | /social-media-calendar | See the calendar
+::capy week | See every post in a campaign, on every channel | Filter the calendar to one campaign, and gaps on any channel are easy to see. | /social-media-calendar | See the calendar
 
-## Give each channel its own link
+## How to Use UTM Tags for Each Social Channel
 
-UTM tags are short labels added to the end of a link. People don't need to do anything with them, but your analytics tool reads them when someone clicks. Say you run a pottery studio with a spring class. Your Instagram link would look like this:
+To see which channel sent a visitor, give each one its own link with UTM tags, which are short labels added to the end of a link. People don't need to do anything with them, and your analytics tool reads them when someone clicks. Say you run a pottery studio with a spring class. Your Instagram link would look like this:
 
-::copy One link with its tags
+::copy Example link with UTM tags for Instagram
 https://[yoursite.com]/spring-class?utm_source=instagram&utm_medium=social&utm_campaign=spring-class-apr27
 ::end
 
@@ -62,20 +62,22 @@ Google recommends filling in all three. If one is missing, it can show up as "(n
 
 Tagged links are long, so paste them into the post and press **Shorten links** in the editor. The short link still sends people to the full address with its tags, and Capybaroar counts the clicks. When one post goes to several channels, use the **Text for** menu to give each channel its own link.
 
-## Check the campaign while it's running
+## How to Check Campaign Progress While It's Running
 
-Press **Campaigns** on the calendar again, and you'll see how many of its posts are scheduled, published, failed or still drafts, along with the engagements so far. Click the campaign's name to show only its posts.
+To check on a running campaign in Capybaroar, press **Campaigns** on the calendar. You'll see how many of its posts are scheduled, published, failed or still drafts, along with the engagements so far. Click the campaign's name to show only its posts.
 
 Two quick looks a week are usually enough:
 
 - **Failed** should be zero. If it isn't, open the post to see the reason and send it again.
 - **Drafts** should shrink as the dates get closer. A draft won't go out by itself, and this is an easy one to miss in a busy launch week.
 
-## Compare the channels in one sheet
+## How to Compare Campaign Results Across Channels
 
-The campaign panel adds all channels together. To see them apart, click any published post on the calendar and read its results for each channel. Then bring in visits from Google Analytics: go to **Reports**, **Acquisition**, **Traffic acquisition**, and choose **Session campaign**. Menu names there move from time to time, so use the search box if yours looks different.
+To compare channels, put each one's posts, engagements, visits and sign-ups side by side in a small sheet. The campaign panel adds all channels together, so you'll collect these numbers one channel at a time.
 
-A small sheet is the easiest place for both. These numbers are made up to show how it reads:
+To see them apart, click any published post on the calendar and read its results for each channel. Then bring in visits from Google Analytics: go to **Reports**, **Acquisition**, **Traffic acquisition**, and choose **Session campaign**. Menu names there move from time to time, so use the search box if yours looks different.
+
+Here's what the finished sheet can look like. These numbers are made up to show how it reads:
 
 | Channel | Posts | Engagements | Visits | Sign-ups | Sign-ups per 100 visits |
 |---|---|---|---|---|---|
@@ -87,26 +89,26 @@ Instagram looks like the winner until you reach the sign-ups column. LinkedIn se
 
 With numbers this small, treat the result as a hint. Two sign-ups either way would change the story, so look for the same pattern in your next campaign before you move your whole budget.
 
-## What this method can miss
+## What Cross-Channel Campaign Tracking Can Miss
 
-No setup catches everything, and it helps to know where the gaps are before someone asks.
+Campaign tracking can miss people who come back later on another device, and it needs extra care where links can't be clicked or a network sends no numbers. It helps to know where the gaps are before someone asks.
 
 - **Links people can't click.** Instagram captions don't make links clickable, so put the tagged link on your [link in bio page](/link-in-bio) and mention it in the post.
 - **People who come back later.** Someone may see your post on their phone and sign up on a laptop two days after. That visit may not carry your tag.
 - **Networks that send no numbers.** TikTok, Discord, Telegram and WordPress don't send post results to Capybaroar yet, so add those by hand.
 - **Filters in Analytics.** Capybaroar's Analytics screen filters by channel and period, and it has no campaign filter today. Use the campaign panel for totals.
 
-One cheap fix covers part of this: ask "How did you hear about us?" on your sign-up form.
+One free fix covers part of this: ask "How did you hear about us?" on your sign-up form.
 
 ::product claritia | If your campaign also has an email and a sign-up form, using the same campaign name in both lets you compare them with your social posts.
 
-## Set up your next campaign in 15 minutes
+## Conclusion
 
-Choose the name, make the campaign, and build one tagged link per channel before you write a single post. Everything after that is ordinary posting. When it's over, you'll be able to say which channel earned its place, and our [30-day campaign plan](/blog/how-to-run-a-social-media-campaign-in-30-days) can help you fill the weeks in between.
+You can track campaigns across channels with one name, one campaign label and a tagged link for each channel. For your next campaign, try setting aside 15 minutes to do that before you write a single post, and everything after that is ordinary posting. When it's over, you'll be able to say which channel earned its place, and our [30-day campaign plan](/blog/how-to-run-a-social-media-campaign-in-30-days) can help you fill the weeks in between.
 
 ## FAQ
 
-### How long should I wait before I judge a campaign?
+### How long should I wait before I measure a campaign?
 Give the last post at least a week. Capybaroar reads a post's results after 1 hour, 1 day, 7 days and 30 days, so early totals will keep growing.
 
 ### Can I add old posts to a campaign?

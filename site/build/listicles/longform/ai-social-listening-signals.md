@@ -20,7 +20,7 @@ Social listening signals are posts and comments that tell you something worth ac
 - Read the original post before you act, since AI often misreads jokes and sarcasm.
 ::end
 
-## 8 AI Social Listening Signals With Examples
+## 8 AI Social Listening Signals with Examples
 
 AI can spot eight kinds of social listening signals, from people looking for a tool like yours to changes in your field. The examples here are invented, to show the kind of wording to look for. Say you make a meal planning app.
 
@@ -108,7 +108,7 @@ That's the part Capybaroar can help with. It has no listening feature, so it won
 
 ::product omniscient | When a signal turns out to be a person who might buy, put them somewhere you'll follow up, because a good conversation is easy to lose in a bookmark folder.
 
-## How to Get Started With AI Social Listening
+## How to Get Started with AI Social Listening
 
 To get started with AI social listening, pick three signals, set up two free alerts, and spend 10 minutes on it each morning for two weeks. At the end, look at your log and ask which ones led to something: a reply, a fix, a new post. Keep those and drop the rest. You'll likely find that listening for ten minutes a day changes what you post as well, and usually for the better.
 

@@ -1,5 +1,5 @@
 ---
-title: How to Research Trending Topics With AI for Social Media
+title: How to Research Trending Topics with AI for Social Media
 desc: How to research trending topics with AI in six steps: find trends with Claude or ChatGPT, check the sources, score each topic and turn the best into drafts.
 keyword: research trending topics with ai
 tags: ai, trends, capybaroar
@@ -19,7 +19,7 @@ Connect Capybaroar to Claude or another assistant that can search the web. Ask i
 - One trend a week is plenty for most brands.
 ::end
 
-## What You Need to Research Trending Topics With AI
+## What You Need to Research Trending Topics with AI
 
 To research trending topics this way, you need two tools, a short list and about twenty minutes.
 
@@ -37,7 +37,7 @@ https://app.capybaroar.com/api/mcp
 
 There's no key to copy this way. If you use another assistant, our [MCP page](/mcp) has the steps for each one, and [this guide to connecting Claude](/blog/how-to-connect-claude-to-your-social-media-calendar-with-mcp) explains every screen.
 
-## Step 2: Collect Topic Ideas From Comments and Search Data
+## Step 2: Collect Topic Ideas from Comments and Search Data
 
 AI finds better trending topics when you give it a few clues first, such as questions from your comments or your own search data. Try spending five minutes on two or three of these:
 
@@ -46,7 +46,7 @@ AI finds better trending topics when you give it a few clues first, such as ques
 - **Two or three trade sites.** In Capybaroar you can add their RSS feed under **Channels**, **Feeds**. Choose **Drafts** for new items, so each article waits for you as a draft and nothing goes out by itself. Treat these as reading, and delete the ones you don't use.
 - **Posts you scroll past.** If you've seen the same idea from four different people, write it down.
 
-## Step 3: Ask AI for Trending Topics With Sources
+## Step 3: Ask AI for Trending Topics with Sources
 
 Ask the AI for a list of trending topics with a link and a date for each one, because old news can easily look like a trend. This prompt does that:
 
@@ -77,7 +77,7 @@ Say you run a small bike repair shop. A viral clip of a famous rider scores 0 fo
 
 The fourth row can overrule the total. If a topic scores 0 for safety, it's kinder to everyone to let it go.
 
-## Step 5: Turn the Best Trending Topic Into Drafts
+## Step 5: Turn the Best Trending Topic into Drafts
 
 To turn your best topic into posts, stay in the same chat, so the assistant remembers the sources, and ask for one draft for each channel.
 
