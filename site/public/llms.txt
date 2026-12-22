@@ -1,6 +1,6 @@
 # Capybaroar
 
-> Capybaroar is an agentic social media platform: an AI agent plans and writes posts, and people schedule them to 14 networks (Instagram, Facebook, TikTok, LinkedIn profiles and Pages, YouTube, X, Threads, Pinterest, Bluesky, Mastodon, Discord) from one calendar. It has an MCP server and REST API on every plan.
+> Capybaroar is an agentic social media platform: an AI agent plans and writes posts, and people schedule them to 14 networks (Instagram, Facebook, TikTok, LinkedIn profiles and Pages, YouTube, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, WordPress) from one calendar. It has an MCP server and REST API on every plan.
 
 ## Get started
 - [What is Capybaroar?](https://docs.capybaroar.com/get-started/welcome/): Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar.

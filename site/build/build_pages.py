@@ -515,7 +515,7 @@ sched_body += section('teams', 'i-users', 'Teams', 'Many brands.', 'Clients appr
 sched_body += CLOSE.format(a='Your next month of posts,', b='planned today.')
 sched_faq = [
     ('Does Capybaroar post on its own?', 'Yes. Once a post is scheduled, Capybaroar publishes it at that time through each network\'s official API. You don\'t need to keep the app open.'),
-    ('Which networks can I schedule to?', 'LinkedIn profiles and Pages, Facebook Pages, Instagram, Threads, TikTok, YouTube, X, Pinterest, Bluesky, Mastodon and Discord.'),
+    ('Which networks can I schedule to?', 'LinkedIn profiles and Pages, Facebook Pages, Instagram, Threads, TikTok, YouTube, X, Pinterest, Bluesky, Mastodon, Discord, Telegram and WordPress.'),
     ('Can I schedule Instagram Reels and Stories?', 'Yes. Pick Post, Reel or Story in the composer. Reels can have their own cover. Facebook Reels work too.'),
     ('Can I schedule YouTube videos and TikToks?', 'Yes. YouTube gets its title, tags, visibility and thumbnail. TikTok gets who can watch and whether comments are on.'),
     ('How many posts can I schedule?', 'As many as you like. Every plan has unlimited scheduled posts.'),
