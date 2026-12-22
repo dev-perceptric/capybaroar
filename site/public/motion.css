@@ -19,7 +19,8 @@
 .ai-me{align-self:flex-end;max-width:85%;padding:9px 13px;border-radius:14px 14px 4px 14px;background:#f4f4f4;color:var(--ink)}
 .ai-win.ai-cl .ai-me{background:#f0eee6}
 .ai-used{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray)}
-.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--y)}
+/* The app the AI is using: Capybaroar's own icon, never a dot */
+.ai-dot{flex:none;width:18px;height:18px;border-radius:5px;background:url(icon.svg) center/cover}
 .ai-say{color:var(--ink-2)}
 .ai-week{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .ai-week li{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:var(--panel);box-shadow:var(--sh-chip);min-width:0}

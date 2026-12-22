@@ -1,7 +1,7 @@
 """The homepage's features, line figures and layout. Runs last, from build_home_v2.py, on the finished index.html.
 
 - Hero: two scheduled posts on each side, a calendar drifting behind, and one switch for all motion.
-- Networks become one moving row, and every feature gets a tile with a small live view of the app (TILES).
+- Networks become one moving row, and every feature gets a tile with a small live view of the app (home_tiles.py).
 - The AI section keeps three chat cards. "For builders" and "Who it's for" follow. The MCP setup guide lives on /mcp.
 - Pricing keeps the slider and the plans, with a line figure on each plan and each plan's list folded.
 
@@ -11,9 +11,10 @@ Figures are in public/figures (figure.js loads them, home-v3.css colors them).
 Change this file and run python3 site/build/build_home_v2.py; index.html is written over on every build.
 """
 import os, re
+import home_tiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '1'  # bump when home-v3.css or figures/ change, so browsers fetch the new files
+VER = '2'  # bump when home-v3.css or figures/ change, so browsers fetch the new files
 
 
 def ico(name):
@@ -82,57 +83,7 @@ NETROW = f'''<!-- Networks -->
 <div class="nr-w"><div class="nr-mv">{row()}{row(True)}</div></div>
 </section>'''
 
-# ---------- Every feature, with a small live view of it ----------
-def n(name):
-    return f'<svg class="nl"><use href="#n-{name}"/></svg>'
-
-
-def cal():
-    posts = [('Mon', 'instagram', 'Reel', '9:00', ''), ('Tue', 'tiktok', 'Video', '11:30', 'a'), ('Wed', 'youtube', 'Short', '1:00', ''), ('Thu', 'linkedin', 'PDF', '4:30', 'a'),
-             ('Fri', 'x', 'Thread', '9:30', ''), ('Sat', 'pinterest', 'Pin', '10:00', 'a'), ('Sun', 'facebook', 'Story', '8:30', '')]
-    return '<span class="u-cal">' + ''.join(
-        f'<span><small>{d}</small><b>{7 + i}</b><i class="{"by-a" if a else ""}" style="--i:{i};--at:{(i * 5) % 7}">{n(net)}<b>{k}</b><small>{t}</small>{"<em>Agent</em>" if a else ""}</i></span>'
-        for i, (d, net, k, t, a) in enumerate(posts)) + '</span>'
-
-
-def rows(items, cls=''):
-    return f'<span class="u-rows {cls}">' + ''.join(f'<span style="--i:{i}">{x}</span>' for i, x in enumerate(items)) + '</span>'
-
-
-KINDS = ['Reels', 'Stories', 'Carousels', 'TikToks', 'Shorts', 'Threads', 'Polls', 'PDFs', 'Pins', 'Photos', 'First comments']
-TILES = [
-    (4, '/social-media-calendar', 'Content calendar', 'See every Reel, TikTok, Short and post in one place, whether you wrote it or your agent did.', cal()),
-    (2, '/social-media-scheduler', 'Post everywhere at once', 'Write one post and send it to all your networks together.',
-     '<span class="u-box"><b>Launch week is here!</b><small>One post, six networks</small></span><span class="u-nets">'
-     + ''.join(f'<i style="--i:{i}">{n(x)}</i>' for i, x in enumerate(('instagram', 'tiktok', 'facebook', 'youtube', 'linkedin', 'x'))) + '</span>'),
-    (2, '/social-media-scheduler', 'Every kind of post', 'From Reels to polls, so you rarely need to open another app.',
-     '<span class="u-kinds">' + ''.join(f'<i style="--i:{i}">{k}</i>' for i, k in enumerate(KINDS)) + '</span>'),
-    (4, '/social-media-scheduler', 'Made for each network', 'Pick the format, title, cover and first comment for each one, and the others stay as they are.',
-     '<span class="u-each">' + ''.join(f'<span><b>{n(x)}{t}</b>' + ''.join(f'<small>{a}<i>{b}</i></small>' for a, b in o) + '</span>' for x, t, o in (
-         ('instagram', 'Instagram', (('Format', 'Reel'), ('First comment', '#latteart'))),
-         ('youtube', 'YouTube', (('Title', 'The perfect pour'), ('Visibility', 'Public'))),
-         ('linkedin', 'LinkedIn', (('PDF title', 'Latte art guide'), ('First comment', 'Save it for later')))))
-     + '</span>'),
-    (2, '/posting-queue', 'Posting queue', 'Pick your times once. After that, each new post takes the next open one.',
-     rows([f'<small>{d} 9:00</small><b>{t}</b>' for d, t in (('Mon', 'New roast is in'), ('Tue', 'Meet the baker'), ('Wed', 'Morning pour'))] + ['<small>Thu 9:00</small><b class="u-slot"><i>Open time</i><i>Weekend menu</i></b>'], 'u-q')),
-    (2, '/post-approval', 'Roles and approvals', 'Clients approve or leave a note from a link, with no account to make. Comes with Pro and Agency.',
-     '<span class="u-box"><b>Launch week is here!</b><small>Drafted by your agent</small><span class="u-yes"><i>Approve</i><i>Reject</i></span></span><span class="u-roles"><i>Owner</i><i>Admin</i><i>Editor</i><i>Client</i></span>'),
-    (2, '/social-media-analytics', 'Analytics', 'See your reach, your top posts and the best times to post on each channel.',
-     '<span class="u-ana"><span><small>Reach</small><b>24.8k</b></span><span><small>Engagement rate</small><b>4.6%</b></span></span><span class="u-bars">' + ''.join(f'<i style="--i:{i};--h:{h}%"></i>' for i, h in enumerate((34, 48, 40, 62, 55, 78, 100, 70, 84))) + '</span>'),
-    (3, '/social-media-scheduler', 'Know what went out', "See what posted, what didn't and why. You can send a failed post again in one click.",
-     rows([f'{n(x)}<b>{t}</b><small>{h}</small>{st}' for x, t, h, st in (
-         ('instagram', 'Reel', '9:00', '<em class="sent">Posted</em>'), ('tiktok', 'Video', '9:01', '<em class="sent">Posted</em>'),
-         ('youtube', 'Short', '9:02', '<em class="miss">Too long</em>'), ('x', 'Thread', '9:03', '<em class="u-re"><i>Trying again</i><i>Posted</i></em>'))], 'u-log')),
-    (3, '/social-media-inbox', 'Inbox', 'Answer comments, mentions and messages in one list. AI can suggest the first reply.',
-     rows([f'{n(x)}<span><b>{w}</b><small>{t}</small></span>' for x, w, t in (('instagram', 'Priya', 'Do you deliver on Sundays?'), ('facebook', 'Tom', 'Booked for Friday, thanks!'))]
-          + [f'{ico("i-spark")}<span><b>Suggested reply</b><small>We do, from 8 to noon!</small></span>'], 'u-in')),
-    (2, '/media-library', 'Media library', 'Keep photos, videos and PDFs together, ready for any post.',
-     '<span class="u-media">' + ''.join(f'<i>{ico(i)}<small>{t}</small></i>' for i, t in (('i-image', 'menu.jpg'), ('i-video', 'pour.mp4'), ('i-file', 'guide.pdf'), ('i-video', 'tour.mp4'), ('i-image', 'team.jpg'), ('i-image', 'cups.png'))) + '</span>'),
-    (2, '/bulk-scheduling', 'Bulk scheduling', 'Bring up to 500 posts in one CSV file. Every row is checked before it saves.',
-     rows([f'{ico("i-file")}<b>december.csv</b><small>31 rows</small>', '<span class="u-load"></span>', f'{ico("i-check-circle")}<b>31 posts ready</b>'], 'u-bulk')),
-    (2, '/link-in-bio', 'Link in bio', 'Send people to your shop, your videos and your latest posts from one page.',
-     '<span class="u-bio"><b>M</b><i>Order online</i><i>Watch the tour</i><i>Visit the shop</i></span>'),
-]
+# ---------- Every feature, with a small live view of it (home_tiles.py) ----------
 tiles = f"""<!-- Every feature -->
 <section id="everything" class="band-gray" aria-labelledby="feat-title">
 <div class="wrap">
@@ -140,8 +91,7 @@ tiles = f"""<!-- Every feature -->
 <p class="tag">{ico("i-grid")}Everything in one place</p>
 <h2 id="feat-title">One workspace for all 14 networks. <span>Plan, approve and post together.</span></h2>
 </header>
-<div class="bt">{"".join(f"""
-<a class="bt-{w}" href="{href}"><h3>{t}</h3><p>{d}</p><span class="bt-ui" aria-hidden="true">{ui}</span></a>""" for w, href, t, d, ui in TILES)}
+<div class="bt">{home_tiles.html()}
 </div>
 </div>
 </section>"""
@@ -239,6 +189,7 @@ def recook(doc):
     doc = doc[:z] + ('<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>.</p>\n') + doc[z:]
     # files
     doc = doc.replace('</head>', f'<link rel="stylesheet" href="/home-v3.css?v={VER}">\n</head>', 1)
+    doc = re.sub(r'/(motion|home)\.css\?v=(\d+)', r'/\1.css?v=\2h', doc)
     doc = re.sub(r'/(site|motion)\.js\?v=(\d+)', r'/\1.js?v=\2h', doc)  # both answer the motion switch
     return one(doc, '</body>', f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n</body>')
 

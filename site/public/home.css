@@ -122,7 +122,8 @@ h1 span.dim,h2 span{color:var(--head-2)}
 .i-msg .nm{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px}
 .i-msg .nm time{margin-left:auto;font-weight:400;color:var(--faint);font-size:11px}
 .i-msg .sn{color:var(--gray);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.i-msg .dot{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none;box-shadow:0 0 0 1px var(--y-h)}
+.i-msg .dot{flex:none;padding:0 6px;border-radius:5px;background:var(--y-3);color:var(--y-ink);font-size:10.5px;font-weight:600;line-height:18px}
+.i-msg .dot::after{content:"New"}
 .i-msg.on{background:var(--y-1)}
 .i-msg.read .dot{visibility:hidden}
 .i-th{display:flex;flex-direction:column;min-width:0}
