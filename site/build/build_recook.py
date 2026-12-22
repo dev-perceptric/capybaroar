@@ -1,13 +1,13 @@
-"""The homepage's people, line figures and shorter layout. Runs last, from build_home_v2.py, on the finished index.html.
+"""The homepage's features, line figures and layout. Runs last, from build_home_v2.py, on the finished index.html.
 
-- Hero: two scheduled posts on each side, a calendar drifting behind, and one switch for all motion. No line figures here:
-  the capybara sits over the photo wall and the desk calendar over the plans.
-- Networks become one moving row. The AI section keeps three chat cards, and the MCP setup guide lives on /mcp.
-- "Built for you" and "Plan, post, reply" come back as photo cards and figure cards. A moving wall of photos shows who posts.
-- Pricing keeps the slider and the plans, with each plan's list folded. The feature grid under it is covered above.
+- Hero: two scheduled posts on each side, a calendar drifting behind, and one switch for all motion.
+- Networks become one moving row, and every feature gets a tile with a small live view of the app (TILES).
+- The AI section keeps three chat cards. "For builders" and "Who it's for" follow. The MCP setup guide lives on /mcp.
+- Pricing keeps the slider and the plans, with a line figure on each plan and each plan's list folded.
 
-Photos are in public/img/photos (Burst, credited in the footer). The people in them aren't customers, so the
-page never gives them a name or a quote. Figures are in public/figures (figure.js loads them, home-v3.css colors them).
+Every claim here comes from the app: networks.ts, billing.ts (approvals are on Pro and Agency), bulk.ts, api/events.ts and
+/api. Check the code before adding one. The four hero photos are in public/img/photos (Burst, credited in the footer).
+Figures are in public/figures (figure.js loads them, home-v3.css colors them).
 Change this file and run python3 site/build/build_home_v2.py; index.html is written over on every build.
 """
 import os, re
@@ -82,70 +82,114 @@ NETROW = f'''<!-- Networks -->
 <div class="nr-w"><div class="nr-mv">{row()}{row(True)}</div></div>
 </section>'''
 
-# ---------- Built for you ----------
-WHO = [
-    ('podcaster', 'A woman in headphones laughing into a podcast microphone', 760, 680, 'i-user', 'Creators', 'Post every day without living on your phone.',
-     'See your best times from your own results, and make pictures and short videos as you go.', 'See AI Studio', '/ai-studio'),
-    ('agency', 'Two women laughing over a laptop in a meeting room', 760, 680, 'i-users', 'Agencies', 'Every client in one calendar, with their own brand.',
-     'Your clients approve posts from a link, so they never need another account.', 'See brands and teams', '/brands-and-teams'),
-    ('cafe', 'A café owner in an apron, smiling with her arms crossed', 760, 680, 'i-spark', 'Small business', 'A week of posts from one message.',
-     "Tell the agent what's new, and it writes a week of drafts for you to check.", 'See the agent', '/ai-social-media-agent'),
-    ('team', 'A team planning around a table full of laptops and charts', 760, 680, 'i-layers', 'Teams', 'Launches your whole team can work on.',
-     'Give each person a role, and keep every launch post together in one campaign.', 'See approvals', '/post-approval'),
+# ---------- Every feature, with a small live view of it ----------
+def n(name):
+    return f'<svg class="nl"><use href="#n-{name}"/></svg>'
+
+
+def cal():
+    posts = [('Mon', 'instagram', 'Reel', '9:00', ''), ('Tue', 'tiktok', 'Video', '11:30', 'a'), ('Wed', 'youtube', 'Short', '1:00', ''), ('Thu', 'linkedin', 'PDF', '4:30', 'a'),
+             ('Fri', 'x', 'Thread', '9:30', ''), ('Sat', 'pinterest', 'Pin', '10:00', 'a'), ('Sun', 'facebook', 'Story', '8:30', '')]
+    return '<span class="u-cal">' + ''.join(
+        f'<span><small>{d}</small><b>{7 + i}</b><i class="{"by-a" if a else ""}" style="--i:{i};--at:{(i * 5) % 7}">{n(net)}<b>{k}</b><small>{t}</small>{"<em>Agent</em>" if a else ""}</i></span>'
+        for i, (d, net, k, t, a) in enumerate(posts)) + '</span>'
+
+
+def rows(items, cls=''):
+    return f'<span class="u-rows {cls}">' + ''.join(f'<span style="--i:{i}">{x}</span>' for i, x in enumerate(items)) + '</span>'
+
+
+KINDS = ['Reels', 'Stories', 'Carousels', 'TikToks', 'Shorts', 'Threads', 'Polls', 'PDFs', 'Pins', 'Photos', 'First comments']
+TILES = [
+    (4, '/social-media-calendar', 'Content calendar', 'See every Reel, TikTok, Short and post in one place, whether you wrote it or your agent did.', cal()),
+    (2, '/social-media-scheduler', 'Post everywhere at once', 'Write one post and send it to all your networks together.',
+     '<span class="u-box"><b>Launch week is here!</b><small>One post, six networks</small></span><span class="u-nets">'
+     + ''.join(f'<i style="--i:{i}">{n(x)}</i>' for i, x in enumerate(('instagram', 'tiktok', 'facebook', 'youtube', 'linkedin', 'x'))) + '</span>'),
+    (2, '/social-media-scheduler', 'Every kind of post', 'From Reels to polls, so you rarely need to open another app.',
+     '<span class="u-kinds">' + ''.join(f'<i style="--i:{i}">{k}</i>' for i, k in enumerate(KINDS)) + '</span>'),
+    (4, '/social-media-scheduler', 'Made for each network', 'Pick the format, title, cover and first comment for each one, and the others stay as they are.',
+     '<span class="u-each">' + ''.join(f'<span><b>{n(x)}{t}</b>' + ''.join(f'<small>{a}<i>{b}</i></small>' for a, b in o) + '</span>' for x, t, o in (
+         ('instagram', 'Instagram', (('Format', 'Reel'), ('First comment', '#latteart'))),
+         ('youtube', 'YouTube', (('Title', 'The perfect pour'), ('Visibility', 'Public'))),
+         ('linkedin', 'LinkedIn', (('PDF title', 'Latte art guide'), ('First comment', 'Save it for later')))))
+     + '</span>'),
+    (2, '/posting-queue', 'Posting queue', 'Pick your times once. After that, each new post takes the next open one.',
+     rows([f'<small>{d} 9:00</small><b>{t}</b>' for d, t in (('Mon', 'New roast is in'), ('Tue', 'Meet the baker'), ('Wed', 'Morning pour'))] + ['<small>Thu 9:00</small><b class="u-slot"><i>Open time</i><i>Weekend menu</i></b>'], 'u-q')),
+    (2, '/post-approval', 'Roles and approvals', 'Clients approve or leave a note from a link, with no account to make. Comes with Pro and Agency.',
+     '<span class="u-box"><b>Launch week is here!</b><small>Drafted by your agent</small><span class="u-yes"><i>Approve</i><i>Reject</i></span></span><span class="u-roles"><i>Owner</i><i>Admin</i><i>Editor</i><i>Client</i></span>'),
+    (2, '/social-media-analytics', 'Analytics', 'See your reach, your top posts and the best times to post on each channel.',
+     '<span class="u-ana"><span><small>Reach</small><b>24.8k</b></span><span><small>Engagement rate</small><b>4.6%</b></span></span><span class="u-bars">' + ''.join(f'<i style="--i:{i};--h:{h}%"></i>' for i, h in enumerate((34, 48, 40, 62, 55, 78, 100, 70, 84))) + '</span>'),
+    (3, '/social-media-scheduler', 'Know what went out', "See what posted, what didn't and why. You can send a failed post again in one click.",
+     rows([f'{n(x)}<b>{t}</b><small>{h}</small>{st}' for x, t, h, st in (
+         ('instagram', 'Reel', '9:00', '<em class="sent">Posted</em>'), ('tiktok', 'Video', '9:01', '<em class="sent">Posted</em>'),
+         ('youtube', 'Short', '9:02', '<em class="miss">Too long</em>'), ('x', 'Thread', '9:03', '<em class="u-re"><i>Trying again</i><i>Posted</i></em>'))], 'u-log')),
+    (3, '/social-media-inbox', 'Inbox', 'Answer comments, mentions and messages in one list. AI can suggest the first reply.',
+     rows([f'{n(x)}<span><b>{w}</b><small>{t}</small></span>' for x, w, t in (('instagram', 'Priya', 'Do you deliver on Sundays?'), ('facebook', 'Tom', 'Booked for Friday, thanks!'))]
+          + [f'{ico("i-spark")}<span><b>Suggested reply</b><small>We do, from 8 to noon!</small></span>'], 'u-in')),
+    (2, '/media-library', 'Media library', 'Keep photos, videos and PDFs together, ready for any post.',
+     '<span class="u-media">' + ''.join(f'<i>{ico(i)}<small>{t}</small></i>' for i, t in (('i-image', 'menu.jpg'), ('i-video', 'pour.mp4'), ('i-file', 'guide.pdf'), ('i-video', 'tour.mp4'), ('i-image', 'team.jpg'), ('i-image', 'cups.png'))) + '</span>'),
+    (2, '/bulk-scheduling', 'Bulk scheduling', 'Bring up to 500 posts in one CSV file. Every row is checked before it saves.',
+     rows([f'{ico("i-file")}<b>december.csv</b><small>31 rows</small>', '<span class="u-load"></span>', f'{ico("i-check-circle")}<b>31 posts ready</b>'], 'u-bulk')),
+    (2, '/link-in-bio', 'Link in bio', 'Send people to your shop, your videos and your latest posts from one page.',
+     '<span class="u-bio"><b>M</b><i>Order online</i><i>Watch the tour</i><i>Visit the shop</i></span>'),
 ]
-WALL = [
-    [('bakery', 'instagram', 'Bakeries'), ('talk', 'youtube', 'Podcasters'), ('barber', 'tiktok', 'Barbers'), ('photographer', 'pinterest', 'Photographers'),
-     ('burger', 'facebook', 'Restaurants'), ('fitness', 'instagram', 'Fitness studios'), ('music', 'tiktok', 'Musicians'), ('poodle', 'threads', 'Pet shops'),
-     ('artist', 'bluesky', 'Designers')],
-    [('coffee', 'instagram', 'Coffee shops'), ('streamer', 'discord', 'Streamers'), ('boutique', 'facebook', 'Boutiques'), ('skate', 'tiktok', 'Skaters'),
-     ('makeup', 'youtube', 'Makeup artists'), ('dinner', 'instagram', 'Caterers'), ('concert', 'x', 'Event teams'), ('travel', 'pinterest', 'Travel creators'),
-     ('skincare', 'threads', 'Skincare brands')],
-]
-
-
-def wall_row(items, hidden=False):
-    lis = ''.join(f'<li>{photo(p, "", 440, 550)}<span><svg aria-hidden="true"><use href="#n-{n}"/></svg>{t}</span></li>' for p, n, t in items)
-    return f'<ul{" aria-hidden=true" if hidden else ""}>{lis}</ul>'
-
-
-wall = '<div class="wl">' + ''.join(f'<div class="wl-mv">{wall_row(w)}{wall_row(w, True)}</div>' for w in WALL) + '</div>'
-who = f'''<!-- Built for you -->
-<section id="who" aria-labelledby="who-title">
-<div class="wrap">
-<header class="head">
-<p class="tag">{ico("i-users")}Built for you</p>
-<h2 id="who-title">One tool. <span>However you post.</span></h2>
-</header>
-<div class="wh-grid">{"".join(f"""
-<article class="wh">{photo(p, alt, w, h)}<div class="wh-tx"><p class="wh-k">{ico(i)}{k}</p><h3>{t}</h3><p>{d}</p><a href="{href}">{link}{ico("i-arrow")}</a></div></article>""" for p, alt, w, h, i, k, t, d, link, href in WHO)}
-</div>
-</div>
-{fig("capy", "sec-fg wl-fg")}
-<h3 class="wl-t">For whatever you bake, film, play or sell</h3>
-{wall}
-</section>'''
-
-# ---------- Plan, post, reply ----------
-DO = [
-    ('domino', 'Posting queue', 'Set your times once', 'Each new post takes the next open time, so your week keeps filling up.', '/posting-queue'),
-    ('bubbles', 'Inbox', 'Every comment in one list', 'Answer comments and mentions without switching apps. You can start from a suggested reply.', '/social-media-inbox'),
-    ('bell', 'Approvals', 'A clear yes before it goes out', "A post that's waiting for approval stays put until your client or teammate says yes.", '/post-approval'),
-    ('tokens', 'Analytics', 'Know your best times', 'Compare reach and engagement for every channel, so you know what to make more of.', '/social-media-analytics'),
-    ('doors', 'Link in bio', 'One page for every link', 'Send people to your shop, your videos and your latest posts, and see what they tap.', '/link-in-bio'),
-    ('bricks', 'API and MCP', 'Build on top of it', 'Connect your own tools with the REST API, webhooks and MCP. They come with every plan.', '/api'),
-]
-does = f'''<!-- Plan, post, reply -->
+tiles = f"""<!-- Every feature -->
 <section id="everything" class="band-gray" aria-labelledby="feat-title">
 <div class="wrap">
 <header class="head">
 <p class="tag">{ico("i-grid")}Everything in one place</p>
-<h2 id="feat-title">Plan, post, reply. <span>Then see what worked.</span></h2>
+<h2 id="feat-title">One workspace for all 14 networks. <span>Plan, approve and post together.</span></h2>
 </header>
-<div class="do-grid">{"".join(f"""
-<a class="do" href="{href}">{fig(f)}<span class="do-tx"><small>{k}</small><b>{t}</b><span>{d}</span></span></a>""" for f, k, t, d, href in DO)}
+<div class="bt">{"".join(f"""
+<a class="bt-{w}" href="{href}"><h3>{t}</h3><p>{d}</p><span class="bt-ui" aria-hidden="true">{ui}</span></a>""" for w, href, t, d, ui in TILES)}
 </div>
 </div>
-</section>'''
+</section>"""
+
+# ---------- For builders ----------
+CURL = """curl https://app.capybaroar.com/api/v1/posts \\
+  -H "Authorization: Bearer cbr_..." \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "channel_ids": ["CHANNEL_ID"],
+    "text": "We just shipped the new calendar.",
+    "publish_at": "2027-01-12T09:00:00-05:00",
+    "mode": "schedule"
+  }'"""
+build = f"""<!-- For builders -->
+<section id="builders" aria-labelledby="build-title">
+<div class="wrap bd2">
+<div class="bd2-tx">
+<p class="tag">{ico("i-link")}For builders</p>
+<h2 id="build-title">Build on the same calendar. <span>API, MCP and webhooks.</span></h2>
+<p>Your scripts and your AI agents use the same calendar as your team, so everyone sees what's planned. It all comes with every plan.</p>
+<dl><div><dt>REST API</dt><dd>Posts, media, queue, inbox and analytics</dd></div><div><dt>MCP server</dt><dd>For Claude, ChatGPT, Cursor and more</dd></div><div><dt>Webhooks</dt><dd>Hear when a post goes out, fails or gets approved</dd></div></dl>
+<p class="bd2-go"><a class="btn" href="/api">Read the API docs</a><a class="btn ghost" href="/mcp">Set up MCP</a></p>
+</div>
+<div class="bd2-code"><p><b>Schedule a post</b><span>cURL</span></p><pre tabindex="0" aria-label="Example request"><code>{CURL.replace('"', "&quot;")}</code></pre><p class="bd2-ok">{ico("i-check-circle")}Goes on your calendar for Jan 12 at 9:00 AM</p></div>
+</div>
+</section>"""
+
+# ---------- Who it's for ----------
+WHO = [
+    ('i-user', 'Solo creators', 'Plan weeks of Reels, TikToks and posts in one sitting, or let your agent draft them and fill your queue.', 'See the agent', '/ai-social-media-agent'),
+    ('i-layers', 'Founders with a few brands', 'Give each brand its own channels, calendar and voice, and reach all of them from one login.', 'See brands and teams', '/brands-and-teams'),
+    ('i-users', 'Agencies and teams', 'Give each person a role, get client approval from a link and send reports with your logo on them.', 'See approvals', '/post-approval'),
+    ('i-bot', 'AI builders', 'Connect Claude, ChatGPT or your own code, and let it plan and post through the API or MCP.', 'See the API', '/api'),
+]
+who = f"""<!-- Who it's for -->
+<section id="who" aria-labelledby="who-title">
+<div class="wrap">
+<header class="head">
+<p class="tag">{ico("i-users")}Who it's for</p>
+<h2 id="who-title">One tool. <span>However you post.</span></h2>
+</header>
+<div class="wh-grid">{"".join(f"""
+<article class="wh">{ico(i)}<h3>{t}</h3><p>{d}</p><a href="{href}">{link}{ico("i-arrow")}</a></article>""" for i, t, d, link, href in WHO)}
+</div>
+</div>
+</section>"""
+PLAN_FIGS = ['month', 'capy', 'bell', 'doors']  # Solo's calendar, Creator's AI helper, Pro's approvals, Agency's clients
 
 
 # ---------- Assemble ----------
@@ -174,28 +218,25 @@ def recook(doc):
     g0, g1 = ai.index(cards[0]), ai.index(cards[5]) + len(cards[5])
     ai = ai[:g0] + '\n\n'.join(cards[i] for i in (0, 3, 2)) + ai[g1:]
     ai = one(ai, '<div class="ai-grid">', '<div class="ai-grid three">')
-    # networks and the setup guide make room for the row, the people and the figures
+    # networks and the setup guide make room for the row and the features
     a2, _ = section(doc, '<!-- Networks -->')
     _, b2 = section(doc, '<section id="mcp"')
-    doc = doc[:a] + NETROW + '\n\n' + ai + '\n\n' + who + '\n\n' + does + '\n\n' + doc[a2:a2] + doc[b2:].lstrip('\n')
+    doc = doc[:a] + NETROW + '\n\n' + tiles + '\n\n' + ai + '\n\n' + build + '\n\n' + who + '\n\n' + doc[a2:a2] + doc[b2:].lstrip('\n')
     # pricing
     a, b = section(doc, '<section id="pricing"')
     pr = doc[a:b].replace('<section id="pricing" class="band-gray"', '<section id="pricing"')
     pr, n = re.subn(r'<p class="plus">(.*?)</p>\n(<ul class="checks pfeats">.*?)\n</article>', r'<details class="pz-more"><summary>\1</summary>\2</details>\n</article>', pr, flags=re.S)
     assert n == 4, f'expected four plans, found {n}'
-    pr = one(pr, '<header class="head">\n<p class="tag">', '<header class="head">\n' + fig('month', 'sec-fg') + '\n<p class="tag">')
+    figs = iter(PLAN_FIGS)
+    pr, n = re.subn(r'<div class="pz-scene">.*?</div>(?=\n<p class="price">)', lambda m: '<div class="pz-fig">' + fig(next(figs)) + '</div>', pr, flags=re.S)
+    assert n == 4, f'expected four plan scenes, found {n}'
     i, j = pr.index('<div class="pz-every">'), pr.index('<p class="v2-compare">')
     doc = doc[:a] + pr[:i] + pr[j:] + doc[b:]
-    # questions and closing
-    mail = '<a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>.</p>\n'
-    a, b = section(doc, '<section id="faq"')
-    doc = doc[:a] + one(doc[a:b], mail, mail + photo('pug', 'A pug with its paws on a laptop', 860, 688, 'faq-ph') + '\n') + doc[b:]
-    doc = one(doc, '<div class="cx-text"><div>', '<div class="cx-text"><div><div class="cx-crew">' + photo('selfie', 'A man and his grandma smiling for a selfie', 240, 240)
-              + fig('capy', 'yl') + photo('friends', 'Friends laughing at a phone together', 240, 240) + '</div>')
+    # closing
+    doc = one(doc, '<div class="cx-text"><div>', '<div class="cx-text"><div>' + fig('capy', 'yl cx-fg'))
     a = doc.index('<footer class="foot">')
     z = doc.rindex('</div>', a, doc.index('</footer>', a))
-    doc = doc[:z] + ('<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>. '
-                     'The people in them aren\'t Capybaroar customers or staff.</p>\n') + doc[z:]
+    doc = doc[:z] + ('<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>.</p>\n') + doc[z:]
     # files
     doc = doc.replace('</head>', f'<link rel="stylesheet" href="/home-v3.css?v={VER}">\n</head>', 1)
     doc = re.sub(r'/(site|motion)\.js\?v=(\d+)', r'/\1.js?v=\2h', doc)  # both answer the motion switch
