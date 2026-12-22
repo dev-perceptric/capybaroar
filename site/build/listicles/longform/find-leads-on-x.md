@@ -6,7 +6,6 @@ tags: x, leads, search, outreach
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "x"}
-heroAlt: People from X narrowing down to one new lead
 publish: 2027-02-01T09:54:00Z
 ---
 Every day people on X ask for a recommendation, complain about a tool or say they've started a new job. If you know how to search for those posts, you can meet people at the moment they need some help, which is a much nicer way to begin than a cold message.

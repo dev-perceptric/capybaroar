@@ -6,7 +6,6 @@ tags: saas, b2b, strategy, linkedin, lead generation
 kind: guide
 product: omniscient
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
-heroAlt: A week on a calendar with posts for Facebook, Instagram and LinkedIn
 publish: 2027-01-27T09:05:00Z
 ---
 Software is hard to picture until you've seen it save someone an afternoon. That's what social media can do well for a SaaS company (one that sells software by subscription): it lets people watch your product solve their problem before they ever start a trial.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for crowdfunding campaigns', 'social media tools for crowdfunding', 'crowdfunding social media tools'],
     'title': '12 Best Social Media Tools for Crowdfunding Campaigns',
     'desc': 'Compare 12 social media tools for crowdfunding campaigns on pre-launch posts, launch-day scheduling, video clips and tracked links. See why Capybaroar leads.',
-    'heroAlt': 'A campaign countdown of teaser posts, launch-day posts and daily updates on a calendar, for the best social media tools for crowdfunding campaigns',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'capcut.com', 'chatgpt.com', 'bitly.com']},
     'leaders': ['canva', 'chatgpt'],
     'listH2': 'The 12 Best Social Media Tools for Crowdfunding Campaigns in 2027',

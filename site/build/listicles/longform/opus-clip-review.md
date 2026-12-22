@@ -7,7 +7,6 @@ kind: review
 tool: opusclip
 product: claritia
 cover: {"type": "review", "tool": "opus.pro", "bg": "yolk"}
-heroAlt: The OpusClip logo beside a list of good points and weak points
 publish: 2027-01-30T12:30:00Z
 ---
 One good hour of talking on camera can turn into two weeks of short clips, and OpusClip promises to do most of the cutting for you. Read on to see what it does well, how its credits work, and a small pricing quirk that could save you money.

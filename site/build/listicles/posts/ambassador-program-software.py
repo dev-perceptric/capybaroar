@@ -5,7 +5,6 @@ POST = {
     'keyword': 'ambassador program software',
     'title': '11 Best Ambassador Program Software of 2027',
     'desc': 'Compare 11 ambassador program tools in 2027 for brand, customer and employee ambassadors: recruiting, tasks, sharing, rewards, codes and tracking.',
-    'heroAlt': 'A week of posts shared by brand ambassadors on Instagram, TikTok, Facebook, YouTube and LinkedIn, for the best ambassador program software',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin']},
     'leaders': ['socialladder', 'influitive'],
     'listH2': 'The 11 Best Ambassador Program Software of 2027',

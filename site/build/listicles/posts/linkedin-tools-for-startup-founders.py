@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['LinkedIn tool for startup founders', 'LinkedIn tools for founders'],
     'title': '12 Best LinkedIn Tools for Startup Founders in 2027',
     'desc': 'Compare 12 LinkedIn tools for startup founders in 2027 for posts, analytics and outreach to customers, hires and investors. See why Capybaroar leads.',
-    'heroAlt': "A founder's week of scheduled LinkedIn posts next to an outreach sequence, for the best LinkedIn tools for startup founders in 2027",
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'lemlist.com', 'waalaxy.com', 'authoredup.com']},
     'leaders': ['taplio', 'lemlist'],
     'intro': '''<p>For a startup founder, LinkedIn does many jobs at once. Your posts tell buyers and investors what you are building, and they show candidates why they should join. The same profile is also where you reach out to the people you want to meet.</p>

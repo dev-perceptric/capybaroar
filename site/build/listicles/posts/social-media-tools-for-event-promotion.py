@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for event promotion', 'event promotion tools'],
     'title': '12 Best Social Media Tools for Event Promotion in 2027',
     'desc': 'Compare the 12 best social media tools for event promotion in 2027 by price and features, and see why Capybaroar leads for launches and conferences.',
-    'heroAlt': 'A countdown of event posts on one calendar, for the best social media tools for event promotion in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'canva.com', 'buffer.com', 'later.com']},
     'leaders': ['hootsuite', 'canva'],
     'intro': '''<p>An event lives or dies on who shows up. A launch, a conference, a workshop or a store opening needs posts weeks before the day, updates while it runs and a thank-you once it ends. Doing that by hand on every network is a lot of work for a small team.</p>

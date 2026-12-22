@@ -6,7 +6,6 @@ tags: linkedin, automation, scheduling, tools
 kind: guide
 product: perceptric
 cover: {"type": "settings", "network": "linkedin"}
-heroAlt: LinkedIn settings on a phone with one switch turned on
 publish: 2027-02-04T20:03:00Z
 ---
 You can put most of the work of LinkedIn posting on autopilot without risking your account, as long as you automate the publishing and keep the conversations for yourself. This guide shows you where that line is, six automations worth setting up, and the tools that do them.

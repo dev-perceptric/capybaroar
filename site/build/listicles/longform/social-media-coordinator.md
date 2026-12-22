@@ -6,7 +6,6 @@ tags: careers, teams, social media roles
 kind: definition
 product: arrowsterr
 cover: {"type": "steps", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-01T21:43:00Z
 ---
 A social media coordinator does a lot of the work you see on a company's accounts, and plenty that you don't. If you're thinking of applying for the job or hiring for it, you'll find out what fills their week, how the role differs from a manager's, and what to put in a job post.

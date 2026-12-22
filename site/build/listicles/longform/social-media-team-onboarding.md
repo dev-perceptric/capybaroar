@@ -6,7 +6,6 @@ tags: teams, onboarding, brand voice
 kind: guide
 product: libertino
 cover: {"type": "settings", "network": "linkedin"}
-heroAlt: LinkedIn settings on a phone with one switch turned on
 publish: 2027-03-02T18:24:00Z
 ---
 A new teammate can be writing posts you're happy to publish by the end of their second week, if the first few days are planned. The plan below takes them from "Where's the logo?" to running a channel in 30 days, and you can use it again for the next person.

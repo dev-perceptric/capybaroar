@@ -7,7 +7,6 @@ kind: pricing
 tool: typefully
 product: arrowsterr
 cover: {"type": "price", "tool": "typefully.com"}
-heroAlt: Three price plans with the Typefully logo and one plan picked
 publish: 2027-01-21T10:13:00Z
 ---
 Typefully has only three plans, so choosing one takes about two minutes. You'll need two facts about yourself: how many posts you publish in a month, and how many sets of accounts you look after.

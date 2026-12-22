@@ -5,8 +5,7 @@ keyword: social media content library
 tags: content library, evergreen content, planning
 kind: definition
 product: arrowsterr
-cover: {"type": "library"}
-heroAlt: A media library with two pictures picked for a post
+cover: {"type": "library", "take": 5}
 publish: 2027-02-09T14:31:00Z
 ---
 A social media content library turns the posts you've already made into a shelf you can pick from, so a busy week doesn't have to begin with an empty page. You'll see what belongs on that shelf, how a post moves through it, and how to set up your first ten entries.

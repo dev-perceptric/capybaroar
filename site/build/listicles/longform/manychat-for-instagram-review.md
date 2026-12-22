@@ -7,7 +7,6 @@ kind: review
 tool: manychat
 product: magpiereply
 cover: {"type": "review", "tool": "manychat.com"}
-heroAlt: The Manychat logo beside a list of good points and weak points
 publish: 2027-03-23T08:58:00Z
 ---
 When you ask people to comment a word to get your link, ManyChat can send that link for you, even at 3 in the morning. This review covers what it does for an Instagram account, what it costs since the prices changed in 2026, and which other tools do the same job for less.

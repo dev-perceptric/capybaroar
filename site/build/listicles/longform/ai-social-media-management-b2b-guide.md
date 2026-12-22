@@ -6,7 +6,6 @@ tags: ai, b2b, social media management, approvals
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["linkedin", "instagram", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-02-06T15:57:00Z
 ---
 With a sensible setup, one or two people can keep a B2B company present on social media, using AI for the heavy lifting and people for the decisions. This guide helps you build that setup: who does what, what gets checked, how a normal week runs and what it costs.

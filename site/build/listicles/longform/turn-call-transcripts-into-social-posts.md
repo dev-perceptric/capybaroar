@@ -6,7 +6,6 @@ tags: transcripts, repurposing, ai
 kind: tutorial
 product: omniscient
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-01-26T10:57:00Z
 ---
 Your best post this month may already exist, somewhere around minute 23 of a call you had last week. People explain things more clearly when they're talking to one person, and a transcript lets you keep that explanation and share it.

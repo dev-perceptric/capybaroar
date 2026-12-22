@@ -6,7 +6,6 @@ tags: digital assets, media library, definitions
 kind: definition
 product: arrowsterr
 cover: {"type": "library", "bg": "yolk"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-04-04T20:21:00Z
 ---
 You'll know in a few minutes what a digital asset library is, how it differs from an ordinary folder, and whether your team needs one yet. Plenty of teams don't, and it's nice to find that out before paying for software.

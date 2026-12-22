@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for staffing agencies',
     'title': '11 Best Social Media Tools for Staffing Agencies',
     'desc': 'Compare 11 social media tools for staffing agencies in 2027, for shift job posts on Facebook and Instagram, branch calendars, repeat job ads and approvals.',
-    'heroAlt': 'Repeating shift job posts for several local branches on one calendar, for the best social media tools for staffing agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'buffer.com', 'canva.com', 'chatgpt.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 11 Best Social Media Tools for Staffing Agencies in 2027',

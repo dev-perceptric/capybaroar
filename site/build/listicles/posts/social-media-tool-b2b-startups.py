@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for B2B startups', 'B2B startup social media tools'],
     'title': '12 Best Social Media Tools for B2B Startups in 2027',
     'desc': 'Compare 12 social media tools for B2B startups in 2027 for LinkedIn and X, free plans and AI drafts on a tiny budget. See why Capybaroar leads.',
-    'heroAlt': "A founder's week of LinkedIn and X posts on one calendar, for the best social media tools for B2B startups in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'typefully.com', 'canva.com', 'chatgpt.com']},
     'leaders': ['chatgpt', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for B2B Startups in 2027',

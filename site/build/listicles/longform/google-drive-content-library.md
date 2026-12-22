@@ -6,7 +6,6 @@ tags: google drive, content library, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "library", "app": "drive.google.com"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-04-01T16:41:00Z
 ---
 You probably have everything you need for a content library already: a Google account, a handful of folders and about an hour. This guide takes you from a messy Drive to one where anybody on your team can find a picture that's ready to post, and it's honest about the point where Drive stops being enough.

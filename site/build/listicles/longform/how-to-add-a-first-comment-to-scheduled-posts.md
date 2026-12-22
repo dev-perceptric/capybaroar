@@ -6,7 +6,6 @@ tags: first comment, scheduling, instagram, linkedin
 kind: guide
 product: arrowsterr
 cover: {"type": "thread", "network": "instagram"}
-heroAlt: Three short Instagram posts in a row, the first one highlighted
 publish: 2027-02-14T20:46:00Z
 ---
 When you write the first comment ahead of time, it appears right under your post the moment it goes live, even if you're in a meeting. It's a tidy place for a link, a few hashtags or one more detail that would have made your caption too long.

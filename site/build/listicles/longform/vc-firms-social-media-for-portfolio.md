@@ -6,7 +6,6 @@ tags: venture capital, startups, linkedin, founders
 kind: guide
 product: perceptric
 cover: {"type": "team", "network": "linkedin"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-04-02T07:38:00Z
 ---
 A founder can use your reach on the days it matters most, such as when they need a first engineer or a pilot customer. If your firm's posts are planned around those moments, social media becomes part of the help you promised them, alongside the money.

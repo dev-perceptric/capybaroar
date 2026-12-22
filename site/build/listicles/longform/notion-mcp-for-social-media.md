@@ -6,7 +6,6 @@ tags: mcp, notion, content calendar
 kind: guide
 product: libertino
 cover: {"type": "flow", "from": ["notion.com"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Notion connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-13T21:00:00Z
 ---
 If your content plan lives in Notion, its MCP lets Claude or ChatGPT read that plan, fill in the gaps and tidy it up for you. For a social team, that means less copying between a chat window and a database.

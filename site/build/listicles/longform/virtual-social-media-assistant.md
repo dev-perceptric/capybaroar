@@ -6,7 +6,6 @@ tags: ai, social media manager, delegation
 kind: definition
 product: magpiereply
 cover: {"type": "team", "network": "youtube"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-18T12:19:00Z
 ---
 A virtual social media assistant can take the repeated parts of posting off your list, and you can begin with one small job. The phrase covers two different things, a person and a kind of software, so let's sort out which one you need before you spend anything.

@@ -6,7 +6,6 @@ tags: ai agents, comments, inbox
 kind: guide
 product: riselocale
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-24T07:28:00Z
 ---
 The right AI agent can clear a comment section before your first coffee: spam hidden, easy questions answered, and the three comments that need you sitting at the top. The wrong setup can thank someone for a complaint. This guide is about getting the first one.

@@ -6,7 +6,6 @@ tags: prompts, ai, definition
 kind: definition
 product: claritia
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-02-05T10:39:00Z
 ---
 A prompt variable saves you from writing the same prompt over and over. You write it once, leave a few labeled blanks, and fill those in each time you need a new post.

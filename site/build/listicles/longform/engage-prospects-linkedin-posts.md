@@ -6,7 +6,6 @@ tags: linkedin, social selling, outreach, comments
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-02-25T11:14:00Z
 ---
 A message from someone whose name you recognize is much easier to answer than one from a stranger. If you spend a couple of weeks leaving useful comments on a prospect's posts first, you become that familiar name, and your message has something real to refer to.

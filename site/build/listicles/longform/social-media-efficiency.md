@@ -6,7 +6,6 @@ tags: efficiency, workflow, analytics, batching
 kind: guide
 product: perceptric
 cover: {"type": "analytics", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-01T11:39:00Z
 ---
 If social media eats your afternoons, one small calculation can show you which hours are paying off and which ones you can stop spending. That's what social media efficiency is for: it puts the result of a post next to the time and money that went into it.

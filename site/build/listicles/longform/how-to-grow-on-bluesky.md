@@ -6,7 +6,6 @@ tags: bluesky, growth, community
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "bluesky"}
-heroAlt: A follower line climbing, with the Bluesky logo
 publish: 2027-03-17T20:09:00Z
 ---
 You can build a real following on Bluesky by finding the group that cares about your subject and becoming someone they enjoy hearing from. It suits people who like conversation, so you can enjoy it long before your numbers are big.

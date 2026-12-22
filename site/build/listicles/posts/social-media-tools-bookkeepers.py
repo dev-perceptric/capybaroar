@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for bookkeepers', 'social media for bookkeepers'],
     'title': 'The 11 Best Social Media Tools for Bookkeepers',
     'desc': 'Compare the 11 best social media tools for bookkeepers in 2027 for local reach, steady tips and low prices. See why Capybaroar leads for solo practices.',
-    'heroAlt': 'A month of bookkeeping tips filling a posting queue on its own, for the best social media tools for bookkeepers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'publer.com', 'metricool.com', 'later.com']},
     'leaders': ['canva', 'buffer'],
     'listH2': 'The 11 Best Social Media Tools for Bookkeepers in 2027',

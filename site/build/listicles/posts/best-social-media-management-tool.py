@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media management tool',
     'title': '12 Best Social Media Management Tools for Every Team in 2027',
     'desc': 'Find the best social media management tool for your team in 2027: 12 picks for solo creators, agencies and big brands, with Capybaroar the pick for most.',
-    'heroAlt': 'Team members around one shared plan, for the best social media management tools for every team in 2027',
     'cover': {'type': 'list', 'tools': ['buffer.com', 'sendible.com', 'sproutsocial.com', 'metricool.com']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>A solo creator and a global brand need very different tools. One wants a cheap calendar for three channels. The other wants roles, deep reports and a contract with a sales team. A list that crowns one winner for everyone misses that.</p>

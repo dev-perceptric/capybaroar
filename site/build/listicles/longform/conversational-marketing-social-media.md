@@ -6,7 +6,6 @@ tags: conversational marketing, comments, direct messages, engagement
 kind: definition
 product: magpiereply
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-03-09T14:31:00Z
 ---
 Somebody has probably asked you a question on social media this month that was really the start of a sale. Conversational marketing is the habit of noticing those questions and answering them well, and it needs more patience than budget.

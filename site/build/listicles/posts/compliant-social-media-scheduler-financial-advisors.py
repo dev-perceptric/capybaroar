@@ -5,7 +5,6 @@ POST = {
     'keyword': 'compliant social media scheduler for financial advisors',
     'title': '11 Best Compliant Social Media Schedulers for Financial Advisors',
     'desc': 'Compare 11 compliant social media schedulers for financial advisors on approvals, roles, archiving and price, and see why a scheduler pairs with an archive.',
-    'heroAlt': 'A LinkedIn post waiting in review for a compliance sign-off, for the best compliant social media schedulers for financial advisors',
     'cover': {'type': 'channel', 'network': 'linkedin', 'photo': 'coffee', 'face': 'ana'},
     'leaders': ['hootsuite', 'buffer'],
     'listH2': 'The 11 Best Compliant Social Media Schedulers for Financial Advisors',

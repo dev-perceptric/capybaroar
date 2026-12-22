@@ -6,7 +6,6 @@ tags: agencies, clients, onboarding, templates
 kind: template
 product: libertino
 cover: {"type": "template", "bg": "yolk", "network": "linkedin"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-01-27T14:20:00Z
 ---
 The right questions on a first call help you set a fair price, and they can save you from rewriting the whole first month of posts. Here are 35 to choose from, each with a note on what the answer is good for, so you can follow up instead of reading from a list.

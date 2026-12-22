@@ -6,7 +6,6 @@ tags: linkedin, recruiting, hiring, employer brand
 kind: guide
 product: claritia
 cover: {"type": "steps", "network": "linkedin"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-06T17:54:00Z
 ---
 Good LinkedIn posts let candidates get to know a job, and you, before the first call, so more of the people who reply already know it suits them. Below are six strategies that recruiters can keep up beside a full desk, plus four posts you can fill in and publish this week.

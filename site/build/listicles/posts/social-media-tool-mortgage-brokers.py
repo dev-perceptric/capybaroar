@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for mortgage brokers',
     'title': '11 Best Social Media Tools for Mortgage Brokers',
     'desc': 'Compare the 11 best social media tools for mortgage brokers by price, video and local reach. Stay visible to homebuyers and realtors. See why Capybaroar leads.',
-    'heroAlt': 'A week of rate explainers and short videos lined up on a calendar, for the best social media tools for mortgage brokers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'capcut.com', 'socialpilot.co', 'publer.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 11 Best Social Media Tools for Mortgage Brokers in 2027',

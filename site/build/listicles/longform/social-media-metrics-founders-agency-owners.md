@@ -6,7 +6,6 @@ tags: analytics, metrics, agencies, founders
 kind: guide
 product: omniscient
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, Threads and Facebook
 publish: 2027-02-20T21:31:00Z
 ---
 As an owner, you want to know whether social media is bringing people closer to buying, and whether the hours going into it make sense. These 16 numbers answer both questions, and most weeks you'll only look at three of them.

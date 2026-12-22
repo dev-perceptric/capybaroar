@@ -7,7 +7,6 @@ kind: pricing
 tool: metricool
 product: claritia
 cover: {"type": "price", "tool": "metricool.com"}
-heroAlt: Three price plans with the Metricool logo and one plan picked
 publish: 2027-02-14T09:18:00Z
 ---
 Metricool can cost you nothing, $20 a month or $159 a month, and the difference is mostly how many brands you look after. We'll help you find your own number, including the add-ons that are easy to miss.

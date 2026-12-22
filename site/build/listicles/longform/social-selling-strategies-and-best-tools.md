@@ -6,7 +6,6 @@ tags: social selling, sales, tools, linkedin
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-03-16T11:40:00Z
 ---
 Pick two habits you can keep up, add one or two tools that take the dull parts off your hands, and social selling becomes a normal part of your week. This page helps you choose both.

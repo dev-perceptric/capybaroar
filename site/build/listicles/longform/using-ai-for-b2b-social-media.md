@@ -6,7 +6,6 @@ tags: ai, b2b, linkedin, content
 kind: guide
 product: perceptric
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["linkedin", "x", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-04-04T18:31:00Z
 ---
 Your engineers, installers and account managers know things your buyers would love to read, and most of it never leaves their heads. AI is good at getting it out, even when the expert has ten minutes and hates writing.

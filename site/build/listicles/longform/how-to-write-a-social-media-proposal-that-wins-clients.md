@@ -6,7 +6,6 @@ tags: agencies, clients, proposals, pricing
 kind: guide
 product: libertino
 cover: {"type": "template", "bg": "yolk", "network": "linkedin"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-01-18T10:14:00Z
 ---
 A client who reads your proposal should think "yes, that's exactly our problem" before they reach the price. That feeling comes from the first page, and you can write it in an afternoon if you listened well on the call.

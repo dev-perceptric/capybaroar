@@ -6,7 +6,6 @@ tags: audience, persona, engagement, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-02-13T14:04:00Z
 ---
 Captions get easier to write when you can picture one person reading them. A good audience persona gives you that person on half a page, and because it's built from things real customers said, it also tells you what they're likely to answer.

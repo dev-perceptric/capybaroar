@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for design agencies', 'social media tools for design studios', 'social media tools for creative studios'],
     'title': '11 Best Social Media Tools for Design Agencies',
     'desc': 'Compare 11 social media tools for design agencies in 2027 on post previews, client feedback on creative and brand assets. See why Capybaroar leads.',
-    'heroAlt': 'A grid of client designs with review notes next to a posting calendar, for the best social media tools for design agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'figma.com', 'planable.io', 'frontify.com']},
     'leaders': ['canva', 'figma'],
     'listH2': 'The 11 Best Social Media Tools for Design Agencies in 2027',

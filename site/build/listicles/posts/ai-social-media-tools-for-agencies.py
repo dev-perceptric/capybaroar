@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI social media tools for agencies', 'AI tools for social media agencies'],
     'title': '12 Best AI Social Media Tools for Agencies in 2027',
     'desc': 'Compare the 12 best AI social media tools for agencies in 2027 by price and AI features, and see why Capybaroar leads for agencies with many clients.',
-    'heroAlt': 'An AI agent drafting a week of posts for several client brands, for the best AI social media tools for agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'chatgpt.com', 'sendible.com', 'canva.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'intro': '''<p>Agency hours go fast. Every client brand needs its own posts, its own voice and its own approvals, and the writing alone can fill a week. Adding another client often means hiring another person.</p>

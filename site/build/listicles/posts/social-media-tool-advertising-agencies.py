@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for advertising agencies', 'social media tools for ad agencies'],
     'title': '12 Best Social Media Tools for Advertising Agencies',
     'desc': 'Compare 12 social media tools for advertising agencies in 2027 on ads features, creative review and client reports. See why Capybaroar leads.',
-    'heroAlt': 'Client creative waiting for sign-off next to a campaign calendar, for the best social media tools for advertising agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'vistasocial.com', 'metricool.com', 'canva.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Advertising Agencies in 2027',

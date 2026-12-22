@@ -6,7 +6,6 @@ tags: linkedin, product launch, campaigns, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "linkedin", "mix": true, "bg": "yolk"}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-01-22T18:51:00Z
 ---
 A launch on LinkedIn goes better as a short series of posts than as one big announcement, and this plan shows you what to post from three weeks before the day to two weeks after it. You'll get a calendar, six steps, and wording you can fill in with your own details.

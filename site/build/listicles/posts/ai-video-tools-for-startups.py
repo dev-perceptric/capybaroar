@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI video tool for startups',
     'title': '12 Best AI Video Tools for Startups in 2027',
     'desc': 'Compare the 12 best AI video tools for startups in 2027 for product demos, explainers and short clips on a small budget, with real prices, pros and cons.',
-    'heroAlt': 'A product demo video cut into short clips for each network, for the best AI video tools for startups in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['capcut.com', 'descript.com', 'veed.io', 'opus.pro']},
     'leaders': ['canva', 'capcut'],
     'intro': '''<p>Video is one of the quickest ways to show what a startup's product does. A short demo shows how it works, an explainer shows why it matters, and clips keep a launch in people's feeds. But a small team rarely has an editor, a studio or the budget for an agency.</p>

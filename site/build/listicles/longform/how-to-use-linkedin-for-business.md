@@ -6,7 +6,6 @@ tags: linkedin, small business, b2b, company page
 kind: guide
 product: omniscient
 cover: {"type": "steps", "network": "linkedin"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-05T12:10:00Z
 ---
 Used steadily, LinkedIn can bring a small business new customers and better job applicants for about two hours of work a week. Below is a simple plan for that: what to set up, what to post when you have no idea what to say, and what to do in each of your first four weeks.

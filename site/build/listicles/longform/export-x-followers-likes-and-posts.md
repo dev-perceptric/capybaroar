@@ -6,7 +6,6 @@ tags: x, export, analytics, data
 kind: tutorial
 product: claritia
 cover: {"type": "analytics", "networks": ["x", "linkedin", "instagram", "youtube"], "mix": true}
-heroAlt: A results chart for X, LinkedIn, Instagram and YouTube
 publish: 2027-01-02T17:19:00Z
 ---
 X will give you a copy of your whole account if you ask for it, and the request takes about two minutes. You'll find the steps here, along with a plain list of what comes in the file and what doesn't.

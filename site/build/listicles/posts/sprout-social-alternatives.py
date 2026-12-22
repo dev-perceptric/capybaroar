@@ -4,7 +4,6 @@ POST = {
     'keyword': 'Sprout Social alternative',
     'title': '12 Best Sprout Social Alternatives in 2027',
     'desc': 'Compare the 12 best Sprout Social alternatives in 2027 by price, inbox and reports. See why Capybaroar leads for teams that want to stop paying per seat.',
-    'heroAlt': 'One social inbox with comments from many networks, for the best Sprout Social alternatives in 2027',
     'cover': {'type': 'alternatives', 'subject': 'sproutsocial.com', 'others': ['buffer.com', 'hootsuite.com', 'metricool.com']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>Sprout Social is built for big social teams, and its price shows it. Plans start at $79 per seat a month billed yearly, and the consolidated inbox starts on Standard at $199 per seat. A team of 3 on Standard pays $597 a month.</p>

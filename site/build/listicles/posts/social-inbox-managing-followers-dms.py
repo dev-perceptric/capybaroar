@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social inboxes', 'social media inbox for DMs', 'unified social inbox'],
     'title': '11 Best Social Inboxes for Managing Followers and DMs in 2027',
     'desc': 'Compare 11 social inboxes in 2027 by which networks bring DMs, assignment and saved or AI replies, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'One inbox with Instagram DMs, Facebook messages and comments from other networks in one list, for the best social inboxes for managing followers and DMs in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'loomly.com', 'iconosquare.com', 'metricool.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Inboxes for Managing Followers and DMs in 2027',

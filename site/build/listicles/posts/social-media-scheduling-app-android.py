@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media scheduling app for Android',
     'title': '12 Best Social Media Scheduling Apps for Android',
     'desc': 'Compare the 12 best social media scheduling apps for Android in 2027, with Google Play ratings, what each app does on a phone, pros, cons and prices.',
-    'heroAlt': 'An Instagram post booked for 9:00 on an Android phone, for the best social media scheduling apps for Android in 2027',
     'cover': {'type': 'channel', 'network': 'instagram', 'photo': 'coffee', 'face': 'maya'},
     'leaders': ['buffer', 'hootsuite'],
     'noun': 'apps',

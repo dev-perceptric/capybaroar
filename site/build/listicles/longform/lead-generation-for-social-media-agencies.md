@@ -6,7 +6,6 @@ tags: agency, lead generation, clients, outreach
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "youtube"}
-heroAlt: People from YouTube narrowing down to one new lead
 publish: 2027-01-25T14:57:00Z
 ---
 You can fill your agency's calendar with sales calls without a big following of your own. What it takes is a short list of businesses you'd love to work with and something useful to send each one.

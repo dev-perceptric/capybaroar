@@ -5,7 +5,6 @@ POST = {
     'kwVariants': ['X (Twitter) post scheduler', 'Twitter post scheduler'],
     'title': '12 Best X Post Schedulers in 2027',
     'desc': 'Compare the 12 best X post schedulers in 2027 for threads, queues and X add-on costs, with pros, cons and prices. See why Capybaroar leads the list.',
-    'heroAlt': 'A queue of X posts and threads, for the best X post schedulers in 2027',
     'cover': {'type': 'list', 'network': 'x', 'bg': 'paper', 'tools': ['typefully.com', 'buffer.com', 'metricool.com', 'publer.com']},
     'leaders': ['buffer', 'sprout'],
     'intro': '''<p>X moves fast, and a post from this morning is old news by tonight. Staying visible means posting several times a day, and doing that by hand pulls you away from real work.</p>

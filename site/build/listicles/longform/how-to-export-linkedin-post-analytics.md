@@ -6,7 +6,6 @@ tags: linkedin, analytics, export, reporting
 kind: guide
 product: perceptric
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-03-01T17:07:00Z
 ---
 Once your LinkedIn numbers are in a spreadsheet, you can answer questions that are hard to answer in the app, such as which topic brings people to your profile or whether March really was better than February.

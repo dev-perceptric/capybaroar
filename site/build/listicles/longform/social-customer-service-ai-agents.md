@@ -6,7 +6,6 @@ tags: ai agents, customer service, definition
 kind: definition
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-09T08:56:00Z
 ---
 A social customer service AI agent can tell someone at eleven at night whether you're open tomorrow, and leave the harder message for you to read over coffee. Used well, it shortens the wait for your customers and the pile for you.

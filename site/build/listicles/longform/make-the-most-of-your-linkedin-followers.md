@@ -6,7 +6,6 @@ tags: linkedin, followers, audience, analytics
 kind: guide
 product: omniscient
 cover: {"type": "growth", "network": "linkedin"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-03-09T20:23:00Z
 ---
 Your followers are people who asked to hear more from you. With about twenty minutes a month, you can learn who they are, write posts that suit them better, and give the keen ones an easy next step.

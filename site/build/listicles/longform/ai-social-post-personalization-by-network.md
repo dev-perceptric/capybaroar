@@ -6,7 +6,6 @@ tags: ai, cross-posting, copywriting
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-07T10:07:00Z
 ---
 The same announcement can feel right at home on five networks when you change its length, its first line and what it asks people to do. AI is very good at that kind of rewriting, provided you tell it what each place expects.

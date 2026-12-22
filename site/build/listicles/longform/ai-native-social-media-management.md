@@ -6,7 +6,6 @@ tags: ai, ai tools, social media management
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-01-11T15:33:00Z
 ---
 Nearly every social media tool says it has AI now, which makes choosing one harder than it should be. Here's how to tell the tools built around AI from the ones with a writing button added on, so you can pay for the kind you'll use.

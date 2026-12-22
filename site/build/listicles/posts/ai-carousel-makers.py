@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI carousel makers', 'turn a blog post into a carousel', 'blog post to carousel'],
     'title': '11 Best AI Carousel Makers for Turning Blog Posts Into Slides',
     'desc': 'Compare 11 AI carousel makers in 2027 that turn a blog post into LinkedIn and Instagram slides, with real prices, pros and cons. See why Capybaroar leads.',
-    'heroAlt': 'A blog post turned into a set of swipeable slides, for the best AI carousel makers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['aicarousels.com', 'canva.com', 'taplio.com', 'claude.com']},
     'leaders': ['canva', 'claude'],
     'intro': '''<p>You spent hours on a blog post. It has a clear point, a few useful steps and maybe a chart. But many of your readers spend their day on LinkedIn and Instagram, and they swipe more than they click.</p>

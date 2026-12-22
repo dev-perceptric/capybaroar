@@ -6,7 +6,6 @@ tags: cta, copywriting, conversions, captions
 kind: guide
 product: claritia
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-01-12T10:12:00Z
 ---
 Plenty of people will read your post, nod, and scroll on, because nobody told them what to do next. A clear CTA fixes that with one short sentence, and you'll be able to write yours in about five minutes.

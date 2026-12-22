@@ -6,7 +6,6 @@ tags: tagging, mentions, scheduling, instagram, linkedin
 kind: guide
 product: arrowsterr
 cover: {"type": "team", "network": "linkedin"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-06T14:03:00Z
 ---
 You can tag people and brands in posts you schedule ahead, and have those tags work when the post goes live. It takes a little care, because some tags travel perfectly and others arrive as plain text.

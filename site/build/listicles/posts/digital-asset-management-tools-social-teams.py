@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['digital asset management tools for social teams', 'DAM for social media teams'],
     'title': '11 Best Digital Asset Management Tools for Social Teams of 2027',
     'desc': 'Compare the 11 best digital asset management tools for social teams in 2027, from Brandfolder and Air to Dropbox and Canva, with real prices.',
-    'heroAlt': 'A shared library of brand photos, videos and logos ready to post, for the best digital asset management tools for social teams in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'linkedin', 'facebook', 'tiktok', 'pinterest']},
     'leaders': ['googledrive', 'canva'],
     'listH2': 'The 11 Best Digital Asset Management Tools for Social Teams in 2027',

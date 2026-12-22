@@ -6,7 +6,6 @@ tags: goals, strategy, planning, kpis
 kind: guide
 product: arrowsterr
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-09T06:16:00Z
 ---
 Useful social media goals usually begin outside social media. If you know what your business needs over the next three months, you can give your channels a clear job, and most of the other decisions get easier from there.

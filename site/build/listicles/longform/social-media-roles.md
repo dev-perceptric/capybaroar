@@ -6,7 +6,6 @@ tags: teams, hiring, careers
 kind: guide
 product: arrowsterr
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-09T12:55:00Z
 ---
 Strategist, coordinator, community manager, creator: the job titles in social media can blur together. Once you see them as nine jobs that need doing, it gets much easier to work out who should do what, or which one you'd like to be.

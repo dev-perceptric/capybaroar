@@ -6,7 +6,6 @@ tags: instagram, blocking, privacy
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "instagram", "bg": "yolk"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-03-22T09:44:00Z
 ---
 Instagram never sends a message that says "you've been blocked", so the best you can do is look at a few signs and weigh them up. We'll help you do that fairly, because several everyday things look exactly like a block, and it would be a shame to lose a friend over a changed username.

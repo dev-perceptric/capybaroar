@@ -6,7 +6,6 @@ tags: claude, ai, prompts, workflows
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "paper"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-03-03T09:17:00Z
 ---
 Claude is a patient helper for the parts of social media that need reading and thinking: long documents, messy notes, a month of numbers. Here you'll find seven jobs to give it, each with a prompt you can copy and a short example of what comes back, so you know what a good answer looks like before you try.

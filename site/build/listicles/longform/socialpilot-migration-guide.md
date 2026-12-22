@@ -6,7 +6,6 @@ tags: socialpilot, migration, csv, scheduling, agencies
 kind: tutorial
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
-heroAlt: A week on a calendar with posts for Facebook, Instagram and LinkedIn
 publish: 2027-02-06T09:11:00Z
 ---
 Switching tools goes well when nothing posts twice and no client notices. Both are very doable with SocialPilot, as long as you save your things before you cancel and pick one clear day for the handover.

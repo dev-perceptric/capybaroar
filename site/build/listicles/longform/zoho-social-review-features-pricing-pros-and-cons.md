@@ -7,7 +7,6 @@ kind: review
 tool: zoho
 product: arrowsterr
 cover: {"type": "review", "tool": "zoho.com"}
-heroAlt: The Zoho Social logo beside a list of good points and weak points
 publish: 2027-02-16T14:07:00Z
 ---
 Do you already use Zoho for your customers, email or bookkeeping? Then you've probably wondered whether its social media tool is good enough to save you from adding yet another app. We think it often is, and this review explains when, and on which plan.

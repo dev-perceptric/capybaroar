@@ -6,7 +6,6 @@ tags: employee advocacy, linkedin, team, b2b
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "linkedin"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-02-12T07:55:00Z
 ---
 Your colleagues may be more willing to post about work than you think. In a [2026 survey of 187 people who run advocacy programs](https://dsmn8.com/blog/employee-advocacy-benchmarks-for-2026/), the most common hurdle was that staff weren't sure what to share. That's good news, because "what should I write?" is a problem you can help with.

@@ -6,7 +6,6 @@ tags: linkedin, comments, writing, engagement
 kind: guide
 product: arrowsterr
 cover: {"type": "thread", "network": "linkedin"}
-heroAlt: Three short LinkedIn posts in a row, the first one highlighted
 publish: 2027-03-15T17:17:00Z
 ---
 People comment when a post gives them something easy to say, and you can build that into almost any idea you already have. You'll see how with a shape you can reuse and a weak post rewritten line by line.

@@ -6,7 +6,6 @@ tags: linkedin, scheduling, how to schedule
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-02-26T10:47:00Z
 ---
 Scheduling lets you write your LinkedIn posts when you have the energy for it, then have them go out when your readers are around. This guide shows you how to do it on your profile and your company Page, how to fix a post you've already booked, and how to line up a full week in one sitting.

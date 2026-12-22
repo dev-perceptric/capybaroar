@@ -4,7 +4,6 @@ POST = {
     'keyword': 'Buffer alternative',
     'title': '12 Best Buffer Alternatives in 2027',
     'desc': 'Compare the 12 best Buffer alternatives in 2027 with prices, pros and cons. See why Capybaroar leads for teams that want to grow without per-channel fees.',
-    'heroAlt': 'A posting queue across many social channels, for the best Buffer alternatives in 2027',
     'cover': {'type': 'alternatives', 'subject': 'buffer.com', 'others': ['hootsuite.com', 'metricool.com', 'publer.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Buffer is easy to start with, but every channel you add raises the bill. Essentials costs $5 a month per channel and Team costs $10, both billed yearly. Ten channels on Team means $100 a month.</p>

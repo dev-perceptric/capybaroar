@@ -6,7 +6,6 @@ tags: roi, analytics, reporting, measurement
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "x", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, X and Threads
 publish: 2027-03-25T07:46:00Z
 ---
 You can put a fair dollar figure on your social media work, even if you don't have an online shop. It takes a list of your costs, a value for each customer, and a bit of honesty about what you can and can't trace.

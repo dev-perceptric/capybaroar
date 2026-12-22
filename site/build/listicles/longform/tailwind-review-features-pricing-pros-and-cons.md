@@ -7,7 +7,6 @@ kind: review
 tool: tailwind
 product: arrowsterr
 cover: {"type": "review", "tool": "tailwindapp.com"}
-heroAlt: The Tailwind logo beside a list of good points and weak points
 publish: 2027-01-29T10:52:00Z
 ---
 Pinterest can send people to a blog or shop for a long time after you post, as long as you keep feeding it new Pins. If that feeding is wearing you out, this review will help you judge whether Tailwind can take over enough of it to be worth paying for.

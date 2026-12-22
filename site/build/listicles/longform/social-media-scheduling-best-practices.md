@@ -6,7 +6,6 @@ tags: scheduling, content calendar, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "time", "network": "instagram"}
-heroAlt: A clock face with the Instagram logo and the busiest hours in yellow
 publish: 2027-01-30T08:01:00Z
 ---
 Scheduling gives you your mornings back, as long as you can trust what's sitting in the calendar. The habits below help you get to that point, so you stop wondering whether Thursday's post still makes sense.

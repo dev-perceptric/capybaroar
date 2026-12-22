@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media scheduler for Kit users',
     'title': '11 Best Social Media Schedulers for Kit Users in 2027',
     'desc': 'Compare 11 social media schedulers for Kit users in 2027 that grow your list with feeds, bio sign-ups, Zapier or n8n, with real prices.',
-    'heroAlt': 'Scheduled posts that send followers to a newsletter sign-up form, for the best social media schedulers for Kit users in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['linktr.ee', 'zapier.com', 'publer.com', 'metricool.com']},
     'leaders': ['zapier', 'linktree'],
     'intro': '''<p>Kit, the email platform once called ConvertKit, is where many creators keep their list. It gives you landing pages, forms and email sequences. But few people find a sign-up form on their own. Most new readers arrive from a post that points the way.</p>

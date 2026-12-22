@@ -7,7 +7,6 @@ kind: review
 tool: buffer
 product: arrowsterr
 cover: {"type": "review", "tool": "buffer.com", "bg": "yolk"}
-heroAlt: The Buffer logo beside a list of good points and weak points
 publish: 2027-03-26T06:45:00Z
 ---
 If you're wondering whether Buffer is right for you, this review will help you decide in a few minutes. You'll see what each plan includes, how the price changes as you add channels, and the kind of person it suits best.

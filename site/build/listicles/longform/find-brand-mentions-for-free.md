@@ -6,7 +6,6 @@ tags: brand mentions, social listening, google alerts
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-02-01T18:09:00Z
 ---
 People may be recommending you, complaining about you or asking about you right now without tagging your account. In about 30 minutes you can set up free searches that catch a good share of those posts, and after that it takes 15 minutes a week.

@@ -6,7 +6,6 @@ tags: workflow, scheduling, approvals, teams
 kind: guide
 product: claritia
 cover: {"type": "calendar", "networks": ["linkedin", "x", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for LinkedIn, X and Facebook
 publish: 2027-02-18T14:32:00Z
 ---
 Missing a post feels worse than it is, and most of the time you can put it right within the hour. First we'll sort out the one that's late today. Then we'll look at why it happened, since nearly every missed deadline comes from one of six causes, and each has a fairly simple fix.

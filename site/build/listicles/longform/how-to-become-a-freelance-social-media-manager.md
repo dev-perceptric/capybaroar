@@ -6,7 +6,6 @@ tags: freelance, careers, clients, pricing
 kind: guide
 product: libertino
 cover: {"type": "channel", "network": "instagram", "photo": "coffee", "face": "sam", "mix": true}
-heroAlt: A Instagram post booked on a calendar
 publish: 2027-01-20T10:24:00Z
 ---
 Your first freelance client is often closer than you'd think. It may be the yoga studio you go to, whose last post was in spring, or a former boss who keeps saying "we should do more on LinkedIn". You can help people like that now, with skills you already have, and learn the rest as you go.

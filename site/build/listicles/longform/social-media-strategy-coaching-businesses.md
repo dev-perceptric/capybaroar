@@ -6,7 +6,6 @@ tags: coaching, strategy, small business, linkedin, instagram
 kind: guide
 product: arrowsterr
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-19T07:10:00Z
 ---
 People tend to hire a coach they already trust, and your posts can build that trust weeks before the first call. The plan below helps you choose one network, fill it with five kinds of posts, and turn some of the people who read them into calls on your calendar.

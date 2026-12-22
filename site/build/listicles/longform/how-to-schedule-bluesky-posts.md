@@ -6,7 +6,6 @@ tags: bluesky, scheduling, how to schedule
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "bluesky", "mix": true}
-heroAlt: A Bluesky post booked on a calendar
 publish: 2027-02-16T16:18:00Z
 ---
 With a scheduler, you can write a week of Bluesky posts in one go and spend the rest of your time there on the fun part, which is talking to people. Setting it up takes about ten minutes, and most of that is one password step we'll walk through together.

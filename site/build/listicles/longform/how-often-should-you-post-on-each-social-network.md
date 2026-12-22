@@ -6,7 +6,6 @@ tags: posting frequency, scheduling, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "time", "network": "tiktok"}
-heroAlt: A clock face with the TikTok logo and the busiest hours in yellow
 publish: 2027-01-17T19:37:00Z
 ---
 You can stop feeling guilty about not posting every day. For most small accounts, two to five posts a week on one or two networks is a solid pace, and it's close to what the typical brand does.

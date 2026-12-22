@@ -7,7 +7,6 @@ kind: review
 tool: vistasocial
 product: libertino
 cover: {"type": "review", "tool": "vistasocial.com"}
-heroAlt: The Vista Social logo beside a list of good points and weak points
 publish: 2027-02-04T17:41:00Z
 ---
 Vista Social does so many jobs that the useful question is which of them you'd use. We'll go through them in order of how often a small team needs them, so you can tell early on whether you're paying for help or for a long menu.

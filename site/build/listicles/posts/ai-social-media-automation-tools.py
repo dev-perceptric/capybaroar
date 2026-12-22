@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI social media automation tools'],
     'title': '11 Best AI Social Media Automation Tools (2027)',
     'desc': 'Compare the 11 best AI social media automation tools in 2027 for planning, writing, queues and reposting, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A posting queue filled by an AI agent, for the best AI social media automation tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'buffer.com', 'socialbee.com', 'publer.com']},
     'leaders': ['hootsuite', 'buffer'],
     'listH2': 'The 11 Best AI Social Media Automation Tools in 2027',

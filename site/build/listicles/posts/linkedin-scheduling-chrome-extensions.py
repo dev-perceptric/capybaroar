@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn scheduling Chrome extension',
     'title': '12 Best LinkedIn Scheduling Chrome Extensions (2027)',
     'desc': 'Compare the 12 best LinkedIn scheduling Chrome extensions in 2027, from AuthoredUp and PerfectPost to Buffer, with real prices, pros and cons.',
-    'heroAlt': 'A LinkedIn post being written and scheduled from a browser extension, for the best LinkedIn scheduling Chrome extensions in 2027',
     'cover': {'type': 'channel', 'network': 'linkedin', 'photo': 'croissant', 'face': 'maya'},
     'leaders': ['buffer', 'taplio'],
     'intro': '''<p>Most people write their LinkedIn posts in the browser. They open the post box, type a draft, check how the first lines look and then wonder when to post it. LinkedIn's own box is made for one post at a time.</p>

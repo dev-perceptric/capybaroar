@@ -6,7 +6,6 @@ tags: x, search, content ideas
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "x"}
-heroAlt: A search on X with the best match picked
 publish: 2027-03-03T10:27:00Z
 ---
 One short line in X's search box can show you the posts in your field that hundreds or thousands of people liked. It's free, it takes about ten minutes, and it's a much better source of ideas than staring at an empty screen.

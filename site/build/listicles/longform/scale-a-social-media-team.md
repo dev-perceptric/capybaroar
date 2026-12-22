@@ -6,7 +6,6 @@ tags: teams, hiring, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-07T15:01:00Z
 ---
 Growing a social media team often starts with finding the hours you're already losing. A few small fixes often free up more time than you'd expect, and when you do hire, the new person walks into something that already works.

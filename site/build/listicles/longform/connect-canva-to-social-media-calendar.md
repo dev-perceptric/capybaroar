@@ -6,7 +6,6 @@ tags: canva, content calendar, scheduling
 kind: tutorial
 product: arrowsterr
 cover: {"type": "library", "app": "canva.com"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-03-19T15:30:00Z
 ---
 There are three good ways to get a finished Canva design onto your calendar, and none of them takes long once it's set up. The right one mostly depends on where your calendar lives.

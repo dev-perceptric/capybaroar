@@ -6,7 +6,6 @@ tags: campaigns, planning, tracking, launch
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, Threads and Facebook
 publish: 2027-03-15T10:54:00Z
 ---
 A campaign gets much calmer to run when the goal, the dates and the names of the people doing each job all fit on one page. You'll fill in that page here, set up your tracking before anything goes live, and have a short list to follow on launch day.

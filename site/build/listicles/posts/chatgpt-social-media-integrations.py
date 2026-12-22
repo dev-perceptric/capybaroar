@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['ChatGPT social media integrations', 'connect ChatGPT to social media', 'ChatGPT MCP for social media'],
     'title': '12 Best ChatGPT Social Media Integrations (Guide 2027)',
     'desc': 'Compare the 12 best ChatGPT social media integrations in 2027: apps, MCP links and automations, with setup steps and prices. See why Capybaroar leads.',
-    'heroAlt': 'ChatGPT connected to a social media calendar, a design tool and an automation flow, for the best ChatGPT social media integrations in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['zapier.com', 'canva.com', 'n8n.io', 'notion.com']},
     'leaders': ['zapier', 'canva'],
     'listH2': 'The 12 Best ChatGPT Social Media Integrations in 2027',

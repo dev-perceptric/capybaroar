@@ -6,7 +6,6 @@ tags: approvals, workflow, editing, quality
 kind: guide
 product: claritia
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-04-04T14:24:00Z
 ---
 The wrong day, a link that goes nowhere, a joke that reads badly without your voice behind it: most mistakes in social posts are small, and nearly all of them can be caught before anyone else sees them. A short review does that, and it usually makes the post better as well.

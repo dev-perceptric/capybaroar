@@ -6,7 +6,6 @@ tags: instagram, facebook, security
 kind: guide
 product: magpiereply
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-03-24T14:38:00Z
 ---
 If someone has taken over your business account, you can often get it back, and what you do in the first hour helps a lot. Take a breath first. This happens to careful people too, because the fake messages have become very good.

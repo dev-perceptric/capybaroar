@@ -6,7 +6,6 @@ tags: shadowban, reach, instagram, account health
 kind: guide
 product: claritia
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-03-05T18:54:00Z
 ---
 If your reach has dropped and you're wondering whether you've been shadowbanned, take a breath. Many dips have an ordinary cause, and there are places where you can check, so you don't have to guess. The three habits below keep your account in good standing on every big network, and then we'll look at what to do if something does seem wrong.

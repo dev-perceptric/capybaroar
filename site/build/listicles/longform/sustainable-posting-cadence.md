@@ -6,7 +6,6 @@ tags: posting frequency, teams, content planning, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-14T19:30:00Z
 ---
 A pace your team can hold in a bad week will beat a pace that only works in a good one. If your calendar starts each month full and ends it with gaps, the number of posts is probably set by hope, and there's a gentler way to choose it.

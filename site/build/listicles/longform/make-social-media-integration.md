@@ -6,7 +6,6 @@ tags: automation, make, integrations, workflows
 kind: guide
 product: arrowsterr
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-04T12:45:00Z
 ---
 Make can take the copying and pasting out of your social media week: a finished row in a spreadsheet becomes a post, a customer's story becomes a draft, a failed post sends you a message. This guide covers which of those are worth building, what they'll cost you, and where Make can't help.

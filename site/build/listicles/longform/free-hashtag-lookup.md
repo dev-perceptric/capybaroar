@@ -6,7 +6,6 @@ tags: hashtags, instagram, content ideas
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-02-07T15:28:00Z
 ---
 You can look up any hashtag for free, using nothing but the search box in Instagram, TikTok or Threads. It takes a few minutes, and it answers the question a post count can't: do the posts under that tag look anything like yours?

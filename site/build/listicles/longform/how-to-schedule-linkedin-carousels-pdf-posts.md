@@ -6,7 +6,6 @@ tags: linkedin, carousel, scheduling, how to schedule
 kind: guide
 product: claritia
 cover: {"type": "library", "network": "linkedin"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-02-02T16:03:00Z
 ---
 To schedule a LinkedIn carousel, you make your slides, save them as a PDF and book that file like any other post. We'll go through all three parts, including the small file problems that tend to show up five minutes before you wanted to be done.

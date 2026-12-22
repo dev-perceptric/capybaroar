@@ -6,7 +6,6 @@ tags: ai, lead generation, prompts
 kind: guide
 product: omniscient
 cover: {"type": "funnel"}
-heroAlt: People from LinkedIn, Instagram and X narrowing down to one new lead
 publish: 2027-01-12T11:28:00Z
 ---
 AI can help you find the people in your comments who are thinking about buying, answer them sooner, and keep track of who's waiting for a reply. This guide shows you which parts of lead generation to hand over, which to keep, and what to paste into Claude or ChatGPT to get going today.

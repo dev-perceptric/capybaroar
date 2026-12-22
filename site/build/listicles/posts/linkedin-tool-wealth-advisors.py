@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn tool for wealth advisors',
     'title': '12 Best LinkedIn Tools for Wealth Advisors',
     'desc': 'Compare the 12 best LinkedIn tools for wealth advisors by price, approvals and reach. Post educational content with a review step. See why Capybaroar leads.',
-    'heroAlt': 'A LinkedIn post waiting for approval before it goes live, for the best LinkedIn tools for wealth advisors',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'loomly.com', 'agorapulse.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best LinkedIn Tools for Wealth Advisors',

@@ -5,7 +5,6 @@ POST = {
     'kwVariants': ['social media tools for small business'],
     'title': '12 Best Social Media Tools for Small Business in 2027',
     'desc': 'Find the best social media tool for small business in 2027: 12 picks compared on price, ease and time saved, and why Capybaroar leads for busy owners.',
-    'heroAlt': 'A shop owner\'s weekly post plan, showing what a social media tool for small business does in 2027',
     'cover': {'type': 'calendar', 'networks': ['facebook', 'instagram', 'tiktok', 'pinterest', 'youtube']},
     'leaders': ['buffer', 'hootsuite'],
     'intro': '''<p>In most small businesses, social media is one person's side job. You might be the owner, the office manager or the only marketer, with maybe an hour a week to plan posts. Big team prices for a tool only you will use make no sense.</p>

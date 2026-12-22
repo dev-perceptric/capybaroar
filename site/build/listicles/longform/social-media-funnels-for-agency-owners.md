@@ -6,7 +6,6 @@ tags: agency, funnel, lead generation, clients
 kind: guide
 product: claritia
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-02-07T20:07:00Z
 ---
 Someone might read your agency's posts for eight months, say nothing, and then write to you the week their contract with another agency ends. A good funnel is ready for that person. It gives them a reason to remember you, and an easy way to get in touch when the time is right.

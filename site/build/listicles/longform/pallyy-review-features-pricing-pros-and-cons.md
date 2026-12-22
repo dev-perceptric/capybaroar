@@ -7,7 +7,6 @@ kind: review
 tool: pallyy
 product: libertino
 cover: {"type": "review", "tool": "pallyy.com"}
-heroAlt: The Pallyy logo beside a list of good points and weak points
 publish: 2027-04-10T14:57:00Z
 ---
 Anyone who posts for clients knows the wait between "here's next week" and "looks good". This review looks at whether Pallyy can shorten it for you, and what else you'd get for the money.

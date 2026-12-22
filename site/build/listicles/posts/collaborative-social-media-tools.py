@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media collaboration tools', 'social media team collaboration software'],
     'title': '11 Collaborative Social Media Tools in 2027',
     'desc': 'Compare 11 collaborative social media tools in 2027 for shared calendars, comments, approvals, roles and client access, with real prices for each.',
-    'heroAlt': 'A shared social calendar with comments, approvals and teammates on each post, for the best collaborative social media tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'slack.com', 'notion.com', 'planable.io']},
     'leaders': ['canva', 'slack'],
     'listH2': 'The 11 Best Collaborative Social Media Tools in 2027',

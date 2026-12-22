@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn tools for professional services firms',
     'title': '11 Best LinkedIn Tools for Professional Services Firms',
     'desc': 'Compare 11 LinkedIn tools for professional services firms in 2027 for firm Pages, partner posts and approvals. See why Capybaroar leads for small firms.',
-    'heroAlt': 'A firm Page post and a partner post waiting for approval on one calendar, for the best LinkedIn tools for professional services firms',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'taplio.com', 'canva.com']},
     'leaders': ['linkedin', 'hootsuite'],
     'listH2': 'The 11 Best LinkedIn Tools for Professional Services Firms',

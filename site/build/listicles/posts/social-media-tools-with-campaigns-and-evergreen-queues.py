@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media campaign planning with post recycling', 'evergreen queue with content categories', 'social media scheduler with campaigns', 'recycle social media posts by campaign'],
     'title': '12 Best Social Media Tools With Campaigns and Evergreen Queues in 2027',
     'desc': 'Compare 12 social media tools with campaigns and evergreen queues in 2027, from content categories to repeat posts. See why Capybaroar leads.',
-    'heroAlt': 'A calendar with posts grouped by campaign color and older posts coming back into the queue, for the best social media tools with campaigns and evergreen queues in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['socialbee.com', 'coschedule.com', 'meetedgar.com', 'sendible.com']},
     'leaders': ['socialpilot', 'metricool'],
     'listH2': 'The 12 Best Social Media Tools With Campaigns and Evergreen Queues in 2027',

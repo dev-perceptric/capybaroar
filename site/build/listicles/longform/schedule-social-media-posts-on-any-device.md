@@ -6,7 +6,6 @@ tags: scheduling, how to schedule, mobile
 kind: tutorial
 product: arrowsterr
 cover: {"type": "channel", "network": "instagram", "photo": "coffee", "face": "rae", "bg": "yolk", "mix": true}
-heroAlt: A Instagram post booked on a calendar
 publish: 2027-03-27T08:32:00Z
 ---
 Phone on the train, laptop at your desk, tablet on the sofa: you can schedule posts from all of them. A few networks keep some options for the computer, so it helps to know which before you start a post in the wrong place.

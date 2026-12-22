@@ -6,7 +6,6 @@ tags: agency, pricing, clients, retainers
 kind: guide
 product: libertino
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-04-09T06:28:00Z
 ---
 A client who pays $5,000 a month usually has more people to convince, more to lose and less time to explain things than one who pays $1,000. If you prepare for that, a bigger retainer is within reach for a small agency too, because larger companies often want the attention that a small team can give.

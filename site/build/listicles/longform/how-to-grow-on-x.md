@@ -6,7 +6,6 @@ tags: x, growth, strategy
 kind: guide
 product: perceptric
 cover: {"type": "growth", "network": "x"}
-heroAlt: A follower line climbing, with the X logo
 publish: 2027-02-22T15:11:00Z
 ---
 Small accounts grow on X in two ways: they write posts that people want to pass on, and they turn up in conversations that are already busy. You can do both in about 30 minutes a day, and you don't need a large following to begin.

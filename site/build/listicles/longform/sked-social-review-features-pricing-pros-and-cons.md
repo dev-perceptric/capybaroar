@@ -7,7 +7,6 @@ kind: review
 tool: sked
 product: arrowsterr
 cover: {"type": "review", "bg": "yolk", "tool": "skedsocial.com"}
-heroAlt: The Sked Social logo beside a list of good points and weak points
 publish: 2027-01-19T13:24:00Z
 ---
 If posts keep getting stuck in someone's email while you wait for a yes, this review will help you decide whether Sked Social is worth paying for to fix that. We'll look closely at its approvals first, since they're the main reason to choose it.

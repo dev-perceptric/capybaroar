@@ -5,8 +5,7 @@ keyword: export instagram followers
 tags: instagram, followers, export, analytics
 kind: tutorial
 product: magpiereply
-cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, LinkedIn, YouTube and Threads
+cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true, "take": 5}
 publish: 2027-02-09T19:12:00Z
 ---
 Your followers list belongs in a spreadsheet more often than you'd think. You might want a backup before a big account change, or you'd like to know who left after last month's giveaway. Instagram's own data export gets you there without giving your password to anyone.

@@ -6,7 +6,6 @@ tags: tiktok, voiceover, video, how to
 kind: tutorial
 product: claritia
 cover: {"type": "settings", "network": "tiktok"}
-heroAlt: TikTok settings on a phone with one switch turned on
 publish: 2027-01-03T21:59:00Z
 ---
 With a voiceover you can film your hands, your shop or your dog, then explain it all afterwards in your own words. You don't have to show your face, and if you fluff a line you say it again without filming anything twice.

@@ -6,7 +6,6 @@ tags: comments, inbox, follow-up, community
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-23T11:52:00Z
 ---
 A follow-up is the second message, the one that says "it's back in stock" or "did the new part arrive?" It's where a lot of goodwill comes from, and it's also the easiest thing in the world to forget once the first reply is sent.

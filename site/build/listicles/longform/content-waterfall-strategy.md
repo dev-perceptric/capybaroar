@@ -6,7 +6,6 @@ tags: content repurposing, content planning, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-27T12:25:00Z
 ---
 One good article or video can feed your social channels for two weeks or more, if you decide what comes out of it before you start making it. That's the idea behind a content waterfall: a big piece at the top, and smaller pieces flowing down from it in a set order.

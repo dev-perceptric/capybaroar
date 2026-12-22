@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['comment management tools', 'social media comment management software'],
     'title': 'Best Comment Management Software: 12 Top Tools (2027)',
     'desc': 'Compare 12 comment management software tools in 2027 on one comment feed, spam hiding, keyword rules, auto replies and ad comments, with real prices.',
-    'heroAlt': 'One comment feed with spam hidden and a reply ready, for the best comment management software in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['napoleoncat.com', 'sproutsocial.com', 'agorapulse.com', 'sendible.com']},
     'leaders': ['sprout', 'agorapulse'],
     'intro': '''<p>A busy post can pull in hundreds of comments in a day. Most are questions or praise, but spam links, scams and hate slip in too. When comments sit on Facebook, Instagram, TikTok and YouTube at once, a team can lose track, and one bad comment can stay up for hours.</p>

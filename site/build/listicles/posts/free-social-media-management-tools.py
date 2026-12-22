@@ -5,7 +5,6 @@ POST = {
     'kwVariants': ['social media management tool with a free plan'],
     'title': '12 Best Free Social Media Management Tools in 2027',
     'desc': 'Compare the 12 best free social media management tools in 2027, with the real limits of each free plan. See which free plan fits your channels and team.',
-    'heroAlt': 'A social calendar with a week of posts, for the best free social media management tools in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'facebook', 'linkedin', 'tiktok', 'x']},
     'leaders': ['buffer', 'metricool'],
     'intro': '''<p>Lots of tools say free when they mean a 7 or 14 day trial. When the trial ends, your scheduled posts stop until you pay. For a side project, a new shop or a small nonprofit, that is a real problem.</p>

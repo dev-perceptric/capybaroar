@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for employer branding',
     'title': '11 Best Social Media Tools for Employer Branding in 2027',
     'desc': 'Compare the 11 best social media tools for employer branding in 2027, for careers posts, employee advocacy and hiring reach. See why Capybaroar leads.',
-    'heroAlt': 'A calendar of culture and careers posts for a company page, for the best social media tools for employer branding in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'canva.com', 'buffer.com']},
     'leaders': ['canva', 'hootsuite'],
     'intro': '''<p>People look up a company on social media before they apply. They want to see real faces, real work and what a normal week feels like. When a company page only posts product news, good candidates learn very little about the team.</p>

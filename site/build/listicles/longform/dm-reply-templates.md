@@ -6,7 +6,6 @@ tags: direct messages, templates, customer care, inbox
 kind: template
 product: magpiereply
 cover: {"type": "template", "bg": "yolk", "network": "tiktok"}
-heroAlt: A TikTok post template with the blanks marked in yellow and a copy button
 publish: 2027-01-28T12:38:00Z
 ---
 With a handful of saved replies, you can answer most direct messages in a minute or two and still sound like a person. This page has fourteen to copy, sorted by what the other person wants from you.

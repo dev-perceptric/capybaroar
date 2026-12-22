@@ -7,7 +7,6 @@ kind: review
 tool: mixpost
 product: libertino
 cover: {"type": "review", "tool": "mixpost.app"}
-heroAlt: The Mixpost logo beside a list of good points and weak points
 publish: 2027-02-27T16:11:00Z
 ---
 Mixpost lets you own your social media scheduler the way you'd own a coffee machine. You can also rent it by the month and leave the upkeep to them, and this review will help you pick the version that fits you, or tell you if neither does.

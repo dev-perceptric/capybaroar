@@ -6,7 +6,6 @@ tags: capybaroar, later, switching tools, media library
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["later.com"], "to": ["instagram", "pinterest", "tiktok"]}
-heroAlt: Later connected through Capybaroar to Instagram, Pinterest and TikTok
 publish: 2027-01-26T11:59:00Z
 ---
 If your Later account is mostly photos and videos with captions, moving to Capybaroar can be as easy as dropping a folder of files onto one screen. You'll end up with one post per file, spread across your usual posting times.

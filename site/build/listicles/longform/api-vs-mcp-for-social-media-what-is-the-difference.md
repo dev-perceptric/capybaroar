@@ -6,7 +6,6 @@ tags: mcp, api, automation
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude and ChatGPT connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-02-02T09:48:00Z
 ---
 An API and an MCP server can do the very same job for you, such as putting a post on your calendar. The difference is in who does the asking: a program somebody wrote, or an AI app you're chatting with.

@@ -6,7 +6,6 @@ tags: video, product demo, short video, scripts
 kind: guide
 product: arrowsterr
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-31T17:43:00Z
 ---
 A good demo video lets someone picture your product in their own day, and it can do that in half a minute. With a simple order to follow, you'll spend less time wondering how to begin and more time filming the part people want to see.

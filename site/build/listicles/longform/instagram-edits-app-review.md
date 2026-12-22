@@ -7,7 +7,6 @@ kind: review
 tool: instagramedits
 product: arrowsterr
 cover: {"type": "review", "tool": "play-edits"}
-heroAlt: The Edits logo beside a list of good points and weak points
 publish: 2027-02-22T10:26:00Z
 ---
 You can film, cut and caption a Reel in Edits without paying anything, and save it in 4K with no watermark. That alone makes it worth a look. Below we go through what the app does, the complaint that keeps coming up in its reviews, and the editors that may suit you better.

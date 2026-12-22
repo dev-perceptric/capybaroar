@@ -6,7 +6,6 @@ tags: instagram, algorithm, reach, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "instagram"}
-heroAlt: A follower line climbing, with the Instagram logo
 publish: 2027-02-03T18:04:00Z
 ---
 When a post does badly, it's easy to feel that Instagram has something against you. The cause is usually more ordinary, and you can often find it in your own numbers once you know what Instagram is trying to guess about each viewer.

@@ -6,7 +6,6 @@ tags: instagram, collab posts, how to
 kind: tutorial
 product: magpiereply
 cover: {"type": "team", "network": "instagram", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-30T08:13:00Z
 ---
 Adding a collaborator puts one Instagram post on two profiles, so your followers and theirs both get to see it.

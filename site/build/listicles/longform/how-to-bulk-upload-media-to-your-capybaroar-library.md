@@ -6,7 +6,6 @@ tags: media library, bulk upload, capybaroar
 kind: tutorial
 product: claritia
 cover: {"type": "library", "bg": "yolk"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-01-18T21:10:00Z
 ---
 Upload a whole photo shoot to Capybaroar in one go and every picture is ready to drop into a post, from any computer your team uses. Ten minutes of naming files first makes the biggest difference, because the file name is how you'll search for them in March.

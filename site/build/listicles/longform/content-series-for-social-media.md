@@ -6,7 +6,6 @@ tags: content series, planning, content ideas, templates
 kind: guide
 product: arrowsterr
 cover: {"type": "thread", "network": "threads"}
-heroAlt: Three short Threads posts in a row, the first one highlighted
 publish: 2027-01-17T06:36:00Z
 ---
 A content series gives your followers a reason to come back on Thursday, and it gives you one less thing to invent each week. Once the format is set, all you need is the next example.

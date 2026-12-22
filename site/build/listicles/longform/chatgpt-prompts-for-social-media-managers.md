@@ -6,7 +6,6 @@ tags: chatgpt, prompts, ai, social media manager
 kind: guide
 product: claritia
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-04-10T17:25:00Z
 ---
 Here are 24 prompts for the parts of a social media manager's week that take longer than anyone expects, from the monthly report to the comment you've been avoiding since Tuesday. They're sorted by job, so you can jump to the one that's bothering you right now.

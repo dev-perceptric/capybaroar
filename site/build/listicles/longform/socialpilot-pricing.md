@@ -7,7 +7,6 @@ kind: pricing
 tool: socialpilot
 product: arrowsterr
 cover: {"type": "price", "tool": "socialpilot.co"}
-heroAlt: Three price plans with the SocialPilot logo and one plan picked
 publish: 2027-01-01T10:14:00Z
 ---
 With SocialPilot, adding a few accounts to a small plan can cost less than moving up to the next one, but only up to a point. This page gives you all the prices and shows you exactly where that point is.

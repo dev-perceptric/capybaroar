@@ -7,7 +7,6 @@ kind: pricing
 tool: zoho
 product: claritia
 cover: {"type": "price", "tool": "zoho.com"}
-heroAlt: Three price plans with the Zoho Social logo and one plan picked
 publish: 2027-03-18T09:57:00Z
 ---
 For $10 a month you can schedule posts for one brand with Zoho Social, which is a low price for a paid scheduler. Before you pay it, spend five minutes on what sits on the $30 and $40 plans, because a couple of everyday features only show up there.

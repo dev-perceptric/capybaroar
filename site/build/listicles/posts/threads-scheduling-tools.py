@@ -4,7 +4,6 @@ POST = {
     'keyword': 'threads scheduling tool',
     'title': '12 Best Threads Scheduling Tools in 2027',
     'desc': 'Compare the 12 best Threads scheduling tools in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for teams on Threads and more.',
-    'heroAlt': 'A week of text posts on a calendar, for the best Threads scheduling tools in 2027',
     'cover': {'type': 'list', 'network': 'threads', 'bg': 'yolk', 'tools': ['typefully.com', 'buffer.com', 'hypefury.com', 'metricool.com']},
     'leaders': ['buffer', 'sprout'],
     'intro': '''<p>Threads moves fast, and showing up every day is most of the work. Posting by hand means opening the app at the right times, then doing it all again for X, Bluesky and LinkedIn.</p>

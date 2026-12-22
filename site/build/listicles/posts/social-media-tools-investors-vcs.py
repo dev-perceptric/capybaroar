@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for investors and VCs', 'social media for venture capital firms'],
     'title': '12 Best Social Media Tools for Investors and VCs (2027)',
     'desc': 'Compare the 12 best social media tools for investors and VCs in 2027 for thesis posts, portfolio news and mention tracking. See why Capybaroar leads.',
-    'heroAlt': 'A portfolio funding post scheduled for LinkedIn and X, with replies to the firm waiting in one inbox, for the best social media tools for investors and VCs in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['typefully.com', 'taplio.com', 'brand24.com', 'sproutsocial.com']},
     'leaders': ['hootsuite', 'chatgpt'],
     'listH2': 'The 12 Best Social Media Tools for Investors and VCs in 2027',

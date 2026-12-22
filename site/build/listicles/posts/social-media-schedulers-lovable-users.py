@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media schedulers for Lovable users', 'Lovable social media scheduler', 'social media API for Lovable apps'],
     'title': '11 Best Social Media Schedulers for Lovable Users (2027)',
     'desc': 'Compare the 11 best social media schedulers for Lovable users in 2027, with REST APIs and MCP servers to post from your app. See why Capybaroar leads.',
-    'heroAlt': 'An app sending launch posts to a social media calendar through an API, for the best social media schedulers for Lovable users in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'zapier.com', 'n8n.io', 'publer.com']},
     'leaders': ['buffer', 'zapier'],
     'listH2': 'The 11 Best Social Media Schedulers for Lovable Users in 2027',

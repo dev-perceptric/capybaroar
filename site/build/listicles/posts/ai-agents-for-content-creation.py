@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI agents for content creation', 'AI content creation agents'],
     'title': '11 Best AI Agents for Content Creation in 2027',
     'desc': 'Compare 11 AI agents for content creation in 2027 by what their AI really does, from planning to posting, and see why Capybaroar leads for social posts.',
-    'heroAlt': 'An AI agent turning one request into a week of drafted posts, for the best AI agents for content creation in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'claude.com', 'opus.pro', 'canva.com']},
     'leaders': ['chatgpt', 'canva'],
     'intro': '''<p>Making content takes many small steps. You pick a topic, write the post, make an image or a clip, fit it to each network and put it on a calendar. Doing that every day for several channels can take hours.</p>

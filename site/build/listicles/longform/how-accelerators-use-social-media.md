@@ -6,7 +6,6 @@ tags: startups, accelerators, founders, linkedin, campaigns
 kind: guide
 product: perceptric
 cover: {"type": "calendar", "networks": ["x", "threads", "bluesky"], "mix": true}
-heroAlt: A week on a calendar with posts for X, Threads and Bluesky
 publish: 2027-01-07T14:08:00Z
 ---
 A founder who's thinking about your program will probably look at your last few posts before they apply. What they find there can do a lot of the convincing for you, and it can bring you people who'd never have opened an application page on their own.

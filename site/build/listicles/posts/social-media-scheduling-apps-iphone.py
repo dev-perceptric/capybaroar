@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media scheduling app for iPhone',
     'title': 'Top 12 Best Social Media Scheduling Apps for iPhone in 2027',
     'desc': 'Compare the 12 best social media scheduling apps for iPhone in 2027, with App Store ratings, Reels and Stories on the go, alerts, pros, cons and prices.',
-    'heroAlt': 'An Instagram post booked for 9:00 on a phone, for the best social media scheduling apps for iPhone in 2027',
     'cover': {'type': 'channel', 'network': 'instagram', 'photo': 'croissant', 'face': 'rae'},
     'leaders': ['hootsuite', 'buffer'],
     'noun': 'apps',

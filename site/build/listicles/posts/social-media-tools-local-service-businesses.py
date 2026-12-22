@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for local service businesses', 'social media tool for local businesses', 'social media scheduler for local service businesses'],
     'title': '11 Best Social Media Tools for Local Service Businesses',
     'desc': 'Compare 11 social media tools for local service businesses on Google Business Profile, reviews, job photos and booking links. See where Capybaroar fits.',
-    'heroAlt': 'Before-and-after job photos from a cleaner, a salon and a gym lined up on a posting calendar, for the best social media tools for local service businesses',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'buffer.com', 'hootsuite.com', 'metricool.com']},
     'leaders': ['canva', 'hootsuite'],
     'listH2': 'The 11 Best Social Media Tools for Local Service Businesses in 2027',

@@ -6,7 +6,6 @@ tags: lead generation, sales, strategy
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "youtube"}
-heroAlt: People from YouTube narrowing down to one new lead
 publish: 2027-01-25T17:36:00Z
 ---
 Likes are nice, but you can't call or email a like. The 11 strategies below help you turn some of those people into names on a list, and you don't need all of them. Two or three that suit your business, done every week, will usually bring in more than a long list you can't keep up with.

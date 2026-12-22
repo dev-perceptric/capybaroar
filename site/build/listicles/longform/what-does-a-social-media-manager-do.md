@@ -6,7 +6,6 @@ tags: social media manager, careers, hiring
 kind: guide
 product: claritia
 cover: {"type": "calendar", "networks": ["instagram", "tiktok", "linkedin"], "bg": "yolk", "mix": true}
-heroAlt: A week on a calendar with posts for Instagram, TikTok and LinkedIn
 publish: 2027-04-03T09:41:00Z
 ---
 You'll get the clearest picture of this job from one ordinary week in it, so that's where we'll begin. After that come the skills, the pay and the places where the job usually stops, plus a job ad you can copy if you're the one doing the hiring.

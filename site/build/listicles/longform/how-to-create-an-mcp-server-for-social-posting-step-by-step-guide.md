@@ -6,7 +6,6 @@ tags: mcp, api, developers, claude
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-19T18:23:00Z
 ---
 About 50 lines of Python are enough to let Claude look up your social channels and save a post as a draft on your calendar. You'll have the whole file in front of you in a minute, along with what each part does.

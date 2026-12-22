@@ -6,7 +6,6 @@ tags: x, twitter, character limit, image size, video specs
 kind: guide
 product: perceptric
 cover: {"type": "size", "network": "x"}
-heroAlt: Picture shapes for X, with the best one picked
 publish: 2027-02-07T17:35:00Z
 ---
 The standard limit for a post on X is 280 characters, and the way X counts them is a little odd. A link always costs 23 of them, an emoji costs 2, and a photo costs nothing.

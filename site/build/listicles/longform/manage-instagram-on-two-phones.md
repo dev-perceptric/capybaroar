@@ -6,7 +6,6 @@ tags: instagram, teams, account access
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "instagram", "bg": "yolk"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-01-15T18:38:00Z
 ---
 Two phones can make Instagram calmer. You can keep the shop's account on the work phone and your own on the other, or have the same account open on both so you and a colleague can take turns. Neither way needs you to switch back and forth all day.

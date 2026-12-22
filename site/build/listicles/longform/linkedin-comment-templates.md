@@ -6,7 +6,6 @@ tags: linkedin, comments, templates, engagement
 kind: template
 product: arrowsterr
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-02-19T21:09:00Z
 ---
 A thoughtful comment takes about two minutes once you know what shape it should have, and it's one of the friendliest ways to get noticed on LinkedIn. These eight templates cover the moments that come up most, from a post you agree with to a sharp reply under your own.

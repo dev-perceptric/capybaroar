@@ -6,7 +6,6 @@ tags: buffer, mcp, claude, chatgpt
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "buffer.com", "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude and ChatGPT connected through Buffer to Instagram, LinkedIn and TikTok
 publish: 2027-01-29T19:18:00Z
 ---
 Buffer lets you plan your posts from Claude, ChatGPT or another AI app on every plan, the free one included. If you've been curious about running your calendar from a chat, that makes it one of the cheapest ways to find out whether you like it.

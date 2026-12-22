@@ -6,7 +6,6 @@ tags: startups, strategy, founders, growth
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "threads", "bg": "yolk"}
-heroAlt: A follower line climbing, with the Threads logo
 publish: 2027-03-28T14:06:00Z
 ---
 Your first hundred users may well come from a few honest posts and a lot of replies, and neither costs money. What they do cost is time, which a startup never has enough of. So each strategy below is trimmed down to something a small team can keep up in an ordinary week.

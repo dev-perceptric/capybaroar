@@ -6,7 +6,6 @@ tags: youtube shorts, youtube, scheduling, how to schedule
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "youtube", "mix": true, "bg": "yolk"}
-heroAlt: A YouTube post booked on a calendar
 publish: 2027-03-28T09:57:00Z
 ---
 Scheduling a Short works exactly like scheduling any other YouTube video, which is good news if you've done that before. The only extra job is making sure YouTube sees your video as a Short in the first place.

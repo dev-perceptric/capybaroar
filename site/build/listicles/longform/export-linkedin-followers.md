@@ -6,7 +6,6 @@ tags: linkedin, followers, export, analytics
 kind: tutorial
 product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-02-10T20:27:00Z
 ---
 You can download your LinkedIn connections as a list of people, and your follower growth as a spreadsheet of numbers. A list of follower names is the missing piece: LinkedIn's help pages don't describe a way to get one, for a profile or a Page.

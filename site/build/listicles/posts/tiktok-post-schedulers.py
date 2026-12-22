@@ -4,7 +4,6 @@ POST = {
     'keyword': 'TikTok post scheduler',
     'title': '12 Best TikTok Post Schedulers in 2027',
     'desc': 'Compare the 12 best TikTok post schedulers in 2027 for batching videos, covers and analytics, with pros, cons and prices. See why Capybaroar leads.',
-    'heroAlt': 'A week of TikTok videos on a calendar, for the best TikTok post schedulers in 2027',
     'cover': {'type': 'list', 'network': 'tiktok', 'bg': 'paper', 'tools': ['later.com', 'metricool.com', 'buffer.com', 'postiz.com']},
     'leaders': ['later', 'buffer'],
     'intro': '''<p>TikTok rewards accounts that post often, but filming, editing and posting every day wears people out. Posting by hand also means opening the app at the right time, even on your busiest days.</p>

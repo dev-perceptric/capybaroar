@@ -6,7 +6,6 @@ tags: organic growth, workflow, capybaroar, automation
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "linkedin", "bg": "yolk"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-01-24T10:36:00Z
 ---
 Growing without ads gets much easier when the week runs itself in the background and you only step in for the parts that need you. We'll build that together: five small parts, set up once over an hour or two, that then take around 20 minutes a day.

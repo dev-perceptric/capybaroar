@@ -7,7 +7,6 @@ kind: review
 tool: postiz
 product: claritia
 cover: {"type": "review", "tool": "postiz.com", "bg": "yolk"}
-heroAlt: The Postiz logo beside a list of good points and weak points
 publish: 2027-03-31T08:48:00Z
 ---
 Would you like to tell Claude or ChatGPT "plan my week" and find the posts waiting on a calendar? Postiz is built around that idea, and this review will help you judge whether it's a comfortable home for your social media or a better fit for the developer down the hall.

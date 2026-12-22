@@ -6,7 +6,6 @@ tags: facebook, page management, content
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "facebook"}
-heroAlt: A search on Facebook with the best match picked
 publish: 2027-03-30T14:21:00Z
 ---
 That post from three summers ago is probably still there, and one of these five ways will usually bring it back in a few minutes.

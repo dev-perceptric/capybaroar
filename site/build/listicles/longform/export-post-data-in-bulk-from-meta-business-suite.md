@@ -6,7 +6,6 @@ tags: facebook, instagram, analytics, meta business suite
 kind: tutorial
 product: libertino
 cover: {"type": "analytics", "networks": ["facebook", "linkedin", "instagram", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Facebook, LinkedIn, Instagram and YouTube
 publish: 2027-03-10T08:57:00Z
 ---
 Put a year of posts in one spreadsheet and you can ask it questions that would take ages on screen, such as which format earned the most comments or whether Tuesdays really are your best day.

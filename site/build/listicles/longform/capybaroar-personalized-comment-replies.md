@@ -6,7 +6,6 @@ tags: comments, inbox, ai replies, capybaroar
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-21T07:56:00Z
 ---
 "Thanks for your comment!" is polite, and it tells the person nothing about whether you read what they wrote. With a small amount of setup, Capybaroar can draft something warmer, and you can finish it in the time it takes to type a thank-you.

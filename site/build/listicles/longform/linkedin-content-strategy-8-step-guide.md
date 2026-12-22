@@ -6,7 +6,6 @@ tags: linkedin, content strategy, planning
 kind: guide
 product: arrowsterr
 cover: {"type": "settings", "network": "linkedin"}
-heroAlt: LinkedIn settings on a phone with one switch turned on
 publish: 2027-04-10T12:18:00Z
 ---
 Once you've made eight decisions, you'll know what to post on LinkedIn for months to come. We'll make them one step at a time, with a finished example beside you, so you always know what a good answer looks like.

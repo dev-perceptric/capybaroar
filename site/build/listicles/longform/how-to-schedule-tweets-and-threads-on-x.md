@@ -6,7 +6,6 @@ tags: x, twitter, scheduling, threads
 kind: guide
 product: perceptric
 cover: {"type": "thread", "network": "x"}
-heroAlt: Three short X posts in a row, the first one highlighted
 publish: 2027-03-27T14:52:00Z
 ---
 Scheduling your posts on X means you can write a week of them over one coffee and still show up every day. We'll cover single posts (the ones many of us still call tweets), full threads, and how to find something again after you've booked it.

@@ -6,7 +6,6 @@ tags: customer journey, sales, strategy, small business
 kind: guide
 product: claritia
 cover: {"type": "funnel", "network": "instagram"}
-heroAlt: People from Instagram narrowing down to one new lead
 publish: 2027-03-19T18:05:00Z
 ---
 Plenty of followers who end up buying do it weeks after they found you, and most of what convinces them happens where you can't see it. When you know roughly what those weeks look like, you can post things that help, and you can stop worrying about the days when it seems nobody's there.

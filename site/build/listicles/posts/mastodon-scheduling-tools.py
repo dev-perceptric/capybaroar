@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Mastodon scheduling tools',
     'title': 'The 11 Best Mastodon Scheduling Tools',
     'desc': 'Compare the 11 best Mastodon scheduling tools in 2027 for servers, content warnings, threads and cross-posting. See why Capybaroar leads.',
-    'heroAlt': 'A Mastodon post with a content warning, booked on a calendar, for the best Mastodon scheduling tools',
     'cover': {'type': 'list', 'network': 'mastodon', 'bg': 'yolk', 'tools': ['buffer.com', 'publer.com', 'zoho.com', 'typefully.com']},
     'leaders': ['buffer', 'zoho'],
     'listH2': 'The 11 Best Mastodon Scheduling Tools',

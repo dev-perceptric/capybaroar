@@ -6,7 +6,6 @@ tags: instagram, best time to post, scheduling
 kind: guide
 product: magpiereply
 cover: {"type": "time", "network": "instagram"}
-heroAlt: A clock face with the Instagram logo and the busiest hours in yellow
 publish: 2027-04-10T19:43:00Z
 ---
 If you want one slot to start with, book Thursday at 9 a.m. in the time zone where most of your followers live. That was the strongest hour in the largest Instagram study we found.

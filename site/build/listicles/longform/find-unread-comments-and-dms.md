@@ -6,7 +6,6 @@ tags: inbox, comments, direct messages, tutorial
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["x", "threads", "bluesky", "mastodon"], "mix": true}
-heroAlt: One inbox with comments from X, Threads, Bluesky and Mastodon
 publish: 2027-03-27T19:47:00Z
 ---
 In about half an hour you can find every comment and message that's still waiting for you, answer the ones that count, and set things up so it takes ten minutes a day from then on. If you've been avoiding this because the pile feels embarrassing, you're in very good company.

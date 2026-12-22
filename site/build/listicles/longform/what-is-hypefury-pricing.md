@@ -7,7 +7,6 @@ kind: pricing
 tool: hypefury
 product: claritia
 cover: {"type": "price", "tool": "hypefury.com"}
-heroAlt: Three price plans with the Hypefury logo and one plan picked
 publish: 2027-02-02T20:18:00Z
 ---
 Count the platforms you post on, and you'll know which Hypefury plan is cheapest for you. Up to three, the $6 plan wins by a little. From four, Creator at $19 a month costs less.

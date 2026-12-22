@@ -6,7 +6,6 @@ tags: linkedin, competitor analysis, analytics
 kind: guide
 product: perceptric
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-02-08T17:51:00Z
 ---
 You can learn a lot about a competitor from their LinkedIn Page in about an hour, including what their readers care about and where they leave a gap for you. Most of it is in public view, so you don't need a special tool to begin.

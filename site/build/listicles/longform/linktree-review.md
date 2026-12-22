@@ -7,7 +7,6 @@ kind: review
 tool: linktree
 product: claritia
 cover: {"type": "review", "tool": "linktr.ee", "bg": "yolk"}
-heroAlt: The Linktree logo beside a list of good points and weak points
 publish: 2027-03-30T12:45:00Z
 ---
 Most people can use Linktree for free and be perfectly happy, so the main thing this review can do is tell you when paying makes sense. We'll look at what each plan adds, the selling and email tools, and the scheduler that's tucked inside.

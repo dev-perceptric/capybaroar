@@ -6,7 +6,6 @@ tags: x, lists, productivity
 kind: guide
 product: omniscient
 cover: {"type": "search", "network": "x"}
-heroAlt: A search on X with the best match picked
 publish: 2027-04-03T18:21:00Z
 ---
 An X List gives you a timeline with only the people you put in it. If the main feed eats half an hour of your day before you've seen a single customer, one List of 30 accounts can bring that down to ten calm minutes.

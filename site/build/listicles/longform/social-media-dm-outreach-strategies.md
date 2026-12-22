@@ -6,7 +6,6 @@ tags: direct messages, outreach, lead generation, templates
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-08T16:15:00Z
 ---
 A DM has a much better chance of a reply when it picks up a conversation the other person already started. All five strategies here work that way, and each one comes with a message you can copy and change.

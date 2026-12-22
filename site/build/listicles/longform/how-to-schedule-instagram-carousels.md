@@ -6,7 +6,6 @@ tags: instagram, carousels, scheduling
 kind: guide
 product: arrowsterr
 cover: {"type": "library", "network": "instagram"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-02-15T17:20:00Z
 ---
 A scheduled carousel gives you time to check the things that are easy to miss in a hurry: the order of the slides, the way each one is cropped, and whether slide one makes anybody want to see slide two. Below are three ways to book one, and a simple plan for the slides themselves.

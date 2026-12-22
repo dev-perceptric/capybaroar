@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for fintech',
     'title': '11 Best Social Media Tools for Fintech',
     'desc': 'Compare the 11 best social media tools for fintech by price, inbox and brand monitoring. Plan launches on LinkedIn and X. See why Capybaroar leads.',
-    'heroAlt': 'A product launch post next to a list of customer questions, for the best social media tools for fintech in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'brand24.com', 'agorapulse.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Fintech in 2027',

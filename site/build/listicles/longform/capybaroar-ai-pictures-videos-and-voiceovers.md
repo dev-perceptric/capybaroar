@@ -6,7 +6,6 @@ tags: capybaroar, ai images, ai video, voiceover
 kind: tutorial
 product: claritia
 cover: {"type": "agent", "ai": "claude", "networks": ["instagram", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-03-08T07:33:00Z
 ---
 You can make a picture for a post in Capybaroar in the time it takes to describe it, and you'll always see the price before you spend a credit. This walkthrough covers pictures, short videos and voiceovers, with a few tips on when the cheaper choice does the job.

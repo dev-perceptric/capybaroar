@@ -6,7 +6,6 @@ tags: influencer marketing, outreach, templates
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "instagram", "bg": "yolk"}
-heroAlt: People from Instagram narrowing down to one new lead
 publish: 2027-04-05T06:08:00Z
 ---
 You can write to creators and get friendly answers even if they've never heard of your brand. What helps most is picking people who'd plausibly like what you do, and then showing them in two sentences that you've noticed their work.

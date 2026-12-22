@@ -6,7 +6,6 @@ tags: agencies, multiple brands, calendar, bulk scheduling
 kind: guide
 product: libertino
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "tiktok", "x"], "bg": "yolk", "mix": true}
-heroAlt: A week on a calendar with posts for Instagram, Facebook, TikTok and X
 publish: 2027-03-04T18:16:00Z
 ---
 Your team can look after 50 brands without anyone keeping it all in their head, as long as the calendar and a few plain rules remember it for you. This playbook covers those rules, along with the sums that tell you whether your people and your tools can carry the load.

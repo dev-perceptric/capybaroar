@@ -6,7 +6,6 @@ tags: lead generation, comments, sales, inbox
 kind: guide
 product: omniscient
 cover: {"type": "inbox", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: One inbox with comments from Facebook, Instagram, LinkedIn and X
 publish: 2027-02-27T11:13:00Z
 ---
 There's a good chance someone has already asked to buy from you in a comment, and it slipped past between the emojis. Once you know what those comments sound like, you can find them in minutes and answer while the person still cares.

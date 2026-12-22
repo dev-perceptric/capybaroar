@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI subtitle generator',
     'title': '11 Best AI Subtitle Generators for Short Videos (2027)',
     'desc': 'Compare the 11 best AI subtitle generators for short videos in 2027, from Submagic and Captions to VEED, with real prices, pros and cons.',
-    'heroAlt': 'A TikTok video with words on screen, for the best AI subtitle generators for short videos in 2027',
     'cover': {'type': 'channel', 'network': 'tiktok', 'photo': 'croissant', 'face': 'maya'},
     'leaders': ['canva', 'capcut'],
     'intro': '''<p>A lot of people scroll short videos with the sound off, on a bus or in a quiet office. A clip with no words on screen is easy to skip. Typing those words by hand and timing each line to your voice can take longer than filming the clip.</p>

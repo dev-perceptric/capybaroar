@@ -6,7 +6,6 @@ tags: linkedin, social selling, ssi, sales
 kind: definition
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-03-19T10:06:00Z
 ---
 Your SSI, short for Social Selling Index, is LinkedIn's score for how you use the site to build relationships with possible customers. You'll find out here what goes into it, how to look up yours, and how much attention it deserves.

@@ -6,7 +6,6 @@ tags: instagram, scheduling, reels, stories
 kind: guide
 product: magpiereply
 cover: {"type": "channel", "network": "instagram", "mix": true, "bg": "yolk"}
-heroAlt: A Instagram post booked on a calendar
 publish: 2027-01-23T18:24:00Z
 ---
 Posts, Reels and Stories can all be scheduled ahead of time, so you can take a day off without your Instagram going silent. The small surprise is that they aren't all booked in the same place, and that's what we'll sort out first.

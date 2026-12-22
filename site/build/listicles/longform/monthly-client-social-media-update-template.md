@@ -6,7 +6,6 @@ tags: agencies, reporting, clients, templates
 kind: template
 product: libertino
 cover: {"type": "template", "bg": "paper"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-03-27T09:59:00Z
 ---
 Some months go brilliantly, some are flat, and one of them is always your first with a new client. A single template can't sound right in all of those, so here are six short updates, each for a different kind of month.

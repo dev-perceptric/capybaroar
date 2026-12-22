@@ -6,7 +6,6 @@ tags: instagram, api, developers, automation
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "instagram", "bg": "yolk"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-01-02T19:28:00Z
 ---
 With the Instagram Graph API, your own code can read an account's posts and numbers, publish photos and Reels, and answer comments. This guide takes you from an empty Meta app to your first published post.

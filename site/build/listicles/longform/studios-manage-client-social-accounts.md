@@ -6,7 +6,6 @@ tags: agencies, clients, approvals, calendar
 kind: guide
 product: libertino
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-31T21:48:00Z
 ---
 A small design or photo studio can look after ten clients' social accounts without a social team, once every client has one home for their channels, their files and their approvals. Here's how to set that up, get a month of posts out of one shoot, and work out what it costs per client.

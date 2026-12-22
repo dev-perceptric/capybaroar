@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['LinkedIn company Page tools', 'LinkedIn company page management for consulting firms'],
     'title': '12 Best LinkedIn Company Page Tools for Consulting Agencies',
     'desc': 'Compare 12 LinkedIn company Page tools for consulting agencies on approvals, partner posts and reports, with real prices. See why Capybaroar leads.',
-    'heroAlt': "A consulting firm's company Page post waiting for a partner's approval next to a partner's own post, for the best LinkedIn company Page tools for consulting agencies",
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'planable.io', 'loomly.com', 'authoredup.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best LinkedIn Company Page Tools for Consulting Agencies in 2027',

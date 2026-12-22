@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn tools for executive search firms',
     'title': '11 Best LinkedIn Tools for Executive Search Firms in 2027',
     'desc': 'Compare 11 LinkedIn tools for executive search firms in 2027, from post schedulers to outreach and contact data, with real prices, pros and cons.',
-    'heroAlt': "A partner's LinkedIn market update booked next to the firm's Page post, for the best LinkedIn tools for executive search firms in 2027",
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'waalaxy.com', 'lemlist.com', 'canva.com']},
     'leaders': ['canva', 'lemlist'],
     'listH2': 'The 11 Best LinkedIn Tools for Executive Search Firms in 2027',

@@ -6,7 +6,6 @@ tags: linkedin, company page, content strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "linkedin", "mix": true, "bg": "yolk"}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-03-26T13:52:00Z
 ---
 To post under your company's name, you write from inside your company Page instead of your own profile. Once you know where that is, it takes about as long as a normal post, and the harder part is knowing what to say. We'll start with the buttons and then help you fill the first four weeks.

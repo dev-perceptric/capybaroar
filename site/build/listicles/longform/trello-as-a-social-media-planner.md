@@ -6,7 +6,6 @@ tags: trello, planning, content calendar
 kind: tutorial
 product: claritia
 cover: {"type": "library", "app": "trello.com"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-01-17T16:02:00Z
 ---
 A Trello board can carry your posts from a loose idea to "it's live", and the free plan is enough to try it properly. You'll have a working board in about half an hour, with a card template you can copy and a simple weekly routine to go with it.

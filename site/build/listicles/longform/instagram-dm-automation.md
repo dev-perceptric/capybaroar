@@ -5,8 +5,7 @@ keyword: instagram dm automation
 tags: instagram, dm automation, inbox, tools
 kind: guide
 product: magpiereply
-cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
+cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "take": 7}
 publish: 2027-01-08T21:26:00Z
 ---
 A good automated message gives someone what they asked for in seconds, at any hour, and then steps aside. A bad one keeps talking. The difference mostly comes down to what you choose to automate, and that's where we'll spend most of our time.

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media archiving tool',
     'title': '12 Best Social Media Archiving Tools for Financial Services (2027)',
     'desc': 'Compare 12 social media archiving tools for financial services on capture, supervision, eDiscovery and price, with FINRA and SEC recordkeeping in mind.',
-    'heroAlt': 'Comments and messages from LinkedIn, Facebook and Instagram gathered into one record, for the best social media archiving tools for financial services',
     'cover': {'type': 'inbox', 'networks': ['linkedin', 'facebook', 'instagram', 'youtube']},
     'leaders': ['smarsh', 'proofpoint'],
     'listH2': 'The 12 Best Social Media Archiving Tools for Financial Services',

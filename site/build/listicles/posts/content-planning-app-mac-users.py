@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['content planning apps for Mac', 'Mac content planner'],
     'title': '11 Best Content Planning Apps for Mac Users',
     'desc': 'Compare the 11 best content planning apps for Mac users in 2027, from Notion and Trello to Craft and Bear, with Mac apps, pros, cons and real prices.',
-    'heroAlt': 'A week of planned posts on a content calendar, for the best content planning apps for Mac users in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'linkedin', 'youtube', 'tiktok', 'pinterest']},
     'leaders': ['notion', 'canva'],
     'noun': 'apps',

@@ -5,8 +5,7 @@ keyword: connect claude to social media calendar
 tags: claude, mcp, content calendar
 kind: guide
 product: magpiereply
-cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
+cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk", "take": 5}
 publish: 2027-04-06T10:12:00Z
 ---
 Once Claude can see your calendar, you can say "what's going out on Thursday?" or "move the launch post to Friday" and it's done. Connecting the two takes a sign-in and a short web address, and you won't need any code.

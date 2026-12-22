@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools with scheduled client reports',
     'title': '11 Best Social Media Tools With Scheduled Client Reports in 2027',
     'desc': 'Compare 11 social media tools with scheduled client reports in 2027: weekly or monthly report emails, white label and prices. See why Capybaroar leads.',
-    'heroAlt': 'A monthly client report set to be emailed on a schedule, for the best social media tools with scheduled client reports in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'agorapulse.com', 'metricool.com', 'sendible.com']},
     'leaders': ['hootsuite', 'agorapulse'],
     'intro': '''<p>Clients want to see results, and they want them on time. Building a report by hand means screenshots, a slide deck and an email for every client, every month. Miss one, and the client starts to wonder what they are paying for.</p>

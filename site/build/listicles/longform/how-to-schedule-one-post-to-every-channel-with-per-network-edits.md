@@ -5,8 +5,7 @@ keyword: schedule one post to every channel
 tags: cross-posting, scheduling, capybaroar
 kind: tutorial
 product: claritia
-cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
+cover: {"type": "repurpose", "from": "text", "take": 5}
 publish: 2027-01-04T06:10:00Z
 ---
 Write the long version once, trim it for the networks that are short on space, and press **Schedule** a single time. Expect it to take about fifteen minutes for a full set of channels.

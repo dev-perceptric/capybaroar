@@ -6,7 +6,6 @@ tags: ai, scheduling, workflow
 kind: guide
 product: claritia
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-01-21T08:37:00Z
 ---
 Most schedulers now have AI somewhere on the screen, and it's not always clear what it's for. Used on the right jobs, it can take the dull parts of planning off your hands, so the time you have goes into the posts that need you.

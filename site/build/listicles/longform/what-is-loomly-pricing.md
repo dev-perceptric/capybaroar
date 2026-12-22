@@ -7,7 +7,6 @@ kind: pricing
 tool: loomly
 product: arrowsterr
 cover: {"type": "price", "tool": "loomly.com"}
-heroAlt: Three price plans with the Loomly logo and one plan picked
 publish: 2027-02-02T14:36:00Z
 ---
 Loomly costs $49 a month until you need a fourth person or a thirteenth account, and then it costs $249. If you know those two numbers for your team, you already know your plan, so the rest of this page is about whether it's a good deal and what to do if you're close to the edge.

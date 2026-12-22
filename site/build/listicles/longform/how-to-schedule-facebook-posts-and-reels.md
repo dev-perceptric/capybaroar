@@ -6,7 +6,6 @@ tags: facebook, reels, scheduling, how to schedule
 kind: guide
 product: riselocale
 cover: {"type": "channel", "network": "facebook", "mix": true}
-heroAlt: A Facebook post booked on a calendar
 publish: 2027-02-05T08:42:00Z
 ---
 Write your Facebook posts on a calm Sunday, and they can go out all week while you're busy with customers, kids or a nap.

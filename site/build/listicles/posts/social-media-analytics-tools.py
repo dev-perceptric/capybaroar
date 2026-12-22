@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media analytics tool',
     'title': '12 Best Social Media Analytics Tools in 2027',
     'desc': 'Compare the 12 best social media analytics tools in 2027, with history, competitor tracking, reports and real prices. See why Capybaroar leads for teams.',
-    'heroAlt': 'A dashboard of reach and engagement charts for the best social media analytics tools in 2027',
     'cover': {'type': 'list', 'network': 'instagram', 'bg': 'yolk', 'tools': ['metricool.com', 'iconosquare.com', 'sproutsocial.com', 'agorapulse.com']},
     'leaders': ['sprout', 'hootsuite'],
     'intro': '''<p>Every network shows its own numbers, but each one counts differently and keeps a short history. Comparing Instagram, LinkedIn and TikTok means three apps, three exports and a spreadsheet. Native insights also say little about competitors or what to post next.</p>

@@ -6,7 +6,6 @@ tags: ai, comments, prompts, analytics
 kind: guide
 product: arrowsterr
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-06T15:09:00Z
 ---
 Three hundred comments can fit on half a page, and that half page can change what you post next week. An AI comment summary does the squeezing for you. The skill is in asking for the right things, and in checking the answer before you show it to anyone.

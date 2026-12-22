@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['professional networking sites', 'professional social networks'],
     'title': '12 Best Social Networks for Professional Networking in 2027',
     'desc': 'Compare the 12 best social networks for professional networking in 2027, from LinkedIn and XING to GitHub and Behance, with what each is good for.',
-    'heroAlt': 'A week of posts for LinkedIn, Bluesky, Mastodon and Discord on one calendar, for the best social networks for professional networking in 2027',
     'cover': {'type': 'calendar', 'networks': ['linkedin', 'bluesky', 'mastodon', 'discord']},
     'leaders': ['linkedin', 'reddit'],
     'noun': 'networks',

@@ -6,7 +6,6 @@ tags: budget, ads, organic social, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram and LinkedIn
 publish: 2027-04-02T15:23:00Z
 ---
 Whatever your budget is, you can spend it with more confidence once you know what organic posts are good at, what ads are good at, and which of the two your business needs this quarter. For most small companies the answer is some of each, in a particular order.

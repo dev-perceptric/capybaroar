@@ -6,7 +6,6 @@ tags: linkedin, company page, scheduling, how to schedule
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-01-27T13:20:00Z
 ---
 You can book posts for your company Page up to three months ahead, for free, inside LinkedIn. The steps take about a minute once you know where the clock is, and we'll go through them for computer and phone.

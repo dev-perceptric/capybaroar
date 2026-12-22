@@ -7,7 +7,6 @@ POST = {
     'listH2': '12 Best Social Media Schedulers in 2027, Buffer and Hootsuite Included!',
     'recapH2': '12 Social Media Schedulers Compared in 2027: Recap Table',
     'desc': 'Buffer vs Hootsuite in 2027: compare price model, inbox and team tools, plus 10 more social media schedulers. See why Capybaroar fits teams in between.',
-    'heroAlt': 'Buffer and Hootsuite side by side with other social media schedulers in 2027',
     'cover': {'type': 'versus', 'vs': 'hootsuite.com'},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>Buffer and Hootsuite both schedule posts, but they charge in very different ways. Buffer charges per channel, from $5 a month, and Hootsuite charges per user, from $99 a month, both billed yearly. A team of 3 with 10 channels pays $100 a month on Buffer Team and $297 on Hootsuite Standard.</p>

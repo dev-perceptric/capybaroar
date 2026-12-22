@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn tools for recruitment marketing',
     'title': '11 Best LinkedIn Tools for Recruitment Marketing',
     'desc': 'Compare 11 LinkedIn tools for recruitment marketing in 2027, for job posts, staff sharing, team carousels and video, and candidate contact data.',
-    'heroAlt': 'A LinkedIn job post with the apply link in a first comment, booked next to a team carousel, for the best LinkedIn tools for recruitment marketing in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'canva.com', 'opus.pro']},
     'leaders': ['canva', 'hootsuite'],
     'listH2': 'The 11 Best LinkedIn Tools for Recruitment Marketing in 2027',

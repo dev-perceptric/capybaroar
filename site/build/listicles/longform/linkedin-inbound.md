@@ -6,7 +6,6 @@ tags: linkedin, lead generation, inbound marketing, profile
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-12T13:17:00Z
 ---
 You can get more enquiries from LinkedIn without messaging a single stranger, by making better use of the people who already look at your profile. Someone reads a comment you left, clicks your name, has a look around and leaves. Inbound is the work of giving that person a reason, and an easy way, to say hello.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for conferences and trade shows', 'social media tools for trade shows', 'trade show social media tools'],
     'title': '12 Best Social Media Tools for Conferences and Trade Shows',
     'desc': 'Compare the 12 best social media tools for conferences and trade shows in 2027 for booth posts, live updates and recap videos. See why Capybaroar leads.',
-    'heroAlt': 'Booth posts, a live update from the show floor and a recap clip on one calendar, for the best social media tools for conferences and trade shows in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'brand24.com', 'opus.pro', 'capcut.com']},
     'leaders': ['sprout', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Conferences and Trade Shows in 2027',

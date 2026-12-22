@@ -6,7 +6,6 @@ tags: approvals, drafts, capybaroar, workflow
 kind: tutorial
 product: arrowsterr
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-07T15:45:00Z
 ---
 A draft gives you somewhere to be unfinished. You can leave a post half written on Tuesday, come back to it on Thursday with a better first line, and only then hand it to the person who has to say yes.

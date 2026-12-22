@@ -6,7 +6,6 @@ tags: brand advocacy, social listening, community, ugc
 kind: guide
 product: claritia
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-02-17T13:15:00Z
 ---
 Some of your customers are already telling friends about you, and there's a good chance you haven't seen it. Social listening helps you find those people, so you can thank them, ask to share what they said, and make it easy for them to say it again.

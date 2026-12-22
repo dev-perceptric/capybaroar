@@ -6,7 +6,6 @@ tags: product launch, startups, x, linkedin
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "x", "mix": true}
-heroAlt: A X post booked on a calendar
 publish: 2027-04-06T19:47:00Z
 ---
 With two weeks of light preparation, you can walk into your Product Hunt launch with every post written and the whole day free to talk to people. You'll find the calendar, the wording and an hour-by-hour plan for the day below.

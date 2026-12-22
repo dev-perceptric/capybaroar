@@ -6,7 +6,6 @@ tags: facebook, instagram, bulk scheduling, meta business suite
 kind: tutorial
 product: claritia
 cover: {"type": "channel", "network": "facebook", "mix": true}
-heroAlt: A Facebook post booked on a calendar
 publish: 2027-02-15T09:09:00Z
 ---
 A month of Reels can be ready before lunch, because Meta Business Suite lets you load a batch of videos together and give each one its own day.

@@ -50,7 +50,7 @@ def check(slug):
     m = re.match(r'---\n(.*?)\n---\n(.*)', t, re.S)
     if not m: return ['no front matter'], []
     fm = dict(re.findall(r'^([\w]+):\s*(.*)$', m.group(1), re.M)); b = m.group(2)
-    for k in ('title', 'desc', 'keyword', 'kind', 'tags', 'cover', 'heroAlt', 'publish', 'product'):
+    for k in ('title', 'desc', 'keyword', 'kind', 'tags', 'cover', 'publish', 'product'):
         if not fm.get(k): E.append(f'front matter: {k} is missing')
     if len(fm.get('title', '')) > 78: E.append(f"title is {len(fm['title'])} characters, keep it under 70")
     n = len(fm.get('desc', ''))

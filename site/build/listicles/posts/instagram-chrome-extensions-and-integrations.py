@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Instagram Chrome extension',
     'title': '12 Best Instagram Chrome Extensions and Integrations in 2027',
     'desc': 'Compare 12 Instagram Chrome extensions and integrations for 2027, from Buffer and Canva to Zapier and Shopify, with real prices, pros and cons.',
-    'heroAlt': 'An Instagram post planned on a laptop and booked for a time, for the best Instagram Chrome extensions and integrations in 2027',
     'cover': {'type': 'channel', 'network': 'instagram', 'photo': 'loaf', 'face': 'rae'},
     'leaders': ['canva', 'buffer'],
     'intro': '''<p>Instagram is built for the phone, but most of the work behind a post happens on a laptop. You find ideas in the browser, design in Canva, keep photos in Google Drive and write captions in a doc. Then you send it all to your phone just to post it.</p>

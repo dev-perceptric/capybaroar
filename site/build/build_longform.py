@@ -32,7 +32,7 @@ def lf_load():
         except (KeyError, ValueError) as e:
             raise SystemExit(f'{slug}: bad cover ({e})')
         assert p.get('kind') in KINDS, f'{slug}: kind must be one of {", ".join(KINDS)}'
-        for need in ('title', 'desc', 'keyword', 'heroAlt'):
+        for need in ('title', 'desc', 'keyword'):
             assert p.get(need), f'{slug}: {need} is missing'
         p['tags'] = [t.strip() for t in p.get('tags', '').split(',') if t.strip()]
         p['noun'] = 'guides'

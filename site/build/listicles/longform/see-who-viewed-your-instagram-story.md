@@ -6,7 +6,6 @@ tags: instagram, instagram stories, analytics
 kind: tutorial
 product: magpiereply
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-03-13T15:28:00Z
 ---
 Instagram shows you the name of every account that watched your Story, and you can read that list for up to 48 hours after you post. So if you're curious who's watching, or you want to know whether a certain customer saw your announcement, the answer is a tap away as long as you look in time.

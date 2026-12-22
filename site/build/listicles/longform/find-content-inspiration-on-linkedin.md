@@ -6,7 +6,6 @@ tags: linkedin, content ideas, linkedin search
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-01-06T08:40:00Z
 ---
 When the post box is empty and so is your head, LinkedIn's own search can hand you a week of ideas. These eight searches show you what people in your field are asking and arguing about, and each one takes only a few minutes.

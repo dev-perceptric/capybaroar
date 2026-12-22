@@ -6,7 +6,6 @@ tags: capybaroar, channels, setup
 kind: tutorial
 product: claritia
 cover: {"type": "flow", "from": ["instagram", "linkedin"], "to": ["tiktok", "youtube", "facebook"]}
-heroAlt: Instagram and LinkedIn connected through Capybaroar to TikTok, YouTube and Facebook
 publish: 2027-03-18T07:30:00Z
 ---
 Most accounts connect to Capybaroar with one sign-in on the network's own page, and you never type your social password into our app. The few that work differently ask for a code or a link, and we'll show you where to find each one.

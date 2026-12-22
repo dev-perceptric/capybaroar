@@ -6,7 +6,6 @@ tags: ai, comments, moderation, inbox
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-01-01T19:17:00Z
 ---
 A comment system that works fits on one page: a few tags, a name next to each tag, and a time by which someone should have replied. Once you have that page, AI can do the sorting for you. Without it, even the cleverest tool will only move the mess around.

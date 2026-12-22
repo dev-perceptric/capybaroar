@@ -6,7 +6,6 @@ tags: linkedin, carousels, lead generation, document posts
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-29T17:28:00Z
 ---
 A LinkedIn carousel lets you walk a possible customer through your thinking, page by page, until asking you for help feels like the natural next step. Whether it brings in leads mostly depends on the topic you choose and on what you do in the two days after it goes out.

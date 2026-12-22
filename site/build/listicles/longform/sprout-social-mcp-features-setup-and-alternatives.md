@@ -6,7 +6,6 @@ tags: sprout social, mcp, chatgpt
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "sproutsocial.com", "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude and ChatGPT connected through Sprout Social to Instagram, LinkedIn and TikTok
 publish: 2027-02-14T17:05:00Z
 ---
 Yes, Sprout Social has an official MCP server, and which assistant your team uses will decide how well it suits you. If you're a ChatGPT team, you're in luck. If you work in Claude or Gemini, there's a catch worth knowing about before you bring it to your boss.

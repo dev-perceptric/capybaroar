@@ -6,7 +6,6 @@ tags: distribution, content planning, cross-posting, scheduling tools
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-01-11T12:53:00Z
 ---
 If you spend five hours making something and five minutes sharing it, a distribution plan is probably the quickest way to get more from your work. It decides where a piece goes, in what order and with which link, so sharing stops being an afterthought.

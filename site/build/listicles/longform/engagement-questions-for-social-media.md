@@ -6,7 +6,6 @@ tags: engagement, questions, templates, community
 kind: template
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-03-15T15:31:00Z
 ---
 A good question can turn a page that talks at people into one that talks with them. Below are 50 you can post as they are or bend to fit your business, sorted from the ones people answer in a word to the ones they think about over lunch.

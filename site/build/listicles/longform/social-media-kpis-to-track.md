@@ -6,7 +6,6 @@ tags: kpis, metrics, analytics, reporting
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["x", "threads", "bluesky", "mastodon"], "mix": true}
-heroAlt: A results chart for X, Threads, Bluesky and Mastodon
 publish: 2027-02-15T12:17:00Z
 ---
 You'll leave this page with five numbers to follow, picked from a list of 17, and a formula for each one. Five is enough for nearly every small team. The full list is here so you can choose the ones that fit your goal.

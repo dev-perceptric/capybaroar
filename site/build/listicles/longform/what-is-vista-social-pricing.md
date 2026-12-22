@@ -7,7 +7,6 @@ kind: pricing
 tool: vistasocial
 product: arrowsterr
 cover: {"type": "price", "tool": "vistasocial.com", "bg": "yolk"}
-heroAlt: Three price plans with the Vista Social logo and one plan picked
 publish: 2027-04-01T20:14:00Z
 ---
 Here's everything you need to put a number on Vista Social: the four plans, the three add-ons that can change your total, and a detail on the pricing page that's easy to misread.

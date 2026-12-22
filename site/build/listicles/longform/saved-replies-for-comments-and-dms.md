@@ -6,7 +6,6 @@ tags: saved replies, inbox, comments, customer service
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from LinkedIn, X, Facebook and Instagram
 publish: 2027-03-24T17:34:00Z
 ---
 An hour spent on saved replies can hand you back a little time every single day, and your answers may even get better, because you'll have written them while you were calm. If you're worried about sounding like a machine, you can avoid that with a couple of small habits, and we'll get to those.

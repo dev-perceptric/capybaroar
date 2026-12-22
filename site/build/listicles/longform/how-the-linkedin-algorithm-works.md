@@ -6,7 +6,6 @@ tags: linkedin, algorithm, linkedin reach
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "linkedin", "bg": "yolk"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-04-07T15:50:00Z
 ---
 Knowing how LinkedIn chooses posts won't give you a trick, but it will save you from following advice that doesn't hold up. Here you'll find what LinkedIn itself has said, what independent studies add, and a short list of popular tips that LinkedIn hasn't confirmed.

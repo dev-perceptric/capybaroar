@@ -6,7 +6,6 @@ tags: cross-posting, algorithm, content repurposing
 kind: guide
 product: perceptric
 cover: {"type": "repurpose"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-31T13:51:00Z
 ---
 You can share the same idea on several networks, and in most cases that's a smart use of your time. What tends to cost people reach is a detail that came along for the ride, such as a TikTok logo floating over an Instagram Reel.

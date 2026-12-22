@@ -6,7 +6,6 @@ tags: accessibility, alt text, captions, design
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk", "network": "youtube"}
-heroAlt: A YouTube post template with the blanks marked in yellow and a copy button
 publish: 2027-01-13T21:48:00Z
 ---
 With three small habits, the posts you already make can reach people who can't see the picture, can't hear the video, or can't make out pale text on a bright phone screen in the sun. None of them needs a designer, and once you know what to look for, each takes a minute or two.

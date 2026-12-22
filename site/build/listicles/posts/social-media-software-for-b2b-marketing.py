@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social selling tools for B2B', 'B2B social selling software'],
     'title': '12 Best Social Media Software for B2B Marketing in 2027',
     'desc': 'Compare 12 social media software tools for B2B marketing in 2027 for social selling, employee advocacy, buying signals and CRM leads. See why Capybaroar leads.',
-    'heroAlt': "A LinkedIn post scheduled to a company Page and a leader's profile, with new leads sent to the CRM, for the best social media software for B2B marketing in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hubspot.com', 'lemlist.com', 'everyonesocial.com', 'sproutsocial.com']},
     'leaders': ['hubspot', 'salesnavigator'],
     'listH2': 'The 12 Best Social Media Software for B2B Marketing in 2027',

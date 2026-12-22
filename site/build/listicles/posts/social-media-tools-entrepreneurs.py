@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tool for entrepreneurs', 'social media tools for business owners'],
     'title': '12 Best Social Media Tools for Entrepreneurs',
     'desc': 'Compare 12 social media tools for entrepreneurs in 2027 that save time, repurpose content and keep one calendar. See why Capybaroar leads for busy owners.',
-    'heroAlt': "A business owner's week of posts on one calendar, filled in one short session, for the best social media tools for entrepreneurs in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'buffer.com', 'capcut.com', 'opus.pro']},
     'leaders': ['chatgpt', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Entrepreneurs in 2027',

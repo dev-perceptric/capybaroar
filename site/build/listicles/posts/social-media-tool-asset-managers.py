@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for asset managers',
     'title': '11 Best Social Media Tools for Asset Managers',
     'desc': 'Compare the 11 best social media tools for asset managers by review steps, archiving and monitoring. See why Capybaroar leads for fund posts on LinkedIn.',
-    'heroAlt': 'A fund update on LinkedIn waiting for compliance approval, for the best social media tools for asset managers',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'smarsh.com', 'brandwatch.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Asset Managers',

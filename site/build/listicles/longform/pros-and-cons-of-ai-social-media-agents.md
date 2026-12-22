@@ -6,7 +6,6 @@ tags: ai agents, ai, content teams
 kind: guide
 product: perceptric
 cover: {"type": "agent", "ai": "claude", "networks": ["x", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-01-28T17:50:00Z
 ---
 If your team is debating an AI agent for social media, you've probably heard one person say it will save the week and another say it will ruin the brand. Both have a point. Here's an even look at what you gain, what it costs you and how the work changes for each person.

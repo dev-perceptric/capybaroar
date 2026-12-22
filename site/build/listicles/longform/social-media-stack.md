@@ -6,7 +6,6 @@ tags: tools, social media stack, budget, planning
 kind: definition
 product: arrowsterr
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-03-29T14:11:00Z
 ---
 You already have a social media stack, even if you've never called it that. It's every app you touch between having an idea and finding out how the post did, and a tidy one can save you money as well as time.

@@ -6,7 +6,6 @@ tags: google sheets, planning, templates
 kind: tutorial
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-01-18T17:39:00Z
 ---
 A plain Google Sheet can hold your whole posting plan and hand the finished posts to a scheduler without any retyping. It's free, most people already know how to use it, and your teammates can open it from a link.

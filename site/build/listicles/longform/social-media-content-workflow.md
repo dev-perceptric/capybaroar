@@ -6,7 +6,6 @@ tags: workflow, automation, team
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A week on a calendar with posts for Instagram, YouTube, Threads and Facebook
 publish: 2027-01-14T15:01:00Z
 ---
 When everyone knows who does what next, posts stop getting stuck in somebody's inbox. A written workflow gives you that, and it can fit on one page.

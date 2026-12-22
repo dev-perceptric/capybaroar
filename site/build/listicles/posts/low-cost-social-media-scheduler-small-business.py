@@ -5,7 +5,6 @@ POST = {
     'keyword': 'low cost social media scheduler',
     'title': '12 Best Low Cost Social Media Schedulers for Small Business',
     'desc': 'Compare 12 low cost social media schedulers for small business by price for 3 to 10 channels, free plans, trials and yearly savings. See why Capybaroar leads.',
-    'heroAlt': 'A small business comparing monthly scheduler prices for 3 to 10 channels, for the best low cost social media schedulers',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'socialpilot.co', 'socialbee.com', 'zoho.com']},
     'leaders': ['buffer', 'metricool'],
     'listH2': 'The 12 Best Low Cost Social Media Schedulers for Small Business',

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI social media intelligence platform',
     'title': '14 Best AI Social Media Intelligence Platforms (2027 List)',
     'desc': 'Compare the 14 best AI social media intelligence platforms in 2027, from Brandwatch to YouScan, for trends, sentiment, audiences and competitor reports.',
-    'heroAlt': 'A social analytics dashboard for X, Instagram and LinkedIn, for the best AI social media intelligence platforms in 2027',
     'cover': {'type': 'analytics', 'networks': ['x', 'instagram', 'linkedin']},
     'leaders': ['brandwatch', 'hootsuite'],
     'intro': '''<p>Social data piles up fast. Comments, mentions, reviews and post stats pour in every hour, and most teams only skim the top of it. The big questions stay open, like why engagement dropped last week and where your rivals are winning.</p>

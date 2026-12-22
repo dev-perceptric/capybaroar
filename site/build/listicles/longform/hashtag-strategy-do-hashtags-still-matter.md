@@ -6,7 +6,6 @@ tags: hashtags, instagram, reach
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "instagram", "mix": true, "bg": "yolk"}
-heroAlt: A Instagram post booked on a calendar
 publish: 2027-01-30T21:24:00Z
 ---
 Hashtags still deserve about a minute of your time per post, and this page will help you spend that minute well. The rules changed a lot recently, so if your old routine was pasting a block of thirty tags, you can happily let it go.

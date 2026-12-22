@@ -6,7 +6,6 @@ tags: ai, strategy, content planning
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-01-30T19:39:00Z
 ---
 A good AI social media strategy fits on one page, and you can write yours with a chat assistant and a few things you already know about your customers. You'll leave with four prompts to copy, a one-page plan to fill in, and a clear split between the jobs AI can take and the ones that need you.

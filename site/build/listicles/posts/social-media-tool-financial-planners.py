@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for financial planners',
     'title': '12 Best Social Media Tools for Financial Planners',
     'desc': 'Compare the 12 best social media tools for financial planners by price, reviews and reach. Teach local and online audiences. See why Capybaroar leads.',
-    'heroAlt': 'A workshop topic turned into a week of short planning tips waiting for review, for the best social media tools for financial planners in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'canva.com', 'loomly.com', 'advisorstream.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Financial Planners in 2027',

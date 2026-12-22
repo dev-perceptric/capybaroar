@@ -6,7 +6,6 @@ tags: linkedin, premium company page, pricing, company page
 kind: guide
 product: perceptric
 cover: {"type": "steps", "network": "linkedin"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-19T08:31:00Z
 ---
 LinkedIn Premium Company Page costs $99.99 a month in the US, and this breakdown will help you decide whether it would earn that money back for you. You'll find the price, what each feature is good for, and a free two-week check you can run before you pay.

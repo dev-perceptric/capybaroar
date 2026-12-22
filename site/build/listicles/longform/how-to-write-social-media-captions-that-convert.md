@@ -6,7 +6,6 @@ tags: captions, copywriting, conversions
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "paper"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-01-13T09:31:00Z
 ---
 You don't need a gift for words to write a caption that sells a class or fills a table. You need two or three true details, an order to put them in, and one clear thing for the reader to do at the end.

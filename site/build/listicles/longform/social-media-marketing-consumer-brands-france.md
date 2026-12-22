@@ -6,7 +6,6 @@ tags: france, consumer brands, instagram, influencer marketing
 kind: guide
 product: arrowsterr
 cover: {"type": "time", "network": "instagram", "bg": "yolk"}
-heroAlt: A clock face with the Instagram logo and the busiest hours in yellow
 publish: 2027-02-16T17:12:00Z
 ---
 French shoppers can often tell in one line whether a post was written for them or run through a translator, and a little care with language will take you a long way. Add the right network and the ad labels French law asks for, and you have a solid base for selling food, fashion, beauty, toys or anything else people buy for themselves.

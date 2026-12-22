@@ -7,7 +7,6 @@ kind: pricing
 tool: publer
 product: arrowsterr
 cover: {"type": "price", "tool": "publer.com", "bg": "yolk"}
-heroAlt: Three price plans with the Publer logo and one plan picked
 publish: 2027-03-06T16:12:00Z
 ---
 Publer advertises plans from $4 a month, and that's a true price, for one social account. Once you know how it grows with each account you add, you can work out your own total and see if it's still the bargain it looks like.

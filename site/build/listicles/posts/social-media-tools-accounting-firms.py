@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for accounting firms', 'social media for accounting firms'],
     'title': 'The 11 Best Social Media Tools for Accounting Firms',
     'desc': 'Compare the 11 best social media tools for accounting firms in 2027 on approvals, LinkedIn posting and price. See why Capybaroar leads.',
-    'heroAlt': 'A filing deadline reminder waiting for a partner to approve it, for the best social media tools for accounting firms in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'buffer.com', 'loomly.com', 'canva.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 11 Best Social Media Tools for Accounting Firms in 2027',

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media schedulers for Lightroom users', 'social media scheduler for photographers', 'post Lightroom photos to Instagram'],
     'title': '11 Best Social Media Schedulers for Lightroom Users (2027)',
     'desc': 'Compare the 11 best social media schedulers for Lightroom users in 2027 on grid planning, cropping, Pinterest and price. See why Capybaroar leads.',
-    'heroAlt': 'A set of edited photos waiting on a posting calendar, for the best social media schedulers for Lightroom users in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['later.com', 'canva.com', 'buffer.com', 'tailwindapp.com']},
     'leaders': ['buffer', 'canva'],
     'listH2': 'The 11 Best Social Media Schedulers for Lightroom Users in 2027',

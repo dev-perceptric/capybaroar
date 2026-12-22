@@ -6,7 +6,6 @@ tags: partner marketing, partnerships, linkedin, community
 kind: guide
 product: claritia
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-17T17:58:00Z
 ---
 Your partners sell or recommend what you make, and a kind, useful social feed is one of the cheapest ways to show them it's appreciated. It also helps them do their job, because a partner with something good to share will mention you more often.

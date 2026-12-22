@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['Instagram tool for influencers', 'Instagram apps for influencers', 'best apps for Instagram influencers'],
     'title': '12 Best Instagram Tools for Influencers',
     'desc': 'Compare 12 Instagram tools for influencers in 2027 for Reels editing, scheduling, DM automation, link in bio and stats. See why Capybaroar leads.',
-    'heroAlt': "An influencer's Reels, Stories and brand posts planned on one Instagram calendar, for the best Instagram tools for influencers in 2027",
     'cover': {'type': 'list', 'network': 'instagram', 'bg': 'yolk', 'tools': ['capcut.com', 'canva.com', 'later.com', 'inro.social']},
     'leaders': ['canva', 'capcut'],
     'listH2': 'The 12 Best Instagram Tools for Influencers in 2027',

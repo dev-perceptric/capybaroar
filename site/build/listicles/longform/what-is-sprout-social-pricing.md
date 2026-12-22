@@ -7,7 +7,6 @@ kind: pricing
 tool: sprout
 product: arrowsterr
 cover: {"type": "price", "tool": "sproutsocial.com"}
-heroAlt: Three price plans with the Sprout Social logo and one plan picked
 publish: 2027-01-08T09:21:00Z
 ---
 To budget for Sprout Social, take the price of a plan and multiply it by the number of people who'll log in. We've done that for three team sizes below, and we've listed the add-ons too, because they aren't part of the plan price.

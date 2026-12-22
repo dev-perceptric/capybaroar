@@ -6,7 +6,6 @@ tags: socialpilot, mcp, review
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "socialpilot.co", "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude and ChatGPT connected through SocialPilot to Instagram, LinkedIn and TikTok
 publish: 2027-02-21T17:05:00Z
 ---
 SocialPilot's MCP server lets you schedule posts for a whole roster of clients from a chat with Claude. If you already pay for SocialPilot, it costs nothing extra to try, and this review will help you see what you'd get from it before you spend an evening setting it up.

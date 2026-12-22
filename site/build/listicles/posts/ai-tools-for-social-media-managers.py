@@ -5,7 +5,6 @@ POST = {
     'kwVariants': ['AI tools for social media managers'],
     'title': '12 Best AI Tools for Social Media Managers in 2027',
     'desc': 'Pick an AI tool for social media managers in 2027: the 12 best for planning, writing, design, video, ads and reports, and why Capybaroar leads.',
-    'heroAlt': 'A social media manager\'s week of AI drafts, clips and reports, for picking an AI tool for social media managers in 2027',
     'cover': {'type': 'agent', 'ai': 'chatgpt', 'networks': ['instagram', 'tiktok', 'linkedin']},
     'leaders': ['chatgpt', 'canva'],
     'intro': '''<p>A social media manager\'s week has many parts: ideas, captions, graphics, clips, posting, replies and the report at the end. Each part has its own app, and the hours slip away between them.</p>

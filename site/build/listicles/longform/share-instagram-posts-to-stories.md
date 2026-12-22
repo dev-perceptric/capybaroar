@@ -6,7 +6,6 @@ tags: instagram, stories, how to
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "instagram", "bg": "yolk"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-03-03T08:25:00Z
 ---
 Here are three ways to put an Instagram post in your Story, so followers who missed it in the feed get another chance to see it.

@@ -6,7 +6,6 @@ tags: linkedin, api, developers, automation
 kind: guide
 product: perceptric
 cover: {"type": "flow", "from": ["n8n.io", "claude"], "to": ["linkedin"]}
-heroAlt: n8n and Claude connected through Capybaroar to LinkedIn
 publish: 2027-04-01T13:34:00Z
 ---
 Your own code can publish to a LinkedIn profile or a company Page, and the request itself is shorter than most people expect. Getting permission is the slower part, especially for Pages, so we'll cover that first and then look at a working example.

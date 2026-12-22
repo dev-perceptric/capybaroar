@@ -6,7 +6,6 @@ tags: automation, triggers, content planning, workflows
 kind: guide
 product: omniscient
 cover: {"type": "flow", "from": ["n8n.io"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: n8n connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-02-15T13:19:00Z
 ---
 Some of your best posts are tied to a moment: the shop's first snow day, a question three people asked this week, an order book that's suddenly full. Trigger-based posting is a way to catch those moments on purpose, so you don't think of the perfect post two weeks too late.

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI social media scheduler',
     'title': '11 Best AI Social Media Schedulers in 2027',
     'desc': 'Compare the 11 best AI social media schedulers in 2027 by what the AI does: writes posts, plans the week or picks the time. See why Capybaroar leads.',
-    'heroAlt': 'A social calendar where AI fills open time slots with drafts, for the best AI social media schedulers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'hootsuite.com', 'later.com', 'publer.com']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>A scheduler used to be a calendar with a send button. You wrote the post, picked the time and hoped it landed when people were online. Now the AI inside a scheduler can take over parts of that job.</p>

@@ -7,7 +7,6 @@ kind: review
 tool: metricool
 product: arrowsterr
 cover: {"type": "review", "tool": "metricool.com"}
-heroAlt: The Metricool logo beside a list of good points and weak points
 publish: 2027-02-05T19:22:00Z
 ---
 Metricool was made for people who post something and then want to know how it did. If that's you, this review will tell you what its numbers cover, what the plans leave out, and whether the rest of the tool is good enough to live in every day.

@@ -6,7 +6,6 @@ tags: ai agents, ai, definition
 kind: definition
 product: magpiereply
 cover: {"type": "agent", "ai": "claude", "networks": ["x", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-03-01T13:41:00Z
 ---
 An AI social media agent can take the part of your week you keep putting off, such as filling an empty calendar, and hand you a set of drafts to read.

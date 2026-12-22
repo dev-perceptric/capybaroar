@@ -6,7 +6,6 @@ tags: agencies, pricing, retainers
 kind: guide
 product: libertino
 cover: {"type": "price", "tool": "capybaroar", "bg": "yolk"}
-heroAlt: Three price plans with the Capybaroar logo and one plan picked
 publish: 2027-04-06T16:58:00Z
 ---
 Most agencies and freelancers in the newest survey we found charge less than $2,500 a month for social media. Whether that's right for you depends on how many hours the work takes, so you'll find the going rates below and then a way to set a price you can live with.

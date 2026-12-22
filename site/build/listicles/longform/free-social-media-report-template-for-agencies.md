@@ -6,7 +6,6 @@ tags: agencies, reporting, analytics, templates
 kind: template
 product: arrowsterr
 cover: {"type": "template", "bg": "paper", "network": "youtube"}
-heroAlt: A YouTube post template with the blanks marked in yellow and a copy button
 publish: 2027-02-25T13:27:00Z
 ---
 Copy this report, fill in the blanks, and your client will know in about a minute what happened on their channels and what you'd like to do next. It fits on one page, because that's usually all a busy owner will read.

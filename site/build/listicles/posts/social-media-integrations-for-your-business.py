@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media integrations',
     'title': '12 Best Social Media Integrations for Your Business (2027)',
     'desc': 'Compare the 12 best social media integrations for your business in 2027, from Zapier and Canva to Slack and Shopify, with real prices.',
-    'heroAlt': 'Business apps linked to one social media calendar, for the best social media integrations for your business in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['zapier.com', 'canva.com', 'slack.com', 'notion.com']},
     'leaders': ['canva', 'slack'],
     'intro': '''<p>A social media plan uses more than one app. Photos sit in Google Drive or Dropbox, designs come from Canva, products live in Shopify and the team talks in Slack. Moving files and links between them by hand eats up the day.</p>

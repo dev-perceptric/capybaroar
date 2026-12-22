@@ -6,7 +6,6 @@ tags: socialpilot, reporting, client reports, analytics
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram, LinkedIn and X
 publish: 2027-01-17T10:03:00Z
 ---
 SocialPilot can email your client a branded PDF on a schedule, as long as you're on the right plan. That last part trips people up, so we'll start with the plans, then look at how to open the numbers, build a campaign report and get it to someone.

@@ -6,7 +6,6 @@ tags: product launch, campaigns, content planning, templates
 kind: guide
 product: claritia
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-20T06:37:00Z
 ---
 On a well-planned launch day, you'll mostly be answering people. The posts are already written, the link works, and someone else knows what to do if it doesn't.

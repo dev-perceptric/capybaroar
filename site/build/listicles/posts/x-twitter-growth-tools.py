@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['X (Twitter) growth tool', 'Twitter growth tool', 'X growth tools'],
     'title': '11 Best X (Twitter) Growth Tools for 2027',
     'desc': 'Compare the 11 best X (Twitter) growth tools in 2027 for threads, auto retweets, evergreen posts and X analytics, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'An X follower chart climbing beside a queue of threads and reposts, for the best X (Twitter) growth tools in 2027',
     'cover': {'type': 'list', 'network': 'x', 'bg': 'yolk', 'tools': ['tweethunter.io', 'typefully.com', 'sproutsocial.com', 'circleboom.com']},
     'leaders': ['tweethunter', 'typefully'],
     'listH2': 'The 11 Best X (Twitter) Growth Tools for 2027',

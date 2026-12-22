@@ -7,7 +7,6 @@ kind: pricing
 tool: tailwind
 product: claritia
 cover: {"type": "price", "tool": "tailwindapp.com", "bg": "yolk"}
-heroAlt: Three price plans with the Tailwind logo and one plan picked
 publish: 2027-02-24T21:01:00Z
 ---
 You can save real money on Tailwind with one small sum, and we'll do it for you below. The short version is that its three Pinterest tools are sold separately, and for many people the bundle costs exactly the same as buying two of them.

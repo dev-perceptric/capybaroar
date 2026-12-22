@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['Facebook Page management tools', 'manage a Facebook business Page', 'Facebook Page manager app'],
     'title': '12 Best Facebook Page Management Tools in 2027',
     'desc': 'Compare 12 Facebook Page management tools for 2027 on inbox, reviews, Page analytics and team roles, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'Comments, messages and Page results for one Facebook Page on a single screen, for the best Facebook Page management tools in 2027',
     'cover': {'type': 'list', 'network': 'facebook', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'agorapulse.com', 'socialpilot.co']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Facebook Page Management Tools in 2027',

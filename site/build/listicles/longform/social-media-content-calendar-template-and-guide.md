@@ -6,7 +6,6 @@ tags: calendar, planning, templates, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk", "network": "linkedin"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-02-23T15:25:00Z
 ---
 Grab the template below, spend an hour with it, and you'll know what you're posting for the next month. That's the whole promise of a content calendar: you decide once, on a calm afternoon, and then you don't have to think of something clever every morning.

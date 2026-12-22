@@ -6,7 +6,6 @@ tags: brand partnerships, sponsored posts, creators, workflow
 kind: guide
 product: omniscient
 cover: {"type": "team", "network": "linkedin"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-21T16:02:00Z
 ---
 One missed date or one forgotten "Ad" label can spoil a brand deal that was going well, and both usually come from the same place: the details live in five different email threads. If you bring them into one tracker and give every deal the same path, looking after ten partners can feel about as calm as looking after two.

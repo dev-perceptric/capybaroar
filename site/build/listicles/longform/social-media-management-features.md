@@ -6,7 +6,6 @@ tags: tools, social media management, buying guide, features
 kind: guide
 product: arrowsterr
 cover: {"type": "steps", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-20T12:15:00Z
 ---
 Every social media tool has a long feature page, and after the third one they all start to sound alike. You'll use a handful of those features every week and never open the rest, so let's find your handful.

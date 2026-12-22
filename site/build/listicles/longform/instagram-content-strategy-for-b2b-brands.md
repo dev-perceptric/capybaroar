@@ -6,7 +6,6 @@ tags: b2b, instagram, content strategy
 kind: guide
 product: claritia
 cover: {"type": "team", "network": "instagram"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-04T09:15:00Z
 ---
 Instagram can do a real job for a company that sells to other companies: it lets future customers, partners and hires see the people and the work behind your website. You'll leave this page with a plan for what to post, how often, and how to tell whether it's working.

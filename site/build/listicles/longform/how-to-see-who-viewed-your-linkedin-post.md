@@ -6,7 +6,6 @@ tags: linkedin, analytics, impressions, profile views
 kind: guide
 product: claritia
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-03-28T17:20:00Z
 ---
 This page will help you find out as much as LinkedIn allows about the people who saw your post, from their job titles to a short list of names. It also covers what to do when you want to know a reader by name, because there's a friendlier way than guessing.

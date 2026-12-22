@@ -6,7 +6,6 @@ tags: hooks, ai, copywriting, prompts
 kind: guide
 product: arrowsterr
 cover: {"type": "thread", "network": "linkedin"}
-heroAlt: Three short LinkedIn posts in a row, the first one highlighted
 publish: 2027-04-02T20:32:00Z
 ---
 AI can hand you twenty first lines in a few seconds, and most of them will sound like twenty other accounts. With a little more to work from, it can also give you the two or three that sound like you and make a reader want the next sentence.

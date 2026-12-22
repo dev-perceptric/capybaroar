@@ -6,7 +6,6 @@ tags: webflow, rss, blogging, automation
 kind: tutorial
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-02-18T10:46:00Z
 ---
 Once this is set up, you'll publish an article in Webflow and a post about it will appear on your social calendar, usually within the hour. You need two things: the feed Webflow can make for your blog, and a tool that reads it.

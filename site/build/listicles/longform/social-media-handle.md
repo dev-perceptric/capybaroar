@@ -6,7 +6,6 @@ tags: handle, username, profile, branding
 kind: definition
 product: claritia
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-02-26T08:22:00Z
 ---
 If a form is asking for your social media handle, it wants your username: the short name that comes after the @ sign. For a flower shop called Fernway Flowers, that could be @fernwayflowers.

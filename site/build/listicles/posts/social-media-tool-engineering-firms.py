@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for engineering firms', 'social media for engineering firms'],
     'title': '11 Best Social Media Tools for Engineering Firms',
     'desc': 'Compare the 11 best social media tools for engineering firms in 2027 for LinkedIn project posts, hiring and partner review. See why Capybaroar leads.',
-    'heroAlt': 'A finished bridge project post waiting for a partner to sign off, for the best social media tools for engineering firms in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'planable.io', 'agorapulse.com', 'canva.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Engineering Firms in 2027',

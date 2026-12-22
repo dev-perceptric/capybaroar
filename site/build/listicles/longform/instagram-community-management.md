@@ -6,7 +6,6 @@ tags: instagram, community management, comments, inbox
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-25T11:24:00Z
 ---
 You can look after a busy Instagram account in about half an hour a day, as long as you decide in advance what gets answered first. Without that, the loudest comment wins, and the customer with a simple question waits until Friday.

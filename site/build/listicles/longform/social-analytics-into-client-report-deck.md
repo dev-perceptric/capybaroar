@@ -6,7 +6,6 @@ tags: agency, reporting, clients, analytics, presentations
 kind: tutorial
 product: libertino
 cover: {"type": "analytics", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, X, Facebook and Instagram
 publish: 2027-03-15T07:30:00Z
 ---
 Six slides are enough for most monthly client meetings, and you can fill most of them with numbers you already have. The work goes faster when you do it in order: collect the figures, write the headline for each slide, then make the charts.

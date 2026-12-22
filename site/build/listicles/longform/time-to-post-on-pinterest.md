@@ -6,7 +6,6 @@ tags: pinterest, best time to post, scheduling
 kind: guide
 product: arrowsterr
 cover: {"type": "time", "network": "pinterest"}
-heroAlt: A clock face with the Pinterest logo and the busiest hours in yellow
 publish: 2027-04-08T08:49:00Z
 ---
 Weekday mornings, around 10 o'clock, are the best place to begin on Pinterest. You'll get the hours for each day below, plus something that matters at least as much on this network: how far ahead of a holiday to publish.

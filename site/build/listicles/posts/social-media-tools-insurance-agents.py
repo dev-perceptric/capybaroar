@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for insurance agents',
     'title': '11 Best Social Media Tools for Insurance Agents in 2027',
     'desc': 'Compare 11 social media tools for insurance agents in 2027 for local posts, reviews, coverage reminders and approvals, with real prices, pros and cons.',
-    'heroAlt': 'A coverage reminder scheduled for a local insurance agency Facebook Page, for the best social media tools for insurance agents in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'canva.com', 'hootsuite.com', 'metricool.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 11 Best Social Media Tools for Insurance Agents in 2027',

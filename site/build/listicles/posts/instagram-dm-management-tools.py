@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Instagram DM management tool',
     'title': '11 Best Instagram DM Management Tools of 2027',
     'desc': 'Compare 11 Instagram DM management tools for teams in 2027: shared inboxes, assigning, labels, saved replies and response times, from Agorapulse to Sprout.',
-    'heroAlt': 'A shared inbox with Instagram DMs from several people and one reply ready, for the best Instagram DM management tools of 2027',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'instagram', 'instagram', 'instagram']},
     'leaders': ['sprout', 'agorapulse'],
     'intro': '''<p>Instagram DMs pile up fast once a brand grows. Order questions, collab offers, Story replies and complaints all land in one app, and only one person can hold the phone. When three people share a login, two of them answer the same DM and a third one gets missed.</p>

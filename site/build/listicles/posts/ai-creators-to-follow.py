@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI creators to follow',
     'title': 'Top 200 AI Creators and Influencers to Follow on LinkedIn and X',
     'desc': '200 AI researchers, founders, teachers and builders worth following on LinkedIn and X, grouped by what they post, with links to each profile.',
-    'heroAlt': 'An AI agent drafting LinkedIn and X posts, for the top 200 AI creators to follow',
     'cover': {'type': 'agent', 'ai': 'claude', 'networks': ['linkedin', 'x', 'youtube']},
     'people': 'ai-creators.json',
     'checked': 'December 2026',

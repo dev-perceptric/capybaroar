@@ -7,7 +7,6 @@ kind: review
 tool: planable
 product: arrowsterr
 cover: {"type": "review", "tool": "planable.io"}
-heroAlt: The Planable logo beside a list of good points and weak points
 publish: 2027-03-11T09:01:00Z
 ---
 If feedback on your posts arrives by email, in two group chats and once in the elevator, you'll want to know whether Planable can bring it all to one spot. That's what this review is about, along with what it costs once the extras are in.

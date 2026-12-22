@@ -6,7 +6,6 @@ tags: consistency, scheduling, queue, content planning
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A week on a calendar with posts for Instagram, YouTube, Threads and Facebook
 publish: 2027-02-06T16:47:00Z
 ---
 Your posts can keep going out in a week that falls apart, as long as some of the work was finished before that week began. That's the idea behind the five habits below, and you can start the first one with a pen and paper.

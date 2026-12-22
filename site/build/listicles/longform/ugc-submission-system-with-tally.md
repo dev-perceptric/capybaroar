@@ -6,7 +6,6 @@ tags: ugc, tally, workflow, user-generated content
 kind: tutorial
 product: claritia
 cover: {"type": "library", "networks": ["instagram", "facebook", "tiktok"]}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-03-14T20:32:00Z
 ---
 One link can replace the jumble of messages, emails and tagged photos that customer content usually arrives in. You'll set up a form where people send you their pictures, agree that you may share them, and land in a tidy list you can post from.

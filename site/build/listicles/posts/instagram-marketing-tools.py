@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Instagram marketing tools',
     'title': '11 Best Instagram Marketing Tools in 2027',
     'desc': 'Compare the 11 best Instagram marketing tools in 2027 for planning, design, DMs, link in bio, analytics and creators. See why Capybaroar leads.',
-    'heroAlt': 'Tools for planning, designing, answering and measuring Instagram posts, for the best Instagram marketing tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'network': 'instagram', 'tools': ['hootsuite.com', 'sproutsocial.com', 'linktr.ee', 'canva.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Instagram marketing takes more than a good photo. A brand has to plan Reels, Stories and carousels, make them look sharp and answer every comment and DM. Then it has to send people to the right link and show the boss what worked.</p>

@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media scheduling platform',
     'title': '12 Best Social Media Scheduling Platforms in 2027',
     'desc': 'Compare the 12 best social media scheduling platforms in 2027 for teams, with approvals, roles and real prices. See why Capybaroar leads for shared work.',
-    'heroAlt': 'A shared approval board for the best social media scheduling platforms in 2027',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'facebook', 'linkedin', 'tiktok']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Once more than one person touches your posts, a plain calendar stops being enough. Someone writes, someone checks, and a client may need to sign off. Doing that over email and chat means lost drafts and posts that go out before anyone approves them.</p>

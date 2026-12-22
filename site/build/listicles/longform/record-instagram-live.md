@@ -6,7 +6,6 @@ tags: instagram, instagram live, video
 kind: tutorial
 product: claritia
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-02-12T16:44:00Z
 ---
 An Instagram Live is gone for most people the moment it ends, so a recording is what lets you use that hour again. You can save your own session from Instagram, make a second copy while you're live, and cut the good bits into Reels afterwards.

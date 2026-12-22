@@ -4,7 +4,6 @@ POST = {
     'keyword': 'free social media scheduling tool',
     'title': '11 Best Free Social Media Scheduling Tools in 2027',
     'desc': 'Compare the 11 best free social media scheduling tools in 2027 by channels, post caps and limits. See which free plan fits how you post.',
-    'heroAlt': 'A week of scheduled posts on a calendar, for the best free social media scheduling tools in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'facebook', 'linkedin', 'tiktok', 'x']},
     'leaders': ['buffer', 'publer'],
     'intro': '''<p>Almost every scheduler says it has a free plan. The real question is how many channels and posts you get before you have to pay, and which networks the free plan leaves out.</p>

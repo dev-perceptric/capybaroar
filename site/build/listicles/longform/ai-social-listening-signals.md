@@ -6,7 +6,6 @@ tags: social listening, ai, brand monitoring
 kind: guide
 product: omniscient
 cover: {"type": "search", "network": "x"}
-heroAlt: A search on X with the best match picked
 publish: 2027-01-15T21:07:00Z
 ---
 Most of what people say about your field online needs nothing from you. A small part of it does, and that part is easy to miss: a customer about to leave, a question nobody has answered, a complaint that has started to repeat.

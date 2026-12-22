@@ -6,7 +6,6 @@ tags: tiktok, scheduling, how to schedule
 kind: guide
 product: libertino
 cover: {"type": "channel", "network": "tiktok", "mix": true}
-heroAlt: A TikTok post booked on a calendar
 publish: 2027-03-26T12:28:00Z
 ---
 Film when you're in the mood, and let the videos go out when your viewers are awake. TikTok lets you do that for free, from a computer or a phone, once you know which app to open.

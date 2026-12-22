@@ -6,7 +6,6 @@ tags: capybaroar, hootsuite, switching tools, bulk scheduling
 kind: tutorial
 product: magpiereply
 cover: {"type": "flow", "from": ["hootsuite.com"], "to": ["facebook", "linkedin", "youtube"]}
-heroAlt: Hootsuite connected through Capybaroar to Facebook, LinkedIn and YouTube
 publish: 2027-04-09T08:01:00Z
 ---
 Two weeks is usually enough to move from Hootsuite to Capybaroar with no gap in your posting and nobody on the team left behind. Your bulk schedule file comes across as it is, and the rest is a short list of things to set up.

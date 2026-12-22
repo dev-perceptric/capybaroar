@@ -6,7 +6,6 @@ tags: bulk scheduling, scheduling, planning
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-01-13T13:21:00Z
 ---
 Load a month of posts in one sitting and your weekdays open up for the part people notice most, which is you answering them. That's where bulk scheduling pays off, along with four other benefits you'll start to feel within the first month.

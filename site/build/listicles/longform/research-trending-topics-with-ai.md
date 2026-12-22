@@ -6,7 +6,6 @@ tags: ai, trends, capybaroar
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "x"}
-heroAlt: A search on X with the best match picked
 publish: 2027-01-16T20:57:00Z
 ---
 A trend is only useful if you can say something about it while people still care. This tutorial shows you how to find a few candidates with AI, test whether they're real, and have drafts on your calendar the same day.

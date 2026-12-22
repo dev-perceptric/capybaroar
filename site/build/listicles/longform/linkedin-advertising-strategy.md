@@ -6,7 +6,6 @@ tags: linkedin, ads, b2b marketing, strategy
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-01-15T16:14:00Z
 ---
 A good LinkedIn ads plan fits on one page, and you can write yours before you spend anything. You'll need one goal, a limit on what a lead may cost you, a format that suits your offer and a first test you can trust. We'll build all four here.

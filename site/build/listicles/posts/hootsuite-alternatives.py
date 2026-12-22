@@ -4,7 +4,6 @@ POST = {
     'keyword': 'Hootsuite alternative',
     'title': '12 Best Hootsuite Alternatives in 2027',
     'desc': 'Compare the 12 best Hootsuite alternatives in 2027 by price model, inbox and approvals. See why Capybaroar leads for teams tired of per-seat bills.',
-    'heroAlt': 'A team calendar with post approvals, for the best Hootsuite alternatives in 2027',
     'cover': {'type': 'alternatives', 'subject': 'hootsuite.com', 'others': ['buffer.com', 'metricool.com', 'sendible.com']},
     'leaders': ['sprout', 'buffer'],
     'intro': '''<p>Hootsuite is a capable tool, but its price grows with every person you add. Standard costs $99 per user a month billed yearly, and team approvals only come on Advanced at $399 per user. For a team of 3, the bill climbs fast.</p>

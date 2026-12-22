@@ -5,8 +5,7 @@ keyword: switch from hootsuite
 tags: hootsuite, switching tools, social media tools
 kind: guide
 product: claritia
-cover: {"type": "versus", "vs": "hootsuite.com"}
-heroAlt: Capybaroar next to Hootsuite
+cover: {"type": "versus", "vs": "hootsuite.com", "take": 5}
 publish: 2027-03-01T11:07:00Z
 ---
 Changing the tool your whole team uses is a chore, so it's only worth doing for a good reason. Here are three signs that you have one, a few honest reasons to stay where you are, and a calm way to test a move before you commit to it.

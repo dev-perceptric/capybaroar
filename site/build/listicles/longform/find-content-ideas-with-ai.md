@@ -6,7 +6,6 @@ tags: content ideas, ai, content planning
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "tiktok"}
-heroAlt: A search on TikTok with the best match picked
 publish: 2027-01-03T15:39:00Z
 ---
 If you've ever asked an AI for "20 post ideas for my business" and felt a bit let down, you're in good company. The ideas come back tidy, reasonable and strangely familiar, because the AI had nothing of yours to work with.

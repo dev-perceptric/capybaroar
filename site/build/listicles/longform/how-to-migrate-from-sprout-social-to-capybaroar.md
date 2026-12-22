@@ -6,7 +6,6 @@ tags: capybaroar, sprout social, switching tools, team
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["sproutsocial.com"], "to": ["linkedin", "facebook", "instagram"], "bg": "yolk"}
-heroAlt: Sprout Social connected through Capybaroar to LinkedIn, Facebook and Instagram
 publish: 2027-02-18T21:49:00Z
 ---
 Before you move a single post, it's worth finding out whether Capybaroar covers the parts of Sprout Social your team really uses. If it does, you can switch one brand at a time and keep everyone posting while you do it.

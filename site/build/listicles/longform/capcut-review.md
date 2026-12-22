@@ -7,7 +7,6 @@ kind: review
 tool: capcut
 product: claritia
 cover: {"type": "review", "tool": "capcut.com"}
-heroAlt: The CapCut logo beside a list of good points and weak points
 publish: 2027-03-08T15:08:00Z
 ---
 If you want to make better short videos without learning a professional editor, this review will help you decide whether CapCut is the app for it, and whether you need to pay.

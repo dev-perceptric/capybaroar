@@ -6,7 +6,6 @@ tags: pinterest, bulk scheduling, csv
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "pinterest", "mix": true, "bg": "yolk"}
-heroAlt: A Pinterest post booked on a calendar
 publish: 2027-01-29T08:11:00Z
 ---
 You can load a month or more of Pins from a single spreadsheet, and Pinterest itself lets you do it for free. The first file takes some patience, because the dates and picture links have to be written in a certain way. After that, each new batch is mostly copying and pasting.

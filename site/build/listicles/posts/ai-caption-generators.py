@@ -4,7 +4,6 @@ POST = {
     'keyword': 'AI caption generator',
     'title': '12 Best AI Caption Generators in 2027',
     'desc': 'Compare the 12 best AI caption generators in 2027 for posts, ads and short videos, with pros, cons and prices. See why Capybaroar leads for teams.',
-    'heroAlt': 'A photo post with an AI-written caption and hashtags, for the best AI caption generators in 2027',
     'cover': {'type': 'list', 'network': 'instagram', 'bg': 'yolk', 'tools': ['contentstudio.io', 'loomly.com', 'socialbee.com', 'pallyy.com']},
     'leaders': ['hootsuite', 'canva'],
     'intro': '''<p>You have the photo, the product shot or the clip. Now you need the words, in the right length and tone for each network, every day. That small box under the post is where most of the time goes.</p>

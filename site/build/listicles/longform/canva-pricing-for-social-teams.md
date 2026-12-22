@@ -6,7 +6,6 @@ tags: canva, pricing, design tools, teams
 kind: guide
 product: claritia
 cover: {"type": "library", "app": "canva.com", "bg": "yolk"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-01-14T11:01:00Z
 ---
 Canva's bill depends on how many people need a paid seat, and that can be fewer than you'd expect. We'll go through the plans, add up the cost for a few team sizes, and work out who can stay on the free one.

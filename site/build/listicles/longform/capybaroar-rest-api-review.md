@@ -7,7 +7,6 @@ kind: review
 tool: capybaroar
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-22T10:49:00Z
 ---
 If you want your own code to put posts on 14 networks, the Capybaroar REST API lets you do it with one key and one kind of request. This review covers what it handles well, where it stops, and who'd be happier with something else.

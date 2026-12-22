@@ -6,7 +6,6 @@ tags: social listening, lead generation, content ideas, partnerships
 kind: guide
 product: omniscient
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-02-03T11:42:00Z
 ---
 New customers, partners and product ideas are often sitting in public posts, written by people who have never heard of you. Social listening is the habit of searching for those posts and doing something useful with what you find.

@@ -6,7 +6,6 @@ tags: competitor analysis, followers, growth, analytics
 kind: tutorial
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-01-23T09:22:00Z
 ---
 Follower counts are public, so a spreadsheet and two dates are enough to measure how fast a rival is growing. It takes about five minutes a week, and after a month you'll know whether they're pulling ahead or only look busy.

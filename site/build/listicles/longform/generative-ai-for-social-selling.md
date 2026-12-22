@@ -6,7 +6,6 @@ tags: social selling, ai, linkedin, sales, prompts
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin", "bg": "yolk"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-03-15T13:38:00Z
 ---
 Generative AI can take over the slow parts of social selling, such as reading up on a buyer or finding words for a first note, so you have more time for the conversation. Used well, it makes you better prepared. Used carelessly, it sends the same flattering message to two hundred people, and they can all tell.

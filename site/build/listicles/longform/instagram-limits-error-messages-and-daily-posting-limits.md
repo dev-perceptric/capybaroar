@@ -6,7 +6,6 @@ tags: instagram, limits, errors, scheduling
 kind: guide
 product: magpiereply
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-01-10T12:29:00Z
 ---
 When Instagram refuses something you're trying to do, a limit is often behind it, and most of the ones in this guide take less than a minute to check.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['affordable social media tools for small business', 'cheap social media tools'],
     'title': '12 Best Affordable Social Media Tools for Small Business in 2027',
     'desc': 'Compare 12 affordable social media tools for small business in 2027 by price, free plans and trials, and see why Capybaroar leads for owners on a budget.',
-    'heroAlt': 'A small shop planning a month of posts on a low budget, for the best affordable social media tools for small business in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'publer.com', 'metricool.com', 'zoho.com']},
     'leaders': ['buffer', 'metricool'],
     'intro': '''<p>Small businesses watch every dollar. Many social media suites charge per user, and a few seats can cost more than the ads you wanted to run. So a lot of owners end up posting by hand, when they have time.</p>

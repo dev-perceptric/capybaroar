@@ -6,7 +6,6 @@ tags: alt text, accessibility, ai
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-02-10T11:25:00Z
 ---
 Good alt text lets someone who can't see your picture still get what it's about, and AI can write a decent first version of it in seconds. You'll find the prompts below, along with what to fix before you use the result and where to paste it.

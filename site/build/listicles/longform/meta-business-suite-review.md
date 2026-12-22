@@ -7,7 +7,6 @@ kind: review
 tool: metabusinesssuite
 product: magpiereply
 cover: {"type": "review", "tool": "facebook", "bg": "yolk"}
-heroAlt: The Facebook logo beside a list of good points and weak points
 publish: 2027-02-12T09:40:00Z
 ---
 If you run a Facebook Page or a business account on Instagram, Meta Business Suite is probably the first scheduler you'll meet. This review will help you decide whether it's all you need, or whether you'd be better off adding something next to it.

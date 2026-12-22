@@ -6,7 +6,6 @@ tags: tiktok, video specs, video size, limits
 kind: guide
 product: arrowsterr
 cover: {"type": "settings", "network": "tiktok"}
-heroAlt: TikTok settings on a phone with one switch turned on
 publish: 2027-01-12T15:58:00Z
 ---
 Export your video at 1080 x 1920 pixels, in a 9:16 vertical shape, as an MP4 file, and you've got the kind of file TikTok is built around. You can stop there if you're in a hurry.

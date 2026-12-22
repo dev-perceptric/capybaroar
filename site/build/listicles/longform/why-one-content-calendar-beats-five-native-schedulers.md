@@ -6,7 +6,6 @@ tags: content calendar, scheduling, native schedulers
 kind: guide
 product: magpiereply
 cover: {"type": "calendar", "networks": ["tiktok", "instagram", "youtube", "x"], "mix": true}
-heroAlt: A week on a calendar with posts for TikTok, Instagram, YouTube and X
 publish: 2027-01-07T18:27:00Z
 ---
 With one content calendar, a change of plans is one small job. Say your spring launch moves from Tuesday to Thursday: you drag a few posts and go back to your tea. With five separate schedulers you log in five times, follow five sets of rules, and delete and upload at least one of those posts again.

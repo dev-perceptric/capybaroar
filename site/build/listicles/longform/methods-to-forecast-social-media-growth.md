@@ -6,7 +6,6 @@ tags: analytics, growth, planning, metrics
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, Threads and Facebook
 publish: 2027-02-20T08:16:00Z
 ---
 With twelve numbers and a spreadsheet, you can make a sensible guess about where your followers will be three months from now. That guess helps when someone asks for a target, and it stops you from promising a number you'd need luck to reach.

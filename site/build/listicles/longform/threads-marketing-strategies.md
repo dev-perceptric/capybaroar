@@ -6,7 +6,6 @@ tags: threads, strategy, marketing
 kind: guide
 product: claritia
 cover: {"type": "steps", "network": "threads", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-21T11:03:00Z
 ---
 Threads gives a small brand a fair chance, because a thoughtful reply from an account nobody knows can still travel to people who don't follow it.

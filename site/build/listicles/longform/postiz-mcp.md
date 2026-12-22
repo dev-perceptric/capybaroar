@@ -6,7 +6,6 @@ tags: postiz, mcp, claude, open source
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "postiz.com", "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude and ChatGPT connected through Postiz to Instagram, LinkedIn and TikTok
 publish: 2027-02-26T06:57:00Z
 ---
 Before you connect Postiz to your AI app, it helps to know which of its three addresses to paste, because the docs list them side by side and they look nearly the same. We'll sort that out first, then go through what its 22 tools can do and which jobs you'll still do by hand.

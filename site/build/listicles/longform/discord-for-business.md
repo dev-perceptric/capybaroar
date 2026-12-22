@@ -6,7 +6,6 @@ tags: discord, community, small business
 kind: guide
 product: claritia
 cover: {"type": "steps", "network": "discord"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-10T08:10:00Z
 ---
 A Discord server gives your customers somewhere to talk with you and with each other, all week long. When it fits, you get faster feedback, warmer customers and people who answer each other's questions. When it doesn't, you get an empty room, so let's work out which one you're likely to have first.

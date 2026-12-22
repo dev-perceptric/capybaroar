@@ -6,7 +6,6 @@ tags: instagram, saved posts, content ideas
 kind: tutorial
 product: arrowsterr
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-01-25T08:01:00Z
 ---
 Nearly every post you've ever tapped the little bookmark on is still waiting in one place on your Instagram profile. It's tucked inside a menu, so if you've saved a recipe or a haircut and never seen it again, that's very common.

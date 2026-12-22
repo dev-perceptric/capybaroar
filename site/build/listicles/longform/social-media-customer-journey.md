@@ -6,7 +6,6 @@ tags: customer journey, strategy, funnel, engagement
 kind: guide
 product: claritia
 cover: {"type": "funnel", "networks": ["tiktok", "instagram", "youtube"]}
-heroAlt: People from TikTok, Instagram and YouTube narrowing down to one new lead
 publish: 2027-01-05T20:48:00Z
 ---
 Your posts, replies and thank-you messages all work better when you know what the person reading them is wondering about at that moment. A customer journey map gives you that, and you can draw a useful one from five short conversations with people who already buy from you.

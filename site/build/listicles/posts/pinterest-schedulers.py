@@ -4,7 +4,6 @@ POST = {
     'keyword': 'pinterest scheduler',
     'title': '12 Best Pinterest Schedulers in 2027',
     'desc': 'Compare the 12 best Pinterest schedulers in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for brands that pin with other channels.',
-    'heroAlt': 'A calendar of scheduled Pins on boards, for the best Pinterest schedulers in 2027',
     'cover': {'type': 'list', 'network': 'pinterest', 'bg': 'yolk', 'tools': ['tailwindapp.com', 'later.com', 'buffer.com', 'metricool.com']},
     'leaders': ['tailwind', 'later'],
     'intro': '''<p>A Pin is more than a picture. It goes to a board, carries a title and a link, and can send people to your site for months. Pinning by hand every day ties you to the Pinterest app and leaves gaps when you get busy.</p>

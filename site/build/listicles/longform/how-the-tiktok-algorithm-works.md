@@ -6,7 +6,6 @@ tags: tiktok, algorithm, reach
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "tiktok"}
-heroAlt: A follower line climbing, with the TikTok logo
 publish: 2027-02-17T10:38:00Z
 ---
 Why did one of your TikToks reach thousands of people while the next one stalled at a few hundred? Once you know what the For You feed looks at, the difference is easier to explain, and you get a short list of things you can work on.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI content tools for startups'],
     'title': '11 Best AI Content Tools for Startups in 2027',
     'desc': 'Find the best AI content tools for startups in 2027 for posts, images and short videos on a small budget. Real prices, and why Capybaroar leads.',
-    'heroAlt': 'A small startup team making posts, images and clips with AI, for the best AI content tools for startups in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'claude.com', 'canva.com', 'capcut.com']},
     'leaders': ['chatgpt', 'canva'],
     'intro': '''<p>A startup has a lot to say and few people to say it. The founder writes the LinkedIn post, a teammate makes the graphic, and the demo video waits for a free afternoon that never comes.</p>

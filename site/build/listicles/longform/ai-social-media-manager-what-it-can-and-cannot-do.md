@@ -6,7 +6,6 @@ tags: ai, social media management, ai agents
 kind: guide
 product: perceptric
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-29T07:45:00Z
 ---
 Picture an assistant who writes quickly, works at any hour and has never once visited your shop. That's a fair description of an AI social media manager, and it explains both why it's useful and why it gets things wrong.

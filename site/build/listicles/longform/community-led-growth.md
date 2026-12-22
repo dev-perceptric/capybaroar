@@ -6,7 +6,6 @@ tags: community, growth, strategy, startups
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: One inbox with comments from Facebook, Instagram, LinkedIn and X
 publish: 2027-04-10T21:31:00Z
 ---
 If your happiest customers would enjoy talking to each other, they can become one of the steadiest ways your business grows. This guide explains how that works, helps you check whether it fits you, and gives you a plan for the first 90 days.

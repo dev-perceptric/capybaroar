@@ -6,7 +6,6 @@ tags: linkedin, comments, engagement, b2b marketing
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["linkedin", "instagram", "facebook", "youtube"], "mix": true}
-heroAlt: One inbox with comments from LinkedIn, Instagram, Facebook and YouTube
 publish: 2027-02-21T11:48:00Z
 ---
 A thoughtful reply can turn a stranger's comment into a real conversation, and in B2B (selling to other companies), where trust takes time to build, that's worth more than another hundred likes. This guide gives you replies to adapt for the comments business posts usually get, including the awkward ones.

@@ -6,7 +6,6 @@ tags: agency, approvals, clients, workflow
 kind: tutorial
 product: libertino
 cover: {"type": "analytics", "networks": ["x", "threads", "bluesky", "mastodon"], "mix": true}
-heroAlt: A results chart for X, Threads, Bluesky and Mastodon
 publish: 2027-02-13T07:33:00Z
 ---
 "Did we ever get a yes on this one?" is a stressful question at 8:55 when the post goes out at 9:00. With a short record of every sign-off, you can answer it in seconds, and nobody has to search through a month of messages.

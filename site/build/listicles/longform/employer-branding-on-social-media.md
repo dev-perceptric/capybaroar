@@ -6,7 +6,6 @@ tags: employer branding, hiring, linkedin, employee advocacy
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "photo": "rack", "face": "ana", "bg": "yolk", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-04-09T16:22:00Z
 ---
 The person you'd love to hire will probably look you up long before they apply, and your social posts are where they'll try to work out what Monday morning is like at your company. If those posts are honest and specific, better-matched people write to you, and fewer of them are surprised in their first month.

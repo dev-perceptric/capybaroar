@@ -5,8 +5,7 @@ keyword: customize posts for multiple audiences
 tags: audience, content planning, cross-posting, scheduling tools
 kind: guide
 product: arrowsterr
-cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
+cover: {"type": "repurpose", "from": "text", "take": 5}
 publish: 2027-03-02T17:16:00Z
 ---
 One announcement can speak to three different groups of people without you writing three posts from scratch. You mostly need to know which parts to change and which to leave alone, and in most cases you'll only touch four things.

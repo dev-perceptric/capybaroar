@@ -7,7 +7,6 @@ kind: pricing
 tool: later
 product: claritia
 cover: {"type": "price", "tool": "later.com", "bg": "yolk"}
-heroAlt: Three price plans with the Later logo and one plan picked
 publish: 2027-01-28T15:48:00Z
 ---
 Later's prices make sense as soon as you know what a "social set" is, so let's begin there. After that you'll be able to work out your own bill, including the point where the bigger plan costs the same as the smaller one with extras.

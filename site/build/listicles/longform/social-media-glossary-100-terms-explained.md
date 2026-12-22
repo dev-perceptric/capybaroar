@@ -6,7 +6,6 @@ tags: glossary, social media terms, beginners, definitions
 kind: guide
 product: arrowsterr
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-01-10T09:00:00Z
 ---
 Keep this page open the next time a meeting or a tool throws a word at you that you don't know. It explains 100 social media terms in a sentence or two each, in everyday words.

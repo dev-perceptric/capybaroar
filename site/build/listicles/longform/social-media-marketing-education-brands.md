@@ -6,7 +6,6 @@ tags: education, schools, strategy, youtube
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "youtube", "photo": "shape", "face": "tom", "mix": true}
-heroAlt: A YouTube post booked on a calendar
 publish: 2027-02-09T21:38:00Z
 ---
 Choosing a school, a tutor or a course is a big decision, and people often watch you for months before they fill in a form. Good posts give them something useful during those months, so that when they're ready, you already feel familiar.

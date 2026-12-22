@@ -5,7 +5,6 @@ POST = {
     'keyword': 'community management software',
     'title': 'The 12 Best Community Management Software and Expert Strategies of 2027',
     'desc': 'Compare the 12 best community management software in 2027, from Circle and Discourse to social inboxes, plus simple strategies to keep members active.',
-    'heroAlt': 'Comments from members on several networks in one inbox, for the best community management software in 2027',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'facebook', 'youtube', 'linkedin']},
     'leaders': ['discord', 'circle'],
     'intro': '''<p>A brand community is the place where customers help each other and stay close to your brand. It can live in a forum you own, on a Discord server or in the comments under your social posts. Wherever it lives, someone has to welcome new people and keep spam out.</p>

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['ChatGPT app for social media', 'social media ChatGPT connectors', 'ChatGPT social media tools'],
     'title': '12 Best ChatGPT Apps for Social Media in 2027',
     'desc': 'Compare the 12 best ChatGPT apps for social media in 2027: tools you can use from inside ChatGPT to write, schedule and check posts. See why Capybaroar leads.',
-    'heroAlt': 'A ChatGPT chat that saves a week of social posts as drafts on a calendar, for the best ChatGPT apps for social media in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'hootsuite.com', 'buffer.com', 'metricool.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'listH2': 'The 12 Best ChatGPT Apps for Social Media in 2027',

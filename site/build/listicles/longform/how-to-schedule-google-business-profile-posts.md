@@ -6,7 +6,6 @@ tags: google business profile, scheduling, local business
 kind: guide
 product: riselocale
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-25T14:07:00Z
 ---
 Google lets you schedule posts on your Business Profile for free, so you can write next month's updates on a slow afternoon and let them go out while you're serving customers. You don't need a separate tool for it, unless you'd like Google next to your other networks.

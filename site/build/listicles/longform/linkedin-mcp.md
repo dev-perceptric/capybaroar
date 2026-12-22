@@ -6,7 +6,6 @@ tags: linkedin, mcp, claude, chatgpt
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "to": ["linkedin"], "bg": "yolk"}
-heroAlt: Claude and ChatGPT connected through Capybaroar to LinkedIn
 publish: 2027-02-20T11:45:00Z
 ---
 You can let Claude or ChatGPT plan, write and schedule your LinkedIn posts, and you can do it in a way that fits LinkedIn's rules. The piece that joins them is called an MCP server, and the main decision you'll make is whose server to use.

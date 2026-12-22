@@ -5,7 +5,6 @@ POST = {
     'keyword': 'short-form video analytics',
     'title': '12 Best Short-Form Video Analytics Tools (2027)',
     'desc': 'Compare the 12 best short-form video analytics tools in 2027 for TikTok, Reels and Shorts: views, watch time, best times and benchmarks, with real prices.',
-    'heroAlt': 'Results for TikTok, Reels and Shorts side by side, for the best short-form video analytics tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'metricool.com', 'later.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Short videos can pick up views fast, but the numbers live in different apps. TikTok, Instagram and YouTube each show their own stats in their own way. Comparing a Reel with a TikTok often means switching apps and copying numbers into a sheet.</p>

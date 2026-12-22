@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI community management tools', 'AI tools for community management'],
     'title': '15 Best AI Community Management Tools in 2027',
     'desc': 'Compare 15 AI community management tools in 2027 on shared inboxes, moderation, AI replies and listening, and see why Capybaroar leads for small teams.',
-    'heroAlt': 'A shared inbox with comments sorted by mood and a drafted reply, for the best AI community management tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'agorapulse.com', 'buffer.com', 'brand24.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>A community is more than a follower count. It is the people who comment, ask questions, share your posts and sometimes complain in public. Keeping that space friendly takes work every day, and it grows as your brand grows.</p>

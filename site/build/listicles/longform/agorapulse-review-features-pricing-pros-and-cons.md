@@ -7,7 +7,6 @@ kind: review
 tool: agorapulse
 product: magpiereply
 cover: {"type": "review", "tool": "agorapulse.com"}
-heroAlt: The Agorapulse logo beside a list of good points and weak points
 publish: 2027-02-10T07:37:00Z
 ---
 If your team answers a lot of comments and messages, and your boss keeps asking what social media brings in, this review will tell you whether Agorapulse is the right tool for both.

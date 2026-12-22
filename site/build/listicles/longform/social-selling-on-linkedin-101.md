@@ -6,7 +6,6 @@ tags: linkedin, social selling, b2b sales
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-06T19:05:00Z
 ---
 If cold messages make you cringe, social selling may suit you much better. You'll get to know your buyers on LinkedIn over a few weeks, so that when you do write to them, you're someone they recognize.

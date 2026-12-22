@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media integrations for Claude',
     'title': '12 Best Social Media Integrations for Claude AI (2027)',
     'desc': 'Compare the 12 best social media integrations for Claude AI in 2027, from MCP servers to Claude connectors, with real prices, pros and cons.',
-    'heroAlt': 'A Claude chat that plans and schedules a week of social posts through a connected tool, for the best social media integrations for Claude AI in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['claude.com', 'canva.com', 'zapier.com', 'notion.com']},
     'leaders': ['canva', 'zapier'],
     'intro': '''<p>Claude is good at writing posts. On its own, though, it cannot see your calendar, open your designs or put a post on LinkedIn. So most people still copy text from the chat into other apps, one post at a time.</p>

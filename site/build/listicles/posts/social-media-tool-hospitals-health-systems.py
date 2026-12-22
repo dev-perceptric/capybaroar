@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for hospitals', 'social media tools for health systems', 'hospital social media management software'],
     'title': '12 Best Social Media Tools for Hospitals and Health Systems',
     'desc': 'Compare 12 social media tools for hospitals and health systems in 2027 on approvals, inbox, listening and staff advocacy. See why Capybaroar leads.',
-    'heroAlt': 'One calendar of reviewed updates for several hospital departments and locations, for the best social media tools for hospitals and health systems in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'sprinklr.com', 'everyonesocial.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Social Media Tools for Hospitals and Health Systems in 2027',

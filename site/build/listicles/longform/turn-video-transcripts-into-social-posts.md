@@ -6,7 +6,6 @@ tags: capybaroar, transcripts, repurposing, ai writing
 kind: tutorial
 product: claritia
 cover: {"type": "repurpose", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-01-26T09:04:00Z
 ---
 Every video you've made is a pile of finished sentences. With the transcript, which is the written version of everything you said, you can have a week of LinkedIn, X and Threads posts sitting on your calendar as drafts by the end of your coffee.

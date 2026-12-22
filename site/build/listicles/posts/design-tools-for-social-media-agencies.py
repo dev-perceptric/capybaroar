@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['design tool for social media agencies', 'design tools for social agencies'],
     'title': '19 Best Design Tools for Social Media Agencies in 2027',
     'desc': 'Compare 19 design tools for social media agencies in 2027 by brand kits per client, team seats, client review and real prices, plus the handoff to posting.',
-    'heroAlt': 'Brand kits for several clients next to a carousel and a short video, for the best design tools for social media agencies in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'tiktok', 'linkedin', 'pinterest', 'youtube']},
     'leaders': ['canva', 'figma'],
     'intro': '''<p>A social media agency makes content for many brands at once. One client wants bold carousels, while another needs ten Reels a month. Each one has its own logo, fonts and colors, and each piece needs a yes from the client before it goes out.</p>

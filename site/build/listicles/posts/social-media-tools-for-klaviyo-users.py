@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for Klaviyo users',
     'title': '12 Best Social Media Tools for Klaviyo Users (2027)',
     'desc': 'Compare 12 social media tools for Klaviyo users in 2027 that turn followers into subscribers and sync creators to your lists, with real prices.',
-    'heroAlt': 'Social posts that send followers to an email sign-up form, for the best social media tools for Klaviyo users in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['klaviyo.com', 'shopify.com', 'zapier.com', 'linktr.ee']},
     'leaders': ['klaviyo', 'shopify'],
     'intro': '''<p>Klaviyo is where many online brands keep their email and SMS lists. It runs the flows that follow up after each sale. But a list grows only when new people find you, and for most brands that starts on social media.</p>

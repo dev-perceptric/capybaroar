@@ -6,7 +6,6 @@ tags: repurposing, ai, content planning
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-02-15T15:25:00Z
 ---
 You spent hours on that article, and one post saying "new on the blog" doesn't do it justice. With the map below, a single article can give you five weeks of posts, four a week, and none of them has to say "new on the blog" at all.

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'video captioning software',
     'title': '11 Best Video Captioning Software Tools in 2027',
     'desc': 'Compare the 11 best video captioning software tools in 2027 for auto captions, styles, translation and SRT files, with real prices, pros and cons.',
-    'heroAlt': 'A social video with captions on screen and a caption file beside it, for the best video captioning software in 2027',
     'cover': {'type': 'channel', 'network': 'youtube', 'photo': 'shape', 'face': 'jon'},
     'leaders': ['capcut', 'descript'],
     'intro': '''<p>Many social videos get watched with the sound off. Without words on screen, a tip or a punchline is lost. And when you post the same video to YouTube, TikTok and LinkedIn, you may want the captions in a different form for each one.</p>

@@ -6,7 +6,6 @@ tags: brand voice, ai, writing
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-03-28T12:17:00Z
 ---
 If you've ever read an AI draft and thought "that's fine, but nobody here talks like that", you already have the ear you need. What's missing is a way to pass that ear on to the AI, and it takes about one page.

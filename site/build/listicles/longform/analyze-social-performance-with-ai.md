@@ -6,7 +6,6 @@ tags: analytics, ai agents, capybaroar
 kind: tutorial
 product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-04-09T09:10:00Z
 ---
 Type "how did we do this month?" into Capybaroar's agent and it answers from your own posts, in plain sentences you could read out in a meeting. You don't need to know which chart to open, and you can keep asking until the answer makes sense.

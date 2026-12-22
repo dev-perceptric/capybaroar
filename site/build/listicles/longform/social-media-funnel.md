@@ -6,7 +6,6 @@ tags: funnel, strategy, lead generation
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "bg": "yolk"}
-heroAlt: People from LinkedIn, Instagram and X narrowing down to one new lead
 publish: 2027-02-22T12:27:00Z
 ---
 Once you can see your social media funnel, you'll know what to post next and why some months bring customers while others only bring likes. We'll look at the five stages, walk through one with numbers, and then build yours. It takes an afternoon and a piece of paper.

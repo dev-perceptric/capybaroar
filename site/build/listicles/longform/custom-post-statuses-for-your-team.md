@@ -6,7 +6,6 @@ tags: workflow, content calendar, teams, capybaroar
 kind: guide
 product: claritia
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-14T16:15:00Z
 ---
 You want to look at your calendar and know which posts need a photo, which are with legal and which can go. This guide shows you how to set that up with a small number of steps your team will really keep up to date.

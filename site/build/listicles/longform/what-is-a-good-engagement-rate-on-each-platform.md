@@ -6,7 +6,6 @@ tags: engagement rate, benchmarks, analytics
 kind: guide
 product: magpiereply
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram, LinkedIn and X
 publish: 2027-02-24T15:12:00Z
 ---
 A 2% engagement rate on Instagram could be well below average or about four times the average, and both answers would be right. It depends on what you divided by, so the first thing to do is match your formula to the right study.

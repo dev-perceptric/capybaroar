@@ -6,7 +6,6 @@ tags: instagram, analytics, metrics
 kind: guide
 product: magpiereply
 cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Instagram, LinkedIn, YouTube and Threads
 publish: 2027-04-07T20:10:00Z
 ---
 Instagram can show you a lot of numbers, and it gets much calmer once you know which ones answer your question. Here you'll find 17 of them in plain words, with a note on what each one is good for and a short list to check every week.

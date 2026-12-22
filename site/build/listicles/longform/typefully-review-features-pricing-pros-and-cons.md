@@ -7,7 +7,6 @@ kind: review
 tool: typefully
 product: claritia
 cover: {"type": "review", "tool": "typefully.com", "bg": "yolk"}
-heroAlt: The Typefully logo beside a list of good points and weak points
 publish: 2027-04-08T18:26:00Z
 ---
 If you write for X or LinkedIn and dislike doing it in a tiny box with a feed tugging at your sleeve, you'll probably like Typefully. This review covers what it's like to write, plan and measure with it, and the point where you'd be better off with something else.

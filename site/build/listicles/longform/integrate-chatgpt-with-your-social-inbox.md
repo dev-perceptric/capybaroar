@@ -6,7 +6,6 @@ tags: chatgpt, inbox, mcp, comments
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-26T13:57:00Z
 ---
 Answering comments gets lighter when ChatGPT can read them where they are, suggest an answer and wait for your yes. You keep the last word on everything your followers see, and the blank reply box stops being the hard part.

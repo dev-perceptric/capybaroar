@@ -6,7 +6,6 @@ tags: linkedin, thought leadership, personal branding
 kind: guide
 product: arrowsterr
 cover: {"type": "funnel", "network": "linkedin", "bg": "yolk"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-20T07:07:00Z
 ---
 You probably know more about your job than you've ever written down, and this guide will help you turn that into LinkedIn posts people trust. By the end you'll have one topic to be known for, a way to find ideas in your own week, and two posts you can adapt today.

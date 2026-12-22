@@ -6,7 +6,6 @@ tags: chatgpt, ai, prompts, workflows
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-02-02T21:25:00Z
 ---
 ChatGPT can take a real share of your weekly writing and sorting off your hands, as long as you give it the right jobs and enough to work with. Below are eight of those jobs, each with a prompt you can copy, plus the tools that carry finished posts out of the chat and onto your channels.

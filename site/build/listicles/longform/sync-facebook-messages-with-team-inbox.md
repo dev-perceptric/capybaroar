@@ -6,7 +6,6 @@ tags: facebook, messenger, inbox, teams
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["facebook", "instagram", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Facebook, Instagram, LinkedIn and YouTube
 publish: 2027-03-12T16:38:00Z
 ---
 By this afternoon, everyone who helps your customers could be looking at the same Facebook messages, each with their own login and no shared password.

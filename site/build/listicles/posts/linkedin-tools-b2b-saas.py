@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['LinkedIn tools for B2B SaaS', 'LinkedIn for SaaS companies'],
     'title': '12 Best LinkedIn Tools for B2B SaaS in 2027',
     'desc': 'Compare the 12 best LinkedIn tools for B2B SaaS in 2027 for launches, founder posts and demand gen, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A launch post set to go out from a founder profile and a company Page at the same minute, for the best LinkedIn tools for B2B SaaS in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'taplio.com', 'claude.com', 'chatgpt.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'listH2': 'The 12 Best LinkedIn Tools for B2B SaaS in 2027',

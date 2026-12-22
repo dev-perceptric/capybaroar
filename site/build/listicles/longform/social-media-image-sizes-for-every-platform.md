@@ -6,7 +6,6 @@ tags: image sizes, design, instagram, linkedin, youtube, pinterest
 kind: guide
 product: claritia
 cover: {"type": "size", "network": "facebook"}
-heroAlt: Picture shapes for Facebook, with the best one picked
 publish: 2027-03-14T10:45:00Z
 ---
 Here's every size you're likely to need this year on one page, and a shortcut that means you'll only have to remember four of them. Use the chart when you're in a hurry, and come back to the rest when a picture turns out blurry or loses its edges.

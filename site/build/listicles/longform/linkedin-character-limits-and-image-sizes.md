@@ -6,7 +6,6 @@ tags: linkedin, image sizes, character limits, cheat sheet
 kind: guide
 product: arrowsterr
 cover: {"type": "size", "network": "linkedin"}
-heroAlt: Picture shapes for LinkedIn, with the best one picked
 publish: 2027-03-29T18:12:00Z
 ---
 Every LinkedIn limit you're likely to bump into is on this page, from the length of a post to the size of a PDF. Bookmark it, and you can stop guessing whether a photo will be cropped.

@@ -6,7 +6,6 @@ tags: engagement, analytics, content improvement
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, X, Facebook and Instagram
 publish: 2027-04-01T12:00:00Z
 ---
 When a post does badly, the numbers can usually show you where people lost interest. Once you know that spot, fixing the next post gets a lot less mysterious.

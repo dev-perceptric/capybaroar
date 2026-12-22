@@ -6,7 +6,6 @@ tags: comments, customer service, community, inbox
 kind: guide
 product: arrowsterr
 cover: {"type": "inbox", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from LinkedIn, X, Facebook and Instagram
 publish: 2027-02-03T21:46:00Z
 ---
 A bad comment can sit in your stomach all day, so let's make the next one easier. With a short pause, a way to tell complaints from trolls, and a few replies written on a calmer afternoon, you'll know what to do before your heart rate comes down.

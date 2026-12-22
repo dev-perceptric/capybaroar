@@ -6,7 +6,6 @@ tags: linkedin, connection requests, templates, networking
 kind: template
 product: omniscient
 cover: {"type": "template", "network": "linkedin", "bg": "paper"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-03-08T18:21:00Z
 ---
 A short, specific note can turn "Who is this?" into "Oh, right, I remember." Below you'll find twelve of them, sorted by how you know the person, and every one fits inside LinkedIn's limit for free accounts.

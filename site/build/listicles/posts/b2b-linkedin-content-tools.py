@@ -5,7 +5,6 @@ POST = {
     'keyword': 'B2B LinkedIn content tool',
     'title': '11 Best B2B LinkedIn Content Tools (2027 List)',
     'desc': 'Compare the 11 best B2B LinkedIn content tools in 2027 for company pages, executive posts, carousels and approvals, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A company Page post and an executive post waiting for approval, for the best B2B LinkedIn content tools in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'agorapulse.com', 'canva.com', 'authoredup.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'listH2': 'The 11 Best B2B LinkedIn Content Tools in 2027',

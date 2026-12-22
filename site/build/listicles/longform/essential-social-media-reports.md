@@ -6,7 +6,6 @@ tags: reporting, analytics, small business, metrics
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram, LinkedIn and X
 publish: 2027-01-07T21:58:00Z
 ---
 Three short reports are enough to tell you whether social media is helping your business grow. One keeps the week on track, one shows what people liked, and one connects your posts to visits and customers.

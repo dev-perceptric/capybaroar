@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social CRM',
     'title': '12 Best Social CRMs for Tracking Followers and Leads',
     'desc': 'Compare 12 social CRMs for tracking followers and leads in 2027, from HubSpot to folk, by contact records, tags, notes and real prices.',
-    'heroAlt': 'Comments and messages from Instagram, LinkedIn, Facebook and X, each tied to one person, for the best social CRMs for tracking followers and leads',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'linkedin', 'facebook', 'x']},
     'leaders': ['hubspot', 'hootsuite'],
     'intro': '''<p>A follower comments on your post, sends a question by DM and later asks for a price. If those three moments sit in three apps, nobody on your team knows it is the same person. The lead goes cold, or two people answer with two different prices.</p>

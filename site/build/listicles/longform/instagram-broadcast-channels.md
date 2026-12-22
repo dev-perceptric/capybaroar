@@ -6,7 +6,6 @@ tags: instagram, broadcast channels, community
 kind: tutorial
 product: magpiereply
 cover: {"type": "steps", "network": "instagram"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-26T09:48:00Z
 ---
 A broadcast channel lets you send one message to all the followers who chose to hear more from you, right in their Instagram inbox.

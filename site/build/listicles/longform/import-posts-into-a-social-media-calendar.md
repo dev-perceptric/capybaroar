@@ -5,8 +5,7 @@ keyword: import posts into a social media calendar
 tags: calendar, bulk scheduling, csv, import
 kind: tutorial
 product: arrowsterr
-cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
+cover: {"type": "repurpose", "from": "text", "bg": "yolk", "take": 8}
 publish: 2027-03-07T18:30:00Z
 ---
 You can move the posts you already have into a calendar without typing a single one again. It works for posts in a spreadsheet, an old scheduler, a folder of photos or a long chat with a colleague.

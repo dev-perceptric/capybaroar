@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI social media schedulers for solo founders'],
     'title': '11 Best AI Social Media Schedulers for Solo Founders in 2027',
     'desc': 'Compare the 11 best AI social media schedulers for solo founders in 2027 for LinkedIn, X and more, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A founder\'s week of LinkedIn and X posts drafted by AI, for the best AI social media schedulers for solo founders in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'typefully.com', 'taplio.com', 'hypefury.com']},
     'leaders': ['buffer', 'later'],
     'intro': '''<p>A solo founder handles sales, support and the product, so posting often comes last. Yet LinkedIn and X are where many founders find their first customers. A week without posts is a week without new eyes on what you build.</p>

@@ -6,7 +6,6 @@ tags: viral, engagement, psychology, content ideas
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "instagram"}
-heroAlt: A follower line climbing, with the Instagram logo
 publish: 2027-03-11T14:46:00Z
 ---
 You can't make a post go viral on purpose, but you can make posts that people want to pass on. There's good research on what those have in common, and you can use most of it on something you write today.

@@ -6,7 +6,6 @@ tags: content ideas, planning, templates
 kind: guide
 product: claritia
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-04-05T12:51:00Z
 ---
 When you can't think of anything to post, the answer is usually already on your phone, in your inbox or in something you said to a customer last Tuesday. These 40 ideas are sorted by where to look, so you can start with whatever is closest.

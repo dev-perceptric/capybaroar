@@ -6,7 +6,6 @@ tags: video, talking head, recording, short-form video
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "youtube", "mix": true}
-heroAlt: A YouTube post booked on a calendar
 publish: 2027-02-28T15:40:00Z
 ---
 You can record a good talking-head video with your phone, a window and one idea you care about. A talking-head video is the kind where someone speaks to the camera and that's most of what you see, so what you say matters more than how fancy it looks.

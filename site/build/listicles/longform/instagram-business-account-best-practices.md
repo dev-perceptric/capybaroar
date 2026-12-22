@@ -6,7 +6,6 @@ tags: instagram, instagram for business, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-02-10T15:29:00Z
 ---
 A good Instagram business account answers a stranger's questions in ten seconds, posts often enough to be remembered, and replies when people talk to it. You can set most of that up in a week, and keep it going with a little planning after that.

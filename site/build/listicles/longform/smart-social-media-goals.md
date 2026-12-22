@@ -6,7 +6,6 @@ tags: goals, strategy, analytics, planning
 kind: guide
 product: claritia
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-08T12:53:00Z
 ---
 "Grow our Instagram" is a wish many of us have written on a planning sheet, and it's hard to act on because you can't tell when you're done. A SMART goal fixes that in one sentence. You'll write one here, with a number that's fair to you, and you'll know how to check on it without losing a whole morning.

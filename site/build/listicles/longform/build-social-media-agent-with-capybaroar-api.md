@@ -6,7 +6,6 @@ tags: api, ai agent, python, capybaroar
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-14T13:26:00Z
 ---
 With about 80 lines of Python, you can have a helper that looks at what worked on your channels, writes the next few posts and leaves them on your calendar as drafts. You stay in charge, because nothing goes out until you've read it.

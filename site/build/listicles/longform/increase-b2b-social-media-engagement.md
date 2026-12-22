@@ -5,8 +5,7 @@ keyword: increase b2b social media engagement
 tags: b2b, engagement, linkedin, comments
 kind: guide
 product: perceptric
-cover: {"type": "inbox", "networks": ["linkedin", "x"], "bg": "yolk", "mix": true}
-heroAlt: One inbox with comments from LinkedIn and X
+cover: {"type": "inbox", "networks": ["linkedin", "x"], "bg": "yolk", "mix": true, "take": 5}
 publish: 2027-01-30T11:02:00Z
 ---
 You can usually fix low engagement once you know which kind you have. Either very few people saw your post, or plenty of them saw it and had nothing to say. Those need different fixes, and a lot of advice mixes them up.

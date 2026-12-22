@@ -6,7 +6,6 @@ tags: comments, templates, community, customer care
 kind: template
 product: magpiereply
 cover: {"type": "template", "bg": "paper"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-01-31T18:49:00Z
 ---
 Keep these twelve replies nearby and you'll never have to stare at "Is this still available???" wondering how cheerful to be. They cover the comments most brands get in a normal month, from a sweet thank-you to an angry customer with a point.

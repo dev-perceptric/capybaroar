@@ -6,7 +6,6 @@ tags: api, developers, automation
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-03-17T07:37:00Z
 ---
 With a social media API, your own website or script can publish posts and read results without anyone clicking through an app. By the end of this guide you'll know which kind of API suits you, what each network wants before it lets you in, and how to get a first post onto a calendar.

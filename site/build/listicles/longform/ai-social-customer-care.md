@@ -6,7 +6,6 @@ tags: customer service, ai, inbox
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-01-04T13:45:00Z
 ---
 Answering customers in your comments can eat a whole morning. AI can hand a good part of that time back to you, and your replies can still sound like you wrote them, because you'll have the last word on each one.

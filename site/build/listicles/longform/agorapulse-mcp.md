@@ -6,7 +6,6 @@ tags: agorapulse, mcp, claude, chatgpt
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "agorapulse.com", "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude and ChatGPT connected through Agorapulse to Instagram, LinkedIn and TikTok
 publish: 2027-04-02T13:17:00Z
 ---
 If your team already works in Agorapulse, you can now ask Claude or ChatGPT which posts did well, or which comments still need an answer, and get a reply based on your own account. Here we look at what the connection does, what it left out at launch, and who will get the most from it.

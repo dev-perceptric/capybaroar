@@ -6,7 +6,6 @@ tags: campaigns, planning, content calendar, strategy
 kind: guide
 product: claritia
 cover: {"type": "steps", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-19T16:29:00Z
 ---
 Thirty days is enough to plan a campaign, make the posts, run it and learn something from it, as long as you keep it to one offer and one audience. This plan tells you what to do on each day, so you can start on Monday without a long document.

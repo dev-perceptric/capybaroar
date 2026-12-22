@@ -6,7 +6,6 @@ tags: facebook, messenger, lead generation
 kind: guide
 product: magpiereply
 cover: {"type": "funnel", "network": "facebook", "bg": "yolk"}
-heroAlt: People from Facebook narrowing down to one new lead
 publish: 2027-01-26T14:33:00Z
 ---
 With a small routine, the people who message your Facebook Page can become customers you follow from first hello to sale, and none of them slip away on a busy day.

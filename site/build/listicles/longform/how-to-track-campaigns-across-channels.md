@@ -6,7 +6,6 @@ tags: campaigns, utm links, analytics, capybaroar
 kind: tutorial
 product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-03-26T08:12:00Z
 ---
 When a campaign runs on four channels at once, the hard part is telling which one brought people in. A small amount of setup before the first post goes out gives you that answer, and it's much easier than piecing it together afterward.

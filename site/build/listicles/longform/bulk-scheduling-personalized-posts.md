@@ -6,7 +6,6 @@ tags: bulk scheduling, multiple accounts, csv
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-16T20:57:00Z
 ---
 It's possible to schedule posts for ten accounts in one sitting and still have each one sound as if it was written for the people who follow it. It works when you decide early which parts stay the same and which parts change, then let a spreadsheet do the repetitive bit.

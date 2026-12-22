@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI tools for social media marketing in Miami', 'Miami social media tools'],
     'title': 'AI Tools for Social Media Marketing in Miami: 11 Picks for Local Brands',
     'desc': 'AI tools for social media marketing in Miami: 11 picks for local restaurants, salons, real estate teams and shops in 2027, and why Capybaroar leads.',
-    'heroAlt': 'A week of local posts for a restaurant, a salon and an open house on one calendar, for AI tools for social media marketing in Miami',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'buffer.com', 'canva.com', 'capcut.com']},
     'leaders': ['canva', 'hootsuite'],
     'listH2': '11 AI Tools for Social Media Marketing in Miami',

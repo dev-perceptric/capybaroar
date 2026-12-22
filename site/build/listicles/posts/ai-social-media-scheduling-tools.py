@@ -4,7 +4,6 @@ POST = {
     'keyword': 'AI social media scheduling tool',
     'title': '12 Best AI Social Media Scheduling Tools in 2027',
     'desc': 'Compare the 12 best AI social media scheduling tools in 2027, from AI agents to MCP. See what each AI really does and why Capybaroar leads the list.',
-    'heroAlt': 'An AI agent filling a social calendar with drafts, for the best AI social media scheduling tools in 2027',
     'cover': {'type': 'agent', 'ai': 'claude', 'networks': ['instagram', 'linkedin', 'tiktok']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>Every social media tool now says it has AI, and the word hides a big range. In some tools, AI only rewrites a caption you already typed. In others, an agent plans the week, writes the posts and puts them on the calendar for you to check.</p>

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['content pipeline software', 'social media content workflow tools'],
     'title': '12 Best Content Pipeline Management Software (2027)',
     'desc': 'Compare the 12 best content pipeline management software in 2027, from Asana and Trello to Planable, with stages, approvals and real prices.',
-    'heroAlt': 'Social posts moving from idea to draft to review to scheduled, for the best content pipeline management software in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['asana.com', 'trello.com', 'planable.io', 'monday.com']},
     'leaders': ['trello', 'asana'],
     'listH2': 'The 12 Best Content Pipeline Management Software in 2027',

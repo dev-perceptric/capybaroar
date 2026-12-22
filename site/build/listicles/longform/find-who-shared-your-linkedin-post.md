@@ -6,7 +6,6 @@ tags: linkedin, reposts, engagement, how to
 kind: tutorial
 product: omniscient
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-03-17T15:08:00Z
 ---
 You can see the names of people who publicly reposted your LinkedIn post, and it takes one click once you know where the link is hiding. We'll also cover the shares that stay private, and what to say to the people who passed your post along.

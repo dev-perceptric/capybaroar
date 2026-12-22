@@ -6,7 +6,6 @@ tags: capybaroar, post scoring, ai agent, content quality
 kind: tutorial
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-04-04T06:37:00Z
 ---
 Giving a draft a score out of ten helps you catch a weak post while it's still easy to fix. It also takes the guesswork out of feedback, because "the first line got a zero" is much easier to act on than "I don't love it".

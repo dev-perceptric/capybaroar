@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI engagement tools for social media', 'AI social media engagement tools'],
     'title': '12 Best AI Engagement Tools for Social Media in 2027',
     'desc': 'Compare 12 AI engagement tools for social media in 2027 on inboxes, suggested replies and auto DMs, and see why Capybaroar leads for posting and replying.',
-    'heroAlt': 'One inbox with comments and a suggested reply, for the best AI engagement tools for social media in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'agorapulse.com', 'metricool.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Posting is only half the job. People comment, ask questions in DMs and mention you in their own posts, and each one is a chance to win a customer. When the reply comes a day late, that chance is often gone.</p>

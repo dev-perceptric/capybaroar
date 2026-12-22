@@ -5,7 +5,6 @@ POST = {
     'keyword': 'creator relationship management software',
     'title': '12 Best Creator Relationship Management Software',
     'desc': 'Compare 12 creator relationship management tools for brands on finding creators, outreach, contracts, gifting, approvals, payments and results.',
-    'heroAlt': 'Messages from creators on Instagram, TikTok, YouTube and X in one place, for the best creator relationship management software',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'tiktok', 'youtube', 'x']},
     'leaders': ['creatoriq', 'grin'],
     'listH2': 'The 12 Best Creator Relationship Management Software',

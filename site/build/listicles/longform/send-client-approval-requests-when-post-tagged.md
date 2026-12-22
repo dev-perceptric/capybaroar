@@ -6,7 +6,6 @@ tags: approvals, agency, client management, capybaroar
 kind: tutorial
 product: libertino
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-05T17:29:00Z
 ---
 Your clients can get a request the moment a post is finished, without you writing "could you take a look?" for the third time today. It needs one switch, one decision about how they sign off, and a couple of polite messages for the days they forget.

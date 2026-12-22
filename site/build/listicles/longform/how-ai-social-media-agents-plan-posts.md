@@ -6,7 +6,6 @@ tags: ai agents, content planning, ai
 kind: guide
 product: claritia
 cover: {"type": "agent", "ai": "claude", "networks": ["x", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-01-08T20:04:00Z
 ---
 Watching an AI agent fill a whole week in one go can feel a bit like a magic trick, and it's hard to trust a trick. So let's slow it down and go through what the agent looks at and where it needs you.

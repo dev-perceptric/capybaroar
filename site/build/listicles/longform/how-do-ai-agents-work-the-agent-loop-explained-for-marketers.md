@@ -6,7 +6,6 @@ tags: ai agents, ai, marketing
 kind: guide
 product: riselocale
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-04-07T16:55:00Z
 ---
 You don't need to write code to understand AI agents, and knowing the basics makes you much better at using them. Almost everything an agent does comes from one small loop that repeats until the job is done.

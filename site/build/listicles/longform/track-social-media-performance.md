@@ -6,7 +6,6 @@ tags: analytics, metrics, reporting, small business
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, Threads and Facebook
 publish: 2027-03-11T07:22:00Z
 ---
 Half an hour a month is enough to know whether your social media is getting better. You'll need four numbers for each channel, one sheet to keep them in, and a habit of changing only one thing at a time.

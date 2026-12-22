@@ -6,7 +6,6 @@ tags: linkedin, content library, export, repurposing
 kind: tutorial
 product: arrowsterr
 cover: {"type": "library", "network": "linkedin"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-01-31T11:02:00Z
 ---
 Your old LinkedIn posts are worth keeping, and with about an hour of light work you can have them in one sheet, sorted by topic and ready to use again. We'll start with three ways to get them out, then turn the file into a library you'll want to open.

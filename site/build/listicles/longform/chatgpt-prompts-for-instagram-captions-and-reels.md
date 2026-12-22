@@ -6,7 +6,6 @@ tags: chatgpt, instagram, prompts, captions, reels
 kind: template
 product: arrowsterr
 cover: {"type": "template", "network": "instagram", "bg": "paper"}
-heroAlt: A Instagram post template with the blanks marked in yellow and a copy button
 publish: 2027-02-17T14:56:00Z
 ---
 Pick the prompt that matches the photo or video in front of you, fill in the brackets, and ChatGPT will give you a caption or a Reel script to work with. The first 12 are for captions, and the other 12 are for Reels, from the idea to the cover.

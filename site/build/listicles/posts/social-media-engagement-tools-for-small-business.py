@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media engagement tools for small business', 'social media engagement tools for small businesses'],
     'title': '11 Best Social Media Engagement Tools for Small Business (2027)',
     'desc': 'Compare 11 social media engagement tools for small business in 2027 on one inbox, saved replies, DM automation and real prices, with several under $30.',
-    'heroAlt': 'One inbox with a customer question and a reply ready, for the best social media engagement tools for small business in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['metricool.com', 'hootsuite.com', 'zoho.com', 'socialpilot.co']},
     'leaders': ['hootsuite', 'metricool'],
     'intro': '''<p>A small business gets questions in many places at once. Someone asks about your hours in an Instagram comment, and another person sends a Facebook DM about a price. With a small team, it is easy to miss one, and a late reply can cost you a sale.</p>

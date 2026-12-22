@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn scheduler',
     'title': '11 Best LinkedIn Schedulers in 2027',
     'desc': 'Compare the 11 best LinkedIn schedulers in 2027 for profiles and company Pages, PDF carousels, video and first comments. See why Capybaroar leads.',
-    'heroAlt': 'A LinkedIn profile post and a company Page carousel on one calendar, for the best LinkedIn schedulers in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'authoredup.com', 'hootsuite.com', 'publer.com']},
     'leaders': ['buffer', 'hootsuite'],
     'listH2': 'The 11 Best LinkedIn Schedulers in 2027',

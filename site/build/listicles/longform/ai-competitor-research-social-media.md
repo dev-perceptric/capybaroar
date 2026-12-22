@@ -6,7 +6,6 @@ tags: ai, competitor research, analytics
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "tiktok", "bg": "yolk"}
-heroAlt: A search on TikTok with the best match picked
 publish: 2027-02-04T08:49:00Z
 ---
 You can learn a lot about what your customers want by reading what your competitors post, and AI makes that reading go much faster. Below is a way to do it with public posts, a spreadsheet and any chat assistant, so you'll finish with ideas you can use this month.

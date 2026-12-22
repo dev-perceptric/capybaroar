@@ -6,7 +6,6 @@ tags: analytics, ai, reporting
 kind: tutorial
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-03-25T20:16:00Z
 ---
 You can turn a folder of mismatched exports into one table you trust, and an AI assistant will do most of the dull work. The first time takes a bit of setup, and each month after that goes faster because you can reuse your rules.

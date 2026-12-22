@@ -5,7 +5,6 @@ POST = {
     'kwVariants': ['social media tools for agencies'],
     'title': '12 Best Social Media Tools for Agencies in 2027',
     'desc': 'Find the best social media tool for agencies in 2027: 12 picks compared on client approvals, reports and cost per client, and why Capybaroar leads.',
-    'heroAlt': 'Client workspaces and an approval queue, the core of a social media tool for agencies in 2027',
     'cover': {'type': 'analytics', 'networks': ['instagram', 'linkedin', 'facebook']},
     'leaders': ['sendible', 'socialpilot'],
     'intro': '''<p>An agency needs more from a social tool than a freelancer or a brand does. Each client needs its own space, so posts and accounts never mix. Clients need an easy way to approve posts, and every month you owe them a report with your name on top.</p>

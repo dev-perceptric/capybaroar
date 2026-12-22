@@ -6,7 +6,6 @@ tags: notion, content calendar, planning
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["notion.com"], "to": ["instagram", "linkedin", "threads"], "bg": "yolk"}
-heroAlt: Notion connected through Capybaroar to Instagram, LinkedIn and Threads
 publish: 2027-03-29T11:00:00Z
 ---
 In about half an hour you can have a Notion page where every post has a date, a stage and a place for its caption. If your notes and ideas already live in Notion, this keeps your plan right next to them.

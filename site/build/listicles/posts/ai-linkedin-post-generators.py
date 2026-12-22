@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI LinkedIn post generator',
     'title': '12 Best AI LinkedIn Post Generators (2027)',
     'desc': 'Compare the 12 best AI LinkedIn post generators in 2027, from Taplio and Kleo to ChatGPT, with real prices, pros and cons. See why Capybaroar leads.',
-    'heroAlt': 'An AI agent drafting a week of LinkedIn posts on a calendar, for the best AI LinkedIn post generators in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['chatgpt.com', 'claude.com', 'taplio.com', 'typefully.com']},
     'leaders': ['chatgpt', 'claude'],
     'intro': '''<p>A good LinkedIn post takes time. You need a first line that stops the scroll, one clear point and a tone that sounds like you. Doing that a few times a week on top of real work is where most people fall behind.</p>

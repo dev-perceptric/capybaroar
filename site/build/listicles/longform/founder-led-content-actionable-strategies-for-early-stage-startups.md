@@ -6,7 +6,6 @@ tags: founders, startups, content, strategy
 kind: guide
 product: claritia
 cover: {"type": "team", "network": "linkedin"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-16T09:03:00Z
 ---
 Early on, you know more about your customers' problem than anyone you could hire to write about it. With about two hours a week, you can turn that into posts and emails that help your first users find you and tell you what they think.

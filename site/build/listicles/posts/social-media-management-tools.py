@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media management tool',
     'title': '13 Best Social Media Management Tools in 2027',
     'desc': 'Compare the 13 best social media management tools in 2027 on scheduling, one inbox and analytics, with real prices. See why Capybaroar comes out on top.',
-    'heroAlt': 'A calendar, an inbox and a results chart on one screen, for the best social media management tools in 2027',
     'cover': {'type': 'list', 'tools': ['hootsuite.com', 'sproutsocial.com', 'buffer.com', 'metricool.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Running social media takes more than posting. You plan posts for each network, answer comments and messages, and check what worked, often in three different apps. Many tools handle the calendar well but lock the inbox or the reports behind a pricier plan.</p>

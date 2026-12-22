@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI tools for cleaning up your social media content library', 'social media content library'],
     'title': 'Top 11 AI Tools for Cleaning Up Your Social Media Content Library',
     'desc': 'Compare the top 11 AI tools for cleaning up your social media content library in 2027, from media libraries to evergreen posts, and why Capybaroar leads.',
-    'heroAlt': 'A tidy media library of photos, videos and old posts ready to reuse, for the top AI tools for cleaning up a social media content library',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'hootsuite.com', 'later.com', 'sproutsocial.com']},
     'leaders': ['canva', 'chatgpt'],
     'quizH3': 'AI Tools for Content Library Cleanup: Quick Match',

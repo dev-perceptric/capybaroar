@@ -10,6 +10,7 @@ import os, re, json, glob, html as H
 
 LX = os.path.join(HERE, 'listicles')
 FACTS = json.load(open(os.path.join(LX, 'facts.json')))
+COVER_ALT = json.load(open(os.path.join(HERE, 'cover-alt.json')))  # what each cover shows, written by covers.mjs
 POSTS = []
 for f in sorted(glob.glob(os.path.join(LX, 'posts', '*.py'))):
     ns = {}
@@ -509,7 +510,7 @@ for p in POSTS:
 <p class="lx-by">By Capybaroar Team</p>
 <p class="lx-tagline"><span>{VALUE}.</span> <a class="btn sm" href="{SIGNUP_URL}">Start free</a></p>
 </div>
-<div class="wrap"><img class="lx-cover" src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="{esc(p["heroAlt"])}"></div>
+<div class="wrap"><img class="lx-cover" src="/img/blog/{p["slug"]}.webp" width="2400" height="1260" alt="{esc(COVER_ALT.get(p["slug"], p["title"] + " cover"))}"></div>
 </section>
 <section id="article" aria-label="Article"><div class="wrap lx-layout">{lf_toc(p) if p.get("longform") else toc_people(p) if p.get("people") else toc(p)}<article class="t-read lx{" lf" if p.get("longform") else ""}">
 {article}

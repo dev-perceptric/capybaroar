@@ -6,7 +6,6 @@ tags: linkedin, creators, research, networking
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-04-03T15:20:00Z
 ---
 The people worth following in your field are usually only a few searches away, once you know to look at posts before profiles. You'll come away with a short list of creators, a quick way to tell the helpful ones from the loud ones, and a friendly first message.

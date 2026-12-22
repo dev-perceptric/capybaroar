@@ -6,7 +6,6 @@ tags: n8n, automation, mcp, workflows
 kind: guide
 product: claritia
 cover: {"type": "flow", "from": ["n8n.io"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: n8n connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-03-10T15:36:00Z
 ---
 Pick one of these six n8n workflows and a small social media chore could be running without you by the weekend. Each one is described in plain steps, with the part that usually goes wrong pointed out before you reach it.

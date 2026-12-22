@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for customer service', 'social customer service tools', 'social media customer care tools'],
     'title': '12 Best Social Media Tools for Customer Service',
     'desc': 'Compare 12 social media tools for customer service in 2027 on shared inboxes, assignment, AI replies and helpdesk links. See where Capybaroar fits.',
-    'heroAlt': 'A shared inbox of customer questions from several networks, for the best social media tools for customer service in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'sprinklr.com', 'chatfuel.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Social Media Tools for Customer Service in 2027',

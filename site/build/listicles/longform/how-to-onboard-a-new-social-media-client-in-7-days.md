@@ -6,7 +6,6 @@ tags: agencies, clients, onboarding
 kind: guide
 product: libertino
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-24T07:16:00Z
 ---
 One calm week is enough to go from a signed contract to a client's first approved posts. Below is what to do on each of the seven days, along with four messages you can copy so the client always knows what's coming.

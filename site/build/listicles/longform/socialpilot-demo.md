@@ -6,7 +6,6 @@ tags: socialpilot, scheduling tools, agencies, how to
 kind: tutorial
 product: arrowsterr
 cover: {"type": "steps", "tool": "socialpilot.co"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-13T06:23:00Z
 ---
 A good demo answers one question: can this tool do the four or five things your week depends on? You can get that answer from SocialPilot in two ways, on a call with their team or on your own in the free trial, and this page walks you through both.

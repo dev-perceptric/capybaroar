@@ -6,7 +6,6 @@ tags: audience, research, strategy, tools
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-03-31T20:55:00Z
 ---
 You can learn who your audience is, what they need and which words they use in about a week, and most of the sources are free. After that, you can choose topics with some confidence, and stop copying whatever the biggest account in your field did last month.

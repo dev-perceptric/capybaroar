@@ -7,7 +7,6 @@ kind: review
 tool: capybaroar
 product: claritia
 cover: {"type": "review", "tool": "capybaroar", "bg": "yolk"}
-heroAlt: The Capybaroar logo beside a list of good points and weak points
 publish: 2027-02-22T17:18:00Z
 ---
 We make Capybaroar, so this can't be a neutral review. It can still help you decide, because we know exactly where the product stops, and we'd rather you heard that from us now than found out after paying.

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for email marketers',
     'title': '11 Best Social Media Tools for Email Marketers in 2027',
     'desc': 'Compare 11 social media tools for email marketers in 2027, from Mailchimp and HubSpot to link in bio pages, schedulers and design tools, with real prices.',
-    'heroAlt': 'An email campaign and social posts planned side by side, for the best social media tools for email marketers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['mailchimp.com', 'hubspot.com', 'canva.com', 'buffer.com']},
     'leaders': ['mailchimp', 'hubspot'],
     'intro': '''<p>Email marketers know the list is the one audience they own. But a list does not grow by itself. Many new subscribers find you first on social media, through a post, an ad or the link in your bio.</p>

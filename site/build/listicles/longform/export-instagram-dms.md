@@ -6,7 +6,6 @@ tags: instagram, direct messages, export
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "instagram", "bg": "yolk"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-03-08T10:23:00Z
 ---
 You can keep a copy of your Instagram messages without buying anything or trusting a stranger's app with your login. Meta's own data export is the way to do it, and it's a good one to know about before you change phones, close an account or let a teammate go.

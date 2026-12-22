@@ -4,7 +4,6 @@ POST = {
     'keyword': 'Instagram post scheduler',
     'title': '12 Best Instagram Post Schedulers in 2027',
     'desc': 'Compare the 12 best Instagram post schedulers in 2027 for Reels, carousels and grid planning, with pros, cons and prices. See why Capybaroar leads.',
-    'heroAlt': 'A planned Instagram grid on a calendar, for the best Instagram post schedulers in 2027',
     'cover': {'type': 'list', 'network': 'instagram', 'bg': 'paper', 'tools': ['later.com', 'buffer.com', 'metricool.com', 'publer.com']},
     'leaders': ['later', 'buffer'],
     'intro': '''<p>Instagram has more post types than most networks. A photo, a carousel, a Reel and a Story each work a little differently. Posting them by hand means picking up your phone at the right minute, every single day.</p>

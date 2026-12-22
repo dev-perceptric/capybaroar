@@ -6,7 +6,6 @@ tags: capybaroar, analytics, engagement rate, reporting
 kind: tutorial
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-03-05T08:37:00Z
 ---
 You can get a clear answer from the Analytics screen in a few minutes when you read it in the right order. The order matters, because a big number at the top often has a small story behind it further down.

@@ -7,7 +7,6 @@ kind: review
 tool: socialbee
 product: claritia
 cover: {"type": "review", "tool": "socialbee.com"}
-heroAlt: The SocialBee logo beside a list of good points and weak points
 publish: 2027-01-14T10:05:00Z
 ---
 SocialBee can keep your accounts active in the weeks when you have no new ideas, because it brings your best posts back around by itself. Here you'll see how that works, who it helps, what you'd pay, and one part of it that needs a warning.

@@ -6,7 +6,6 @@ tags: followers, growth, instagram, tiktok
 kind: guide
 product: arrowsterr
 cover: {"type": "growth", "network": "instagram", "bg": "yolk"}
-heroAlt: A follower line climbing, with the Instagram logo
 publish: 2027-01-25T11:36:00Z
 ---
 More followers come from two things: more of the right people seeing you, and more of those people having a reason to stay. That second part is where many accounts lose people, and it's often the quicker one to fix.

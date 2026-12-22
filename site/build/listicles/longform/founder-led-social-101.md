@@ -6,7 +6,6 @@ tags: founders, linkedin, x, personal brand
 kind: guide
 product: perceptric
 cover: {"type": "thread", "network": "linkedin"}
-heroAlt: Three short LinkedIn posts in a row, the first one highlighted
 publish: 2027-01-27T15:50:00Z
 ---
 One good thought a week can feed both your LinkedIn and your X account, once you know how each of them likes to be written for. You'll see the same idea in both shapes below, along with a profile checklist and a week that fits around running a company.

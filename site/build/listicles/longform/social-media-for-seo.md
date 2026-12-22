@@ -6,7 +6,6 @@ tags: seo, traffic, conversions, content strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "steps", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-02T15:20:00Z
 ---
 Social media can bring more people to your website from search, though it works in a roundabout way. Once you know which parts help and which are only a hopeful rumor, you can spend your time on the parts that pay you back.

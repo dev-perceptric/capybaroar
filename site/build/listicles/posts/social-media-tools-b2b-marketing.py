@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for B2B marketing', 'B2B social media marketing tools'],
     'title': '11 Best Social Media Tools for B2B Marketing (2027)',
     'desc': 'Compare 11 social media tools for B2B marketing in 2027 on LinkedIn, webinar promotion, link tracking and reports for sales. See why Capybaroar leads.',
-    'heroAlt': 'A webinar promo post with a tracked link next to a weekly report for sales, for the best social media tools for B2B marketing in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'agorapulse.com', 'canva.com', 'taplio.com']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 11 Best Social Media Tools for B2B Marketing in 2027',

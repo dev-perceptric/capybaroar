@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media and email marketing tools for small business',
     'title': '11 Best Social Media and Email Marketing Tools for Small Business',
     'desc': 'Compare 11 social media and email marketing tools for small business in 2027, from Mailchimp and Klaviyo to schedulers, with real prices.',
-    'heroAlt': 'Social posts and an email newsletter planned side by side, for the best social media and email marketing tools for small business',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['mailchimp.com', 'klaviyo.com', 'buffer.com', 'canva.com']},
     'leaders': ['mailchimp', 'hubspot'],
     'listH2': 'The 11 Best Social Media and Email Marketing Tools for Small Business',

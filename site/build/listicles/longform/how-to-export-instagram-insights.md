@@ -6,7 +6,6 @@ tags: instagram, analytics, export, reporting
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, LinkedIn, YouTube and Threads
 publish: 2027-01-06T14:08:00Z
 ---
 Need last month's Instagram numbers in a file by this afternoon? You can do it on a computer with Meta Business Suite, or from your phone if you pay for Meta One. Which one you'll like better depends on who's going to read the file.

@@ -6,7 +6,6 @@ tags: paperform, forms, user-generated content, automation
 kind: tutorial
 product: claritia
 cover: {"type": "flow", "from": ["zapier.com"], "to": ["instagram", "linkedin", "facebook"]}
-heroAlt: Zapier connected through Capybaroar to Instagram, LinkedIn and Facebook
 publish: 2027-03-02T21:51:00Z
 ---
 A good answer in a form can become a customer story, a tip or a "you asked, we answered" post, often with very little rewriting. Paperform collects the answers for you, and the steps here take them from there to your calendar.

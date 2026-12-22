@@ -6,7 +6,6 @@ tags: comments, inbox, teams, automation
 kind: definition
 product: magpiereply
 cover: {"type": "inbox", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from LinkedIn, X, Facebook and Instagram
 publish: 2027-01-01T20:25:00Z
 ---
 With a few routing rules in place, every comment on your posts reaches someone who can answer it, and nobody on your team has to wonder whose turn it is. Below you'll find what a rule needs, a set you can copy, and the point where a tool starts to earn its price.

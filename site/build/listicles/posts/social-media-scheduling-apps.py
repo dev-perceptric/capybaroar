@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media scheduling app',
     'title': '12 Best Social Media Scheduling Apps in 2027',
     'desc': 'Compare the 12 best social media scheduling apps in 2027 for your desk and your phone, with pros, cons and prices. See why Capybaroar leads the list.',
-    'heroAlt': 'A phone and a laptop showing the same post calendar, for the best social media scheduling apps in 2027',
     'cover': {'type': 'channel', 'network': 'instagram', 'photo': 'coffee', 'face': 'ana'},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>Most planning happens at a desk, but social media does not wait for you to get back. A comment needs an answer, a typo needs a fix, and a client wants to approve tomorrow\'s post from the train.</p>

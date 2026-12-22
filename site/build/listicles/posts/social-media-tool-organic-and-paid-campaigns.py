@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for organic and paid social', 'tools for organic and paid social media campaigns'],
     'title': '12 Best Social Media Tools for Running Organic and Paid Campaigns',
     'desc': 'Compare 12 social media tools for organic and paid campaigns in 2027: ad accounts, boosting, ad comments and reports. Capybaroar is last, for organic only.',
-    'heroAlt': 'A launch calendar with organic posts next to boosted posts and ad results, for the best social media tools for running organic and paid campaigns',
     'cover': {'type': 'calendar', 'networks': ['facebook', 'instagram', 'linkedin', 'tiktok', 'youtube']},
     'leaders': ['hootsuite', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Running Organic and Paid Campaigns',

@@ -6,7 +6,6 @@ tags: user-generated content, ugc, content calendar
 kind: guide
 product: claritia
 cover: {"type": "calendar", "networks": ["x", "threads", "bluesky"], "mix": true}
-heroAlt: A week on a calendar with posts for X, Threads and Bluesky
 publish: 2027-01-10T06:30:00Z
 ---
 Some of the best photos of your product are already sitting on your customers' phones. With a polite message and a simple place to keep the files, you can turn them into a steady part of your calendar.

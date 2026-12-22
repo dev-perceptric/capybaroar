@@ -6,7 +6,6 @@ tags: email list, newsletter, link in bio, lead generation
 kind: guide
 product: claritia
 cover: {"type": "funnel", "networks": ["instagram", "linkedin", "threads"]}
-heroAlt: People from Instagram, LinkedIn and Threads narrowing down to one new lead
 publish: 2027-04-08T12:38:00Z
 ---
 Your followers already like what you share, so asking a few of them to join your email list is a smaller step than it feels. With one good reason to sign up and a short path to the form, you can have your first subscribers this week.

@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media reporting tool',
     'title': '12 Best Social Media Reporting Tools for Agencies in 2027',
     'desc': 'Compare the 12 best social media reporting tools for agencies in 2027, with branded reports, scheduled emails and prices. See why Capybaroar leads.',
-    'heroAlt': 'A branded client report for the best social media reporting tools for agencies in 2027',
     'cover': {'type': 'analytics', 'networks': ['instagram', 'linkedin', 'facebook']},
     'leaders': ['sprout', 'hootsuite'],
     'intro': '''<p>For an agency, the report is the part of the work a client actually sees. Building it by hand means screenshots from every network, a slide deck and a late night each month. Multiply that by 10 or 20 clients and reporting eats a full week.</p>

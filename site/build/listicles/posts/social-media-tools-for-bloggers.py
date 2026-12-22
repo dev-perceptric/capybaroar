@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tool for bloggers', 'social media scheduler for bloggers', 'how to promote blog posts on social media'],
     'title': '12 Best Social Media Tools for Bloggers (2027)',
     'desc': 'Compare 12 social media tools for bloggers in 2027 to share new posts, reshare old ones, pin to Pinterest and track clicks. See why Capybaroar leads.',
-    'heroAlt': 'A new blog article turned into posts for Pinterest, LinkedIn and Instagram on one calendar, for the best social media tools for bloggers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'canva.com', 'tailwindapp.com', 'linktr.ee']},
     'leaders': ['buffer', 'canva'],
     'listH2': 'The 12 Best Social Media Tools for Bloggers in 2027',

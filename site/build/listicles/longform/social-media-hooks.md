@@ -5,8 +5,7 @@ keyword: social media hooks
 tags: hooks, copywriting, templates, captions
 kind: template
 product: arrowsterr
-cover: {"type": "thread", "network": "x"}
-heroAlt: Three short X posts in a row, the first one highlighted
+cover: {"type": "thread", "network": "x", "take": 5}
 publish: 2027-03-10T19:28:00Z
 ---
 A hook is the first line of your post, or the first couple of seconds of your video, and it's where people decide whether to stay. Writing one gets much easier when you have a few shapes to start from, so here are 40, each with an example of what it looks like filled in.

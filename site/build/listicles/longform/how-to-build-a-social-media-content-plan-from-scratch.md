@@ -6,7 +6,6 @@ tags: content planning, strategy, content calendar, templates
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["linkedin", "x", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for LinkedIn, X and Facebook
 publish: 2027-02-01T08:55:00Z
 ---
 The hardest part of posting is usually the Tuesday morning question: what do I post today? A content plan answers it for the whole month in one go, and yours can fit on a single page.

@@ -6,7 +6,6 @@ tags: tools, browser extensions, content curation, productivity
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["x", "threads", "bluesky"], "mix": true}
-heroAlt: A week on a calendar with posts for X, Threads and Bluesky
 publish: 2027-03-04T07:38:00Z
 ---
 A browser extension can turn "I should share this later" into a scheduled post in about three clicks, without leaving the page you're reading. It can also read a good deal of what's on your screen, so choosing with a bit of care pays off.

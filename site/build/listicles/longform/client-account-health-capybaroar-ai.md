@@ -6,7 +6,6 @@ tags: capybaroar, agency, client management, reporting
 kind: guide
 product: libertino
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-02-11T14:44:00Z
 ---
 A regular health check lets you spot a client account that's slipping while there's still time to fix it. You'll go into calls knowing what's wrong and what you're doing about it, which is a much nicer place to be than hearing it from the client first.

@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for investment banks',
     'title': '11 Best Social Media Tools for Investment Banks (2027)',
     'desc': 'Compare the 11 best social media tools for investment banks in 2027 for deal posts, hiring, archiving and press alerts. See why Capybaroar leads.',
-    'heroAlt': 'A deal announcement waiting for sign-off next to campus hiring posts, for the best social media tools for investment banks',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sprinklr.com', 'hootsuite.com', 'canva.com', 'talkwalker.com']},
     'leaders': ['hootsuite', 'sprinklr'],
     'listH2': 'The 11 Best Social Media Tools for Investment Banks',

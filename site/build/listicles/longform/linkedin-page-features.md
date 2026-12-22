@@ -6,7 +6,6 @@ tags: linkedin, company page, linkedin features
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-02-14T12:25:00Z
 ---
 Four features and about an hour of setup will get you a long way with a LinkedIn Page. The rest are worth adding later, once you have a rhythm, so we've put all twelve in the order that makes sense for a small team.

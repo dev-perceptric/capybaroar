@@ -7,7 +7,6 @@ kind: pricing
 tool: statusbrew
 product: arrowsterr
 cover: {"type": "price", "tool": "statusbrew.com"}
-heroAlt: Three price plans with the Statusbrew logo and one plan picked
 publish: 2027-02-25T14:41:00Z
 ---
 You'll find what each Statusbrew plan costs for a full year here, along with the one feature on each step that's most likely to decide your plan. There's also a separate price for agencies that's easy to scroll past.

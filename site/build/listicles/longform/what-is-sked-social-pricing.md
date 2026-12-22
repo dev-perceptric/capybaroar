@@ -7,7 +7,6 @@ kind: pricing
 tool: sked
 product: claritia
 cover: {"type": "price", "tool": "skedsocial.com"}
-heroAlt: Three price plans with the Sked Social logo and one plan picked
 publish: 2027-02-17T17:57:00Z
 ---
 The prices Sked Social shows are monthly, but the bill comes once a year, and extra profiles go on top. Below we've turned them into yearly totals for four kinds of teams, so you can find the one that looks like yours.

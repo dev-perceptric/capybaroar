@@ -6,7 +6,6 @@ tags: claude, linkedin, prompts, copywriting
 kind: template
 product: arrowsterr
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-02-28T10:35:00Z
 ---
 Each of these 12 prompts takes something you already know, like a customer's question or a job that went sideways, and helps Claude turn it into a LinkedIn post you'd be happy to put your name on. Copy the one that fits today, fill in the brackets and send it.

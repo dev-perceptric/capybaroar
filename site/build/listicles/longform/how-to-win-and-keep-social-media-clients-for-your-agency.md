@@ -6,7 +6,6 @@ tags: agencies, clients, retention
 kind: guide
 product: libertino
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-16T18:19:00Z
 ---
 The agencies that stay busy usually do two plain things well. They show a possible client something useful before asking for money, and they never leave a current client wondering what they're paying for. You can start doing both this month, even if you're a team of one.

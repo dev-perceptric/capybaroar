@@ -5,7 +5,6 @@ POST = {
     'keyword': 'SocialPilot integrations',
     'title': '11 Best SocialPilot Integrations in 2027',
     'desc': 'Compare the 11 best SocialPilot integrations in 2027, from Canva and Zapier to Google Drive and Bitly, with what each one does and real prices.',
-    'heroAlt': 'SocialPilot with Canva, Zapier, Dropbox and Slack around it, for the best SocialPilot integrations in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'linkedin', 'facebook', 'tiktok', 'pinterest']},
     'leaders': ['canva', 'zapier'],
     'noun': 'integrations',

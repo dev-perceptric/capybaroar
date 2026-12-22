@@ -6,7 +6,6 @@ tags: video, short-form video, youtube, content strategy
 kind: guide
 product: claritia
 cover: {"type": "repurpose"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-18T18:32:00Z
 ---
 If you only have a few hours a week for video, it's worth spending them on the length that fits your goal. The choice gets a lot simpler once you ask one question: do you need more people to find you, or do you need the people who found you to trust you?

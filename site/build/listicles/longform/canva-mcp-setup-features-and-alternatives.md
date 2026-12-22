@@ -6,7 +6,6 @@ tags: mcp, canva, design
 kind: guide
 product: claritia
 cover: {"type": "flow", "from": ["canva.com"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Canva connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-03-20T11:07:00Z
 ---
 Canva's MCP lets you ask an AI assistant for a design in plain words and get back a real Canva file you can still edit. If you make a lot of social graphics, it can take away the slow start, where you hunt for a template and swap out the words.

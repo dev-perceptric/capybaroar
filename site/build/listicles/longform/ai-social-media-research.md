@@ -6,7 +6,6 @@ tags: ai, research, social listening
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "tiktok"}
-heroAlt: A search on TikTok with the best match picked
 publish: 2027-03-20T18:20:00Z
 ---
 Your customers have probably already told you what they want, somewhere in a few hundred comments nobody had time to read. AI can read all of them this afternoon, and that's the biggest thing it changes about social media research for a small brand.

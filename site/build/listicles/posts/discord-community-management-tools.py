@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Discord community management tools',
     'title': '12 Best Discord Community Management Tools in 2027',
     'desc': 'Compare the 12 best Discord community management tools in 2027 for auto-mod, roles, tickets, events, stats and announcements, with real prices.',
-    'heroAlt': 'A week of Discord, YouTube, X and Instagram posts on one calendar, for the best Discord community management tools in 2027',
     'cover': {'type': 'calendar', 'networks': ['discord', 'youtube', 'x', 'instagram']},
     'leaders': ['mee6', 'carlbot'],
     'intro': '''<p>A Discord server can grow fast once people find it. New members need a welcome, and spam needs a filter. Doing that by hand takes hours each week, and mods cannot be online all day.</p>

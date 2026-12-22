@@ -6,7 +6,6 @@ tags: approvals, workflow, teams, agencies
 kind: guide
 product: claritia
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-23T16:16:00Z
 ---
 With a few decisions made once, your posts can get their yes on time, without long email threads or a nervous message at 8:55. Someone writes, one person approves, and the post goes out on the day you planned.

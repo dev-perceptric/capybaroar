@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media schedulers for Squarespace users', 'Squarespace social media scheduler', 'share Squarespace blog posts on social media'],
     'title': '11 Best Social Media Schedulers for Squarespace Users (2027)',
     'desc': "Compare the 11 best social media schedulers for Squarespace users in 2027 that post from your blog's RSS feed. See why Capybaroar leads.",
-    'heroAlt': 'New blog articles from a website feed turning into scheduled social posts, for the best social media schedulers for Squarespace users in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'publer.com', 'socialpilot.co', 'agorapulse.com']},
     'leaders': ['buffer', 'agorapulse'],
     'listH2': 'The 11 Best Social Media Schedulers for Squarespace Users in 2027',

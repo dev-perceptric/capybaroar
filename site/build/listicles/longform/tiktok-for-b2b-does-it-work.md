@@ -6,7 +6,6 @@ tags: tiktok, b2b, video marketing, strategy
 kind: guide
 product: omniscient
 cover: {"type": "channel", "network": "tiktok", "mix": true}
-heroAlt: A TikTok post booked on a calendar
 publish: 2027-02-12T19:42:00Z
 ---
 TikTok can work for a company that sells to other companies, and it's a poor fit for plenty of them. A few questions will tell you which group you're in, and if they don't, there's a cheap way to find out.

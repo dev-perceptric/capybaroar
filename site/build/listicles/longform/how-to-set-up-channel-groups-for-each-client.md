@@ -6,7 +6,6 @@ tags: channel groups, agency, capybaroar, scheduling
 kind: tutorial
 product: libertino
 cover: {"type": "team", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-01T15:37:00Z
 ---
 Ticking the same six channels for the same client, post after post, is a chore you can be done with in about a minute. A channel group remembers the set for you, so next time you pick one name and every box is ticked.

@@ -6,7 +6,6 @@ tags: metrics, analytics, definition
 kind: definition
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "x", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, X and Threads
 publish: 2027-02-08T08:41:00Z
 ---
 Learning to spot vanity metrics takes a lot of the stress out of reading your results, because you can stop worrying about numbers that were never going to help you.

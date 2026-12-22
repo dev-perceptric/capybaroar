@@ -6,7 +6,6 @@ tags: linkedin, document ads, linkedin ads, advertising
 kind: guide
 product: perceptric
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-03-24T06:14:00Z
 ---
 A good Document Ad often starts with something you already have, like a checklist, a price list or a guide. The five samples below show how to turn each kind into an ad, with the text, the headline and a plan for the pages.

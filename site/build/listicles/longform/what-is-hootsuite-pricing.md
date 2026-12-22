@@ -7,7 +7,6 @@ kind: pricing
 tool: hootsuite
 product: claritia
 cover: {"type": "price", "tool": "hootsuite.com", "bg": "yolk"}
-heroAlt: Three price plans with the Hootsuite logo and one plan picked
 publish: 2027-03-04T20:25:00Z
 ---
 Before you start a Hootsuite trial, it helps to know what the bill will be when the trial ends. Here's the price of every plan, the total for a full year, and a few signs that you could pay less somewhere else.

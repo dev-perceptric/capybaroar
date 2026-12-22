@@ -6,7 +6,6 @@ tags: webinar, templates, linkedin, repurposing
 kind: guide
 product: claritia
 cover: {"type": "thread", "network": "linkedin"}
-heroAlt: Three short LinkedIn posts in a row, the first one highlighted
 publish: 2027-02-05T06:26:00Z
 ---
 The hour after a webinar is when your best material is sitting right in front of you: the questions people typed, the slide that made them take screenshots, the answer you gave better than you'd ever written it. A good follow-up post passes some of that on, to the people who came and to the many more who meant to.

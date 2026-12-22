@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools with AI reply assistant',
     'title': '11 Best Social Media Tools With an AI Reply Assistant in 2027',
     'desc': 'Compare the 11 best social media tools with an AI reply assistant in 2027, from suggested replies to AI agents that answer DMs, with real prices.',
-    'heroAlt': 'Comments from several networks with a suggested reply ready to send, for the best social media tools with an AI reply assistant in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'agorapulse.com', 'napoleoncat.com']},
     'leaders': ['sprout', 'hootsuite'],
     'intro': '''<p>Comments and messages arrive all day on every network. Each one needs an answer that sounds like your brand, and the same questions come back again and again. Writing every reply from scratch takes hours.</p>

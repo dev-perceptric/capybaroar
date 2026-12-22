@@ -7,7 +7,6 @@ kind: review
 tool: supergrow
 product: perceptric
 cover: {"type": "review", "tool": "supergrow.ai", "bg": "yolk"}
-heroAlt: The Supergrow logo beside a list of good points and weak points
 publish: 2027-03-24T19:35:00Z
 ---
 Some people have plenty to say about their work and freeze the moment they open a blank post. If that's you, Supergrow has an interesting answer, and by the end of this page you'll know what it costs, how you'd use it, and how to test the idea for free before you pay anyone.

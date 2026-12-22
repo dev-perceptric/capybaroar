@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for government agencies',
     'title': '12 Best Social Media Tools for Government Agencies in 2027',
     'desc': 'Compare 12 social media tools for government agencies in 2027 on approvals, alt text, monitoring and FOIA archiving, with prices. See why Capybaroar leads.',
-    'heroAlt': 'One calendar of public updates for several city channels, for the best social media tools for government agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'agorapulse.com', 'smarsh.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Cities, counties, school districts and state agencies all post on social media now. A road closure, a storm warning or a board meeting update has to reach people fast, and it has to be right. Many offices also need a second person to check each post, and some must keep every post and comment as a public record.</p>

@@ -6,7 +6,6 @@ tags: b2b, influencer marketing, strategy
 kind: definition
 product: arrowsterr
 cover: {"type": "define", "subject": "instagram"}
-heroAlt: The Instagram logo under a magnifying glass
 publish: 2027-03-11T12:58:00Z
 ---
 Knowing who your buyers listen to can save you a lot of guesswork about where to spend your marketing time. In business markets those people are called B2B influencers, and most of them work quite differently from the influencers you see in skincare videos.

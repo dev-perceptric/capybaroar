@@ -6,7 +6,6 @@ tags: instagram, influencer marketing, analytics, campaigns
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["instagram", "linkedin", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, LinkedIn, YouTube and Threads
 publish: 2027-01-27T10:07:00Z
 ---
 Good influencer tracking lets you answer one question at the end of a campaign: who would we happily pay again? If you're running your first few partnerships, you can do that with a shared sheet, a labeled link for each creator and one polite message asking for screenshots.

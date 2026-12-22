@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn tool for executive coaches',
     'title': '11 Best LinkedIn Tools for Executive Coaches',
     'desc': 'Compare the 11 best LinkedIn tools for executive coaches by price, voice and comments. Build trust and book more discovery calls. See why Capybaroar leads.',
-    'heroAlt': 'An executive coach planning LinkedIn posts that lead readers to a discovery call, for the best LinkedIn tools for executive coaches',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'hypefury.com', 'canva.com', 'claude.com']},
     'leaders': ['chatgpt', 'canva'],
     'listH2': 'The 11 Best LinkedIn Tools for Executive Coaches',

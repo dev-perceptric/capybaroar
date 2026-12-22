@@ -6,7 +6,6 @@ tags: brand assets, media library, workflow
 kind: guide
 product: claritia
 cover: {"type": "library"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-02-28T06:10:00Z
 ---
 Once your logos, colors, photos and templates live in one place, far fewer people will ask you for "the good logo", and the old one is much less likely to turn up on a flyer. You can set that up in an afternoon, and there's a folder plan and a one-page guide below that you're welcome to copy.

@@ -6,7 +6,6 @@ tags: ai, dms, instagram, inbox
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-03-05T07:29:00Z
 ---
 Someone messages your business at 11 p.m. to ask if you're open on Sunday. With AI DM replies, they get a true answer before they put their phone down, and you find out about it in the morning.

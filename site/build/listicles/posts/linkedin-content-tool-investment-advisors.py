@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn content tool for investment advisors',
     'title': '12 Best LinkedIn Content Tools for Investment Advisors in 2027',
     'desc': 'Compare the 12 best LinkedIn content tools for investment advisors in 2027 for posts, carousels and records. See why Capybaroar leads for RIAs.',
-    'heroAlt': 'An advisor scheduling a LinkedIn carousel about markets for review, for the best LinkedIn content tools for investment advisors',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'canva.com', 'chatgpt.com', 'hootsuite.com']},
     'leaders': ['canva', 'chatgpt'],
     'listH2': 'The 12 Best LinkedIn Content Tools for Investment Advisors',

@@ -7,7 +7,6 @@ kind: review
 tool: later
 product: arrowsterr
 cover: {"type": "review", "tool": "later.com"}
-heroAlt: The Later logo beside a list of good points and weak points
 publish: 2027-03-11T17:55:00Z
 ---
 Later is at its best when your Instagram feed is your shop window. If that sounds like your business, you'll find out here how its visual planner and link in bio could help you, and which limits might get in your way after a few months.

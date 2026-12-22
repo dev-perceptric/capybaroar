@@ -6,7 +6,6 @@ tags: outsourcing, agencies, freelancers, budget
 kind: guide
 product: libertino
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-22T20:45:00Z
 ---
 Handing your social media to someone else can give you back several hours a week, and it doesn't mean losing your voice. It goes well when you know which parts to give away, what a fair price looks like, and how you'll stay in the loop.

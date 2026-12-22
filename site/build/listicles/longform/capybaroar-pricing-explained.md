@@ -7,7 +7,6 @@ kind: review
 tool: capybaroar
 product: claritia
 cover: {"type": "price", "tool": "capybaroar", "bg": "yolk"}
-heroAlt: Three price plans with the Capybaroar logo and one plan picked
 publish: 2027-03-29T21:57:00Z
 ---
 Count your social accounts and the people who'll work on them, and you can usually find your Capybaroar plan in under a minute. AI credits take a little more explaining, so we've given them a section of their own with everyday examples.

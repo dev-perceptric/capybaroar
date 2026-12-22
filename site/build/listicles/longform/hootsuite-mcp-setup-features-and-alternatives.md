@@ -5,8 +5,7 @@ keyword: hootsuite mcp
 tags: hootsuite, mcp, claude, chatgpt
 kind: guide
 product: arrowsterr
-cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "hootsuite.com", "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude and ChatGPT connected through Hootsuite to Instagram, LinkedIn and TikTok
+cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "hootsuite.com", "to": ["instagram", "linkedin", "tiktok"], "take": 5}
 publish: 2027-03-18T20:18:00Z
 ---
 Hootsuite has four separate MCP servers, and most people need only one or two of them. Once you know which is which, you can connect the right one to Claude or ChatGPT and skip the rest.

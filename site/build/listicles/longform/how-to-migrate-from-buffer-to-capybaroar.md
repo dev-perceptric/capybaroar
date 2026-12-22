@@ -6,7 +6,6 @@ tags: capybaroar, buffer, switching tools, bulk scheduling
 kind: tutorial
 product: claritia
 cover: {"type": "flow", "from": ["buffer.com"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Buffer connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-02-13T17:42:00Z
 ---
 You can bring your planned posts over from Buffer without retyping them, because our bulk screen reads Buffer's own upload file as it is. The part that needs your attention is changeover day, when two tools could post the same thing.

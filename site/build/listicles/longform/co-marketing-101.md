@@ -6,7 +6,6 @@ tags: co-marketing, partnerships, campaigns, small business
 kind: guide
 product: claritia
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-14T07:04:00Z
 ---
 Somewhere there's a company that already has the trust of the people you'd love to reach, and it isn't competing with you. Co-marketing is how the two of you share that trust: you make something together, and each of you shows it to your own audience.

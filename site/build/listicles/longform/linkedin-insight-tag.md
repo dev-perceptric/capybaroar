@@ -6,7 +6,6 @@ tags: linkedin, linkedin ads, tracking, analytics
 kind: definition
 product: omniscient
 cover: {"type": "define", "subject": "linkedin"}
-heroAlt: The LinkedIn logo under a magnifying glass
 publish: 2027-03-13T21:42:00Z
 ---
 The Insight Tag is how you find out whether your LinkedIn ads led to anything on your website. If you're running ads or about to start, it's worth adding before you spend much, because it can only report on visits that happen after it's in place.

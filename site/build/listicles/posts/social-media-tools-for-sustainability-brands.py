@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for sustainability brands', 'social media tools for eco brands', 'social media tools for sustainable brands'],
     'title': '11 Best Social Media Tools for Sustainability Brands in 2027',
     'desc': 'Compare 11 social media tools for sustainability brands on steady posting, proof posts, creator work and reports, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A week of posts about how a product is made, a customer photo and a short report on a calendar, for the best social media tools for sustainability brands',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'later.com', 'sproutsocial.com', 'linktr.ee']},
     'leaders': ['canva', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Sustainability Brands in 2027',

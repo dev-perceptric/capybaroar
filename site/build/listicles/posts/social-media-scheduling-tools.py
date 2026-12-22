@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media scheduling tool',
     'title': '15 Best Social Media Scheduling Tools in 2027',
     'desc': 'Compare the 15 best social media scheduling tools in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for teams that post everywhere.',
-    'heroAlt': 'A calendar of posts across social networks, for the best social media scheduling tools in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'linkedin', 'tiktok', 'youtube', 'facebook']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>Every social network has its own way to schedule, but each one only shows its own posts. Planning a week across Instagram, TikTok, LinkedIn and YouTube means jumping between apps and copying the same caption four times. Posting by hand also ties you to your phone at the best times to post.</p>

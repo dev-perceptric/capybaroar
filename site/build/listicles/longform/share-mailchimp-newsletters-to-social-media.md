@@ -6,7 +6,6 @@ tags: mailchimp, newsletters, email, automation
 kind: tutorial
 product: claritia
 cover: {"type": "flow", "from": ["mailchimp.com"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Mailchimp connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-04-09T17:16:00Z
 ---
 Every newsletter you send already holds a few good social posts, and some of the sharing can happen without you. You'll set up one automatic route here, and you'll also see the ten-minute habit that usually gets a warmer response.

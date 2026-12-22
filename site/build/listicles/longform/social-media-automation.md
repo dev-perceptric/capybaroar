@@ -6,7 +6,6 @@ tags: automation, scheduling, workflows, tools
 kind: guide
 product: arrowsterr
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-02-11T19:38:00Z
 ---
 A few small automations can take the most repetitive jobs out of your week, and all your followers will notice is that you show up more regularly. The skill is in choosing which jobs to hand over, because some are safe and dull, and others are the reason people follow you.

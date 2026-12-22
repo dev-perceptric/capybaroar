@@ -6,7 +6,6 @@ tags: instagram, profile, how to
 kind: tutorial
 product: arrowsterr
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-02-18T13:26:00Z
 ---
 Your Instagram profile has a plain web address, so you can share it anywhere a link fits: a text to a friend, an email, a receipt or another social network.

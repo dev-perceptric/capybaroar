@@ -6,7 +6,6 @@ tags: tools, social media tools, scheduling, small business
 kind: guide
 product: arrowsterr
 cover: {"type": "define"}
-heroAlt: The Capybaroar logo under a magnifying glass
 publish: 2027-03-13T07:09:00Z
 ---
 One of the ten tool types below will probably help with the part of social media that slows you down the most, and there's a good chance you can try it for free. It helps to start from the problem, because plenty of tool websites say they do everything.

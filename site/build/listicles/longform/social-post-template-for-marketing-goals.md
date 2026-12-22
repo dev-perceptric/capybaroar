@@ -6,7 +6,6 @@ tags: templates, copywriting, marketing goals, captions
 kind: template
 product: claritia
 cover: {"type": "template", "bg": "yolk", "network": "youtube"}
-heroAlt: A YouTube post template with the blanks marked in yellow and a copy button
 publish: 2027-02-10T17:10:00Z
 ---
 Choose what you'd like a post to do, copy the template for it, and fill in the blanks. There are eight here, one for each goal small teams have most often, and after them you'll see how to turn your own best post into a template you can use again and again.

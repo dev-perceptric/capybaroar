@@ -6,7 +6,6 @@ tags: teams, workflow, reporting, inbox
 kind: guide
 product: libertino
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram, LinkedIn and X
 publish: 2027-04-06T11:52:00Z
 ---
 If someone asks what the social media team did last week, a good activity log lets you answer in two minutes, with no hunting through chats. It also shows you where work gets stuck, which is often the more interesting discovery.

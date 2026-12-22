@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI-powered content assistant',
     'title': '12 Best AI-Powered Content Assistants in 2027',
     'desc': 'Compare the 12 best AI-powered content assistants in 2027 that write, edit, rewrite and repurpose social posts, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A social post rewritten into shorter versions for each network, for the best AI-powered content assistants in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'canva.com', 'buffer.com', 'descript.com']},
     'leaders': ['chatgpt', 'grammarly'],
     'listH2': 'The 12 Best AI-Powered Content Assistants in 2027',

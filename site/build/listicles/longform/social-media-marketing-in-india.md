@@ -6,7 +6,6 @@ tags: india, influencer marketing, strategy, creators
 kind: guide
 product: magpiereply
 cover: {"type": "time", "network": "youtube"}
-heroAlt: A clock face with the YouTube logo and the busiest hours in yellow
 publish: 2027-01-29T21:29:00Z
 ---
 India has more than half a billion social media accounts, and people there use them in many languages, from many kinds of phone, for very different reasons. If you're planning for this audience, you'll get further with one platform, one language and one region done well than with a plan for the whole country.

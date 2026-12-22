@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['video editing apps for Android', 'Android video editor'],
     'title': '11 Best Video Editing Apps for Android Phones',
     'desc': 'Compare the 11 best video editing apps for Android phones in 2027, from CapCut and InShot to Edits, with Google Play ratings, pros, cons and prices.',
-    'heroAlt': 'A finished TikTok video on a phone, booked to post at 9:00, for the best video editing apps for Android phones in 2027',
     'cover': {'type': 'channel', 'network': 'tiktok', 'photo': 'croissant', 'face': 'ana'},
     'leaders': ['capcut', 'inshot'],
     'noun': 'apps',

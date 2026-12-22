@@ -6,7 +6,6 @@ tags: threads, small business, social media
 kind: guide
 product: claritia
 cover: {"type": "thread", "network": "threads"}
-heroAlt: Three short Threads posts in a row, the first one highlighted
 publish: 2027-02-24T18:32:00Z
 ---
 Threads can be one of the lighter channels for a business to run, because a good post there is often two or three sentences with no picture at all.

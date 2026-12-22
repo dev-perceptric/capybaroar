@@ -6,7 +6,6 @@ tags: claude, prompts, ai, copywriting
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "paper"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-01-25T13:32:00Z
 ---
 A good prompt gives Claude the same things you'd give a new colleague: who you're talking to, what's true, and what you like. These 12 have those slots built in, so you can fill the brackets and get a draft that sounds like it came from your business.

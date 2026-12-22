@@ -7,7 +7,6 @@ kind: review
 tool: taplio
 product: omniscient
 cover: {"type": "review", "tool": "taplio.com"}
-heroAlt: The Taplio logo beside a list of good points and weak points
 publish: 2027-01-02T20:40:00Z
 ---
 Growing on LinkedIn comes down to showing up often with something worth reading, and Taplio promises to help with both halves of that. After reading this you'll know which half it's better at, and whether the price makes sense for the way you work.

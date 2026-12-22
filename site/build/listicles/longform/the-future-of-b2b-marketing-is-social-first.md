@@ -6,7 +6,6 @@ tags: b2b, strategy, linkedin
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true, "bg": "yolk"}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-02-21T12:50:00Z
 ---
 If buyers meet your posts long before they open your website, it makes sense to plan your marketing in that order. Below is what that looks like day to day, and a way to test it on your own company before you change anything big.

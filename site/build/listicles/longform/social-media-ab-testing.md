@@ -6,7 +6,6 @@ tags: testing, analytics, engagement, content planning
 kind: guide
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "x", "threads"], "mix": true}
-heroAlt: A results chart for Instagram, YouTube, X and Threads
 publish: 2027-03-22T15:46:00Z
 ---
 A good A/B test replaces "I think people prefer questions" with something you've seen happen on your own account. You publish two versions that differ in one way, compare them fairly, and keep the winner.

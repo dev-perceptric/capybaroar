@@ -6,7 +6,6 @@ tags: strategy, frameworks, metrics, marketing funnel
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["tiktok", "instagram", "youtube", "x"], "mix": true}
-heroAlt: A week on a calendar with posts for TikTok, Instagram, YouTube and X
 publish: 2027-03-23T19:26:00Z
 ---
 RACE gives you four simple questions to ask about your social media, and the answers show you where you're losing people. That's handy when your posts get plenty of views and the shop stays empty, because you can stop fixing the wrong thing.

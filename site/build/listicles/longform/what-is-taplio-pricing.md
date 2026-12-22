@@ -7,7 +7,6 @@ kind: pricing
 tool: taplio
 product: arrowsterr
 cover: {"type": "price", "tool": "taplio.com"}
-heroAlt: Three price plans with the Taplio logo and one plan picked
 publish: 2027-02-11T15:36:00Z
 ---
 Taplio's three plans are easy to tell apart once you ask who does the work. On the cheapest one you write everything yourself, on the middle one AI helps you write, and on the top one the software also reaches out to people for you.

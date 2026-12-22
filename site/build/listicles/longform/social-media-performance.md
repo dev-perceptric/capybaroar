@@ -6,7 +6,6 @@ tags: performance, analytics, metrics, engagement
 kind: guide
 product: claritia
 cover: {"type": "analytics", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for LinkedIn, X, Facebook and Instagram
 publish: 2027-01-23T13:50:00Z
 ---
 "Is our social media doing well?" is a hard question until you decide what it's meant to do. Once you have, you can answer it with a handful of numbers and know what to change next month.

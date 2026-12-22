@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tool for membership organizations',
     'title': '12 Best Social Media Tools for Membership Organizations',
     'desc': 'Compare 12 social media tools for membership organizations in 2027 on approvals, chapters, events and price. See why Capybaroar leads for small teams.',
-    'heroAlt': 'One calendar of member news and event posts for several chapters, for the best social media tools for membership organizations in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'canva.com', 'loomly.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Associations, clubs, unions and alumni groups all have news to share. Events need people in the seats, member stories deserve a spotlight, and renewal season needs its own reminders. Often one or two staff run every channel, while chapter leaders or volunteers want to post too and the board wants to see big posts first.</p>

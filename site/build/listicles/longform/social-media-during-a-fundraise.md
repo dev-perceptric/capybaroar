@@ -6,7 +6,6 @@ tags: startups, fundraising, founders, linkedin
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "photo": "shelf", "face": "owner", "bg": "yolk", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-03-12T11:30:00Z
 ---
 When an investor hears your company's name, there's a good chance they'll look you up before they reply. Social media lets you decide what they find. It won't raise the round for you, but it can make your story easy to check and give people a reason to say yes to a first call.

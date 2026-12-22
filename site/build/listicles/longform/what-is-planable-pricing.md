@@ -7,7 +7,6 @@ kind: pricing
 tool: planable
 product: claritia
 cover: {"type": "price", "tool": "planable.io"}
-heroAlt: Three price plans with the Planable logo and one plan picked
 publish: 2027-01-12T12:16:00Z
 ---
 Search for Planable's price and you'll find $33 in one place and $39 in another. Both are right, and once you know why, working out your own total takes about a minute.

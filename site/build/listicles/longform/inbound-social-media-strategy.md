@@ -6,7 +6,6 @@ tags: inbound marketing, social media strategy, content planning, social search
 kind: guide
 product: perceptric
 cover: {"type": "funnel"}
-heroAlt: People from LinkedIn, Instagram and X narrowing down to one new lead
 publish: 2027-02-20T06:44:00Z
 ---
 The calls you'll enjoy most are from people who already know what you do and like how you explain it. An inbound social media strategy helps more of those calls happen, by answering people's questions in public until the right ones come to you.

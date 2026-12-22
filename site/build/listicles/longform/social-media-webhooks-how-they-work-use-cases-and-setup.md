@@ -6,7 +6,6 @@ tags: webhooks, automation, api
 kind: guide
 product: magpiereply
 cover: {"type": "flow", "from": ["instagram"], "to": ["slack.com", "zapier.com", "n8n.io"]}
-heroAlt: Instagram connected through Capybaroar to Slack, Zapier and n8n
 publish: 2027-03-23T20:56:00Z
 ---
 Picture hearing about a failed post while there's still time to fix it, long before a customer asks what happened. That's the kind of thing a social media webhook does for you, and you can set one up in an afternoon even if you don't write much code.

@@ -7,7 +7,6 @@ kind: review
 tool: capybaroar
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["x", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-02-08T21:47:00Z
 ---
 Capybaroar has four AI tools, and each one suits a different moment in your week. Once you know which is which, you'll spend less time clicking around and fewer credits on the wrong job.

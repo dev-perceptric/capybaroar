@@ -6,7 +6,6 @@ tags: social media management, tools, best practices, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-02-25T09:48:00Z
 ---
 Managing social media well comes down to a handful of jobs done every week, and this guide sorts them out for you. You'll see what the work includes, how to fit it into a normal week, which tool features earn their price, and what it costs to get help.

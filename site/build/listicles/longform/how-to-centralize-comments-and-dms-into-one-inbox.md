@@ -6,7 +6,6 @@ tags: inbox, comments, direct messages, tutorial
 kind: tutorial
 product: magpiereply
 cover: {"type": "inbox", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: One inbox with comments from Facebook, Instagram, LinkedIn and X
 publish: 2027-04-04T15:32:00Z
 ---
 Seven steps will take you from a dozen open tabs to one list of people waiting for an answer. Set aside an afternoon for the setup, then two weeks to get used to it, because habits take longer to move than software does.

@@ -6,7 +6,6 @@ tags: careers, community management, roles, social media manager
 kind: guide
 product: magpiereply
 cover: {"type": "team", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-22T21:33:00Z
 ---
 If you answer comments all day, you already know something that many social media managers have to guess: what followers ask for, what annoys them, and which jokes land. That's a strong place to move from, and most of the skills you're missing can be practiced in the job you have now.

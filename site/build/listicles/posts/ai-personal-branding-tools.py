@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI personal branding tool',
     'title': '11 Best AI Personal Branding Tools in 2027',
     'desc': 'Compare the 11 best AI personal branding tools in 2027 for your voice, posting habit and visuals on LinkedIn, X and video. See why Capybaroar leads.',
-    'heroAlt': 'One person posting in the same voice to LinkedIn, X and short video, for the best AI personal branding tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['taplio.com', 'canva.com', 'typefully.com', 'chatgpt.com']},
     'leaders': ['chatgpt', 'canva'],
     'listH2': 'The 11 Best AI Personal Branding Tools in 2027',

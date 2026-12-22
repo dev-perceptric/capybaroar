@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI LinkedIn growth tool',
     'title': '12 Best AI LinkedIn Growth Tools (2027)',
     'desc': 'Compare the 12 best AI LinkedIn growth tools in 2027 for a steady posting habit, analytics and engagement, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A LinkedIn follower chart climbing beside a week of scheduled posts, for the best AI LinkedIn growth tools in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['taplio.com', 'authoredup.com', 'buffer.com', 'metricool.com']},
     'leaders': ['chatgpt', 'buffer'],
     'intro': '''<p>Growing on LinkedIn is mostly a habit. The people who gain followers post on a steady schedule and spend time in other people's comments. Most of us keep that up for a few weeks, then a busy month comes and the profile goes quiet.</p>

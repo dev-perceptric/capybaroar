@@ -6,7 +6,6 @@ tags: b2b, content marketing, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-07T08:53:00Z
 ---
 You'll leave this page with a clear picture of what B2B content marketing is, a set of topics you can borrow, and a simple way to see whether it brings you work.

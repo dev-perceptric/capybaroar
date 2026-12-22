@@ -6,7 +6,6 @@ tags: linkedin, newsletters, content strategy
 kind: guide
 product: claritia
 cover: {"type": "thread", "network": "linkedin"}
-heroAlt: Three short LinkedIn posts in a row, the first one highlighted
 publish: 2027-02-12T15:49:00Z
 ---
 A LinkedIn newsletter lets people subscribe to your articles, so each new one reaches them by notification and email without you having to catch them in the feed. This guide covers who can start one, how to set it up, what to put in the first three issues and how to tell whether it's working.

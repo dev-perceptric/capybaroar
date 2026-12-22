@@ -6,7 +6,6 @@ tags: community, engagement, strategy, comments
 kind: guide
 product: claritia
 cover: {"type": "inbox", "networks": ["instagram", "youtube", "x"], "mix": true}
-heroAlt: One inbox with comments from Instagram, YouTube and X
 publish: 2027-01-21T14:09:00Z
 ---
 You can turn a list of followers into people who know each other's names, and the plan for it fits on one page. By the time you've read this, you'll have a purpose, two or three weekly habits, and a way to tell whether it's working.

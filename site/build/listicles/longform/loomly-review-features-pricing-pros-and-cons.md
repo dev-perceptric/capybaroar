@@ -7,7 +7,6 @@ kind: review
 tool: loomly
 product: claritia
 cover: {"type": "review", "tool": "loomly.com"}
-heroAlt: The Loomly logo beside a list of good points and weak points
 publish: 2027-01-23T16:11:00Z
 ---
 If a post at your company needs a yes from someone before it goes out, Loomly may save you a lot of "did you see my message?" emails. Approvals are on its cheapest plan, and the whole product is arranged around them. We'll follow a post through Loomly from idea to report, so you can picture your own team doing it.

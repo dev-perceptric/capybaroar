@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools with team performance reporting',
     'title': '11 Best Social Media Tools With Team Performance Reporting',
     'desc': 'Compare the 11 best social media tools with team performance reporting in 2027: response times, replies and posts per team member, with real prices.',
-    'heroAlt': 'A chart of replies and response times for each team member, for the best social media tools with team performance reporting in 2027',
     'cover': {'type': 'analytics', 'networks': ['instagram', 'facebook', 'linkedin']},
     'leaders': ['sprout', 'hootsuite'],
     'intro': '''<p>When several people share one social inbox, it gets hard to see who does what. A manager cannot tell who answers fast or who needs help. Messages can wait for hours without anyone noticing.</p>

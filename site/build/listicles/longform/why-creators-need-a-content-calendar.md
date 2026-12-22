@@ -6,7 +6,6 @@ tags: creators, content calendar, planning
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["linkedin", "x", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for LinkedIn, X and Facebook
 publish: 2027-04-06T06:57:00Z
 ---
 If you make videos, posts or newsletters on your own, a personal content calendar can take one tiring question off your plate: "What do I post today?" You answer it once a week, on a day when you have the energy, and the rest of the week you get to make things.

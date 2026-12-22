@@ -7,7 +7,6 @@ kind: review
 tool: adobeexpress
 product: arrowsterr
 cover: {"type": "review", "tool": "adobe.com", "bg": "yolk"}
-heroAlt: The Adobe Express logo beside a list of good points and weak points
 publish: 2027-02-21T06:58:00Z
 ---
 You'll leave this page knowing what Adobe Express gives you for free, what the paid plans add, and whether it suits the way you make social posts.

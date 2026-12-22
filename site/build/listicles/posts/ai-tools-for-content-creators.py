@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI tools for content creators',
     'title': '11 Best AI Tools for Content Creators (2027)',
     'desc': 'Compare the 11 best AI tools for content creators in 2027 for posts, short videos and threads, with real prices, pros and cons. See why Capybaroar leads.',
-    'heroAlt': "A creator's week of posts, short videos and threads planned with AI, for the best AI tools for content creators in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'capcut.com', 'opus.pro', 'typefully.com']},
     'leaders': ['chatgpt', 'canva'],
     'listH2': 'The 11 Best AI Tools for Content Creators in 2027',

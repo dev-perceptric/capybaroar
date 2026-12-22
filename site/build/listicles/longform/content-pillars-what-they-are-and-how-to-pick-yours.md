@@ -6,7 +6,6 @@ tags: content pillars, content planning, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-01-19T14:40:00Z
 ---
 Once you've picked your content pillars, the question "what should I post today?" gets a lot easier to answer. You'll have a handful of topics to choose from, and all of them will be ones your readers care about.

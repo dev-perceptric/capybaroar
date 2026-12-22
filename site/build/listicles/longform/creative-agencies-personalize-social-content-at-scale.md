@@ -6,7 +6,6 @@ tags: agency, personalization, content creation, bulk scheduling
 kind: guide
 product: libertino
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-09T10:48:00Z
 ---
 Forty posts can each feel written for their reader when only a few parts of every post change, and you've decided beforehand which parts those are. That's how a small team can look after many clients, cities or audiences without writing everything from zero and without sending the same bland line to all of them.

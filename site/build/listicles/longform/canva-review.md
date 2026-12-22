@@ -7,7 +7,6 @@ kind: review
 tool: canva
 product: arrowsterr
 cover: {"type": "review", "tool": "canva.com"}
-heroAlt: The Canva logo beside a list of good points and weak points
 publish: 2027-04-05T14:27:00Z
 ---
 This review answers two questions at once. Is Canva a good place to design your social posts, and can you also schedule them there so you don't need another tool?

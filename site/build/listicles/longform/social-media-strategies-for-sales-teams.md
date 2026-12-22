@@ -6,7 +6,6 @@ tags: sales, linkedin, social selling, teams
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "networks": ["linkedin", "x"], "bg": "yolk"}
-heroAlt: People from LinkedIn and X narrowing down to one new lead
 publish: 2027-02-28T13:54:00Z
 ---
 Your sales team hears what customers worry about every day, and most of it never leaves the call notes. These strategies turn it into posts and conversations that bring buyers a little closer before you ever ask for a meeting.

@@ -6,7 +6,6 @@ tags: linkedin, company page, strategy, b2b marketing
 kind: guide
 product: perceptric
 cover: {"type": "steps", "network": "linkedin", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-03T20:31:00Z
 ---
 Your company Page can do a real job for you, even with a few hundred followers, once you decide what that job is. This playbook takes you through eight steps over about 90 days, from tidying the Page to working out which posts bring people in.

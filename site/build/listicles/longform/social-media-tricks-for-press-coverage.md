@@ -6,7 +6,6 @@ tags: startups, pr, press, founders
 kind: guide
 product: claritia
 cover: {"type": "search", "network": "x"}
-heroAlt: A search on X with the best match picked
 publish: 2027-03-30T17:30:00Z
 ---
 Reporters look for people to quote every working day, and your social media accounts can make you one of the easy ones to find. That's what most of these tricks come down to. You make yourself useful before you have news, and then your news has somewhere to land.

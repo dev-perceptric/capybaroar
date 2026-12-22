@@ -6,7 +6,6 @@ tags: facebook, analytics, insights, reports
 kind: tutorial
 product: arrowsterr
 cover: {"type": "analytics", "networks": ["facebook", "linkedin", "instagram", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Facebook, LinkedIn, Instagram and YouTube
 publish: 2027-04-02T09:33:00Z
 ---
 Once your Page's numbers are saved in a file of your own, you can compare this spring with last spring, answer your boss in a minute, and stop hunting through charts.

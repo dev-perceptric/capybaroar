@@ -1,47 +1,47 @@
 # Blog covers
 
-![Every scene](blog-covers.png)
+![24 covers](blog-covers.png)
 
-Every Capybaroar blog post gets one cover. It is a picture in the app's calm style, built from fixed templates in `site/build/covers.mjs` and filled from a short spec in `site/build/covers.json`. Nobody draws a cover by hand, and nobody picks colors per post.
+Every Capybaroar blog post gets one cover: a line scene drawn with [Hairline](https://github.com/lucasmarkes/hairline), the same engine as the figures on our site (`site/public/figures/hairline.js`, MIT). You give a post a type and its logos in a short spec, and the builder draws the rest. That way nobody has to draw a cover or pick colors, and the blog still looks like one set.
 
-What we kept from the sister brands:
+## How a cover is made
 
-- **Omniscient** (`omniscient-site/tools/covers.mjs`): covers carry no words, since the title is already on the page. Each post type has its own scene. Real logos sit on raised white tiles. A signature background fills in toward the edges and leaves the middle clear. Random parts are seeded by the slug, so a cover stays the same until its spec changes.
-- **Arrowsterr** (`src/lib/imageTemplates.ts`): the writer (or an agent) fills a small spec and the template does the drawing. Each template has limits, so a cover never comes out cramped.
+| File in `site/build` | What it does |
+|---|---|
+| `covers.json` | One spec per post. For a long-form post, the build copies it from the post's own `cover:` line |
+| `cover-kit.mjs` | Draws every object (phone, clock, funnel, shop and about 60 more) with Hairline's geometry, on one camera |
+| `cover-art/` | Hairline's own figures, saved as they stand (sieve, vault, laptop, turntable, our capybara and others), plus `glyphs.json`, the outlines for the 3D signs, taken from Inter |
+| `cover-scenes.mjs` | Arranges a scene for each type and picks an object from the post's topic |
+| `cover-stage.mjs` | Seeds, logos and the calendar floor |
+| `covers.mjs` | Renders the files, and writes `cover-alt.json`, the alt text of every cover |
 
 ## The rules
 
-1. **Size.** 1200 × 630. The build writes `img/blog/<slug>.webp` at 2400 × 1260 for the post and the blog list, and `img/blog/<slug>.jpg` at 1200 × 630 for `og:image`.
-2. **Safe zone.** Keep the main thing inside the middle 1040 × 560. X crops to 2:1 and blog cards crop to 16:9, and both cut the edges.
-3. **No words.** Numbers are fine when they are the point: a time (`9:00`), a size (`1080 × 1350`), a result (`12.4k`, `+38%`). Text stands in as gray bars.
-4. **The calendar field** is the background on every cover. Rounded day squares sit in weeks of seven, empty in the middle and filling in toward the edges, with a few booked in yellow. It comes in three tones:
-   - `paper` (#FAFAFA) for most covers
-   - `yolk` (#FFFCED) for lists and roundups
-   - `night` (#1C1B17) for product news only
-5. **Yellow is a fill with ink on it.** The check, the picked day, the best slot, the chosen size and the winning bar are yellow (#FFD202) with #262209 on top. Never use yellow text or yellow lines on white, except the dotted flow line (#E6BD00).
-6. **One yellow hero per cover.** Exactly one thing is picked: one check, one day, one bar or one frame. Everything else stays gray and white.
-7. **Logos, never names.** Networks and AI tools come from the homepage sprite. Other tools come from `site/build/cover-logos/<domain>.png` (square, 180px or larger). The Capybaroar mark is `icon.svg` on its dark tile.
-8. **Real photos.** Posts show the bakery photos in `img/food` and the faces in `img/faces`. Never use stock people or drawn food.
-9. **Raised things.** White cards at 12px, windows and phones at 16px or more, logo tiles at 24% of their size. Use ring shadows and never a dark frame.
-10. **Glow** is only for the main logo, in that network's own color. Black logos get a soft white plate instead.
+1. **Size.** 1200 x 630. The build writes `img/blog/<slug>.webp` at 2400 x 1260 for the post and the blog list, and `img/blog/<slug>.jpg` at 1200 x 630 for `og:image`.
+2. **Safe zone.** The scene is centered and scaled to fit 1060 x 540, because X and the blog cards both crop the edges. `covers.mjs` does this for you.
+3. **No words.** The title is already on the page. Text inside a scene is gray bars.
+4. **Hairline's look.** Dark outlines, one light inner line, rounded corners, solid white plates stacked back to front. Sides are a shade darker than tops, so shapes still read at thumbnail size.
+5. **Yellow is the highlight.** Yellow parts are a fill (#FFD202) with a dark line around it. Everything else stays white and gray.
+6. **Three grounds.** `paper` (#FAFAFA) for about half the covers, `yolk` (#FFF8D6) for about a third and `sun` (#FFD202) for one in seven. The slug picks one, or set `tone`.
+7. **The calendar floor.** Rounded days in weeks of seven lie on the ground, clear in the middle and fuller toward the edges, with a few in yellow. It's the one thing every cover shares.
+8. **Logos, never names.** Networks and AI tools come from the homepage sprite. Other tools come from `site/build/cover-logos/<domain>.png` (square, 180px or larger). A logo is never covered: the builder moves things apart until each one is clear.
+9. **An object from the topic.** A cafe post gets a cup, a dentist post gets a tooth, a hashtag post gets a #. `cover-scenes.mjs` matches words in the slug (`TOPIC`), and `prop` sets it by hand.
 
-## The scenes
-
-Pick the type that matches the post. Each one is listed with the fields it takes.
+## The types
 
 | Type | For posts like | Fields |
 |---|---|---|
-| `channel` | How to post on one network | `network`, `photo`, `face` |
+| `channel` | How to post on one network | `network` |
 | `time` | Best time to post | `network` |
-| `size` | Image and video sizes | `network`, `formats` (2 to 3 `[w, h]`), `pick`, `photos` |
+| `size` | Image and video sizes | `network`, `formats` (1 to 3 `[w, h]`), `pick` |
 | `calendar` | Planning, content calendars, bulk scheduling | `networks` (up to 5) |
 | `agent` | Posting from Claude, ChatGPT or Cursor, MCP, AI writing | `ai` (`claude`, `chatgpt`, `cursor`), `networks` (3) |
-| `versus` | Capybaroar vs a tool | `vs` (domain) |
+| `versus` | One tool vs another | `vs` (domain), `subject` (domain, Capybaroar if you leave it out) |
 | `alternatives` | Alternatives to a tool | `subject` (domain), `others` (up to 4 domains) |
 | `list` | Best tools roundups | `tools` (up to 5 domains) |
 | `inbox` | Comments, DMs, community | `networks` (up to 4) |
 | `analytics` | Reports, results, growth | `networks` (up to 3) |
-| `news` | Product updates | `network` (optional), `photo` |
+| `news` | Product updates | `network` (optional) |
 | `review` | A review of one tool | `tool` (a logo in `cover-logos`, or `capybaroar`) |
 | `price` | What one tool costs | `tool` |
 | `template` | Templates, prompts, caption ideas | `network` (optional) |
@@ -57,24 +57,29 @@ Pick the type that matches the post. Each one is listed with the fields it takes
 | `settings` | Account and profile how-tos | `network` |
 | `define` | What a word means | `subject` |
 
-Two extras work on most scenes. `mix: true` gives a post its own photos, faces, numbers and side, so two posts on one topic look different. `bg: "yolk"` swaps the pale gray field for soft yellow; use it on about one cover in three.
+Four extras work on every type:
 
-Networks: `instagram`, `facebook`, `tiktok`, `linkedin`, `youtube`, `x`, `threads`, `pinterest`, `bluesky`, `mastodon`, `discord`. Photos: `croissant`, `loaf`, `coffee`, `rack`, `shelf`, `shape`. Faces: `ana`, `dough`, `jon`, `leaf`, `maya`, `owner`, `rae`, `sam`, `tom`.
+- `prop` sets the topic object, by its name in `cover-kit.mjs` (`"prop": "house"`).
+- `tone` sets the ground: `paper`, `yolk` or `sun`.
+- `take` is any number. Change it to get another arrangement, which helps when two covers look alike.
+- `bg: "yolk"` makes soft yellow more likely.
+
+Networks: `instagram`, `facebook`, `tiktok`, `linkedin`, `youtube`, `x`, `threads`, `pinterest`, `bluesky`, `mastodon`, `discord`, `telegram`, `wordpress`.
 
 ## Make a cover
 
-1. Add the post to `site/build/covers.json`:
+1. Set the spec. In a long-form post, it's the `cover:` line at the top of the file. For any other post, add it to `site/build/covers.json`:
    ```json
-   { "slug": "how-to-schedule-instagram-reels", "type": "channel", "network": "instagram", "photo": "croissant" }
+   { "slug": "how-to-schedule-instagram-reels", "type": "channel", "network": "instagram" }
    ```
-2. For a tool that isn't on file yet, save its square logo as `site/build/cover-logos/<domain>.png` and add its color to `TOOL` in `covers.mjs`.
-3. Run it:
+2. If a tool isn't on file yet, save its square logo as `site/build/cover-logos/<domain>.png`.
+3. Render it, then build the site so the page picks up the new alt text:
    ```bash
-   npm run site:covers
+   node site/build/covers.mjs <slug> <slug>
    ```
-   or render only some with `node site/build/covers.mjs <slug> <slug>`.
-4. Use `/img/blog/<slug>.webp` in the post and the blog list, and `https://capybaroar.com/img/blog/<slug>.jpg` as the post's `og:image`.
+   To render all of them, run four parts side by side (`--part 1/4` to `--part 4/4`). That takes a bit over a minute on four cores.
+4. Use `/img/blog/<slug>.webp` in the post and the blog list, and `https://capybaroar.com/img/blog/<slug>.jpg` as the post's `og:image`. The build does this for blog posts.
 
 ## Running cost
 
-Covers render on a laptop or in CI with Chromium and sharp, which are already installed. They add $0 a month at Beta (50 teams) and $0 at Growth (500 teams). The images add about 100 KB per post on the site's own server.
+Covers render on a laptop or in CI with Chromium and sharp, which are already installed. They add $0 a month at Beta (50 teams) and $0 at Growth (500 teams). The images add about 170 KB per post on the site's own server.

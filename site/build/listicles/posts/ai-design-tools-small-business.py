@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI design tools for small business', 'AI design tools for small businesses'],
     'title': '18 Best AI Design Tools for Small Business in 2027',
     'desc': 'Compare 18 AI design tools for small business in 2027 for posts, flyers, product shots and short videos, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A product photo, a sale flyer and a short video made with AI, for the best AI design tools for small business in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'figma.com', 'designer.microsoft.com', 'capcut.com']},
     'leaders': ['canva', 'chatgpt'],
     'intro': '''<p>A small business needs a lot of pictures. There are posts for this week, a flyer for the weekend sale, photos of every new product and a short video for Reels. Hiring a designer for each one is out of reach for most shops and studios.</p>

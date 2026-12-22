@@ -6,7 +6,6 @@ tags: ai, social media management, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "team", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-12T06:33:00Z
 ---
 AI sits on both sides of your social media now. It can help you write a post, and once that post is live, another AI helps the network decide who gets to see it.

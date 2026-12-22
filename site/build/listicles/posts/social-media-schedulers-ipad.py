@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media scheduler for iPad',
     'title': '11 Best Social Media Schedulers for iPad in 2027',
     'desc': 'Compare the 11 best social media schedulers for iPad in 2027, with App Store ratings, calendar and drag and drop planning, pros, cons and real prices.',
-    'heroAlt': 'A week of posts on a drag and drop content calendar, for the best social media schedulers for iPad in 2027',
     'cover': {'type': 'calendar', 'networks': ['instagram', 'pinterest', 'tiktok', 'facebook', 'linkedin']},
     'leaders': ['canva', 'hootsuite'],
     'noun': 'apps',

@@ -7,7 +7,6 @@ kind: pricing
 tool: agorapulse
 product: arrowsterr
 cover: {"type": "price", "tool": "agorapulse.com"}
-heroAlt: Three price plans with the Agorapulse logo and one plan picked
 publish: 2027-02-07T16:30:00Z
 ---
 A few minutes from now you'll be able to work out your own Agorapulse bill. It comes down to two questions: which plan has the features you need, and how many people on your team will log in?

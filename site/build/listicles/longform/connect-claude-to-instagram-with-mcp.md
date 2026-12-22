@@ -6,7 +6,6 @@ tags: claude, instagram, mcp, how to
 kind: tutorial
 product: magpiereply
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-18T16:35:00Z
 ---
 Once Claude is connected to your Instagram, you can type "plan next week's posts" and find the drafts waiting on your calendar. The setup is mostly signing in and pasting one link, so you don't need to know any code.

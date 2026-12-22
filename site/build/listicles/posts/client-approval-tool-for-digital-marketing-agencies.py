@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media approval tool for agencies', 'client approval software for social media'],
     'title': 'The 12 Best Client Approval Tools for Digital Marketing Agencies',
     'desc': 'Compare the 12 best client approval tools for digital marketing agencies in 2027, with review links, approval steps and real prices for each.',
-    'heroAlt': 'A client approving a social post from a review link, for the best client approval tools for digital marketing agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['planable.io', 'hootsuite.com', 'sproutsocial.com', 'loomly.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Client Approval Tools for Agencies in 2027',

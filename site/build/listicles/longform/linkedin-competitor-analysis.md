@@ -6,7 +6,6 @@ tags: linkedin, competitor analysis, analytics, tools
 kind: guide
 product: arrowsterr
 cover: {"type": "search", "network": "linkedin", "bg": "yolk"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-04-08T13:23:00Z
 ---
 A good LinkedIn competitor analysis fits on one page and ends with two or three things to try, and this guide will take you there in about half a day. After the first one, an update every three months takes an hour or two.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for Product Hunt launches', 'Product Hunt launch tools', 'tools for a Product Hunt launch'],
     'title': 'Top 11 Social Media Tools for Product Hunt Launches in 2027',
     'desc': 'Compare 11 social media tools for Product Hunt launches on launch-day posts, short links, launch emails and demo clips. See why Capybaroar leads.',
-    'heroAlt': 'Launch-day posts for X, LinkedIn and Threads lined up on a calendar next to a tracked link, for the best social media tools for Product Hunt launches',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'canva.com', 'slack.com', 'notion.com']},
     'leaders': ['canva', 'buffer'],
     'listH2': 'The 11 Best Social Media Tools for Product Hunt Launches in 2027',

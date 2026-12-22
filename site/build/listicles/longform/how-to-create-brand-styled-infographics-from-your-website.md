@@ -6,7 +6,6 @@ tags: infographics, capybaroar, ai pictures, branding
 kind: tutorial
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-01-28T10:46:00Z
 ---
 Your website already holds the colors, fonts and logo your graphics should use. Capybaroar can read them once and put them on every infographic you make after that, so you won't have to look up color codes or fix a template by hand.

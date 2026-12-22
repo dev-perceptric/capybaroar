@@ -6,7 +6,6 @@ tags: b2b, strategy, team, linkedin
 kind: guide
 product: perceptric
 cover: {"type": "growth", "network": "linkedin"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-03-21T18:51:00Z
 ---
 A social media setup that works for one person often wobbles when a fourth joins in. These six strategies give you a framework that keeps working as you add people, because each one rests on the one before it.

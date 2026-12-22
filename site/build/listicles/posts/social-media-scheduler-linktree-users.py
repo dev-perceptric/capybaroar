@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media scheduler for Linktree users',
     'title': '11 Best Social Media Schedulers for Linktree Users',
     'desc': 'Compare 11 social media schedulers for Linktree users in 2027, from Linktree\'s own planner to tools with a built-in link in bio page, with real prices.',
-    'heroAlt': 'A link in bio page next to a calendar of scheduled posts, for the best social media schedulers for Linktree users',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['linktr.ee', 'later.com', 'buffer.com', 'hootsuite.com']},
     'leaders': ['linktree', 'hootsuite'],
     'intro': '''<p>Your Linktree sends people to your shop, your newsletter and your latest video. But the posts that bring them there still need to go out every day, on every network. Many creators end up paying for Linktree and a separate scheduler, and then they update both by hand.</p>

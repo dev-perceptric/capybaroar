@@ -7,7 +7,6 @@ kind: review
 tool: iconosquare
 product: libertino
 cover: {"type": "review", "tool": "iconosquare.com", "bg": "yolk"}
-heroAlt: The Iconosquare logo beside a list of good points and weak points
 publish: 2027-01-17T16:59:00Z
 ---
 When someone at work asks "is social media working?", Iconosquare can help you answer with more than a shrug. In this review you'll see which questions it handles, which plan you'd need for each, and how it does as a scheduler, since that's the other half of the product.

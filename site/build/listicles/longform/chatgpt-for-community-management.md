@@ -6,7 +6,6 @@ tags: chatgpt, community management, prompts
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
-heroAlt: One inbox with comments from Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-18T17:42:00Z
 ---
 Running a community is mostly people work, and that part stays yours. What ChatGPT can take on is the reading, sorting and first drafts that eat the hours before you get to the people.

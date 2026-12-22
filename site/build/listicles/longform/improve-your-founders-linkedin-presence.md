@@ -6,7 +6,6 @@ tags: linkedin, founders, ghostwriting, personal branding, approvals
 kind: guide
 product: perceptric
 cover: {"type": "team", "network": "linkedin", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-03-21T15:02:00Z
 ---
 Your founder already has the stories, and one 20-minute call a week is usually enough to turn them into posts. This plan is for the person who's been asked to "do something about the CEO's LinkedIn", often on top of another job.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['client management tools for social media agencies', 'social media client management'],
     'title': 'Top 12 Best Client Management Tools for Social Media Agencies in 2027',
     'desc': 'Compare 12 client management tools for social media agencies in 2027 on client workspaces, approvals and reports, and see why Capybaroar leads.',
-    'heroAlt': 'Client brands, each with its own calendar and approval link, for the best client management tools for social media agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'sendible.com', 'agorapulse.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>Every new client brings new logins, a new calendar and a new person who wants to sign off on posts. At five clients you can keep it all in your head. At fifteen, posts land on the wrong page and reports eat the last week of the month.</p>

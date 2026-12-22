@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI-first social media tool',
     'title': '11 Best AI-First Social Media Tools in 2027',
     'desc': 'Compare the 11 best AI-first social media tools in 2027, from AI agents to AI video editors, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'An AI agent planning a week of posts next to an AI video editor, for the best AI-first social media tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'opus.pro', 'predis.ai', 'captions.ai']},
     'leaders': ['hootsuite', 'opusclip'],
     'intro': '''<p>Almost every social tool now says it has AI. In some, AI is a button in the corner of the post editor. In others, AI is the product itself: an agent writes your week, or a model edits your video while you wait.</p>

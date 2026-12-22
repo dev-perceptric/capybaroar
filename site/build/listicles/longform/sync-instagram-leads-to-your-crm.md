@@ -6,7 +6,6 @@ tags: instagram, lead generation, crm, automation
 kind: tutorial
 product: omniscient
 cover: {"type": "funnel", "network": "instagram"}
-heroAlt: People from Instagram narrowing down to one new lead
 publish: 2027-02-19T13:24:00Z
 ---
 Every Instagram lead should end up as one row with a name, a next step and somebody responsible for it. Getting there is easier than it sounds once you know that Instagram has no single "leads" pile to sync. People reach you through a form, an ad, a message or a comment, and each one needs its own small bridge.

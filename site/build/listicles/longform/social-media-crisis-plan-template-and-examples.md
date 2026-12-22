@@ -6,7 +6,6 @@ tags: crisis, templates, community, planning
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-02-25T16:22:00Z
 ---
 A crisis plan gives you something to hold on to when a hundred upset comments arrive at once. It's one page that says who decides, what gets paused and which words to use first, and you write it on a day when nothing is wrong.

@@ -4,7 +4,6 @@ POST = {
     'keyword': 'AI social media post generator',
     'title': '12 Best AI Social Media Post Generators in 2027',
     'desc': 'Compare the 12 best AI social media post generators in 2027, from text drafts to images and ads. See what each one makes and why Capybaroar leads.',
-    'heroAlt': 'AI drafts of posts for several networks, for the best AI social media post generators in 2027',
     'cover': {'type': 'agent', 'ai': 'claude', 'networks': ['instagram', 'linkedin', 'tiktok']},
     'leaders': ['hootsuite', 'canva'],
     'intro': '''<p>The slowest part of social media is not posting. It is staring at an empty box, trying to say the same news five ways for five networks, every single week.</p>

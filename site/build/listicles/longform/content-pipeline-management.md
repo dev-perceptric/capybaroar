@@ -6,7 +6,6 @@ tags: content pipeline, workflow, team
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["linkedin", "x", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A week on a calendar with posts for LinkedIn, X and Facebook
 publish: 2027-02-06T20:47:00Z
 ---
 These seven habits help posts keep moving through your pipeline, so you spend less of the week asking "where is that one?" and more of it making things. Most take a few minutes, and you can start with whichever one fits the mess you have today.

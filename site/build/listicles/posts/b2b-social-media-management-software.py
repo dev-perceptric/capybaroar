@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media management software for B2B', 'B2B social media management tools'],
     'title': 'The 12 Best B2B Social Media Management Software for 2027',
     'desc': 'Compare the 12 best B2B social media management software for 2027 on LinkedIn Pages, approvals, reports and security, and see why Capybaroar leads.',
-    'heroAlt': 'A LinkedIn company Page post waiting for approval next to a report for leadership, for the best B2B social media management software for 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'sprinklr.com', 'agorapulse.com']},
     'leaders': ['hootsuite', 'sprout'],
     'intro': '''<p>B2B companies use social media to earn trust long before a sale. Most of that work happens on LinkedIn, through the company Page and the people who lead the business. Each post may need a nod from a manager or legal, and leaders want proof that it pays off.</p>

@@ -6,7 +6,6 @@ tags: ai tools, features, social media management
 kind: guide
 product: arrowsterr
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-13T12:38:00Z
 ---
 On their websites, AI social media tools can look nearly identical. This checklist gives you something firmer to compare: 26 features, each with a plain description of what it should do for you on an ordinary Tuesday.

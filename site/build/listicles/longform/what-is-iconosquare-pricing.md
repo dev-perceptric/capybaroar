@@ -7,7 +7,6 @@ kind: pricing
 tool: iconosquare
 product: arrowsterr
 cover: {"type": "price", "tool": "iconosquare.com"}
-heroAlt: Three price plans with the Iconosquare logo and one plan picked
 publish: 2027-01-11T08:25:00Z
 ---
 Your Iconosquare bill could be nothing at all or a few hundred dollars a month, and the number of social profiles you connect decides most of that. Below you'll find the price for your number, the one spot where it jumps, and the features that might push you up a plan.

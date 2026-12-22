@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for finance brands',
     'title': '11 Best Social Media Tools for Finance Brands (2027 List)',
     'desc': 'Compare 11 social media tools for banks, fintechs and asset managers in 2027 on approvals, archiving, brand monitoring and employee advocacy.',
-    'heroAlt': "A bank's LinkedIn post waiting for compliance review in a shared calendar, for the best social media tools for finance brands in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'sprinklr.com', 'meltwater.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Finance Brands in 2027',

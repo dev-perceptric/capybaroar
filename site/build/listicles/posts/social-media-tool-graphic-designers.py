@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for graphic designers', 'social media tools for designers', 'social media scheduler for graphic designers'],
     'title': '11 Best Social Media Tools for Graphic Designers',
     'desc': 'Compare 11 social media tools for graphic designers in 2027 for portfolio posts, carousels, grid previews and Pinterest. See why Capybaroar leads.',
-    'heroAlt': "A designer's portfolio carousels, process clips and Pins planned on one calendar, for the best social media tools for graphic designers in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['figma.com', 'kittl.com', 'canva.com', 'pallyy.com']},
     'leaders': ['canva', 'figma'],
     'listH2': 'The 11 Best Social Media Tools for Graphic Designers in 2027',

@@ -6,7 +6,6 @@ tags: linkedin, linkedin growth, followers
 kind: guide
 product: perceptric
 cover: {"type": "growth", "network": "linkedin"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-02-16T06:58:00Z
 ---
 With two or three posts a week and a bit of commenting, you can grow on LinkedIn without it taking over your evenings. This plan shows you what to do first, what to repeat, and how to tell after a month whether it's working.

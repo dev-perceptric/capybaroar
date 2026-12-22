@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media management with SSO', 'social media tool with audit log', 'SAML SSO social media management', 'enterprise social media security'],
     'title': '12 Best Social Media Tools With SSO and Audit Logs in 2027',
     'desc': 'Compare 12 social media tools with SSO and audit logs in 2027, with the plan each one sits on. Capybaroar, our own tool, is last and says what it lacks.',
-    'heroAlt': 'A sign-in screen with one company login and a log of who changed what, for the best social media tools with SSO and audit logs in 2027',
     'cover': {'type': 'inbox', 'networks': ['linkedin', 'x', 'instagram']},
     'leaders': ['sprout', 'hootsuite'],
     'listH2': 'The 12 Best Social Media Tools With SSO and Audit Logs in 2027',

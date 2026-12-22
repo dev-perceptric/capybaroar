@@ -6,7 +6,6 @@ tags: mcp, metricool, ai
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude", "chatgpt"], "via": "metricool.com", "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude and ChatGPT connected through Metricool to Instagram, LinkedIn and TikTok
 publish: 2027-01-22T14:11:00Z
 ---
 With Metricool's MCP connected, you can ask Claude or ChatGPT "how did last month go?" and get an answer from your own numbers. Below you'll find what it does, how to set it up in a few minutes, and where it stops.

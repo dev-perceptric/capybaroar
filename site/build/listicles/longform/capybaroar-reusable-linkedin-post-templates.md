@@ -6,7 +6,6 @@ tags: linkedin, templates, capybaroar, writing
 kind: template
 product: perceptric
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-01-05T08:40:00Z
 ---
 With five or six good templates saved, a LinkedIn post starts with filling in blanks, and that's a much kinder way to begin a Monday than an empty box. You'll set yours up below, and there are six to copy if you don't have any yet.

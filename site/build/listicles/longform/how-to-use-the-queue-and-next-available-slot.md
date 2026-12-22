@@ -6,7 +6,6 @@ tags: capybaroar, posting queue, scheduling, best time to post
 kind: tutorial
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["threads", "pinterest", "instagram", "bluesky"], "mix": true}
-heroAlt: A week on a calendar with posts for Threads, Pinterest, Instagram and Bluesky
 publish: 2027-01-11T16:29:00Z
 ---
 A posting queue takes one small decision off your plate: when should this go out? You choose your times once, and after that every finished post can take the next free one with a single button.

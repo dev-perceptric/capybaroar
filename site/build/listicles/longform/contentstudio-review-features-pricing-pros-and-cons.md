@@ -7,7 +7,6 @@ kind: review
 tool: contentstudio
 product: libertino
 cover: {"type": "review", "tool": "contentstudio.io"}
-heroAlt: The ContentStudio logo beside a list of good points and weak points
 publish: 2027-04-07T08:55:00Z
 ---
 Managing social media for more than one brand gets messy fast, and tidying that up is where ContentStudio is strongest. Read on to see how it handles the job, which plan you'd need, and the spots where another tool may suit you better.

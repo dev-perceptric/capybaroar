@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for recruitment agencies',
     'title': 'The 12 Best Social Media Tools for Recruitment Agencies in 2027',
     'desc': 'Compare the 12 best social media tools for recruitment agencies in 2027, for client job posts, consultant brands and candidate replies in one inbox.',
-    'heroAlt': 'Job posts for several client brands on one calendar, with candidate replies in one inbox, for the best social media tools for recruitment agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'sproutsocial.com', 'agorapulse.com', 'vistasocial.com']},
     'leaders': ['hootsuite', 'buffer'],
     'recapH2': 'Social Media Tools for Recruitment Agencies: Recap Table',

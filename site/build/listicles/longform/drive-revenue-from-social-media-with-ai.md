@@ -6,7 +6,6 @@ tags: ai, revenue, sales
 kind: guide
 product: omniscient
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["instagram", "facebook", "tiktok"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-02-23T07:20:00Z
 ---
 If your posts get likes but you can't say what they earn, these five tactics will help you connect the two. Each one gives AI a small, clear job and gives you a number to watch, so you can tell within a month or so whether it's paying off.

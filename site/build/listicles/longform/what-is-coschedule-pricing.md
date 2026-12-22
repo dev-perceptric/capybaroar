@@ -7,7 +7,6 @@ kind: pricing
 tool: coschedule
 product: arrowsterr
 cover: {"type": "price", "tool": "coschedule.com"}
-heroAlt: Three price plans with the CoSchedule logo and one plan picked
 publish: 2027-01-06T16:14:00Z
 ---
 Which CoSchedule plan fits you depends on two things, the number of social profiles you have and the number of people who'll use it. Both are easy to count, and this page turns them into a price.

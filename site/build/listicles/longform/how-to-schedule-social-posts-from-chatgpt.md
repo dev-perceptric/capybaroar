@@ -6,7 +6,6 @@ tags: chatgpt, scheduling, mcp
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["x", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-01-24T12:46:00Z
 ---
 You've got ChatGPT writing decent posts, and now you're copying them into other apps one at a time. There are three ways to skip that part, and one of them works even on the free plan with nothing to connect.

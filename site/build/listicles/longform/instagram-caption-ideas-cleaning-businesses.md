@@ -6,7 +6,6 @@ tags: instagram, captions, cleaning business, templates
 kind: template
 product: riselocale
 cover: {"type": "template", "network": "instagram", "bg": "yolk"}
-heroAlt: A Instagram post template with the blanks marked in yellow and a copy button
 publish: 2027-04-01T17:35:00Z
 ---
 Some of the best photos for your Instagram are already on your phone: an oven before and after, or a sofa its owner had given up on. What's often missing at the end of a long day is the words, so here are 25 captions you can fill in and post.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['evergreen social media tools', 'social media recycling tools', 'evergreen content queue', 'evergreen post scheduler'],
     'title': 'The 12 Best Tools for Evergreen Social Media Queues',
     'desc': 'Compare 12 tools for evergreen social media queues in 2027 on post recycling, repeat schedules and content categories. See why Capybaroar leads.',
-    'heroAlt': 'A posting queue where older posts come back every few weeks, for the best tools for evergreen social media queues in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['socialbee.com', 'publer.com', 'contentstudio.io', 'metricool.com']},
     'leaders': ['agorapulse', 'loomly'],
     'listH2': 'The 12 Best Tools for Evergreen Social Media Queues in 2027',

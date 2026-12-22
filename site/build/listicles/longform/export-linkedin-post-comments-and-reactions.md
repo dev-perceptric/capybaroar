@@ -6,7 +6,6 @@ tags: linkedin, comments, export, analytics
 kind: tutorial
 product: omniscient
 cover: {"type": "inbox", "networks": ["linkedin", "instagram", "facebook", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from LinkedIn, Instagram, Facebook and YouTube
 publish: 2027-03-05T16:15:00Z
 ---
 The comments under a good LinkedIn post can hold sales leads, new post ideas and honest feedback, so it makes sense to want them in a spreadsheet. This guide shows you which files LinkedIn will give you, and a simple way to save the parts it won't.

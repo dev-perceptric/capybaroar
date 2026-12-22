@@ -6,7 +6,6 @@ tags: community management, roles, careers, engagement
 kind: definition
 product: magpiereply
 cover: {"type": "inbox", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
-heroAlt: One inbox with comments from LinkedIn, X, Facebook and Instagram
 publish: 2027-01-15T11:02:00Z
 ---
 If you've ever complained to a company online and got a kind, human answer back, you've probably met a community manager at work. They're the person behind the replies, and a good one can turn an annoyed customer into someone who sticks around.

@@ -6,7 +6,6 @@ tags: claude, mcp, analytics
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-03-26T19:30:00Z
 ---
 Give Claude a direct line to your social media numbers and it can tell you, in plain language, what changed last month and what it would try next. You won't have to export a file or copy figures into a chat, and you can ask follow-up questions for as long as you like.

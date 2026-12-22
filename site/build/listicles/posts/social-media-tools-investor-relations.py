@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools for investor relations',
     'title': 'Top 12 Social Media Tools for Investor Relations Teams in 2027',
     'desc': 'Compare the 12 best social media tools for investor relations in 2027 for earnings posts, legal sign-off, monitoring and records. See why Capybaroar leads.',
-    'heroAlt': 'An earnings post waiting for legal sign-off next to a calendar of events, for the best social media tools for investor relations teams',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'meltwater.com', 'brandwatch.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 12 Best Social Media Tools for Investor Relations Teams',

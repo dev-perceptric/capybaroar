@@ -6,7 +6,6 @@ tags: threads, scheduling, how to schedule
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "threads", "mix": true}
-heroAlt: A Threads post booked on a calendar
 publish: 2027-02-21T20:29:00Z
 ---
 Threads has a scheduler of its own, tucked into a small menu, and once you know where it is you can book your first post in about a minute. After that we'll look at planning a full week, because that's where a bit of preparation makes Threads feel light.

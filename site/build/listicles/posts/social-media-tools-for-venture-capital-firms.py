@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tool for VC firms', 'social media for venture capital firms'],
     'title': '12 Best Social Media Tools for Venture Capital Firms (2027 Reviews)',
     'desc': 'Compare 12 social media tools for venture capital firms in 2027 for partner posts, fund news, newsletters, mentions and archiving. See why Capybaroar leads.',
-    'heroAlt': "A fund announcement scheduled to a venture firm's LinkedIn Page, its partners' profiles and X, for the best social media tools for venture capital firms in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'buffer.com', 'beehiiv.com', 'typefully.com']},
     'leaders': ['canva', 'mailchimp'],
     'listH2': 'The 12 Best Social Media Tools for Venture Capital Firms in 2027',

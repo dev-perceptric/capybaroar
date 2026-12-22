@@ -6,7 +6,6 @@ tags: x, threads, templates, writing
 kind: template
 product: arrowsterr
 cover: {"type": "thread", "network": "x"}
-heroAlt: Three short X posts in a row, the first one highlighted
 publish: 2027-01-10T16:18:00Z
 ---
 Pick a template, fill in the blanks with something true from your own work, and you'll have a thread ready to post in about 20 minutes. There are 20 here, sorted by what you want the thread to do.

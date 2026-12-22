@@ -4,7 +4,6 @@ POST = {
     'keyword': 'bluesky scheduling tool',
     'title': '12 Best Bluesky Scheduling Tools in 2027',
     'desc': 'Compare the 12 best Bluesky scheduling tools in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for teams that post on many networks.',
-    'heroAlt': 'A calendar of short text posts, for the best Bluesky scheduling tools in 2027',
     'cover': {'type': 'list', 'network': 'bluesky', 'bg': 'yolk', 'tools': ['typefully.com', 'buffer.com', 'postiz.com', 'publer.com']},
     'leaders': ['buffer', 'agorapulse'],
     'intro': '''<p>Bluesky works a lot like early Twitter, with short posts, replies and reposts. It rewards people who show up often, but posting by hand on top of X and Threads gets old fast.</p>

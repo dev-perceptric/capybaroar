@@ -7,7 +7,6 @@ kind: review
 tool: authoredup
 product: omniscient
 cover: {"type": "review", "tool": "authoredup.com"}
-heroAlt: The AuthoredUp logo beside a list of good points and weak points
 publish: 2027-01-09T14:49:00Z
 ---
 Does AuthoredUp deserve a place in your LinkedIn routine? By the end of this review you'll know what it does for your posts, what it costs, and what kind of writer it suits.

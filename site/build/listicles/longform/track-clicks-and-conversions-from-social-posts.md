@@ -6,7 +6,6 @@ tags: utm links, google analytics, conversions, tutorial
 kind: tutorial
 product: claritia
 cover: {"type": "analytics", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-01-28T19:28:00Z
 ---
 Two small jobs will show you which of your posts brings in sign-ups or sales: tag your links, and tell your website which action counts. Both are free, and once they're in place you can answer "did that post work?" with a number.

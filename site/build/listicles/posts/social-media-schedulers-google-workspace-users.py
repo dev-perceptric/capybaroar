@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['Google Drive social media scheduler', 'schedule social posts from Google Sheets'],
     'title': '11 Best Social Media Schedulers for Google Workspace Users in 2027',
     'desc': 'Compare 11 social media schedulers that work with Google Drive or Google Sheets in 2027, from Buffer to Sked Social, with real prices.',
-    'heroAlt': 'Photos from a shared Google Drive folder and rows from a planning sheet going into a social media calendar, for the best social media schedulers for Google Workspace users in 2027',
     'cover': {'type': 'calendar', 'networks': ['youtube', 'instagram', 'linkedin', 'facebook', 'tiktok']},
     'leaders': ['buffer', 'agorapulse'],
     'listH2': 'The 11 Best Social Media Schedulers for Google Workspace Users in 2027',

@@ -4,7 +4,6 @@ POST = {
     'keyword': 'youtube shorts scheduler',
     'title': '12 Best YouTube Shorts Schedulers in 2027',
     'desc': 'Compare the 12 best YouTube Shorts schedulers in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for teams that post video anywhere.',
-    'heroAlt': 'A week of short vertical videos on a calendar, for the best YouTube Shorts schedulers in 2027',
     'cover': {'type': 'list', 'network': 'youtube', 'bg': 'yolk', 'tools': ['opus.pro', 'buffer.com', 'publer.com', 'metricool.com']},
     'leaders': ['buffer', 'later'],
     'intro': '''<p>YouTube Shorts work best when you post often, but uploading every clip by hand takes time. Each upload needs a title and the right settings, and the same clip often goes to TikTok and Reels too.</p>

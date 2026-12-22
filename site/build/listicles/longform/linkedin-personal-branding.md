@@ -6,7 +6,6 @@ tags: linkedin, personal branding, content strategy
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-01-15T09:44:00Z
 ---
 A good personal brand on LinkedIn means that when someone needs help with your subject, your name comes to mind before they start searching. You'll leave this page with a topic to be known for, a profile that backs it up, and a week of posts you can manage alongside your real job.

@@ -6,7 +6,6 @@ tags: socialpilot, scheduling tools, agency, features
 kind: guide
 product: arrowsterr
 cover: {"type": "review", "tool": "socialpilot.co"}
-heroAlt: The SocialPilot logo beside a list of good points and weak points
 publish: 2027-02-24T19:35:00Z
 ---
 SocialPilot has a long feature list, and which ones you get depends a lot on the plan you choose. Below, each feature is explained in plain words with the plan it starts on, so you won't pay for a tool and then find that the part you wanted sits one step up.

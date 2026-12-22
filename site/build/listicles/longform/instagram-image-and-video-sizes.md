@@ -6,7 +6,6 @@ tags: instagram, image sizes, design
 kind: guide
 product: arrowsterr
 cover: {"type": "size", "network": "instagram"}
-heroAlt: Picture shapes for Instagram, with the best one picked
 publish: 2027-01-03T12:47:00Z
 ---
 Bookmark this page and you'll have every Instagram size you're likely to need this year in one place. It covers feed posts, carousels, Stories, Reels and covers, with the parts of the screen to keep clear so nothing you've designed ends up under a button.

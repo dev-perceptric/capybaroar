@@ -5,7 +5,6 @@ POST = {
     'keyword': 'LinkedIn cold outreach tool',
     'title': 'The 12 Best Tools for LinkedIn Cold Outreach for Your Business',
     'desc': 'Compare the 12 best LinkedIn cold outreach tools in 2027, from Waalaxy to Expandi and lemlist, with regular prices, safety claims, pros and cons.',
-    'heroAlt': 'A LinkedIn post booked for 9:00 next to a new connection, for the best LinkedIn cold outreach tools in 2027',
     'cover': {'type': 'channel', 'network': 'linkedin', 'photo': 'coffee', 'face': 'ana'},
     'leaders': ['waalaxy', 'lemlist'],
     'listH2': 'The 12 Best LinkedIn Cold Outreach Tools in 2027',

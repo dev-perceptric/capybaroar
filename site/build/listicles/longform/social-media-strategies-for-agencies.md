@@ -6,7 +6,6 @@ tags: agencies, strategy, clients
 kind: guide
 product: libertino
 cover: {"type": "growth", "network": "instagram"}
-heroAlt: A follower line climbing, with the Instagram logo
 publish: 2027-03-20T17:35:00Z
 ---
 Five clients can mean five different plans to hold in your head, and that's how good ideas get lost. These strategies are ones you can set up once and repeat for every client, so each new account gets easier than the one before.

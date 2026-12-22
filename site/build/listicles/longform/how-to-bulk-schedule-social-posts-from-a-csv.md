@@ -6,7 +6,6 @@ tags: bulk scheduling, csv, how to schedule
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["tiktok", "instagram", "youtube", "x"], "mix": true}
-heroAlt: A week on a calendar with posts for TikTok, Instagram, YouTube and X
 publish: 2027-01-04T07:39:00Z
 ---
 One spreadsheet can fill your calendar for a month, as long as it's laid out the way your scheduling tool expects. The layout is the fussy bit, so we'll spend most of our time there and get you through the upload without a screen full of red.

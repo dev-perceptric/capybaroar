@@ -5,7 +5,6 @@ POST = {
     'keyword': 'Instagram DM automation tool',
     'title': '12 Best Instagram DM Automation Tools in 2027',
     'desc': 'Compare 12 Instagram DM automation tools for 2027 on comment-to-DM, keyword replies, AI agents and real prices, from CreatorFlow and inro to Hootsuite.',
-    'heroAlt': 'A phone showing an Instagram post of a croissant, for the best Instagram DM automation tools in 2027',
     'cover': {'type': 'channel', 'network': 'instagram', 'photo': 'croissant', 'face': 'maya'},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>A good Reel brings a flood of the same questions. People comment "link?" or "price?" and send DMs asking where to buy. Answering each one by hand can take all evening, and a reply that comes the next day may come too late.</p>

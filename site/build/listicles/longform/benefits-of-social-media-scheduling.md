@@ -6,7 +6,6 @@ tags: scheduling, consistency, planning
 kind: guide
 product: claritia
 cover: {"type": "calendar", "networks": ["x", "threads", "bluesky"], "mix": true}
-heroAlt: A week on a calendar with posts for X, Threads and Bluesky
 publish: 2027-01-24T16:01:00Z
 ---
 You can keep showing up online during the weeks when you have no time for it, and scheduling is how. You write when your head is clear, and the post goes out later while you're with a customer or asleep.

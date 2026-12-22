@@ -6,7 +6,6 @@ tags: api, webhooks, definition
 kind: definition
 product: libertino
 cover: {"type": "flow", "from": ["zapier.com"], "to": ["slack.com", "n8n.io", "notion.com"]}
-heroAlt: Zapier connected through Capybaroar to Slack, n8n and Notion
 publish: 2027-03-31T14:38:00Z
 ---
 Here's the short version you can repeat in your next meeting: you call an API, and a webhook calls you.

@@ -7,7 +7,6 @@ kind: pricing
 tool: contentstudio
 product: arrowsterr
 cover: {"type": "price", "tool": "contentstudio.io"}
-heroAlt: Three price plans with the ContentStudio logo and one plan picked
 publish: 2027-03-21T13:38:00Z
 ---
 ContentStudio has three main plans and a handful of add-ons, and the add-ons are what make budgeting tricky. Here you'll find the price of each, plus three worked examples so you can spot the one closest to you.

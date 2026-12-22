@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media schedulers for freelance social media managers', 'social media scheduler for freelancers', 'social media tool for freelance social media managers'],
     'title': '11 Best Social Media Schedulers for Freelance Social Media Managers',
     'desc': 'Compare 11 schedulers for freelance social media managers on client workspaces, approval links, branded reports and price per client. See why Capybaroar leads.',
-    'heroAlt': 'One freelancer switching between a bakery, a dentist and a gym client on a shared posting calendar, for the best social media schedulers for freelance social media managers',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'later.com', 'planable.io', 'metricool.com']},
     'leaders': ['buffer', 'later'],
     'listH2': 'The 11 Best Social Media Schedulers for Freelance Social Media Managers in 2027',

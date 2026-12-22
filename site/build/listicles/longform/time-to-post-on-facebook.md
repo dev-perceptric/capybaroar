@@ -6,7 +6,6 @@ tags: facebook, best time to post, scheduling
 kind: guide
 product: claritia
 cover: {"type": "time", "network": "facebook"}
-heroAlt: A clock face with the Facebook logo and the busiest hours in yellow
 publish: 2027-01-09T07:53:00Z
 ---
 You're about to get two or three time slots worth trying on your Facebook Page this week, plus a simple way to check whether they suit your own followers.

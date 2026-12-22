@@ -6,7 +6,6 @@ tags: policy, employees, templates, teams
 kind: template
 product: perceptric
 cover: {"type": "template", "bg": "paper", "network": "tiktok"}
-heroAlt: A TikTok post template with the blanks marked in yellow and a copy button
 publish: 2027-02-03T16:22:00Z
 ---
 Your team would probably love to post about their work, if only they knew what's okay. A good policy answers that in a page or two, so nobody has to guess and nobody has to come and ask you about every photo.

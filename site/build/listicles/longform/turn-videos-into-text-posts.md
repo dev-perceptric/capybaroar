@@ -6,7 +6,6 @@ tags: repurposing, video, text posts, writing
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-07T12:58:00Z
 ---
 Somewhere in your last video there's a sentence that would do well as a plain text post, and you've already done the hard work of thinking of it. This guide gives you a way to find it, rewrite it for people who read instead of watch, and get several different posts from the same few minutes.

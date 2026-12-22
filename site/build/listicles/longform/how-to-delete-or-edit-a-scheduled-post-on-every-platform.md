@@ -6,7 +6,6 @@ tags: scheduling, how to schedule, fix a post
 kind: guide
 product: claritia
 cover: {"type": "settings", "network": "facebook"}
-heroAlt: Facebook settings on a phone with one switch turned on
 publish: 2027-02-17T08:50:00Z
 ---
 Spotted a typo in a post that hasn't gone out yet? You're in good time. Every network below lets you remove a scheduled post, most let you change it, and you'll find where each one keeps its list.

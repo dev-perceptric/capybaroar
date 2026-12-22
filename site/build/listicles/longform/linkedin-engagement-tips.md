@@ -6,7 +6,6 @@ tags: linkedin, engagement, comments
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-03-22T12:39:00Z
 ---
 More comments usually come from two habits: asking things people can answer in ten seconds, and writing back when they do. You'll find examples of both here, along with three posts you can copy and a routine that fits into 20 minutes a day.

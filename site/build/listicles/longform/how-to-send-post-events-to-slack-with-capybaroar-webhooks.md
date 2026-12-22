@@ -6,7 +6,6 @@ tags: webhooks, slack, automation, capybaroar
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["linkedin"], "to": ["slack.com", "n8n.io"]}
-heroAlt: LinkedIn connected through Capybaroar to Slack and n8n
 publish: 2027-01-08T08:25:00Z
 ---
 Your team can hear about a failed post in Slack, even when nobody has Capybaroar open. The same setup can tell a manager that something is waiting for a yes, or share the link when a launch post goes live.

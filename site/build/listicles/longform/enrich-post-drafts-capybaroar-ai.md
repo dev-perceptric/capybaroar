@@ -6,7 +6,6 @@ tags: capybaroar, ai writing, drafts, rewrite
 kind: tutorial
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["x", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-03-24T09:50:00Z
 ---
 A one-line draft already holds the hardest part of a post, which is having something to say. With a few facts and some help from AI, you can turn it into a post people stop to read, and you won't have to start from a blank page.

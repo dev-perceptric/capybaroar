@@ -6,7 +6,6 @@ tags: b2b, prospecting, linkedin, sales
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-04T18:16:00Z
 ---
 Good prospecting ends with a short list of people you'd be glad to talk to, each with a reason to hear from you this month. Social media is a lovely place to build that list, because people describe their work and their problems there in their own words.

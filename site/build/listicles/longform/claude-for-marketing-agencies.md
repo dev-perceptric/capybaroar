@@ -6,7 +6,6 @@ tags: claude, agencies, ai, prompts, workflows
 kind: guide
 product: libertino
 cover: {"type": "agent", "ai": "claude", "networks": ["instagram", "facebook", "linkedin"], "bg": "yolk", "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-03-10T16:36:00Z
 ---
 An agency's week is full of small translations: what the client said into what the writer needs, what the numbers show into what the client can use. Claude is good at that kind of work, and the seven jobs below are the ones where it gives an agency the most time back.

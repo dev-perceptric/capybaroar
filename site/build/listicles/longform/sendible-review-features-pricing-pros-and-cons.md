@@ -7,7 +7,6 @@ kind: review
 tool: sendible
 product: libertino
 cover: {"type": "review", "tool": "sendible.com"}
-heroAlt: The Sendible logo beside a list of good points and weak points
 publish: 2027-03-16T10:29:00Z
 ---
 Would it help your agency if every teammate and client could log in without adding to the bill? Sendible works that way, and this review will show you what else comes with it, what's missing, and whether it fits the clients you have.

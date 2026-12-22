@@ -6,7 +6,6 @@ tags: slack, comments, automation, inbox
 kind: tutorial
 product: magpiereply
 cover: {"type": "flow", "from": ["instagram", "facebook"], "via": "n8n.io", "to": ["slack.com"]}
-heroAlt: Instagram and Facebook connected through n8n to Slack
 publish: 2027-01-07T20:50:00Z
 ---
 New comments can land in the Slack channel your team already has open, so the person who knows the answer sees the question while it's still fresh. You'll need something in the middle to carry them, because the social networks don't send comments to Slack by themselves.

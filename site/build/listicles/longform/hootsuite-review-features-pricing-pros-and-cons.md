@@ -7,7 +7,6 @@ kind: review
 tool: hootsuite
 product: arrowsterr
 cover: {"type": "review", "tool": "hootsuite.com"}
-heroAlt: The Hootsuite logo beside a list of good points and weak points
 publish: 2027-01-26T07:28:00Z
 ---
 You'll know by the bottom of this page whether you'd use enough of Hootsuite to justify at least $99 a month for each person on your team. It's a big platform that does much more than schedule posts, so the main risk is paying every month for parts you never open.

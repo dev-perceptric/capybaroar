@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI tools for finance content creators',
     'title': '12 Best AI Tools for Finance Content Creators in 2027',
     'desc': 'Find the 12 best AI tools for finance content creators in 2027 for explainers, charts, short videos and threads, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'A money explainer turned into a chart, a short video and a thread with AI, for the best AI tools for finance content creators in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['chatgpt.com', 'canva.com', 'descript.com', 'typefully.com']},
     'leaders': ['chatgpt', 'canva'],
     'intro': '''<p>Money content has a lot of moving parts. A post about index funds needs a clear chart, a short video needs captions, and a LinkedIn or X thread has to explain one idea in a few lines.</p>

@@ -4,7 +4,6 @@ POST = {
     'keyword': 'Facebook post scheduler',
     'title': '12 Best Facebook Post Schedulers in 2027',
     'desc': 'Compare the 12 best Facebook post schedulers in 2027 for Pages, Reels and Stories, with pros, cons and prices. See why Capybaroar leads the list.',
-    'heroAlt': 'A calendar of Facebook Page posts, for the best Facebook post schedulers in 2027',
     'cover': {'type': 'list', 'network': 'facebook', 'bg': 'paper', 'tools': ['buffer.com', 'sendible.com', 'metricool.com', 'publer.com']},
     'leaders': ['buffer', 'sprout'],
     'intro': '''<p>Facebook makes it easy to post to a Page, but harder to keep posting. Reels, Stories and plain posts all need a slot, and comments keep coming in after each one goes live.</p>

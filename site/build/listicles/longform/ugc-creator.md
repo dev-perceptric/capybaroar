@@ -6,7 +6,6 @@ tags: instagram, ugc, creators, influencer marketing
 kind: definition
 product: claritia
 cover: {"type": "define", "subject": "instagram"}
-heroAlt: The Instagram logo under a magnifying glass
 publish: 2027-01-13T17:12:00Z
 ---
 You don't need a single follower to be paid as a UGC creator, and that one fact explains most of the job. Brands pay for the photos and videos themselves, then post them on their own channels.

@@ -5,8 +5,7 @@ keyword: linkedin dm templates
 tags: linkedin, direct messages, templates, creators
 kind: template
 product: magpiereply
-cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
+cover: {"type": "template", "network": "linkedin", "bg": "yolk", "take": 5}
 publish: 2027-01-19T07:59:00Z
 ---
 If you're a brand hoping to work with a creator, or a creator hoping to hear from a brand, these ten messages take you from the first hello to the thank-you note at the end.

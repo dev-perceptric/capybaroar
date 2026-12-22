@@ -7,7 +7,6 @@ kind: review
 tool: socialpilot
 product: arrowsterr
 cover: {"type": "review", "tool": "socialpilot.co", "bg": "yolk"}
-heroAlt: The SocialPilot logo beside a list of good points and weak points
 publish: 2027-03-20T16:08:00Z
 ---
 Yes, SocialPilot is a good social media tool, as long as you're the kind of team it was made for. This review will help you work out whether you are, starting with the plan you'd need.

@@ -6,7 +6,6 @@ tags: linkedin, lead generation, b2b, sales
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin", "bg": "yolk"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-01-11T06:52:00Z
 ---
 These 11 strategies help you find business buyers on LinkedIn, start real conversations with them and keep track of what happens next. You don't need a big following or a sales team for most of them, and the first seven cost nothing but time.

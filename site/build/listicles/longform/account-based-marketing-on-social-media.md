@@ -6,7 +6,6 @@ tags: account-based marketing, abm, b2b, linkedin
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "bg": "yolk"}
-heroAlt: People from LinkedIn, Instagram and X narrowing down to one new lead
 publish: 2027-04-07T18:56:00Z
 ---
 It's much easier to get to know twenty companies well than twenty thousand strangers, and social media lets you do it before anyone picks up the phone. That's the thinking behind account-based marketing, often shortened to ABM.

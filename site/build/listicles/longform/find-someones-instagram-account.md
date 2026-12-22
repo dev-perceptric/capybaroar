@@ -6,7 +6,6 @@ tags: instagram, search, instagram profile
 kind: tutorial
 product: magpiereply
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-01-18T08:01:00Z
 ---
 A name, a username or even one old comment can be enough to find someone on Instagram. Below you'll see which clue to start with, how to check that the account is real, and what to do when search gives you forty people called Maria Garcia.

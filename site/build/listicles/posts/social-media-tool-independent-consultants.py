@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for independent consultants', 'social media for consultants'],
     'title': '11 Best Social Media Tools for Independent Consultants in 2027',
     'desc': 'Compare the 11 best social media tools for independent consultants in 2027 to win clients on LinkedIn in less time. See why Capybaroar leads.',
-    'heroAlt': 'A month of LinkedIn expertise posts planned in one sitting by a solo consultant, for the best social media tools for independent consultants in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'authoredup.com', 'canva.com', 'claude.com']},
     'leaders': ['chatgpt', 'buffer'],
     'listH2': 'The 11 Best Social Media Tools for Independent Consultants in 2027',

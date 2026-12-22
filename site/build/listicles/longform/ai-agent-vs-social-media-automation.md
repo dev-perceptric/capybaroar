@@ -6,7 +6,6 @@ tags: ai agents, automation, ai
 kind: guide
 product: claritia
 cover: {"type": "agent", "ai": "claude", "networks": ["instagram", "linkedin", "facebook"], "mix": true, "bg": "yolk"}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-02-11T10:27:00Z
 ---
 Some social media chores need a rule, some need an agent, and a few need you. Once you can tell them apart, it's much easier to choose a tool and to trust it.

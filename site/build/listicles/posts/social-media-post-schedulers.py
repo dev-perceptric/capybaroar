@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social media post scheduler',
     'title': '12 Best Social Media Post Schedulers in 2027',
     'desc': 'Compare the 12 best social media post schedulers in 2027 with G2 ratings, pros, cons and prices. See why Capybaroar leads for hands-off posting.',
-    'heroAlt': 'A posting queue with set time slots, for the best social media post schedulers in 2027',
     'cover': {'type': 'list', 'tools': ['buffer.com', 'publer.com', 'socialpilot.co', 'socialbee.com']},
     'leaders': ['hootsuite', 'buffer'],
     'intro': '''<p>The point of a post scheduler is simple. You do the work once, and the tool posts for you while you get on with your day. Posting by hand ties you to your phone at every set time.</p>

@@ -7,7 +7,6 @@ kind: pricing
 tool: sendible
 product: claritia
 cover: {"type": "price", "tool": "sendible.com"}
-heroAlt: Three price plans with the Sendible logo and one plan picked
 publish: 2027-03-28T15:45:00Z
 ---
 Sendible doesn't charge per person, so you can work out your price from one number: how many clients or brands you look after. Have that number ready, and the second table below will show you where you land.

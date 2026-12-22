@@ -6,7 +6,6 @@ tags: infographics, ai, visual content
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-14T19:10:00Z
 ---
 Somewhere in your sales list, your survey or your inbox, there's a number your followers would find interesting. With AI you can find it, check it and turn it into a clear picture in about an hour, even if you've never designed anything.

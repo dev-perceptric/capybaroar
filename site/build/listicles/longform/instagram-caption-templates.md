@@ -6,7 +6,6 @@ tags: instagram, captions, templates, copywriting
 kind: template
 product: arrowsterr
 cover: {"type": "template", "network": "instagram", "bg": "yolk"}
-heroAlt: A Instagram post template with the blanks marked in yellow and a copy button
 publish: 2027-03-17T08:26:00Z
 ---
 If your photo is ready and the words won't come, pick the template below that matches what you want to say and fill in the brackets. You'll have a caption in a couple of minutes.

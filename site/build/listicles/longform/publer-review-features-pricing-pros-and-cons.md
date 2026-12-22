@@ -7,7 +7,6 @@ kind: review
 tool: publer
 product: arrowsterr
 cover: {"type": "review", "tool": "publer.com"}
-heroAlt: The Publer logo beside a list of good points and weak points
 publish: 2027-02-19T14:31:00Z
 ---
 Publer is one of the cheaper ways to schedule social posts, and this review shows you what that low price covers and where it starts to climb. You'll also find out whether the free plan could be all you need.

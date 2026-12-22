@@ -6,7 +6,6 @@ tags: tiktok, best time to post, scheduling
 kind: guide
 product: riselocale
 cover: {"type": "time", "network": "tiktok"}
-heroAlt: A clock face with the TikTok logo and the busiest hours in yellow
 publish: 2027-01-22T13:16:00Z
 ---
 Try Monday afternoon first. It's the one stretch of the week that both of the big 2026 studies like, and the rest of this page is about finding the hours that suit your own viewers after that.

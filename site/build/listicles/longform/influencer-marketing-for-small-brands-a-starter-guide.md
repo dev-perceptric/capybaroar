@@ -6,7 +6,6 @@ tags: influencer marketing, instagram, small business
 kind: guide
 product: magpiereply
 cover: {"type": "team", "network": "instagram"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-27T19:57:00Z
 ---
 A small brand can run its first influencer campaign with two or three local creators, a clear request and a modest budget, and this guide walks you through each part.

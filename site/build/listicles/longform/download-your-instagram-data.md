@@ -6,7 +6,6 @@ tags: instagram, export, backup
 kind: tutorial
 product: claritia
 cover: {"type": "settings", "network": "instagram"}
-heroAlt: Instagram settings on a phone with one switch turned on
 publish: 2027-04-03T07:26:00Z
 ---
 A copy of your Instagram data gives you a backup of your account that lives on your own computer, so years of photos and conversations don't depend on one login. Asking for it is quick. Then you wait for Meta to prepare the file, which can take anywhere from a few hours to a few days.

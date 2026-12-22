@@ -6,7 +6,6 @@ tags: audit, template, analytics, strategy
 kind: guide
 product: arrowsterr
 cover: {"type": "template", "bg": "yolk"}
-heroAlt: A post template with the blanks marked in yellow and a copy button
 publish: 2027-01-04T10:20:00Z
 ---
 You may well have a social account that deserves more of your time, and another you could close tomorrow without anyone noticing. An audit shows you which is which in one afternoon. It also shows who still has the passwords, and that can turn out to be the most useful part.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tool for multi-location businesses', 'multi-location social media management', 'social media management for multiple locations'],
     'title': '11 Best Social Media Tools for Multi-Location Businesses in 2027',
     'desc': 'Compare 11 social media tools for multi-location businesses in 2027 on brands, approvals and per-location pricing. See why Capybaroar leads.',
-    'heroAlt': 'One calendar with posts for several locations of the same business, for the best social media tools for multi-location businesses in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'birdeye.com', 'agorapulse.com']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Tools for Multi-Location Businesses in 2027',

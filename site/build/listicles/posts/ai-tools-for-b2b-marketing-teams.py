@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI tools for B2B marketing teams', 'B2B marketing AI tools'],
     'title': '12 Best AI Tools for B2B Marketing Teams in 2027',
     'desc': 'Compare the 12 best AI tools for B2B marketing teams in 2027 for LinkedIn, thought leadership, approvals and reports, and see why Capybaroar leads.',
-    'heroAlt': 'A week of LinkedIn posts waiting for approval next to a shared report, for the best AI tools for B2B marketing teams in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'taplio.com', 'claude.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'quizH3': 'AI Tools for B2B Marketing Teams: Quick Match',

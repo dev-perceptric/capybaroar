@@ -6,7 +6,6 @@ tags: linkedin, founders, personal branding, content ideas
 kind: guide
 product: perceptric
 cover: {"type": "team", "network": "linkedin", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-09T09:27:00Z
 ---
 Two honest posts a week, taken from things that happened at your company, will do more for most founders than a clever content plan they drop in a month. Here's how to find those posts, write them quickly and turn the replies into useful conversations, in about an hour a week.

@@ -6,7 +6,6 @@ tags: social commerce, selling online, tiktok, instagram
 kind: guide
 product: magpiereply
 cover: {"type": "funnel"}
-heroAlt: People from LinkedIn, Instagram and X narrowing down to one new lead
 publish: 2027-02-11T09:19:00Z
 ---
 You can sell more from the posts you already make by shortening the trip between "I like that" and a paid order. This guide helps you choose one network to start on, try six strategies that suit a small shop, and pick tools for each job without paying for things you don't need yet.

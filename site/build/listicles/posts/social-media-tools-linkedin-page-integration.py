@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools with LinkedIn Page integration', 'LinkedIn company Page scheduler', 'manage LinkedIn company Page'],
     'title': 'Top 13 Social Media Tools With LinkedIn Page Integration for 2027',
     'desc': 'Compare 13 social media tools with LinkedIn Page integration for 2027 on Page posting, comments, approvals and analytics. See why Capybaroar leads.',
-    'heroAlt': 'A post going out as a LinkedIn company Page with its comments and results beside it, for the top social media tools with LinkedIn Page integration in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['buffer.com', 'sproutsocial.com', 'agorapulse.com', 'contentstudio.io']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The Top 13 Social Media Tools With LinkedIn Page Integration in 2027',

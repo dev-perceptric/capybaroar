@@ -6,7 +6,6 @@ tags: mcp, ai, claude
 kind: guide
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-01-10T14:55:00Z
 ---
 If you've ever copied captions out of a chat with Claude or ChatGPT and pasted them one by one into your scheduler, MCP is about to save you some time. It lets the assistant put those posts on your calendar itself.

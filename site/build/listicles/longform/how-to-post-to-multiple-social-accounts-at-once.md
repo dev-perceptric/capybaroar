@@ -6,7 +6,6 @@ tags: cross-posting, multiple accounts, scheduling
 kind: guide
 product: claritia
 cover: {"type": "repurpose", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-02-20T17:58:00Z
 ---
 Posting the same news to five accounts shouldn't take five logins. With the right setup you'll write it once, tick the accounts it should go to, change a line or two where it matters, and be done before your coffee is cold.

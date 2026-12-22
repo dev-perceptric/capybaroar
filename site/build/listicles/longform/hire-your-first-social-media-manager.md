@@ -6,7 +6,6 @@ tags: hiring, team, roles, small business
 kind: guide
 product: perceptric
 cover: {"type": "search", "network": "linkedin", "bg": "yolk"}
-heroAlt: A search on LinkedIn with the best match picked
 publish: 2027-03-30T07:09:00Z
 ---
 The hardest part of hiring your first social media manager is deciding what the job is. "Social media" can mean filming, writing, answering customers, running ads or reading reports, and very few people are strong at all of them. Once you've picked the two or three that you need most, the ad, the interview and the first month become much easier.

@@ -6,7 +6,6 @@ tags: later, mcp, claude, chatgpt
 kind: guide
 product: arrowsterr
 cover: {"type": "define", "subject": "later.com"}
-heroAlt: The Later logo under a magnifying glass
 publish: 2027-02-09T09:29:00Z
 ---
 You can plan your Later posts with Claude or ChatGPT today, as long as you're willing to carry the words across yourself. A direct connection is a different story, and we'd like to save you an afternoon of searching for it.

@@ -7,7 +7,6 @@ kind: pricing
 tool: pallyy
 product: arrowsterr
 cover: {"type": "price", "tool": "pallyy.com", "bg": "yolk"}
-heroAlt: Three price plans with the Pallyy logo and one plan picked
 publish: 2027-03-03T21:37:00Z
 ---
 Pallyy prices its plans by client, which makes the maths pleasantly short: know how many clients you post for and you're nearly there. This page gives you the total from one client to thirty, and the point where it pays to switch plans.

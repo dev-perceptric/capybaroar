@@ -5,7 +5,6 @@ POST = {
     'keyword': 'lightweight social media scheduler',
     'title': '12 Best Lightweight Social Media Schedulers',
     'desc': 'Compare 12 lightweight social media schedulers in 2027 by price, calendar, queue and free plan. See why Capybaroar leads for a simple posting routine.',
-    'heroAlt': 'A tidy week of scheduled posts in one calendar, for the best lightweight social media schedulers in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'typefully.com', 'publer.com', 'metricool.com']},
     'leaders': ['buffer', 'metricool'],
     'intro': '''<p>Some people just want to write a post, pick a time and move on. Big social suites can bury that small job under inboxes, listening, ads and reports you may never open. They also tend to cost more each month.</p>

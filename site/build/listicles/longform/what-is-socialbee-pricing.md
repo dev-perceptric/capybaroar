@@ -7,7 +7,6 @@ kind: pricing
 tool: socialbee
 product: arrowsterr
 cover: {"type": "price", "tool": "socialbee.com", "bg": "yolk"}
-heroAlt: Three price plans with the SocialBee logo and one plan picked
 publish: 2027-03-02T12:18:00Z
 ---
 You can work out your SocialBee bill in about two minutes, and this page includes the part that's easiest to miss, which is what happens when a second person needs to log in.

@@ -5,8 +5,7 @@ keyword: linkedin sponsored messages
 tags: linkedin, linkedin ads, b2b marketing
 kind: guide
 product: omniscient
-cover: {"type": "funnel", "network": "linkedin", "bg": "yolk"}
-heroAlt: People from LinkedIn narrowing down to one new lead
+cover: {"type": "funnel", "network": "linkedin", "bg": "yolk", "take": 5}
 publish: 2027-01-01T14:37:00Z
 ---
 This overview will help you decide whether LinkedIn's paid messages deserve a share of your budget, or whether another route would reach the same people for less. You'll see both formats side by side, an example you can adapt, and a free way to try your idea before you pay for it.

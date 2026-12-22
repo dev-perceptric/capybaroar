@@ -7,7 +7,6 @@ kind: pricing
 tool: postiz
 product: arrowsterr
 cover: {"type": "price", "tool": "postiz.com"}
-heroAlt: Three price plans with the Postiz logo and one plan picked
 publish: 2027-01-22T20:29:00Z
 ---
 For $29 a month, Postiz gives you five channels and as many posts as you care to write. The next three plans add channels, people and AI, and this page will help you see which step is worth taking.

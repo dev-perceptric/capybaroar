@@ -6,7 +6,6 @@ tags: linkedin, best time to post, scheduling
 kind: guide
 product: perceptric
 cover: {"type": "time", "network": "linkedin"}
-heroAlt: A clock face with the LinkedIn logo and the busiest hours in yellow
 publish: 2027-03-02T21:03:00Z
 ---
 If you want a time to try this week, here it is: Wednesday between 3 and 4 p.m., where your readers live. It's one of the few slots that three separate studies all like, and the rest of this page shows you the numbers behind it, day by day.

@@ -6,7 +6,6 @@ tags: content repurposing, content strategy, evergreen content
 kind: guide
 product: arrowsterr
 cover: {"type": "repurpose", "from": "text"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-03-09T21:17:00Z
 ---
 One good piece of work can feed your channels for three or four weeks, and you'll spend that time reaching new people instead of hunting for new ideas. We'll take a single article, pull it apart and turn it into eight posts, so you can see each step and copy the method.

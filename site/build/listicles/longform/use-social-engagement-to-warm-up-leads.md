@@ -6,7 +6,6 @@ tags: lead generation, engagement, social selling
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
-heroAlt: People from LinkedIn narrowing down to one new lead
 publish: 2027-03-01T19:37:00Z
 ---
 The people who already comment on your posts are some of the easiest to talk to, because you won't be a stranger when you write to them. Here you'll learn how to tell who is only being friendly and who may be ready to talk, and what to say to each of them without sounding pushy.

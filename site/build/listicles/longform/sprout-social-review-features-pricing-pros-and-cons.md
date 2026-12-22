@@ -7,7 +7,6 @@ kind: review
 tool: sprout
 product: magpiereply
 cover: {"type": "review", "tool": "sproutsocial.com"}
-heroAlt: The Sprout Social logo beside a list of good points and weak points
 publish: 2027-01-16T07:20:00Z
 ---
 Sprout Social can do nearly everything a social media team might ask for, so this review is here to help you with a harder question: will your team use enough of it to justify the price?

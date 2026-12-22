@@ -6,7 +6,6 @@ tags: hiring, teams, social media roles
 kind: guide
 product: arrowsterr
 cover: {"type": "team", "network": "youtube"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-04T15:44:00Z
 ---
 You've got a budget for one person, and two job titles that sound nearly the same. Choosing well comes down to what's missing from your social media today: someone to run it, or someone to make it.

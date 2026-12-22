@@ -6,7 +6,6 @@ tags: real estate, local business, strategy, small business
 kind: guide
 product: riselocale
 cover: {"type": "channel", "network": "facebook", "photo": "shelf", "face": "maya", "mix": true}
-heroAlt: A Facebook post booked on a calendar
 publish: 2027-02-09T06:05:00Z
 ---
 Somebody a few streets away will decide to sell this year, and steady posting gives you a good chance of being the first name they think of. You don't need a film crew or a new listing every week for that. You need a small area you know well, a handful of post ideas that repeat, and about two hours a week.

@@ -6,7 +6,6 @@ tags: screen recording, video, tutorials, how to
 kind: guide
 product: magpiereply
 cover: {"type": "repurpose", "bg": "yolk"}
-heroAlt: One piece of content turned into four posts for different networks
 publish: 2027-04-08T07:51:00Z
 ---
 A short screen recording can answer a question in half a minute that would take you five emails to explain. If you sell software, teach something on a computer, or help customers find the right button, this is one of the easiest videos you can make, and nobody has to see your face.

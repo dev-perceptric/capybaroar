@@ -6,7 +6,6 @@ tags: co-marketing, campaigns, partnerships, scheduling
 kind: guide
 product: claritia
 cover: {"type": "team", "network": "youtube"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-16T20:11:00Z
 ---
 When two brands talk about the same thing in the same fortnight, their audiences hear it from two names they already know, and that's what makes a joint campaign feel bigger than either of you. The tricky part is keeping it tidy, because two teams with two calendars have to line up.

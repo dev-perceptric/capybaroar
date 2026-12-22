@@ -6,7 +6,6 @@ tags: first-party data, analytics, content planning, email
 kind: guide
 product: claritia
 cover: {"type": "funnel", "networks": ["instagram", "facebook"]}
-heroAlt: People from Instagram and Facebook narrowing down to one new lead
 publish: 2027-03-25T16:21:00Z
 ---
 You probably have better post ideas sitting in your order history and your inbox than any trend report could give you. This is about finding them, collecting a little more in a way people are happy with, and turning it all into posts that answer real questions.

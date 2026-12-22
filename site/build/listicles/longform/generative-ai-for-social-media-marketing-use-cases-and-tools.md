@@ -6,7 +6,6 @@ tags: generative ai, ai tools, social media marketing
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "chatgpt", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with ChatGPT filling a calendar with posts
 publish: 2027-03-12T09:26:00Z
 ---
 Generative AI can take a surprising amount of the small, repeated work off your plate, as long as you point it at the right jobs. Below are eight that tend to pay off for small teams, with a tool for each and an honest note about where it slips.

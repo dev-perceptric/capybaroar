@@ -6,7 +6,6 @@ tags: x, best time to post, scheduling
 kind: guide
 product: arrowsterr
 cover: {"type": "time", "network": "x"}
-heroAlt: A clock face with the X logo and the busiest hours in yellow
 publish: 2027-02-08T15:51:00Z
 ---
 If you only change one thing about when you post on X, move your best post to the middle of the week. Two large studies from 2026 disagree about the hour, but both point to midweek and away from the weekend.

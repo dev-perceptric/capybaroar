@@ -6,7 +6,6 @@ tags: agencies, clients, calendar, approvals
 kind: tutorial
 product: libertino
 cover: {"type": "team", "network": "linkedin"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-05T10:44:00Z
 ---
 With a shared calendar, your client can see what's going out next week without asking you to send the plan again. The best way to share it depends on what they need to do with it, which is either to follow along or to say yes.

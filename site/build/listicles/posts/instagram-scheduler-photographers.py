@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['Instagram schedulers for photographers', 'schedule Instagram posts for photographers', 'Instagram planner for photographers'],
     'title': '12 Best Instagram Schedulers for Photographers',
     'desc': 'Compare 12 Instagram schedulers for photographers in 2027 on carousels, grid previews, crops, client approvals and link in bio. See why Capybaroar leads.',
-    'heroAlt': "A photographer's portfolio carousel and client gallery posts lined up on an Instagram calendar, for the best Instagram schedulers for photographers",
     'cover': {'type': 'list', 'network': 'instagram', 'bg': 'yolk', 'tools': ['later.com', 'pallyy.com', 'iconosquare.com', 'publer.com']},
     'leaders': ['canva', 'hootsuite'],
     'listH2': 'The 12 Best Instagram Schedulers for Photographers in 2027',

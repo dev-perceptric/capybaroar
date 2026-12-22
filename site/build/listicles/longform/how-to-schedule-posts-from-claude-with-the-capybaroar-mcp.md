@@ -6,7 +6,6 @@ tags: claude, mcp, scheduling, capybaroar
 kind: tutorial
 product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
-heroAlt: Claude connected through Capybaroar to Instagram, LinkedIn and TikTok
 publish: 2027-03-01T08:26:00Z
 ---
 "Save these as drafts for next week" is all it takes, once Claude is connected to your Capybaroar calendar. You write together in the chat, and the posts turn up on the right days with the right accounts ticked.

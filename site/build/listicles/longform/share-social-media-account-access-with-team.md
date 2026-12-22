@@ -6,7 +6,6 @@ tags: teams, account access, security
 kind: tutorial
 product: claritia
 cover: {"type": "team", "bg": "yolk"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-01-31T14:15:00Z
 ---
 You can let a teammate post on your company's accounts today and still sleep well tonight. Most networks have a way to add a person with their own login, and for the ones that don't, there are two good backups.

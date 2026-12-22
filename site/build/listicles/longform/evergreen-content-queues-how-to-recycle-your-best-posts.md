@@ -6,7 +6,6 @@ tags: evergreen, queue, repurposing
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
-heroAlt: A week on a calendar with posts for Facebook, Instagram and LinkedIn
 publish: 2027-01-02T06:10:00Z
 ---
 The best post you wrote last spring can keep working for you all year. Only part of your audience saw it the first time, and new followers have joined since, so bringing it back is a kindness to them and a day off for you.

@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['LinkedIn analytics tools', 'LinkedIn analytics software', 'LinkedIn company page analytics'],
     'title': '12 Best LinkedIn Analytics Tools in 2027',
     'desc': 'Compare the 12 best LinkedIn analytics tools in 2027 for profiles and company Pages, with benchmarks, reports and real prices. See why Capybaroar leads.',
-    'heroAlt': 'A dashboard of LinkedIn impressions, new followers and top posts, for the best LinkedIn analytics tools in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'taplio.com', 'metricool.com']},
     'leaders': ['sprout', 'hootsuite'],
     'listH2': 'The 12 Best LinkedIn Analytics Tools in 2027',

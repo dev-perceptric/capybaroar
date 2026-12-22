@@ -6,7 +6,6 @@ tags: linkedin, company page, optimization, branding
 kind: guide
 product: perceptric
 cover: {"type": "steps", "network": "linkedin", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-01-20T19:08:00Z
 ---
 In about 45 minutes, you can turn a half-finished LinkedIn company Page into one that tells a stranger what you do and what to do next. You'll rewrite a few lines, choose one button, invite some people to follow, and note down three numbers so you can see what changed.

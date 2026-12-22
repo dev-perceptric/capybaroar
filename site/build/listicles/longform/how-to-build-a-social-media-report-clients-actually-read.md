@@ -6,7 +6,6 @@ tags: agency, reporting, clients, analytics
 kind: guide
 product: libertino
 cover: {"type": "analytics", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
-heroAlt: A results chart for Instagram, Facebook, LinkedIn and YouTube
 publish: 2027-02-07T06:59:00Z
 ---
 Your client opens the report on their phone between two meetings, and they want to know whether this is working. A report that tells them in the first two lines gets read, and it saves you from walking through charts on the next call.

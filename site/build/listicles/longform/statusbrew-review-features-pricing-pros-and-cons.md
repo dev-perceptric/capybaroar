@@ -7,7 +7,6 @@ kind: review
 tool: statusbrew
 product: magpiereply
 cover: {"type": "review", "tool": "statusbrew.com"}
-heroAlt: The Statusbrew logo beside a list of good points and weak points
 publish: 2027-01-05T11:55:00Z
 ---
 You're about to find out whether Statusbrew can keep up with your comments and messages, which plan holds the parts you need, and what a year of it would cost.

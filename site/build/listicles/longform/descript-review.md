@@ -7,7 +7,6 @@ kind: review
 tool: descript
 product: arrowsterr
 cover: {"type": "review", "tool": "descript.com", "bg": "yolk"}
-heroAlt: The Descript logo beside a list of good points and weak points
 publish: 2027-02-27T06:33:00Z
 ---
 Can you really edit a video the way you'd edit a Word document? With Descript, mostly yes, and by the end of this page you'll know whether that would save you time on the kind of videos you make.

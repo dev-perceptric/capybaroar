@@ -6,7 +6,6 @@ tags: followers, metrics, growth, analytics
 kind: definition
 product: claritia
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
-heroAlt: A results chart for Facebook, Instagram, LinkedIn and X
 publish: 2027-03-03T19:24:00Z
 ---
 Follower churn shows you something the total on your profile hides: how many people left. You can gain 100 followers in a month and still have a problem, and this is the number that will point it out.

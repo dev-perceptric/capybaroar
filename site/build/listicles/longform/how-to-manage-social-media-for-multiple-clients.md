@@ -6,7 +6,6 @@ tags: agency, freelance, clients, workflow, batching
 kind: guide
 product: libertino
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin", "youtube"], "bg": "yolk", "mix": true}
-heroAlt: A week on a calendar with posts for Facebook, Instagram, LinkedIn and YouTube
 publish: 2027-03-16T17:45:00Z
 ---
 Looking after six clients feels much lighter once every week has the same shape. You know that Tuesday is for writing and Wednesday is for approvals, so a message from one client doesn't knock over your plans for the other five.

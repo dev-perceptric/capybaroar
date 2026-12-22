@@ -6,7 +6,6 @@ tags: linkedin, impressions, linkedin analytics
 kind: guide
 product: claritia
 cover: {"type": "growth", "network": "linkedin"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-03-12T08:06:00Z
 ---
 An impression is one showing of your post on someone's LinkedIn screen, and once you know how LinkedIn counts them, you'll worry a lot less about the wrong number. In the next few minutes you'll learn what counts, what a normal figure looks like, and seven ways to bring yours up.

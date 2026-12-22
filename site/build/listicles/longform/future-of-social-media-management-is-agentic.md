@@ -6,7 +6,6 @@ tags: ai agents, ai, future
 kind: guide
 product: arrowsterr
 cover: {"type": "agent", "ai": "claude", "networks": ["tiktok", "linkedin", "facebook"], "mix": true}
-heroAlt: A chat with Claude filling a calendar with posts
 publish: 2027-01-05T18:19:00Z
 ---
 How much of your social media work should you hand to AI in the coming year, and what should you get ready first? The clearest clues are in what happened during 2026, so we'll start there and then look ahead.

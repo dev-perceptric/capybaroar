@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['DAM software for social teams', 'DAM platforms for social media'],
     'title': '11 Best Digital Asset Management Software for Social Teams (2027)',
     'desc': 'Compare the 11 best digital asset management software for social teams in 2027, from Canto to Pics.io, by rights, versions, approvals and price.',
-    'heroAlt': 'A brand asset library with versions, rights and approvals feeding a social calendar, for the best digital asset management software for social teams in 2027',
     'cover': {'type': 'calendar', 'networks': ['pinterest', 'instagram', 'youtube', 'linkedin', 'threads']},
     'leaders': ['canto', 'cloudinary'],
     'listH2': 'The 11 Best Digital Asset Management Software for Social Teams in 2027',

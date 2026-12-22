@@ -6,7 +6,6 @@ tags: facebook, content strategy, planning
 kind: guide
 product: arrowsterr
 cover: {"type": "channel", "network": "facebook", "mix": true}
-heroAlt: A Facebook post booked on a calendar
 publish: 2027-02-28T18:06:00Z
 ---
 A good Facebook plan fits on one page, and with these eight steps you can write yours in an afternoon.

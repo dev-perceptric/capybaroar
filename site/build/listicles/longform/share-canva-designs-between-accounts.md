@@ -6,7 +6,6 @@ tags: canva, collaboration, how to
 kind: tutorial
 product: libertino
 cover: {"type": "library", "app": "canva.com", "bg": "yolk"}
-heroAlt: A media library with two pictures picked for a post
 publish: 2027-03-13T13:54:00Z
 ---
 You can open a Canva design from a second account without downloading it and starting again. It usually takes one link. The part worth a minute of thought is what the other person should be able to do once they're in.

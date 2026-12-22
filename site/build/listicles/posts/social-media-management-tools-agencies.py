@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media management tools for agencies', 'agency social media management tools'],
     'title': '11 Best Social Media Management Tools for Agencies',
     'desc': 'Compare 11 social media management tools for agencies in 2027 on client calendars, inboxes, team roles and cost as you grow. See why Capybaroar leads.',
-    'heroAlt': 'Client calendars and one shared inbox on a single screen, for the best social media management tools for agencies in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'socialpilot.co', 'planable.io']},
     'leaders': ['hootsuite', 'sprout'],
     'listH2': 'The 11 Best Social Media Management Tools for Agencies in 2027',

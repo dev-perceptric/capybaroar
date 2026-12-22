@@ -5,8 +5,7 @@ keyword: mcp client
 tags: mcp, claude, chatgpt, definition
 kind: definition
 product: arrowsterr
-cover: {"type": "flow", "from": ["claude", "chatgpt"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk"}
-heroAlt: Claude and ChatGPT connected through Capybaroar to Instagram, LinkedIn and TikTok
+cover: {"type": "flow", "from": ["claude", "chatgpt"], "to": ["instagram", "linkedin", "tiktok"], "bg": "yolk", "take": 5}
 publish: 2027-01-06T21:08:00Z
 ---
 Once you know what an MCP client is, the setup page of almost any AI tool gets easier to read. You'll see which part of Claude, ChatGPT or Cursor does this job, what happens when you ask it for something, and which app makes sense for social media work.

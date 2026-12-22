@@ -5,7 +5,6 @@ POST = {
     'keyword': 'healthcare brands on social media',
     'title': 'Top Healthcare Brands on Social Media: Comprehensive Guide',
     'desc': '44 healthcare brands on social media, from hospitals and pharma to health tech and public health groups, with links to their official accounts.',
-    'heroAlt': 'A health post scheduled on LinkedIn, for the guide to healthcare brands on social media',
     'cover': {'type': 'channel', 'network': 'linkedin', 'photo': 'coffee', 'face': 'ana'},
     'people': 'healthcare-brands.json',
     'checked': 'December 2026',

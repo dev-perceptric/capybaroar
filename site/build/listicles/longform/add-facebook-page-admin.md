@@ -6,7 +6,6 @@ tags: facebook, page access, teams
 kind: tutorial
 product: magpiereply
 cover: {"type": "settings", "network": "facebook", "bg": "yolk"}
-heroAlt: Facebook settings on a phone with one switch turned on
 publish: 2027-01-19T10:40:00Z
 ---
 You can give a teammate, a client or an agency access to your Facebook Page in a few minutes, and nobody needs to know your password. You'll also see which kind of access to give, since most people don't need the most powerful one.

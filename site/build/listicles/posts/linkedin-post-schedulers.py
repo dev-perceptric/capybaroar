@@ -4,7 +4,6 @@ POST = {
     'keyword': 'LinkedIn post scheduler',
     'title': '12 Best LinkedIn Post Schedulers in 2027',
     'desc': 'Compare the 12 best LinkedIn post schedulers in 2027 for founders, company pages and teams, with pros, cons and prices. See why Capybaroar leads.',
-    'heroAlt': 'A calendar of LinkedIn posts for a profile and a company page, for the best LinkedIn post schedulers in 2027',
     'cover': {'type': 'list', 'network': 'linkedin', 'bg': 'paper', 'tools': ['taplio.com', 'buffer.com', 'typefully.com', 'metricool.com']},
     'leaders': ['buffer', 'sprout'],
     'intro': '''<p>LinkedIn rewards people who post every week, but writing and posting on time is hard to keep up. A founder's profile and a company page each need their own plan, and the drafts pile up.</p>

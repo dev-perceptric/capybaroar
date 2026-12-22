@@ -6,7 +6,6 @@ tags: linkedin, followers, connections
 kind: definition
 product: perceptric
 cover: {"type": "growth", "network": "linkedin", "bg": "yolk"}
-heroAlt: A follower line climbing, with the LinkedIn logo
 publish: 2027-02-03T07:46:00Z
 ---
 Once you know how followers and connections differ, you'll know which button to press on someone's profile and who will see the posts you write. The two look similar on LinkedIn, and mixing them up is very common.

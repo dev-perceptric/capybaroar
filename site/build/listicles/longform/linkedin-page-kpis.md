@@ -6,7 +6,6 @@ tags: linkedin, kpis, analytics, company page
 kind: guide
 product: perceptric
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true}
-heroAlt: A results chart for LinkedIn, Instagram, YouTube and Threads
 publish: 2027-04-05T09:16:00Z
 ---
 Seven numbers are enough to tell whether your LinkedIn Page is doing its job, and most small teams can start with three. You'll get the formula for each one, and a first thing to check when it drops.

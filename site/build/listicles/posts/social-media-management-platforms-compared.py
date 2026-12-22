@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['best social media management tools', 'social media management tools compared'],
     'title': 'Best Social Media Management Tools in 2027: 11 Platforms Compared',
     'desc': 'Compare 11 social media management platforms side by side in 2027: publishing, inbox, analytics, team seats and price per seat, with a pick for each.',
-    'heroAlt': 'Eleven social media platforms lined up side by side by inbox, reports, seats and price, for the best social media management tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['sproutsocial.com', 'hootsuite.com', 'sprinklr.com', 'agorapulse.com']},
     'leaders': ['sprout', 'sprinklr'],
     'listH2': 'The 11 Social Media Management Platforms, Compared',

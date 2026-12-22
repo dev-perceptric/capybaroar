@@ -6,7 +6,6 @@ tags: b2b, linkedin, strategy, social media marketing
 kind: guide
 product: perceptric
 cover: {"type": "channel", "network": "linkedin", "mix": true, "bg": "yolk"}
-heroAlt: A LinkedIn post booked on a calendar
 publish: 2027-01-14T21:29:00Z
 ---
 B2B social media marketing works when the right two hundred people keep seeing that you know your subject. You can do that with a small team and a few hours a week, and this guide will help you set it up: where to post, what to say, who should say it, and how to tell whether it's helping.

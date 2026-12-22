@@ -7,7 +7,6 @@ kind: pricing
 tool: buffer
 product: arrowsterr
 cover: {"type": "price", "tool": "buffer.com", "bg": "yolk"}
-heroAlt: Three price plans with the Buffer logo and one plan picked
 publish: 2027-03-16T20:07:00Z
 ---
 Buffer's price is easy to work out once you know your number of channels, so grab a pen, count your social accounts, and you'll have your answer by the end of the next section.

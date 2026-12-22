@@ -6,7 +6,6 @@ tags: instagram, lead generation, b2b, strategy
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "instagram"}
-heroAlt: People from Instagram narrowing down to one new lead
 publish: 2027-02-04T06:32:00Z
 ---
 The people who buy for companies are on Instagram in the evening too. They probably won't fill in a long demo form at 9 p.m., but they'll save a useful carousel, and a week later they may send you a question. B2B lead generation on Instagram works when you plan for that slower path.

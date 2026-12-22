@@ -6,7 +6,6 @@ tags: b2b, linkedin, techniques, content ideas
 kind: guide
 product: perceptric
 cover: {"type": "steps", "network": "linkedin", "bg": "yolk"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-03-06T18:16:00Z
 ---
 Use two of these nine techniques for a month and you'll have more to say, less trouble saying it, and a better idea of what your buyers respond to. You don't need all nine, and we'd gently suggest you don't try.

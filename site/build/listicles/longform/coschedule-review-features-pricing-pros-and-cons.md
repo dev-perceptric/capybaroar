@@ -7,7 +7,6 @@ kind: review
 tool: coschedule
 product: claritia
 cover: {"type": "review", "tool": "coschedule.com"}
-heroAlt: The CoSchedule logo beside a list of good points and weak points
 publish: 2027-04-03T12:09:00Z
 ---
 If your blog posts live in one spreadsheet, your emails in another and your social posts in a third app, you'll want to know whether CoSchedule can finally put them side by side. That's the main question we'll answer here.

@@ -28,7 +28,6 @@ tags: linkedin, scheduling                              used for related posts
 product: arrowsterr                                     the sister product this post introduces
 tool: buffer                                            reviews and pricing only: the tool's id
 cover: {"type": "channel", "network": "linkedin"}       set for you
-heroAlt: ...                                            one plain sentence describing the cover
 publish: 2027-01-01T14:07:00Z                           set for you
 ```
 

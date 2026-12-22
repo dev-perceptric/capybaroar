@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['OneDrive social media scheduler', 'schedule social posts from SharePoint'],
     'title': '11 Best Social Media Schedulers for SharePoint and OneDrive',
     'desc': 'Compare 11 social media schedulers that work with OneDrive or SharePoint in 2027, from Buffer and Hootsuite to Sked Social, with real prices.',
-    'heroAlt': 'Photos and videos from a shared Microsoft folder going into a social media calendar, for the best social media schedulers for SharePoint and OneDrive in 2027',
     'cover': {'type': 'calendar', 'networks': ['linkedin', 'instagram', 'facebook', 'youtube', 'x']},
     'leaders': ['hootsuite', 'buffer'],
     'listH2': 'The 11 Best Social Media Schedulers for SharePoint and OneDrive in 2027',

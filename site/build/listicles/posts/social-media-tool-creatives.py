@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for creatives', 'social media tools for artists', 'social media tools for photographers'],
     'title': '12 Best Social Media Tools for Creatives',
     'desc': 'Compare 12 social media tools for creatives in 2027 for visual planning, Pinterest, short video and editing. See why Capybaroar leads for artists and makers.',
-    'heroAlt': "An artist's paintings, photos and process Reels planned on one calendar, for the best social media tools for creatives in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['later.com', 'canva.com', 'capcut.com', 'tailwindapp.com']},
     'leaders': ['canva', 'capcut'],
     'listH2': 'The 12 Best Social Media Tools for Creatives in 2027',

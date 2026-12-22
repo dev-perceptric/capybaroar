@@ -6,7 +6,6 @@ tags: linkedin, templates, b2b marketing, copywriting
 kind: template
 product: arrowsterr
 cover: {"type": "template", "network": "linkedin", "bg": "paper"}
-heroAlt: A LinkedIn post template with the blanks marked in yellow and a copy button
 publish: 2027-02-23T14:30:00Z
 ---
 Copy any of these 30 LinkedIn post templates, fill in the yellow blanks and you'll have a post ready in about ten minutes. They're sorted by what you want the post to do, so you can go straight to the group you need today.

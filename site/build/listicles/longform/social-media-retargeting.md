@@ -6,7 +6,6 @@ tags: retargeting, ads, lead generation
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "bg": "yolk", "network": "tiktok"}
-heroAlt: People from TikTok narrowing down to one new lead
 publish: 2027-01-03T18:50:00Z
 ---
 Retargeting lets you spend a small ad budget on people who already know you, which is usually an easier start than paying to reach strangers. If you've put it off because the setup looks technical, that's understandable. There's one fiddly part, the tracking tag, and we'll take it slowly.

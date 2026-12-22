@@ -6,7 +6,6 @@ tags: inbox, community management, customer service, workflow
 kind: guide
 product: magpiereply
 cover: {"type": "inbox", "networks": ["x", "threads", "bluesky", "mastodon"], "mix": true}
-heroAlt: One inbox with comments from X, Threads, Bluesky and Mastodon
 publish: 2027-01-20T11:21:00Z
 ---
 With a simple inbox process, every comment and message gets an answer from the right person, and nobody on your team has to keep Instagram open all day. You can write yours in about an hour, and it fits on one page.

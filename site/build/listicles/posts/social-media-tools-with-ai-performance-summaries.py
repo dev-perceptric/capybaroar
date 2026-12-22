@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media tools with AI performance summaries',
     'title': '12 Best Social Media Tools With AI Performance Summaries',
     'desc': 'Compare 12 social media tools with AI performance summaries in 2027, from Sprout Social Trellis to Iconosquare Uma, with real prices checked.',
-    'heroAlt': 'An analytics dashboard with a short AI summary of the results, for the best social media tools with AI performance summaries',
     'cover': {'type': 'analytics', 'networks': ['linkedin', 'instagram', 'facebook']},
     'leaders': ['sprout', 'hootsuite'],
     'intro': '''<p>Social media numbers pile up fast. Reach, engagement, clicks and follower growth across five networks make a wall of charts, and someone still has to say what it all means. That person often loses an afternoon each month writing it up for a boss or a client.</p>

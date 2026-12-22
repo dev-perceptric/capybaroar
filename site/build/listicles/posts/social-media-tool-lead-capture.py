@@ -5,7 +5,6 @@ POST = {
     'keyword': 'social media lead capture',
     'title': '12 Best Social Media Tools for Lead Capture',
     'desc': 'Compare 12 social media tools for lead capture in 2027, from DM automation and lead forms to bio link sign-ups and LinkedIn tools, with real prices.',
-    'heroAlt': 'Comments and messages from Instagram, Facebook, LinkedIn and TikTok turning into saved leads, for the best social media tools for lead capture',
     'cover': {'type': 'inbox', 'networks': ['instagram', 'facebook', 'linkedin', 'tiktok']},
     'leaders': ['hubspot', 'linktree'],
     'intro': '''<p>A post gets 300 comments, and a dozen people ask about the price. By Monday, most of them have scrolled on, and you never got an email or a phone number. Followers are easy to count, but a follower is not a lead until you know how to reach them.</p>

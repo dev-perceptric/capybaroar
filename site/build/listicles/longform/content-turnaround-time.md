@@ -6,7 +6,6 @@ tags: workflow, approvals, content planning, teams
 kind: definition
 product: libertino
 cover: {"type": "team", "network": "instagram"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-02-23T10:51:00Z
 ---
 If posts take longer to finish than anyone expects, a single number can show you why. Content turnaround time tells you how many days a post spends on its way from "can you make this?" to "ready to go out", and once you split it into stages, the slow part is usually easy to spot.

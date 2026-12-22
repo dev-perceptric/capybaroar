@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media tools for independent artists', 'social media tools for artists', 'social media tools for musicians'],
     'title': '11 Best Social Media Tools for Independent Artists',
     'desc': 'Compare 11 social media tools for independent artists in 2027 to post your work, show a portfolio, sell from your bio and make short videos.',
-    'heroAlt': "A painter's new work, a short studio video and a link-in-bio page planned on one calendar, for the best social media tools for independent artists in 2027",
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['canva.com', 'capcut.com', 'behance.net', 'linktr.ee']},
     'leaders': ['canva', 'capcut'],
     'listH2': 'The 11 Best Social Media Tools for Independent Artists in 2027',

@@ -6,7 +6,6 @@ tags: ai agents, scheduling, social media tools
 kind: guide
 product: arrowsterr
 cover: {"type": "steps"}
-heroAlt: Three numbered steps that end on a calendar
 publish: 2027-02-27T10:24:00Z
 ---
 If you already use a scheduler and keep hearing about AI agents, you may be wondering whether your setup is getting old. For many people it isn't, and this page will help you work out which group you're in before you change anything.

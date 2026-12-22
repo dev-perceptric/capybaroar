@@ -6,7 +6,6 @@ tags: threads, growth, strategy, instagram
 kind: guide
 product: claritia
 cover: {"type": "growth", "network": "threads", "bg": "yolk"}
-heroAlt: A follower line climbing, with the Threads logo
 publish: 2027-01-31T21:41:00Z
 ---
 On Threads, a thoughtful reply under someone else's post can bring you more new readers than a post of your own. That's encouraging if you're starting from zero, because you can begin today without an audience.

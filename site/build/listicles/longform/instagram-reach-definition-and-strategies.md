@@ -6,7 +6,6 @@ tags: instagram, reach, analytics, definitions
 kind: definition
 product: magpiereply
 cover: {"type": "growth", "network": "instagram"}
-heroAlt: A follower line climbing, with the Instagram logo
 publish: 2027-01-16T16:09:00Z
 ---
 Instagram reach tells you how many different accounts saw something you posted. If the same person watches your Reel five times, that's one in your reach and five in your views.

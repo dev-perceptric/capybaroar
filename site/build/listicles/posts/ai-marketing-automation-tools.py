@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['AI marketing automation tools'],
     'title': '11 Best AI Marketing Automation Tools 2027',
     'desc': 'Compare the 11 best AI marketing automation tools in 2027, from Zapier and n8n to Hootsuite, with what each one automates and real prices.',
-    'heroAlt': 'An AI agent connecting apps and filling a social calendar, for the best AI marketing automation tools in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['zapier.com', 'n8n.io', 'hootsuite.com', 'sproutsocial.com']},
     'leaders': ['zapier', 'hootsuite'],
     'listH2': 'The 11 Best AI Marketing Automation Tools in 2027',

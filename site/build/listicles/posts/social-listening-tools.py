@@ -4,7 +4,6 @@ POST = {
     'keyword': 'social listening tool',
     'title': '12 Best Social Listening Tools in 2027',
     'desc': 'Compare the 12 best social listening tools in 2027, with sources, AI sentiment and real prices. See why Capybaroar leads for teams that listen and reply.',
-    'heroAlt': 'A feed of brand mentions and replies for the best social listening tools in 2027',
     'cover': {'type': 'inbox', 'networks': ['x', 'instagram', 'facebook', 'linkedin']},
     'leaders': ['brandwatch', 'brand24'],
     'intro': '''<p>Most talk about your brand never tags you. Customers name you in a review, a forum thread or a news story, and your own notifications never show it. By the time you hear about a complaint, it may have spread.</p>

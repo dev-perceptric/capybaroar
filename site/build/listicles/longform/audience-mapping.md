@@ -6,7 +6,6 @@ tags: audience, strategy, planning
 kind: definition
 product: claritia
 cover: {"type": "search", "network": "instagram", "bg": "yolk"}
-heroAlt: A search on Instagram with the best match picked
 publish: 2027-02-08T13:24:00Z
 ---
 An audience map shows you, on a single page, who you're posting for and where you can reach them. With one in front of you, it's easier to decide which network deserves your time, and to see why a post that was meant for everybody got no answer from anybody.

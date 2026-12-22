@@ -6,7 +6,6 @@ tags: threads, search, instagram
 kind: tutorial
 product: claritia
 cover: {"type": "search", "network": "threads"}
-heroAlt: A search on Threads with the best match picked
 publish: 2027-03-19T20:35:00Z
 ---
 The quickest way to find someone on Threads is to search for the username they use on Instagram. Threads comes from the same company, and lots of people keep one handle for both, so that single search often does the job.

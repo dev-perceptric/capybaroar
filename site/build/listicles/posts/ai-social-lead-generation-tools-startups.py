@@ -5,7 +5,6 @@ POST = {
     'keyword': 'AI social media lead generation tool',
     'title': '12 Best AI Social Media Lead Generation Tools for Startups',
     'desc': 'Compare the 12 best AI social media lead generation tools for startups in 2027, from Taplio to Zoho Social, with real prices. See why Capybaroar leads.',
-    'heroAlt': 'Comments and mentions from many networks turning into warm leads, for the best AI social media lead generation tools for startups in 2027',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['hootsuite.com', 'sproutsocial.com', 'taplio.com', 'chatgpt.com']},
     'leaders': ['chatgpt', 'hootsuite'],
     'intro': '''<p>A startup's first customers often come from social media. A founder posts about a problem, someone comments, and a week later that person books a demo. The hard part is spotting those people in time and following up before they forget you.</p>

@@ -7,7 +7,6 @@ kind: review
 tool: hypefury
 product: arrowsterr
 cover: {"type": "review", "tool": "hypefury.com"}
-heroAlt: The Hypefury logo beside a list of good points and weak points
 publish: 2027-03-13T19:02:00Z
 ---
 If you sell a course, coaching or a product of your own, Hypefury wants to do two jobs for you: keep your posts going out, and turn the people who comment into leads. This review looks at how it handles each one, so you can tell whether it suits the way you sell.

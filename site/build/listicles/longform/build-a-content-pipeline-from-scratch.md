@@ -6,7 +6,6 @@ tags: content pipeline, planning, workflow
 kind: guide
 product: arrowsterr
 cover: {"type": "calendar", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true}
-heroAlt: A week on a calendar with posts for Instagram, YouTube, Threads and Facebook
 publish: 2027-01-23T07:36:00Z
 ---
 By tonight you could have a board that tells you, at any moment, what you're writing next and what's ready to post. You don't need a team or new software for it, and a free spreadsheet works fine.

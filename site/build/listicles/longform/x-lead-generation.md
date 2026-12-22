@@ -6,7 +6,6 @@ tags: x, lead generation, strategy
 kind: guide
 product: omniscient
 cover: {"type": "funnel", "network": "x"}
-heroAlt: People from X narrowing down to one new lead
 publish: 2027-01-21T12:59:00Z
 ---
 Which of your X posts brought in your last customer? If you're not sure, you're in very good company, and it's fixable in an afternoon. The eight strategies below help readers on X become people you can email or call, and they'll show you which posts did the work.

@@ -6,7 +6,6 @@ tags: agency, brands, capybaroar, client management
 kind: tutorial
 product: arrowsterr
 cover: {"type": "team"}
-heroAlt: A post moving from its writer to two teammates who approved it
 publish: 2027-04-05T07:27:00Z
 ---
 With each brand walled off from the others, a post for the bakery can't end up on the dentist's Instagram, however tired you are on a Friday afternoon. Setting up those walls takes about 15 minutes for the first brand and around five for each one after.

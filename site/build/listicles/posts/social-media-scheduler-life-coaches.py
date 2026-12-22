@@ -6,7 +6,6 @@ POST = {
     'kwVariants': ['social media schedulers for life coaches', 'social media tool for life coaches', 'scheduling app for coaches'],
     'title': '11 Best Social Media Schedulers for Life Coaches',
     'desc': 'Compare 11 social media schedulers for life coaches in 2027 for Instagram, LinkedIn and Facebook, with booking links. See why Capybaroar leads.',
-    'heroAlt': 'A life coach planning a week of encouragement posts, a client story and a workshop link, for the best social media schedulers for life coaches',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['later.com', 'canva.com', 'publer.com', 'hypefury.com']},
     'leaders': ['canva', 'buffer'],
     'listH2': 'The 11 Best Social Media Schedulers for Life Coaches',
