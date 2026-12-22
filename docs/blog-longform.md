@@ -20,9 +20,9 @@ should get that answer in the first screen, feel helped, and learn something the
 ## Front matter
 
 ```
-title: How to Schedule LinkedIn Posts (2027 Guide)     at most 70 characters, sentence or title case, no hype
-desc: ...                                               120 to 160 characters: what the reader gets
-keyword: schedule linkedin posts
+title: How to Schedule LinkedIn Posts (2027 Guide)     at most 65 characters, title case, has the keyword, no hype
+desc: ...                                               120 to 160 characters: what the reader gets, with the keyword
+keyword: schedule linkedin posts                        the one search this post answers
 kind: guide | tutorial | definition | template | review | pricing
 tags: linkedin, scheduling                              used for related posts
 product: arrowsterr                                     the sister product this post introduces
@@ -35,14 +35,33 @@ publish: 2027-01-01T14:07:00Z                           set for you
 
 1. **Opening, 2 or 3 short paragraphs.** The first sentence says what the reader will gain. No scene setting, no "in today's world".
 2. **`::answer`** with the direct answer in 40 to 90 words, and 2 to 4 bullets if they help. Search engines and AI answers quote this.
-3. **4 to 8 `##` sections** in the order the reader needs them. Use questions people type as headings where it's natural. Sentence case.
+3. **4 to 8 `##` sections** in the order the reader needs them, with headings written for search (see below).
 4. **One helpful extra** that fits the topic: a table, steps, a copy block, prompts, a checklist or a small chart. Two or three is fine. Use what the topic earns.
 5. **Capybaroar where it truly helps**, in one `::capy` card plus 2 to 5 mentions in the text. **One sister product** in one `::product` card, where the reader would need it.
-6. **A last section** with one helpful next step and a warm final line. Give it a heading that belongs to this post ("Your first hour", "Try it with two posts"). "Where to start", "Next steps" and "Final thoughts" are used up.
+6. **A last section** with one helpful next step and a warm final line. Call it `## Conclusion`, or give it a search heading when it holds real steps ("How to Get Started With Social Media Listening").
 7. **`## FAQ`**: 3 to 5 questions people ask, 1 to 3 sentences each. New questions, not a repeat of the headings.
 
 Length: tutorials 700 to 1,200 words, guides 1,000 to 1,500, definitions 700 to 1,000, templates 900 to 1,800 (the templates
 are most of it), reviews 1,000 to 1,500, pricing 700 to 1,100. Stop when the reader has what they need.
+
+## Headings for search
+
+Someone scanning Google, an AI answer or the contents list should know what each section holds without reading the post. So
+headings are plain and a little boring, and they use the words people type. Our list posts already do this ("What Is a
+LinkedIn Post Scheduler?", "Why Do You Need a LinkedIn Post Scheduler?").
+
+1. **The title has the keyword**, near the front, in a form people know: "How to X", "X: What It Is and How It Works", "X Pricing in 2027: Plans and Costs", "X Review: Features, Pricing, Pros and Cons", "25 X Templates".
+2. **Every `##` names its topic.** Read it alone. "The plans" could be about anything, and "Iconosquare Pricing Plans" can't. "Write for one job" becomes "How to Write LinkedIn Posts for One Job Title".
+3. **At least two `##` headings carry the keyword** or a close form of it. Aim for a third to a half of them. When every heading repeats the full phrase it reads like spam, so use the other searches people make around the topic for the rest.
+4. **Use the shapes people search:** "What Is...", "How to...", "How Much Does...", "Why...", "When to...", "X vs Y", "X Examples", "X for Small Businesses", "Best Time to...", "Common X Mistakes". A step can be "Step 2: Choose Your Channels".
+5. **No clever lines.** Leave out metaphors, jokes, teasers, mottos and commands to the reader ("Book Wednesday first", "Let the scheduler hold the post back", "Draw it on one sheet of paper"). Leave out the second half after a comma, too ("The posting limit, explained").
+6. **Title Case for the title and `##`**, sentence case for `###`. Under 65 characters. No period at the end.
+7. **`###` and FAQ questions name the subject** as well: "Can I add more than 20 profiles to Iconosquare?" beats "Can I add more than 20 profiles?"
+8. **The first sentence under a heading answers it.** Google and AI tools quote that sentence, so it should make sense alone.
+9. **Card, checklist and prompt titles** follow the same rule: say what's inside.
+
+The keyword also belongs in the first 100 words and in `desc`. After that, write for the reader. If a sentence sounds odd with
+the keyword in it, take the keyword out.
 
 ## Blocks
 
@@ -114,7 +133,7 @@ Leave out:
 - "Great question", "Let's dive in", "I hope this helps", "Here's the thing", "The truth is", "In today's", "In conclusion", "Ultimately", "At the end of the day", "it's worth noting", "when it comes to", "whether you're a... or a...".
 - "obviously", "simply", "just" when it makes a task sound easy, sarcasm, scolding, ALL CAPS, exclamation points in pairs.
 - One-line closers that repeat the paragraph, and rows of short commands.
-- Headings that tease. A heading says what the section holds.
+- Headings that tease or show off. See "Headings for search".
 
 ## Before you finish
 

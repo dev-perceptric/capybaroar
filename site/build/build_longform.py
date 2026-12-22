@@ -237,11 +237,11 @@ def lf_article(p):
     p['faqs'] = [(q, lf_inline(a)) for q, a in p['faq_md']]
     body = lf_md(p['body_md'], p)
     qa = ''.join(f'<h3>{esc(q)}</h3>\n<p>{a}</p>\n' for q, a in p['faqs'])
-    return f'{body}\n<h2 id="faq">Frequently asked questions</h2>\n{qa}{ready(p)}'
+    return f'{body}\n<h2 id="faq">Frequently Asked Questions</h2>\n{qa}{ready(p)}'
 
 
 def lf_toc(p):
-    rows = p['_h2'] + [('faq', 'Frequently asked questions'), ('related', 'Related Posts')]
+    rows = p['_h2'] + [('faq', 'Frequently Asked Questions'), ('related', 'Related Posts')]
     li = ''.join(f'<li><a href="#{a}">{esc(b)}</a></li>' for a, b in rows)
     return f'<aside class="lx-toc"><details open><summary>Jump to</summary><nav aria-label="Jump links"><ol>{li}</ol></nav></details></aside>'
 

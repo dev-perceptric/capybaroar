@@ -40,6 +40,44 @@ BAN = r'''quietly|delv(?:e|es|ing)|unlock(?:s|ed|ing)?|leverag(?:e|es|ed|ing)|se
 CONTRAST = [r"\b(?:isn't|aren't|is not|are not|wasn't|it's not|doesn't mean|not about)\b[^.?!\n]{2,70}[,;.] (?:it's|it is|they're|they are|it means|that's) ", r'\bnot (?:just|only|merely)\b[^.?!\n]{1,80}\bbut\b', r",\s+not\s+(?:a|an|the|your|their|because|by|for|to|from|in|on|with|as)?\s*[\w' -]{2,40}[.!?]", r'\bless about\b.{2,40}\bmore about\b']
 TEST = r"\b(?:we|i|our team) (?:tested|tried|used it|ran (?:a|the) tests?|put it through|spent \d+)|in our (?:tests?|testing|experience)|hands-on (?:test|review)|our (?:clients|customers) (?:saw|report|tell)|customers love|users love|trusted by"
 
+# ---------- headings for search ----------
+STOP = set('a an the to of for in on with and or is are be how what why when where which who your you my our we do does did it its at by from as vs that this these those can should will i up out into about 2027 2026 much many'.split())
+GENERIC = set('social media post content tool guide'.split())
+VERBS = 'Let|Don\'t|Stop|Give|Keep|Make|Go|Put|Say|Ask|Answer|Write|Choose|Pick|Send|Try|Turn|Build|Look|Read|Tell|Show|Add|Find|Agree|Draw|Fill|Decide|Learn|Create|Connect|Reach|Get|Bring|Take|Begin|Set|Start|Use|Invite|Remember|Avoid|Move|Run|Test|Save|Book|Open|Follow|Treat|Leave|Know|Introduce|Teach|Sell|Expect|Adjust|Compare|Pair|Name|Match|Collect|Reply|Work|Spend|Come|Hand|Pull|Swap|Aim'
+def stem(w):
+    w = w.lower().replace("'s", '')
+    w = re.sub(r'(ies|ied)$', 'y', w)
+    w = re.sub(r's$', '', w) if len(w) > 3 and not w.endswith('ss') else w
+    return w if len(w) <= 5 else w[:5]
+def toks(t): return {stem(w) for w in re.findall(r"[A-Za-z0-9']+", t) if w.lower() not in STOP}
+def heads(fm, b):
+    """SEO checks on the title, the opening and the headings."""
+    E, W = [], []
+    kw = toks(fm.get('keyword', '')); title = fm.get('title', '')
+    miss = kw - toks(title)
+    if miss: E.append(f"title is missing words of the keyword \"{fm.get('keyword')}\": {', '.join(sorted(miss))}")
+    if len(title) > 65: W.append(f'title is {len(title)} characters, Google cuts it after about 60')
+    if len(kw - toks(fm.get('desc', ''))) > len(kw) * .4: W.append('desc does not carry the keyword')
+    first = ' '.join(re.sub(r'^::.*$|\]\([^)]*\)', ' ', b, flags=re.M).split()[:110])
+    if len(kw - toks(first)) > len(kw) * .35: E.append('the keyword is not in the first 100 words')
+    h2 = [x.strip() for x in re.findall(r'^## (.+)$', b, re.M) if x.strip() not in ('FAQ', 'Conclusion')]
+    topic = (kw | toks(title) | toks(fm.get('tags', '').replace(',', ' ')) | toks(fm.get('tool', ''))) - {stem(g) for g in GENERIC} | (kw if not kw - {stem(g) for g in GENERIC} else set())
+    phrase = [x for x in h2 if len(toks(x) & kw) >= max(1, round(len(kw) * .6))]
+    if len(phrase) < 2: E.append(f'only {len(phrase)} ## headings carry the keyword, use at least 2')
+    if len(h2) > 4 and sum(fm.get('keyword', '').lower() in x.lower() for x in h2) > len(h2) * .7: W.append('nearly every ## repeats the exact keyword, vary a few')
+    if len(set(x.lower() for x in h2)) < len(h2): E.append('two ## headings are the same')
+    for x in h2:
+        if not toks(x) & (topic | {stem(g) for g in GENERIC}): E.append(f'heading does not name its topic: "{x}"')
+        elif not toks(x) & topic: W.append(f'heading is general, name the topic: "{x}"')
+        if re.match(rf'(?:{VERBS})\b', x): E.append(f'heading is a command, use a search form (How to..., What Is...): "{x}"')
+        if x[-1] in '.!': E.append(f'heading ends with punctuation: "{x}"')
+        if len(x) > 70: W.append(f'heading is {len(x)} characters: "{x}"')
+        if re.search(r', (?:explained|then|and|so|first|kindly|with|day by day)\b', x): W.append(f'heading has a tail after a comma: "{x}"')
+    if '## FAQ' in b:
+        for q in re.findall(r'^### (.+)$', b.split('## FAQ', 1)[1], re.M):
+            if not toks(q) & (topic | kw): W.append(f'FAQ question does not name the topic: "{q}"')
+    return E, W
+
 def body_plain(b):
     b = re.sub(r'^::(?:code)\b.*?^::end$', '', b, flags=re.S | re.M)
     return b
@@ -93,11 +131,12 @@ def check(slug):
             if i.strip() not in FACTS: E.append(f'::facts {i.strip()}: not in facts.json')
     if len(re.findall(r'[Cc]apybaroar', b)) < 3: E.append('mention Capybaroar at least 3 times')
     if 'capybaroar.com/signup' in b: W.append('link to our own site pages with /page')
+    e, w = heads(fm, b); E += e; W += w
     # Shape
     h2 = re.findall(r'^## (.+)$', b, re.M)
     if len(h2) < 4: E.append('needs at least 4 sections')
     for x in h2:
-        if re.fullmatch(r'(where to start|where to go (?:from here|next)|next steps?|final thoughts|conclusion|wrapping up|getting started|start here|the bottom line|your next steps?)', x.strip(), re.I): E.append(f'heading "{x}" is used on too many posts, write one that belongs to this post')
+        if re.fullmatch(r'(where to start|where to go (?:from here|next)|next steps?|final thoughts|wrapping up|getting started|start here|the bottom line|your next steps?)', x.strip(), re.I): E.append(f'heading "{x}" is used on too many posts, write one that belongs to this post')
     if re.match(r'(by the end of|this guide|in this|after reading)', b.strip(), re.I): W.append('this opening is used on other posts, try one that belongs to this topic')
     # A table needs its header line and the |---| line under it. A blank line inside a table breaks it in two.
     plain = re.sub(r'^::(?:bars|copy|prompt|code)\b.*?^::end$', '', b, flags=re.S | re.M)

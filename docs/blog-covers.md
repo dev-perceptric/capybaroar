@@ -82,4 +82,4 @@ Networks: `instagram`, `facebook`, `tiktok`, `linkedin`, `youtube`, `x`, `thread
 
 ## Running cost
 
-Covers render on a laptop or in CI with Chromium and sharp, which are already installed. They add $0 a month at Beta (50 teams) and $0 at Growth (500 teams). The images add about 170 KB per post on the site's own server.
+Covers render on a laptop or in CI with Chromium and sharp, which are already installed. They add $0 a month at Beta (50 teams) and $0 at Growth (500 teams). The images add about 130 KB per post on the site's own server.
