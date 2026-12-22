@@ -14,7 +14,9 @@ import os, re
 import home_tiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '2'  # bump when home-v3.css or figures/ change, so browsers fetch the new files
+VER = '3'  # bump when home-v3.css or figures/ change, so browsers fetch the new files
+ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
+FIGURES = f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n'
 
 
 def ico(name):
@@ -40,8 +42,8 @@ NETS = [('instagram', 'Instagram', '/instagram-post-scheduler'), ('tiktok', 'Tik
         ('wordpress', 'WordPress', '/social-media-scheduler')]
 
 
-def sheet():
-    """The calendar behind the headline: eight weeks, drawn twice so the drift has no seam."""
+def sheet(only=None):
+    """The calendar behind the headline: eight weeks, drawn twice so the drift has no seam. only: one network's posts."""
     weeks = ''
     for r in range(8):
         cells = ''
@@ -49,12 +51,17 @@ def sheet():
             k = (r * 5 + c * 3) % 11
             post = ''
             if k in (0, 2, 5, 8):
-                net = NETS[(r * 7 + c * 4) % len(NETS)][0]
+                net = only or NETS[(r * 7 + c * 4) % len(NETS)][0]
                 hot = ' hot' if (r, c) in ((1, 5), (3, 1), (5, 6), (6, 0)) else ''
                 post = f'<b class="{hot.strip()}"><svg><use href="#n-{net}"/></svg><u style="width:{44 + (r * 13 + c * 17) % 40}%"></u></b>'
             cells += f'<i><s></s>{post}</i>'
         weeks += f'<div>{cells}</div>'
     return f'<div class="sheet" aria-hidden="true"><div class="sheet-in"><div class="sheet-mv">{weeks}{weeks}</div></div></div>'
+
+
+def backdrop(only=None):
+    """What sits behind a headline on every page that has one: a soft yellow, then the drifting calendar."""
+    return '<div class="hero-bg v-bg" aria-hidden="true"></div>\n' + sheet(only)
 
 
 def post(name, net, when):
@@ -183,15 +190,46 @@ def recook(doc):
     i, j = pr.index('<div class="pz-every">'), pr.index('<p class="v2-compare">')
     doc = doc[:a] + pr[:i] + pr[j:] + doc[b:]
     # closing
-    doc = one(doc, '<div class="cx-text"><div>', '<div class="cx-text"><div>' + fig('capy', 'yl cx-fg'))
     a = doc.index('<footer class="foot">')
     z = doc.rindex('</div>', a, doc.index('</footer>', a))
     doc = doc[:z] + ('<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>.</p>\n') + doc[z:]
     # files
-    doc = doc.replace('</head>', f'<link rel="stylesheet" href="/home-v3.css?v={VER}">\n</head>', 1)
+    doc = doc.replace('</head>', ASSETS + f'<link rel="stylesheet" href="/home-v3.css?v={VER}">\n</head>', 1)
     doc = re.sub(r'/(motion|home)\.css\?v=(\d+)', r'/\1.css?v=\2h', doc)
     doc = re.sub(r'/(site|motion)\.js\?v=(\d+)', r'/\1.js?v=\2h', doc)  # both answer the motion switch
-    return one(doc, '</body>', f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n</body>')
+    return one(doc, '</body>', FIGURES + '</body>')
+
+
+PLAIN = '<div class="hero-bg dots" aria-hidden="true"></div>'
+SYMBOLS = {}
+SOFT = '<div class="hero-bg v-bg" aria-hidden="true"></div>'
+DOC_FIGS = {'api': 'tokens', 'security': 'doors', 'privacy': 'doors', 'terms': 'bricks', 'data-deletion': 'bell', 'subprocessors': 'domino'}
+HUBS = {'tools': 'tokens', 'blog': 'bubbles', 'social-media-terms': 'bricks'}
+
+
+def finish(slug, doc):
+    """Every other page: the soft headline background, a line figure where it fits, the shared files and one motion switch.
+    Safe to run again, because pricing, api and the legal pages are written by hand and keep what they got last time."""
+    if slug in HUBS and 'v-bg' not in doc:
+        doc = doc.replace(PLAIN, SOFT, 1)
+        doc = re.sub(r'(<div class="wrap hero-text">\n)', lambda m: m.group(1) + fig(HUBS[slug], 'hb-fg') + '\n', doc, count=1)
+    if slug in DOC_FIGS and 'doc-fg' not in doc:
+        doc = doc.replace('<h1', fig(DOC_FIGS[slug], 'doc-fg') + '\n<h1', 1)
+    doc = doc.replace(PLAIN, SOFT)
+    # the menu is shared, but hand-written pages carry their own small icon list: add the ones they lack
+    have, need = set(re.findall(r'<symbol[^>]* id="([^"]+)"', doc)), sorted(set(re.findall(r'href="#([ina]-[a-z0-9-]+)"', doc)))
+    add = ''.join(SYMBOLS[k] for k in need if k not in have and k in SYMBOLS)
+    if add:
+        i = doc.index('<symbol') if '<symbol' in doc else -1
+        doc = doc[:i] + add + doc[i:] if i > 0 else doc.replace('<body>', '<body>\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + add + '</svg>', 1)
+    if 'data-fig=' not in doc and 'v-bg' not in doc:
+        return doc
+    if 'data-fig=' in doc and 'data-motion' not in doc:
+        a = doc.index('<div class="foot-base">') + len('<div class="foot-base">')
+        doc = doc[:a] + SWITCH.replace('class="h-mo"', 'class="h-mo ft-mo"') + doc[a:]
+    doc = re.sub(r'<link rel="stylesheet" href="/views\.css[^>]*>\n|<script type="module" src="/figures/figure\.js[^>]*></script>\n', '', doc)
+    doc = doc.replace('</head>', ASSETS + '</head>', 1)
+    return doc.replace('</body>', FIGURES + '</body>', 1) if 'data-fig=' in doc else doc
 
 
 def run():
@@ -199,6 +237,17 @@ def run():
     t = recook(s)
     open(PAGE, 'w', encoding='utf-8').write(t)
     print('homepage recooked:', len(t), 'bytes')
+    import glob
+    root, k = os.path.dirname(PAGE), 0
+    SYMBOLS.update((re.search(r' id="([^"]+)"', x).group(1), x) for x in re.findall(r'<symbol.*?</symbol>', t, re.S))
+    for f in sorted(glob.glob(root + '/**/*.html', recursive=True)):
+        if f == PAGE:
+            continue
+        s = open(f, encoding='utf-8').read()
+        t = finish(os.path.relpath(f, root)[:-5], s)
+        if t != s:
+            open(f, 'w', encoding='utf-8').write(t); k += 1
+    print('other pages finished:', k)
 
 
 if __name__ == '__main__':

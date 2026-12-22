@@ -13,7 +13,7 @@ function apply() {
     b.title = label;
   });
   drawn.forEach((d) => {
-    if (still) { d.tour?.stop(); d.tour = null; }
+    if (still || !d.near) { d.tour?.stop(); d.tour = null; }
     else d.tour ??= d.hl.tour(d.el, d.fig.tour);
   });
 }
@@ -24,6 +24,11 @@ document.querySelectorAll("[data-motion]").forEach((b) => b.addEventListener("cl
 }));
 apply();
 
+// A figure off the screen rests too, so a page with many of them stays light.
+const near = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { const d = drawn.find((x) => x.el === e.target); if (d) d.near = e.isIntersecting; });
+  apply();
+});
 const seen = new IntersectionObserver((entries) => entries.forEach(async (e) => {
   if (!e.isIntersecting) return;
   const el = e.target;
@@ -34,6 +39,7 @@ const seen = new IntersectionObserver((entries) => entries.forEach(async (e) => 
   el.dataset.hairline = el.dataset.fig;
   const svg = hl.mk("svg", { viewBox: "0 0 400 320", focusable: "false" }, el);
   fig.mount({ stage: el, svg, read: { textContent: "" } }, fig.range[1]);
-  drawn.push({ el, fig, hl, tour: still ? null : hl.tour(el, fig.tour) });
+  drawn.push({ el, fig, hl, near: false, tour: null });
+  near.observe(el);
 }), { rootMargin: "300px 0px" });
 document.querySelectorAll("[data-fig]").forEach((el) => seen.observe(el));

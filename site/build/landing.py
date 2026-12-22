@@ -9,9 +9,11 @@
 
 Behavior lives in site/public/landing.js and the look in site/public/landing.css (both written by hand).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
+import views  # the detailed app views
+import build_recook as recook_parts  # line figures, the drifting calendar and the motion switch
 import json as _json, os as _os, html as _H
 
-LV = '3'  # bump when landing.css or landing.js change
+LV = '4'  # bump when landing.css or landing.js change
 LANDING_CSS = f'<link rel="stylesheet" href="/landing.css?v={LV}">'
 LANDING_JS = f'<script src="/landing.js?v={LV}" defer></script>'
 _ALOGOS = _json.load(open(_os.path.join(_os.path.dirname(HOME_BASE), 'agents', 'agents.json')))['logos']
@@ -20,19 +22,10 @@ _ALOGOS = _json.load(open(_os.path.join(_os.path.dirname(HOME_BASE), 'agents', '
 # ---------------------------------------------------------------------------------------------------------------
 # 1. Zigzag tour
 # ---------------------------------------------------------------------------------------------------------------
-def tour(rows):
-    """Every row on one long page: text and picture swap sides row by row, with a spine down the middle."""
-    out = []
-    for k, row in enumerate(rows):
-        m = re.match(r'<article class="z(?: flip)?" data-tab="([^"]+)" data-ico="([^"]+)">', row)
-        assert m, row[:80]
-        flip = k % 2 == 1
-        head = f'<article class="z zt-row{" flip" if flip else ""}" data-tab="{m.group(1)}" data-ico="{m.group(2)}" style="--k:{k}">'
-        node = f'<span class="zt-node" aria-hidden="true"><b>{k + 1:02d}</b></span>'
-        body = row[m.end():]
-        out.append(head + node + body)
-    return (f'<section id="tour" class="zt" aria-label="Feature tour"><div class="wrap">'
-            f'<div class="zt-spine" aria-hidden="true"><i></i></div><div class="zig zt-list">{"".join(out)}</div></div></section>')
+def tour(rows, which, widths=None):
+    """The feature tour: every row becomes a tile with a detailed view of the app (views.py). which: the page's path, or its views."""
+    page = isinstance(which, str)
+    return views.tiles(rows, views.VIEWS[which] if page else which, widths or (views.WIDTHS_FOR.get(which) if page else None))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -99,15 +92,30 @@ HOW = {
 }
 
 
+HOW_FIG = {'sched': 'month', 'inbox': 'bubbles', 'ana': 'bricks', 'bio': 'doors', 'mcp': 'tokens', 'cal': 'month', 'queue': 'domino', 'bulk': 'bricks', 'media': 'doors',
+           'auto': 'domino', 'reports': 'bricks', 'teams': 'doors', 'approve': 'bell', 'ai': 'tokens', 'agent': 'capy'}
+
+
 def how_list(steps):
-    lis = ''.join(f'<li class="hw-step" style="--i:{k}"><span class="hw-ic">{ico(i)}<b>{k + 1}</b></span><h3>{t}</h3><p>{d}</p></li>'
-                  for k, (i, t, d) in enumerate(steps))
-    return f'<ol class="hw" style="--n:{len(steps)}"><li class="hw-line" aria-hidden="true"><i></i></li>{lis}</ol>'
+    lis = ''.join(f'<li><span class="hs-n">{k + 1}</span><div><h3>{t}</h3><p>{d}</p></div>{ico(i)}</li>' for k, (i, t, d) in enumerate(steps))
+    return f'<ol class="hs">{lis}</ol>'
+
+
+def how_band(a, b, steps, figure):
+    """How it works: the headline over a line figure, and the steps beside them."""
+    return f'''<section id="how" class="band-gray" aria-labelledby="how-title">
+<div class="wrap hs-wrap">
+<div class="hs-tx"><p class="tag">{ico("i-clock")}How it works</p>
+<h2 id="how-title">{a} <span>{b}</span></h2>
+{recook_parts.fig(figure)}</div>
+{how_list(steps)}
+</div>
+</section>'''
 
 
 def how(key):
     a, b, steps = HOW[key]
-    return section('how', 'i-clock', 'How it works', a, b, '', how_list(steps), gray=True)
+    return how_band(a, b, steps, HOW_FIG[key])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -131,7 +139,7 @@ def pricing_band(key, net_name=None):
     if net_name:
         plan, what = 'solo', net_name
     cards = ''
-    for pid, name, m, y, line, feats, cta in PLANS:
+    for (pid, name, m, y, line, feats, cta), figure in zip(PLANS, recook_parts.PLAN_FIGS):
         hot = pid == 'pro'
         badge = ''
         if pid == plan:
@@ -139,21 +147,21 @@ def pricing_band(key, net_name=None):
         elif hot:
             badge = '<span class="pr-badge">Most popular</span>'
         price = (f'<p class="pr-price"><span class="pr-m">${m}<small>/ month</small></span>'
-                 f'<span class="pr-y">${y:,}<small>/ year</small></span></p>')
-        save = '<p class="pr-save">14 days free, then 20% off yearly</p>'
-        cards += (f'<article class="pr-card{" pr-hot" if hot else ""}{" pr-pick" if pid == plan else ""}">{badge}<h3>{name}</h3><p class="pr-line">{line}</p>{price}{save}'
-                  f'{checks(feats)}<a class="btn{"" if hot else " ghost"}" href="https://app.capybaroar.com/signup">{cta}</a></article>')
-    seg = ('<div class="pr-seg" role="group" aria-label="Billing period"><button type="button" class="on" data-per="m" aria-pressed="true">Monthly</button>'
-           '<button type="button" data-per="y" aria-pressed="false">Yearly<em>Save 20%</em></button></div>')
+                 f'<span class="pr-y">${y // 12}<small>/ month</small></span></p>'
+                 f'<p class="pr-save"><span class="pr-m">Billed monthly</span><span class="pr-y">${y:,} billed yearly</span></p>')
+        cards += (f'<article class="pr-card{" pr-hot" if hot else ""}{" pr-pick" if pid == plan else ""}"><div class="pz-fig">{recook_parts.fig(figure)}</div>{badge}<h3>{name}</h3><p class="pr-line">{line}</p>{price}'
+                  f'<a class="btn{"" if hot else " ghost"}" href="https://app.capybaroar.com/signup">{cta}</a>{checks(feats)}</article>')
+    seg = ('<div class="pr-seg" role="group" aria-label="Billing period"><button type="button" data-per="m" aria-pressed="false">Monthly</button>'
+           '<button type="button" class="on" data-per="y" aria-pressed="true">Yearly<em>Save 20%</em></button></div>')
     return f'''<section id="pricing" class="pr-sec band-gray" aria-labelledby="pricing-title">
 <div class="wrap">
 <header class="head">
 <p class="tag">{ico("i-tag")}Pricing</p>
-<h2 id="pricing-title">Try any plan free for 14 days. <span>Pick the one that fits.</span></h2>
+<h2 id="pricing-title">Try any plan free for 14&nbsp;days. <span>Pick the one that fits.</span></h2>
 <p>Every plan has the calendar, the queue, the inbox, AI credits and MCP. Bigger plans add more channels, teams and clients.</p>
 </header>
 {seg}
-<div class="pr-grid" data-per="m">{cards}</div>
+<div class="pr-grid" data-per="y">{cards}</div>
 <p class="pr-more"><a href="/pricing">Compare every feature{ico("i-arrow")}</a></p>
 </div>
 </section>'''
@@ -237,7 +245,7 @@ def _month(cells, nets):
 def _media(img, n, title, when, vid=False):
     return (f'<div class="ml-media"><div class="ml-pic" data-r><img src="/img/food/{img}.webp" alt="" width="240" height="240" loading="lazy" decoding="async">'
             f'{"<span class=ml-play>" + ico("i-play") + "</span>" if vid else ""}<span class="ml-gen">{ico("i-spark")}Making {"video" if vid else "picture"}</span></div>'
-            f'<div class="ml-post" data-r><div class="ml-ph">{net(n)}<b>Crumb &amp; Co.</b><small>{when}</small></div><p>{title}</p>'
+            f'<div class="ml-post" data-r><div class="ml-ph">{net(n)}<b>Leaf &amp; Loaf</b><small>{when}</small></div><p>{title}</p>'
             f'<span class="ml-att">{ico("i-video" if vid else "i-image")}{"Video" if vid else "Picture"} attached</span></div></div>')
 
 
@@ -257,9 +265,9 @@ def _spec(key):
                        (['facebook'], 'Croissant day is back', '3.9K reach · 61 comments', '4.8%', '')]))
     if key in ('ana', 'reports'):
         rep = key == 'reports'
-        return (('Write a short summary of last month for Crumb & Co. that I can send to the client.' if rep else 'How did my channels do in the last 30 days, and when should I post?'),
+        return (('Write a short summary of last month for Leaf & Loaf that I can send to the client.' if rep else 'How did my channels do in the last 30 days, and when should I post?'),
                 ([('list_brands', '4 brands')] if rep else []) + [('get_analytics', '30 days vs. the 30 before')],
-                ('Crumb & Co. reached 48.2K people, up 18%. The TikTok shaping video was the top post. Want me to plan more short videos?' if rep
+                ('Leaf & Loaf reached 48.2K people, up 18%. The TikTok shaping video was the top post. Want me to plan more short videos?' if rep
                  else 'Reach is up 18% on last month. Short videos do best, and your best time is Tuesday at 9 AM.'), ('Analytics', 'i-chart'),
                 _stats([('Reach', '48.2K', '+18%'), ('Engagements', '3,914', '+11%'), ('Followers', '+612', '+24%')], [34, 48, 41, 62, 55, 90, 70, 58], 'Tue 9 AM'))
     if key == 'bio':
@@ -300,7 +308,7 @@ def _spec(key):
             return ('Make an 8 second video of dough being shaped for TikTok and add it to a new draft for Friday.',
                     [('generate_media', 'Video started'), ('get_generation', 'Video ready'), ('create_posts', 'Draft saved')],
                     'Done. The video is in your library and on a TikTok draft for Friday at 9 AM.', ('AI Studio', 'i-video'),
-                    _media('shape', 'tiktok', 'Shaping a loaf in 8 seconds. Friday at Crumb &amp; Co.', 'Fri 9:00 AM', True))
+                    _media('shape', 'tiktok', 'Shaping a loaf in 8 seconds. Friday at Leaf &amp; Loaf', 'Fri 9:00 AM', True))
         return ('Make a picture of a sourdough loaf on a wooden table and add it to Thursday\'s Instagram post.',
                 [('generate_media', 'Picture started'), ('get_generation', 'Picture ready'), ('update_post', 'Added to Thu post')],
                 'Done. The picture is in your library and on Thursday\'s Instagram post.', ('Media', 'i-image'),
@@ -313,8 +321,8 @@ def _spec(key):
     if key == 'teams':
         return ('List my brands and what each one has scheduled next week.',
                 [('list_brands', '4 brands'), ('list_posts', '28 posts')],
-                'Crumb & Co. leads with 12 posts. Bloom Florist has 2 waiting for approval.', ('Brands', 'i-layers'),
-                _list([(['i', 'C'], 'Crumb &amp; Co.', 'Instagram, Facebook, TikTok', '12 posts', 'green'), (['i', 'N'], 'Northside Gym', 'Instagram, YouTube', '8 posts', 'green'),
+                'Leaf & Loaf leads with 12 posts. Bloom Florist has 2 waiting for approval.', ('Brands', 'i-layers'),
+                _list([(['i', 'C'], 'Leaf &amp; Loaf', 'Instagram, Facebook, TikTok', '12 posts', 'green'), (['i', 'N'], 'Northside Gym', 'Instagram, YouTube', '8 posts', 'green'),
                        (['i', 'B'], 'Bloom Florist', 'Pinterest, Instagram', '2 in review', 'y'), (['i', 'L'], 'Lakeview Dental', 'Facebook, LinkedIn', '6 posts', 'green')]))
     if key == 'approve':
         return ('Write 3 Mother\'s Day posts for Bloom Florist and schedule them for next week.',
@@ -349,7 +357,7 @@ def mcp_live(spec, name=None):
 <div class="ml-tabs" role="group" aria-label="Pick an AI app">{tabs}</div>
 <div class="ml dots" data-ml>
 <div class="ml-ai ml-app-claude">
-<div class="ml-bar">{bar_logos}<span class="ml-conn"><i></i>Capybaroar connected</span></div>
+<div class="ml-bar">{bar_logos}<span class="ml-conn">{ico("i-check")}Capybaroar connected</span></div>
 <div class="ml-chat">
 <p class="ml-me" data-c>{_H.escape(prompt)}</p>
 <p class="ml-using" data-c><span class="ai-dot"></span><span class="ml-uw">Working in Capybaroar</span><span class="ml-uk">Used Capybaroar</span></p>
@@ -362,7 +370,7 @@ def mcp_live(spec, name=None):
 <div class="ml-cap">
 <div class="ml-bar"><img src="/icon.svg" alt="" width="18" height="18"><b>Capybaroar</b><span class="ml-view">{ico(vicon)}{vlabel}</span></div>
 <div class="ml-body">{side}</div>
-<div class="ml-status"><i></i><span class="ml-s0">Waiting for your AI</span><span class="ml-s1">Your AI is working</span><span class="ml-s2">Saved</span></div>
+<div class="ml-status"><span class="ai-dot"></span><span class="ml-s0">Waiting for your AI</span><span class="ml-s1">Your AI is working</span><span class="ml-s2">Saved</span></div>
 </div>
 </div>
 <div class="ml-foot"><a class="btn" href="/mcp">Connect your AI{ico("i-arrow")}</a><p>On every plan. Your AI saves drafts unless you ask it to schedule.</p></div>

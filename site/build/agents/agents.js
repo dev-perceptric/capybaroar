@@ -25,8 +25,8 @@ async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copyText(b.dataset.copy,b)}});
 
 /* channels */
-const CH=[['Instagram','instagram','#FF0069'],['Pinterest','pinterest','#BD081C'],['TikTok','tiktok','#000000'],['X','x','#000000'],['LinkedIn','linkedin','#0A66C2'],['Facebook','facebook','#0866FF'],['Threads','threads','#000000'],['YouTube','youtube','#FF0000'],['Bluesky','bluesky','#0285FF']];
-document.getElementById('chgrid').innerHTML=CH.map(([n,k,c])=>`<div class="ag-chn"><span class="ag-mk" style="color:${c}">${PLAT[k]}</span>${n}</div>`).join('');
+const CH='Instagram,TikTok,YouTube,LinkedIn,LinkedIn Pages,Facebook,X,Threads,Pinterest,Bluesky,Mastodon,Discord,Telegram,WordPress'.split(',');
+document.getElementById('chgrid').innerHTML=CH.map(n=>`<div class="ag-chn"><span class="ag-mk"><svg aria-hidden="true"><use href="#n-${n.split(' ')[0].toLowerCase()}"/></svg></span>${n}</div>`).join('');
 
 /* prompts */
 const PROMPTS=['Grab model photos from my store and keep the best ones','Look at my last 9 posts and write a month of posts the same way','Check next week for posts that will fail','Swap every scheduled post to photos from my new collection','Schedule 3 to 5 posts a day for the next month at random times','Copy the Instagram caption onto every Pinterest pin','How did last week do? What time worked best?','How many AI credits do I have left?'];
@@ -50,7 +50,7 @@ const ph=()=>field.dataset.ph||'Ask anything';
 async function typeField(text){field.classList.remove('ag-empty');const step=(RM||isFast())?text.length:2;for(let i=1;i<=text.length;i+=step){field.innerHTML='';field.append(text.slice(0,i));const c=document.createElement('span');c.className='ag-caret';field.appendChild(c);await sleep(20)}
   await sleep(320);field.textContent=ph();field.classList.add('ag-empty');
   const m=document.createElement('div');m.className='ag-msg ag-user';m.textContent=text;log.appendChild(m);scrollLog()}
-async function think(ms=650){const t=document.createElement('div');t.className='ag-think';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scrollLog();await sleep(ms);t.remove()}
+async function think(ms=650){const t=document.createElement('div');t.className='ag-think';t.innerHTML='<span class="ag-ag-dot">'+LOGOS[AGENTS[agentKey].logo]+'</span>';log.appendChild(t);scrollLog();await sleep(ms);t.remove()}
 function mkTool(label,args,ext){const t=document.createElement('div');t.className='ag-tool'+(ext?' ag-ext':'');t.innerHTML=`<span class="ag-ic"></span><div><div class="ag-nm">${label} <small>${args||''}</small></div><div class="ag-res"></div></div>`;log.appendChild(t);scrollLog();
   return{el:t,done:(res)=>{t.classList.add('ag-done');t.querySelector('.ag-res').innerHTML=res||'';scrollLog()},count:(n)=>{let c=t.querySelector('.ag-ct');if(!c){c=document.createElement('span');c.className='ag-ct';t.querySelector('.ag-nm').appendChild(c)}c.textContent='×'+n}}}
 const tool=(n,a)=>mkTool('capybaroar.'+n,a,false);

@@ -1,14 +1,15 @@
 <link rel="stylesheet" href="/agents.css?v={{V}}">
 <div class="agp" id="agp">
+<div class="hero-bg v-bg" aria-hidden="true"></div>
 <div class="ag-wrap">
   <div class="ag-hero">
     <div>
       <span class="ag-pair"><span class="ag-ag-dot" data-ag="logo">{{LOGO}}</span><span style="font-weight:600">+</span><img src="/img/agents/capybaroar.svg" alt="Capybaroar" style="height:18px"></span>
       <h1>Run your socials from <span data-ag="name">{{NAME}}</span>.<br><em>Set up in two minutes.</em></h1>
       <ul>
-        <li>One MCP link connects every channel you run</li>
-        <li>Ask in plain words. Drafts, schedules and bulk edits happen in Capybaroar</li>
-        <li>Instagram, Pinterest, X, LinkedIn, TikTok and more</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>One MCP link connects every channel you run</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Ask in plain words. Drafts, schedules and bulk edits happen in Capybaroar</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Instagram, TikTok, LinkedIn and 11 more networks</li>
       </ul>
       <div class="ag-ctas">
         <a class="ag-btn ag-dark" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link</a>
@@ -37,14 +38,14 @@
         <div class="ag-top"><span class="ag-num">1</span><span class="ag-time">about 30 seconds</span></div>
         <h3>Copy your link from Capybaroar</h3>
         <p>Open <b>Settings</b>, then <b>API and MCP</b>, and press <b>New key</b>. Copy the <b>MCP link</b>.</p>
-        <div class="ag-code"><div class="ag-bar"><span class="ag-dots"><i></i><i></i><i></i></span>Settings → API and MCP<button type="button" data-copy="https://app.capybaroar.com/api/mcp/cbr_••••••••">Copy</button></div><pre>https://app.capybaroar.com/api/mcp/cbr_••••••••</pre></div>
+        <div class="ag-code"><div class="ag-bar">Settings → API and MCP<button type="button" data-copy="https://app.capybaroar.com/api/mcp/cbr_••••••••">Copy</button></div><pre>https://app.capybaroar.com/api/mcp/cbr_••••••••</pre></div>
         <p class="ag-note">Keep it private. Anyone with the link can post as you.</p>
       </div>
       <div class="ag-step">
         <div class="ag-top"><span class="ag-num">2</span><span class="ag-time" id="s2time">about a minute</span></div>
         <h3 id="s2title">Add it to ChatGPT</h3>
         <p id="s2body"></p>
-        <div class="ag-code" id="s2code"><div class="ag-bar"><span class="ag-dots"><i></i><i></i><i></i></span><span id="s2where"></span><button type="button" id="s2copy">Copy</button></div><pre id="s2pre"></pre></div>
+        <div class="ag-code" id="s2code"><div class="ag-bar"><span id="s2where"></span><button type="button" id="s2copy">Copy</button></div><pre id="s2pre"></pre></div>
         <p class="ag-note" id="s2note"></p>
       </div>
     </div>
@@ -61,7 +62,7 @@
     <ol class="ag-rail" id="rail" aria-label="Workflow steps"></ol>
     <div class="ag-stage">
       <div class="ag-chat" id="chat">
-        <div class="ag-hd"><span class="ag-ag-dot" data-ag="logo">{{LOGO}}</span><span data-ag="name">{{NAME}}</span><span class="ag-conn"><i></i>Capybaroar connected</span></div>
+        <div class="ag-hd"><span class="ag-ag-dot" data-ag="logo">{{LOGO}}</span><span data-ag="name">{{NAME}}</span><span class="ag-conn"><svg class="ico"><use href="#i-check"/></svg>Capybaroar connected</span></div>
         <div class="ag-log" id="log" aria-live="polite"></div>
         <div class="ag-composer"><div class="ag-field ag-empty" id="field">Ask anything</div><button class="ag-send" type="button" aria-label="Send" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button></div>
       </div>

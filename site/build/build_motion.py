@@ -51,7 +51,7 @@ def closing(h2, p, cta, nets):
     return ('<section class="closing" aria-labelledby="closing-title">\n<div class="wrap">\n<div class="closing-card cx">\n'
      '<div class="cx-fx" aria-hidden="true">'
      + ''.join(f'<span class="cx-fl f{i+1}"><svg><use href="#n-{n}"/></svg></span>' for i, n in enumerate(fl)) + '</div>\n'
-     f'<div class="cx-text"><div><h2 id="closing-title">{h2}</h2><p>{p}</p></div><div class="cta">{cta}</div></div>\n'
+     f'<div class="cx-text"><div><div class="fg yl cx-fg" data-fig="capy" aria-hidden="true"></div><h2 id="closing-title">{h2}</h2><p>{p}</p></div><div class="cta">{cta}</div></div>\n'
      f'<div class="cx-cal" aria-hidden="true"><div class="cx-cal-h"><b>December 2026</b><span class="cx-agent"><svg class="ico"><use href="#i-spark"/></svg><span class="cx-cnt">{k}</span>&nbsp;posts planned</span></div>'
      '<div class="cx-days">' + ''.join(f'<span>{d}</span>' for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']) + '</div>'
      '<div class="cx-grid">' + ''.join(cells) + '</div></div>\n</div>\n</div>\n</section>')

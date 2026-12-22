@@ -208,6 +208,7 @@ header = home[home.index('<header class="nav">'):home.index('</header>') + 9]
 footer = home[home.index('<footer class="foot">'):home.index('</footer>') + 9]
 closing = grab(home, 'closing-title')  # the h2; we rebuild the band below
 STAGE = {k: grab(home, k) for k in ['sc-sched', 'sc-inbox', 'sc-agent', 'sc-ana', 'sc-bio']}
+STAGE['sc-bio'] = STAGE['sc-bio'].replace('/img/faces/owner.webp', '/img/food/loaf.webp')  # the bakery's own picture
 ZVIS = {k: grab(home, k) for k in ['z-prev', 'z-inbox', 'z-heat', 'z-bio']}
 guide_apps = grab(home, 'mcp-title')  # not used; keeps grab honest
 mcp_sec = grab(home, 'mcp')
@@ -285,12 +286,12 @@ RELATED = {
 
 
 def related(skip):
-    cards = ''.join(f'<li><a href="{u}"><span class="ic">{ico(i)}</span><h3>{t}</h3><p>{d}</p><span class="more">Learn more{ico("i-arrow")}</span></a></li>'
+    cards = ''.join(f'<li><a href="{u}"><div class="pz-fig">{recook_parts.fig(HOW_FIG[k])}</div><h3>{t}</h3><p>{d}</p><span class="more">Learn more{ico("i-arrow")}</span></a></li>'
                     for k, (u, i, t, d) in RELATED.items() if k != skip)
     return f'''<section class="related-band" aria-labelledby="rel-title">
 <div class="wrap">
 <header class="head"><h2 id="rel-title">More in Capybaroar. <span>All in one workspace.</span></h2></header>
-<ul class="related">{cards}</ul>
+<ul class="related rf">{cards}</ul>
 </div>
 </section>'''
 
@@ -310,7 +311,7 @@ CLOSE = '''<section class="closing" aria-labelledby="closing-title">
 
 def hero(key, tag, h1a, h1b, lead, visual):
     return f'''<section class="hero f-hero">
-<div class="hero-bg dots" aria-hidden="true"></div>
+{recook_parts.backdrop()}
 <div class="wrap hero-text">
 <p class="tag solid">{ico(ICON[key])}{tag}</p>
 <h1>{h1a} <span class="dim">{h1b}</span></h1>
@@ -322,11 +323,13 @@ def hero(key, tag, h1a, h1b, lead, visual):
 </section>'''
 
 
-def hero_stage(k):
+def hero_stage(k, slug=None):
+    if slug in views.HEROES:
+        return f'<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*views.HEROES[slug])}</div></div></div>'
     st = STAGE[k]
     st = st.replace(f'<div class="stage dots" id="{k}" aria-hidden="true">', f'<div class="stage dots" id="{k}" aria-hidden="true" data-scene="{k[3:]}">', 1)
     assert 'data-scene' in st
-    return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{st}</div></div></div>'
+    return f'<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{st}</div></div></div>'
 
 
 def page(slug, key, title, desc, body, faqs):
@@ -408,7 +411,7 @@ def section(id_, tag_icon, tag, h2a, h2b, para, inner, gray=False):
 
 
 def points(items):
-    return '<ul class="points2">' + ''.join(f'<li>{ico(i)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in items) + '</ul>'
+    return '<div class="wh-grid">' + ''.join(f'<div class="wh">{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in items) + '</div>'
 
 
 exec(open(os.path.join(os.path.dirname(HOME_BASE), 'landing.py')).read())  # tour(), how(), pricing_band(), mcp_live(), landing()
@@ -447,7 +450,7 @@ def queue_mock():
             slots += f'<span class="{cls}"><b>{t}</b>{lab}</span>'
         out += f'<div class="qrow"><span class="qd">{d}</span><div class="qs">{slots}</div></div>'
     return mock(f'''<div class="win mk-win">
-<div class="win-h">Queue times<span class="sub">Crumb &amp; Co.</span></div>
+<div class="win-h">Queue times<span class="sub">Leaf &amp; Loaf</span></div>
 <div class="qlist">{out}</div>
 <div class="qfoot rv pop">{ico("i-clock")}New posts take the next free time: <b>Wed, 12:30 PM</b></div>
 </div>''')
@@ -502,7 +505,7 @@ sched_body += tour([
     zrow('i-bot', 'Agent', 'Ask for a week.', 'Get a full calendar.', 'Tell the agent what is coming up. It reads your channels and recent posts, writes the drafts with pictures and puts them on your calendar for you to check.',
       ['Drafts wait for you to check them', 'Pictures and videos from top AI models', 'Works with your queue times', 'Or use your own AI through MCP'],
       '<div class="z-vis dots" aria-hidden="true">' + STAGE["sc-agent"].replace('<div class="stage dots" id="sc-agent" aria-hidden="true">', '<div class="stage" id="sc-agent" data-scene="agent" style="min-height:440px">', 1) + '</div>', more=('/mcp', 'Use Claude, ChatGPT or Cursor instead')),
-])
+], '/social-media-scheduler')
 sched_body += section('networks', 'i-send', 'Networks', 'What you can post.', 'Network by network.', 'Capybaroar uses each network\'s official API, so posts go out the way the network expects.',
                       table(['Network', 'Characters', 'Format', 'Needs a picture or video', 'Settings in the composer'],
                             [[net(i) + n, c, w, YES if m else NO, st or NO] for i, n, c, w, m, st in SCHED_NETS], 'What you can post on each network'), gray=True)
@@ -516,7 +519,7 @@ sched_body += CLOSE.format(a='Your next month of posts,', b='planned today.')
 sched_faq = [
     ('Does Capybaroar post on its own?', 'Yes. Once a post is scheduled, Capybaroar publishes it at that time through each network\'s official API. You don\'t need to keep the app open.'),
     ('Which networks can I schedule to?', 'LinkedIn profiles and Pages, Facebook Pages, Instagram, Threads, TikTok, YouTube, X, Pinterest, Bluesky, Mastodon, Discord, Telegram and WordPress.'),
-    ('Can I schedule Instagram Reels and Stories?', 'Yes. Pick Post, Reel or Story in the composer. Reels can have their own cover. Facebook Reels work too.'),
+    ('Can I schedule Instagram Reels and Stories?', 'Yes. Pick Post, Reel or Story in the composer. Reels can have their own cover. Facebook Reels and Stories work too.'),
     ('Can I schedule YouTube videos and TikToks?', 'Yes. YouTube gets its title, tags, visibility and thumbnail. TikTok gets who can watch and whether comments are on.'),
     ('How many posts can I schedule?', 'As many as you like. Every plan has unlimited scheduled posts.'),
     ('What is a posting queue?', 'A set of times you want to post each day. When you add a post to the queue, it takes the next free time.'),
@@ -524,7 +527,7 @@ sched_faq = [
     ('Can my team and clients approve posts?', 'Yes. Turn on approvals for a brand and posts wait for a yes. Clients can approve from a review link without an account.'),
 ]
 open(P + 'social-media-scheduler.html', 'w').write(page('/social-media-scheduler', 'sched', 'Social media scheduler for 14 networks | Capybaroar',
-     'Schedule posts to Instagram, TikTok, LinkedIn, YouTube, X and 7 more networks from one calendar. Queue times, bulk upload and an agent that plans your week. 14-day free trial.',
+     'Schedule posts to Instagram, TikTok, LinkedIn, YouTube, X and 9 more networks from one calendar. Queue times, bulk upload and an agent that plans your week. 14-day free trial.',
      sched_body, sched_faq))
 
 # =====================================================================================================
@@ -535,7 +538,7 @@ def reply_mock():
 <div class="win-h">{face("maya", 22)}Maya Ruiz{net("instagram")}<span class="sub">On: Sourdough drops Friday</span></div>
 <div class="mk-pad">
 <div class="bub rv pop">Do you ship the starter kit to Dallas? Would love one for my mom.</div>
-<div class="sug rv pop"><div class="sug-h">{ico("i-spark")}Suggested reply</div><p>We do! The starter kit ships anywhere in Texas in 2 days. Here's the link to order: crumbandco.com/kit</p></div>
+<div class="sug rv pop"><div class="sug-h">{ico("i-spark")}Suggested reply</div><p>We do! The starter kit ships anywhere in Texas in 2 days. Here's the link to order: leafandloaf.com/kit</p></div>
 <div class="row-end rv pop"><span class="pill">Edit</span><span class="pill dark">{ico("i-send")}Send</span></div>
 </div>
 </div>''')
@@ -555,7 +558,7 @@ def mod_mock():
 def sidebar_mock():
     nav = [('i-calendar', 'Calendar', ''), ('i-inbox', 'Inbox', '<span class="cnt rv pop">12</span>'), ('i-chart', 'Analytics', ''), ('i-link', 'Link in bio', ''), ('i-bot', 'Agent', '')]
     nv = ''.join(f'<div class="sbi{" on" if t == "Inbox" else ""}">{ico(i)}{t}{c}</div>' for i, t, c in nav)
-    done = ''.join(f'<div class="drow rv pop">{face(f, 22)}<span>{n}</span><span class="badge green">Done</span></div>' for f, n in [('leaf', 'leafandloaf'), ('jon', 'Jon Park'), ('rae', 'rae.bakes')])
+    done = ''.join(f'<div class="drow rv pop">{face(f, 22)}<span>{n}</span><span class="badge green">Done</span></div>' for f, n in [('leaf', 'sam.eats'), ('jon', 'Jon Park'), ('rae', 'rae.bakes')])
     return mock(f'''<div class="sbwrap">
 <div class="sb">{nv}</div>
 <div class="win mk-win sbmain"><div class="win-h">Inbox<span class="seg"><span>Open</span><span class="on">Done</span></span></div><div class="mk-pad">{done}</div></div>
@@ -576,7 +579,7 @@ inbox_body += tour([
          ['Like on Facebook, X, LinkedIn Pages, Bluesky and Mastodon', 'Hide on Facebook, Instagram, Threads, YouTube and X', 'Hidden comments stay out of the list', 'Every action goes through the network\'s API'], mod_mock()),
     zrow('i-check-circle', 'Stay on top', 'Mark it done.', 'Keep the list short.', 'Done threads leave your open list. A count in the sidebar shows when something new comes in.',
          ['Open and Done views', 'A count for anything new', 'Shared by your whole team', 'Each brand sees its own threads'], sidebar_mock(), flip=True),
-])
+], '/social-media-inbox')
 inbox_body += section('networks', 'i-send', 'Networks', 'Where the inbox works.', 'Network by network.', 'What you can do depends on what each network\'s API allows.',
                       table(['Network', 'Comments and mentions', 'Messages', 'Like', 'Hide'], [[net(i) + n, a, b, c, d] for i, n, a, b, c, d in INBOX_NETS], 'What the inbox can do on each network')
                       + '<p class="fine">LinkedIn profiles, TikTok, Pinterest and Discord are for posting only.</p>', gray=True)
@@ -620,7 +623,7 @@ def top_mock():
 
 def report_mock():
     return mock(f'''<div class="win mk-win rep">
-<div class="rep-h">{face("owner", 36)}<div><b>Crumb &amp; Co.</b><small>Monthly report, June</small></div></div>
+<div class="rep-h">{face("owner", 36)}<div><b>Leaf &amp; Loaf</b><small>Monthly report, June</small></div></div>
 <div class="n-stats rv pop"><div class="n-stat"><small>Reach</small><b>48.2K</b><em>+18%</em></div><div class="n-stat"><small>Engagements</small><b>3,914</b><em>+11%</em></div><div class="n-stat"><small>New followers</small><b>+612</b><em>+24%</em></div><div class="n-stat"><small>Link clicks</small><b>1,208</b><em>+9%</em></div></div>
 <div class="rep-acts rv pop"><span class="pill">{ico("i-link")}Copy link</span><span class="pill">{ico("i-file")}PDF</span></div>
 <div class="rep-mail rv pop">{ico("i-mail")}<span>Email this report every month to 2 people</span><span class="sw"></span></div>
@@ -638,7 +641,7 @@ ana_body += tour([
          ['Top posts by reach and engagement', 'Compare short video, pictures and text', 'Click counts on every short link', 'Run a winner again with Post again'], top_mock()),
     zrow('i-file', 'Reports', 'Share results', 'in one click.', 'Send a link or a PDF, or email a report every week or month. On Agency, reports carry your logo and color.',
          ['Share as a link or a PDF', 'Report emails every week or month', 'Your logo and color on Agency', 'Clients see results without an account'], report_mock(), flip=True),
-])
+], '/social-media-analytics')
 ana_body += CLOSE.format(a='Know what works,', b='then do more of it.')
 ana_faq = [
     ('Which numbers do I get?', 'Reach, engagements, engagement rate and new followers for each channel, plus your top posts, best formats and best times to post.'),
@@ -662,14 +665,14 @@ def sched_links_mock():
             ('i-link', 'Summer menu', 'Jun 1 to Aug 31', '<span class="badge">Ended</span>')]
     tr = ''.join(f'<div class="e-blk rv pop"><span class="ic2">{ico(i)}</span><div class="bd"><b>{t}</b><small>{d}</small></div>{b}</div>' for i, t, d, b in rows)
     return mock(f'''<div class="win mk-win">
-<div class="win-h">Blocks<span class="sub">crumbandco</span></div>
+<div class="win-h">Blocks<span class="sub">leafandloaf</span></div>
 <div class="e-list">{tr}</div>
 <div class="when rv pop"><span class="pill">{ico("i-clock")}Starts Dec 1, 8:00 AM</span><span class="pill">{ico("i-clock")}Ends Dec 24, 6:00 PM</span></div>
 </div>''')
 
 
 def themes_mock():
-    th = [('t-white', 'owner', 'Crumb &amp; Co.'), ('t-sun', 'rae', 'rae.bakes'), ('t-ink', 'jon', 'Jon Park'), ('t-stone', 'leaf', 'leafandloaf')]
+    th = [('t-white', 'owner', 'Leaf &amp; Loaf'), ('t-sun', 'rae', 'rae.bakes'), ('t-ink', 'jon', 'Jon Park'), ('t-stone', 'leaf', 'sam.eats')]
     out = ''
     for c, f, n in th:
         out += f'<div class="mini {c} rv pop">{face(f, 34)}<b>{n}</b><i></i><i></i><i></i></div>'
@@ -697,7 +700,7 @@ bio_body += tour([
          ['Themes and templates to start from', 'Your own share title and picture', 'Search settings for your page', 'On every plan, the agent builds a first page from your website'], themes_mock()),
     zrow('i-chart', 'Numbers', 'See what people tap.', 'And where they come from.', 'Views and clicks for every block, and the sites and apps that send visitors to your page.',
          ['Views and clicks by day', 'Top links and videos', 'Where your visitors come from', 'Counted privately, without tracking cookies'], sources_mock(), flip=True),
-])
+], '/link-in-bio')
 bio_body += CLOSE.format(a='One link for everything', b='you share.')
 bio_faq = [
     ('Is link in bio in every plan?', 'Yes. Every plan includes link in bio pages with no "Made with Capybaroar" badge, from Solo at $15 a month. You can try it free for 14 days, with no card.'),
@@ -746,7 +749,7 @@ TOOLS = [
 tool_cards = '<ul class="tgrid">' + ''.join(f'<li><span class="ic">{ico(i)}</span><h3>{t}</h3><p>{d}</p><ul class="tools">{"".join(f"<li>{x}</li>" for x in xs)}</ul></li>' for i, t, d, xs in TOOLS) + '</ul>'
 
 mcp_body = f'''<section class="hero f-hero f-hero-mcp">
-<div class="hero-bg dots" aria-hidden="true"></div>
+<div class="hero-bg v-bg" aria-hidden="true"></div>
 <div class="wrap hero-text">
 <p class="tag solid">{ico("i-bot")}MCP and API</p>
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
@@ -819,18 +822,18 @@ def formats_mock():
 def kit_mock():
     avoid = ''.join(f'<span class="badge">{w}</span>' for w in ['artisanal', 'best ever', 'game changer'])
     return mock(f'''<div class="win mk-win">
-<div class="win-h">{ico("i-shield")}Brand kit<span class="sub">Crumb &amp; Co.</span></div>
+<div class="win-h">{ico("i-shield")}Brand kit<span class="sub">Leaf &amp; Loaf</span></div>
 <div class="mk-pad">
 <div class="kit-f rv pop"><small>Voice</small><p>Warm and short, a little funny. Talk like the person behind the counter.</p></div>
 <div class="kit-f rv pop"><small>Words to avoid</small><div class="kit-w">{avoid}</div></div>
-<div class="kit-f rv pop"><small>Always add</small><div class="kit-w"><span class="badge y">#crumbandco</span><span class="badge y">#austinbakery</span></div></div>
+<div class="kit-f rv pop"><small>Always add</small><div class="kit-w"><span class="badge y">#leafandloaf</span><span class="badge y">#austinbakery</span></div></div>
 <div class="kit-chk rv pop"><p>Our <mark>artisanal</mark> rye is back on Friday.</p><span class="badge y">{ico("i-shield")}Word to avoid</span></div>
 </div>
 </div>''')
 
 
 def feature(slug, key, tag, h1a, h1b, lead, stage, rows, extra, close, faqs, title, desc):
-    body = hero(key, tag, h1a, h1b, lead, hero_stage(stage)) + tour(rows) + extra + CLOSE.format(a=close[0], b=close[1])
+    body = hero(key, tag, h1a, h1b, lead, hero_stage(stage, slug)) + tour(rows, slug) + extra + CLOSE.format(a=close[0], b=close[1])
     open(P + slug.strip('/') + '.html', 'w').write(page(slug, key, title, desc, body, faqs))
 
 
@@ -861,7 +864,7 @@ feature('/posting-queue', 'queue', 'Posting queue', 'Set your posting times once
          ['Different times for each day', 'Your workspace\'s time zone', 'Several times a day if you like', 'Change them any time'], queue_mock()),
     zrow('i-send', 'Add to queue', 'Write it.', 'Press Add to queue.', 'The post takes the next free time in the next 8 weeks. No date picking, no gaps.',
          ['Next free time, found for you', 'Bulk uploads can fill the queue', 'RSS feeds and evergreen posts use it too', 'Your AI can find the next free time with MCP'], rows_mock('Queue', 'i-clock', [
-             ('Mon 9:00', ['instagram'], 'Croissant day'), ('Mon 12:30', ['linkedin'], 'Hiring a night baker'), ('Tue 9:00', ['x', 'bluesky'], 'New flour'), ('Tue 12:30', ['tiktok'], 'Next free time')], sub='Crumb &amp; Co.'), flip=True),
+             ('Mon 9:00', ['instagram'], 'Croissant day'), ('Mon 12:30', ['linkedin'], 'Hiring a night baker'), ('Tue 9:00', ['x', 'bluesky'], 'New flour'), ('Tue 12:30', ['tiktok'], 'Next free time')], sub='Leaf &amp; Loaf'), flip=True),
 ], '', ('Set it once.', 'Post every day.'), [
     ('What is a posting queue?', 'A set of times you want to post on each day. When you add a post to the queue, it takes the next free time.'),
     ('How far ahead does the queue look?', 'Up to 8 weeks. If every time in that span is taken, Capybaroar tells you, so you can add more times.'),
@@ -944,10 +947,10 @@ feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'eve
         'Give each client a brand with its own channels, calendar and results. Invite your team with the right role for each person.', 'sc-sched', [
     zrow('i-layers', 'Brands', 'A brand per client.', 'Nothing gets mixed up.', 'Each brand has its own channels, calendar, inbox and reports. A post can only go to one brand\'s channels.',
          ['Own channels, calendar and results', 'Saved channel groups, like All socials', 'Switch brands in one click', 'Pro has 5 brands, Agency has no limit'], rows_mock('Brands', 'i-layers', [
-             ('Crumb &amp; Co.', ['instagram', 'facebook', 'tiktok'], '12 posts this week'), ('Northside Gym', ['instagram', 'youtube'], '8 posts this week'), ('Bloom Florist', ['pinterest', 'instagram'], '5 posts, 2 in review'), ('Lakeview Dental', ['facebook', 'linkedin'], '3 posts this week')])),
+             ('Leaf &amp; Loaf', ['instagram', 'facebook', 'tiktok'], '12 posts this week'), ('Northside Gym', ['instagram', 'youtube'], '8 posts this week'), ('Bloom Florist', ['pinterest', 'instagram'], '5 posts, 2 in review'), ('Lakeview Dental', ['facebook', 'linkedin'], '3 posts this week')])),
     zrow('i-users', 'Team', 'The right access', 'for each person.', 'Owners and admins run the workspace. Editors write posts. On Agency, editors can be limited to the brands they work on.',
          ['Owners, admins, editors and clients', 'Editors limited to their brands on Agency', 'Clients approve without taking a seat', 'Unlimited seats on Pro and Agency'], rows_mock('Team', 'i-users', [
-             ('Owner', ['instagram', 'linkedin'], 'Maya, every brand'), ('Editor', ['tiktok'], 'Leo, Crumb &amp; Co.'), ('Client', ['facebook'], 'Sam, approves Crumb &amp; Co.')]), flip=True),
+             ('Owner', ['instagram', 'linkedin'], 'Maya, every brand'), ('Editor', ['tiktok'], 'Leo, Leaf &amp; Loaf'), ('Client', ['facebook'], 'Sam, approves Leaf &amp; Loaf')]), flip=True),
 ], section('roles', 'i-shield', 'Roles', 'Who can do what.', 'At a glance.', '',
            table(['Role', 'Write and schedule', 'Approve posts', 'Connect channels and invite'], ROLES, 'What each role can do'), gray=True),
    ('Every client,', 'one workspace.'), [
@@ -1012,7 +1015,7 @@ feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', '
 ], '', ('Your week,', 'planned for you.'), [
     ('What can the agent do?', 'Everything you can do in the app through the API: read channels and results, write, schedule and change posts, and make pictures and videos.'),
     ('Will it post without asking?', 'No. It writes drafts unless you ask it to schedule, and asks before deleting.'),
-    ('Which plans have the agent?', 'Creator, Pro and Agency. It uses AI credits.'),
+    ('Which plans have the agent?', 'Every plan, Solo included. It uses your AI credits.'),
     ('Can I use my own AI instead?', 'Yes. Connect Claude, ChatGPT or Cursor with MCP on any plan.'),
 ], 'AI social media agent that plans your posts | Capybaroar',
    'An AI agent that reads your channels, writes a week of posts with pictures and puts them on your calendar as drafts. Works with your queue, approvals and plan limits.')

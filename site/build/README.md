@@ -13,12 +13,14 @@ That runs `build_tools.py`, which runs the others in order. The output goes stra
 | File | Builds |
 |---|---|
 | `build_pages.py` | The nav and footer on every page, the 5 feature pages (`/social-media-scheduler`, `/social-media-inbox`, `/social-media-analytics`, `/link-in-bio`, `/mcp`) and the sitemap |
-| `landing.py` | Run from `build_pages.py`. The zigzag feature tour, "How it works", the pricing band and the live MCP demo on every feature and network page (pricing only on the agent pages). Look in `public/landing.css`, behavior in `public/landing.js` |
+| `landing.py` | Run from `build_pages.py`. The feature tour (tiles with the views from `views.py`), "How it works", the pricing band and the live MCP demo on every feature and network page (pricing only on the agent pages). Look in `public/landing.css`, behavior in `public/landing.js` |
+| `views.py` | The detailed app views in the tour tiles and page heroes. `VIEWS` says which view goes with each tour row, `HEROES` which ones a page opens with. The styles are in `public/views.css`, shared with the homepage |
 | `build_channels.py` | The 11 network pages (`/facebook-post-scheduler` and the rest), `/blog` and `/tools` |
 | `build_tools.py` | The free tools under `/tools/` and the `/tools` index |
 | `tools_text.py`, `tools_plan.py`, `tools_media.py`, `tools_more.py` | The content of each tool page: the tool, the guide and the FAQ |
 | `build_motion.py` | Runs last, from `build_home_v2.py`. Adds `/motion.css` and `/motion.js` to every landing page, the animated calendar closing card, three AI chat cards on each network page, and the six-card AI section (`ai-section.html`) on the homepage, `/mcp` and `/ai-social-media-agent` |
 | `build_recook.py` | Runs after everything else, from `build_home_v2.py`. The homepage's feature tiles (written in `home_tiles.py`), builders section, line figures, moving network row and folded plan lists. Look in `public/home-v3.css`, figures and the motion switch in `public/figures/` |
+| `build_recook.py`, `finish()` | A last pass over every other page: the soft headline background, a line figure on the hubs, API and legal pages, the shared `views.css` and `figure.js`, one motion switch, and any menu icon a hand-written page lacks. Safe to run again |
 | `emoji/` | Emoji data from emojibase-data 18.0.0 (MIT, see `emoji/LICENSE`) |
 
 `site/build/home-base.html` is the source for the parts other pages copy (the sprite of icons and logos, the header, the footer and the live scenes). `build_home_v2.py` turns it into the live homepage, `site/public/index.html`, so run it last and edit the homepage's sections there. The tools' behavior lives in `site/public/tools/tools.js` and the site's shared behavior in `site/public/site.js` and `site/public/nav.js`.

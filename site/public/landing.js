@@ -1,4 +1,4 @@
-/* Landing pages: zigzag tour, live loops in mock cards, How it works, pricing switch and the live MCP demo.
+/* Landing pages: the pricing switch and the live MCP demo.
    Markup comes from site/build/landing.py. Pages work without this file; it only arms and plays. */
 (function(){
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,38 +23,6 @@
   });
 
   if (RM) return;
-
-  /* ---------------- Zigzag tour ---------------- */
-  $$('.zt').forEach(function(zt){
-    var rows = $$('.zt-row', zt), spine = $('.zt-spine', zt);
-    zt.classList.add('armed');
-    rows.forEach(function(r){
-      if (r.getBoundingClientRect().top < innerHeight * 0.85) r.classList.add('in');
-      else seen(r, function(){ r.classList.add('in'); }, null, 0.18);
-    });
-    var tick = false;
-    function onScroll(){
-      if (tick) return; tick = true;
-      requestAnimationFrame(function(){
-        tick = false;
-        var mid = innerHeight * 0.55, b = spine.getBoundingClientRect();
-        spine.style.setProperty('--zp', Math.max(0, Math.min(1, (mid - b.top) / (b.height || 1))).toFixed(3));
-        rows.forEach(function(r){ var q = r.getBoundingClientRect(); r.classList.toggle('on', q.top < mid && q.bottom > mid - 40); });
-      });
-    }
-    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-    /* the picture leans toward the pointer */
-    $$('.z-vis', zt).forEach(function(v){
-      if (matchMedia('(hover: none)').matches) return;
-      v.addEventListener('pointermove', function(e){
-        var r = v.getBoundingClientRect();
-        v.classList.add('lv-tilt');
-        v.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        v.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
-      v.addEventListener('pointerleave', function(){ v.style.setProperty('--px', 0); v.style.setProperty('--py', 0); });
-    });
-  });
 
   /* ---------------- Live loops in mock cards ---------------- */
   var CUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.2-6.3 1.6L9.9 18 5 3z" fill="#171717" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i>';
@@ -188,23 +156,6 @@
     seen(v, m.start, m.stop, 0.35);
   });
 
-  /* ---------------- How it works ---------------- */
-  $$('.hw').forEach(function(hw){
-    var steps = $$('.hw-step', hw), line = $('.hw-line', hw), c = Clock(), n = steps.length;
-    hw.classList.add('armed'); line.style.setProperty('--hp', 0);
-    function go(){
-      hw.classList.add('in'); c.stop(); var i = 0;
-      (function next(){
-        steps.forEach(function(s, j){ s.classList.toggle('cur', j === i); s.classList.toggle('done', j < i); });
-        line.style.setProperty('--hp', n > 1 ? (i / (n - 1)).toFixed(3) : 1);
-        i++;
-        if (i < n) c.at(next, 1500);
-        else c.at(function(){ steps.forEach(function(s){ s.classList.remove('cur', 'done'); }); line.style.setProperty('--hp', 0); c.at(function(){ i = 0; next(); }, 900); }, 2600);
-      })();
-    }
-    seen(hw, function(){ if (!hw._on){ hw._on = true; c.at(go, 300); } }, function(){ hw._on = false; c.stop(); }, 0.4);
-  });
-
   /* ---------------- Live MCP demo ---------------- */
   $$('[data-ml]').forEach(function(ml){
     var sec = ml.closest('.ml-sec'), tabs = $$('.ml-tab', sec), ai = $('.ml-ai', ml), whos = $$('.ml-who', ml);
@@ -292,16 +243,25 @@
         b.textContent = m[1] + (dec ? val.toFixed(dec) : Math.round(val).toLocaleString('en-US')) + m[3];
         if (k < 1) requestAnimationFrame(step); else b.textContent = raw; })(t0);
     }
-    function start(){ if (running) return; running = true; play(); }
+    function still(){ return document.documentElement.classList.contains('still'); }
+    function start(){ if (running || still()) return; running = true; play(); }
     function stop(){ running = false; c.stop(); }
-    tabs.forEach(function(tb, i){ tb.addEventListener('click', function(){ stop(); setApp(i); running = true; play(); }); });
+    tabs.forEach(function(tb, i){ tb.addEventListener('click', function(){ stop(); setApp(i); if (still()) finish(); else start(); }); });
     setApp(0); reset();
-    /* until it plays, show the finished state */
+    /* until it plays, and while the page's motion switch is off, show the finished state */
+    function finish(){
     $$('[data-c],[data-t],[data-r]', ml).forEach(function(x){ x.classList.add('in'); });
     $$('[data-r]', ml).forEach(function(x){ x.classList.add('dev'); });
     $$('.ml-from', ml).forEach(function(x){ x.classList.add('gone'); });
     $$('.ml-tool', ml).forEach(function(x){ x.classList.add('ml-ok'); });
     ws.forEach(function(w){ w.classList.add('on'); }); using.classList.add('done'); ml.setAttribute('data-st', '2');
+    }
+    finish();
+    window.addEventListener('capy:motion', function(e){
+      var r = ml.getBoundingClientRect();
+      if (e.detail){ stop(); type.textContent = ''; type.classList.remove('caret'); ml.classList.remove('busy'); finish(); }
+      else if (r.top < innerHeight && r.bottom > 0) start();
+    });
     seen(ml, start, null, 0.35);
     if (IO) new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting && running){ stop(); } }); }, { threshold: 0 }).observe(ml);
   });
