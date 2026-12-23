@@ -3,26 +3,29 @@
 import Link from "next/link";
 import { Suspense, use, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles } from "lucide-react";
 import { Avatar, Dot, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
 import { Logo } from "./Logo";
 import { NotificationBell } from "./NotificationBell";
+import { MORE, MoreCard, usePerks } from "./Perks";
 import { signOut } from "@/app/login/actions";
 import { switchBrand, switchWorkspace } from "@/app/(app)/actions";
 import type { Brand } from "@/lib/brands";
+import type { PerkKey } from "@/lib/perks";
 import type { Role } from "@/lib/session";
 import type { BellGroup } from "@/lib/notificationGroups";
 import { onInboxCount } from "@/lib/inboxCount";
 
-const ITEMS = [
+/** `perk`: the plan perk a tool needs; its link carries a small lock without it, and still opens. */
+const ITEMS: { href: string; label: string; icon: React.ReactNode; client?: boolean; perk?: PerkKey }[] = [
   { href: "/calendar", label: "Calendar", icon: <CalendarDays />, client: true },
   { href: "/inbox", label: "Inbox", icon: <Inbox /> },
   { href: "/channels", label: "Channels", icon: <Plug /> },
-  { href: "/agents", label: "Agents", icon: <Bot /> },
+  { href: "/agents", label: "Agents", icon: <Bot />, perk: "ai" },
   { href: "/analytics", label: "Analytics", icon: <BarChart3 /> },
-  { href: "/reports", label: "Reports", icon: <FileText /> },
+  { href: "/reports", label: "Reports", icon: <FileText />, perk: "reports" },
   { href: "/media", label: "Media", icon: <ImageIcon /> },
   { href: "/bio", label: "Link in bio", icon: <Link2 /> },
 ];
@@ -83,7 +86,7 @@ function Count({ value }: { value: number | Promise<number> }) {
   );
 }
 
-function NavLink({ href, label, icon, count }: { href: string; label: string; icon: React.ReactNode; count?: number | Promise<number> }) {
+function NavLink({ href, label, icon, count, locked = false }: { href: string; label: string; icon: React.ReactNode; count?: number | Promise<number>; locked?: boolean }) {
   const rail = useRail();
   const path = usePathname();
   const on = path === href || path.startsWith(`${href}/`);
@@ -105,6 +108,7 @@ function NavLink({ href, label, icon, count }: { href: string; label: string; ic
           <Count value={count} />
         </Suspense>
       ) : null}
+      {locked ? <Lock role="img" aria-label="Locked" className="ml-auto size-3! text-faint rail:hidden" /> : null}
       {rail ? <HoverTip text={label} placement="right-start" /> : null}
     </Link>
   );
@@ -117,6 +121,9 @@ const NO_BELL: BellFeed = Promise.resolve({ groups: [], unread: 0 });
 
 export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO_BELL }: { name: string; email: string; workspace: string; switcher: Switcher; inbox?: number | Promise<number>; bell?: BellFeed }) {
   const rail = useRail();
+  const { plan, canUpgrade } = usePerks();
+  const locks = new Set(plan.ahead.flatMap((p) => p.perks.map((k) => k.key)));
+  const more = canUpgrade && plan.ahead.length ? <NavLink href={MORE} label="More to try" icon={<Sparkles />} /> : null;
   return (
     <aside className="flex shrink-0 flex-col gap-2 border-b border-line px-3 pt-2.5 pb-2 md:w-[240px] md:gap-3 md:border-b-0 md:pt-4 md:pb-3 rail:w-[60px] rail:px-2">
       {/* The logo, then the brand. On a phone they share one row with the stacked mark; on a computer the wordmark
@@ -130,17 +137,21 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
       </div>
       <nav aria-label="Main" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:mx-0 md:min-h-0 md:flex-1 md:flex-col md:gap-0.5 md:overflow-y-auto md:px-0 md:pt-2 md:pb-0">
         {ITEMS.filter((n) => switcher.role !== "client" || n.client).map((n) => (
-          <NavLink key={n.href} href={n.href} label={n.label} icon={n.icon} count={n.href === "/inbox" ? inbox : undefined} />
+          <NavLink key={n.href} href={n.href} label={n.label} icon={n.icon} count={n.href === "/inbox" ? inbox : undefined} locked={!!n.perk && locks.has(n.perk)} />
         ))}
         {/* Everyone has Settings: people who don't run the workspace get their own account there (two-step sign-in,
             devices, their data, sign out). */}
         <span className="contents md:hidden">
           <NotificationBell initial={bell} brand={switcher.brand} className={`${item} ${itemOff}`} />
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
+          {more}
         </span>
       </nav>
       <div className="hidden flex-col gap-2 md:flex">
+        <MoreCard />
         <div className="flex flex-col gap-0.5">
+          {/* Collapsed, the card above becomes one more icon. */}
+          <span className="hidden rail:contents">{more}</span>
           <NotificationBell initial={bell} brand={switcher.brand} rail={rail} className={`${item} ${itemOff}`} />
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
         </div>

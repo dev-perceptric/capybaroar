@@ -2,12 +2,13 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Link2, MoreHorizontal, Palette, Pencil, Plus, Star, StarOff, Trash2, Unlink, UserPlus, Users } from "lucide-react";
+import { Link2, Lock, MoreHorizontal, Palette, Pencil, Plus, Star, StarOff, Trash2, Unlink, UserPlus, Users } from "lucide-react";
 import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Field, IconButton, Input, PaneHead, Switch, TextArea } from "./ui";
 import { Modal } from "./Overlay";
 import { FloatingHere, HoverTip } from "./Floating";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
+import { LockedRow, PlanLock, useLock } from "./Perks";
 import { askConfirm, askText, tell } from "./Dialogs";
 import type { Brand } from "@/lib/brands";
 import { MAX_SIGNATURE_NAME, MAX_SIGNATURE_TEXT, type Signature } from "@/lib/signatureRules";
@@ -122,11 +123,13 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
     if (await askConfirm(`Turn off the review link for ${b.name}?`, { body: "The link stops working.", ok: "Turn off", danger: true })) run(() => removeReviewLink(b.id), "Couldn't turn off the link");
   };
   const credits = team.creditLimits;
+  const oneBrand = useLock("brands");
+  const noApprovals = useLock("approvals");
   return (
     <>
       <PaneHead title="Brands" line="Each brand has its own channels, posts and approvals">
-        <Button variant="ghost" size="sm" disabled={busy} onClick={add}>
-          <Plus /> Add a brand
+        <Button variant="ghost" size="sm" disabled={busy} onClick={oneBrand ? oneBrand.peek : add}>
+          {oneBrand ? <Lock /> : <Plus />} Add a brand
         </Button>
       </PaneHead>
       <div className={`relative overflow-x-auto ${CARD}`}>
@@ -155,7 +158,8 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
                 </td>
                 <td className={`${TD} text-right tabular-nums`}>{fmtNum(b.channels)}</td>
                 <td className={TD}>
-                  <Switch on={b.needs_approval} label={`Posts for ${b.name} need approval`} disabled={busy} onChange={(on) => run(() => saveApproval(b.id, on), "Couldn't save")} />
+                  {/* On since a higher plan: the switch stays, so it can still be turned off. */}
+                  {noApprovals && !b.needs_approval ? <PlanLock perk="approvals" /> : <Switch on={b.needs_approval} label={`Posts for ${b.name} need approval`} disabled={busy} onChange={(on) => run(() => saveApproval(b.id, on), "Couldn't save")} />}
                 </td>
                 {credits ? <td className={`${TD} text-right tabular-nums`}>{fmtNum(b.creditsUsed ?? 0)}</td> : null}
                 {credits ? (
@@ -194,6 +198,7 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
             ))}
           </tbody>
         </table>
+        <LockedRow perk="brandLimits" label="Credit limit for each brand" className="border-t border-line" />
       </div>
       {kitFor ? <BrandKitModal brand={kitFor} onClose={() => setKitFor(null)} /> : null}
       {team.signatures ? <SignaturesSection signatures={team.signatures} brands={team.brands} /> : null}
@@ -486,6 +491,7 @@ function BrandLook({ brand }: { brand: Brand }) {
 export function MembersSection({ team }: { team: MembersInfo }) {
   const { run, busy } = useRun();
   const [inviting, setInviting] = useState(false);
+  const justYou = useLock("team");
   const [access, setAccess] = useState<Member | null>(null);
   const remove = async (m: Member) => {
     if (await askConfirm(`Remove ${m.name}?`, { body: `${m.email} loses access to this workspace.`, ok: "Remove", danger: true })) run(() => removeMemberFrom(m.userId), "Couldn't remove");
@@ -510,8 +516,8 @@ export function MembersSection({ team }: { team: MembersInfo }) {
   return (
     <>
       <PaneHead title="Members" line="Who can open this workspace">
-        <Button size="sm" onClick={() => setInviting(true)}>
-          <UserPlus /> Invite
+        <Button size="sm" onClick={justYou ? justYou.peek : () => setInviting(true)}>
+          {justYou ? <Lock /> : <UserPlus />} Invite
         </Button>
       </PaneHead>
       <div className={`relative overflow-x-auto ${CARD}`}>
@@ -636,6 +642,7 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
   const [error, setError] = useState("");
   const [link, setLink] = useState<string | null>(null);
   const [busy, start] = useTransition();
+  const noClients = !!useLock("approvals") && role === "client";
   const send = () =>
     start(async () => {
       setError("");
@@ -671,7 +678,7 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
           <Button type="button" variant="plain" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" form="invite-form" disabled={busy || !email.trim() || (role !== "admin" && brands !== null && !brands.length)}>
+          <Button type="submit" form="invite-form" disabled={busy || noClients || !email.trim() || (role !== "admin" && brands !== null && !brands.length)}>
             {busy ? <Loader /> : null}
             Invite
           </Button>
@@ -692,6 +699,7 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
         <Field label="Role">
           <Select ariaLabel="Role" value={role} onChange={setRole} options={ROLES} />
         </Field>
+        {noClients ? <LockedRow perk="approvals" label="Clients who approve posts" className="rounded-lg bg-paper shadow-track" /> : null}
         {role !== "admin" && team.brands.length > 1 ? (
           <Field label="Brands">
             <BrandPicks brands={team.brands} value={brands} onChange={setBrands} />

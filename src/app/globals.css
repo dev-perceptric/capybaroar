@@ -395,6 +395,21 @@ table {
   background-size: 16px 16px;
 }
 
+/* Line figures (components/Hairline.tsx): white solids, ink outlines, and yellow on the one part that answers the
+   pointer, like the figures on capybaroar.com. */
+.hl {
+  --hairline-plate: var(--bg-primary);
+  --hairline-hi: var(--text-primary);
+  --hairline-edge: var(--text-body);
+  --hairline-mid: var(--text-tertiary);
+  --hairline-lo: var(--text-light);
+  --hairline-stroke: 1.1;
+}
+.hl .sil.hi {
+  fill: var(--signal-9);
+  stroke: var(--on-signal);
+}
+
 /* A plain hairline */
 .ticks {
   height: 1px;

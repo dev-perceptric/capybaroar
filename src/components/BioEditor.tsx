@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Download, ExternalLink, LayoutTemplate, Link2, Sparkles, Trash2 } from "lucide-react";
-import { Badge, Button, CardHead, CopyButton, ErrorNote, Field, IconLink, Input, Panel, Segmented, Switch, TabNav, TextArea, Page as UiPage } from "./ui";
+import { Download, ExternalLink, LayoutTemplate, Link2, Lock, Sparkles, Trash2 } from "lucide-react";
+import { Button, CardHead, CopyButton, ErrorNote, Field, IconLink, Input, Panel, Segmented, Switch, TabNav, TextArea, Page as UiPage } from "./ui";
 import { Modal } from "./Overlay";
 import { Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
 import { Loader } from "./Loader";
+import { PlanLock, useLock } from "./Perks";
 import { askConfirm } from "./Dialogs";
 import { BioCard } from "./BioCard";
 import { BioBlocks, Picture, type EditorPost, type Img } from "./BioBlocks";
@@ -90,6 +91,7 @@ export function BioEditor({
   const [picking, setPicking] = useState<{ title: string; onPick: (id: string) => void } | null>(null);
   const [gallery, setGallery] = useState(false);
   const [building, setBuilding] = useState(false);
+  const noAi = useLock("ai");
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState("");
   // The page as it was before Claude's draft, while the draft waits to be kept or discarded.
@@ -169,8 +171,8 @@ export function BioEditor({
       <Button variant="ghost" onClick={() => setGallery(true)} disabled={busy || aiBusy}>
         <LayoutTemplate /> Templates
       </Button>
-      <Button variant="ghost" onClick={() => setBuilding(true)} disabled={busy || aiBusy}>
-        <Sparkles /> Build with AI
+      <Button variant="ghost" onClick={noAi ? noAi.peek : () => setBuilding(true)} disabled={busy || aiBusy}>
+        {noAi ? <Lock /> : <Sparkles />} Build with AI
       </Button>
     </>
   );
@@ -520,7 +522,7 @@ function SettingsTab({
       <Panel>
         <div className="flex min-h-14 items-center gap-3 px-4 py-2.5">
           <span className="min-w-0 flex-1 text-[13px] font-medium">Made with Capybaroar</span>
-          {badgeOff ? null : <Badge tone="yellow">Pro</Badge>}
+          <PlanLock perk="badge" />
           <Switch on={badgeOff ? draft.badge : true} disabled={!badgeOff} label="Made with Capybaroar" onChange={(badge) => patch({ badge })} />
         </div>
       </Panel>

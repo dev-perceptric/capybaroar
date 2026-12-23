@@ -112,7 +112,7 @@ export function BuildForm({
   if (!agent)
     return (
       <Modal title="Build with AI" onClose={onClose} footer={canUpgrade ? <LinkButton href="/settings?tab=billing">Upgrade</LinkButton> : undefined}>
-        <p className="text-[13px] text-body">Build with AI comes with Pro and Agency.</p>
+        <p className="text-[13px] text-body">Build with AI comes with every paid plan.</p>
       </Modal>
     );
   const ready = !!about.trim() && !busy;

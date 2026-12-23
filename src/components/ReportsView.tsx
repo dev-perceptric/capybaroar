@@ -10,6 +10,7 @@ import { Picture } from "./BioBlocks";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { ToolIntro } from "./ToolIntro";
+import { LockedRow } from "./Perks";
 import { askConfirm, tell } from "./Dialogs";
 import type { Brand } from "@/lib/brands";
 import type { Report, ReportInput } from "@/lib/reports";
@@ -226,7 +227,9 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
                 </div>
               </Field>
             </>
-          ) : null}
+          ) : (
+            <LockedRow perk="whiteLabel" label="Your logo and color" className="rounded-lg bg-paper shadow-track" />
+          )}
           {error ? <p className="text-[12px] text-danger">{error}</p> : null}
         </form>
       </Modal>

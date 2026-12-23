@@ -60,6 +60,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     { label: "Posts this month", used: info.usage.posts, max: cur.postsPerMonth },
     { label: "Members", used: info.usage.members, max: cur.members },
   ];
+  const next = ORDER[ORDER.indexOf(info.plan) + 1];
   const paid = info.effective !== "free" && info.plan !== "free";
   return (
     <>
@@ -134,6 +135,13 @@ export function BillingSection({ info }: { info: BillingInfo }) {
               </ul>
               {info.ready && info.canManage && p.id !== "free" && !current && !info.paying && higher ? (
                 <Button variant={primary ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/checkout", { plan: p.id, interval })}>
+                  {busy === p.id ? <Loader /> : null}
+                  Upgrade
+                </Button>
+              ) : null}
+              {/* Already paying: Stripe's billing page changes the plan they have, so nobody ends up with two. */}
+              {info.ready && info.canManage && info.paying && higher ? (
+                <Button variant={p.id === next ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/portal")}>
                   {busy === p.id ? <Loader /> : null}
                   Upgrade
                 </Button>

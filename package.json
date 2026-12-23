@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
+    "@lucasmarkes/hairline": "0.5.1",
     "@noble/curves": "2.5.1",
     "@noble/hashes": "2.5.1",
     "@remotion/renderer": "4.0.539",

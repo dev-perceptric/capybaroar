@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
 import { Chip, IconButton, Page } from "./ui";
 import { Loader } from "./Loader";
+import { PlanLock } from "./Perks";
 import { Logo } from "./Logo";
 import { Drawing } from "./Drawing";
 import { Floating } from "./Floating";
@@ -207,6 +208,9 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                   <Drawing kind="agent" size={200} />
                   <h2 className="mt-5 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
                   <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
+                  <div className="-mt-3 mb-5 flex justify-center empty:hidden">
+                    <PlanLock perk="ai" />
+                  </div>
                   {box}
                   <div className={`mt-4 grid w-full gap-2.5 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
                     {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((s) => (
