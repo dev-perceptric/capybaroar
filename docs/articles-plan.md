@@ -4,7 +4,7 @@
 
 ## How to work it
 
-- Take the next batch, write its posts, give each a random `publish` time (about 5 a day), then set each row's status to `scheduled <date time> UTC`. The publish workflow (`.github/workflows/publish-posts.yml`) puts each post live when it runs. GitHub's timer for it runs late, so a post can go live a few hours after its time. No one-off tasks or reports per post.
+- Take the next batch, write its posts, give each a random `publish` time (about 5 a day), then set each row's status to `scheduled <date time> UTC`. The publish workflow (`.github/workflows/publish-posts.yml`) waits for each post's time and puts it live about 11 minutes later, which is how long a deploy takes. No one-off tasks or reports per post.
 - Lists, alternatives and versus posts use the listicle build (`docs/blog-listicles.md`): every price and feature comes from captured vendor text in `site/build/listicles/text/`. Tools not yet in `site/build/listicles/tools.json` need a capture first (`node site/build/shots.mjs`).
 - Guides, tutorials, templates, definitions and stats need the long-form post format.
 - Every list and alternatives post recommends more than 10 tools (11 or more), and its title says so. The only exceptions are the brand, creator, trend and agency roundups.

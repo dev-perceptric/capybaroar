@@ -22,8 +22,8 @@ POSTS += lf_load()
 POSTS.sort(key=lambda p: p.get('order', 99))
 
 # Scheduled posts: a post with 'publish': '2026-12-02T14:37:00Z' stays off the site (page, blog index, sitemap,
-# related posts) until that time. .github/workflows/publish-posts.yml rebuilds every 15 minutes and deploys when a
-# post comes due. CAPY_NOW (an ISO time) overrides the clock for checking a schedule.
+# related posts) until that time. .github/workflows/publish-posts.yml (publish_due.py) waits for each post's time, then
+# rebuilds and deploys. CAPY_NOW (an ISO time) overrides the clock for checking a schedule.
 from datetime import datetime, timezone
 NOW = datetime.fromisoformat(os.environ['CAPY_NOW'].replace('Z', '+00:00')) if os.environ.get('CAPY_NOW') else datetime.now(timezone.utc)
 

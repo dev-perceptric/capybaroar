@@ -1,9 +1,12 @@
-# Publishes scheduled blog posts. A post file with 'publish': '<ISO time>' (site/build/listicles/posts/) stays off the
-# site until that time. Every 15 minutes this rebuilds the site; when a post has come due the build output changes, so
-# it commits the new pages and starts "Build images", which deploys them (a push made with GITHUB_TOKEN does not start
-# other workflows on its own, but a workflow_dispatch does). When nothing is due the build changes nothing and the job
-# ends. Costs $0: the repository is public, so Actions minutes are free.
-# GitHub's timer runs late (often a few hours apart), so a post can go live a few hours after its publish time.
+# Publishes scheduled blog posts, each close to its own time. A post with a publish time (site/build/listicles/posts/ and
+# longform/) stays off the site until then. site/build/publish_due.py sleeps until the next post is due, rebuilds the
+# site, commits the new page and starts "Build images", which deploys it (a push made with GITHUB_TOKEN does not start
+# other workflows on its own, but a workflow_dispatch does). The page is live about 11 minutes after its time.
+# GitHub's timer runs hours late (6.9 hours apart in the middle, 26 at worst, in December 2026), so each run starts the
+# next one before the 6-hour limit, and the timer only restarts the chain when a run fails. No post due in the next
+# 24 hours: the run ends. To publish sooner: Actions, Publish scheduled posts, Run workflow (it waits its turn, but the
+# run that is on looks at the branch every 15 minutes anyway).
+# Costs $0: the repository is public, so Actions minutes are free.
 # Actions are pinned to full commit SHAs (the tag each one was at is in the comment).
 name: Publish scheduled posts
 
@@ -23,24 +26,17 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: claude/compassionate-bell-kidk43
-      - name: Build the site
-        run: |
-          # Some build scripts read /home/user/capybaroar/..., the path used on the machines that write posts.
-          sudo mkdir -p /home/user && sudo ln -sfn "$GITHUB_WORKSPACE" /home/user/capybaroar
-          python3 site/build/build_tools.py
-          python3 site/build/build_home_v2.py
-      - name: Commit and deploy if a post came due
+      - name: Publish each post when it is due
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain site/public)" ]; then echo "Nothing due."; exit 0; fi
+          # Some build scripts read /home/user/capybaroar/..., the path used on the machines that write posts.
+          sudo mkdir -p /home/user && sudo ln -sfn "$GITHUB_WORKSPACE" /home/user/capybaroar
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add site/public
-          git commit -m "Publish scheduled posts"
-          git push origin HEAD:claude/compassionate-bell-kidk43
-          gh workflow run build-images.yml --ref claude/compassionate-bell-kidk43
+          python3 site/build/publish_due.py
