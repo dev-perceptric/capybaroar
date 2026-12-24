@@ -155,7 +155,7 @@ function Bell({ initial, brand, rail, className }: { initial: Promise<Feed>; bra
                   ))}
                 </ul>
               ) : (
-                <Empty compact title="No notifications" />
+                <Empty compact figure="dish" title="No notifications" />
               )}
             </div>
           </div>

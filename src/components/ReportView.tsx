@@ -13,7 +13,7 @@ export function ReportView({ report: r }: { report: Report }) {
   const accent = r.white?.accent ?? null;
   const blocks: { key: SectionKey; title: string; note?: string; body: React.ReactNode }[] = [];
   const add = (key: SectionKey, title: string, body: () => React.ReactNode, note?: string) => {
-    if (r.sections.includes(key)) blocks.push({ key, title, note, body: key === "notes" || d ? body() : <Empty compact drawing="dashboards" title="No channels yet" /> });
+    if (r.sections.includes(key)) blocks.push({ key, title, note, body: key === "notes" || d ? body() : <Empty compact figure="plug" title="No channels yet" /> });
   };
   add("summary", "Summary", () => (
     <>

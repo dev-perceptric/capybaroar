@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Rss, Trash2 } from "lucide-react";
-import { Badge, Button, CardHead, Chip, Field, IconButton, Input, Panel, Row, Segmented, Switch, timeAgo } from "./ui";
+import { Badge, Button, CardHead, Chip, Field, IconButton, Input, LinkButton, Panel, Row, Segmented, Switch, timeAgo } from "./ui";
 import { Modal } from "./Overlay";
 import { MultiSelect, Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
@@ -92,7 +92,7 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
           </div>
         </Panel>
       ) : (
-        <ToolIntro drawing="timeline" title="Add your first feed" lead="New items from a blog or news feed become drafts or queued posts, every 30 minutes." action={add("md")} />
+        <ToolIntro figure="slow" title="Add your first feed" lead="New items from a blog or news feed become drafts or queued posts, every 30 minutes." action={channels.length ? add("md") : <LinkButton href="/channels">Connect a channel</LinkButton>} />
       )}
       {editing ? (
         <FeedDialog

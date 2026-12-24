@@ -123,6 +123,20 @@
   --sidebar-width: 240px; --side-panel-width: 500px; --header-height: 48px; --row-height: 32px;
 }
 
+/* `static`: campaign and brand dots name these colors at runtime, so all of them have to be in the stylesheet. */
+@theme inline static {
+  --color-tone-gray: var(--gray-9);
+  --color-tone-blue: var(--blue-9);
+  --color-tone-violet: var(--purple-9);
+  --color-tone-green: var(--green-9);
+  --color-tone-amber: var(--orange-9);
+  --color-tone-red: var(--red-9);
+  --color-tone-turquoise: var(--turquoise-9);
+  --color-tone-sky: var(--sky-9);
+  --color-tone-pink: var(--pink-9);
+  --color-tone-yellow: var(--yellow-9);
+}
+
 /* Tailwind names on the tokens. `inline` keeps the var() so dark mode swaps at runtime. */
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -229,16 +243,6 @@
   --color-blue-soft: var(--blue-3);
 
   /* Solid tones for dots and status edges (a brand's dot, a post's edge on the calendar) */
-  --color-tone-gray: var(--gray-9);
-  --color-tone-blue: var(--blue-9);
-  --color-tone-violet: var(--purple-9);
-  --color-tone-green: var(--green-9);
-  --color-tone-amber: var(--orange-9);
-  --color-tone-red: var(--red-9);
-  --color-tone-turquoise: var(--turquoise-9);
-  --color-tone-sky: var(--sky-9);
-  --color-tone-pink: var(--pink-9);
-  --color-tone-yellow: var(--yellow-9);
 
   /* Corners grow with the size of the thing: tags 6px, inputs and tabs 8px, cards and menus 12px, dialogs 16px.
      Buttons, chips, switches and segmented controls are pills (rounded-full), like Claritia's. */
@@ -285,6 +289,15 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 450;
+}
+
+/* On a touch screen: no gray flash on a tap, no wait for a second tap, a long press on a button doesn't select its
+   words, and text boxes are 16px, because iPhones zoom the whole page into anything smaller. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"], [role="option"] { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable="true"] { font-size: 16px; }
 }
 
 @layer base {
@@ -459,8 +472,9 @@ input[type="checkbox"].toggle:checked::after {
   transform: translateX(12px);
 }
 
-/* Motion (docs/brand.md): three speeds (120, 200, 320ms), two curves (ease-out, spring), transform and opacity only.
-   Motion answers what people do; the only ambient motion is work in progress (loaders). */
+/* Motion: three speeds (120, 150, 280ms), two curves (ease-out, spring), transform and opacity only. Leaving is
+   quicker than arriving. Motion answers what people do; what moves by itself is work in progress (loaders) and the one
+   figure on a screen with nothing on it yet. Menus, dialogs and sheets move with src/lib/motion.ts. */
 
 /* The loader: the mark's four squares blinking in turn. */
 .loader {
@@ -492,12 +506,19 @@ input[type="checkbox"].toggle:checked::after {
 /* Things arriving: rows, panels, menus. */
 .rise { animation: rise var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes appear { from { opacity: 0; } }
 /* Link in bio: the avatar, title and blocks rise in one after another (BioCard sets --d). */
 .bio-rise { animation: bio-rise 520ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes bio-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
 @media (prefers-reduced-motion: reduce) { .bio-rise { animation: none; } }
 .slide-in { animation: slide-in var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes slide-in { from { opacity: 0; transform: translateX(14px); } }
+/* A bar grows from the baseline when its chart arrives. */
+.grow-up { transform-origin: bottom; animation: grow-up var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes grow-up { from { transform: scaleY(0); } }
+@media print { .grow-up, .rise { animation: none; } }
+/* The copy of a closed menu or dialog, fading (leaveBehind): nothing inside it starts over. */
+[data-leaving] * { animation: none !important; transition: none !important; }
 /* A row that just arrived flashes pale yellow and fades to normal. */
 .row-new { animation: rise var(--duration-normal) var(--ease-out) both, row-flash 1.6s ease-out; }
 @keyframes row-flash { from { background: var(--accent-flash); } }
@@ -552,14 +573,16 @@ tr.row-sel > td {
 .burst-bit { position: fixed; z-index: 120; border-radius: 1.5px; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Colors still fade, so a change is easy to follow. Nothing moves or grows. */
   *,
   *::before,
   *::after {
-    transition: none !important;
+    transition-property: color, background-color, border-color, box-shadow, opacity, fill, stroke !important;
   }
-  .loader > i, .bone, .rise, .slide-in, .row-new, .pop-once, .ring-once, .flip-word, .under-draw::after, .quarters .on {
+  .loader > i, .bone, .row-new, .pop-once, .ring-once, .flip-word, .under-draw::after, .quarters .on, .grow-up {
     animation: none !important;
   }
+  .rise, .slide-in { animation: appear var(--duration-fast) ease both !important; }
   .draw-check path { animation: none; stroke-dashoffset: 0; }
 }
 

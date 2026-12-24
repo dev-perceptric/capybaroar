@@ -84,7 +84,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
         cards={usage.map((u) => ({
           label: u.label,
           value: fmtNum(u.used),
-          note: `of ${limit(u.max)}`,
+          note: u.max == null ? "Unlimited" : `of ${limit(u.max)}`,
           tone: u.max != null && u.used >= u.max ? ("red" as const) : undefined,
         }))}
       />

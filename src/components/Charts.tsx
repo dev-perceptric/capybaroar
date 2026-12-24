@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ExternalLink } from "lucide-react";
-import { Avatar, Badge, StatCards } from "./ui";
+import { Avatar, Badge, Empty, StatCards } from "./ui";
+import type { FigureName } from "./Hairline";
 import { NetworkLogo } from "./NetworkLogo";
 import type { Channel } from "@/lib/channels";
 import type { Analytics, BestCell } from "@/lib/analytics";
@@ -89,7 +90,7 @@ export function DayBars({ days, label, unit }: { days: { day: string; value: num
       <div className="flex h-36 items-end gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
         {days.map((d, i) => (
           <div key={d.day} className="flex h-full min-w-0 flex-1 items-end" onMouseEnter={() => setHover(i)}>
-            <div className={`w-full rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px" }} />
+            <div className={`grow-up w-full rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
           </div>
         ))}
       </div>
@@ -166,8 +167,12 @@ export function Formats({ formats }: { formats: Analytics["formats"] }) {
 const TH = "h-10 px-4 text-right font-medium";
 const HEAD = "border-b border-line text-left text-[12px] text-muted";
 
-export function NoResults({ text = "No results in this period yet" }: { text?: string }) {
-  return <p className="rounded-lg border border-dashed border-line-strong px-4 py-10 text-center text-[13px] text-muted">{text}</p>;
+export function NoResults({ text = "No results in this period yet", figure = "plot" }: { text?: string; figure?: FigureName }) {
+  return (
+    <div className="rounded-lg bg-panel shadow-card">
+      <Empty small figure={figure} title={text} />
+    </div>
+  );
 }
 
 /** The posts with the most engagements. */
@@ -227,7 +232,7 @@ export function TopPosts({ top, channels, timezone }: { top: Analytics["top"]; c
 /** Each channel's followers over the period. */
 /** One row per channel: followers and their change, then posts, reach, engagements and rate in the period. */
 export function ChannelTable({ data, channels }: { data: Analytics; channels: Channel[] }) {
-  if (!channels.length) return <NoResults text="No channels yet" />;
+  if (!channels.length) return <NoResults text="No channels yet" figure="plug" />;
   const by = new Map(data.byChannel.map((r) => [r.channelId, r]));
   return (
     <div className={`relative overflow-x-auto ${CARD}`}>

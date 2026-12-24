@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { Check, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Field, IconButton, Input, LinkButton, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
+import { Badge, Button, Chip, Empty, Field, IconButton, Input, LinkButton, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -27,11 +27,11 @@ import { aiFormat, approve, duplicate, loadMedia, newCampaign, reject, remove, r
 import type { Campaign } from "@/lib/campaignRules";
 import { groupChannels, isGroup, selectAll, type ChannelGroup } from "@/lib/groupRules";
 import { Floating } from "./Floating";
+import { useDialogMotion } from "./Overlay";
 import { fmtDateTime } from "@/lib/format";
 import { endUpload, startUpload } from "@/app/(app)/media/actions";
 import { EvergreenButton } from "./Evergreen";
 import { GenerateForm, PendingTile, useGenerations } from "./Generate";
-import { dialogIn, fadeIn } from "@/lib/motion";
 import { read } from "@/lib/read";
 import { keepsArrows } from "@/lib/postNav";
 
@@ -138,7 +138,6 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [busy, start] = useTransition();
   const fileInput = useRef<HTMLInputElement>(null);
   const shell = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
   const sharedArea = useRef<HTMLTextAreaElement>(null);
   const chanArea = useRef<HTMLTextAreaElement>(null);
   const [aiOpen, setAiOpen] = useState(false);
@@ -197,13 +196,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   };
 
   const keys = useRef<(e: KeyboardEvent) => void>(() => {});
-  useLayoutEffect(() => {
-    // Stepping to the post before or after swaps the content in place, without the opening animation.
-    if (still) return;
-    void fadeIn(shell.current);
-    void dialogIn(card.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Stepping to the post before or after swaps the content in place, without the opening or closing animation.
+  useDialogMotion(shell, { still, unless: () => !!document.querySelector("[data-composer]:not([data-leaving])") });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => keys.current(e);
     window.addEventListener("keydown", onKey);
@@ -542,9 +536,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   });
 
   return (
-    <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
+    <div ref={shell} data-composer className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
       <div
-        ref={card}
         className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal"
         onDragOver={(e) => {
           if (locked || !e.dataTransfer.types.includes("Files")) return;
@@ -973,7 +966,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                             })}
                         </div>
                       ) : (
-                        <p className="text-[12px] text-muted">No files yet. Drop some here.</p>
+                        <Empty small figure="drawer" title="No files yet. Drop some here." />
                       )}
                     </div>
                   ) : null}
@@ -1086,7 +1079,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} />
                 )
               ) : (
-                <div className="text-[13px] text-faint">Pick a channel to see the preview</div>
+                <Empty compact figure="phone" title="Pick a channel to see the preview" />
               )}
             </FitBox>
           </aside>
@@ -1095,7 +1088,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         {!locked ? (
           <footer className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-paper px-4 py-3">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-              <input type="datetime-local" aria-label="Publish time" value={when} onChange={(e) => setWhen(e.target.value)} className={`${inputLook} w-[210px] max-w-full`} />
+              <input type="datetime-local" aria-label="Publish time" value={when} onChange={(e) => setWhen(e.target.value)} className={`${inputLook} w-[210px] max-w-full max-md:w-full`} />
               {(best.length ? best : shown ? (popular[shown.network] ?? []) : []).map((b) => {
                 const at = nextAt(b.day, b.hour);
                 return (
@@ -1109,7 +1102,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               size="sm"
               lead="Campaign"
               ariaLabel="Campaign"
-              className="w-56 max-w-full"
+              className="w-56 max-w-full max-md:w-full"
               value={campaignId ?? ""}
               onChange={(v) => void pickCampaign(v)}
               options={[
@@ -1118,10 +1111,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                 { value: NEW_CAMPAIGN, label: "New campaign" },
               ]}
             />
-            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate text-[12px]">
+            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate text-[12px] empty:hidden max-md:basis-full">
               {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length ? <span className="text-warning">{problems[0]}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
             </span>
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            <div className="ml-auto flex items-center justify-end gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
               <Button variant="ghost" disabled={busy} onClick={() => submit("draft")} title={`${mod()}S`}>
                 Save draft
               </Button>

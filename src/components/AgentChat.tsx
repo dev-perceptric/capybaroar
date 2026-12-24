@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
-import { Chip, IconButton, Page } from "./ui";
+import { Chip, Empty, IconButton, Page } from "./ui";
 import { Loader } from "./Loader";
 import { PlanLock } from "./Perks";
 import { Logo } from "./Logo";
-import { Drawing } from "./Drawing";
+import { Hairline } from "./Hairline";
 import { Floating } from "./Floating";
 import { VideoTile } from "./MediaThumb";
 import { Markdown } from "./Markdown";
@@ -204,9 +204,9 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
           <div className="flex h-full min-h-0 flex-col bg-panel">
             {empty ? (
               <div className="min-h-0 flex-1 overflow-y-auto">
-                <div className="rise mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
-                  <Drawing kind="agent" size={200} />
-                  <h2 className="mt-5 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
+                <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
+                  <Hairline name="keyboard" walk="once" className="max-w-[250px]" />
+                  <h2 className="rise mt-1 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
                   <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
                   <div className="-mt-3 mb-5 flex justify-center empty:hidden">
                     <PlanLock perk="ai" />
@@ -222,7 +222,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                           setText(s.text);
                           requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
                         }}
-                        className="flex min-h-24 flex-col items-start gap-2.5 rounded-lg bg-panel p-3 text-left shadow-card transition-shadow duration-[var(--duration-fast)] hover:shadow-hover"
+                        className="flex min-h-24 flex-col items-start gap-2.5 rounded-lg bg-panel p-3 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
                       >
                         <span className="flex size-[30px] items-center justify-center rounded-md bg-paper-deep text-ink [&_svg]:size-4">{s.icon}</span>
                         <span>
@@ -454,7 +454,7 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
           ))}
         </div>
       ) : (
-        <p className="px-0.5 py-3 text-[12px] text-muted">No files yet</p>
+        <Empty small figure="drawer" title="No files yet" />
       )}
     </Floating>
   );

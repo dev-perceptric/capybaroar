@@ -32,6 +32,7 @@ const cache = new Map();
 const toolLogo = (dom) => { if (!cache.has(dom)) cache.set(dom, dataUrl(join(HERE, "cover-logos", `${dom}.png`), "image/png")); return cache.get(dom); };
 
 // A logo on a face w units wide. Networks and AI tools sit in the middle; app icons fill the face with a thin white rim.
+// eslint-disable-next-line react-hooks/rules-of-hooks -- not a React hook, it only shares the prefix
 useLogos((kind, w, o = {}) => {
   if (NETS.includes(kind) || AIS.includes(kind)) { const s = w * (o.pad ?? 0.6), m = (w - s) / 2; return `<g class="logo"><svg x="${r2(m)}" y="${r2(m)}" width="${r2(s)}" height="${r2(s)}" viewBox="0 0 24 24"><use href="#${AIS.includes(kind) ? "a" : "n"}-${kind}"/></svg></g>`; }
   const s = w * (kind === "capybaroar" ? 0.74 : 0.78), m = (w - s) / 2;

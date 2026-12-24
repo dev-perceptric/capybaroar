@@ -197,7 +197,7 @@ export function BioEditor({
       <Page actions={brandPicker}>
         <ErrorNote message={error} className="mx-auto max-w-md" />
         <ToolIntro
-          drawing="lists"
+          figure="phone"
           title={"Link in bio\none page for every profile"}
           lead="Your links and posts on one page at your own address, with every visit and click counted."
           action={

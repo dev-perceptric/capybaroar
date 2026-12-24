@@ -49,13 +49,17 @@ function useConnect(asks: Record<string, Ask>, start: NetworkId | null = null) {
   return { connect, dialog };
 }
 
+/** Every offered network, the ones that can be connected now before the ones that are coming. */
+const readyFirst = (ready: NetworkId[]) => [...OFFERED].sort((a, b) => Number(ready.includes(b.id)) - Number(ready.includes(a.id)));
+
 /** The page's Add channel button: a dialog with every offered network and a search. */
 export function AddChannel({ ready, asks }: { ready: NetworkId[]; asks: Record<string, Ask> }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const { connect, dialog } = useConnect(asks);
   const term = q.trim().toLowerCase();
-  const shown = term ? OFFERED.filter((n) => n.name.toLowerCase().includes(term)) : OFFERED;
+  const all = readyFirst(ready);
+  const shown = term ? all.filter((n) => n.name.toLowerCase().includes(term)) : all;
   const close = () => {
     setOpen(false);
     setQ("");
@@ -206,7 +210,7 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
           <section className="flex flex-col gap-2">
             <p className="label-mono">Add</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {OFFERED.map((n) => {
+              {readyFirst(ready).map((n) => {
                 const on = ready.includes(n.id);
                 return (
                   <div key={n.id} className="flex h-16 items-center gap-3 rounded-lg bg-panel px-4 shadow-card">

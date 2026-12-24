@@ -81,7 +81,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
         first.error ? null : <Loading shape="table" />
       ) : !rows.length ? (
         <Panel>
-          <Empty compact title={filtered ? "No matches" : "No events yet"} />
+          <Empty compact figure={filtered ? "sieve" : "cabinet"} title={filtered ? "No matches" : "No events yet"} />
         </Panel>
       ) : (
         <Panel className="overflow-hidden">

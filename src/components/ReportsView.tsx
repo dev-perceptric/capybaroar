@@ -111,7 +111,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
           </table>
         </div>
       ) : (
-        <ToolIntro drawing="dashboards" title="Make your first report" lead="A brand's results as a link to share or a PDF, emailed every week or month if you like." action={add} />
+        <ToolIntro figure="riffle" title="Make your first report" lead="A brand's results as a link to share or a PDF, emailed every week or month if you like." action={add} />
       )}
       {editing ? (
         <ReportDialog

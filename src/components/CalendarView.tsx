@@ -30,6 +30,8 @@ type Mode = "day" | "week" | "month" | "list";
 
 const DAY = 86400000;
 const HOUR_PX = 64;
+/** The column of hours. */
+const HOURS_PX = 64;
 const CARD_PX = 54;
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -195,14 +197,21 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     const box = head.current?.closest(".overflow-auto") as HTMLElement | null;
     if (box) box.scrollTop = 0;
   }, [mode, anchor]);
-  // The day header sticks just under the toolbar, whose height changes as it wraps.
+  // The day header sticks just under the toolbar, whose height changes as it wraps. Where the days are wider than the
+  // screen, the toolbar keeps the screen's own width and stays put while they scroll sideways under it.
   const head = useRef<HTMLDivElement>(null);
   const [headH, setHeadH] = useState(0);
+  const [boxW, setBoxW] = useState(0);
   useEffect(() => {
     const el = head.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setHeadH(el.offsetHeight));
+    const box = el.closest(".overflow-auto");
+    const ro = new ResizeObserver(() => {
+      setHeadH(el.offsetHeight);
+      setBoxW(box?.clientWidth ?? 0);
+    });
     ro.observe(el);
+    if (box) ro.observe(box);
     return () => ro.disconnect();
   }, []);
 
@@ -242,8 +251,8 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
         ) : null
       }
     >
-      <div className={`flex min-h-full flex-col ${mode === "list" ? "" : "bg-panel"}`} style={{ "--cal-head": `${headH}px` } as React.CSSProperties}>
-        <div ref={head} data-cal-sticky className="sticky top-0 left-0 z-30 border-b border-line bg-panel">
+      <div className={`flex min-h-full flex-col ${mode === "list" ? "" : "bg-panel"} ${mode === "week" || mode === "month" ? "min-w-[840px]" : ""}`} style={{ "--cal-head": `${headH}px` } as React.CSSProperties}>
+        <div ref={head} data-cal-sticky className="sticky top-0 left-0 z-30 border-b border-line bg-panel max-md:w-screen" style={boxW ? { width: boxW } : undefined}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pt-4 pb-3">
             <h2 className="min-w-0 text-[22px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
               {lead} <span className="text-muted">{tail}</span>
@@ -314,7 +323,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
           </div>
         </div>
 
-        <div className="min-h-0 flex-1">
+        <div className={`min-h-0 flex-1 ${mode === "list" ? "flex flex-col" : ""}`}>
           {!ready ? null : mode === "week" || mode === "day" ? (
             <Week anchor={anchor} now={now} posts={shown} byId={byId} onOpen={open} onPick={pick} onDrop={(id, at) => drop(id, at, false)} single={mode === "day"} />
           ) : mode === "month" ? (
@@ -364,7 +373,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
           }}
         />
       ) : null}
-      <Sheet open={campaignSheet} onClose={() => setCampaignSheet(false)} label="Campaigns" title="Campaigns" wide>
+      <Sheet open={campaignSheet} onClose={() => setCampaignSheet(false)} label="Campaigns" title="Campaigns" wide over>
         <CampaignList
           campaigns={campaigns}
           onChange={reloadCampaigns}
@@ -489,10 +498,11 @@ type ViewProps = { anchor: Date; now: Date; posts: PostRow[]; byId: Map<string, 
 /** The week, or with `single` one day, hour by hour. */
 function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false }: ViewProps & { single?: boolean }) {
   const days = single ? [startOfDay(anchor)] : Array.from({ length: 7 }, (_, i) => new Date(startOfWeek(anchor).getTime() + i * DAY));
-  const cols = { gridTemplateColumns: `64px repeat(${days.length}, minmax(0, 1fr))` };
+  const cols = { gridTemplateColumns: `${HOURS_PX}px repeat(${days.length}, minmax(0, 1fr))` };
   const seven = useRef<HTMLDivElement>(null);
-  const thisWeekStart = days.some((d) => sameDay(d, now));
-  // Open at 7 AM, or two hours before now on this week, just under the sticky headers.
+  const thisWeek = days.some((d) => sameDay(d, now));
+  // Open at 7 AM, or two hours before now on this week, just under the sticky headers. Where the week is wider than the
+  // screen (a phone), today comes first, right after the hours.
   useEffect(() => {
     const row = seven.current;
     const box = row?.closest(".overflow-auto") as HTMLElement | null;
@@ -500,15 +510,16 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
     const grid = row.parentElement!.parentElement!;
     const sticky = (box.querySelector("[data-cal-sticky]") as HTMLElement | null)?.offsetHeight ?? 0;
     const head = (grid.previousElementSibling as HTMLElement | null)?.offsetHeight ?? 0;
-    const hour = thisWeekStart ? Math.max(0, new Date().getHours() - 2) : 7;
+    const hour = thisWeek ? Math.max(0, new Date().getHours() - 2) : 7;
     box.scrollTop = grid.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + hour * HOUR_PX - sticky - head - 12;
-  }, [thisWeekStart, anchor]);
+    const today = grid.querySelector<HTMLElement>("[data-today]");
+    box.scrollLeft = today && box.scrollWidth > box.clientWidth ? today.offsetLeft - HOURS_PX : 0;
+  }, [thisWeek, anchor]);
   const nowTop = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX;
-  const thisWeek = days.some((d) => sameDay(d, now));
   return (
     <div className={`${single ? "" : "min-w-[840px]"} pr-6`}>
       <div className="sticky top-[var(--cal-head,0px)] z-20 grid border-r border-b border-line bg-panel" style={cols}>
-        <div />
+        <div className="sticky left-0 z-10 bg-panel" />
         {days.map((d) => {
           const today = sameDay(d, now);
           const n = posts.filter((p) => p.publish_at && sameDay(new Date(p.publish_at), d)).length;
@@ -524,10 +535,10 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
         })}
       </div>
       <div className="relative mb-6 grid border-r border-b border-line" style={cols}>
-        <div className="relative">
+        <div className="sticky left-0 z-[15] bg-panel">
           {HOURS.map((h) => (
             <div key={h} ref={h === 0 ? seven : undefined} className="relative" style={{ height: HOUR_PX }}>
-              {h ? <span className="absolute top-0 right-3 -translate-y-1/2 text-[11px] text-faint tabular-nums">{hourLabel(h)}</span> : null}
+              {h && !(thisWeek && Math.abs(h * HOUR_PX - nowTop) < 15) ? <span className="absolute top-0 right-3 -translate-y-1/2 text-[11px] text-faint tabular-nums">{hourLabel(h)}</span> : null}
             </div>
           ))}
           {thisWeek ? (
@@ -540,7 +551,7 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
           const today = sameDay(d, now);
           const dayPosts = posts.filter((p) => p.publish_at && sameDay(new Date(p.publish_at), d));
           return (
-            <div key={d.toISOString()} className={`relative border-l border-line ${today ? "bg-signal-pale" : isWeekend(d) ? "bg-hover/50" : ""}`}>
+            <div key={d.toISOString()} data-today={today || undefined} className={`relative border-l border-line ${today ? "bg-signal-pale" : isWeekend(d) ? "bg-hover/50" : ""}`}>
               {HOURS.map((h) => {
                 const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h);
                 const past = at.getTime() + 3600000 <= now.getTime();
@@ -653,7 +664,12 @@ const LABEL: Record<PostRow["status"], string> = { draft: "Draft", review: "In r
 const TONE: Record<PostRow["status"], "gray" | "violet" | "yellow" | "green" | "amber" | "red"> = { draft: "gray", review: "violet", scheduled: "yellow", publishing: "yellow", published: "green", partial: "amber", failed: "red", deleted: "gray" };
 
 function List({ posts, byId, onOpen }: { posts: PostRow[]; byId: Map<string, Channel>; onOpen: (p: PostRow) => void }) {
-  if (!posts.length) return <Empty compact drawing="timeline" title="No posts in these 4 weeks" />;
+  if (!posts.length)
+    return (
+      <div className="m-auto w-full">
+        <Empty compact figure="rail" title="No posts in these 4 weeks" />
+      </div>
+    );
   const days = new Map<string, PostRow[]>();
   for (const p of [...posts].sort((a, b) => a.publish_at!.localeCompare(b.publish_at!))) {
     const k = new Date(p.publish_at!).toDateString();
@@ -765,7 +781,7 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
           </table>
         </div>
       ) : (
-        <Empty compact drawing="campaigns" title="No campaigns yet" />
+        <Empty compact figure="hub" title="No campaigns yet" />
       )}
     </div>
   );

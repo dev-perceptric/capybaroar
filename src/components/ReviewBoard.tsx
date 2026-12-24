@@ -26,7 +26,7 @@ export function ReviewBoard({ token, brand, posts }: { token: string; brand: str
         {posts.length ? (
           posts.map((p) => <ReviewItem key={p.id} token={token} post={p} />)
         ) : (
-          <Empty title="Nothing to review" drawing="search">
+          <Empty title="Nothing to review">
             Posts show up here when they&rsquo;re ready for you.
           </Empty>
         )}

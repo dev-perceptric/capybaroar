@@ -1,21 +1,40 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { play as animate, speed } from "@/lib/motion";
 import type { FigureName } from "./hairlineFigures";
 
+export type { FigureName } from "./hairlineFigures";
+
+/** Long enough for a figure to walk all its stops one time (the longest takes about 10 seconds). */
+const ONE_WALK = 10500;
+
 /**
- * A line figure that answers the pointer. It fills its parent's width at 5:4 and never moves by itself: motion in the
- * app answers what people do. The drawing arrives a moment after the page, into a box that already has its size. It's
- * decoration next to a title that says the same thing, so screen readers skip it.
+ * A line figure that answers the pointer. It fills its parent's width at 5:4. `walk` lets it move on its own, for
+ * empty screens: "loop" keeps going, for a tool's first screen, seen a few times ever; "once" goes round one time and
+ * rests, for the empty part of a screen people come back to all day. A pointer takes over either way, and with reduced
+ * motion it rests. Off screen it does no work. It's decoration next to a title that says the same thing, so screen
+ * readers and the Tab key skip it, and it fades in when its file arrives, into a box that already has its size.
  */
-export function Hairline({ name, className = "" }: { name: FigureName; className?: string }) {
+export function Hairline({ name, walk, className = "" }: { name: FigureName; walk?: "loop" | "once"; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let live = true;
-    let figure: { destroy: () => void } | undefined;
+    let figure: { update: (o: { play: boolean }) => void; destroy: () => void } | undefined;
+    let rest: ReturnType<typeof setTimeout> | undefined;
     import("./hairlineFigures").then(
       ({ FIGURES }) => {
-        if (live && box.current) figure = FIGURES[name](box.current, { intensity: 0.7 });
+        const el = box.current;
+        if (!live || !el) return;
+        figure = FIGURES[name](el, { intensity: 0.7, play: !!walk });
+        // One figure (riffle) can be tabbed to. In here a figure is a picture, so focus goes past it.
+        el.removeAttribute("tabindex");
+        void animate(el, [{ opacity: 0, transform: "scale(0.97)" }, { opacity: 1, transform: "none" }], speed.normal());
+        if (walk === "once")
+          rest = setTimeout(() => {
+            figure?.update({ play: false });
+            el.removeAttribute("tabindex");
+          }, ONE_WALK);
       },
       () => {
         /* the drawing didn't load: the words beside it still say everything */
@@ -23,9 +42,10 @@ export function Hairline({ name, className = "" }: { name: FigureName; className
     );
     return () => {
       live = false;
+      clearTimeout(rest);
       figure?.destroy();
     };
-  }, [name]);
+  }, [name, walk]);
   return (
     <div aria-hidden="true" className={`hl aspect-[5/4] w-full ${className}`}>
       <div ref={box} className="size-full" />

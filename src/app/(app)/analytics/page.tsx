@@ -17,7 +17,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     return (
       <Page icon={<BarChart3 />} title="Analytics">
         <ToolIntro
-          drawing="dashboards"
+          figure="plot"
           title="See how your posts do"
           lead="How each channel is growing, and the best times to post."
           action={<LinkButton href="/channels">Connect a channel</LinkButton>}

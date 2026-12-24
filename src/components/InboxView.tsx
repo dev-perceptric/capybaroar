@@ -95,6 +95,10 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
     } else announceInboxCount(r.open);
   };
 
+  /** The list is empty: said once, in the big pane beside it, or in the list's own place on a phone. */
+  const filtered = !!(term || channel || kind);
+  const none = <Empty compact figure={filtered ? "sieve" : status === "open" ? "settle" : "basket"} title={filtered ? "No matches" : status === "open" ? "All answered" : "Nothing done yet"} />;
+
   const keys = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
     keys.current = (e) => {
@@ -174,7 +178,7 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
           {threads.length ? (
             threads.map((t) => <Row key={t.key} row={t} channel={byId.get(t.channelId)} on={picked?.key === t.key} onClick={() => pick(t)} />)
           ) : (
-            <Empty compact drawing={term ? "nomatch" : "replies"} title={term || channel || kind ? "No matches" : status === "open" ? "All answered" : "Nothing done yet"} />
+            <div className="md:hidden">{none}</div>
           )}
         </div>
       </section>
@@ -190,7 +194,7 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
             onSent={() => void refresh()}
           />
         ) : (
-          <Empty compact drawing="inbox" title="Pick a conversation" />
+          <div className="m-auto w-full">{threads.length ? <Empty compact figure="terminal" title="Pick a conversation" /> : none}</div>
         )}
       </section>
     </div>

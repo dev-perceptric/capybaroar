@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { dialogIn, fadeIn, sheetIn } from "@/lib/motion";
+import { dialogIn, dialogOut, fadeIn, fadeOut, leaveBehind, sheetIn, sheetOut } from "@/lib/motion";
 import { X } from "./Icons";
 import { IconButton } from "./ui";
 
@@ -59,14 +59,26 @@ function useOverlay(box: React.RefObject<HTMLElement | null>, on: boolean, onClo
   }, [on, trap, box]);
 }
 
+/** A dialog's opening and closing: the dim layer fades while the card, its first child, grows in, and both leave
+ *  quicker. `still` opens it without moving; `unless` skips the closing when the next one is already there. */
+export function useDialogMotion(layer: React.RefObject<HTMLElement | null>, { still = false, unless }: { still?: boolean; unless?: () => boolean } = {}) {
+  useLayoutEffect(() => {
+    const el = layer.current;
+    if (!still) {
+      void fadeIn(el);
+      void dialogIn(el?.firstElementChild);
+    }
+    return () => leaveBehind(el, (copy) => Promise.all([dialogOut(copy.firstElementChild), fadeOut(copy)]), unless);
+    // It opens once and closes once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
 /** A dialog: a title and close in the header, the body, and buttons in the footer when given. */
 export function Modal({ title, onClose, children, footer, wide = false }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode; wide?: boolean }) {
   const layer = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    void fadeIn(layer.current);
-    void dialogIn(card.current);
-  }, []);
+  useDialogMotion(layer);
   useOverlay(card, true, onClose, true);
   return (
     <div ref={layer} className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-scrim px-4 pt-[10vh] pb-6" onMouseDown={onClose}>
@@ -96,18 +108,31 @@ export function Modal({ title, onClose, children, footer, wide = false }: { titl
  * A side panel, 480px or 640px (`wide`). On wide screens it sits in the layout, or over the content when `over`; on
  * phones it's a bottom sheet over the page. With a `title` it draws its own header and close button.
  */
-export function Sheet({ open, onClose, side = "right", label, title, over = false, wide = false, peek = false, children }: { open: boolean; onClose: () => void; side?: "left" | "right"; label: string; title?: React.ReactNode; over?: boolean; wide?: boolean; peek?: boolean; children: React.ReactNode }) {
+export function Sheet({ open, ...props }: SheetProps & { open: boolean }) {
+  return open ? <SheetPanel {...props} /> : null;
+}
+
+type SheetProps = { onClose: () => void; side?: "left" | "right"; label: string; title?: React.ReactNode; over?: boolean; wide?: boolean; peek?: boolean; children: React.ReactNode };
+
+function SheetPanel({ onClose, side = "right", label, title, over = false, wide = false, peek = false, children }: SheetProps) {
   const panel = useRef<HTMLElement>(null);
-  // It slides in from its edge when it opens (brand motion, 320ms).
+  const dim = useRef<HTMLDivElement>(null);
+  // It slides in from its edge when it opens, and back a little quicker when it closes.
   useLayoutEffect(() => {
-    if (open) void sheetIn(panel.current, side);
-  }, [open, side]);
+    const el = panel.current;
+    const under = dim.current;
+    void fadeIn(under);
+    void sheetIn(el, side);
+    return () => {
+      leaveBehind(under, fadeOut);
+      leaveBehind(el, (copy) => sheetOut(copy, side));
+    };
+  }, [side]);
   // A `peek` sheet floats over a list without dimming it, so another row can be clicked to swap what it shows.
-  useOverlay(panel, open, onClose, over && !peek);
-  if (!open) return null;
+  useOverlay(panel, true, onClose, over && !peek);
   return (
     <>
-      <div className={`fixed inset-0 z-40 bg-scrim ${over && !peek ? "" : "lg:hidden"}`} onMouseDown={onClose} aria-hidden />
+      <div ref={dim} className={`fixed inset-0 z-40 bg-scrim ${over && !peek ? "" : "lg:hidden"}`} onMouseDown={onClose} aria-hidden />
       <aside
         ref={panel}
         aria-label={label}

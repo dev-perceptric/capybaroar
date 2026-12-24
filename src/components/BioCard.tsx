@@ -24,7 +24,7 @@ export function BioCard({ view, frame = false }: { view: BioView; frame?: boolea
   const a = view.appearance;
   const large = a.size === "large";
   const fill = FILLS[a.fill] ?? FILLS.solid;
-  const press = `transition-[box-shadow,transform,opacity,background-color] duration-[var(--duration-fast)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bio-ink)] ${a.fill === "hard" ? "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--bio-ink)]" : a.fill === "glass" ? "hover:bg-[var(--bio-hover)]" : "hover:opacity-90"}`;
+  const press = `transition-[box-shadow,translate,scale,opacity,background-color] duration-[var(--duration-fast)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bio-ink)] ${a.fill === "hard" ? "hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--bio-ink)]" : a.fill === "glass" ? "hover:bg-[var(--bio-hover)]" : "hover:opacity-90"}`;
   const button = `${SHAPES[a.shape]} ${fill} ${press} flex w-full items-center gap-3 px-2 ${large ? "min-h-14 py-2.5 text-[16px]" : "min-h-12 py-2 text-[14px]"}`;
   const card = `${CARDS[a.shape]} ${fill} ${press}`;
   const Main = frame ? "div" : "main";

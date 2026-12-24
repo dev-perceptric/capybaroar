@@ -8,7 +8,7 @@ import { Loader } from "./Loader";
 import { NetworkLogo } from "./NetworkLogo";
 import { MultiSelect } from "./Select";
 import { askConfirm, tell } from "./Dialogs";
-import { dialogIn, fadeIn } from "@/lib/motion";
+import { useDialogMotion } from "./Overlay";
 import { fmtDateTime } from "@/lib/format";
 import { MAX_CSV, parseBulk, TEMPLATE, type BulkChoices, type BulkRow } from "@/lib/bulk";
 import { norm, SOURCE_NAME, type YearLast } from "@/lib/importFormats";
@@ -40,11 +40,7 @@ export function BulkSheet({ channels, onClose, onSaved }: { channels: Channel[];
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    void fadeIn(shell.current);
-    void dialogIn(card.current);
-  }, []);
+  useDialogMotion(shell);
   const close = () => {
     if (busy) return;
     if (saved) onSaved();
@@ -74,7 +70,7 @@ export function BulkSheet({ channels, onClose, onSaved }: { channels: Channel[];
   const work = { busy, setBusy, onSaved: () => setSaved(true) };
   return (
     <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label="Bulk">
-      <div ref={card} className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal">
+      <div className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal">
         <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5">
           <h2 className="text-[16px] font-semibold tracking-[-0.02em]">Bulk</h2>
           <Segmented<Tab>
@@ -194,7 +190,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
       <div className="min-h-0 flex-1 overflow-y-auto" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), void open(e.dataTransfer.files[0]))}>
         {picker}
         <ToolIntro
-          drawing="records"
+          figure="format"
           title={"Import posts\nfrom a CSV file"}
           lead="One row is one post, with the columns date, time, channels, text, media URL and first comment. Files from Buffer and Hootsuite work as they are."
           action={
@@ -463,7 +459,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
       <div className="min-h-0 flex-1 overflow-y-auto" {...drop}>
         {picker}
         <ToolIntro
-          drawing="files"
+          figure="stack"
           title="Drop pictures and videos"
           lead="Each file becomes its own post, spread over your queue or one a day."
           action={

@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AppWindow, BookOpen, KeyRound, Plus, Send, Trash2 } from "lucide-react";
-import { Badge, Button, CardHead, Checkbox, CopyField, Field, IconButton, Input, LinkButton, PaneHead, Panel, Row, Rows, Switch, timeAgo } from "./ui";
+import { Badge, Button, CardHead, Checkbox, CopyField, Empty, Field, IconButton, Input, LinkButton, PaneHead, Panel, Row, Rows, Switch, timeAgo } from "./ui";
 import { HoverTip } from "./Floating";
 import { Modal } from "./Overlay";
 import { askConfirm, askText, tell } from "./Dialogs";
@@ -97,7 +97,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
             ))}
           </div>
         ) : (
-          <p className="px-4 py-6 text-center text-[13px] text-muted">No keys yet</p>
+          <Empty small figure="lockers" title="No keys yet" />
         )}
       </Panel>
       {api.apps.length ? <ConnectedApps apps={api.apps} /> : null}
@@ -246,7 +246,7 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
           </table>
         </div>
       ) : (
-        <p className="px-4 py-6 text-center text-[13px] text-muted">No webhooks yet</p>
+        <Empty small figure="relay" title="No webhooks yet" />
       )}
       {adding ? (
         <Modal

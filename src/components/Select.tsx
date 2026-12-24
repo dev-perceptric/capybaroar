@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { nextDepth } from "./Floating";
+import { nextDepth, PopLayer } from "./Floating";
 import { Check, ChevronsUpDown } from "./Icons";
 
 /** `hint` shows on the right of the menu row (a count); `dot` is a status color drawn before the label. */
@@ -134,38 +133,37 @@ export function Select<T extends string | number>({
         </span>
         <ChevronsUpDown size={13} className="shrink-0 text-faint" />
       </button>
-      {open && pos
-        ? createPortal(
-            <ul
-              ref={menu}
-              data-floating={depth}
-              role="listbox"
-              aria-label={ariaLabel}
-              style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 280 }}
-              className="z-[100] overflow-y-auto rounded-lg bg-panel p-1.5 text-[13px] shadow-menu"
-            >
-              {options.map((o, i) => (
-                <li
-                  key={String(o.value)}
-                  data-i={i}
-                  role="option"
-                  aria-selected={o.value === value}
-                  onMouseEnter={() => setActive(i)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => pickAt(i)}
-                  className={`flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2.5 whitespace-nowrap ${i === active ? "bg-hover" : ""} ${o.value === value ? "font-medium" : ""}`}
-                >
-                  {o.dot ? <span className="size-2 shrink-0 rounded-full" style={{ background: o.dot }} /> : null}
-                  {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
-                  <span className="flex-1">{o.label}</span>
-                  {o.hint ? <span className="font-mono text-[11px] text-faint tabular-nums">{o.hint}</span> : null}
-                  {o.value === value ? <Check size={13} className="shrink-0 text-ink" /> : <span className="w-[13px] shrink-0" />}
-                </li>
-              ))}
-            </ul>,
-            document.body,
-          )
-        : null}
+      {open && pos ? (
+        <PopLayer box={menu} anchor={button}>
+          <ul
+            ref={menu}
+            data-floating={depth}
+            role="listbox"
+            aria-label={ariaLabel}
+            style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 280 }}
+            className="z-[100] overflow-y-auto rounded-lg bg-panel p-1.5 text-[13px] shadow-menu"
+          >
+            {options.map((o, i) => (
+              <li
+                key={String(o.value)}
+                data-i={i}
+                role="option"
+                aria-selected={o.value === value}
+                onMouseEnter={() => setActive(i)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => pickAt(i)}
+                className={`flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2.5 whitespace-nowrap ${i === active ? "bg-hover" : ""} ${o.value === value ? "font-medium" : ""}`}
+              >
+                {o.dot ? <span className="size-2 shrink-0 rounded-full" style={{ background: o.dot }} /> : null}
+                {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
+                <span className="flex-1">{o.label}</span>
+                {o.hint ? <span className="font-mono text-[11px] text-faint tabular-nums">{o.hint}</span> : null}
+                {o.value === value ? <Check size={13} className="shrink-0 text-ink" /> : <span className="w-[13px] shrink-0" />}
+              </li>
+            ))}
+          </ul>
+        </PopLayer>
+      ) : null}
     </>
   );
 }
@@ -267,50 +265,49 @@ export function MultiSelect<T extends string>({
         </span>
         <ChevronsUpDown size={13} className="shrink-0 text-faint" />
       </button>
-      {open && pos
-        ? createPortal(
-            <div ref={menu} data-floating={depth} role="listbox" aria-multiselectable aria-label={ariaLabel} style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 360 }} className="z-[100] flex flex-col rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
-              {options.length > 8 ? <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" className="mb-1 h-8 w-full shrink-0 rounded-sm bg-paper px-2.5 text-[13px] outline-none placeholder:text-faint focus:shadow-focus" /> : null}
-              {allowAll && free.length > 1 ? (
-                <div className="flex shrink-0 justify-between px-1 pb-1">
-                  <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([...new Set([...values, ...free.map((o) => o.value)])])}>
-                    Select all
+      {open && pos ? (
+        <PopLayer box={menu} anchor={button}>
+          <div ref={menu} data-floating={depth} role="listbox" aria-multiselectable aria-label={ariaLabel} style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 360 }} className="z-[100] flex flex-col rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
+            {options.length > 8 ? <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" className="mb-1 h-8 w-full shrink-0 rounded-sm bg-paper px-2.5 text-[13px] outline-none placeholder:text-faint focus:shadow-focus" /> : null}
+            {allowAll && free.length > 1 ? (
+              <div className="flex shrink-0 justify-between px-1 pb-1">
+                <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([...new Set([...values, ...free.map((o) => o.value)])])}>
+                  Select all
+                </button>
+                {values.length ? (
+                  <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([])}>
+                    Clear
                   </button>
-                  {values.length ? (
-                    <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([])}>
-                      Clear
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
-              <div className="min-h-0 overflow-y-auto">
-                {shown.map((o) => {
-                  const why = canPick?.(o.value) ?? null;
-                  const on = values.includes(o.value);
-                  return (
-                    <button
-                      key={String(o.value)}
-                      type="button"
-                      role="option"
-                      aria-selected={on}
-                      disabled={!!why && !on}
-                      title={why ?? undefined}
-                      onClick={() => flip(o.value)}
-                      className="flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      <span className={`flex size-4 shrink-0 items-center justify-center rounded-[4px] ${on ? "bg-signal text-on-signal" : "shadow-input"}`}>{on ? <Check size={11} /> : null}</span>
-                      {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
-                      <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                      {o.hint ? <span className="text-[11px] text-faint">{o.hint}</span> : null}
-                    </button>
-                  );
-                })}
-                {!shown.length ? <p className="px-2.5 py-2 text-[12px] text-muted">No matches</p> : null}
+                ) : null}
               </div>
-            </div>,
-            document.body,
-          )
-        : null}
+            ) : null}
+            <div className="min-h-0 overflow-y-auto">
+              {shown.map((o) => {
+                const why = canPick?.(o.value) ?? null;
+                const on = values.includes(o.value);
+                return (
+                  <button
+                    key={String(o.value)}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    disabled={!!why && !on}
+                    title={why ?? undefined}
+                    onClick={() => flip(o.value)}
+                    className="flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <span className={`flex size-4 shrink-0 items-center justify-center rounded-[4px] ${on ? "bg-signal text-on-signal" : "shadow-input"}`}>{on ? <Check size={11} /> : null}</span>
+                    {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
+                    <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                    {o.hint ? <span className="text-[11px] text-faint">{o.hint}</span> : null}
+                  </button>
+                );
+              })}
+              {!shown.length ? <p className="px-2.5 py-2 text-[12px] text-muted">No matches</p> : null}
+            </div>
+          </div>
+        </PopLayer>
+      ) : null}
     </>
   );
 }

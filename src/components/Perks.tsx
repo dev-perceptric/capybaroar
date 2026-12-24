@@ -129,11 +129,11 @@ function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boo
   );
 }
 
-/** A whole tool the plan doesn't have: its drawing, what it does and the way to it, where the tool would be. */
+/** A whole tool the plan doesn't have: its figure, what it does and the way to it, where the tool would be. */
 export function LockedTool({ perk, canUpgrade }: { perk: LockedPerk; canUpgrade: boolean }) {
   return (
     <section className="rise flex min-h-[calc(100dvh-200px)] flex-col items-center justify-center px-6 py-12 text-center">
-      <Hairline name={FIGURE[perk.key]} className="max-w-[380px]" />
+      <Hairline name={FIGURE[perk.key]} walk="loop" className="max-w-[380px]" />
       <h2 className="mt-4 max-w-md text-[26px] leading-[1.15] font-medium tracking-[-0.03em] text-balance">{perk.title}</h2>
       <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-balance text-muted">{perk.lead}</p>
       {canUpgrade ? (

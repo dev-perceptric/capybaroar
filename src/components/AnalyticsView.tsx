@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Segmented } from "./ui";
+import { Empty, LinkButton, Segmented } from "./ui";
 import { Select } from "./Select";
 import { NetworkLogo } from "./NetworkLogo";
 import { Bars, ChannelTable, Formats, Heatmap, Section, Tiles, TopPosts } from "./Charts";
@@ -19,6 +19,8 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
     router.push(`/analytics?${p}`);
   };
   const shown = channel ? channels.filter((c) => c.id === channel) : channels;
+  // Nothing went out and nothing came in: one figure says so, in place of a page of empty charts.
+  const nothing = !data.current.posts && !data.top.length && data.daily.every((d) => !d.posts && !d.engagement);
   const noStats = data.current.posts > 0 && data.current.withStats === 0;
 
   return (
@@ -53,27 +55,33 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
         </div>
       ) : null}
 
-      <div className="mt-5">
-        <Tiles data={data} />
-      </div>
-      {noStats ? <p className="mt-2 text-[12px] text-muted">Results arrive 1 hour after a post goes out.</p> : null}
+      {nothing ? (
+        <Empty compact figure="plot" title={`No posts out in the last ${data.days} days`} action={<LinkButton href="/calendar">Open the calendar</LinkButton>} />
+      ) : (
+        <>
+          <div className="mt-5">
+            <Tiles data={data} />
+          </div>
+          {noStats ? <p className="mt-2 text-[12px] text-muted">Results arrive 1 hour after a post goes out.</p> : null}
 
-      <Section title="Engagements by day">
-        <Bars daily={data.daily} />
-      </Section>
+          <Section title="Engagements by day">
+            <Bars daily={data.daily} />
+          </Section>
 
-      <div className="grid gap-x-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Section title="Best time to post" note={timezone.replace(/_/g, " ")}>
-          <Heatmap cells={data.best} />
-        </Section>
-        <Section title="What works">
-          <Formats formats={data.formats} />
-        </Section>
-      </div>
+          <div className="grid gap-x-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <Section title="Best time to post" note={timezone.replace(/_/g, " ")}>
+              <Heatmap cells={data.best} />
+            </Section>
+            <Section title="What works">
+              <Formats formats={data.formats} />
+            </Section>
+          </div>
 
-      <Section title="Top posts">
-        <TopPosts top={data.top} channels={channels} timezone={timezone} />
-      </Section>
+          <Section title="Top posts">
+            <TopPosts top={data.top} channels={channels} timezone={timezone} />
+          </Section>
+        </>
+      )}
 
       <Section title="Channels">
         <ChannelTable data={data} channels={shown} />

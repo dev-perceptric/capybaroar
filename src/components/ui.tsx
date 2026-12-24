@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, SearchIcon } from "./Icons";
-import { Drawing, type DrawingKind } from "./Drawing";
+import { Hairline, type FigureName } from "./Hairline";
 import { Tip, useTip } from "./Floating";
 
 import { fmtDate, fmtDateTime } from "@/lib/format";
@@ -217,15 +217,29 @@ export function PaneHead({ title, line, children }: { title: string; line?: stri
   );
 }
 
-/** Nothing to show yet, like Twenty: a blank page with one drawing in the middle, a short title, one line and the
- *  button that makes the first one. `compact` is for a section inside a page instead of the whole page. */
-export function Empty({ title, children, drawing = "search", icon, action, compact = false }: { title: string; children?: React.ReactNode; drawing?: DrawingKind; icon?: string | null; action?: React.ReactNode; compact?: boolean }) {
+/** When a part of a screen arrives after the ones before it: the nth thing in a group with class `rise` waits its turn. */
+export const late = (n: number) => ({ "--d": `${n * 45}ms` }) as React.CSSProperties;
+
+/** Nothing to show yet, like Twenty: a blank page with one line figure in the middle, a short title, one line and the
+ *  button that makes the first one. The figure moves by itself one time, then answers the pointer. `compact` is for a
+ *  section inside a page, `small` for a card or a popup. */
+export function Empty({ title, children, figure = "loupe", action, compact = false, small = false }: { title: string; children?: React.ReactNode; figure?: FigureName; action?: React.ReactNode; compact?: boolean; small?: boolean }) {
   return (
-    <section className={`rise flex flex-col items-center justify-center px-6 text-center ${compact ? "py-12" : "min-h-[calc(100dvh-200px)] py-12"}`}>
-      <Drawing kind={drawing} icon={icon} size={compact ? 150 : 220} />
-      <h2 className="mt-5 text-[16px] font-medium tracking-[-0.01em]">{title}</h2>
-      {children ? <div className="mt-1 max-w-sm text-[13px] text-muted">{children}</div> : null}
-      {action ? <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action}</div> : null}
+    <section className={`flex flex-col items-center justify-center text-center ${small ? "px-4 py-4" : compact ? "px-6 py-10" : "min-h-[calc(100dvh-200px)] px-6 py-10"}`}>
+      <Hairline name={figure} walk="once" className={small ? "max-w-[120px]" : compact ? "max-w-[190px]" : "max-w-[270px]"} />
+      <h2 className={`rise font-medium ${small ? "mt-1 text-[13px] text-muted" : "mt-3 text-[16px] tracking-[-0.01em]"}`} style={late(0)}>
+        {title}
+      </h2>
+      {children ? (
+        <div className="rise mt-1 max-w-sm text-[13px] text-balance text-muted" style={late(1)}>
+          {children}
+        </div>
+      ) : null}
+      {action ? (
+        <div className="rise mt-5 flex flex-wrap items-center justify-center gap-2" style={late(2)}>
+          {action}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -361,7 +375,7 @@ function buttonLook(variant: ButtonVariant, size: ButtonSize) {
             : "text-body hover:bg-hover hover:text-ink";
   // lg: a full-size tap target (44px), for the one action on a signed-out card or a phone screen.
   const box = { sm: "h-7 px-3 text-[12px] [&_svg]:size-3.5", md: "h-[34px] px-4 text-[13px] [&_svg]:size-4", lg: "h-11 px-5 text-[14px] [&_svg]:size-4" }[size];
-  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full leading-none font-medium whitespace-nowrap transition-[background-color,box-shadow,color,opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${tapTall} ${box} ${look}`;
+  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full leading-none font-medium whitespace-nowrap transition-[background-color,box-shadow,color,opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${tapTall} ${box} ${look}`;
 }
 
 /** Buttons are pills: primary is the one dark gray action on a view, ghost is secondary (a soft ring), plain is
@@ -460,7 +474,7 @@ export function TabNav<T extends string>({ value, tabs, onChange, label }: { val
             type="button"
             aria-current={on ? "page" : undefined}
             onClick={() => onChange(t.value)}
-            className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] max-md:h-9 [&_svg]:size-3.5 ${on ? "bg-signal-soft text-ink shadow-picked" : "bg-panel text-body shadow-chip hover:text-ink hover:shadow-pill"}`}
+            className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color,scale] duration-[var(--duration-fast)] active:scale-[0.97] max-md:h-9 [&_svg]:size-3.5 ${on ? "bg-signal-soft text-ink shadow-picked" : "bg-panel text-body shadow-chip hover:text-ink hover:shadow-pill"}`}
           >
             {t.icon}
             {t.label}
@@ -539,7 +553,7 @@ export function Chip({ on, size = "md", dashed = false, className = "", children
       type="button"
       aria-pressed={props.role || props["aria-expanded"] !== undefined || on == null ? undefined : on}
       {...props}
-      className={`inline-flex max-w-full shrink-0 items-center rounded-full whitespace-nowrap transition-[background-color,box-shadow,color,opacity] duration-[var(--duration-fast)] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0 ${tapTall} ${box} ${look} ${className}`}
+      className={`inline-flex max-w-full shrink-0 items-center rounded-full whitespace-nowrap transition-[background-color,box-shadow,color,opacity,scale] duration-[var(--duration-fast)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0 ${tapTall} ${box} ${look} ${className}`}
     >
       {children}
     </button>
@@ -631,7 +645,7 @@ export function IconButton({
       onFocus={on("onFocus")}
       onBlur={on("onBlur")}
       aria-label={label}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${tapRound} ${look} ${className}`}>
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${tapRound} ${look} ${className}`}>
       {children}
       {hover.on && !props.disabled ? <Tip anchor={ref} text={label} placement={at} /> : null}
     </button>
@@ -650,7 +664,7 @@ export function IconLink({ href, label, children, className = "" }: { href: stri
       rel="noreferrer"
       aria-label={label}
       {...hover.handlers}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-[var(--duration-fast)] hover:bg-hover hover:text-ink [&_svg]:size-4 ${tapRound} ${className}`}
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-[background-color,color,scale] duration-[var(--duration-fast)] hover:bg-hover hover:text-ink active:scale-[0.94] [&_svg]:size-4 ${tapRound} ${className}`}
     >
       {children}
       {hover.on ? <Tip anchor={ref} text={label} placement="bottom" /> : null}

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { popIn } from "@/lib/motion";
+import { leaveBehind, popIn, popOut } from "@/lib/motion";
 import { place, type Placement, type Spot } from "@/lib/place";
 
 export type { Placement } from "@/lib/place";
@@ -37,17 +37,8 @@ export function Floating({ anchor, placement = "bottom-start", gap = 4, onClose,
   const own = useRef<HTMLDivElement>(null);
   const box = innerRef ?? own;
   const [spot, setSpot] = useState<Spot | null>(null);
-  // The first time it's placed, it fades in and moves 2px from the side it opened on (brand motion, 120ms).
-  const shown = spot !== null;
-  useEffect(() => {
-    if (!shown) return;
-    const a = anchor.current?.getBoundingClientRect();
-    const b = box.current?.getBoundingClientRect();
-    const from = placement.endsWith("-start") && (placement === "right-start" || placement === "left-start") ? "side" : a && b && b.top < a.top ? "above" : "below";
-    void popIn(box.current, from);
-    // Only on first showing; later moves (scroll, resize) don't animate.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown]);
+  // Only the first time it's placed; later moves (scroll, resize) don't animate.
+  usePop(box, anchor, spot !== null, passive);
   const close = useRef(onClose);
   useEffect(() => {
     close.current = onClose;
@@ -129,6 +120,32 @@ export function Floating({ anchor, placement = "bottom-start", gap = 4, onClose,
     document.body,
   );
 }
+
+/**
+ * Opens a menu out of its anchor and fades it when it closes. A tooltip only opens: it goes at once, and the next one
+ * within a moment is there at once too, so sliding along a row of buttons reads like labels.
+ */
+function usePop(box: React.RefObject<HTMLElement | null>, anchor: React.RefObject<HTMLElement | null>, shown = true, tip = false) {
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!shown || !el) return;
+    if (!(tip && tipsWarm())) void popIn(el, anchor.current?.getBoundingClientRect());
+    return () => {
+      if (tip) tipGone = performance.now();
+      else leaveBehind(el, popOut);
+    };
+  }, [box, anchor, shown, tip]);
+}
+
+/** For a menu that places itself (Select): draws it on <body> with the same opening and closing. */
+export function PopLayer({ box, anchor, children }: { box: React.RefObject<HTMLElement | null>; anchor: React.RefObject<HTMLElement | null>; children: React.ReactNode }) {
+  usePop(box, anchor);
+  return createPortal(children, document.body);
+}
+
+let tipGone = -Infinity;
+const tipsWarm = () => performance.now() - tipGone < 400;
+
 let opened = 0;
 /** A number above every layer open so far. Any portal layer (Select's list too) marks itself with it. */
 export const nextDepth = () => ++opened;
@@ -146,7 +163,7 @@ export function useTip(delay = 300) {
     onPointerEnter: (e: React.PointerEvent) => {
       if (e.pointerType === "touch") return;
       clear();
-      timer.current = setTimeout(() => setOn(true), delay);
+      timer.current = setTimeout(() => setOn(true), tipsWarm() ? 0 : delay);
     },
     onPointerLeave: () => (clear(), setOn(false)),
     onPointerDown: () => (clear(), setOn(false)),
@@ -194,7 +211,7 @@ export function HoverTip({ text, placement = "bottom", wrap, delay = 300, classN
     const enter = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       clearTimeout(t);
-      t = setTimeout(() => setOn(true), delay);
+      t = setTimeout(() => setOn(true), tipsWarm() ? 0 : delay);
     };
     const leave = () => (clearTimeout(t), setOn(false));
     const focus = () => el.matches(":focus-visible") && setOn(true);

@@ -116,7 +116,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
           </div>
         ) : null}
         {shown && !visible.length && !gens.pending.length ? (
-          <Empty compact drawing="nomatch" title="No matches" />
+          <Empty compact figure="sieve" title="No matches" />
         ) : shown ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {gens.pending.map((g) => (
@@ -154,7 +154,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
             ))}
           </div>
         ) : (
-          <ToolIntro drawing="files" title="Add your first file" lead={ai ? "Pictures and videos you upload, and files Capy makes, are ready for any post." : "Pictures and videos you upload here are ready for any post."} action={button} />
+          <ToolIntro figure="drawer" title="Add your first file" lead={ai ? "Pictures and videos you upload, and files Capy makes, are ready for any post." : "Pictures and videos you upload here are ready for any post."} action={button} />
         )}
         {making ? (
           <Modal title="Generate" onClose={() => setMaking(false)} wide>

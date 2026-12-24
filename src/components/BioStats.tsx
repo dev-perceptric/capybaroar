@@ -105,7 +105,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
                   ))}
                 </Rows>
               ) : (
-                <NoResults text="No visits in this period yet" />
+                <NoResults text="No visits in this period yet" figure="dish" />
               )}
             </Section>
           </div>
