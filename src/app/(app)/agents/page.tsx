@@ -4,7 +4,7 @@ import { adminClient } from "@/lib/supabase/server";
 import { aiReady, aiCreditsOf, generationsOf } from "@/lib/generations";
 import { modelOf } from "@/lib/genRules";
 import { mediaThumbs } from "@/lib/media";
-import { actionLabel, attachedNames } from "@/lib/agentTools";
+import { actionLabel, attachedNames, isNote } from "@/lib/agentTools";
 
 type Block = { type: string; id?: string; text?: string; name?: string; input?: Record<string, unknown>; tool_use_id?: string; content?: unknown; is_error?: boolean };
 
@@ -48,6 +48,8 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
       r.blocks.flatMap((b, i): Shown[] => {
         const key = `${r.id}-${i}`;
         if (b.type === "text" && b.text?.trim()) {
+          // The first block is always what the person typed.
+          if (r.role === "user" && i > 0 && isNote(b.text)) return [];
           const files = r.role === "user" ? attachedNames(b.text) : null;
           if (files) return [{ key, role: "files", text: files.join(", "), files }];
           return [{ key, role: r.role as "user" | "assistant", text: b.text }];

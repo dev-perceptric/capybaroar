@@ -66,12 +66,12 @@ test("packs keep a margin and are the only sizes sold", () => {
 test("Claude's tokens become credits at the same markup", () => {
   assert.equal(claudeCents(null), 0);
   assert.equal(claudeCredits({ input_tokens: 0, output_tokens: 0 }), 0);
-  // 10,000 in and 1,000 out: $0.075, so 7.5 cents, so 15 credits.
-  assert.equal(claudeCents({ input_tokens: 10000, output_tokens: 1000 }), 7.5);
-  assert.equal(claudeCredits({ input_tokens: 10000, output_tokens: 1000 }), 15);
-  // Cache reads cost a tenth of input; cache writes a quarter more.
-  assert.equal(claudeCredits({ cache_read_input_tokens: 100000 }), 10);
-  assert.equal(claudeCredits({ cache_creation_input_tokens: 8000 }), 10);
+  // 10,000 in and 1,000 out: $0.03, so 3 cents, so 6 credits.
+  assert.equal(claudeCents({ input_tokens: 10000, output_tokens: 1000 }), 3);
+  assert.equal(claudeCredits({ input_tokens: 10000, output_tokens: 1000 }), 6);
+  // Cache reads cost a twentieth of input; cache writes a quarter more.
+  assert.equal(claudeCredits({ cache_read_input_tokens: 100000 }), 2);
+  assert.equal(claudeCredits({ cache_creation_input_tokens: 8000 }), 4);
   // Missing or broken numbers count as nothing.
   assert.equal(claudeCredits({ input_tokens: -5, output_tokens: null }), 0);
   assert.equal(priceOf(3), 6);

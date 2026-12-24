@@ -3,7 +3,7 @@
 // agent sends to generate_media passes the app's checks, and the chat names each action.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ATTACHED, ATTACH_TOOL, actionLabel, agentTools, attachedNames, capyChoice, systemPrompt } from "../src/lib/agentTools";
+import { ATTACHED, ATTACH_TOOL, actionLabel, agentTools, attachedNames, capyChoice, isNote, messageNote, systemPrompt } from "../src/lib/agentTools";
 import { TOOLS } from "../src/lib/api/mcp";
 import { genRequest } from "../src/lib/genRules";
 
@@ -24,12 +24,12 @@ test("the agent has every API and MCP action, and the media ones only with AI me
 });
 
 test("the instructions ask before deleting and keep drafts by default; media rules only with AI media", () => {
-  const p = systemPrompt(true, "America/New_York", new Date("2026-11-05T12:00:00Z"));
+  const p = systemPrompt(true, "America/New_York");
   assert.match(p, /wait for the user to say yes/);
   assert.match(p, /drafts unless the user clearly asks/);
   assert.match(p, /America\/New_York/);
   assert.match(p, /attach_when_done/);
-  assert.doesNotMatch(systemPrompt(false, "UTC", new Date()), /generate_media/);
+  assert.doesNotMatch(systemPrompt(false, "UTC"), /generate_media/);
 });
 
 test("what the agent sends to generate_media passes the app's checks", () => {
@@ -53,10 +53,21 @@ test("the chat box's Capy choice tells the agent what to make, and Capy picks th
   assert.equal(capyChoice("audio"), "audio");
   assert.equal(capyChoice("gif"), "auto");
   assert.equal(capyChoice(undefined), "auto");
-  assert.match(systemPrompt(true, "UTC", new Date(), "video"), /picked CapyVideo: make a video \(generate_media kind "video"\)/);
-  assert.match(systemPrompt(true, "UTC", new Date(), "auto"), /Leave model out so Capy picks/);
-  assert.doesNotMatch(systemPrompt(true, "UTC", new Date(), "auto"), /For this message the user picked/);
-  assert.doesNotMatch(systemPrompt(false, "UTC", new Date(), "audio"), /CapyAudio/);
+  assert.match(messageNote(true, new Date(), "video"), /picked CapyVideo: make a video \(generate_media kind "video"\)/);
+  assert.match(systemPrompt(true, "UTC"), /Leave model out so Capy picks/);
+  assert.doesNotMatch(messageNote(true, new Date(), "auto"), /For this message the user picked/);
+  assert.doesNotMatch(messageNote(false, new Date(), "audio"), /CapyAudio/);
+});
+
+test("what changes with each message stays out of the instructions, so Claude's cache can reuse them", () => {
+  const p = systemPrompt(true, "UTC", "Brand kit: plain words");
+  assert.match(p, /Brand kit: plain words$/);
+  assert.doesNotMatch(p, /\d{4}-\d{2}-\d{2}T|the user picked/);
+  const note = messageNote(true, new Date("2026-11-05T12:00:00Z"), "auto");
+  assert.match(note, /sent at 2026-11-05T12:00:00\.000Z\.$/);
+  assert.ok(isNote(note));
+  assert.ok(!isNote("Write 5 posts"));
+  assert.equal(attachedNames(note), null);
 });
 
 test("files added with + come back as chips with their names", () => {
