@@ -2,7 +2,7 @@ import "server-only";
 import { adminClient } from "./supabase/server";
 import { providerOf } from "./providers";
 import { supabaseStore } from "./runner";
-import { editTargets, type EditChange, type EditResult, type EditStore, type EditTarget } from "./editor";
+import { editTargets, openTargets, type EditChange, type EditResult, type EditStore, type EditTarget, type LiveCopy } from "./editor";
 import type { Asker } from "./unpublisher";
 import { record, snippet } from "./auditActor";
 
@@ -65,6 +65,11 @@ const store: EditStore = {
   },
   reconnect: (channelId) => supabaseStore.reconnect(channelId),
 };
+
+/** What the editor opens with: each channel's post as it is on its network now. */
+export async function openPost(workspaceId: string, postId: string, by: Asker): Promise<LiveCopy[]> {
+  return openTargets(store, providerOf, await load(workspaceId, postId, by));
+}
 
 /** Change a published post's text and allowed settings on each channel given. One result per change. */
 export async function editPost(workspaceId: string, postId: string, changes: EditChange[], by: Asker): Promise<EditResult[]> {

@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { Check, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Empty, Field, IconButton, Input, LinkButton, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { Badge, Button, Chip, Empty, Field, IconButton, Input, LinkButton, Panel, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -22,8 +22,9 @@ import { defaultSignature, endsWithSignature, overLimits, signatureIn, signature
 import type { Channel } from "@/lib/channels";
 import type { CreatorInfo } from "@/lib/providers/tiktok";
 import type { Comment, PostRow, TargetResult } from "@/lib/posts";
+import type { LiveCopy } from "@/lib/editor";
 import type { Access } from "./CalendarView";
-import { aiFormat, approve, duplicate, loadMedia, newCampaign, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
+import { aiFormat, approve, duplicate, loadMedia, newCampaign, openLive, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
 import type { Campaign } from "@/lib/campaignRules";
 import { groupChannels, isGroup, selectAll, type ChannelGroup } from "@/lib/groupRules";
 import { Floating } from "./Floating";
@@ -106,6 +107,22 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   // A post that went out: its numbers, and editing it on the networks that allow it.
   const [results, setResults] = useState<TargetResult[] | null>(null);
   const [liveEdit, setLiveEdit] = useState(false);
+  const [live, setLive] = useState<Record<string, LiveCopy> | null>(null);
+  // Opens with each post as it is on its network now: people also change them there (YouTube Studio).
+  const openEdit = async () => {
+    if (!post) return;
+    setError("");
+    setLive(null);
+    setLiveEdit(true);
+    const r = await openLive(post.id).catch(() => ({ error: "Couldn't load the post. Try again.", copies: undefined }));
+    if (!r.copies) {
+      setLiveEdit(false);
+      return setError(r.error ?? "Couldn't load the post. Try again.");
+    }
+    const copies = r.copies;
+    setTargets((t) => ({ ...t, ...Object.fromEntries(copies.map((c) => [c.channelId, { text: c.text, settings: c.settings }])) }));
+    setLive(Object.fromEntries(copies.map((c) => [c.channelId, c])));
+  };
   useEffect(() => {
     if (post && wentOut) read("loadResults", post.id).then(setResults, () => setResults([]));
   }, [post, wentOut]);
@@ -233,6 +250,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
   const picked = channels.filter((c) => targets[c.id]);
   const active = picked.find((c) => c.id === tab) ?? null;
+  // The one channel being written for: picked in "Text for", or the only one there is. Its settings show in place;
+  // with several, each channel gets its own settings card.
+  const solo = active ?? (picked.length === 1 ? picked[0] : null);
+  const [openSettings, setOpenSettings] = useState<Record<string, boolean>>({});
 
   // Signatures: the post's brand's and the workspace's. The picked one is the one the shared text ends with.
   const sigBrand = picked[0]?.brand_id ?? null;
@@ -260,21 +281,22 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   // TikTok: what the account may post right now (who can watch, comments, Duet, Stitch), loaded from TikTok.
   const [tiktokInfo, setTiktokInfo] = useState<Record<string, CreatorInfo | { error: string }>>({});
   const tiktokAsked = useRef(new Set<string>());
+  const tiktokIds = (solo ? [solo] : picked).filter((c) => c.network === "tiktok").map((c) => c.id).join(",");
   useEffect(() => {
-    if (active?.network !== "tiktok" || tiktokAsked.current.has(active.id)) return;
-    const id = active.id;
-    tiktokAsked.current.add(id);
-    fetch(`/api/tiktok/creator?channel=${encodeURIComponent(id)}`)
-      .then(async (r) => ((await r.json()) as CreatorInfo | { error: string }))
-      .catch(() => ({ error: "Couldn't reach TikTok" }))
-      .then((info) => {
-        setTiktokInfo((m) => ({ ...m, [id]: info }));
-        // A choice TikTok no longer allows for this account is cleared, so the person picks again.
-        if ("privacy" in info)
-          setTargets((t) => (t[id]?.settings.privacy && !info.privacy.includes(t[id].settings.privacy) ? { ...t, [id]: { ...t[id], settings: { ...t[id].settings, privacy: "" } } } : t));
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active?.id, active?.network]);
+    for (const id of tiktokIds ? tiktokIds.split(",") : []) {
+      if (tiktokAsked.current.has(id)) continue;
+      tiktokAsked.current.add(id);
+      fetch(`/api/tiktok/creator?channel=${encodeURIComponent(id)}`)
+        .then(async (r) => ((await r.json()) as CreatorInfo | { error: string }))
+        .catch(() => ({ error: "Couldn't reach TikTok" }))
+        .then((info) => {
+          setTiktokInfo((m) => ({ ...m, [id]: info }));
+          // A choice TikTok no longer allows for this account is cleared, so the person picks again.
+          if ("privacy" in info)
+            setTargets((t) => (t[id]?.settings.privacy && !info.privacy.includes(t[id].settings.privacy) ? { ...t, [id]: { ...t[id], settings: { ...t[id].settings, privacy: "" } } } : t));
+        });
+    }
+  }, [tiktokIds]);
   const fieldsFor = (c: Channel): NetworkField[] => {
     const fs = networkOf(c.network).fields ?? [];
     const info = c.network === "tiktok" ? tiktokInfo[c.id] : undefined;
@@ -314,6 +336,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         const out: string[] = [];
         if (count(textOf(c)) > limit) out.push(`${c.name}: over ${limit.toLocaleString("en-US")} characters`);
         for (const f of n.fields ?? []) if (f.required && fieldShown(f, targets[c.id]?.settings ?? {}, n.fields) && !targets[c.id]?.settings[f.key]?.trim()) out.push(`${c.name}: ${f.label} is required`);
+        for (const f of n.fields ?? []) if (f.max && count(targets[c.id]?.settings[f.key] ?? "") > f.max) out.push(`${c.name}: ${f.label} is over ${f.max} characters`);
         if (n.thread) thread.forEach((p, i) => count(p.text) > limit && out.push(`${c.name}: post ${i + 2} is over ${limit.toLocaleString("en-US")} characters`));
         return out;
       }),
@@ -354,6 +377,42 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
   const patch = (id: string, p: Partial<Target>) => setTargets((t) => ({ ...t, [id]: { ...t[id], ...p } }));
   const setSetting = (id: string, key: string, value: string) => setTargets((t) => ({ ...t, [id]: { ...t[id], settings: { ...t[id].settings, [key]: value } } }));
+
+  /** A channel's settings that show now. The title is written with the text, so `title` picks it or leaves it out. */
+  const fieldsShown = (c: Channel, title?: boolean) =>
+    fieldsFor(c).filter((f, _i, all) => fieldShown(f, targets[c.id].settings, all) && (title === undefined || (f.key === "title") === title));
+  const settingFields = (c: Channel, fields: NetworkField[]) =>
+    fields.map((f) => (
+      <div key={f.key} data-setting={`${c.id}:${f.key}`} className={f.kind === "select" ? "" : "sm:col-span-2"}>
+        <SettingField
+          f={f}
+          value={targets[c.id].settings[f.key] ?? ""}
+          locked={locked}
+          onChange={(v) => setSetting(c.id, f.key, v)}
+          cover={(library ?? []).find((m) => m.id === targets[c.id].settings[f.key]) ?? null}
+          onPickCover={() => setPicking({ cover: c.id })}
+        />
+      </div>
+    ));
+  /** The first required setting still empty: the warning in the footer goes to it. */
+  const missing = picked.flatMap((c) => fieldsShown(c).filter((f) => f.required && !targets[c.id].settings[f.key]?.trim()).map((f) => ({ c, f, says: `${c.name}: ${f.label} is required` })))[0];
+  const goToMissing = () => {
+    if (!missing) return;
+    if (active && active.id !== missing.c.id) setTab("all");
+    setOpenSettings((o) => ({ ...o, [missing.c.id]: true }));
+    requestAnimationFrame(() => {
+      const box = shell.current?.querySelector(`[data-setting="${CSS.escape(`${missing.c.id}:${missing.f.key}`)}"]`);
+      box?.scrollIntoView({ block: "center" });
+      box?.querySelector<HTMLElement>("input, textarea, button")?.focus({ preventScroll: true });
+    });
+  };
+  const settingsOf = (c: Channel, fields: NetworkField[]) => (
+    <>
+      {c.network === "tiktok" ? <TikTokCreator info={tiktokInfo[c.id]} /> : null}
+      <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">{settingFields(c, fields)}</div>
+      {c.network === "tiktok" ? <TikTokConsent brand={targets[c.id].settings.brand ?? "off"} /> : null}
+    </>
+  );
 
   // AI pictures and videos: attached when their file is in the library.
   const gens = useGenerations(async (mediaId, kind) => {
@@ -593,7 +652,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           {post && access.write ? (
             <>
               {wentOut && !liveEdit && post.post_targets.some((t) => editableTarget(t, channels.find((c) => c.id === t.channel_id))) ? (
-                <Button variant="ghost" size="sm" onClick={() => setLiveEdit(true)}>
+                <Button variant="ghost" size="sm" onClick={() => void openEdit()}>
                   <Pencil size={14} />
                   Edit
                 </Button>
@@ -640,9 +699,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   results={results}
                   editing={liveEdit}
                   drafts={targets}
+                  live={live}
                   onDraft={(id, d) => patch(id, d)}
                   onCancel={() => {
-                    setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: t.text, settings: t.settings ?? {} }])));
+                    setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: live?.[t.channel_id]?.text ?? t.text, settings: live?.[t.channel_id]?.settings ?? t.settings ?? {} }])));
                     setLiveEdit(false);
                   }}
                   onDone={onSaved}
@@ -727,7 +787,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   </div>
                 ) : null}
 
-                {picked.length ? (
+                {picked.length > 1 || active || (solo && targets[solo.id].text != null) ? (
                   <div className="border-t border-line pt-4">
                     <Select<string>
                       size="sm"
@@ -747,10 +807,12 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   </div>
                 ) : null}
 
+                {solo ? settingFields(solo, fieldsShown(solo, true)) : null}
+
                 {active ? (
                   <>
                     <Field
-                      label={`Text for ${active.name}`}
+                      label={active.network === "youtube" ? `Description for ${active.name}` : `Text for ${active.name}`}
                       aside={
                         targets[active.id].text != null && !locked ? (
                           <Button variant="plain" size="sm" className="-my-1" onClick={() => patch(active.id, { text: null })}>
@@ -768,7 +830,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   </>
                 ) : (
                   <>
-                    <Field label="Text">
+                    <Field label={solo?.network === "youtube" ? "Description" : "Text"}>
                       <div className={boxClass}>
                       {!locked ? <TextTools area={sharedArea} network={picked.length === 1 ? picked[0].network : null} brandId={picked[0]?.brand_id ?? null} formats={formats} onFormat={makeFormat} onError={setError} aiOpen={aiOpen} setAiOpen={setAiOpen} /> : null}
                       <textarea
@@ -983,25 +1045,31 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   />
                 ) : null}
 
-                {active?.network === "tiktok" ? <TikTokCreator info={tiktokInfo[active.id]} /> : null}
-
-                {active
-                  ? fieldsFor(active)
-                      .filter((f, _i, all) => fieldShown(f, targets[active.id].settings, all))
-                      .map((f) => (
-                        <SettingField
-                          key={f.key}
-                          f={f}
-                          value={targets[active.id].settings[f.key] ?? ""}
-                          locked={locked}
-                          onChange={(v) => setSetting(active.id, f.key, v)}
-                          cover={(library ?? []).find((m) => m.id === targets[active.id].settings[f.key]) ?? null}
-                          onPickCover={() => setPicking({ cover: active.id })}
-                        />
-                      ))
-                  : null}
-
-                {active?.network === "tiktok" ? <TikTokConsent brand={targets[active.id].settings.brand ?? "off"} /> : null}
+                {solo && fieldsShown(solo, false).length ? (
+                  settingsOf(solo, fieldsShown(solo, false))
+                ) : !solo && picked.some((c) => fieldsShown(c).length) ? (
+                  <div className="flex flex-col gap-2">
+                    <p className="text-[12.5px] font-medium text-body">Channel settings</p>
+                    {picked
+                      .filter((c) => fieldsShown(c).length)
+                      .map((c) => {
+                        const fields = fieldsShown(c);
+                        // Closed until opened, unless something has to be filled in.
+                        const open = openSettings[c.id] ?? fields.some((f) => f.required);
+                        return (
+                          <Panel key={c.id}>
+                            <button type="button" aria-expanded={open} onClick={() => setOpenSettings((o) => ({ ...o, [c.id]: !open }))} className="flex min-h-12 w-full items-center gap-2.5 rounded-lg px-4 py-2 text-left">
+                              <ChannelFace channel={c} size={24} badge={11} />
+                              <span className="min-w-0 truncate text-[13px] font-medium">{c.name}</span>
+                              <span className="flex-1 text-[12px] text-muted">{networkOf(c.network).name}</span>
+                              <ChevronDown size={16} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
+                            </button>
+                            {open ? <div className="flex flex-col gap-4 border-t border-line p-4">{settingsOf(c, fields)}</div> : null}
+                          </Panel>
+                        );
+                      })}
+                  </div>
+                ) : null}
 
                 {comments.length ? (
                   <div className="flex flex-col gap-2 border-t border-line pt-4">
@@ -1112,7 +1180,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               ]}
             />
             <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate text-[12px] empty:hidden max-md:basis-full">
-              {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length ? <span className="text-warning">{problems[0]}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
+              {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length && problems[0] === missing?.says ? <button type="button" onClick={goToMissing} className="text-warning underline underline-offset-2">{problems[0]}</button> : problems.length ? <span className="text-warning">{problems[0]}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
             </span>
             <div className="ml-auto flex items-center justify-end gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
               <Button variant="ghost" disabled={busy} onClick={() => submit("draft")} title={`${mod()}S`}>
@@ -1229,8 +1297,8 @@ function SettingField({ f, value, locked, onChange, cover, onPickCover }: { f: N
       </Field>
     );
   return (
-    <Field label={label}>
-      <Input value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
+    <Field label={label} aside={f.max ? <span className={`text-[12px] tabular-nums ${count(value) > f.max ? "text-danger" : "text-muted"}`}>{count(value)} / {f.max}</span> : null}>
+      <Input aria-label={f.label} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );
 }

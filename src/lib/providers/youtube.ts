@@ -62,6 +62,26 @@ export function youtubeTextProblem(p: Pick<Publishable, "text" | "settings">): s
   return null;
 }
 
+type LiveVideo = { snippet?: Record<string, unknown>; status?: Record<string, unknown> };
+
+/** The video as it is on YouTube now (1 quota unit). */
+async function liveVideo(token: string, id: string): Promise<LiveVideo> {
+  const cur = await call<{ items?: LiveVideo[] }>(`${API}/videos?${qs({ part: "snippet,status", id })}`, { headers: auth(token) }, { what: "YouTube video" });
+  const v = cur.items?.[0];
+  if (!v) throw new PostError("This video is no longer on YouTube");
+  return v;
+}
+
+/** Where each setting lives in a video, for keeping what's on YouTube when the person didn't change it. */
+const LIVE: { key: string; part: "snippet" | "status"; field: string }[] = [
+  { key: "title", part: "snippet", field: "title" },
+  { key: "tags", part: "snippet", field: "tags" },
+  { key: "category", part: "snippet", field: "categoryId" },
+  { key: "privacy", part: "status", field: "privacyStatus" },
+  { key: "for_kids", part: "status", field: "selfDeclaredMadeForKids" },
+  { key: "synthetic", part: "status", field: "containsSyntheticMedia" },
+];
+
 /** The fields of `o` named in `keys` that have a value. */
 const pick = (o: Record<string, unknown> | undefined, keys: string[]) => Object.fromEntries(keys.filter((k) => o?.[k] !== undefined && o?.[k] !== null).map((k) => [k, o![k]]));
 
@@ -146,15 +166,23 @@ export const youtube: Provider = {
   // videos.update (youtube.force-ssl, 50 quota units + 1 for the read). It replaces the whole snippet and status:
   // a writable field left out is wiped, so the video is read first and the fields Capybaroar doesn't set are sent
   // back as they are (default language, embedding, license, public stats; a scheduled time only while private).
+  // People also change videos in YouTube Studio, so a field that wasn't changed here keeps what YouTube has.
   edit: async (s, _channelId, r, p) => {
     const problem = youtubeTextProblem(p);
     if (problem) throw new PostError(problem);
     const token = s.accessToken;
-    type Video = { snippet?: Record<string, unknown>; status?: Record<string, unknown> };
-    const cur = await call<{ items?: Video[] }>(`${API}/videos?${qs({ part: "snippet,status", id: r.id })}`, { headers: auth(token) }, { what: "YouTube video" });
-    const v = cur.items?.[0];
-    if (!v) throw new PostError("This video is no longer on YouTube");
+    const v = await liveVideo(token, r.id);
     const next = videoResource(p);
+    if (r.settings) {
+      for (const { key, part, field } of LIVE) {
+        if ((p.settings[key] ?? "") !== (r.settings[key] ?? "")) continue;
+        const live = v[part]?.[field];
+        // YouTube leaves tags out when there are none; anything else missing keeps the saved value.
+        if (live !== undefined && live !== null) Object.assign(next[part], { [field]: live });
+        else if (key === "tags") next.snippet.tags = [];
+      }
+      if (p.text === r.text && typeof v.snippet?.description === "string") next.snippet.description = v.snippet.description;
+    }
     const keep = ["embeddable", "license", "publicStatsViewable", ...(next.status.privacyStatus === "private" ? ["publishAt"] : [])];
     const body = { id: r.id, snippet: { ...pick(v.snippet, ["defaultLanguage"]), ...next.snippet }, status: { ...pick(v.status, keep), ...next.status } };
     await call(
@@ -162,6 +190,17 @@ export const youtube: Provider = {
       { method: "PUT", headers: { ...auth(token), "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify(body) },
       { what: "YouTube edit" },
     ).catch(reconnectFor("edit"));
+  },
+  current: async (s, _channelId, r) => {
+    const v = await liveVideo(s.accessToken, r.id);
+    const settings: Record<string, string> = {};
+    for (const { key, part, field } of LIVE) {
+      const live = v[part]?.[field];
+      if (key === "tags") settings.tags = Array.isArray(live) ? live.join(", ") : "";
+      else if (typeof live === "boolean") settings[key] = live ? "yes" : "no";
+      else if (typeof live === "string") settings[key] = live;
+    }
+    return { text: typeof v.snippet?.description === "string" ? v.snippet.description : r.text, settings };
   },
   followers: async (s, channelId) => {
     const r = await call<{ items?: Channel[] }>(`${API}/channels?${qs({ part: "statistics", id: channelId })}`, { headers: auth(s.accessToken) }, { what: "YouTube subscribers" });

@@ -5,7 +5,7 @@
 // reconnect; saving is retried; and one post never runs twice at once.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { editTargets, type EditStore, type EditTarget } from "../src/lib/editor";
+import { editTargets, openTargets, type EditStore, type EditTarget } from "../src/lib/editor";
 import { AuthError, PostError, type Provider, type Remote, type Publishable, type Secret } from "../src/lib/providers/types";
 import { networkOf } from "../src/lib/networks";
 
@@ -198,4 +198,37 @@ test("one post never runs twice at once", async () => {
   await assert.rejects(editTargets(store, providers, ts, [{ channelId: "c1", text: "newer", settings: {} }]), /being changed/);
   release();
   assert.equal((await first)[0].result, "edited");
+});
+
+test("a save sends only what changed since the form opened, even when the saved copy moved on meanwhile", async () => {
+  const store = new Memory();
+  const { sent, providers } = fakeProviders(async () => undefined);
+  const ts = [target({ id: "t1", channelId: "c1", network: "youtube", text: "newer text", settings: { title: "Old", tags: "newer" } })];
+  const was = { text: "old text", settings: { title: "Old", tags: "a" } };
+  await editTargets(store, providers, ts, [{ channelId: "c1", text: "old text", settings: { title: "New", tags: "a" }, was }]);
+  assert.equal(sent[0].p.text, "newer text");
+  assert.deepEqual(sent[0].p.settings, { title: "New", tags: "newer" });
+  assert.deepEqual(sent[0].r.settings, { title: "Old", tags: "newer" });
+  // Clearing a setting is a change too.
+  await editTargets(store, providers, ts, [{ channelId: "c1", text: "old text", settings: { title: "Old", tags: "" }, was }]);
+  assert.deepEqual(sent[1].p.settings, { title: "Old" });
+});
+
+test("opening the editor reads the network and saves what it says; a network that fails gives the saved copy and why", async () => {
+  const store = new Memory();
+  const { providers } = fakeProviders(async () => undefined);
+  const settings = { title: "Old", tags: "a", privacy: "public", notify: "yes" };
+  const ts = [target({ id: "t1", channelId: "c1", network: "youtube", settings }), target({ id: "t2", channelId: "c2", network: "mastodon" }), target({ id: "t3", channelId: "c3", network: "youtube", deletedAt: new Date() })];
+  const reading = (current: Provider["current"]) => (n: string) => (n === "youtube" ? { ...providers(n), current } : providers(n));
+  const now = await openTargets(store, reading(async () => ({ text: "live", settings: { title: "Now", tags: "", privacy: "private" } })), ts);
+  assert.deepEqual(now, [
+    { channelId: "c1", text: "live", settings: { title: "Now", privacy: "private", notify: "yes" }, error: null },
+    { channelId: "c2", text: "old text", settings: {}, error: null },
+  ]);
+  assert.deepEqual([...store.saves], [["t1", { text: "live", settings: { title: "Now", privacy: "private", notify: "yes" } }]]);
+  const down = await openTargets(new Memory(), reading(async () => { throw new PostError("gone"); }), ts);
+  assert.deepEqual(down[0], { channelId: "c1", text: "old text", settings, error: "gone" });
+  const out = new Memory();
+  await openTargets(out, reading(async () => { throw new AuthError("expired"); }), ts);
+  assert.deepEqual(out.reconnected, ["c1"]);
 });

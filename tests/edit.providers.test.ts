@@ -75,6 +75,36 @@ test("YouTube: reads the video, sends back the fields it doesn't set, and replac
   assert.equal(JSON.parse(priv[1].body).status.publishAt, "2030-01-01T00:00:00Z");
 });
 
+test("YouTube: what wasn't changed here keeps what's on YouTube, so a video made private in Studio stays private", async () => {
+  const video = {
+    snippet: { title: "Renamed in Studio", description: "Studio text", tags: ["studio"], categoryId: "27" },
+    status: { privacyStatus: "private", publishAt: "2030-01-01T00:00:00Z", selfDeclaredMadeForKids: true, containsSyntheticMedia: true },
+  };
+  const put = async (r: Partial<Remote>, p: Publishable, v: object = video) => JSON.parse((await withFetch((s) => Response.json(s.method === "GET" ? { items: [v] } : {}), () => edit("youtube", secret, "UC1", remote("vid", r), p)))[1].body);
+  const was = { title: "Old", tags: "a", privacy: "public", category: "22", for_kids: "no", synthetic: "no" };
+  assert.deepEqual(await put({ text: "old", settings: was }, change("old", { ...was, title: "New" })), {
+    id: "vid",
+    snippet: { title: "New", description: "Studio text", tags: ["studio"], categoryId: "27" },
+    status: { privacyStatus: "private", publishAt: "2030-01-01T00:00:00Z", selfDeclaredMadeForKids: true, containsSyntheticMedia: true },
+  });
+  // Nothing saved for visibility (a post made through the API) doesn't mean public either.
+  assert.equal((await put({ settings: { title: "Old" } }, change("new", { title: "Old" }))).status.privacyStatus, "private");
+  // What the person did change goes out, and tags YouTube no longer has don't come back.
+  const pub = await put({ settings: { ...was, privacy: "private" } }, change("new", was), { ...video, snippet: { ...video.snippet, tags: undefined } });
+  assert.equal(pub.status.privacyStatus, "public");
+  assert.equal(pub.status.publishAt, undefined);
+  assert.equal(pub.snippet.description, "new");
+  assert.deepEqual(pub.snippet.tags, []);
+});
+
+test("YouTube: the editor opens with the video as it is now", async () => {
+  const video = { snippet: { title: "Now", description: "d", tags: ["a", "b"], categoryId: "27" }, status: { privacyStatus: "unlisted", selfDeclaredMadeForKids: false, containsSyntheticMedia: true } };
+  await withFetch(() => Response.json({ items: [video] }), async () =>
+    assert.deepEqual(await PROVIDERS.youtube.current!(secret, "UC1", remote("vid")), { text: "d", settings: { title: "Now", tags: "a, b", category: "27", privacy: "unlisted", for_kids: "no", synthetic: "yes" } }),
+  );
+  await withFetch(() => Response.json({ items: [] }), () => assert.rejects(PROVIDERS.youtube.current!(secret, "UC1", remote("vid")), /no longer/));
+});
+
 test("YouTube: a bad title is refused before any call; a video that's gone, 401 and 400 are mapped", async () => {
   const none = await withFetch(() => Response.json({}), () => assert.rejects(edit("youtube", secret, "UC1", remote("vid"), change("x", {})), /needs a title/));
   assert.equal(none.length, 0);

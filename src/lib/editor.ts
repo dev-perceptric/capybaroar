@@ -8,6 +8,8 @@
 // - Channels run side by side, each with its own time limit, and nothing one throws gets past it: every channel asked
 //   gives exactly one result. AuthError marks the channel "reconnect", like publishing.
 // - The new text and settings are saved on the channel's row only after the network took them. Saving is tried 3 times.
+// - People also change posts on the network itself. Opening the editor reads each post as it is now (`openTargets`),
+//   and a save carries what the form opened with, so only what the person changed is sent.
 // - One run per post at a time on this server.
 import { AuthError, type Provider, type Secret } from "./providers/types";
 import { networkOf, type NetworkId } from "./networks";
@@ -31,8 +33,11 @@ export type EditTarget = {
   media: number;
 };
 
-/** The new text and settings for one channel, as typed. */
-export type EditChange = { channelId: string; text: string; settings: Record<string, string> };
+/** The new text and settings for one channel, as typed. `was` is what the form opened with: what's the same wasn't changed. */
+export type EditChange = { channelId: string; text: string; settings: Record<string, string>; was?: { text: string; settings: Record<string, string> } };
+
+/** What the editor opens with for one channel. `error`: the network couldn't be read, so this is the last saved copy. */
+export type LiveCopy = { channelId: string; text: string; settings: Record<string, string>; error: string | null };
 
 export type EditResult = {
   channelId: string;
@@ -74,10 +79,12 @@ export function merged(t: EditTarget, c: EditChange, rules: { text: boolean; set
   const settings = { ...t.settings };
   for (const k of rules.settings) {
     const v = (c.settings[k] ?? "").trim();
+    if (c.was && v === (c.was.settings[k] ?? "").trim()) continue;
     if (v) settings[k] = v;
     else delete settings[k];
   }
-  return { text: rules.text ? c.text.trim() : t.text, settings };
+  const typed = rules.text && !(c.was && c.text.trim() === c.was.text.trim());
+  return { text: typed ? c.text.trim() : t.text, settings };
 }
 
 /** Why this change can't go to the network, or null: too long, or a required setting left empty. */
@@ -87,6 +94,39 @@ export function editProblem(t: EditTarget, next: { text: string; settings: Recor
   if ([...next.text].length > n.limit) return `Over ${n.name}'s ${n.limit.toLocaleString("en-US")} characters`;
   for (const f of n.fields ?? []) if (f.required && !(next.settings[f.key] ?? "").trim()) return `${n.name} needs ${f.label.toLowerCase()}`;
   return null;
+}
+
+/**
+ * What the editor opens with: each editable post as it is on its network now, where the network can say, saved here so
+ * the app shows the same. A network that can't be read gives the last saved copy and says why.
+ */
+export async function openTargets(store: EditStore, providers: (network: string) => Provider | null, targets: EditTarget[], timeoutMs = EDIT_TIMEOUT_MS): Promise<LiveCopy[]> {
+  const postId = targets[0]?.postId;
+  if (!postId) return [];
+  if (running.has(postId)) throw new Error("This post is being changed. Try again in a moment.");
+  running.add(postId);
+  try {
+    return await Promise.all(targets.filter((t) => canEdit(t, providers)).map((t) => open(store, providers, t, timeoutMs)));
+  } finally {
+    running.delete(postId);
+  }
+}
+
+async function open(store: EditStore, providers: (network: string) => Provider | null, t: EditTarget, timeoutMs: number): Promise<LiveCopy> {
+  const saved: LiveCopy = { channelId: t.channelId, text: t.text, settings: t.settings, error: null };
+  const p = providers(t.network)!;
+  if (!p.current) return saved;
+  if (t.channelStatus === "reconnect") return { ...saved, error: `Reconnect ${t.channelName} first` };
+  try {
+    const s = await store.secret(t.channelId, p);
+    const now = await within(p.current(s, t.accountId, { id: t.remoteId!, url: t.url, at: t.publishedAt, media: t.media, text: t.text, settings: t.settings }), timeoutMs, `${nameOf(t.network)} didn't answer in time. Try again.`);
+    const settings = Object.fromEntries(Object.entries({ ...t.settings, ...now.settings }).filter(([, v]) => v !== ""));
+    if (now.text !== t.text || !same(settings, t.settings)) await store.saved(t.id, now.text, settings);
+    return { ...saved, text: now.text, settings };
+  } catch (e) {
+    if (e instanceof AuthError) await store.reconnect(t.channelId).catch(() => undefined);
+    return { ...saved, error: messageOf(e) };
+  }
 }
 
 /** Send the changes, side by side. Returns one result per change, in the order given. */
@@ -123,7 +163,7 @@ async function one(store: EditStore, providers: (network: string) => Provider | 
   const p = providers(t.network)!;
   try {
     const s = await store.secret(t.channelId, p);
-    await within(p.edit!(s, t.accountId, { id: t.remoteId!, url: t.url, at: t.publishedAt, media: t.media, text: t.text }, { text: next.text, media: [], settings: next.settings }), timeoutMs, `${nameOf(t.network)} didn't answer in time. Try again.`);
+    await within(p.edit!(s, t.accountId, { id: t.remoteId!, url: t.url, at: t.publishedAt, media: t.media, text: t.text, settings: t.settings }, { text: next.text, media: [], settings: next.settings }), timeoutMs, `${nameOf(t.network)} didn't answer in time. Try again.`);
   } catch (e) {
     if (e instanceof AuthError) await store.reconnect(t.channelId).catch(() => undefined);
     return failed(messageOf(e));
