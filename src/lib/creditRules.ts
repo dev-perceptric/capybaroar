@@ -39,8 +39,9 @@ export const AUTO_TOPUP_BELOW = 200;
 /** A hold older than this was left by a server that stopped mid-action. */
 export const STALE_HOLD_MINUTES = 90;
 
-// Claude Opus token prices in dollars per million tokens. Check: confirm on Anthropic's pricing page.
-export const CLAUDE = { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 };
+// Claude Sonnet 5.6 token prices in dollars per million tokens, for the agent (MODEL in agent.ts), the one feature
+// charged by tokens. Cache writes are a quarter more than input, reads a twentieth of it.
+export const CLAUDE = { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 };
 
 export type TokenUse = { input_tokens?: number | null; output_tokens?: number | null; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null };
 

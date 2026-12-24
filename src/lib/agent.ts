@@ -6,7 +6,7 @@ import type { Ctx } from "./session";
 import { assertCanUseAi } from "./billing";
 import { hold, settle } from "./credits";
 import { AGENT_HOLD, AGENT_MIN, claudeCredits } from "./creditRules";
-import { ATTACHED, agentTools, systemPrompt, type CapyChoice } from "./agentTools";
+import { ATTACHED, agentTools, messageNote, systemPrompt, type CapyChoice } from "./agentTools";
 import { modelOf } from "./genRules";
 import { aiReady, attachToPost, waitForGeneration } from "./generations";
 import { brandKits } from "./brands";
@@ -22,7 +22,8 @@ import type { ApiCtx } from "./api/types";
 // Credits: each message holds AGENT_HOLD when it starts and again each time it has used that much, and is charged
 // what Claude really used (tokens times MARKUP, creditRules.ts) when it ends. When no more can be held, it finishes the
 // step it's on, keeps what it saved, and stops. Files it makes are charged on their own (generations.ts).
-const MODEL = "claude-opus-5-5";
+// Its token prices are CLAUDE in creditRules.ts: change both together.
+const MODEL = "claude-sonnet-5-6";
 // Making a week of posts with a picture each takes more rounds than writing text alone.
 const MAX_TURNS = 20;
 
@@ -107,18 +108,20 @@ async function converse(ctx: Ctx, brandId: string | null, chatId: string | null,
     const { error } = await db.from("agent_messages").insert({ chat_id: id, role: m.role, content: m.content });
     if (error) throw new Error(error.message);
   };
+  const ai = aiReady();
   // Files added with + ride along as a second text block, so the chat shows them as chips and the agent gets their ids.
-  await add({ role: "user", content: [{ type: "text", text }, ...(files.length ? [{ type: "text" as const, text: `${ATTACHED}${files.map((f) => `${f.name} (media id ${f.id})`).join(", ")}` }] : [])] });
+  // The last block has the time and what was picked in the chat box (messageNote), which the chat doesn't show.
+  await add({ role: "user", content: [{ type: "text", text }, ...(files.length ? [{ type: "text" as const, text: `${ATTACHED}${files.map((f) => `${f.name} (media id ${f.id})`).join(", ")}` }] : []), { type: "text", text: messageNote(ai, new Date(), capy, model) }] });
 
   const client = new Anthropic();
-  const ai = aiReady();
   const all = await brandKits(ctx.workspaceId).catch(() => ({}) as Awaited<ReturnType<typeof brandKits>>);
   const kits = Object.entries(all)
     .filter(([id]) => !ctx.brandIds || ctx.brandIds.includes(id))
     .map(([, k]) => kitPrompt(k, k.name))
     .filter(Boolean)
     .join("\n");
-  const system = systemPrompt(ai, ctx.timezone, new Date(), capy, kits, model);
+  const system = systemPrompt(ai, ctx.timezone, kits);
+  const tools = agentTools(ai);
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     if (turn > 0 && !(await meter.room())) {
       await add({ role: "assistant", content: [{ type: "text", text: OUT_OF_CREDITS }] });
@@ -127,10 +130,17 @@ async function converse(ctx: Ctx, brandId: string | null, chatId: string | null,
     const res = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 16000,
-      system,
-      tools: agentTools(ai),
+      // Two cache marks: the tools and instructions, shared by the workspace's chats, and the whole conversation so
+      // far, so each round pays full price only for what's new.
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      cache_control: { type: "ephemeral" },
+      tools,
       messages: messages as Anthropic.Beta.BetaMessageParam[],
-      betas: ["server-side-fallback-2026-07-01"],
+      output_config: { effort: "medium" },
+      // Sonnet refuses earlier thinking when the instructions or tools changed since (a new brand kit, a release, a
+      // chat from before this). drop_block leaves that thinking out, so the chat goes on.
+      thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } },
+      betas: ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"],
       // A request a safety check declines is re-run on Anthropic's recommended fallback model.
       ...({ fallbacks: "default" } as object),
     } as Anthropic.Beta.MessageCreateParamsNonStreaming);
