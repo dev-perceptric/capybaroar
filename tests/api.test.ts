@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ApiError, MAX_BATCH, MAX_BULK, bulkBody, days, deleteArgs, postFields, postList, range, retryArgs, retryBody } from "../src/lib/api/input";
-import { RetryError, retryChannels } from "../src/lib/retryRules";
+import { RetryError, fixedTargets, retryChannels } from "../src/lib/retryRules";
 import { RateLimit } from "../src/lib/api/limit";
 import { TOOLS, VERSIONS, handleMcp } from "../src/lib/api/mcp";
 import type { ApiPost, Ops } from "../src/lib/api/types";
@@ -123,8 +123,8 @@ function fakeOps(over: Partial<Ops> = {}): Ops & { created: string[]; calls: str
     setWebhook: async (id, enabled) => ({ id, url: "https://x.test/", events: [], enabled, failures: 0, last_status: null, last_error: null, last_delivered_at: null, created_at: AT }),
     deleteWebhook: async () => undefined,
     testWebhook: async () => undefined,
-    retry: async (id, channelIds) => {
-      calls.push(`retry:${id}:${channelIds ? channelIds.join(",") : "all"}`);
+    retry: async (id, channelIds, fixes = {}) => {
+      calls.push(`retry:${id}:${channelIds ? channelIds.join(",") : "all"}${Object.keys(fixes).length ? `:${JSON.stringify(fixes)}` : ""}`);
       return post(id);
     },
     notifications: async (q) => {
@@ -296,8 +296,8 @@ test("retrying: every failed channel, or picked ones that are in the post and fa
   assert.deepEqual(retryArgs(`${A},${B}`), { channelIds: [A, B] });
   throwsBad(() => retryArgs([]), /at least one channel/);
   throwsBad(() => retryArgs(["abc"]), /channel_ids must be an id/);
-  assert.deepEqual(retryBody({}), { channelIds: null });
-  assert.deepEqual(retryBody({ channel_ids: [B] }), { channelIds: [B] });
+  assert.deepEqual(retryBody({}), { channelIds: null, fixes: {} });
+  assert.deepEqual(retryBody({ channel_ids: [B] }), { channelIds: [B], fixes: {} });
   throwsBad(() => retryBody({ channel_ids: [B], mode: "now" }), /Unknown field "mode"/);
   throwsBad(() => retryBody("x"), /JSON object/);
 });
@@ -310,7 +310,8 @@ test("MCP: retry_failed_post checks the id and channels before it reaches the ac
   await call(ops, "retry_failed_post", { id: A, channel_ids: [B] });
   assert.equal((await call(ops, "retry_failed_post", { id: "nope" })).result.isError, true);
   assert.equal((await call(ops, "retry_failed_post", { id: A, channel_ids: ["x"] })).result.isError, true);
-  assert.deepEqual(ops.calls, [`retry:${A}:all`, `retry:${A}:${B}`]);
+  await call(ops, "retry_failed_post", { id: A, channel_ids: [B], settings: { [B]: { title: "Short" } } });
+  assert.deepEqual(ops.calls, [`retry:${A}:all`, `retry:${A}:${B}`, `retry:${A}:${B}:{"${B}":{"settings":{"title":"Short"}}}`]);
 });
 
 test("MCP: list_notifications checks limit, cursor, types and brand before it reaches the actions", async () => {
@@ -319,4 +320,25 @@ test("MCP: list_notifications checks limit, cursor, types and brand before it re
   await call(ops, "list_notifications", { limit: 100, types: ["post.failed", "post.failed", "channel.reconnect"], brand_id: A });
   for (const bad of [{ limit: 0 }, { limit: 101 }, { limit: 2.5 }, { cursor: "nope" }, { types: ["post.deleted"] }, { types: [] }, { brand_id: "x" }]) assert.equal((await call(ops, "list_notifications", bad)).result.isError, true, JSON.stringify(bad));
   assert.deepEqual(ops.calls, ["notifications:50:-:all:-", `notifications:100:-:post.failed,channel.reconnect:${A}`]);
+});
+
+test("retrying with corrections: what's named changes, the rest stays as saved", () => {
+  const { fixes } = retryBody({ channel_text: { [A]: "new" }, settings: { [B]: { title: "Short" } } });
+  assert.deepEqual(fixes, { [A]: { text: "new" }, [B]: { settings: { title: "Short" } } });
+  const targets = [
+    { channel_id: A, text: null, settings: null },
+    { channel_id: B, text: "own", settings: { title: "Too long", privacy: "private" } },
+    { channel_id: "c", text: null, settings: {} },
+  ];
+  assert.deepEqual(fixedTargets(targets, [A, B], fixes), [
+    { channelId: A, text: "new", settings: {} },
+    { channelId: B, text: "own", settings: { title: "Short", privacy: "private" } },
+  ]);
+  assert.deepEqual(fixedTargets(targets, [B], { [B]: { text: null } })[0].text, null);
+  assert.throws(() => fixedTargets(targets, [B], fixes), (e: unknown) => e instanceof RetryError && e.code === "invalid_request");
+  throwsBad(() => retryBody({ text: "x" }), /Unknown field/);
+  throwsBad(() => retryBody({ settings: { [B]: { title: 5 } } }), /must be a string/);
+  // Captions are long; everything else keeps its cap.
+  assert.equal(retryBody({ settings: { [B]: { captions: "x".repeat(6000) } } }).fixes[B].settings!.captions.length, 6000);
+  throwsBad(() => retryBody({ settings: { [B]: { title: "x".repeat(6000) } } }), /too long/);
 });

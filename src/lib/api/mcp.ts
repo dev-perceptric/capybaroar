@@ -1,7 +1,7 @@
 // The MCP server: JSON-RPC over plain HTTP POST (MCP's Streamable HTTP, without sessions or streams). Every request is
 // answered on its own, so any server can take it and a restart loses nothing. Pure: it runs the tools through Ops,
 // so tests drive it with fake actions.
-import { ApiError, INBOX_KINDS, MAX_BATCH, MAX_BULK, days, deleteArgs, generationInput, id, inboxQuery, inboxStatus, inboxThreadArgs, mediaLink, optionalId, postFields, postList, range, replyText, retryArgs, webhookInput } from "./input";
+import { ApiError, INBOX_KINDS, MAX_BATCH, MAX_BULK, days, deleteArgs, generationInput, id, inboxQuery, inboxStatus, inboxThreadArgs, mediaLink, optionalId, postFields, postList, range, replyText, retryArgs, retryFixes, webhookInput } from "./input";
 import { MAX_NOTIFICATIONS, NOTIFICATION_TYPES, notificationQuery } from "./notifications";
 import { ALL_ASPECTS, CAPY, KINDS, MAX_SCRIPT, MODELS, SECONDS, modelsFor } from "../genRules";
 import { EVENTS } from "./hookRules";
@@ -36,7 +36,7 @@ const POST_PROPS: Json = {
   settings: {
     type: "object",
     additionalProperties: { type: "object", additionalProperties: { type: "string" } },
-    description: 'Network settings by channel id, like {"<channel id>": {"first_comment": "..."}}. list_channels lists each channel\'s settings and which are required.',
+    description: 'Network settings by channel id, like {"<channel id>": {"first_comment": "..."}}. list_channels lists each channel\'s settings and which are required. YouTube: playlist takes a playlist\'s name or id, captions the text of an SRT or VTT file (set language too), cover a picture\'s id.',
   },
 };
 
@@ -126,10 +126,13 @@ export const TOOLS: Tool[] = [
     name: "retry_failed_post",
     title: "Retry a failed post",
     description:
-      "Send a post's failed channels again, right away. Works on a post that failed or partly went out; get_post shows each channel's status and error. Without channel_ids every failed channel goes again; channels that went out are never sent twice. It runs the same checks as saving the post, so fix the cause first (reconnect a channel, change the text with update_post on a failed post). A brand that needs approval keeps an editor's retry in review.",
+      "Send a post's failed channels again, right away. Works on a post that failed or partly went out; get_post shows each channel's status and error. Without channel_ids every failed channel goes again; channels that went out are never sent twice. It runs the same checks as saving the post, so fix the cause first: reconnect a channel, or send the corrected text in channel_text and the corrected settings in settings. A brand that needs approval keeps an editor's retry in review.",
     inputSchema: {
       type: "object",
-      properties: { id: { type: "string" }, channel_ids: { type: "array", items: { type: "string" }, description: "Only these failed channels. Default: every failed channel." } },
+      properties: { id: { type: "string" }, channel_ids: { type: "array", items: { type: "string" }, description: "Only these failed channels. Default: every failed channel." },
+        channel_text: { type: "object", additionalProperties: { type: "string" }, description: "Corrected text, by channel id." },
+        settings: { type: "object", additionalProperties: { type: "object", additionalProperties: { type: "string" } }, description: "Corrected settings, by channel id. Settings left out keep their saved values." },
+      },
       required: ["id"],
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
@@ -328,7 +331,7 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
       return { deleted: true };
     }
     case "retry_failed_post":
-      return { post: await ops.retry(id(args.id), retryArgs(args.channel_ids).channelIds) };
+      return { post: await ops.retry(id(args.id), retryArgs(args.channel_ids).channelIds, retryFixes(args)) };
     case "list_notifications":
       return await ops.notifications({ ...notificationQuery(args), brandId: optionalId(args.brand_id, "brand_id") });
     case "list_media":

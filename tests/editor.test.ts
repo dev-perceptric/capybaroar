@@ -232,3 +232,22 @@ test("opening the editor reads the network and saves what it says; a network tha
   await openTargets(out, reading(async () => { throw new AuthError("expired"); }), ts);
   assert.deepEqual(out.reconnected, ["c1"]);
 });
+
+test("a new thumbnail reaches the network as a file; one the person may not use stops the edit", async () => {
+  Object.assign(networkOf("youtube"), { edit: { text: true, settings: ["title", "tags", "cover"] } });
+  const pic = { url: "u", mime: "image/png", size: 1, name: "p", bytes: async () => Buffer.alloc(1) };
+  const store = Object.assign(new Memory(), {
+    cover: async (id: string) => {
+      if (id !== "mine") throw new Error("Picture not found");
+      return pic;
+    },
+  });
+  const { sent, providers } = fakeProviders(async () => undefined);
+  const go = (cover: string, saved = "old") => editTargets(store, providers, [target({ id: "t1", channelId: "c1", network: "youtube", settings: { title: "T", cover: saved } })], [{ channelId: "c1", text: "old text", settings: { title: "T", cover } }]);
+  assert.equal((await go("mine"))[0].result, "edited");
+  assert.equal(sent[0].p.cover, pic);
+  assert.equal(store.saves.get("t1")!.settings.cover, "mine");
+  assert.equal((await go("theirs"))[0].result, "failed");
+  assert.equal(sent.length, 1);
+  assert.equal((await go("mine", "mine"))[0].result, "unchanged");
+});

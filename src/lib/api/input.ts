@@ -1,6 +1,8 @@
 // Checks for what callers of the API and the MCP server send, before anything reaches the database. Pure, so tests
 // cover every rule. A bad value throws ApiError with a message the caller can act on.
 import { isIP } from "node:net";
+import type { RetryFixes } from "../retryRules";
+import { CAPTIONS_MAX } from "../youtubeRules";
 import { isPublicAddress } from "./net";
 import { genRequest, type GenRequest } from "../genRules";
 import type { InboxStatus } from "../inbox";
@@ -109,7 +111,7 @@ function settingsMap(v: unknown): Record<string, Record<string, string>> {
     for (const [key, val] of Object.entries(s)) {
       if (!/^[a-z_]{1,40}$/.test(key)) throw bad(`settings for ${k}: unknown setting "${key}"`);
       if (typeof val !== "string") throw bad(`settings for ${k}: ${key} must be a string`);
-      if (val.length > 5000) throw bad(`settings for ${k}: ${key} is too long`);
+      if (val.length > (key === "captions" ? CAPTIONS_MAX : 5000)) throw bad(`settings for ${k}: ${key} is too long`);
       one[key] = val;
     }
     out[id(k, "settings key")] = one;
@@ -181,11 +183,21 @@ export function retryArgs(channelsV: unknown): { channelIds: string[] | null } {
   return { channelIds: out };
 }
 
-/** A REST body for retrying: nothing, or { channel_ids }. */
-export function retryBody(body: unknown): { channelIds: string[] | null } {
+/** A REST body for retrying: nothing, or any of { channel_ids, channel_text, settings }. */
+export function retryBody(body: unknown): { channelIds: string[] | null; fixes: RetryFixes } {
   if (!isObject(body)) throw bad("Send a JSON object");
-  for (const k of Object.keys(body)) if (k !== "channel_ids") throw bad(`Unknown field "${k}"`);
-  return retryArgs(body.channel_ids);
+  for (const k of Object.keys(body)) if (!["channel_ids", "channel_text", "settings"].includes(k)) throw bad(`Unknown field "${k}"`);
+  return { ...retryArgs(body.channel_ids), fixes: retryFixes(body) };
+}
+
+/** Corrections sent with a retry: channel_text and settings, shaped as they are on a post. */
+export function retryFixes(body: Record<string, unknown>): RetryFixes {
+  const channelText = body.channel_text === undefined ? {} : textMap(body.channel_text, "channel_text");
+  const settings = body.settings === undefined ? {} : settingsMap(body.settings);
+  const out: RetryFixes = {};
+  for (const [c, text] of Object.entries(channelText)) out[c] = { text };
+  for (const [c, s] of Object.entries(settings)) out[c] = { ...out[c], settings: s };
+  return out;
 }
 
 /** A time range for listing posts: both ends given, in order, at most 92 days apart. */

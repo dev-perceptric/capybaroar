@@ -99,9 +99,9 @@ export function brandOnly(ops: Ops, brandId: string, deps: GuardDeps): Ops {
       await ownPost(id);
       return ops.unpublish(id, channelIds);
     },
-    async retry(id, channelIds) {
+    async retry(id, channelIds, fixes) {
       await ownPost(id);
-      return ownResult(await ops.retry(id, channelIds));
+      return ownResult(await ops.retry(id, channelIds, fixes));
     },
     async notifications(q) {
       sameBrand(q.brandId);

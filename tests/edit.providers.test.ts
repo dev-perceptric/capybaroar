@@ -50,7 +50,7 @@ test("every network marked editable has an edit, lists only its own settings, an
     for (const k of n.edit?.settings ?? []) assert.ok(keys.has(k), `${n.id}: ${k}`);
   }
   for (const n of ["x", "threads", "instagram", "tiktok", "bluesky"] as const) assert.equal(PROVIDERS[n].edit, undefined, n);
-  assert.deepEqual(NETWORKS.find((n) => n.id === "youtube")!.edit!.settings, ["title", "tags", "category", "privacy", "for_kids", "synthetic"]);
+  assert.deepEqual(NETWORKS.find((n) => n.id === "youtube")!.edit!.settings, ["title", "tags", "category", "privacy", "for_kids", "synthetic", "language", "license", "embed", "cover"]);
 });
 
 test("YouTube: reads the video, sends back the fields it doesn't set, and replaces snippet and status", async () => {
@@ -100,7 +100,7 @@ test("YouTube: what wasn't changed here keeps what's on YouTube, so a video made
 test("YouTube: the editor opens with the video as it is now", async () => {
   const video = { snippet: { title: "Now", description: "d", tags: ["a", "b"], categoryId: "27" }, status: { privacyStatus: "unlisted", selfDeclaredMadeForKids: false, containsSyntheticMedia: true } };
   await withFetch(() => Response.json({ items: [video] }), async () =>
-    assert.deepEqual(await PROVIDERS.youtube.current!(secret, "UC1", remote("vid")), { text: "d", settings: { title: "Now", tags: "a, b", category: "27", privacy: "unlisted", for_kids: "no", synthetic: "yes" } }),
+    assert.deepEqual(await PROVIDERS.youtube.current!(secret, "UC1", remote("vid")), { text: "d", settings: { title: "Now", language: "", tags: "a, b", category: "27", privacy: "unlisted", for_kids: "no", synthetic: "yes" } }),
   );
   await withFetch(() => Response.json({ items: [] }), () => assert.rejects(PROVIDERS.youtube.current!(secret, "UC1", remote("vid")), /no longer/));
 });

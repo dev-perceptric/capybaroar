@@ -2,8 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { ExternalLink } from "lucide-react";
-import { Badge, Button, Field, IconLink, Input, TextArea, bareArea, boxClass, type Tone } from "./ui";
-import { Select } from "./Select";
+import { Badge, Button, Field, IconLink, bareArea, boxClass, type Tone } from "./ui";
+import { SettingField, type LibraryFile } from "./SettingField";
 import { Loader } from "./Loader";
 import { ChannelFace } from "./NetworkLogo";
 import { fmtDateTime, fmtNum } from "@/lib/format";
@@ -11,7 +11,7 @@ import { networkOf } from "@/lib/networks";
 import type { Channel } from "@/lib/channels";
 import type { Comment, PostRow, TargetResult, TargetRow } from "@/lib/posts";
 import type { EditResult, LiveCopy } from "@/lib/editor";
-import { editLive } from "@/app/(app)/calendar/actions";
+import { editLive, retryFixed } from "@/app/(app)/calendar/actions";
 
 type Metrics = NonNullable<TargetResult["metrics"]>;
 type Draft = { text: string | null; settings: Record<string, string> };
@@ -45,6 +45,10 @@ export function PublishedView({
   editing,
   drafts,
   live,
+  library,
+  canRetry,
+  settingsFor,
+  onReset,
   onDraft,
   onCancel,
   onDone,
@@ -57,6 +61,13 @@ export function PublishedView({
   drafts: Record<string, Draft>;
   /** Each channel's post as the editor opened with it, by channel. Null while it loads. */
   live: Record<string, LiveCopy> | null;
+  library: LibraryFile[] | null;
+  /** Channels that failed can be corrected and sent again. */
+  canRetry: boolean;
+  /** A channel's settings, open for changes. */
+  settingsFor: (c: Channel) => React.ReactNode;
+  /** Puts a channel's draft back to what's saved. */
+  onReset: (channelId: string) => void;
   onDraft: (channelId: string, d: Partial<Draft>) => void;
   onCancel: () => void;
   onDone: () => void;
@@ -66,6 +77,16 @@ export function PublishedView({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
+  const [fixing, setFixing] = useState<string | null>(null);
+
+  const sendAgain = (id: string) =>
+    start(async () => {
+      setErrors({});
+      const d = drafts[id];
+      const r = await retryFixed(post.id, { channelId: id, text: d?.text ?? null, settings: d?.settings ?? {} });
+      if (r.error) return setErrors({ [id]: r.error });
+      onDone();
+    });
 
   const save = () =>
     start(async () => {
@@ -98,15 +119,7 @@ export function PublishedView({
                 <span className="text-[13px] font-medium">{c.name}</span>
               </div>
               {fields.map((f) => (
-                <Field key={f.key} label={f.required ? `${f.label} *` : f.label}>
-                  {f.kind === "select" ? (
-                    <Select value={d.settings[f.key] ?? ""} onChange={(v) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: v } })} placeholder="Choose" options={f.options ?? []} />
-                  ) : f.kind === "textarea" ? (
-                    <TextArea rows={2} value={d.settings[f.key] ?? ""} placeholder={f.placeholder} onChange={(e) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: e.target.value } })} />
-                  ) : (
-                    <Input value={d.settings[f.key] ?? ""} placeholder={f.placeholder} onChange={(e) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: e.target.value } })} />
-                  )}
-                </Field>
+                <SettingField key={f.key} f={f} value={d.settings[f.key] ?? ""} library={library} keep onChange={(v) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: v } })} />
               ))}
               {n.edit!.text ? (
                 <Field label="Text">
@@ -140,7 +153,44 @@ export function PublishedView({
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         {post.post_targets.map((t) => (
-          <ChannelResult key={t.id} t={t} channel={chan(t) ?? null} result={results?.find((r) => r.targetId === t.id) ?? null} loading={!results} />
+          <ChannelResult key={t.id} t={t} channel={chan(t) ?? null} result={results?.find((r) => r.targetId === t.id) ?? null} loading={!results}>
+            {canRetry && t.status === "failed" && chan(t) ? (
+              fixing === t.channel_id ? (
+                <div className="flex flex-col gap-4 border-t border-line p-4">
+                  <Field label="Text">
+                    <div className={boxClass}>
+                      <textarea rows={6} aria-label={`Text for ${chan(t)!.name}`} value={drafts[t.channel_id]?.text ?? post.text} onChange={(e) => onDraft(t.channel_id, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
+                    </div>
+                  </Field>
+                  {settingsFor(chan(t)!)}
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {errors[t.channel_id] ? <span className="mr-auto text-[12.5px] text-danger">{errors[t.channel_id]}</span> : null}
+                    <Button
+                      variant="ghost"
+                      disabled={busy}
+                      onClick={() => {
+                        onReset(t.channel_id);
+                        setErrors({});
+                        setFixing(null);
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                    <Button disabled={busy} onClick={() => sendAgain(t.channel_id)}>
+                      {busy ? <Loader /> : null}
+                      Send again
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="border-t border-line px-4 py-3">
+                  <Button variant="ghost" size="sm" disabled={busy || fixing !== null} onClick={() => setFixing(t.channel_id)}>
+                    Fix and send again
+                  </Button>
+                </div>
+              )
+            ) : null}
+          </ChannelResult>
         ))}
       </div>
 
@@ -163,7 +213,7 @@ export function PublishedView({
   );
 }
 
-function ChannelResult({ t, channel, result, loading }: { t: TargetRow; channel: Channel | null; result: TargetResult | null; loading: boolean }) {
+function ChannelResult({ t, channel, result, loading, children }: { t: TargetRow; channel: Channel | null; result: TargetResult | null; loading: boolean; children?: React.ReactNode }) {
   const state = t.deleted_at ? { label: "Deleted", tone: "gray" as Tone } : STATE[t.status];
   const m = result?.metrics ?? null;
   const stats = statsOf(m);
@@ -214,6 +264,7 @@ function ChannelResult({ t, channel, result, loading }: { t: TargetRow; channel:
           )}
         </div>
       ) : null}
+      {children}
     </section>
   );
 }

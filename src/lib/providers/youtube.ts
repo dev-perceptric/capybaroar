@@ -1,4 +1,5 @@
-import { AuthError, NoAccounts, PostError, call, form, isVideo, qs, type Account, type InboxItem, type PostStats, type Provider, type Publishable, type Secret } from "./types";
+import { AuthError, NoAccounts, PostError, call, form, isVideo, qs, type Account, type InboxItem, type MediaFile, type PostStats, type Provider, type Publishable, type Secret } from "./types";
+import { captionsProblem, isPlaylistId, tagList, tagsProblem } from "../youtubeRules";
 
 // YouTube: Google sign-in (offline access) + YouTube Data API v3, resumable video upload from our server.
 // Until Google audits the app, uploads from an unverified API project are locked to private.
@@ -36,30 +37,105 @@ async function send(url: string, init: RequestInit, what: string, timeout = 6000
 type YtComment = { id: string; snippet: { authorDisplayName?: string; authorProfileImageUrl?: string; authorChannelUrl?: string; authorChannelId?: { value?: string }; textOriginal?: string; publishedAt: string; parentId?: string } };
 type YtThread = { id: string; snippet: { videoId?: string; topLevelComment: YtComment }; replies?: { comments?: YtComment[] } };
 
-const tags = (s: string | undefined) =>
-  (s ?? "")
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean);
-
 const CATEGORIES = new Set(["1", "2", "10", "15", "17", "19", "20", "22", "23", "24", "25", "26", "27", "28", "29"]);
 
 /** The video's snippet and status: title, description, tags, category, visibility, made for kids and the synthetic content label. */
 export function videoResource(p: Pick<Publishable, "text" | "settings">) {
   return {
-    snippet: { title: (p.settings.title ?? "").trim().slice(0, 100), description: p.text, tags: tags(p.settings.tags), categoryId: CATEGORIES.has(p.settings.category) ? p.settings.category : "22" },
-    status: { privacyStatus: p.settings.privacy || "public", selfDeclaredMadeForKids: p.settings.for_kids === "yes", containsSyntheticMedia: p.settings.synthetic === "yes" },
+    snippet: { title: (p.settings.title ?? "").trim().slice(0, 100), description: p.text, tags: tagList(p.settings.tags), categoryId: CATEGORIES.has(p.settings.category) ? p.settings.category : "22", ...(p.settings.language ? { defaultAudioLanguage: p.settings.language } : {}) },
+    status: {
+      privacyStatus: p.settings.privacy || "public",
+      selfDeclaredMadeForKids: p.settings.for_kids === "yes",
+      containsSyntheticMedia: p.settings.synthetic === "yes",
+      ...(p.settings.license ? { license: p.settings.license } : {}),
+      ...(p.settings.embed ? { embeddable: p.settings.embed !== "no" } : {}),
+    },
   };
 }
 
-/** The title and description rules, for a new video and for a change to one. */
+/** The title, description and tag rules, for a new video and for a change to one. */
 export function youtubeTextProblem(p: Pick<Publishable, "text" | "settings">): string | null {
   const title = (p.settings.title ?? "").trim();
   if (!title) return "YouTube needs a title";
   if (title.length > 100) return "YouTube titles are up to 100 characters";
   if (/[<>]/.test(title) || /[<>]/.test(p.text)) return "YouTube titles and descriptions can't contain < or >";
   if (Buffer.byteLength(p.text, "utf8") > 5000) return "YouTube descriptions are up to 5,000 characters";
-  return null;
+  return tagsProblem(p.settings.tags);
+}
+
+/** Rules for what goes with a new video: its thumbnail and captions. */
+function extrasProblem(p: Publishable): string | null {
+  if (p.cover && !p.cover.mime.startsWith("image/")) return "A YouTube thumbnail must be a picture";
+  if (!p.settings.captions) return null;
+  return captionsProblem(p.settings.captions) ?? (p.settings.language ? null : "Pick the video language for the captions");
+}
+
+/** Google raised the thumbnail limit in 2026, but some uploads are still held to 2 MB, so every thumbnail stays under it. */
+const THUMB_BYTES = 2 * 1024 * 1024;
+
+/** The picture as YouTube takes it: JPEG and PNG up to 2 MB go as they are, the rest become a JPEG that fits. */
+export async function thumbnail(cover: MediaFile): Promise<{ mime: string; bytes: Buffer }> {
+  const bytes = await cover.bytes();
+  if (/^image\/(jpeg|png)$/.test(cover.mime) && bytes.length <= THUMB_BYTES) return { mime: cover.mime, bytes };
+  const sharp = (await import("sharp")).default;
+  const at = (quality: number) => sharp(bytes, { failOn: "none" }).rotate().resize({ width: 1920, height: 1080, fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality }).toBuffer();
+  const good = await at(88);
+  return { mime: "image/jpeg", bytes: good.length <= THUMB_BYTES ? good : await at(60) };
+}
+
+/** Sets a video's thumbnail (50 quota units). */
+async function setThumbnail(token: string, videoId: string, cover: MediaFile) {
+  const img = await thumbnail(cover);
+  await send(`${UPLOAD}/thumbnails/set?${qs({ videoId })}`, { method: "POST", headers: { ...auth(token), "Content-Type": img.mime }, body: new Uint8Array(img.bytes) }, "YouTube thumbnail");
+}
+
+export type Playlist = { id: string; title: string };
+
+/** The channel's own playlists, up to 250 (1 quota unit per 50). */
+export async function playlists(token: string): Promise<Playlist[]> {
+  const out: Playlist[] = [];
+  let page = "";
+  for (let i = 0; i < 5; i++) {
+    const r = await call<{ items?: { id: string; snippet?: { title?: string } }[]; nextPageToken?: string }>(
+      `${API}/playlists?${qs({ part: "snippet", mine: "true", maxResults: "50", ...(page ? { pageToken: page } : {}) })}`,
+      { headers: auth(token) },
+      { what: "YouTube playlists" },
+    );
+    for (const p of r.items ?? []) out.push({ id: p.id, title: p.snippet?.title || p.id });
+    if (!r.nextPageToken) break;
+    page = r.nextPageToken;
+  }
+  return out;
+}
+
+/** Adds a video to one of the channel's playlists, given by id or name (50 quota units). */
+async function addToPlaylist(token: string, videoId: string, wanted: string) {
+  const name = wanted.trim();
+  const playlistId = isPlaylistId(name) ? name : (await playlists(token)).find((p) => p.id === name || p.title.trim().toLowerCase() === name.toLowerCase())?.id;
+  if (!playlistId) throw new PostError(`this channel has no playlist called "${name}"`);
+  await call(
+    `${API}/playlistItems?${qs({ part: "snippet" })}`,
+    { method: "POST", headers: { ...auth(token), "Content-Type": "application/json" }, body: JSON.stringify({ snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } } }) },
+    { what: "YouTube playlist" },
+  ).catch(reconnectFor("add to a playlist"));
+}
+
+/** Uploads a caption file (400 quota units): the track's details and the file, as one multipart body. */
+async function addCaptions(token: string, videoId: string, language: string, text: string) {
+  const edge = `capybaroar-${crypto.randomUUID()}`;
+  const body = [
+    `--${edge}`,
+    "Content-Type: application/json; charset=UTF-8",
+    "",
+    JSON.stringify({ snippet: { videoId, language, name: "", isDraft: false } }),
+    `--${edge}`,
+    "Content-Type: application/octet-stream",
+    "",
+    text,
+    `--${edge}--`,
+    "",
+  ].join("\r\n");
+  await send(`${UPLOAD}/captions?${qs({ part: "snippet", uploadType: "multipart" })}`, { method: "POST", headers: { ...auth(token), "Content-Type": `multipart/related; boundary=${edge}` }, body }, "YouTube captions").catch(reconnectFor("add captions"));
 }
 
 type LiveVideo = { snippet?: Record<string, unknown>; status?: Record<string, unknown> };
@@ -79,7 +155,11 @@ const LIVE: { key: string; part: "snippet" | "status"; field: string }[] = [
   { key: "category", part: "snippet", field: "categoryId" },
   { key: "privacy", part: "status", field: "privacyStatus" },
   { key: "for_kids", part: "status", field: "selfDeclaredMadeForKids" },
+  // YouTube never sends this one back, so the saved value stands.
   { key: "synthetic", part: "status", field: "containsSyntheticMedia" },
+  { key: "language", part: "snippet", field: "defaultAudioLanguage" },
+  { key: "license", part: "status", field: "license" },
+  { key: "embed", part: "status", field: "embeddable" },
 ];
 
 /** The fields of `o` named in `keys` that have a value. */
@@ -127,7 +207,7 @@ export const youtube: Provider = {
   },
   refresh: (s) => googleRefresh(s, id(), secret(), "YouTube"),
   revoke: (s) => googleRevoke(s, "YouTube"),
-  check: (p) => (p.media.length !== 1 || !isVideo(p.media[0]) ? "YouTube needs exactly one video" : youtubeTextProblem(p)),
+  check: (p) => (p.media.length !== 1 || !isVideo(p.media[0]) ? "YouTube needs exactly one video" : (youtubeTextProblem(p) ?? extrasProblem(p))),
   publish: async (s, _channelId, p) => {
     const token = s.accessToken;
     const video = p.media[0];
@@ -149,14 +229,22 @@ export const youtube: Provider = {
     // The video is live from here: report problems in `note`, never throw.
     // Shorts also open at /watch?v=, and the API doesn't say whether an upload became a Short.
     const out = { id: v.id, url: `https://www.youtube.com/watch?v=${v.id}`, note: null as string | null };
-    if (p.cover) {
+    const { cover } = p;
+    const { playlist, captions, language } = p.settings;
+    const extras: [string, (() => Promise<void>) | null][] = [
+      ["Thumbnail not set", cover ? () => setThumbnail(token, v.id, cover) : null],
+      ["Not added to the playlist", playlist?.trim() ? () => addToPlaylist(token, v.id, playlist) : null],
+      ["Captions not added", captions ? () => addCaptions(token, v.id, language, captions) : null],
+    ];
+    const notes: string[] = [];
+    for (const [failed, run] of extras) {
       try {
-        const img = await p.cover.bytes();
-        await send(`${UPLOAD}/thumbnails/set?${qs({ videoId: v.id })}`, { method: "POST", headers: { ...auth(token), "Content-Type": p.cover.mime }, body: new Uint8Array(img) }, "YouTube thumbnail");
+        await run?.();
       } catch (e) {
-        out.note = `Thumbnail not set: ${e instanceof Error ? e.message : String(e)}`;
+        notes.push(`${failed}: ${e instanceof Error ? e.message : String(e)}`);
       }
     }
+    out.note = notes.join(". ") || null;
     return out;
   },
   // videos.delete takes youtube.force-ssl, asked for since the Inbox; a channel connected before that answers 403.
@@ -171,11 +259,18 @@ export const youtube: Provider = {
     const problem = youtubeTextProblem(p);
     if (problem) throw new PostError(problem);
     const token = s.accessToken;
+    const before = r.settings;
+    const same = (key: string) => (p.settings[key] ?? "") === (before?.[key] ?? "");
+    // The thumbnail first: when YouTube refuses it (channels without a verified phone), nothing else has changed.
+    if (p.cover) {
+      await setThumbnail(token, r.id, p.cover);
+      if (before && p.text === r.text && LIVE.every(({ key }) => same(key))) return;
+    }
     const v = await liveVideo(token, r.id);
     const next = videoResource(p);
-    if (r.settings) {
+    if (before) {
       for (const { key, part, field } of LIVE) {
-        if ((p.settings[key] ?? "") !== (r.settings[key] ?? "")) continue;
+        if (!same(key)) continue;
         const live = v[part]?.[field];
         // YouTube leaves tags out when there are none; anything else missing keeps the saved value.
         if (live !== undefined && live !== null) Object.assign(next[part], { [field]: live });
@@ -184,7 +279,7 @@ export const youtube: Provider = {
       if (p.text === r.text && typeof v.snippet?.description === "string") next.snippet.description = v.snippet.description;
     }
     const keep = ["embeddable", "license", "publicStatsViewable", ...(next.status.privacyStatus === "private" ? ["publishAt"] : [])];
-    const body = { id: r.id, snippet: { ...pick(v.snippet, ["defaultLanguage"]), ...next.snippet }, status: { ...pick(v.status, keep), ...next.status } };
+    const body = { id: r.id, snippet: { ...pick(v.snippet, before ? ["defaultLanguage"] : ["defaultLanguage", "defaultAudioLanguage"]), ...next.snippet }, status: { ...pick(v.status, keep), ...next.status } };
     await call(
       `${API}/videos?${qs({ part: "snippet,status" })}`,
       { method: "PUT", headers: { ...auth(token), "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify(body) },
@@ -197,6 +292,7 @@ export const youtube: Provider = {
     for (const { key, part, field } of LIVE) {
       const live = v[part]?.[field];
       if (key === "tags") settings.tags = Array.isArray(live) ? live.join(", ") : "";
+      else if (key === "language" && typeof live !== "string") settings.language = "";
       else if (typeof live === "boolean") settings[key] = live ? "yes" : "no";
       else if (typeof live === "string") settings[key] = live;
     }

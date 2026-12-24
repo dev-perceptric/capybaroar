@@ -4,10 +4,12 @@ import { providerOf } from "./providers";
 import { supabaseStore } from "./runner";
 import { editTargets, openTargets, type EditChange, type EditResult, type EditStore, type EditTarget, type LiveCopy } from "./editor";
 import type { Asker } from "./unpublisher";
+import { mayUseMedia, mediaFiles } from "./media";
 import { record, snippet } from "./auditActor";
 
 // Edit a published post, on the real workspace: the rules are in editor.ts.
 
+type Editor = Asker & { userId: string };
 type Chan = { network: string; account_id: string; name: string; status: string };
 type Row = {
   id: string;
@@ -57,7 +59,7 @@ async function load(workspaceId: string, postId: string, by: Asker): Promise<Edi
   });
 }
 
-const store: EditStore = {
+const baseStore: EditStore = {
   secret: (channelId, p) => supabaseStore.secret(channelId, p),
   async saved(targetId, text, settings) {
     const { error } = await adminClient().from("post_targets").update({ text, settings }).eq("id", targetId);
@@ -66,15 +68,26 @@ const store: EditStore = {
   reconnect: (channelId) => supabaseStore.reconnect(channelId),
 };
 
+/** The store for one person's edit: a new thumbnail must be a picture of this workspace that they may use. */
+const storeFor = (workspaceId: string, by: Editor): EditStore => ({
+  ...baseStore,
+  async cover(id) {
+    if (!(await mayUseMedia(workspaceId, id, { brandIds: by.brandIds, userId: by.userId }))) throw new Error("Picture not found");
+    const [file] = await mediaFiles(workspaceId, [id]);
+    if (!file.mime.startsWith("image/")) throw new Error("A thumbnail must be a picture");
+    return file;
+  },
+});
+
 /** What the editor opens with: each channel's post as it is on its network now. */
 export async function openPost(workspaceId: string, postId: string, by: Asker): Promise<LiveCopy[]> {
-  return openTargets(store, providerOf, await load(workspaceId, postId, by));
+  return openTargets(baseStore, providerOf, await load(workspaceId, postId, by));
 }
 
 /** Change a published post's text and allowed settings on each channel given. One result per change. */
-export async function editPost(workspaceId: string, postId: string, changes: EditChange[], by: Asker): Promise<EditResult[]> {
+export async function editPost(workspaceId: string, postId: string, changes: EditChange[], by: Editor): Promise<EditResult[]> {
   const targets = await load(workspaceId, postId, by);
-  const out = await editTargets(store, providerOf, targets, changes);
+  const out = await editTargets(storeFor(workspaceId, by), providerOf, targets, changes);
   const edited = out.filter((r) => r.result === "edited");
   if (edited.length) {
     const first = changes.find((c) => c.channelId === edited[0].channelId);

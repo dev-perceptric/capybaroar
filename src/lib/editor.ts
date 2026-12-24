@@ -11,7 +11,7 @@
 // - People also change posts on the network itself. Opening the editor reads each post as it is now (`openTargets`),
 //   and a save carries what the form opened with, so only what the person changed is sent.
 // - One run per post at a time on this server.
-import { AuthError, type Provider, type Secret } from "./providers/types";
+import { AuthError, type MediaFile, type Provider, type Secret } from "./providers/types";
 import { networkOf, type NetworkId } from "./networks";
 
 export type EditTarget = {
@@ -52,6 +52,8 @@ export interface EditStore {
   secret(channelId: string, p: Provider): Promise<Secret>;
   saved(targetId: string, text: string, settings: Record<string, string>): Promise<void>;
   reconnect(channelId: string): Promise<void>;
+  /** The picture picked as a new thumbnail. Throws when the person may not use it. */
+  cover?(mediaId: string): Promise<MediaFile>;
 }
 
 export const EDIT_TIMEOUT_MS = 30000;
@@ -162,8 +164,10 @@ async function one(store: EditStore, providers: (network: string) => Provider | 
   if (t.channelStatus === "reconnect") return failed(`Reconnect ${t.channelName} first`);
   const p = providers(t.network)!;
   try {
+    const picked = next.settings.cover;
+    const cover = picked && picked !== t.settings.cover && store.cover ? await store.cover(picked) : null;
     const s = await store.secret(t.channelId, p);
-    await within(p.edit!(s, t.accountId, { id: t.remoteId!, url: t.url, at: t.publishedAt, media: t.media, text: t.text, settings: t.settings }, { text: next.text, media: [], settings: next.settings }), timeoutMs, `${nameOf(t.network)} didn't answer in time. Try again.`);
+    await within(p.edit!(s, t.accountId, { id: t.remoteId!, url: t.url, at: t.publishedAt, media: t.media, text: t.text, settings: t.settings }, { text: next.text, media: [], settings: next.settings, cover }), timeoutMs, `${nameOf(t.network)} didn't answer in time. Try again.`);
   } catch (e) {
     if (e instanceof AuthError) await store.reconnect(t.channelId).catch(() => undefined);
     return failed(messageOf(e));
