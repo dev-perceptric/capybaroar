@@ -39,6 +39,8 @@ export type NetworkField = {
   options?: { value: string; label: string }[];
   required?: boolean;
   placeholder?: string;
+  /** Characters allowed, counted beside the label. */
+  max?: number;
   /** Default value when the person leaves it alone. */
   initial?: string;
   /** Show only when another setting has this value, or one of these values (a Reel cover only for Reels). */
@@ -176,7 +178,7 @@ export const NETWORKS: Network[] = [
     limit: 5000,
     needsMedia: true,
     fields: [
-      { key: "title", label: "Title", kind: "text", required: true, placeholder: "Up to 100 characters" },
+      { key: "title", label: "Title", kind: "text", required: true, max: 100, placeholder: "What the video is called" },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "launch, product" },
       { key: "privacy", label: "Visibility", kind: "select", initial: "public", options: [{ value: "public", label: "Public" }, { value: "unlisted", label: "Unlisted" }, { value: "private", label: "Private" }] },
       { key: "for_kids", label: "Made for kids", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
