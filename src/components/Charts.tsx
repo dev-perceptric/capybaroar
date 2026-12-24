@@ -90,7 +90,7 @@ export function DayBars({ days, label, unit }: { days: { day: string; value: num
       <div className="flex h-36 items-end gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
         {days.map((d, i) => (
           <div key={d.day} className="flex h-full min-w-0 flex-1 items-end" onMouseEnter={() => setHover(i)}>
-            <div className={`grow-up w-full rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
+            <div className={`grow-up mx-auto w-full max-w-10 rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
           </div>
         ))}
       </div>
