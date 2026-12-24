@@ -39,7 +39,10 @@ export type Published = { id: string; url?: string | null; note?: string | null 
  * A published post as unpublish sees it: `id` and `url` exactly as publish returned them, when it went out, and how
  * many files and characters it had (Telegram sends an album or a long caption as several messages).
  */
-export type Remote = { id: string; url: string | null; at: Date | null; media: number; text: string };
+export type Remote = { id: string; url: string | null; at: Date | null; media: number; text: string;
+  /** The settings as last saved here, before an edit: what differs from them is what the person changed. */
+  settings?: Record<string, string>;
+};
 
 /** One published post's results. Leave out (or null) whatever the network doesn't report. */
 export type PostStats = {
@@ -165,6 +168,8 @@ export type Provider = {
    * is wrong for the network, like too long) or Error (try again). The post stays as it was when this throws.
    */
   edit?: (s: Secret, accountId: string, r: Remote, p: Publishable) => Promise<void>;
+  /** The post's text and editable settings as they are on the network now, for networks where people also change them there. */
+  current?: (s: Secret, accountId: string, r: Remote) => Promise<{ text: string; settings: Record<string, string> }>;
   /** Why this post can't be deleted from here: an id that wasn't kept, a permission the channel wasn't given, too old. */
   unpublishable?: (s: Secret, r: Remote) => string | null;
 };

@@ -10,7 +10,7 @@ import { fmtDateTime, fmtNum } from "@/lib/format";
 import { networkOf } from "@/lib/networks";
 import type { Channel } from "@/lib/channels";
 import type { Comment, PostRow, TargetResult, TargetRow } from "@/lib/posts";
-import type { EditResult } from "@/lib/editor";
+import type { EditResult, LiveCopy } from "@/lib/editor";
 import { editLive } from "@/app/(app)/calendar/actions";
 
 type Metrics = NonNullable<TargetResult["metrics"]>;
@@ -44,6 +44,7 @@ export function PublishedView({
   results,
   editing,
   drafts,
+  live,
   onDraft,
   onCancel,
   onDone,
@@ -54,6 +55,8 @@ export function PublishedView({
   results: TargetResult[] | null;
   editing: boolean;
   drafts: Record<string, Draft>;
+  /** Each channel's post as the editor opened with it, by channel. Null while it loads. */
+  live: Record<string, LiveCopy> | null;
   onDraft: (channelId: string, d: Partial<Draft>) => void;
   onCancel: () => void;
   onDone: () => void;
@@ -70,7 +73,7 @@ export function PublishedView({
       setErrors({});
       const r = await editLive(
         post.id,
-        editable.map((t) => ({ channelId: t.channel_id, text: drafts[t.channel_id]?.text ?? post.text, settings: drafts[t.channel_id]?.settings ?? {} })),
+        editable.map((t) => ({ channelId: t.channel_id, text: drafts[t.channel_id]?.text ?? post.text, settings: drafts[t.channel_id]?.settings ?? {}, was: live?.[t.channel_id] ? { text: live[t.channel_id].text, settings: live[t.channel_id].settings } : undefined })),
       );
       if (r.error) return setError(r.error);
       const failed = (r.results ?? []).filter((x: EditResult) => x.result === "failed");
@@ -78,6 +81,7 @@ export function PublishedView({
       onDone();
     });
 
+  if (editing && !live) return <Loader />;
   if (editing)
     return (
       <div className="flex flex-col gap-6">
@@ -114,6 +118,7 @@ export function PublishedView({
                   </span>
                 </Field>
               ) : null}
+              {live?.[t.channel_id]?.error ? <p className="text-[12.5px] text-warning">Showing the last saved copy. {live[t.channel_id].error}</p> : null}
               {errors[t.channel_id] ? <p className="text-[12.5px] text-danger">{errors[t.channel_id]}</p> : null}
             </section>
           );

@@ -110,6 +110,17 @@ export async function editLive(id: string, changes: import("@/lib/editor").EditC
   }
 }
 
+/** A published post as it is on its networks now, for the editor to open with. */
+export async function openLive(id: string): Promise<{ error?: string; copies?: import("@/lib/editor").LiveCopy[] }> {
+  const { openPost } = await import("@/lib/edit");
+  try {
+    const ctx = await writerCtx();
+    return { copies: await openPost(ctx.workspaceId, id, ctx) };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
 export async function loadResults(postId: string) {
   const ctx = await getCtx();
   await assertPostAccess(ctx.workspaceId, postId, ctx.brandIds);

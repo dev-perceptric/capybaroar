@@ -22,8 +22,9 @@ import { defaultSignature, endsWithSignature, overLimits, signatureIn, signature
 import type { Channel } from "@/lib/channels";
 import type { CreatorInfo } from "@/lib/providers/tiktok";
 import type { Comment, PostRow, TargetResult } from "@/lib/posts";
+import type { LiveCopy } from "@/lib/editor";
 import type { Access } from "./CalendarView";
-import { aiFormat, approve, duplicate, loadMedia, newCampaign, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
+import { aiFormat, approve, duplicate, loadMedia, newCampaign, openLive, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
 import type { Campaign } from "@/lib/campaignRules";
 import { groupChannels, isGroup, selectAll, type ChannelGroup } from "@/lib/groupRules";
 import { Floating } from "./Floating";
@@ -106,6 +107,22 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   // A post that went out: its numbers, and editing it on the networks that allow it.
   const [results, setResults] = useState<TargetResult[] | null>(null);
   const [liveEdit, setLiveEdit] = useState(false);
+  const [live, setLive] = useState<Record<string, LiveCopy> | null>(null);
+  // Opens with each post as it is on its network now: people also change them there (YouTube Studio).
+  const openEdit = async () => {
+    if (!post) return;
+    setError("");
+    setLive(null);
+    setLiveEdit(true);
+    const r = await openLive(post.id).catch(() => ({ error: "Couldn't load the post. Try again.", copies: undefined }));
+    if (!r.copies) {
+      setLiveEdit(false);
+      return setError(r.error ?? "Couldn't load the post. Try again.");
+    }
+    const copies = r.copies;
+    setTargets((t) => ({ ...t, ...Object.fromEntries(copies.map((c) => [c.channelId, { text: c.text, settings: c.settings }])) }));
+    setLive(Object.fromEntries(copies.map((c) => [c.channelId, c])));
+  };
   useEffect(() => {
     if (post && wentOut) read("loadResults", post.id).then(setResults, () => setResults([]));
   }, [post, wentOut]);
@@ -635,7 +652,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           {post && access.write ? (
             <>
               {wentOut && !liveEdit && post.post_targets.some((t) => editableTarget(t, channels.find((c) => c.id === t.channel_id))) ? (
-                <Button variant="ghost" size="sm" onClick={() => setLiveEdit(true)}>
+                <Button variant="ghost" size="sm" onClick={() => void openEdit()}>
                   <Pencil size={14} />
                   Edit
                 </Button>
@@ -682,9 +699,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   results={results}
                   editing={liveEdit}
                   drafts={targets}
+                  live={live}
                   onDraft={(id, d) => patch(id, d)}
                   onCancel={() => {
-                    setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: t.text, settings: t.settings ?? {} }])));
+                    setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: live?.[t.channel_id]?.text ?? t.text, settings: live?.[t.channel_id]?.settings ?? t.settings ?? {} }])));
                     setLiveEdit(false);
                   }}
                   onDone={onSaved}
