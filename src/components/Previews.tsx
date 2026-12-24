@@ -14,7 +14,7 @@ export type PreviewMedia = { id: string; mime: string; thumb: string | null; alt
 /** `thread`: a thread's posts after the first, shown under it as replies. */
 /** A post that went out: when, and its numbers as last checked. Without it the preview shows a post going out now. */
 export type Live = { at: string; views: number | null; likes: number | null; comments: number | null; shares: number | null };
-export type PreviewProps = { channel: Channel; text: string; media: PreviewMedia[]; settings: Record<string, string>; thread?: { text: string; media: PreviewMedia[] }[]; live?: Live };
+export type PreviewProps = { channel: Channel; text: string; media: PreviewMedia[]; settings: Record<string, string>; thread?: { text: string; media: PreviewMedia[] }[]; live?: Live; /** The picked thumbnail, shown until the video plays. */ cover?: PreviewMedia | null };
 
 /** "1m", "5h", "3d", or the date once it's a week old; "now" for a post going out now. */
 function short(live?: Live) {
@@ -71,7 +71,7 @@ function Face({ c, size = 36 }: { c: Channel; size?: number }) {
  * One picture or video. With `fit`, it keeps its own shape like the network does, held between the network's
  * tallest and widest shapes (width / height); until it loads it shows as a square.
  */
-function Visual({ m, className = "", fit }: { m: PreviewMedia; className?: string; fit?: [number, number] }) {
+function Visual({ m, className = "", fit, poster }: { m: PreviewMedia; className?: string; fit?: [number, number]; poster?: string | null }) {
   const [ratio, setRatio] = useState<number | null>(null);
   const measured = (w: number, h: number) => fit && w > 0 && h > 0 && setRatio(Math.min(fit[1], Math.max(fit[0], w / h)));
   const style = fit ? { aspectRatio: String(ratio ?? 1) } : undefined;
@@ -83,7 +83,7 @@ function Visual({ m, className = "", fit }: { m: PreviewMedia; className?: strin
       </div>
     );
   return isVideo(m) ? (
-    <PreviewVideo m={m} className={className} style={style} onSize={measured} />
+    <PreviewVideo m={m} poster={poster} className={className} style={style} onSize={measured} />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={m.thumb ?? ""} alt={m.alt ?? ""} style={style} onLoad={(e) => measured(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)} className={`bg-neutral-100 object-cover ${className}`} />
@@ -91,7 +91,7 @@ function Visual({ m, className = "", fit }: { m: PreviewMedia; className?: strin
 }
 
 /** A video in a preview: click to play it with sound, click again to pause. */
-function PreviewVideo({ m, className, style, onSize }: { m: PreviewMedia; className: string; style?: React.CSSProperties; onSize: (w: number, h: number) => void }) {
+function PreviewVideo({ m, poster, className, style, onSize }: { m: PreviewMedia; poster?: string | null; className: string; style?: React.CSSProperties; onSize: (w: number, h: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const toggle = () => {
@@ -110,6 +110,7 @@ function PreviewVideo({ m, className, style, onSize }: { m: PreviewMedia; classN
       <video
         ref={ref}
         src={m.thumb ?? undefined}
+        poster={poster ?? undefined}
         className="size-full object-cover"
         playsInline
         loop
@@ -426,12 +427,12 @@ function TikTokLike({ c, text, media, label }: { c: Channel; text: string; media
   );
 }
 
-function YouTube({ channel: c, text, media, settings, live }: PreviewProps) {
+function YouTube({ channel: c, text, media, settings, live, cover }: PreviewProps) {
   return (
     <div className="bg-white text-[#0f0f0f]">
       {media[0] ? (
         <div className="relative">
-          <Visual m={media[0]} className="aspect-video w-full" />
+          <Visual m={media[0]} poster={cover?.thumb} className="aspect-video w-full" />
           <span className="absolute right-2 bottom-2 rounded bg-black/80 px-1 text-[12px] font-medium text-white">0:30</span>
         </div>
       ) : (

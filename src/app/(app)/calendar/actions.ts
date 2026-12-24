@@ -110,6 +110,18 @@ export async function editLive(id: string, changes: import("@/lib/editor").EditC
   }
 }
 
+/** Send one failed channel of a post again, with its text and settings corrected. */
+export async function retryFixed(id: string, fix: { channelId: string; text: string | null; settings: Record<string, string> }): Promise<{ error?: string }> {
+  const { retryPost } = await import("@/lib/posts");
+  try {
+    const ctx = await writerCtx();
+    await retryPost(ctx.workspaceId, ctx.userId, id, [fix.channelId], { role: ctx.role, brandIds: ctx.brandIds, brandId: null }, { [fix.channelId]: { text: fix.text, settings: fix.settings } });
+    return {};
+  } catch (e) {
+    return fail(e);
+  }
+}
+
 /** A published post as it is on its networks now, for the editor to open with. */
 export async function openLive(id: string): Promise<{ error?: string; copies?: import("@/lib/editor").LiveCopy[] }> {
   const { openPost } = await import("@/lib/edit");

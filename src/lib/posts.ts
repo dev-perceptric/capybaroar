@@ -13,7 +13,7 @@ import { sendReviewMail } from "./alerts";
 import { sendsToReview } from "./publisher";
 import { assertCampaign } from "./campaigns";
 import { emit } from "./webhooks";
-import { retryChannels } from "./retryRules";
+import { fixedTargets, retryChannels, type RetryFixes } from "./retryRules";
 import type { Role } from "./session";
 
 /** "deleted": deleted on every channel it went out on (Delete everywhere). Kept for Analytics, off the calendar. */
@@ -212,11 +212,12 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
  * Send a post's failed channels again, right away: all of them, or the picked ones. It's the calendar's own way to
  * retry (save the post again with mode now), so the plan, settings, brand and approval checks are the same, and an
  * editor's retry to a brand that needs approval waits in review. Channels that went out are never sent twice.
+ * `fixes` corrects a channel's text and settings on the way.
  */
-export async function retryPost(workspaceId: string, userId: string, id: string, channelIds: string[] | null, actor?: Actor) {
+export async function retryPost(workspaceId: string, userId: string, id: string, channelIds: string[] | null, actor?: Actor, fixes?: RetryFixes) {
   const p = await getPost(workspaceId, id);
   if (!p || (actor && !mayUseBrand(actor, p.brand_id))) throw new Error("Post not found");
-  const send = new Set(retryChannels(p, channelIds));
+  const send = retryChannels(p, channelIds);
   return savePost(
     workspaceId,
     userId,
@@ -226,7 +227,7 @@ export async function retryPost(workspaceId: string, userId: string, id: string,
       mediaIds: p.media_ids ?? [],
       thread: threadOf(p.thread),
       campaignId: p.campaign_id,
-      targets: p.post_targets.filter((t) => send.has(t.channel_id)).map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} })),
+      targets: fixedTargets(p.post_targets, send, fixes),
       publishAt: null,
       mode: "now",
       retry: true,

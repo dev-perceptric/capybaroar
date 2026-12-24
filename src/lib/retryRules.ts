@@ -30,3 +30,23 @@ export function retryChannels(p: RetrySource, picked: string[] | null): string[]
   if (fine) throw new RetryError("conflict", `Channel ${fine} didn't fail. Only failed channels can be retried.`);
   return [...new Set(picked)];
 }
+
+/** Corrections to send with a retry, by channel: a new text (null: the shared one) and the settings that change. */
+export type RetryFixes = Record<string, { text?: string | null; settings?: Record<string, string> }>;
+
+type Failed = { channel_id: string; text: string | null; settings: Record<string, string> | null };
+
+/**
+ * What each channel sends this time: what's saved, with its corrections over it. A setting that isn't named keeps its
+ * saved value, so correcting a title never makes a private video public.
+ */
+export function fixedTargets(targets: Failed[], send: string[], fixes: RetryFixes = {}): { channelId: string; text: string | null; settings: Record<string, string> }[] {
+  const stray = Object.keys(fixes).find((c) => !send.includes(c));
+  if (stray) throw new RetryError("invalid_request", `Channel ${stray} isn't being sent again`);
+  return targets
+    .filter((t) => send.includes(t.channel_id))
+    .map((t) => {
+      const fix = fixes[t.channel_id];
+      return { channelId: t.channel_id, text: fix?.text === undefined ? t.text : fix.text, settings: { ...(t.settings ?? {}), ...fix?.settings } };
+    });
+}

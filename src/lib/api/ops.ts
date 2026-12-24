@@ -166,12 +166,9 @@ function opsFor(ctx: ApiCtx): Ops {
     if (!at) throw new ApiError(400, "invalid_request", "There aren't enough results yet to know the best times. Send a time, or use mode queue.");
     return { ...f, publishAt: at.toISOString() };
   };
-  const save = async (input: SaveInput) => {
-    const channels = new Map((await listChannels(ctx.workspaceId, ctx.brandIds)).map((c) => [c.id, c]));
-    for (const t of input.targets) if (!channels.has(t.channelId)) throw new ApiError(400, "invalid_request", `Channel ${t.channelId} isn't in this workspace. Use an id from list_channels.`);
-    checkSettings(channels, Object.fromEntries(input.targets.map((t) => [t.channelId, t.settings])));
+  const checkFiles = async (wanted: string[]) => {
     // Files (and covers) must be this workspace's, drafts included.
-    const files = [...new Set([...input.mediaIds, ...input.targets.map((t) => t.settings.cover).filter(Boolean), ...(input.thread ?? []).flatMap((p) => p.mediaIds)])];
+    const files = [...new Set(wanted.filter(Boolean))];
     if (files.length) {
       if (!files.every(isId)) throw new ApiError(400, "invalid_request", "A cover must be a file id from list_media");
       let q = adminClient().from("media").select("id").eq("workspace_id", ctx.workspaceId).in("id", files);
@@ -184,6 +181,12 @@ function opsFor(ctx: ApiCtx): Ops {
       const missing = files.find((f) => !found.has(f));
       if (missing) throw new ApiError(400, "invalid_request", `File ${missing} isn't in this workspace's media library`);
     }
+  };
+  const save = async (input: SaveInput) => {
+    const channels = new Map((await listChannels(ctx.workspaceId, ctx.brandIds)).map((c) => [c.id, c]));
+    for (const t of input.targets) if (!channels.has(t.channelId)) throw new ApiError(400, "invalid_request", `Channel ${t.channelId} isn't in this workspace. Use an id from list_channels.`);
+    checkSettings(channels, Object.fromEntries(input.targets.map((t) => [t.channelId, t.settings])));
+    await checkFiles([...input.mediaIds, ...input.targets.map((t) => t.settings.cover ?? ""), ...(input.thread ?? []).flatMap((p) => p.mediaIds)]);
     const r = await savePost(ctx.workspaceId, ctx.userId, input, actor);
     return toPost(await load(r.id));
   };
@@ -333,10 +336,13 @@ function opsFor(ctx: ApiCtx): Ops {
         throw e;
       }
     },
-    async retry(id, channelIds) {
+    async retry(id, channelIds, fixes = {}) {
       await load(id);
+      const settings = Object.fromEntries(Object.entries(fixes).map(([c, f]) => [c, f.settings ?? {}]));
+      checkSettings(new Map((await listChannels(ctx.workspaceId, ctx.brandIds)).map((c) => [c.id, c])), settings);
+      await checkFiles(Object.values(settings).map((x) => x.cover ?? ""));
       try {
-        await retryPost(ctx.workspaceId, ctx.userId, id, channelIds, actor);
+        await retryPost(ctx.workspaceId, ctx.userId, id, channelIds, actor, fixes);
       } catch (e) {
         if (e instanceof RetryError) throw new ApiError(e.code === "conflict" ? 409 : 400, e.code, e.message);
         throw e;

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Empty, Field, IconButton, Input, LinkButton, Panel, Segmented, TextArea, bareArea, boxClass, inputLook } from "./ui";
+import { Badge, Button, Chip, Empty, Field, IconButton, LinkButton, Panel, Segmented, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -12,6 +12,7 @@ import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
 import { PublishedView, editableTarget } from "./PublishedView";
 import { Thumb } from "./MediaThumb";
+import { SettingField, fieldLength } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
 import { creditGate } from "./creditGate";
 import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
@@ -147,7 +148,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [view, setView] = useState<string>("");
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
   const [library, setLibrary] = useState<Media[] | null>(null);
-  const [picking, setPicking] = useState<"media" | "generate" | { cover: string } | null>(null);
+  const [picking, setPicking] = useState<"media" | "generate" | null>(null);
   const [ai, setAi] = useState(false);
   const [uploading, setUploading] = useState<Uploading[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -297,8 +298,30 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         });
     }
   }, [tiktokIds]);
+  // YouTube: the channel's own playlists. Until they load, or when they can't, the playlist is typed by name.
+  const [lists, setLists] = useState<Record<string, { id: string; title: string }[]>>({});
+  const listsAsked = useRef(new Set<string>());
+  const youtubeIds = picked.filter((c) => c.network === "youtube" && (!locked || post?.post_targets.some((t) => t.channel_id === c.id && t.status === "failed"))).map((c) => c.id).join(",");
+  useEffect(() => {
+    for (const id of youtubeIds ? youtubeIds.split(",") : []) {
+      if (listsAsked.current.has(id)) continue;
+      listsAsked.current.add(id);
+      fetch(`/api/youtube/playlists?channel=${encodeURIComponent(id)}`)
+        .then(async (r) => (r.ok ? ((await r.json()) as { playlists: { id: string; title: string }[] }) : null))
+        .then((r) => r && setLists((l) => ({ ...l, [id]: r.playlists })))
+        .catch(() => undefined);
+    }
+  }, [youtubeIds]);
   const fieldsFor = (c: Channel): NetworkField[] => {
     const fs = networkOf(c.network).fields ?? [];
+    const own = lists[c.id];
+    if (c.network === "youtube" && own) {
+      const now = targets[c.id]?.settings.playlist ?? "";
+      const options = [{ value: "", label: "None" }, ...own.map((p) => ({ value: p.id, label: p.title }))];
+      // Saved by name through the API, or a playlist that's gone since: it stays as it is until changed.
+      if (now && !options.some((o) => o.value === now)) options.push({ value: now, label: now });
+      return fs.map((f) => (f.key === "playlist" ? { ...f, kind: "select" as const, options } : f));
+    }
     const info = c.network === "tiktok" ? tiktokInfo[c.id] : undefined;
     if (c.network !== "tiktok") return fs;
     // The draft option shows only once the server has it switched on.
@@ -336,7 +359,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         const out: string[] = [];
         if (count(textOf(c)) > limit) out.push(`${c.name}: over ${limit.toLocaleString("en-US")} characters`);
         for (const f of n.fields ?? []) if (f.required && fieldShown(f, targets[c.id]?.settings ?? {}, n.fields) && !targets[c.id]?.settings[f.key]?.trim()) out.push(`${c.name}: ${f.label} is required`);
-        for (const f of n.fields ?? []) if (f.max && count(targets[c.id]?.settings[f.key] ?? "") > f.max) out.push(`${c.name}: ${f.label} is over ${f.max} characters`);
+        for (const f of n.fields ?? []) if (f.max && fieldLength(f, targets[c.id]?.settings[f.key] ?? "") > f.max) out.push(`${c.name}: ${f.label} is over ${f.max} characters`);
         if (n.thread) thread.forEach((p, i) => count(p.text) > limit && out.push(`${c.name}: post ${i + 2} is over ${limit.toLocaleString("en-US")} characters`));
         return out;
       }),
@@ -381,16 +404,15 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   /** A channel's settings that show now. The title is written with the text, so `title` picks it or leaves it out. */
   const fieldsShown = (c: Channel, title?: boolean) =>
     fieldsFor(c).filter((f, _i, all) => fieldShown(f, targets[c.id].settings, all) && (title === undefined || (f.key === "title") === title));
-  const settingFields = (c: Channel, fields: NetworkField[]) =>
+  const settingFields = (c: Channel, fields: NetworkField[], fixed = locked) =>
     fields.map((f) => (
       <div key={f.key} data-setting={`${c.id}:${f.key}`} className={f.kind === "select" ? "" : "sm:col-span-2"}>
         <SettingField
           f={f}
           value={targets[c.id].settings[f.key] ?? ""}
-          locked={locked}
+          locked={fixed}
+          library={library}
           onChange={(v) => setSetting(c.id, f.key, v)}
-          cover={(library ?? []).find((m) => m.id === targets[c.id].settings[f.key]) ?? null}
-          onPickCover={() => setPicking({ cover: c.id })}
         />
       </div>
     ));
@@ -406,10 +428,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
       box?.querySelector<HTMLElement>("input, textarea, button")?.focus({ preventScroll: true });
     });
   };
-  const settingsOf = (c: Channel, fields: NetworkField[]) => (
+  const settingsOf = (c: Channel, fields: NetworkField[], fixed = locked) => (
     <>
       {c.network === "tiktok" ? <TikTokCreator info={tiktokInfo[c.id]} /> : null}
-      <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">{settingFields(c, fields)}</div>
+      <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">{settingFields(c, fields, fixed)}</div>
       {c.network === "tiktok" ? <TikTokConsent brand={targets[c.id].settings.brand ?? "off"} /> : null}
     </>
   );
@@ -700,6 +722,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   editing={liveEdit}
                   drafts={targets}
                   live={live}
+                  library={library}
+                  canRetry={access.write && post.status === "partial"}
+                  settingsFor={(c) => settingsOf(c, fieldsShown(c), false)}
+                  onReset={(id) => setTargets((all) => ({ ...all, ...Object.fromEntries(post.post_targets.filter((t) => t.channel_id === id).map((t) => [id, { text: t.text, settings: t.settings ?? {} }])) }))}
                   onDraft={(id, d) => patch(id, d)}
                   onCancel={() => {
                     setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: live?.[t.channel_id]?.text ?? t.text, settings: live?.[t.channel_id]?.settings ?? t.settings ?? {} }])));
@@ -991,7 +1017,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   ) : picking ? (
                     <div className="rounded-lg bg-paper p-3 shadow-track">
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[13px] font-medium">{picking === "media" ? "Your library" : "Pick a cover picture"}</span>
+                        <span className="text-[13px] font-medium">Your library</span>
                         <Button variant="plain" size="sm" className="-mr-1.5" onClick={() => setPicking(null)}>
                           Done
                         </Button>
@@ -1001,20 +1027,14 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       ) : library.length ? (
                         <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
                           {library
-                            .filter((m) => !m.mime.startsWith("audio/") && (picking === "media" || !m.mime.startsWith("video/")))
+                            .filter((m) => !m.mime.startsWith("audio/"))
                             .map((m) => {
-                              const on = picking === "media" ? mediaIds.includes(m.id) : targets[picking.cover]?.settings.cover === m.id;
+                              const on = mediaIds.includes(m.id);
                               return (
                                 <button
                                   key={m.id}
                                   type="button"
-                                  onClick={() => {
-                                    if (picking === "media") setMediaIds((ids) => (ids.includes(m.id) ? ids.filter((x) => x !== m.id) : [...ids, m.id]));
-                                    else {
-                                      setSetting(picking.cover, "cover", m.id);
-                                      setPicking(null);
-                                    }
-                                  }}
+                                  onClick={() => setMediaIds((ids) => (ids.includes(m.id) ? ids.filter((x) => x !== m.id) : [...ids, m.id]))}
                                   className="relative"
                                 >
                                   <Thumb m={m} small />
@@ -1142,9 +1162,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
             <FitBox width={device === "mobile" ? 340 : 560}>
               {shown ? (
                 device === "mobile" ? (
-                  <Phone channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} />
+                  <Phone channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} cover={library?.find((m) => m.id === targets[shown.id]?.settings.cover)} />
                 ) : (
-                  <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} />
+                  <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} cover={library?.find((m) => m.id === targets[shown.id]?.settings.cover)} />
                 )
               ) : (
                 <Empty compact figure="phone" title="Pick a channel to see the preview" />
@@ -1259,47 +1279,6 @@ function Counter({ c, text }: { c: Channel; text: string }) {
       <NetworkLogo id={c.network} size={12} />
       {len} / {limit}
     </span>
-  );
-}
-
-function SettingField({ f, value, locked, onChange, cover, onPickCover }: { f: NetworkField; value: string; locked: boolean; onChange: (v: string) => void; cover: Media | null; onPickCover: () => void }) {
-  const label = f.required ? `${f.label} *` : f.label;
-  if (f.kind === "select")
-    return (
-      <Field label={label}>
-        <Select value={value} onChange={onChange} disabled={locked} placeholder="Choose" options={f.options ?? []} />
-      </Field>
-    );
-  if (f.kind === "textarea")
-    return (
-      <Field label={label}>
-        <TextArea rows={2} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
-      </Field>
-    );
-  if (f.kind === "cover")
-    return (
-      <Field label={label}>
-        <div className="flex items-center gap-2">
-          {cover ? <Thumb m={cover} small /> : null}
-          {!locked ? (
-            <>
-              <Button variant="ghost" onClick={onPickCover}>
-                {cover ? "Change" : "Pick a picture"}
-              </Button>
-              {cover ? (
-                <Button variant="plain" onClick={() => onChange("")}>
-                  Remove
-                </Button>
-              ) : null}
-            </>
-          ) : null}
-        </div>
-      </Field>
-    );
-  return (
-    <Field label={label} aside={f.max ? <span className={`text-[12px] tabular-nums ${count(value) > f.max ? "text-danger" : "text-muted"}`}>{count(value)} / {f.max}</span> : null}>
-      <Input aria-label={f.label} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
-    </Field>
   );
 }
 

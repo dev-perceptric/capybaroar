@@ -35,7 +35,7 @@ export type NetworkId =
 export type NetworkField = {
   key: string;
   label: string;
-  kind: "text" | "textarea" | "select" | "tags" | "cover";
+  kind: "text" | "textarea" | "select" | "tags" | "cover" | "captions";
   options?: { value: string; label: string }[];
   required?: boolean;
   placeholder?: string;
@@ -92,6 +92,17 @@ const DIRECT = { key: "mode", value: "direct" };
 const FIRST_COMMENT: NetworkField = { key: "first_comment", label: "First comment", kind: "textarea", placeholder: "Posted as a comment right after" };
 const RESHARE: NetworkField = { key: "reshare", label: "Resharing", kind: "select", initial: "on", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] };
 const DOC_TITLE: NetworkField = { key: "doc_title", label: "PDF title", kind: "text", placeholder: "Shown on a PDF post. The file name if empty." };
+
+/** Languages a video can be in, as the BCP-47 tags YouTube takes. */
+const LANGUAGES = (
+  [
+    ["ar", "Arabic"], ["bn", "Bengali"], ["zh-Hans", "Chinese (Simplified)"], ["zh-Hant", "Chinese (Traditional)"], ["cs", "Czech"], ["da", "Danish"], ["nl", "Dutch"], ["en", "English"],
+    ["en-GB", "English (United Kingdom)"], ["en-US", "English (United States)"], ["fil", "Filipino"], ["fi", "Finnish"], ["fr", "French"], ["de", "German"], ["el", "Greek"], ["he", "Hebrew"],
+    ["hi", "Hindi"], ["hu", "Hungarian"], ["id", "Indonesian"], ["it", "Italian"], ["ja", "Japanese"], ["ko", "Korean"], ["ms", "Malay"], ["no", "Norwegian"], ["fa", "Persian"], ["pl", "Polish"],
+    ["pt", "Portuguese"], ["pt-BR", "Portuguese (Brazil)"], ["ro", "Romanian"], ["ru", "Russian"], ["es", "Spanish"], ["es-419", "Spanish (Latin America)"], ["sv", "Swedish"], ["ta", "Tamil"],
+    ["th", "Thai"], ["tr", "Turkish"], ["uk", "Ukrainian"], ["ur", "Urdu"], ["vi", "Vietnamese"],
+  ] as const
+).map(([value, label]) => ({ value: value as string, label: label as string }));
 
 export const NETWORKS: Network[] = [
   {
@@ -179,10 +190,16 @@ export const NETWORKS: Network[] = [
     needsMedia: true,
     fields: [
       { key: "title", label: "Title", kind: "text", required: true, max: 100, placeholder: "What the video is called" },
-      { key: "tags", label: "Tags", kind: "tags", placeholder: "launch, product" },
+      { key: "tags", label: "Tags", kind: "tags", max: 500, placeholder: "launch, product" },
       { key: "privacy", label: "Visibility", kind: "select", initial: "public", options: [{ value: "public", label: "Public" }, { value: "unlisted", label: "Unlisted" }, { value: "private", label: "Private" }] },
       { key: "for_kids", label: "Made for kids", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
       { key: "cover", label: "Thumbnail", kind: "cover" },
+      // A playlist's name or id. The composer turns it into a menu of the channel's own playlists.
+      { key: "playlist", label: "Playlist", kind: "text", placeholder: "Playlist name" },
+      { key: "language", label: "Video language", kind: "select", options: [{ value: "", label: "Not set" }, ...LANGUAGES] },
+      { key: "captions", label: "Captions", kind: "captions" },
+      { key: "license", label: "License", kind: "select", initial: "youtube", options: [{ value: "youtube", label: "Standard YouTube license" }, { value: "creativeCommon", label: "Creative Commons" }] },
+      { key: "embed", label: "Allow embedding", kind: "select", initial: "yes", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
       {
         key: "category",
         label: "Category",
@@ -210,7 +227,7 @@ export const NETWORKS: Network[] = [
       { key: "synthetic", label: "Altered or synthetic content", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
     ],
     inbox: { hide: true, hideOnce: true },
-    edit: { text: true, settings: ["title", "tags", "category", "privacy", "for_kids", "synthetic"] },
+    edit: { text: true, settings: ["title", "tags", "category", "privacy", "for_kids", "synthetic", "language", "license", "embed", "cover"] },
   },
   {
     id: "x",

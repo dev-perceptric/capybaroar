@@ -1,5 +1,6 @@
 // What the API and the MCP server return, and the one set of actions both run (Ops). The REST routes and the MCP
 // tools are two doors to the same actions, so they can't drift apart.
+import type { RetryFixes } from "../retryRules";
 import type { Mode, PostFields } from "./input";
 import type { GenRequest } from "../genRules";
 import type { Cursor, NotificationPage, NotificationType } from "./notifications";
@@ -9,7 +10,7 @@ import type { InboxKind } from "../providers/types";
 export type ApiBrand = { id: string; name: string; needs_approval: boolean; website?: string | null; has_style?: boolean };
 
 /** A network setting a post can carry. kind "cover" takes a media id; "tags" takes words split by commas. */
-export type ApiSetting = { key: string; label: string; kind: "text" | "textarea" | "select" | "tags" | "cover"; required: boolean; options?: string[]; only_when?: { key: string; value: string | string[] } };
+export type ApiSetting = { key: string; label: string; kind: "text" | "textarea" | "select" | "tags" | "cover" | "captions"; required: boolean; options?: string[]; only_when?: { key: string; value: string | string[] } };
 
 export type ApiChannel = {
   id: string;
@@ -119,7 +120,7 @@ export interface Ops {
   /** Delete a published post on its channels (null: every channel it went out on). The record stays. */
   unpublish(id: string, channelIds: string[] | null): Promise<ApiUnpublish>;
   /** Send a post's failed channels again now (null: every failed channel), through savePost like the calendar. */
-  retry(id: string, channelIds: string[] | null): Promise<ApiPost>;
+  retry(id: string, channelIds: string[] | null, fixes?: RetryFixes): Promise<ApiPost>;
   /** Recent events of the brands the key may use, newest first, a page at a time. */
   notifications(q: { limit: number; cursor: Cursor | null; types: NotificationType[] | null; brandId: string | null }): Promise<NotificationPage>;
   media(): Promise<ApiMedia[]>;
