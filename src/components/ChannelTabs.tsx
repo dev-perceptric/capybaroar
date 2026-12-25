@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { Plug, Rss } from "lucide-react";
 import { TabNav } from "./ui";
 
 const TABS = [
-  { value: "/channels", label: "Channels" },
-  { value: "/channels/feeds", label: "Feeds" },
+  { value: "/channels", label: "Channels", icon: <Plug /> },
+  { value: "/channels/feeds", label: "Feeds", icon: <Rss /> },
 ];
 
 /** The Channels page's tabs, each its own address. */

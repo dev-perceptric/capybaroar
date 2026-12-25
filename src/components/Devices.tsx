@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Badge, Button, CardHead, ErrorNote, Loading, Panel, Row, timeAgo, useLoad } from "./ui";
+import { LogOut, Monitor, MonitorSmartphone, Smartphone, X } from "lucide-react";
+import { Badge, Button, CardHead, ErrorNote, IconButton, Loading, Panel, Row, RowIcon, timeAgo, useLoad } from "./ui";
 import { askConfirm } from "./Dialogs";
 import { forgetDevice, loadDevices, signOutOthers } from "@/app/devices/actions";
 
@@ -21,16 +22,18 @@ export function Devices() {
   const rows = list.data;
   return (
     <Panel className="overflow-hidden">
-      <CardHead label="Signed-in devices">
+      <CardHead label="Devices" icon={<MonitorSmartphone />}>
         <Button
           size="sm"
           variant="ghost"
           disabled={busy || !rows}
+          aria-label="Sign out other devices"
           onClick={async () => {
             if (await askConfirm("Sign out other devices?", { body: "Every device but this one is signed out.", ok: "Sign out" })) run(signOutOthers);
           }}
         >
-          Sign out other devices
+          <LogOut />
+          Sign out others
         </Button>
       </CardHead>
       {list.error ? <div className="px-4 py-3"><ErrorNote message={list.error} /></div> : null}
@@ -41,13 +44,13 @@ export function Devices() {
       ) : (
         <div className="divide-y divide-line">
           {rows.map((d) => (
-            <Row key={d.id} title={d.label} sub={`Last used ${timeAgo(d.lastSeen)}`}>
+            <Row key={d.id} lead={<RowIcon>{/iphone|ipad|android|phone/i.test(d.label) ? <Smartphone /> : <Monitor />}</RowIcon>} title={d.label} sub={timeAgo(d.lastSeen)}>
               {d.current ? (
                 <Badge tone="green">This device</Badge>
               ) : (
-                <Button size="sm" variant="plain" disabled={busy} onClick={() => run(() => forgetDevice(d.id))}>
-                  Forget
-                </Button>
+                <IconButton label="Forget" align="end" disabled={busy} onClick={() => run(() => forgetDevice(d.id))}>
+                  <X />
+                </IconButton>
               )}
             </Row>
           ))}

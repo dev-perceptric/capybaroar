@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download } from "lucide-react";
-import { Badge, Button, CardHead, LinkButton, PaneHead, Panel, Segmented, StatCards, Switch } from "./ui";
+import { BadgeCheck, CalendarClock, Coins, CreditCard, Download, FileText, Gauge, Layers, Link2, Plug, Plus, RefreshCw, Send, Users } from "lucide-react";
+import { Badge, Button, CardHead, LinkButton, PaneHead, Panel, Row, RowIcon, Rows, Segmented, StatCards, Switch } from "./ui";
+import { MenuButton, MenuItem } from "./Menu";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { tell } from "./Dialogs";
@@ -55,20 +56,20 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     }
   };
   const usage = [
-    { label: "Brands", used: info.usage.brands, max: cur.brands },
-    { label: "Channels", used: info.usage.channels, max: cur.channels as number | null },
-    { label: "Posts this month", used: info.usage.posts, max: cur.postsPerMonth },
-    { label: "Members", used: info.usage.members, max: cur.members },
+    { label: "Brands", icon: <Layers />, used: info.usage.brands, max: cur.brands },
+    { label: "Channels", icon: <Plug />, used: info.usage.channels, max: cur.channels as number | null },
+    { label: "Posts this month", icon: <Send />, used: info.usage.posts, max: cur.postsPerMonth },
+    { label: "Members", icon: <Users />, used: info.usage.members, max: cur.members },
   ];
   const next = ORDER[ORDER.indexOf(info.plan) + 1];
   const paid = info.effective !== "free" && info.plan !== "free";
   return (
     <>
-      <PaneHead title="Billing" line="Your plan, credits and what this workspace uses">
+      <PaneHead title="Billing">
         {info.ready && info.canManage && info.paying ? (
           <Button variant="ghost" size="sm" disabled={!!busy} onClick={() => run("portal", "/api/stripe/portal")}>
-            {busy === "portal" ? <Loader /> : null}
-            Manage billing
+            {busy === "portal" ? <Loader /> : <CreditCard />}
+            Manage
           </Button>
         ) : null}
       </PaneHead>
@@ -77,12 +78,18 @@ export function BillingSection({ info }: { info: BillingInfo }) {
           {info.paying && info.interval ? <Badge>{info.interval === "year" ? "Yearly" : "Monthly"}</Badge> : null}
           {info.trialDays > 0 ? <Badge tone="yellow">{cur.name} trial, {info.trialDays} {info.trialDays === 1 ? "day" : "days"} left</Badge> : null}
           {info.status === "past_due" ? <Badge tone="red">Payment due</Badge> : null}
-          {info.paying && info.periodEnd ? <span className="text-muted">Renews {fmtDate(info.periodEnd, { year: true })}</span> : null}
+          {info.paying && info.periodEnd ? (
+            <span className="flex items-center gap-1.5 text-muted">
+              <CalendarClock size={14} />
+              Renews {fmtDate(info.periodEnd, { year: true })}
+            </span>
+          ) : null}
         </div>
       ) : null}
       <StatCards
         cards={usage.map((u) => ({
           label: u.label,
+          icon: u.icon,
           value: fmtNum(u.used),
           note: u.max == null ? "Unlimited" : `of ${limit(u.max)}`,
           tone: u.max != null && u.used >= u.max ? ("red" as const) : undefined,
@@ -120,18 +127,16 @@ export function BillingSection({ info }: { info: BillingInfo }) {
                 ${fmtNum(price)}
                 <span className="text-[12px] font-normal tracking-normal text-muted"> / {interval === "year" ? "year" : "month"}</span>
               </div>
-              <ul className="flex flex-col gap-1.5 text-[12.5px] text-muted">
-                <li>
-                  {p.members == null ? "Unlimited members" : `${fmtNum(p.members)} ${p.members === 1 ? "member" : "members"}`}
-                </li>
-                <li>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</li>
-                <li>{limit(p.channels)} channels</li>
-                <li>{p.postsPerMonth == null ? "Unlimited posts" : `${fmtNum(p.postsPerMonth)} posts a month`}</li>
-                <li>{p.ai ? `${fmtNum(p.aiCredits)} credits a month` : "No AI"}</li>
-                {p.approvals ? <li>Approvals</li> : null}
-                {p.brandLimits ? <li>Credit limits for each brand</li> : null}
-                <li>{p.whiteLabel ? "Reports with your logo" : p.reports ? "Reports" : "No reports"}</li>
-                <li>{p.bioBadgeOff ? "Link in bio without our badge" : "Link in bio"}</li>
+              <ul className="flex flex-col gap-2 text-[12.5px] text-body">
+                <Has icon={<Users />}>{p.members == null ? "Unlimited members" : `${fmtNum(p.members)} ${p.members === 1 ? "member" : "members"}`}</Has>
+                <Has icon={<Layers />}>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</Has>
+                <Has icon={<Plug />}>{limit(p.channels)} channels</Has>
+                <Has icon={<Send />}>{p.postsPerMonth == null ? "Unlimited posts" : `${fmtNum(p.postsPerMonth)} posts a month`}</Has>
+                {p.ai ? <Has icon={<Coins />}>{fmtNum(p.aiCredits)} monthly credits</Has> : null}
+                {p.approvals ? <Has icon={<BadgeCheck />}>Approvals</Has> : null}
+                {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
+                {p.reports || p.whiteLabel ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
+                <Has icon={<Link2 />}>{p.bioBadgeOff ? "Bio page, no badge" : "Bio page"}</Has>
               </ul>
               {info.ready && info.canManage && p.id !== "free" && !current && !info.paying && higher ? (
                 <Button variant={primary ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/checkout", { plan: p.id, interval })}>
@@ -156,6 +161,16 @@ export function BillingSection({ info }: { info: BillingInfo }) {
   );
 }
 
+/** One thing a plan has: its icon and a few words. */
+function Has({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <li className="flex items-center gap-2 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted">
+      {icon}
+      <span className="min-w-0">{children}</span>
+    </li>
+  );
+}
+
 function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; busy: string | null; run: (key: string, path: string, body?: object) => Promise<void> }) {
   const c = info.credits!;
   const router = useRouter();
@@ -174,36 +189,50 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
   };
   const buy = paid && info.ready && info.canManage;
   return (
-    <>
-      <StatCards
-        cards={[
-          { label: "Credits left", value: fmtNum(c.left), tone: c.left <= 0 ? ("red" as const) : undefined, note: "" },
-          { label: "Plan credits", value: fmtNum(c.planLeft), note: c.refillAt ? `of ${fmtNum(c.planTotal)}, refills ${fmtDate(c.refillAt)}` : `of ${fmtNum(c.planTotal)}` },
-          { label: "Bought credits", value: fmtNum(c.bought), note: "" },
-        ]}
-      />
-      {buy ? (
-        <Panel>
-          <CardHead label="Buy credits" />
-          <div className="flex flex-wrap gap-2 px-4 py-3">
-            {info.packs.map((p) => (
-              <Button key={p.credits} variant="ghost" size="sm" disabled={!!busy} onClick={() => run(`pack${p.credits}`, "/api/stripe/credits", { credits: p.credits })}>
-                {busy === `pack${p.credits}` ? <Loader /> : null}
-                {fmtNum(p.credits)} for ${fmtNum(p.price)}
-              </Button>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
-            <Switch on={auto.pack != null} label="Automatic top-up" disabled={saving} onChange={(on) => save({ ...auto, pack: on ? (auto.pack ?? info.packs[0].credits) : null })} />
-            <span className="text-[13px]">Automatic top-up</span>
+      <Rows label="Credits">
+        <Row
+          lead={
+            <RowIcon danger={c.left <= 0}>
+              <Coins />
+            </RowIcon>
+          }
+          title={<span className="tabular-nums">{fmtNum(c.left)} credits left</span>}
+          sub={
+            <span className="tabular-nums">
+              {fmtNum(c.planLeft)} of {fmtNum(c.planTotal)} from the plan
+              {c.bought ? `, ${fmtNum(c.bought)} bought` : ""}
+              {c.refillAt ? `. Refills ${fmtDate(c.refillAt)}` : ""}
+            </span>
+          }
+        >
+          {buy ? (
+            <MenuButton label="Buy credits" text="Buy" icon={busy?.startsWith("pack") ? <Loader /> : <Plus />} disabled={!!busy}>
+              {info.packs.map((p) => (
+                <MenuItem key={p.credits} icon={<Coins />} hint={`$${fmtNum(p.price)}`} onClick={() => void run(`pack${p.credits}`, "/api/stripe/credits", { credits: p.credits })}>
+                  {fmtNum(p.credits)} credits
+                </MenuItem>
+              ))}
+            </MenuButton>
+          ) : null}
+        </Row>
+        {buy ? (
+          <Row
+            lead={
+              <RowIcon>
+                <RefreshCw />
+              </RowIcon>
+            }
+            title="Automatic top-up"
+          >
+            {saving ? <Loader /> : null}
             {auto.pack != null ? (
               <>
-                <Select size="sm" ariaLabel="Pack" className="w-52 max-w-full" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
+                <Select size="sm" ariaLabel="Pack" className="w-44 max-w-full" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
                 <Select
                   size="sm"
                   ariaLabel="Most a month"
                   lead="Most a month"
-                  className="w-44 max-w-full"
+                  className="w-40 max-w-full"
                   disabled={saving}
                   value={auto.max}
                   onChange={(v) => save({ ...auto, max: v })}
@@ -211,11 +240,12 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
                 />
               </>
             ) : null}
-            {saving ? <Loader /> : null}
-          </div>
-        </Panel>
-      ) : null}
-    </>
+            <span className="ml-2 flex">
+              <Switch on={auto.pack != null} label="Automatic top-up" disabled={saving} onChange={(on) => save({ ...auto, pack: on ? (auto.pack ?? info.packs[0].credits) : null })} />
+            </span>
+          </Row>
+        ) : null}
+      </Rows>
   );
 }
 
@@ -230,7 +260,7 @@ function History({ rows }: { rows: BillingInfo["history"] }) {
   const shown = all ? rows : rows.slice(0, FIRST);
   return (
     <Panel className="overflow-hidden">
-      <CardHead label="Credit history">
+      <CardHead label="Credit history" icon={<Coins />}>
         <LinkButton href="/api/credits/usage" variant="ghost" size="sm" aria-label="Download CSV">
           <Download size={14} />
           CSV

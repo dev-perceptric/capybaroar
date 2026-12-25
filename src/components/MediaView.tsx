@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { FileText, Image as ImageIcon, Sparkles, Trash2, Upload } from "lucide-react";
+import { FileText, Files, Film, Image as ImageIcon, ListFilter, Sparkles, Trash2, Upload } from "lucide-react";
 import { Button, Empty, ErrorNote, IconButton, Page, Search } from "./ui";
 import { Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
@@ -81,40 +81,45 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
       {ai ? (
         <Button variant="ghost" onClick={() => setMaking(true)}>
           <Sparkles />
-          Generate
+          <span className="max-sm:sr-only">Generate</span>
         </Button>
       ) : null}
       <Button onClick={pick} disabled={busy}>
         {busy ? <Loader /> : <Upload />}
-        Upload
+        <span className="max-sm:sr-only">Upload</span>
       </Button>
     </>
   );
   const shown = files.length || gens.pending.length;
   return (
-    <Page icon={<ImageIcon />} title="Media" count={files.length || undefined} actions={shown ? <div className="flex flex-wrap items-center gap-2">{button}</div> : undefined}>
+    <Page icon={<ImageIcon />} title="Media" count={files.length || undefined} actions={
+        shown ? (
+          <>
+            {files.length > 8 ? (
+              <>
+                <Search placeholder="Search" value={q} onChange={setQ} className="w-44 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1" />
+                <Select<"all" | "image" | "video" | "pdf">
+                  rest="all"
+                  lead={<ListFilter />}
+                  ariaLabel="Type"
+                  value={kind}
+                  onChange={setKind}
+                  options={[
+                    { value: "all", label: "All files", icon: <Files size={15} /> },
+                    { value: "image", label: "Pictures", icon: <ImageIcon size={15} /> },
+                    { value: "video", label: "Videos", icon: <Film size={15} /> },
+                    { value: "pdf", label: "PDFs", icon: <FileText size={15} /> },
+                  ]}
+                />
+              </>
+            ) : null}
+            {button}
+          </>
+        ) : undefined
+      }>
       <div className="min-h-full" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), send(e.dataTransfer.files))}>
         <input ref={input} type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/quicktime,application/pdf,image/heic,image/heif,image/avif,.heic,.heif,.avif" className="hidden" onChange={(e) => send(e.target.files)} />
         <ErrorNote message={error} className="mb-4" />
-        {files.length > 8 ? (
-          <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Search placeholder="Search" value={q} onChange={setQ} className="w-56" />
-            <Select<"all" | "image" | "video" | "pdf">
-              size="sm"
-              lead="Type"
-              ariaLabel="Type"
-              className="w-44"
-              value={kind}
-              onChange={setKind}
-              options={[
-                { value: "all", label: "All" },
-                { value: "image", label: "Pictures" },
-                { value: "video", label: "Videos" },
-                { value: "pdf", label: "PDFs" },
-              ]}
-            />
-          </div>
-        ) : null}
         {shown && !visible.length && !gens.pending.length ? (
           <Empty compact figure="sieve" title="No matches" />
         ) : shown ? (

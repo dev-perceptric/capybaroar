@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AtSign, Bold, Bookmark, Hash, Italic, Link2, Redo2, Trash2, Undo2, WandSparkles } from "lucide-react";
+import { Bold, Bookmark, BriefcaseBusiness, ChartBar, GalleryHorizontal, Hash, Images, Italic, Link2, ListOrdered, Maximize2, Minimize2, Plus, Ruler, Smile, Sparkles, SpellCheck, Trash2, WandSparkles, Zap } from "lucide-react";
 import { Chip, IconButton } from "./ui";
-import { Floating } from "./Floating";
+import { Floating, HoverTip } from "./Floating";
 import { Loader } from "./Loader";
 import { askConfirm, askText } from "./Dialogs";
 import { aiRewrite, loadSnippets, newSnippet, removeSnippet, shortLink } from "@/app/(app)/calendar/actions";
@@ -69,25 +69,26 @@ export function toggleStyle(area: HTMLTextAreaElement, kind: "bold" | "italic") 
 
 const URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
 
-const AI: { how: string; label: string }[] = [
-  { how: "improve", label: "Improve" },
-  { how: "fit", label: "Fit to this network" },
-  { how: "hook", label: "Stronger first line" },
-  { how: "shorter", label: "Shorter" },
-  { how: "longer", label: "Longer" },
-  { how: "casual", label: "More casual" },
-  { how: "professional", label: "More professional" },
-  { how: "hashtags", label: "Add hashtags" },
-  { how: "fix", label: "Fix spelling and grammar" },
+const AI: { how: string; label: string; icon: React.ReactNode }[] = [
+  { how: "improve", label: "Improve", icon: <Sparkles /> },
+  { how: "fit", label: "Fit to this network", icon: <Ruler /> },
+  { how: "hook", label: "Stronger first line", icon: <Zap /> },
+  { how: "shorter", label: "Shorter", icon: <Minimize2 /> },
+  { how: "longer", label: "Longer", icon: <Maximize2 /> },
+  { how: "casual", label: "More casual", icon: <Smile /> },
+  { how: "professional", label: "More professional", icon: <BriefcaseBusiness /> },
+  { how: "hashtags", label: "Add hashtags", icon: <Hash /> },
+  { how: "fix", label: "Fix spelling and grammar", icon: <SpellCheck /> },
 ];
 
 const MENU = "min-w-60 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu";
-const ROW = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover disabled:text-faint";
+const ROW = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover disabled:text-faint [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted";
 
-/** The bar over a post's text, inside the text's box (`boxClass`): undo, formatting, hashtags, mentions, short links,
- *  snippets and Claude. */
+/** The bar under a post's text, inside the text's box (`boxClass`): formatting, short links, snippets and Claude. */
 export type FormatKind = "thread" | "poll" | "carousel" | "slideshow";
 const FORMAT_LABELS: Record<FormatKind, string> = { thread: "Write a thread", poll: "Write an X poll", carousel: "Make a LinkedIn carousel", slideshow: "Make a TikTok slideshow" };
+
+const FORMAT_ICONS: Record<FormatKind, React.ReactNode> = { thread: <ListOrdered />, poll: <ChartBar />, carousel: <GalleryHorizontal />, slideshow: <Images /> };
 
 export function TextTools({
   area,
@@ -98,7 +99,14 @@ export function TextTools({
   onError,
   aiOpen,
   setAiOpen,
+  lead,
+  tail,
+  counter,
 }: {
+  /** What comes first in the bar (media), after the tools (the signature), and before Rewrite (characters used). */
+  lead?: React.ReactNode;
+  tail?: React.ReactNode;
+  counter?: React.ReactNode;
   area: Area;
   network: string | null;
   brandId?: string | null;
@@ -124,11 +132,6 @@ export function TextTools({
     const pre = before && !/\s$/.test(before) && /^[#@]/.test(str) ? " " : "";
     replaceRange(a, a.selectionStart, a.selectionEnd, pre + str);
   };
-  const exec = (cmd: "undo" | "redo") => {
-    box()?.focus();
-    document.execCommand(cmd);
-  };
-
   const shortenAll = async () => {
     const a = box();
     if (!a) return;
@@ -206,26 +209,13 @@ export function TextTools({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border-b border-line bg-paper px-1.5 py-1">
-      <IconButton label={`Undo (${k}Z)`} onMouseDown={(e) => e.preventDefault()} onClick={() => exec("undo")}>
-        <Undo2 />
-      </IconButton>
-      <IconButton label={`Redo (${k}${isMac() ? "⇧Z" : "Y"})`} onMouseDown={(e) => e.preventDefault()} onClick={() => exec("redo")}>
-        <Redo2 />
-      </IconButton>
-      <Sep />
+    <div className="flex flex-wrap items-center gap-0.5 border-t border-line bg-paper px-1.5 py-1">
+      {lead}
       <IconButton label={`Bold (${k}B)`} onMouseDown={(e) => e.preventDefault()} onClick={() => box() && toggleStyle(box()!, "bold")}>
         <Bold />
       </IconButton>
       <IconButton label={`Italic (${k}I)`} onMouseDown={(e) => e.preventDefault()} onClick={() => box() && toggleStyle(box()!, "italic")}>
         <Italic />
-      </IconButton>
-      <Sep />
-      <IconButton label="Hashtag" onMouseDown={(e) => e.preventDefault()} onClick={() => insertAtCursor("#")}>
-        <Hash />
-      </IconButton>
-      <IconButton label="Mention" onMouseDown={(e) => e.preventDefault()} onClick={() => insertAtCursor("@")}>
-        <AtSign />
       </IconButton>
       <IconButton label="Shorten links" onMouseDown={(e) => e.preventDefault()} onClick={shortenAll} disabled={working === "link"}>
         {working === "link" ? <Loader /> : <Link2 />}
@@ -235,12 +225,14 @@ export function TextTools({
           <Bookmark />
         </IconButton>
       </span>
+      {tail}
       <span className="flex-1" />
+      {counter}
       <span ref={aiBtn} className="inline-flex">
         <Chip size="sm" on={aiOpen} aria-expanded={aiOpen} disabled={working === "ai"} onMouseDown={(e) => e.preventDefault()} onClick={() => setAiOpen(!aiOpen)} className="font-medium">
           {working === "ai" ? <Loader /> : <WandSparkles size={14} />}
-          Rewrite
-          <span className="text-[11px] font-normal text-muted">{k}J</span>
+          <span className="max-sm:sr-only">Rewrite</span>
+          <HoverTip text={`${k}J`} />
         </Chip>
       </span>
 
@@ -268,6 +260,7 @@ export function TextTools({
           </form>
           {AI.filter((x) => x.how !== "fit" || network).map((x) => (
             <button key={x.how} type="button" role="menuitem" className={ROW} onMouseDown={(e) => e.preventDefault()} onClick={() => rewrite(x.how)}>
+              {x.icon}
               {x.label}
             </button>
           ))}
@@ -275,6 +268,7 @@ export function TextTools({
           {onFormat
             ? formats.map((f) => (
                 <button key={f} type="button" role="menuitem" className={ROW} onMouseDown={(e) => e.preventDefault()} onClick={() => (setAiOpen(false), onFormat(f))}>
+                  {FORMAT_ICONS[f]}
                   {FORMAT_LABELS[f]}
                 </button>
               ))
@@ -303,14 +297,11 @@ export function TextTools({
           )}
           <div className="my-1 -mx-1.5 border-t border-line" />
           <button type="button" role="menuitem" className={ROW} onMouseDown={(e) => e.preventDefault()} onClick={saveSnip}>
+            <Plus />
             Save selection as snippet
           </button>
         </Floating>
       ) : null}
     </div>
   );
-}
-
-function Sep() {
-  return <span className="mx-1 h-5 w-px bg-line" />;
 }

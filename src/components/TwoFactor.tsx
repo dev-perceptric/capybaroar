@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Badge, Button, CardHead, CopyButton, ErrorNote, Field, Input, Loading, Panel, Row, useLoad } from "./ui";
+import { KeyRound, ShieldCheck, ShieldOff } from "lucide-react";
+import { Badge, Button, CardHead, CopyButton, ErrorNote, Field, Input, Loading, Panel, Row, RowIcon, useLoad } from "./ui";
+import { MenuButton, MenuItem } from "./Menu";
 import { Loader } from "./Loader";
 import { Select } from "./Select";
 import { askText } from "./Dialogs";
@@ -87,9 +89,7 @@ export function TwoFactor({ initial, next }: { initial?: TwoFactorState; next?: 
 
   return (
     <Panel className="overflow-hidden">
-      <CardHead label="Two-factor sign-in">
-        <Badge tone={state.on ? "green" : "gray"}>{state.on ? "On" : "Off"}</Badge>
-      </CardHead>
+      {step.kind === "idle" ? null : <CardHead label="Two-factor sign-in" icon={<ShieldCheck />} />}
       {step.kind === "scan" ? (
         <form
           className="flex flex-wrap items-start gap-5 px-4 py-4"
@@ -120,23 +120,35 @@ export function TwoFactor({ initial, next }: { initial?: TwoFactorState; next?: 
         </form>
       ) : step.kind === "codes" ? (
         <BackupCodes codes={step.codes} onDone={done} doneLabel={next ? "Continue" : "Done"} />
-      ) : state.on ? (
-        <Row title="Backup codes" sub={`${state.left} left`}>
-          <Button variant="ghost" size="sm" disabled={busy} onClick={() => void remake()}>
-            New backup codes
-          </Button>
-          <Button variant="danger" size="sm" disabled={busy} onClick={() => (state.required.length ? setError(`${state.required[0]} requires 2FA`) : void turnOff())}>
-            {busy ? <Loader /> : null}
-            Turn off 2FA
-          </Button>
-        </Row>
       ) : (
-        <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-          <Button disabled={busy} onClick={turnOn}>
-            {busy ? <Loader /> : null}
-            Turn on 2FA
-          </Button>
-        </div>
+        <Row
+          lead={
+            <RowIcon>
+              <ShieldCheck />
+            </RowIcon>
+          }
+          title="Two-factor sign-in"
+          sub={state.on ? `${state.left} backup codes left` : undefined}
+        >
+          {state.on ? (
+            <>
+              <Badge tone="green">On</Badge>
+              <MenuButton label="Two-factor options" icon={busy ? <Loader /> : undefined} disabled={busy}>
+                <MenuItem icon={<KeyRound />} onClick={() => void remake()}>
+                  New backup codes
+                </MenuItem>
+                <MenuItem icon={<ShieldOff />} danger onClick={() => (state.required.length ? setError(`${state.required[0]} requires 2FA`) : void turnOff())}>
+                  Turn off 2FA
+                </MenuItem>
+              </MenuButton>
+            </>
+          ) : (
+            <Button size={next ? "md" : "sm"} variant={next ? "primary" : "ghost"} aria-label="Turn on 2FA" disabled={busy} onClick={turnOn}>
+              {busy ? <Loader /> : null}
+              Turn on
+            </Button>
+          )}
+        </Row>
       )}
       {error ? <ErrorNote message={error} className="mx-4 mb-4" /> : null}
     </Panel>

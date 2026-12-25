@@ -45,6 +45,9 @@ export type NetworkField = {
   initial?: string;
   /** Show only when another setting has this value, or one of these values (a Reel cover only for Reels). */
   when?: { key: string; value: string | string[] };
+  /** Rarely changed: the composer keeps it under More options. Never on a required field. YouTube's follow the split
+   *  in YouTube Studio itself. */
+  more?: boolean;
 };
 
 /** Whether a field shows for these settings (its `when` holds, or it has none). */
@@ -90,8 +93,8 @@ export const THREAD_MAX = 24;
 const DIRECT = { key: "mode", value: "direct" };
 
 const FIRST_COMMENT: NetworkField = { key: "first_comment", label: "First comment", kind: "textarea", placeholder: "Posted as a comment right after" };
-const RESHARE: NetworkField = { key: "reshare", label: "Resharing", kind: "select", initial: "on", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] };
-const DOC_TITLE: NetworkField = { key: "doc_title", label: "PDF title", kind: "text", placeholder: "Shown on a PDF post. The file name if empty." };
+const RESHARE: NetworkField = { key: "reshare", more: true, label: "Resharing", kind: "select", initial: "on", options: [{ value: "on", label: "On" }, { value: "off", label: "Off" }] };
+const DOC_TITLE: NetworkField = { key: "doc_title", more: true, label: "PDF title", kind: "text", placeholder: "Shown on a PDF post. The file name if empty." };
 
 /** Languages a video can be in, as the BCP-47 tags YouTube takes. */
 const LANGUAGES = (
@@ -190,18 +193,19 @@ export const NETWORKS: Network[] = [
     needsMedia: true,
     fields: [
       { key: "title", label: "Title", kind: "text", required: true, max: 100, placeholder: "What the video is called" },
-      { key: "tags", label: "Tags", kind: "tags", max: 500, placeholder: "launch, product" },
+      { key: "tags", more: true, label: "Tags", kind: "tags", max: 500, placeholder: "launch, product" },
       { key: "privacy", label: "Visibility", kind: "select", initial: "public", options: [{ value: "public", label: "Public" }, { value: "unlisted", label: "Unlisted" }, { value: "private", label: "Private" }] },
       { key: "for_kids", label: "Made for kids", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
       { key: "cover", label: "Thumbnail", kind: "cover" },
       // A playlist's name or id. The composer turns it into a menu of the channel's own playlists.
       { key: "playlist", label: "Playlist", kind: "text", placeholder: "Playlist name" },
-      { key: "language", label: "Video language", kind: "select", options: [{ value: "", label: "Not set" }, ...LANGUAGES] },
-      { key: "captions", label: "Captions", kind: "captions" },
-      { key: "license", label: "License", kind: "select", initial: "youtube", options: [{ value: "youtube", label: "Standard YouTube license" }, { value: "creativeCommon", label: "Creative Commons" }] },
-      { key: "embed", label: "Allow embedding", kind: "select", initial: "yes", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
+      { key: "language", more: true, label: "Video language", kind: "select", options: [{ value: "", label: "Not set" }, ...LANGUAGES] },
+      { key: "captions", more: true, label: "Captions", kind: "captions" },
+      { key: "license", more: true, label: "License", kind: "select", initial: "youtube", options: [{ value: "youtube", label: "Standard YouTube license" }, { value: "creativeCommon", label: "Creative Commons" }] },
+      { key: "embed", more: true, label: "Allow embedding", kind: "select", initial: "yes", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
       {
         key: "category",
+        more: true,
         label: "Category",
         kind: "select",
         initial: "22",
@@ -223,8 +227,8 @@ export const NETWORKS: Network[] = [
           { value: "29", label: "Nonprofits and activism" },
         ],
       },
-      { key: "notify", label: "Notify subscribers", kind: "select", initial: "yes", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
-      { key: "synthetic", label: "Altered or synthetic content", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "notify", more: true, label: "Notify subscribers", kind: "select", initial: "yes", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
+      { key: "synthetic", more: true, label: "Altered or synthetic content", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
     ],
     inbox: { hide: true, hideOnce: true },
     edit: { text: true, settings: ["title", "tags", "category", "privacy", "for_kids", "synthetic", "language", "license", "embed", "cover"] },
@@ -248,9 +252,10 @@ export const NETWORKS: Network[] = [
           { value: "verified", label: "Verified accounts" },
         ],
       },
-      { key: "poll", label: "Poll", kind: "textarea", placeholder: "2 to 4 options, one per line" },
+      { key: "poll", more: true, label: "Poll", kind: "textarea", placeholder: "2 to 4 options, one per line" },
       {
         key: "poll_length",
+        more: true,
         label: "Poll length",
         kind: "select",
         initial: "1440",
@@ -262,10 +267,10 @@ export const NETWORKS: Network[] = [
           { value: "10080", label: "7 days" },
         ],
       },
-      { key: "quote", label: "Quote a post", kind: "text", placeholder: "Link of the X post to quote" },
-      { key: "community", label: "Community", kind: "text", placeholder: "Link of the X Community to post in" },
-      { key: "made_with_ai", label: "Made with AI", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
-      { key: "paid_partnership", label: "Paid partnership", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "quote", more: true, label: "Quote a post", kind: "text", placeholder: "Link of the X post to quote" },
+      { key: "community", more: true, label: "Community", kind: "text", placeholder: "Link of the X Community to post in" },
+      { key: "made_with_ai", more: true, label: "Made with AI", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "paid_partnership", more: true, label: "Paid partnership", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
     ],
   },
   {
@@ -290,10 +295,10 @@ export const NETWORKS: Network[] = [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "Up to 300 characters" },
       { key: "flair", label: "Flair", kind: "text", placeholder: "The flair's name, as the subreddit shows it" },
       { key: "link", label: "Link", kind: "text", placeholder: "https:// (makes it a link post)" },
-      { key: "cover", label: "Video cover", kind: "cover" },
-      { key: "nsfw", label: "NSFW", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
-      { key: "spoiler", label: "Spoiler", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
-      { key: "replies", label: "Reply notifications", kind: "select", initial: "yes", options: [{ value: "yes", label: "On" }, { value: "no", label: "Off" }] },
+      { key: "cover", more: true, label: "Video cover", kind: "cover" },
+      { key: "nsfw", more: true, label: "NSFW", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "spoiler", more: true, label: "Spoiler", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+      { key: "replies", more: true, label: "Reply notifications", kind: "select", initial: "yes", options: [{ value: "yes", label: "On" }, { value: "no", label: "Off" }] },
     ],
     edit: { text: true, settings: [] },
   },
@@ -304,7 +309,7 @@ export const NETWORKS: Network[] = [
     limit: 500,
     fields: [
       { key: "visibility", label: "Visibility", kind: "select", initial: "public", options: [{ value: "public", label: "Public" }, { value: "unlisted", label: "Quiet public" }, { value: "private", label: "Followers" }] },
-      { key: "spoiler", label: "Content warning", kind: "text" },
+      { key: "spoiler", more: true, label: "Content warning", kind: "text" },
     ],
     inbox: { like: true },
     thread: true,
@@ -316,9 +321,9 @@ export const NETWORKS: Network[] = [
     name: "Discord",
     limit: 2000,
     fields: [
-      { key: "username", label: "Post as", kind: "text", placeholder: "The channel's name when empty" },
-      { key: "avatar_url", label: "Picture link", kind: "text", placeholder: "https:// (the channel's picture when empty)" },
-      { key: "thread_name", label: "Forum post title", kind: "text", placeholder: "For forum channels only" },
+      { key: "username", more: true, label: "Post as", kind: "text", placeholder: "The channel's name when empty" },
+      { key: "avatar_url", more: true, label: "Picture link", kind: "text", placeholder: "https:// (the channel's picture when empty)" },
+      { key: "thread_name", more: true, label: "Forum post title", kind: "text", placeholder: "For forum channels only" },
     ],
     edit: { text: true, settings: [] },
   },
@@ -363,7 +368,7 @@ export const NETWORKS: Network[] = [
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }, { value: "pending", label: "Pending review" }] },
       { key: "categories", label: "Categories", kind: "tags", placeholder: "News, Recipes" },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "bread, baking" },
-      { key: "excerpt", label: "Excerpt", kind: "textarea", placeholder: "A short summary" },
+      { key: "excerpt", more: true, label: "Excerpt", kind: "textarea", placeholder: "A short summary" },
     ],
     edit: { text: true, settings: ["title", "status", "categories", "tags", "excerpt"] },
   },
@@ -397,7 +402,7 @@ export const NETWORKS: Network[] = [
       { key: "status", label: "Status", kind: "select", initial: "published", options: [{ value: "published", label: "Publish" }, { value: "draft", label: "Draft" }] },
       { key: "email", label: "Send by email", kind: "select", initial: "off", options: [{ value: "off", label: "Don't send" }, { value: "all", label: "All members" }, { value: "status:-free", label: "Paid members" }], when: { key: "status", value: "published" } },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "bread, baking" },
-      { key: "excerpt", label: "Excerpt", kind: "textarea", placeholder: "A short summary, 300 characters at most" },
+      { key: "excerpt", more: true, label: "Excerpt", kind: "textarea", placeholder: "A short summary, 300 characters at most" },
     ],
     edit: { text: true, settings: ["title", "status", "tags", "excerpt"] },
   },
@@ -409,10 +414,10 @@ export const NETWORKS: Network[] = [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "javascript, webdev (4 at most)" },
-      { key: "description", label: "Description", kind: "textarea", placeholder: "Shown in previews" },
-      { key: "series", label: "Series", kind: "text", placeholder: "Made if it doesn't exist" },
-      { key: "canonical_url", label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
-      { key: "cover", label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
+      { key: "description", more: true, label: "Description", kind: "textarea", placeholder: "Shown in previews" },
+      { key: "series", more: true, label: "Series", kind: "text", placeholder: "Made if it doesn't exist" },
+      { key: "canonical_url", more: true, label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
+      { key: "cover", more: true, label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
     ],
     edit: { text: true, settings: ["title", "status", "tags", "description", "series", "canonical_url", "cover"] },
   },
@@ -422,10 +427,10 @@ export const NETWORKS: Network[] = [
     limit: 100000,
     fields: [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
-      { key: "subtitle", label: "Subtitle", kind: "text" },
+      { key: "subtitle", more: true, label: "Subtitle", kind: "text" },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "javascript, webdev (5 at most)" },
-      { key: "canonical_url", label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
-      { key: "cover", label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
+      { key: "canonical_url", more: true, label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
+      { key: "cover", more: true, label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
     ],
     edit: { text: true, settings: ["title", "subtitle", "tags", "canonical_url", "cover"] },
   },
@@ -436,8 +441,8 @@ export const NETWORKS: Network[] = [
     fields: [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
-      { key: "summary", label: "Summary", kind: "textarea", placeholder: "A short summary" },
-      { key: "slug", label: "Slug", kind: "text", placeholder: "Made from the title" },
+      { key: "summary", more: true, label: "Summary", kind: "textarea", placeholder: "A short summary" },
+      { key: "slug", more: true, label: "Slug", kind: "text", placeholder: "Made from the title" },
     ],
     edit: { text: true, settings: ["title", "summary"] },
   },
@@ -449,8 +454,8 @@ export const NETWORKS: Network[] = [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "The article's title" },
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Hidden" }] },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "bread, baking" },
-      { key: "author", label: "Author", kind: "text", placeholder: "The store's name" },
-      { key: "summary", label: "Summary", kind: "textarea", placeholder: "A short summary" },
+      { key: "author", more: true, label: "Author", kind: "text", placeholder: "The store's name" },
+      { key: "summary", more: true, label: "Summary", kind: "textarea", placeholder: "A short summary" },
     ],
     edit: { text: true, settings: ["title", "status", "tags", "author", "summary"] },
   },
@@ -460,7 +465,7 @@ export const NETWORKS: Network[] = [
     limit: 100000,
     fields: [
       { key: "title", label: "Title", kind: "text", required: true, placeholder: "The post's title" },
-      { key: "subtitle", label: "Subtitle", kind: "text" },
+      { key: "subtitle", more: true, label: "Subtitle", kind: "text" },
       { key: "audience", label: "Send to", kind: "select", initial: "both", options: [{ value: "both", label: "Web and email" }, { value: "web", label: "Web only" }, { value: "email", label: "Email only" }] },
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "news, recipes" },

@@ -2,8 +2,9 @@
 
 import { Suspense, use, useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell as BellIcon, CheckCircle2, Clock, Undo2 } from "lucide-react";
-import { Badge, Button, Empty, LinkButton } from "./ui";
+import { ArrowRight, Bell as BellIcon, CheckCheck, CheckCircle2, Clock, ExternalLink, Plug, RotateCw, Undo2 } from "lucide-react";
+import { Badge, Empty, IconButton, IconLink, timeAgo } from "./ui";
+import { Loader } from "./Loader";
 import { Floating, HoverTip, type Placement } from "./Floating";
 import { ChannelFace } from "./NetworkLogo";
 import { tell } from "./Dialogs";
@@ -143,9 +144,9 @@ function Bell({ initial, brand, rail, className }: { initial: Promise<Feed>; bra
           <div ref={panel} tabIndex={-1} className="flex max-h-[70dvh] flex-col outline-none">
             <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line pr-1.5 pl-3">
               <h2 className="text-[13px] font-medium">Notifications</h2>
-              <Button variant="plain" size="sm" onClick={markAll} disabled={!count}>
-                Mark all read
-              </Button>
+              <IconButton label="Mark all read" align="end" onClick={markAll} disabled={!count}>
+                <CheckCheck />
+              </IconButton>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">
               {feed.groups.length ? (
@@ -244,27 +245,27 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
   const button = () => {
     if (a?.kind === "retry")
       return (
-        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void retry(a.postIds, a.channelId)}>
-          {g.count > 1 ? "Retry all" : "Retry"}
-        </Button>
+        <IconButton label={g.count > 1 ? "Retry all" : "Retry"} variant="ghost" align="end" disabled={busy} onClick={() => void retry(a.postIds, a.channelId)}>
+          {busy ? <Loader /> : <RotateCw />}
+        </IconButton>
       );
     if (a?.kind === "reconnect")
       return (
-        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void go("/channels")}>
-          Reconnect
-        </Button>
+        <IconButton label="Reconnect" variant="ghost" align="end" disabled={busy} onClick={() => void go("/channels")}>
+          {busy ? <Loader /> : <Plug />}
+        </IconButton>
       );
     if (a?.kind === "open")
       return (
-        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void go(`/calendar?post=${encodeURIComponent(a.postId)}`)}>
-          Open
-        </Button>
+        <IconButton label="Open" align="end" disabled={busy} onClick={() => void go(`/calendar?post=${encodeURIComponent(a.postId)}`)}>
+          {busy ? <Loader /> : <ArrowRight />}
+        </IconButton>
       );
     if (a?.kind === "link")
       return (
-        <LinkButton href={a.url} external variant="ghost" size="sm">
-          View
-        </LinkButton>
+        <IconLink href={a.url} label="View">
+          <ExternalLink />
+        </IconLink>
       );
     return null;
   };
@@ -280,15 +281,13 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
         <div className="flex items-center gap-2">
           <p className="min-w-0 truncate text-[13px] font-medium">{title}</p>
           {g.resolved ? <Badge tone="green">Fixed</Badge> : null}
+          <time dateTime={g.at} title={fmtDateTime(g.at)} className="ml-auto shrink-0 text-[11px] text-faint">
+            {timeAgo(g.at)}
+          </time>
         </div>
         {detail ? <p className="mt-0.5 line-clamp-2 text-[12px] text-muted">{detail}</p> : null}
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <time dateTime={g.at} className="text-[12px] text-faint">
-            {fmtDateTime(g.at)}
-          </time>
-          {button()}
-        </div>
       </div>
+      <div className="flex shrink-0 self-center">{button()}</div>
     </li>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { ExternalLink } from "lucide-react";
+import { Bookmark, ExternalLink, Eye, Heart, MessageCircle, MousePointerClick, RotateCw, Share2 } from "lucide-react";
+import { HoverTip } from "./Floating";
 import { Badge, Button, Field, IconLink, bareArea, boxClass, type Tone } from "./ui";
-import { SettingField, type LibraryFile } from "./SettingField";
+import { SettingField, isSwitch, type LibraryFile } from "./SettingField";
 import { Loader } from "./Loader";
 import { ChannelFace } from "./NetworkLogo";
 import { fmtDateTime, fmtNum } from "@/lib/format";
@@ -26,11 +27,19 @@ const STATE: Partial<Record<TargetRow["status"], { label: string; tone: Tone }>>
 /** Whether this channel's post can be changed on its network now. */
 export const editableTarget = (t: TargetRow, c: Channel | undefined) => !!c && t.status === "published" && !t.deleted_at && !!networkOf(c.network).edit;
 
+type Stat = { label: string; icon: React.ReactNode; value: number | null };
 /** The numbers a network gave. Before the first check, the usual three show as dashes. */
-function statsOf(m: Metrics | null): { label: string; value: number | null }[] {
-  if (!m) return ["Views", "Likes", "Comments"].map((label) => ({ label, value: null }));
-  const seen = m.views != null ? { label: "Views", value: m.views } : m.reach != null ? { label: "Reach", value: m.reach } : { label: "Impressions", value: m.impressions };
-  return [seen, { label: "Likes", value: m.likes }, { label: "Comments", value: m.comments }, { label: "Shares", value: m.shares }, { label: "Saves", value: m.saves }, { label: "Clicks", value: m.clicks }].filter((s) => s.value != null);
+function statsOf(m: Metrics | null): Stat[] {
+  const seen: Stat = { label: m && m.views == null ? (m.reach != null ? "Reach" : "Impressions") : "Views", icon: <Eye />, value: m ? (m.views ?? m.reach ?? m.impressions) : null };
+  const all: Stat[] = [
+    seen,
+    { label: "Likes", icon: <Heart />, value: m?.likes ?? null },
+    { label: "Comments", icon: <MessageCircle />, value: m?.comments ?? null },
+    { label: "Shares", icon: <Share2 />, value: m?.shares ?? null },
+    { label: "Saves", icon: <Bookmark />, value: m?.saves ?? null },
+    { label: "Clicks", icon: <MousePointerClick />, value: m?.clicks ?? null },
+  ];
+  return m ? all.filter((s) => s.value != null) : all.slice(0, 3);
 }
 
 /**
@@ -118,17 +127,22 @@ export function PublishedView({
                 <ChannelFace channel={c} size={24} badge={11} />
                 <span className="text-[13px] font-medium">{c.name}</span>
               </div>
-              {fields.map((f) => (
-                <SettingField key={f.key} f={f} value={d.settings[f.key] ?? ""} library={library} keep onChange={(v) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: v } })} />
-              ))}
+              {[fields.filter((f) => !isSwitch(f)), fields.filter(isSwitch)].map((group, i) =>
+                group.length ? (
+                  <div key={i} className={`grid grid-cols-1 sm:grid-cols-2 ${i ? "gap-x-8 gap-y-1" : "gap-4"}`}>
+                    {group.map((f) => (
+                      <div key={f.key} className={f.kind === "text" || f.kind === "tags" || f.kind === "textarea" ? "sm:col-span-2" : ""}>
+                        <SettingField f={f} value={d.settings[f.key] ?? ""} library={library} keep onChange={(v) => onDraft(t.channel_id, { settings: { ...d.settings, [f.key]: v } })} />
+                      </div>
+                    ))}
+                  </div>
+                ) : null,
+              )}
               {n.edit!.text ? (
-                <Field label="Text">
+                <Field label="Text" aside={<span className={`text-[12px] tabular-nums ${[...text].length > n.limit ? "text-danger" : "text-muted"}`}>{[...text].length}/{n.limit}</span>}>
                   <div className={boxClass}>
                     <textarea rows={8} aria-label={`Text for ${c.name}`} value={text} onChange={(e) => onDraft(t.channel_id, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
                   </div>
-                  <span className={`text-[12px] tabular-nums ${[...text].length > n.limit ? "text-danger" : "text-muted"}`}>
-                    {[...text].length} / {n.limit}
-                  </span>
                 </Field>
               ) : null}
               {live?.[t.channel_id]?.error ? <p className="text-[12.5px] text-warning">Showing the last saved copy. {live[t.channel_id].error}</p> : null}
@@ -143,7 +157,7 @@ export function PublishedView({
           </Button>
           <Button disabled={busy} onClick={save}>
             {busy ? <Loader /> : null}
-            Save changes
+            Save
           </Button>
         </div>
       </div>
@@ -185,6 +199,7 @@ export function PublishedView({
               ) : (
                 <div className="border-t border-line px-4 py-3">
                   <Button variant="ghost" size="sm" disabled={busy || fixing !== null} onClick={() => setFixing(t.channel_id)}>
+                    <RotateCw />
                     Fix and send again
                   </Button>
                 </div>
@@ -236,12 +251,13 @@ function ChannelResult({ t, channel, result, loading, children }: { t: TargetRow
       </div>
 
       {t.status === "published" && !t.deleted_at ? (
-        <div className="flex flex-wrap border-t border-line" title={m ? `Updated ${fmtDateTime(m.fetchedAt)}` : undefined}>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line px-4 py-3">
           {stats.map((s) => (
-            <div key={s.label} className="flex min-w-28 flex-1 flex-col gap-1 px-4 py-3">
-              <span className="text-[12px] text-muted">{s.label}</span>
-              <span className="text-[20px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{loading ? "" : s.value != null ? fmtNum(s.value) : "–"}</span>
-            </div>
+            <span key={s.label} tabIndex={0} aria-label={`${s.label}: ${s.value ?? "none yet"}`} className="inline-flex items-center gap-1.5 rounded-xs text-[15px] leading-none font-semibold tracking-[-0.01em] tabular-nums outline-none focus-visible:shadow-focus [&_svg]:size-4 [&_svg]:text-muted">
+              {s.icon}
+              {loading ? "" : s.value != null ? fmtNum(s.value) : <span className="font-normal text-faint">–</span>}
+              <HoverTip text={m ? `${s.label}, updated ${fmtDateTime(m.fetchedAt)}` : s.label} />
+            </span>
           ))}
         </div>
       ) : null}

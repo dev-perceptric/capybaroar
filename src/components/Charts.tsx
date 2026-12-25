@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ExternalLink } from "lucide-react";
-import { Avatar, Badge, Empty, StatCards } from "./ui";
+import { ArrowDownRight, ArrowUpRight, ExternalLink, Eye, Film, Heart, Image as ImageIcon, Percent, Send, Type } from "lucide-react";
+import { Badge, Empty, StatCards } from "./ui";
 import type { FigureName } from "./Hairline";
-import { NetworkLogo } from "./NetworkLogo";
+import { ChannelFace, NetworkLogo } from "./NetworkLogo";
 import type { Channel } from "@/lib/channels";
 import type { Analytics, BestCell } from "@/lib/analytics";
 import { fmtNum, fmtParts } from "@/lib/format";
@@ -38,12 +38,13 @@ export function Tiles({ data }: { data: Analytics }) {
   return (
     <StatCards
       cards={[
-        { label: "Posts out", value: num(data.current.posts), note: <Delta cur={data.current.posts} prev={data.previous.posts} /> },
-        { label: "Reach", value: stats ? num(data.current.views) : "None yet", note: <Delta cur={data.current.views} prev={data.previous.views} show={stats} /> },
-        { label: "Engagements", value: stats ? num(data.current.engagement) : "None yet", note: <Delta cur={data.current.engagement} prev={data.previous.engagement} show={stats} /> },
+        { label: "Posts out", icon: <Send />, value: num(data.current.posts), note: <Delta cur={data.current.posts} prev={data.previous.posts} /> },
+        { label: "Reach", icon: <Eye />, value: stats ? num(data.current.views) : "–", note: <Delta cur={data.current.views} prev={data.previous.views} show={stats} /> },
+        { label: "Engagements", icon: <Heart />, value: stats ? num(data.current.engagement) : "–", note: <Delta cur={data.current.engagement} prev={data.previous.engagement} show={stats} /> },
         {
           label: "Engagement rate",
-          value: data.current.rate != null ? pct(data.current.rate) : "None yet",
+          icon: <Percent />,
+          value: data.current.rate != null ? pct(data.current.rate) : "–",
           note: <Delta cur={data.current.rate ?? 0} prev={data.previous.rate ?? 0} show={data.current.rate != null && data.previous.rate != null} ratio />,
         },
       ]}
@@ -55,10 +56,10 @@ function Delta({ cur, prev, show = true, ratio = false }: { cur: number; prev: n
   const delta = show && prev > 0 ? (cur - prev) / prev : null;
   if (delta == null) return null;
   return (
-    <span className={`inline-flex items-center gap-0.5 ${delta >= 0 ? "text-success" : "text-danger"}`}>
+    <span title="Against the period before" className={`inline-flex items-center gap-0.5 ${delta >= 0 ? "text-success" : "text-danger"}`}>
       {delta >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
       {ratio ? `${((cur - prev) * 100).toFixed(1)} pts` : pct(Math.abs(delta))}
-      <span className="ml-1 text-faint">vs previous</span>
+      <span className="ml-1 hidden text-faint print:inline">vs previous</span>
     </span>
   );
 }
@@ -153,11 +154,20 @@ export function Formats({ formats }: { formats: Analytics["formats"] }) {
     <div className={`divide-y divide-line overflow-hidden ${CARD}`}>
       {formats.map((f) => (
         <div key={f.format} className="flex min-h-12 items-center gap-3 px-4 py-2.5">
-          <span className="w-20 text-[13px] font-medium capitalize">{f.format}</span>
+          <span className="flex text-muted [&_svg]:size-4">{f.format === "video" ? <Film /> : f.format === "picture" ? <ImageIcon /> : <Type />}</span>
+          <span className="w-16 text-[13px] font-medium capitalize">{f.format}</span>
           <span className="flex-1 text-[12px] text-muted tabular-nums">
             {num(f.posts)} post{f.posts === 1 ? "" : "s"}
           </span>
-          <span className="text-[13px] tabular-nums">{f.avg != null ? `${num(f.avg)} avg engagements` : "No results yet"}</span>
+          {f.avg != null ? (
+            <span title="Average engagements a post" className="flex items-center gap-1.5 text-[13px] tabular-nums">
+              <Heart size={14} className="text-muted" />
+              {num(f.avg)}
+              <span className="sr-only print:not-sr-only">average engagements</span>
+            </span>
+          ) : (
+            <span className="text-[13px] text-faint">–</span>
+          )}
         </div>
       ))}
     </div>
@@ -260,8 +270,7 @@ export function ChannelTable({ data, channels }: { data: Analytics; channels: Ch
               <tr key={c.id} className="border-b border-line last:border-b-0 hover:bg-hover">
                 <td className="px-4 py-2.5">
                   <div className="flex items-center gap-2">
-                    <ChannelFace c={c} />
-                    <NetworkLogo id={c.network} size={14} />
+                    <ChannelFace channel={c} size={24} badge={11} />
                     <span className="min-w-0 wrap-break-word">{c.name}</span>
                   </div>
                 </td>
@@ -280,15 +289,6 @@ export function ChannelTable({ data, channels }: { data: Analytics; channels: Ch
         </tbody>
       </table>
     </div>
-  );
-}
-
-function ChannelFace({ c }: { c: Channel }) {
-  return c.avatar ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={c.avatar} alt="" className="size-5 rounded-full object-cover" />
-  ) : (
-    <Avatar label={c.name} size={20} />
   );
 }
 

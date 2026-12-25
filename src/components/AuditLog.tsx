@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Download } from "lucide-react";
-import { Badge, Button, Empty, ErrorNote, LinkButton, Loading, PaneHead, Panel, useLoad } from "./ui";
+import { CalendarRange, Download, ListFilter, UserRound } from "lucide-react";
+import { Badge, Button, Empty, ErrorNote, IconLink, Loading, PaneHead, Panel, useLoad } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { fmtParts } from "@/lib/format";
@@ -56,26 +56,23 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
 
   return (
     <>
-      <PaneHead title="Audit log" line="Who changed what in this workspace">
-        {rows?.length ? (
-          <LinkButton href={csvHref} external variant="ghost" size="sm">
-            <Download size={14} /> Download CSV
-          </LinkButton>
-        ) : null}
-      </PaneHead>
-      <div className="flex flex-wrap items-center gap-2">
-        <Select size="sm" lead="Action" ariaLabel="Action" className="w-auto" value={filter.group} onChange={(v) => setFilter({ ...filter, group: v })} options={AUDIT_GROUPS.map((g) => ({ value: g.value, label: g.label }))} />
+      <PaneHead title="Audit log">
+        <Select rest="all" lead={<ListFilter />} ariaLabel="Action" value={filter.group} onChange={(v) => setFilter({ ...filter, group: v })} options={AUDIT_GROUPS.map((g) => ({ value: g.value, label: g.label }))} />
         <Select
-          size="sm"
-          lead="Person"
+          rest=""
+          lead={<UserRound />}
           ariaLabel="Person"
-          className="w-auto"
           value={filter.actorId ?? ""}
           onChange={(v) => setFilter({ ...filter, actorId: v || null })}
           options={[{ value: "", label: "Everyone" }, ...people.map((p) => ({ value: p.userId, label: p.name === p.email ? p.email : `${p.name} (${p.email})` }))]}
         />
-        <Select size="sm" lead="Time" ariaLabel="Time" className="w-auto" value={filter.period} onChange={(v) => setFilter({ ...filter, period: v })} options={AUDIT_PERIODS.map((p) => ({ value: p.value, label: p.label }))} />
-      </div>
+        <Select rest="all" lead={<CalendarRange />} ariaLabel="Time" value={filter.period} onChange={(v) => setFilter({ ...filter, period: v })} options={AUDIT_PERIODS.map((p) => ({ value: p.value, label: p.label }))} />
+        {rows?.length ? (
+          <IconLink href={csvHref} label="Download CSV">
+            <Download />
+          </IconLink>
+        ) : null}
+      </PaneHead>
       <ErrorNote message={error} />
       {rows === null ? (
         first.error ? null : <Loading shape="table" />

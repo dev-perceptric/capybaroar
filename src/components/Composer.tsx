@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Crop, History, ImagePlus, Layers, Monitor, MoreHorizontal, Pencil, Plus, Scissors, Smartphone, Sparkles, Trash2, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Empty, Field, IconButton, LinkButton, Panel, Segmented, bareArea, boxClass, inputLook } from "./ui";
+import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
+import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Segmented, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -12,14 +12,14 @@ import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
 import { PublishedView, editableTarget } from "./PublishedView";
 import { Thumb } from "./MediaThumb";
-import { SettingField, fieldLength } from "./SettingField";
+import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
 import { creditGate } from "./creditGate";
 import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
 import { threadOf } from "@/lib/thread";
 import { toUploadable } from "@/lib/imageConvert";
 import { avoidedIn, type BrandKit } from "@/lib/brandKit";
-import { defaultSignature, endsWithSignature, overLimits, signatureIn, signaturesFor, swapSignature, type Signature } from "@/lib/signatureRules";
+import { defaultSignature, endsWithSignature, overLimits, signatureIn, signaturesFor, swapSignature, type Signature as Sign } from "@/lib/signatureRules";
 import type { Channel } from "@/lib/channels";
 import type { CreatorInfo } from "@/lib/providers/tiktok";
 import type { Comment, PostRow, TargetResult } from "@/lib/posts";
@@ -28,7 +28,8 @@ import type { Access } from "./CalendarView";
 import { aiFormat, approve, duplicate, loadMedia, newCampaign, openLive, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
 import type { Campaign } from "@/lib/campaignRules";
 import { groupChannels, isGroup, selectAll, type ChannelGroup } from "@/lib/groupRules";
-import { Floating } from "./Floating";
+import { Floating, HoverTip } from "./Floating";
+import { MenuBox, MenuButton, MenuItem, MenuLine, SplitButton } from "./Menu";
 import { useDialogMotion } from "./Overlay";
 import { fmtDateTime } from "@/lib/format";
 import { endUpload, startUpload } from "@/app/(app)/media/actions";
@@ -138,7 +139,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [campaignId, setCampaignId] = useState<string | null>(post?.campaign_id ?? null);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   // Saved sign-offs (signatureRules.ts), null until they load.
-  const [signatures, setSignatures] = useState<Signature[] | null>(null);
+  const [signatures, setSignatures] = useState<Sign[] | null>(null);
   // A new post follows its brand's default signature until someone picks one or edits it away: `sig` is the one it
   // has on its own, `key` what it was picked for. `autoText` is the text right after, which isn't a change to save.
   const [sigFollow, setSigFollow] = useState<{ key: string; sig: string | null } | null>(post ? null : { key: "", sig: null });
@@ -146,6 +147,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [when, setWhen] = useState(() => localValue(post?.publish_at ? new Date(post.publish_at) : (at ?? nextHour())));
   const [tab, setTab] = useState<string>("all");
   const [view, setView] = useState<string>("");
+  // The required fields' warning waits until the person has written something or pressed Schedule.
+  const [tried, setTried] = useState(false);
+  const [moreOpen, setMoreOpen] = useState<Record<string, boolean>>({});
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
   const [library, setLibrary] = useState<Media[] | null>(null);
   const [picking, setPicking] = useState<"media" | "generate" | null>(null);
@@ -369,8 +373,6 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
   // Select all and saved channel groups (groupRules.ts).
   const [groups, setGroups] = useState<ChannelGroup[]>([]);
-  const [groupMenu, setGroupMenu] = useState(false);
-  const groupMenuBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     read("channelGroups").then(setGroups, () => setGroups([]));
   }, []);
@@ -390,7 +392,6 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     setGroups((g) => [...g, r.group!]);
   };
   const deleteGroup = async (g: ChannelGroup) => {
-    setGroupMenu(false);
     if (!(await askConfirm(`Delete the group "${g.name}"?`, { ok: "Delete", danger: true, body: "The channels stay connected." }))) return;
     const r = await removeChannelGroup(g.id);
     if (r.error) return setError(r.error);
@@ -399,28 +400,37 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const usable = groups.filter((g) => groupChannels(g, channels).length > 0);
 
   const patch = (id: string, p: Partial<Target>) => setTargets((t) => ({ ...t, [id]: { ...t[id], ...p } }));
+  // Warnings about what's missing wait until there is a post to speak of.
+  const nag = tried || mediaIds.length > 0 || (!!text.trim() && text !== autoText) || picked.some((c) => targets[c.id].text?.trim());
+  /** A problem without the channel's name when there's only one channel. */
+  const brief = (p: string) => (picked.length === 1 ? p.slice(picked[0].name.length + 2).replace(/^./, (x) => x.toUpperCase()) : p);
   const setSetting = (id: string, key: string, value: string) => setTargets((t) => ({ ...t, [id]: { ...t[id], settings: { ...t[id].settings, [key]: value } } }));
 
   /** A channel's settings that show now. The title is written with the text, so `title` picks it or leaves it out. */
   const fieldsShown = (c: Channel, title?: boolean) =>
     fieldsFor(c).filter((f, _i, all) => fieldShown(f, targets[c.id].settings, all) && (title === undefined || (f.key === "title") === title));
-  const settingFields = (c: Channel, fields: NetworkField[], fixed = locked) =>
-    fields.map((f) => (
-      <div key={f.key} data-setting={`${c.id}:${f.key}`} className={f.kind === "select" ? "" : "sm:col-span-2"}>
-        <SettingField
-          f={f}
-          value={targets[c.id].settings[f.key] ?? ""}
-          locked={fixed}
-          library={library}
-          onChange={(v) => setSetting(c.id, f.key, v)}
-        />
-      </div>
-    ));
+  const settingField = (c: Channel, f: NetworkField, fixed: boolean) => (
+    <div key={f.key} data-setting={`${c.id}:${f.key}`} className={f.kind === "select" || f.kind === "cover" || f.kind === "captions" ? "" : "sm:col-span-2"}>
+      <SettingField f={f} value={targets[c.id].settings[f.key] ?? ""} locked={fixed} library={library} onChange={(v) => setSetting(c.id, f.key, v)} />
+    </div>
+  );
+  /** Boxes and menus first, then the switches together, so the grid stays even. */
+  const settingFields = (c: Channel, fields: NetworkField[], fixed = locked) => {
+    const boxes = fields.filter((f) => !isSwitch(f));
+    const switches = fields.filter(isSwitch);
+    return (
+      <>
+        {boxes.length ? <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">{boxes.map((f) => settingField(c, f, fixed))}</div> : null}
+        {switches.length ? <div className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2">{switches.map((f) => settingField(c, f, fixed))}</div> : null}
+      </>
+    );
+  };
   /** The first required setting still empty: the warning in the footer goes to it. */
   const missing = picked.flatMap((c) => fieldsShown(c).filter((f) => f.required && !targets[c.id].settings[f.key]?.trim()).map((f) => ({ c, f, says: `${c.name}: ${f.label} is required` })))[0];
   const goToMissing = () => {
     if (!missing) return;
     if (active && active.id !== missing.c.id) setTab("all");
+    setTried(true);
     setOpenSettings((o) => ({ ...o, [missing.c.id]: true }));
     requestAnimationFrame(() => {
       const box = shell.current?.querySelector(`[data-setting="${CSS.escape(`${missing.c.id}:${missing.f.key}`)}"]`);
@@ -431,7 +441,12 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const settingsOf = (c: Channel, fields: NetworkField[], fixed = locked) => (
     <>
       {c.network === "tiktok" ? <TikTokCreator info={tiktokInfo[c.id]} /> : null}
-      <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">{settingFields(c, fields, fixed)}</div>
+      {settingFields(c, fields.filter((f) => !f.more), fixed)}
+      {fields.some((f) => f.more) ? (
+        <MoreOptions fields={fields.filter((f) => f.more)} settings={targets[c.id].settings} open={!!moreOpen[c.id]} onOpen={(v) => setMoreOpen((o) => ({ ...o, [c.id]: v }))}>
+          {settingFields(c, fields.filter((f) => f.more), fixed)}
+        </MoreOptions>
+      ) : null}
       {c.network === "tiktok" ? <TikTokConsent brand={targets[c.id].settings.brand ?? "off"} /> : null}
     </>
   );
@@ -601,7 +616,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         void step(go);
       } else if (cmd && e.key === "Enter" && !locked) {
         e.preventDefault();
-        if (ready && !busy) submit(e.shiftKey ? "now" : "schedule");
+        if (busy) return;
+        if (ready) submit(e.shiftKey ? "now" : "schedule");
+        else goToMissing();
       } else if (cmd && e.key.toLowerCase() === "s" && !locked) {
         e.preventDefault();
         if (!busy) submit("draft");
@@ -645,8 +662,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               <IconButton label={`Next post (${isMac() ? "→" : "→ or Alt+→"})`} onClick={() => void step(nav.next)} disabled={!nav.next}>
                 <ChevronRight size={16} />
               </IconButton>
-              <span className="px-1 text-[12px] text-muted tabular-nums">
-                {nav.index + 1} of {nav.total}
+              <span className="px-1 text-[12px] text-muted tabular-nums" aria-label={`Post ${nav.index + 1} of ${nav.total}`}>
+                {nav.index + 1}/{nav.total}
               </span>
             </span>
           ) : null}
@@ -654,19 +671,16 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           {locked && error ? <span className="min-w-0 truncate text-[12px] text-danger">{error}</span> : null}
           {wentOut && post ? (
             <Badge tone={post.status === "published" ? "green" : post.status === "partial" ? "amber" : "gray"}>{post.status === "published" ? "Published" : post.status === "partial" ? "Partly published" : "Deleted"}</Badge>
-          ) : picked.length ? (
-            <span className="flex items-center gap-1 text-[12px] text-muted">
-              to {picked.length} channel{picked.length === 1 ? "" : "s"}
-            </span>
           ) : null}
           <span className="flex-1" />
           {inReview && access.approve ? (
             <>
               <Button variant="ghost" disabled={busy} onClick={() => decide(false)}>
+                <X />
                 Reject
               </Button>
               <Button variant={locked ? "primary" : "ghost"} disabled={busy} onClick={() => decide(true)}>
-                {busy && locked ? <Loader /> : null}
+                {busy && locked ? <Loader /> : <Check />}
                 Approve
               </Button>
             </>
@@ -674,20 +688,21 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           {post && access.write ? (
             <>
               {wentOut && !liveEdit && post.post_targets.some((t) => editableTarget(t, channels.find((c) => c.id === t.channel_id))) ? (
-                <Button variant="ghost" size="sm" onClick={() => void openEdit()}>
-                  <Pencil size={14} />
-                  Edit
-                </Button>
-              ) : null}
-              {post.status === "published" || post.status === "partial" ? <EvergreenButton postId={post.id} /> : null}
-              <IconButton label={post.status === "published" || post.status === "partial" ? "Post again" : "Duplicate"} onClick={dup} disabled={busy}>
-                <Copy size={16} />
-              </IconButton>
-              {!locked || wentOut ? (
-                <IconButton label="Delete" onClick={wentOut ? () => setDeleting(true) : del} disabled={busy}>
-                  <Trash2 size={16} />
+                <IconButton label="Edit" onClick={() => void openEdit()}>
+                  <Pencil size={16} />
                 </IconButton>
               ) : null}
+              {post.status === "published" || post.status === "partial" ? <EvergreenButton postId={post.id} /> : null}
+              <MenuButton label="More" disabled={busy}>
+                <MenuItem icon={<Copy />} onClick={dup}>
+                  {post.status === "published" || post.status === "partial" ? "Post again" : "Duplicate"}
+                </MenuItem>
+                {!locked || wentOut ? (
+                  <MenuItem icon={<Trash2 />} danger onClick={wentOut ? () => setDeleting(true) : () => void del()}>
+                    Delete
+                  </MenuItem>
+                ) : null}
+              </MenuButton>
             </>
           ) : null}
           <IconButton label="Close (Esc)" onClick={requestClose}>
@@ -736,16 +751,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               </div>
             ) : (
               <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-5 py-5">
-                <Field
-                  label="Channels"
-                  aside={
-                    !locked && channels.length > 1 ? (
-                      <Button variant="plain" size="sm" className="-mr-1.5" disabled={!everyone} title={everyone ? undefined : "Pick a channel first to choose its brand"} onClick={() => setPicked(allOn ? [] : (everyone ?? []))}>
-                        {allOn ? "Clear" : "Select all"}
-                      </Button>
-                    ) : null
-                  }
-                >
+                <div className="flex items-center gap-2">
                   {channels.length ? (
                     <MultiSelect<string>
                       ariaLabel="Channels"
@@ -764,105 +770,75 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     />
                   ) : (
                     <LinkButton href="/channels" variant="ghost" className="w-fit">
+                      <Plus />
                       Connect a channel
                     </LinkButton>
                   )}
-                </Field>
-                {!locked && (usable.length || pickedIds.length > 1) ? (
-                  <div className="-mt-2 flex flex-wrap items-center gap-1.5">
-                    {usable.length ? (
+                  {/* Everything about picking many at once: all of them, a saved group, saving or deleting one. */}
+                  {!locked && channels.length > 1 ? (
+                    <MenuButton label="Channel groups" icon={<Layers />} variant="ghost" className="min-w-60">
+                      <MenuItem icon={allOn ? <X /> : <CheckCheck />} disabled={!everyone} title={everyone ? undefined : "Pick a channel first to choose its brand"} onClick={() => setPicked(allOn ? [] : (everyone ?? []))}>
+                        {allOn ? "Clear" : "Select all"}
+                      </MenuItem>
+                      {usable.length ? <MenuLine /> : null}
+                      {usable.map((g) => (
+                        <div key={g.id} className="group/row flex items-center rounded-sm hover:bg-hover">
+                          <div className="min-w-0 flex-1">
+                            <MenuItem icon={isGroup(g, pickedIds, channels) ? <Check /> : <Layers />} hint={groupChannels(g, channels).length} onClick={() => setPicked(groupChannels(g, channels))}>
+                              {g.name}
+                            </MenuItem>
+                          </div>
+                          <IconButton label={`Delete ${g.name}`} align="end" className="mr-0.5 opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100 pointer-coarse:opacity-100" onClick={() => void deleteGroup(g)}>
+                            <Trash2 size={14} />
+                          </IconButton>
+                        </div>
+                      ))}
+                      {pickedIds.length > 1 && !usable.some((g) => isGroup(g, pickedIds, channels)) ? (
+                        <>
+                          <MenuLine />
+                          <MenuItem icon={<Plus />} onClick={() => void saveGroup()}>
+                            Save as group
+                          </MenuItem>
+                        </>
+                      ) : null}
+                    </MenuButton>
+                  ) : null}
+                </div>
+
+                {/* The post: whose text it is, the title, the text, its files and one bar of tools, in one box. */}
+                <div className="flex flex-col gap-2">
+                  {picked.length > 1 || active || (solo && targets[solo.id].text != null) ? (
+                    <div className="flex items-center gap-1">
                       <Select<string>
                         size="sm"
-                        lead="Group"
-                        ariaLabel="Channel group"
-                        className="w-56 max-w-full"
-                        value={usable.find((g) => isGroup(g, pickedIds, channels))?.id ?? ""}
+                        ariaLabel="Text for"
+                        className="max-w-80"
+                        value={active?.id ?? "all"}
                         onChange={(id) => {
-                          const g = usable.find((x) => x.id === id);
-                          if (g) setPicked(groupChannels(g, channels));
+                          setTab(id);
+                          if (id !== "all") setView(id);
                         }}
-                        placeholder="Pick a group"
-                        options={usable.map((g) => ({ value: g.id, label: g.name, hint: String(groupChannels(g, channels).length) }))}
+                        options={[
+                          { value: "all", label: "All channels", icon: <Layers size={14} /> },
+                          ...picked.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: targets[c.id].text != null ? "Own text" : undefined })),
+                        ]}
                       />
-                    ) : null}
-                    {pickedIds.length > 1 && !usable.some((g) => isGroup(g, pickedIds, channels)) ? (
-                      <Chip size="sm" dashed onClick={saveGroup}>
-                        <Plus size={12} />
-                        Save as group
-                      </Chip>
-                    ) : null}
-                    {usable.length ? (
-                      <>
-                        <IconButton ref={groupMenuBtn} label="Manage groups" aria-expanded={groupMenu} onClick={() => setGroupMenu(!groupMenu)}>
-                          <MoreHorizontal size={14} />
+                      {active && targets[active.id].text != null && !locked ? (
+                        <IconButton label="Use the shared text" onClick={() => patch(active.id, { text: null })}>
+                          <RotateCcw />
                         </IconButton>
-                        {groupMenu ? (
-                          <Floating anchor={groupMenuBtn} placement="bottom-start" onClose={() => setGroupMenu(false)} role="menu" className="min-w-56 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
-                            <p className="px-2.5 pt-1 pb-1.5 text-[11.5px] font-medium text-faint">Groups</p>
-                            {usable.map((g) => (
-                              <button key={g.id} type="button" role="menuitem" onClick={() => deleteGroup(g)} className="flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover">
-                                <Layers size={13} className="text-muted" />
-                                <span className="min-w-0 flex-1 truncate">{g.name}</span>
-                                <Trash2 size={13} className="text-danger" />
-                              </button>
-                            ))}
-                          </Floating>
-                        ) : null}
-                      </>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                {picked.length > 1 || active || (solo && targets[solo.id].text != null) ? (
-                  <div className="border-t border-line pt-4">
-                    <Select<string>
-                      size="sm"
-                      lead="Text for"
-                      ariaLabel="Text for"
-                      className="w-full max-w-80"
-                      value={active?.id ?? "all"}
-                      onChange={(id) => {
-                        setTab(id);
-                        if (id !== "all") setView(id);
-                      }}
-                      options={[
-                        { value: "all", label: "All channels", icon: <Layers size={14} /> },
-                        ...picked.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: targets[c.id].text != null ? "Own text" : undefined })),
-                      ]}
-                    />
-                  </div>
-                ) : null}
-
-                {solo ? settingFields(solo, fieldsShown(solo, true)) : null}
-
-                {active ? (
-                  <>
-                    <Field
-                      label={active.network === "youtube" ? `Description for ${active.name}` : `Text for ${active.name}`}
-                      aside={
-                        targets[active.id].text != null && !locked ? (
-                          <Button variant="plain" size="sm" className="-my-1" onClick={() => patch(active.id, { text: null })}>
-                            Use shared text
-                          </Button>
-                        ) : null
-                      }
-                    >
-                      <div className={boxClass}>
-                        {!locked ? <TextTools area={chanArea} network={active.network} brandId={active.brand_id} formats={formats} onFormat={makeFormat} onError={setError} aiOpen={aiOpen} setAiOpen={setAiOpen} /> : null}
-                        <textarea ref={chanArea} rows={11} aria-label={`Text for ${active.name}`} value={textOf(active)} readOnly={locked} onChange={(e) => patch(active.id, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
-                      </div>
-                    </Field>
-                    <Counter c={active} text={textOf(active)} />
-                  </>
-                ) : (
-                  <>
-                    <Field label={solo?.network === "youtube" ? "Description" : "Text"}>
-                      <div className={boxClass}>
-                      {!locked ? <TextTools area={sharedArea} network={picked.length === 1 ? picked[0].network : null} brandId={picked[0]?.brand_id ?? null} formats={formats} onFormat={makeFormat} onError={setError} aiOpen={aiOpen} setAiOpen={setAiOpen} /> : null}
+                      ) : null}
+                    </div>
+                  ) : null}
+                  <div className={boxClass}>
+                    {solo ? fieldsShown(solo, true).map((f) => <TitleLine key={f.key} f={f} id={`${solo.id}:${f.key}`} value={targets[solo.id].settings[f.key] ?? ""} locked={locked} onChange={(v) => setSetting(solo.id, f.key, v)} />) : null}
+                    {active ? (
+                      <textarea ref={chanArea} rows={9} aria-label={`Text for ${active.name}`} placeholder={active.network === "youtube" ? "Description" : undefined} value={textOf(active)} readOnly={locked} onChange={(e) => patch(active.id, { text: e.target.value })} className={`${bareArea} resize-y !px-4 !pt-3.5 text-[14px] leading-relaxed`} />
+                    ) : (
                       <textarea
                         ref={sharedArea}
                         aria-label="Text"
-                        rows={12}
+                        rows={9}
                         value={text}
                         readOnly={locked}
                         onChange={(e) => setText(e.target.value)}
@@ -872,135 +848,113 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                             void upload(e.clipboardData.files);
                           }
                         }}
-                        placeholder="What do you want to share?"
-                        className={`${bareArea} resize-y text-[14px] leading-relaxed`}
+                        placeholder={solo?.network === "youtube" ? "Description" : "What do you want to share?"}
+                        className={`${bareArea} resize-y !px-4 !pt-3.5 text-[14px] leading-relaxed`}
                       />
-                      </div>
-                    </Field>
-                    {picked.length || (!locked && sigOptions.length) ? (
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {/* One counter per network: the longest text among its channels, so over-limit still shows. */}
-                        {[...new Set(picked.map((c) => c.network))].map((net) => {
-                          const longest = picked.filter((c) => c.network === net).reduce((a, b) => (count(textOf(b)) - limitOf(b) > count(textOf(a)) - limitOf(a) ? b : a));
-                          return <Counter key={net} c={longest} text={textOf(longest)} />;
-                        })}
-                        {!locked && sigOptions.length ? <SignaturePick text={text} now={sigNow} options={sigOptions} channels={picked.filter((c) => targets[c.id].text == null)} onPick={pickSignature} /> : null}
-                      </div>
-                    ) : null}
-                  </>
-                )}
-
-                {/* Media */}
-                <div className="flex flex-col gap-2">
-                  <p className="text-[12.5px] font-medium text-body">Media</p>
-                  <div className="flex flex-wrap gap-2">
-                    {files.map((m, i) => (
-                      <div
-                        key={m.id}
-                        draggable={!locked && files.length > 1}
-                        onDragStart={(e) => {
-                          setDragId(m.id);
-                          e.dataTransfer.effectAllowed = "move";
-                          e.dataTransfer.setData("text/x-capybaroar-media", m.id);
-                        }}
-                        onDragEnd={() => setDragId(null)}
-                        onDragOver={(e) => {
-                          if (!dragId || dragId === m.id) return;
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setMediaIds((ids) => {
-                            const from = ids.indexOf(dragId);
-                            const to = ids.indexOf(m.id);
-                            if (from < 0 || to < 0 || from === to) return ids;
-                            const next = [...ids];
-                            next.splice(from, 1);
-                            next.splice(to, 0, dragId);
-                            return next;
-                          });
-                        }}
-                        onDrop={(e) => {
-                          if (dragId) {
+                    )}
+                    {files.length || uploading.length || gens.pending.length ? (
+                      <div className="flex flex-wrap gap-2 px-4 pt-1 pb-3">
+                      {files.map((m, i) => (
+                        <div
+                          key={m.id}
+                          draggable={!locked && files.length > 1}
+                          onDragStart={(e) => {
+                            setDragId(m.id);
+                            e.dataTransfer.effectAllowed = "move";
+                            e.dataTransfer.setData("text/x-capybaroar-media", m.id);
+                          }}
+                          onDragEnd={() => setDragId(null)}
+                          onDragOver={(e) => {
+                            if (!dragId || dragId === m.id) return;
                             e.preventDefault();
                             e.stopPropagation();
-                            setDragId(null);
-                          }
-                        }}
-                        className={`group/thumb relative ${files.length > 1 && !locked ? "cursor-grab active:cursor-grabbing" : ""} ${dragId === m.id ? "opacity-40" : ""}`}
-                      >
-                        <Thumb m={m} />
-                        {files.length > 1 ? <span className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-panel text-[10px] font-semibold tabular-nums shadow-chip">{i + 1}</span> : null}
-                        {!locked ? (
-                          <>
-                            <span className="absolute top-1.5 right-1.5 hidden gap-1 group-focus-within/thumb:flex group-hover/thumb:flex">
-                              {!isPdf(m) ? (
-                                <button type="button" title={m.mime.startsWith("video/") ? "Trim" : "Crop"} aria-label={m.mime.startsWith("video/") ? "Trim" : "Crop"} onClick={() => setEditing(m)} className="flex size-6 items-center justify-center rounded-full bg-panel shadow-chip transition-shadow hover:shadow-pill">
-                                  {m.mime.startsWith("video/") ? <Scissors size={13} /> : <Crop size={13} />}
+                            setMediaIds((ids) => {
+                              const from = ids.indexOf(dragId);
+                              const to = ids.indexOf(m.id);
+                              if (from < 0 || to < 0 || from === to) return ids;
+                              const next = [...ids];
+                              next.splice(from, 1);
+                              next.splice(to, 0, dragId);
+                              return next;
+                            });
+                          }}
+                          onDrop={(e) => {
+                            if (dragId) {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              setDragId(null);
+                            }
+                          }}
+                          className={`group/thumb relative ${files.length > 1 && !locked ? "cursor-grab active:cursor-grabbing" : ""} ${dragId === m.id ? "opacity-40" : ""}`}
+                        >
+                          <Thumb m={m} small />
+                          {files.length > 1 ? <span className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-panel text-[10px] font-semibold tabular-nums shadow-chip">{i + 1}</span> : null}
+                          {!locked ? (
+                            <>
+                              <span className="absolute top-1.5 right-1.5 hidden gap-1 group-focus-within/thumb:flex group-hover/thumb:flex">
+                                {!isPdf(m) ? (
+                                  <button type="button" title={m.mime.startsWith("video/") ? "Trim" : "Crop"} aria-label={m.mime.startsWith("video/") ? "Trim" : "Crop"} onClick={() => setEditing(m)} className="flex size-6 items-center justify-center rounded-full bg-panel shadow-chip transition-shadow hover:shadow-pill">
+                                    {m.mime.startsWith("video/") ? <Scissors size={13} /> : <Crop size={13} />}
+                                  </button>
+                                ) : null}
+                                <button type="button" title="Remove" aria-label="Remove" onClick={() => setMediaIds((ids) => ids.filter((x) => x !== m.id))} className="flex size-6 items-center justify-center rounded-full bg-panel shadow-chip transition-shadow hover:shadow-pill">
+                                  <X size={13} />
+                                </button>
+                              </span>
+                              {!m.mime.startsWith("video/") && !isPdf(m) ? (
+                                <button type="button" onClick={() => editAlt(m)} title={m.alt ?? "Describe the picture for people who can't see it"} className={`absolute bottom-1.5 left-1.5 inline-flex h-5 items-center gap-0.5 rounded-full bg-panel px-1.5 text-[10px] font-medium shadow-chip ${m.alt ? "" : "text-muted"}`}>
+                                                                  {m.alt ? <Check size={10} /> : <Plus size={10} />}
+                                Alt
                                 </button>
                               ) : null}
-                              <button type="button" title="Remove" aria-label="Remove" onClick={() => setMediaIds((ids) => ids.filter((x) => x !== m.id))} className="flex size-6 items-center justify-center rounded-full bg-panel shadow-chip transition-shadow hover:shadow-pill">
-                                <X size={13} />
-                              </button>
-                            </span>
-                            {!m.mime.startsWith("video/") && !isPdf(m) ? (
-                              <button type="button" onClick={() => editAlt(m)} className={`absolute inset-x-1.5 bottom-1.5 h-5 rounded-full bg-panel px-1.5 text-[10px] font-medium shadow-chip ${m.alt ? "text-muted" : ""}`}>
-                                {m.alt ? "Alt text" : "Add alt"}
-                              </button>
-                            ) : null}
-                          </>
-                        ) : null}
+                            </>
+                          ) : null}
+                        </div>
+                      ))}
+                      {uploading.map((u) => (
+                        <div key={u.key} className={`flex size-20 flex-col items-center justify-center gap-1.5 rounded-lg p-1.5 text-center text-[10.5px] ${u.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
+                          {u.error ? (
+                            <>
+                              <span className="line-clamp-3">{u.error}</span>
+                              <Button variant="plain" size="sm" onClick={() => setUploading((all) => all.filter((x) => x.key !== u.key))}>
+                                Dismiss
+                              </Button>
+                            </>
+                          ) : (
+                            <>
+                              <Loader />
+                              <span className="line-clamp-2 break-all">{u.name}</span>
+                            </>
+                          )}
+                        </div>
+                      ))}
+                      {gens.pending.map((g) => (
+                        <PendingTile key={g.id} p={g} className="size-20" onDismiss={() => gens.dismiss(g.id)} />
+                      ))}
                       </div>
-                    ))}
-                    {uploading.map((u) => (
-                      <div key={u.key} className={`flex size-28 flex-col items-center justify-center gap-2 rounded-lg p-2 text-center text-[11px] ${u.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
-                        {u.error ? (
-                          <>
-                            <span className="line-clamp-3">{u.error}</span>
-                            <Button variant="plain" size="sm" onClick={() => setUploading((all) => all.filter((x) => x.key !== u.key))}>
-                              Dismiss
-                            </Button>
-                          </>
-                        ) : (
-                          <>
-                            <Loader />
-                            <span className="line-clamp-2 break-all">{u.name}</span>
-                          </>
-                        )}
-                      </div>
-                    ))}
-                    {gens.pending.map((g) => (
-                      <PendingTile key={g.id} p={g} onDismiss={() => gens.dismiss(g.id)} />
-                    ))}
-                    {!locked ? (
-                      <button
-                        type="button"
-                        onClick={() => fileInput.current?.click()}
-                        className="flex size-28 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-line-strong text-[12px] text-muted transition-colors hover:border-ink/40 hover:text-ink"
-                      >
-                        <Upload size={18} />
-                        Upload
-                      </button>
                     ) : null}
                     {!locked ? (
-                      <button
-                        type="button"
-                        onClick={() => setPicking(picking === "media" ? null : "media")}
-                        aria-pressed={picking === "media"}
-                        className={`flex size-28 flex-col items-center justify-center gap-1.5 rounded-lg text-[12px] transition-colors ${picking === "media" ? "bg-signal-soft text-ink shadow-picked" : "border border-dashed border-line-strong text-muted hover:border-ink/40 hover:text-ink"}`}
-                      >
-                        <ImagePlus size={18} />
-                        From library
-                      </button>
-                    ) : null}
-                    {!locked && ai ? (
-                      <button
-                        type="button"
-                        onClick={() => setPicking(picking === "generate" ? null : "generate")}
-                        aria-pressed={picking === "generate"}
-                        className={`flex size-28 flex-col items-center justify-center gap-1.5 rounded-lg text-[12px] transition-colors ${picking === "generate" ? "bg-signal-soft text-ink shadow-picked" : "border border-dashed border-line-strong text-muted hover:border-ink/40 hover:text-ink"}`}
-                      >
-                        <Sparkles size={18} />
-                        Generate
-                      </button>
+                      <TextTools
+                        key={active?.id ?? "all"}
+                        area={active ? chanArea : sharedArea}
+                        network={active?.network ?? (picked.length === 1 ? picked[0].network : null)}
+                        brandId={active?.brand_id ?? picked[0]?.brand_id ?? null}
+                        formats={formats}
+                        onFormat={makeFormat}
+                        onError={setError}
+                        aiOpen={aiOpen}
+                        setAiOpen={setAiOpen}
+                        lead={
+                          <MediaMenu
+                            open={picking}
+                            ai={ai}
+                            onUpload={() => fileInput.current?.click()}
+                            onPick={(v) => setPicking(picking === v ? null : v)}
+                          />
+                        }
+                        tail={!active && sigOptions.length ? <SignaturePick text={text} now={sigNow} options={sigOptions} channels={picked.filter((c) => targets[c.id].text == null)} onPick={pickSignature} /> : null}
+                        counter={picked.length ? <Counters items={(active ? [active] : picked).map((c) => ({ c, text: textOf(c) }))} /> : null}
+                      />
                     ) : null}
                   </div>
                   <input ref={fileInput} type="file" multiple accept={PICK} className="hidden" onChange={(e) => e.target.files && void upload(e.target.files).then(() => (e.target.value = ""))} />
@@ -1008,19 +962,19 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     <div className="rounded-lg bg-paper p-3 shadow-track">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-[13px] font-medium">Generate</span>
-                        <Button variant="plain" size="sm" className="-mr-1.5" onClick={() => setPicking(null)}>
-                          Done
-                        </Button>
+                        <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
+                          <X />
+                        </IconButton>
                       </div>
                       <GenerateForm pictures={[...files, ...(library ?? []).filter((m) => !mediaIds.includes(m.id))]} onStarted={gens.add} />
                     </div>
                   ) : picking ? (
                     <div className="rounded-lg bg-paper p-3 shadow-track">
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[13px] font-medium">Your library</span>
-                        <Button variant="plain" size="sm" className="-mr-1.5" onClick={() => setPicking(null)}>
-                          Done
-                        </Button>
+                        <span className="text-[13px] font-medium">Library</span>
+                        <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
+                          <X />
+                        </IconButton>
                       </div>
                       {library === null ? (
                         <Loader />
@@ -1053,7 +1007,6 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     </div>
                   ) : null}
                 </div>
-
                 {threadLimit !== null || thread.length ? (
                   <ThreadEditor
                     parts={thread}
@@ -1066,10 +1019,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                 ) : null}
 
                 {solo && fieldsShown(solo, false).length ? (
-                  settingsOf(solo, fieldsShown(solo, false))
+                  <div className="flex flex-col gap-4 pt-1">{settingsOf(solo, fieldsShown(solo, false))}</div>
                 ) : !solo && picked.some((c) => fieldsShown(c).length) ? (
                   <div className="flex flex-col gap-2">
-                    <p className="text-[12.5px] font-medium text-body">Channel settings</p>
                     {picked
                       .filter((c) => fieldsShown(c).length)
                       .map((c) => {
@@ -1081,7 +1033,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                             <button type="button" aria-expanded={open} onClick={() => setOpenSettings((o) => ({ ...o, [c.id]: !open }))} className="flex min-h-12 w-full items-center gap-2.5 rounded-lg px-4 py-2 text-left">
                               <ChannelFace channel={c} size={24} badge={11} />
                               <span className="min-w-0 truncate text-[13px] font-medium">{c.name}</span>
-                              <span className="flex-1 text-[12px] text-muted">{networkOf(c.network).name}</span>
+                              <span className="flex-1" />
+                              {nag && fields.some((f) => f.required && !targets[c.id].settings[f.key]?.trim()) ? <TriangleAlert size={14} className="shrink-0 text-warning" aria-label="Something is missing" /> : null}
                               <ChevronDown size={16} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
                             </button>
                             {open ? <div className="flex flex-col gap-4 border-t border-line p-4">{settingsOf(c, fields)}</div> : null}
@@ -1135,12 +1088,11 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           {/* Preview */}
           <aside className="hidden min-h-0 flex-col border-l border-line bg-paper lg:flex">
             <div className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b border-line bg-panel px-4 py-2.5">
-              {picked.length ? (
+              {picked.length > 1 ? (
                 <Select<string>
                   size="sm"
-                  lead="Preview"
                   ariaLabel="Preview"
-                  className="min-w-0 max-w-64 flex-1"
+                  className="mr-auto min-w-0 max-w-64 flex-1"
                   value={shown?.id ?? ""}
                   onChange={setView}
                   options={picked.map((c) => ({ value: c.id, label: c.name, icon: <ChannelFace channel={c} size={16} badge={9} /> }))}
@@ -1151,6 +1103,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               <Segmented
                 label="Preview on"
                 size="sm"
+                icons="all"
                 value={device}
                 onChange={(v) => setDevice(v as "mobile" | "desktop")}
                 options={[
@@ -1174,49 +1127,53 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         </div>
 
         {!locked ? (
-          <footer className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-paper px-4 py-3">
-            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-              <input type="datetime-local" aria-label="Publish time" value={when} onChange={(e) => setWhen(e.target.value)} className={`${inputLook} w-[210px] max-w-full max-md:w-full`} />
-              {(best.length ? best : shown ? (popular[shown.network] ?? []) : []).map((b) => {
-                const at = nextAt(b.day, b.hour);
-                return (
-                  <Chip key={`${b.day}${b.hour}`} size="sm" title={best.length ? "One of your best times" : `Popular on ${networkOf(shown!.network).name}`} on={when === localValue(at)} onClick={() => setWhen(localValue(at))}>
-                    {at.toLocaleDateString("en-US", { weekday: "short" })} {at.toLocaleTimeString("en-US", { hour: "numeric" })}
-                  </Chip>
-                );
-              })}
-            </div>
+          <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3">
+            <WhenPick
+              value={when}
+              onChange={setWhen}
+              times={(best.length ? best : shown ? (popular[shown.network] ?? []) : []).map((b) => nextAt(b.day, b.hour))}
+              why={best.length ? "Your best times" : shown ? `Popular on ${networkOf(shown.network).name}` : ""}
+            />
             <Select<string>
-              size="sm"
-              lead="Campaign"
+              rest=""
+              lead={<Flag />}
               ariaLabel="Campaign"
-              className="w-56 max-w-full max-md:w-full"
               value={campaignId ?? ""}
               onChange={(v) => void pickCampaign(v)}
               options={[
-                { value: "", label: "None" },
+                { value: "", label: "No campaign" },
                 ...campaigns.map((c) => ({ value: c.id, label: c.name, dot: `var(--color-tone-${c.tone})` })),
-                { value: NEW_CAMPAIGN, label: "New campaign" },
+                { value: NEW_CAMPAIGN, label: "New campaign", icon: <Plus size={14} /> },
               ]}
             />
-            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate text-[12px] empty:hidden max-md:basis-full">
-              {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length && problems[0] === missing?.says ? <button type="button" onClick={goToMissing} className="text-warning underline underline-offset-2">{problems[0]}</button> : problems.length ? <span className="text-warning">{problems[0]}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
+            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate px-1 text-right text-[12px] empty:hidden max-md:order-last max-md:basis-full max-md:text-left">
+              {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length && nag ? problems[0] === missing?.says ? <button type="button" onClick={goToMissing} className="text-warning underline underline-offset-2">{brief(problems[0])}</button> : <span className="text-warning">{brief(problems[0])}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
             </span>
-            <div className="ml-auto flex items-center justify-end gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
-              <Button variant="ghost" disabled={busy} onClick={() => submit("draft")} title={`${mod()}S`}>
-                Save draft
-              </Button>
-              <Button variant="ghost" disabled={busy || !ready} onClick={() => submit("queue")}>
-                Add to queue
-              </Button>
-              <Button variant="ghost" disabled={busy || !ready} onClick={() => submit("now")} title={`${mod()}Shift+Enter`}>
-                Post now
-              </Button>
-              <Button disabled={busy || !ready} onClick={() => submit("schedule")} title={`${mod()}Enter`}>
-                {busy ? <Loader /> : null}
+            <span className="ml-auto">
+              <SplitButton
+                title={`${mod()}Enter`}
+                disabled={busy || (!ready && !missing)}
+                menuDisabled={busy}
+                onClick={() => (ready ? submit("schedule") : goToMissing())}
+                menuLabel="Other ways to save"
+                menu={
+                  <>
+                    <MenuItem icon={<Send />} hint={isMac() ? "⌘⇧↵" : "Ctrl+Shift+↵"} disabled={!ready && !missing} onClick={() => (ready ? submit("now") : goToMissing())}>
+                      Post now
+                    </MenuItem>
+                    <MenuItem icon={<ListPlus />} disabled={!ready && !missing} onClick={() => (ready ? submit("queue") : goToMissing())}>
+                      Add to queue
+                    </MenuItem>
+                    <MenuItem icon={<FilePen />} hint={`${mod()}S`} onClick={() => submit("draft")}>
+                      Save draft
+                    </MenuItem>
+                  </>
+                }
+              >
+                {busy ? <Loader /> : <CalendarClock />}
                 Schedule
-              </Button>
-            </div>
+              </SplitButton>
+            </span>
           </footer>
         ) : null}
 
@@ -1248,20 +1205,20 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
 /** The signature at the end of the shared text. A signature that would take a network over its limit says so; picked,
  *  that network's counter turns red like any text over the limit. */
-function SignaturePick({ text, now, options, channels, onPick }: { text: string; now: Signature | null; options: Signature[]; channels: Channel[]; onPick: (id: string) => void }) {
+function SignaturePick({ text, now, options, channels, onPick }: { text: string; now: Sign | null; options: Sign[]; channels: Channel[]; onPick: (id: string) => void }) {
   const limits = [...new Set(channels.map((c) => c.network))].map((id) => ({ id, limit: networkOf(id).limit }));
   const overNow = new Set(overLimits(text, limits));
-  const tooLong = (s: Signature) => overLimits(swapSignature(text, now?.text ?? null, s.text), limits).find((id) => !overNow.has(id));
+  const tooLong = (s: Sign) => overLimits(swapSignature(text, now?.text ?? null, s.text), limits).find((id) => !overNow.has(id));
   return (
     <Select<string>
-      size="sm"
-      lead="Signature"
+      rest=""
+      lead={<Signature />}
       ariaLabel="Signature"
-      className="ml-auto w-56 max-w-full"
+      className="max-w-44"
       value={now?.id ?? ""}
       onChange={onPick}
       options={[
-        { value: "", label: "None" },
+        { value: "", label: "No signature" },
         ...options.map((s) => {
           const over = s.id === now?.id ? undefined : tooLong(s);
           return { value: s.id, label: s.name, hint: over ? `Over ${networkOf(over).name} limit` : undefined };
@@ -1271,14 +1228,118 @@ function SignaturePick({ text, now, options, channels, onPick }: { text: string;
   );
 }
 
-function Counter({ c, text }: { c: Channel; text: string }) {
-  const limit = limitOf(c);
-  const len = count(text);
+/** Characters used, for the channel closest to its limit; the others are in the tooltip. */
+function Counters({ items }: { items: { c: Channel; text: string }[] }) {
+  const rows = [...new Set(items.map((x) => x.c.network))].map((net) => items.filter((x) => x.c.network === net).map((x) => ({ net, len: count(x.text), limit: limitOf(x.c) })).reduce((a, b) => (b.len - b.limit > a.len - a.limit ? b : a)));
+  const tight = rows.reduce((a, b) => (b.limit - b.len < a.limit - a.len ? b : a));
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[12px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>
-      <NetworkLogo id={c.network} size={12} />
-      {len} / {limit}
+    <span className={`inline-flex items-center gap-1.5 px-1.5 text-[12px] tabular-nums ${tight.len > tight.limit ? "text-danger" : "text-muted"}`}>
+      <NetworkLogo id={tight.net} size={12} />
+      {tight.len}/{tight.limit}
+      {rows.length > 1 ? <HoverTip placement="top" text={rows.map((x) => `${networkOf(x.net).name} ${x.len}/${x.limit}`).join(", ")} wrap /> : null}
     </span>
+  );
+}
+
+/** The post's title, the first line of its box. */
+function TitleLine({ f, id, value, locked, onChange }: { f: NetworkField; id: string; value: string; locked: boolean; onChange: (v: string) => void }) {
+  const len = count(value);
+  return (
+    <div data-setting={id} className="flex items-center gap-3 border-b border-line px-4">
+      <input aria-label={f.label} aria-required={f.required} value={value} readOnly={locked} placeholder={f.required ? f.label : `${f.label} (optional)`} onChange={(e) => onChange(e.target.value)} className="h-12 min-w-0 flex-1 bg-transparent text-[15px] font-medium tracking-[-0.01em] text-ink outline-none placeholder:font-normal placeholder:text-faint" />
+      {f.max && len > f.max * 0.7 ? <span className={`shrink-0 text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len}/{f.max}</span> : null}
+    </div>
+  );
+}
+
+/** Add pictures or video: upload, the library, or AI. */
+function MediaMenu({ open, ai, onUpload, onPick }: { open: "media" | "generate" | null; ai: boolean; onUpload: () => void; onPick: (v: "media" | "generate") => void }) {
+  const [menu, setMenu] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
+  return (
+    <>
+      <Chip ref={ref} size="sm" on={!!open} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} className="mr-1 font-medium">
+        <ImagePlus size={14} />
+        Media
+      </Chip>
+      {menu ? (
+        <MenuBox anchor={ref} label="Media" placement="bottom-start" onClose={() => setMenu(false)}>
+          <MenuItem icon={<Upload />} onClick={onUpload}>
+            Upload
+          </MenuItem>
+          <MenuItem icon={<Images />} onClick={() => onPick("media")}>
+            From library
+          </MenuItem>
+          {ai ? (
+            <MenuItem icon={<Sparkles />} onClick={() => onPick("generate")}>
+              Generate with AI
+            </MenuItem>
+          ) : null}
+        </MenuBox>
+      ) : null}
+    </>
+  );
+}
+
+/** The settings most posts never change, folded. The line names the ones that were changed, so nothing hides. */
+function MoreOptions({ fields, settings, open, onOpen, children }: { fields: NetworkField[]; settings: Record<string, string>; open: boolean; onOpen: (v: boolean) => void; children: React.ReactNode }) {
+  const changed = fields.filter((f) => (settings[f.key] ?? "").trim() && settings[f.key] !== (f.initial ?? "")).map((f) => f.label);
+  const show = open || fields.some((f) => f.max && fieldLength(f, settings[f.key] ?? "") > f.max);
+  return (
+    <div className="flex flex-col gap-4">
+      <button type="button" aria-expanded={show} onClick={() => onOpen(!show)} className="flex h-8 w-fit max-w-full items-center gap-1.5 rounded-sm text-[12.5px] font-medium text-muted transition-colors hover:text-ink">
+        <SlidersHorizontal size={14} className="shrink-0" />
+        More options
+        {changed.length && !show ? <span className="min-w-0 truncate font-normal text-faint">{changed.join(", ")}</span> : null}
+        <ChevronDown size={14} className={`shrink-0 transition-transform duration-[var(--duration-fast)] ${show ? "rotate-180" : ""}`} />
+      </button>
+      {show ? children : null}
+    </div>
+  );
+}
+
+/** When the post goes out: one pill with the time in words. The box to change it and the best times open from it. */
+function WhenPick({ value, onChange, times, why }: { value: string; onChange: (v: string) => void; times: Date[]; why: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
+  const d = value ? new Date(value) : null;
+  const today = new Date();
+  const day = d ? (d.toDateString() === today.toDateString() ? "Today" : d.toDateString() === new Date(today.getTime() + 86400000).toDateString() ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", ...(d.getFullYear() === today.getFullYear() ? {} : { year: "numeric" }) })) : "Pick a time";
+  const clock = (x: Date) => x.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return (
+    <>
+      <Button ref={ref} variant="ghost" aria-label={d ? `Publish time: ${day}, ${clock(d)}` : "Publish time"} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} className="tabular-nums">
+        <Clock />
+        {day}
+        {d ? <span className="font-normal text-muted">{clock(d)}</span> : null}
+      </Button>
+      {open ? (
+        <Floating anchor={ref} placement="top-start" onClose={() => setOpen(false)} role="dialog" aria-label="Publish time" className="w-64 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
+          <input type="datetime-local" autoFocus aria-label="Date and time" value={value} onChange={(e) => onChange(e.target.value)} className={`${inputLook} w-full`} />
+          {times.length ? <p className="px-2.5 pt-3 pb-1 text-[11.5px] font-medium text-faint">{why}</p> : null}
+          {times.map((t) => {
+            const on = value === localValue(t);
+            return (
+              <button
+                key={t.getTime()}
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  onChange(localValue(t));
+                  setOpen(false);
+                }}
+                className="flex h-8 w-full items-center gap-2.5 rounded-sm px-2.5 text-left hover:bg-hover"
+              >
+                <TrendingUp size={14} className="shrink-0 text-muted" />
+                <span className="flex-1">{t.toLocaleDateString("en-US", { weekday: "long" })}</span>
+                <span className="text-muted tabular-nums">{t.toLocaleTimeString("en-US", { hour: "numeric" })}</span>
+                {on ? <Check size={13} /> : null}
+              </button>
+            );
+          })}
+        </Floating>
+      ) : null}
+    </>
   );
 }
 
@@ -1289,67 +1350,59 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
   const upFor = useRef(0);
   const set = (i: number, p: Partial<ThreadPart>) => onChange(parts.map((x, j) => (j === i ? { ...x, ...p } : x)));
   const toggleFile = (i: number, id: string) => set(i, { mediaIds: parts[i].mediaIds.includes(id) ? parts[i].mediaIds.filter((x) => x !== id) : [...parts[i].mediaIds, id] });
-  const tile = "flex size-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-line-strong text-[11px] text-muted transition-colors hover:border-ink/40 hover:text-ink";
   return (
     <div className="flex flex-col gap-2">
-      {parts.length ? <p className="text-[12.5px] font-medium text-body">Thread</p> : null}
       {parts.map((p, i) => {
         const files = p.mediaIds.map((id) => (library ?? []).find((m) => m.id === id)).filter((m): m is Media => Boolean(m));
         const len = count(p.text);
         return (
           <div key={i} className="flex flex-col gap-1.5">
             <div className={boxClass}>
-              <div className="flex items-center justify-between gap-2 px-3 pt-2">
-                <span className="text-[12px] text-muted tabular-nums">{i + 2}</span>
-                {!locked ? (
-                  <IconButton label="Remove from thread" onClick={() => onChange(parts.filter((_, j) => j !== i))}>
-                    <Trash2 size={14} />
-                  </IconButton>
-                ) : null}
-              </div>
-              <textarea aria-label={`Post ${i + 2}`} rows={4} value={p.text} readOnly={locked} onChange={(e) => set(i, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
-              {files.length || !locked ? (
-                <div className="flex flex-wrap gap-2 px-3 pb-3">
+              <textarea aria-label={`Post ${i + 2}`} rows={3} value={p.text} readOnly={locked} placeholder={`Post ${i + 2}`} onChange={(e) => set(i, { text: e.target.value })} className={`${bareArea} resize-y !px-4 !pt-3 text-[14px] leading-relaxed`} />
+              {files.length ? (
+                <div className="flex flex-wrap gap-2 px-4 pb-3">
                   {files.map((m) => (
                     <div key={m.id} className="group/thumb relative">
                       <Thumb m={m} small />
                       {!locked ? (
-                        <button type="button" title="Remove" aria-label="Remove" onClick={() => toggleFile(i, m.id)} className="absolute top-1.5 right-1.5 hidden size-6 items-center justify-center rounded-full bg-panel shadow-chip group-focus-within/thumb:flex group-hover/thumb:flex">
+                        <button type="button" title="Remove" aria-label="Remove" onClick={() => toggleFile(i, m.id)} className="absolute top-1.5 right-1.5 hidden size-6 items-center justify-center rounded-full bg-panel shadow-chip group-focus-within/thumb:flex group-hover/thumb:flex pointer-coarse:flex">
                           <X size={13} />
                         </button>
                       ) : null}
                     </div>
                   ))}
-                  {!locked ? (
-                    <>
-                      <button
-                        type="button"
-                        className={tile}
-                        onClick={() => {
-                          upFor.current = i;
-                          upInput.current?.click();
-                        }}
-                      >
-                        <Upload size={16} />
-                        Upload
-                      </button>
-                      <button type="button" aria-pressed={picking === i} onClick={() => setPicking(picking === i ? null : i)} className={picking === i ? "flex size-20 flex-col items-center justify-center gap-1 rounded-lg bg-signal-soft text-[11px] text-ink shadow-picked" : tile}>
-                        <ImagePlus size={16} />
-                        Library
-                      </button>
-                    </>
-                  ) : null}
+                </div>
+              ) : null}
+              {!locked ? (
+                <div className="flex items-center gap-0.5 border-t border-line bg-paper px-1.5 py-1">
+                  <IconButton
+                    label="Upload"
+                    align="start"
+                    onClick={() => {
+                      upFor.current = i;
+                      upInput.current?.click();
+                    }}
+                  >
+                    <Upload />
+                  </IconButton>
+                  <IconButton label="From library" on={picking === i} aria-pressed={picking === i} onClick={() => setPicking(picking === i ? null : i)}>
+                    <Images />
+                  </IconButton>
+                  <span className="flex-1" />
+                  {limit !== null ? <span className={`px-1.5 text-[12px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>{len}/{limit}</span> : null}
+                  <IconButton label="Remove from thread" align="end" onClick={() => onChange(parts.filter((_, j) => j !== i))}>
+                    <Trash2 />
+                  </IconButton>
                 </div>
               ) : null}
             </div>
-            {limit !== null ? <span className={`text-[12px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>{len} / {limit}</span> : null}
             {picking === i ? (
               <div className="rounded-lg bg-paper p-3 shadow-track">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[13px] font-medium">Your library</span>
-                  <Button variant="plain" size="sm" className="-mr-1.5" onClick={() => setPicking(null)}>
-                    Done
-                  </Button>
+                  <span className="text-[13px] font-medium">Library</span>
+                  <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
+                    <X />
+                  </IconButton>
                 </div>
                 {library === null ? (
                   <Loader />
@@ -1376,7 +1429,7 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
       })}
       {!locked && limit !== null && parts.length < THREAD_MAX ? (
         <div>
-          <Button variant="ghost" size="sm" onClick={() => onChange([...parts, { text: "", mediaIds: [] }])}>
+          <Button variant="plain" size="sm" className="-ml-2" onClick={() => onChange([...parts, { text: "", mediaIds: [] }])}>
             <Plus size={14} />
             Add to thread
           </Button>

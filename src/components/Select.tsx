@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { nextDepth, PopLayer } from "./Floating";
+import { nextDepth, PopLayer, Tip, useTip } from "./Floating";
 import { Check, ChevronsUpDown } from "./Icons";
 
 /** `hint` shows on the right of the menu row (a count); `dot` is a status color drawn before the label. */
@@ -24,6 +24,7 @@ export function Select<T extends string | number>({
   disabled = false,
   lead,
   size = "md",
+  rest,
 }: {
   value: T;
   options: Option<T>[];
@@ -34,8 +35,11 @@ export function Select<T extends string | number>({
   autoOpen?: boolean;
   onClose?: () => void;
   disabled?: boolean;
-  /** A gray word before the value in the button, for filters: "Status All". */
-  lead?: string;
+  /** An icon (or a gray word) before the value in the button, for filters. */
+  lead?: React.ReactNode;
+  /** The value that means "nothing picked". With it picked the button is only its `lead` icon, with the name in a
+   *  tooltip; with anything else it shows the pick in soft yellow, so a filter that's on is easy to see. */
+  rest?: T;
   /** `sm`: a 32px pill on a soft ring, for filter bars. */
   size?: "sm" | "md";
 }) {
@@ -46,6 +50,8 @@ export function Select<T extends string | number>({
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLUListElement>(null);
   const current = options.find((o) => o.value === value);
+  const resting = rest !== undefined && value === rest;
+  const tip = useTip();
 
   const close = (focus = true) => {
     setOpen(false);
@@ -59,7 +65,10 @@ export function Select<T extends string | number>({
       const r = button.current!.getBoundingClientRect();
       const height = Math.min(280, options.length * 32 + 12);
       const up = r.bottom + height + 8 > window.innerHeight && r.top > height + 8;
-      setPos({ left: r.left, top: up ? r.top - height - 4 : r.bottom + 4, width: Math.max(r.width, 160), up });
+      const width = Math.max(r.width, 160);
+      // A menu under a small icon at the right edge moves left to stay on screen.
+      const wide = Math.max(width, menu.current?.offsetWidth ?? (rest !== undefined ? 220 : width));
+      setPos({ left: Math.max(8, Math.min(r.left, window.innerWidth - wide - 8)), top: up ? r.top - height - 4 : r.bottom + 4, width, up });
     };
     place();
     setActive(Math.max(0, options.findIndex((o) => o.value === value)));
@@ -69,7 +78,7 @@ export function Select<T extends string | number>({
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };
-  }, [open, options, value]);
+  }, [open, options, value, rest]);
 
   useEffect(() => {
     if (!open) return;
@@ -101,6 +110,7 @@ export function Select<T extends string | number>({
         aria-haspopup="listbox"
         aria-expanded={open}
         autoFocus={autoOpen}
+        {...(resting ? tip.handlers : {})}
         onClick={() => (open ? close() : setOpen(true))}
         onKeyDown={(e) => {
           if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ")) {
@@ -124,15 +134,22 @@ export function Select<T extends string | number>({
             }
           }
         }}
-        className={`inline-flex min-w-0 items-center justify-between gap-2 bg-panel text-left text-[13px] text-ink outline-none transition-shadow duration-[var(--duration-fast)] focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted disabled:shadow-none ${size === "sm" ? "h-8 rounded-full px-3 text-[12.5px] shadow-chip hover:shadow-pill" : "h-9 rounded-md px-3 shadow-input hover:shadow-input-hover"} aria-expanded:shadow-focus ${className || "w-full"}`}
+        className={`inline-flex min-w-0 items-center justify-between gap-2 bg-panel text-left text-[13px] text-ink outline-none transition-shadow duration-[var(--duration-fast)] focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted disabled:shadow-none ${resting ? "size-8 shrink-0 !justify-center rounded-full !bg-transparent hover:!bg-hover aria-expanded:!bg-hover active:scale-[0.94] [&_svg]:size-4" : rest !== undefined ? "h-8 rounded-full !bg-signal-soft px-3 text-[12.5px] shadow-picked" : size === "sm" ? "h-8 rounded-full px-3 text-[12.5px] shadow-chip hover:shadow-pill" : "h-9 rounded-md px-3 shadow-input hover:shadow-input-hover"} aria-expanded:shadow-focus ${resting ? "" : className || (rest !== undefined ? "max-w-60" : "w-full")}`}
       >
-        <span className={`flex min-w-0 items-center gap-1.5 truncate ${current ? "" : "text-faint"}`}>
-          {lead ? <span className="font-normal text-muted">{lead}</span> : null}
-          {current?.icon ? <span className="flex shrink-0">{current.icon}</span> : null}
-          <span className="truncate">{current?.label ?? placeholder}</span>
-        </span>
-        <ChevronsUpDown size={13} className="shrink-0 text-faint" />
+        {resting ? (
+          <span className="flex text-muted">{lead}</span>
+        ) : (
+          <>
+            <span className={`flex min-w-0 items-center gap-1.5 truncate ${current ? "" : "text-faint"}`}>
+              {lead ? <span className="flex shrink-0 font-normal text-muted [&_svg]:size-3.5">{lead}</span> : null}
+              {current?.icon ? <span className="flex shrink-0">{current.icon}</span> : null}
+              <span className="truncate">{current?.label ?? placeholder}</span>
+            </span>
+            <ChevronsUpDown size={13} className="shrink-0 text-faint" />
+          </>
+        )}
       </button>
+      {resting && tip.on && !open && ariaLabel ? <Tip anchor={button} text={ariaLabel} /> : null}
       {open && pos ? (
         <PopLayer box={menu} anchor={button}>
           <ul

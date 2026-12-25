@@ -64,7 +64,7 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
             </span>
           ) : null}
           <Button variant="ghost" disabled={busy || !items} onClick={recordOnly}>
-            Remove from Capybaroar only
+            Remove here only
           </Button>
           {results ? (
             <Button onClick={onDone}>Done</Button>

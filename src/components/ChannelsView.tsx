@@ -2,8 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Plus, RefreshCw, Trash2 } from "lucide-react";
-import { Badge, Button, ErrorNote, Field, IconButton, Input, LinkButton } from "./ui";
+import { ExternalLink, Layers, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Badge, Button, ErrorNote, Field, Input, LinkButton, Row, Rows, Search } from "./ui";
+import { MenuButton, MenuItem } from "./Menu";
 import { Modal } from "./Overlay";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
 import { askConfirm, tell } from "./Dialogs";
@@ -24,7 +25,6 @@ type AskField = { key: string; label: string; placeholder?: string; secret?: boo
 export type Ask = { kind: "form" | "oauth"; fields: AskField[]; guide: ConnectGuide; alt?: AskField[] };
 
 const connectHref = (n: NetworkId) => `/api/channels/${n}/connect`;
-const TH = "h-10 px-4 font-medium";
 
 /** Connecting a network always opens its dialog. `start` opens one right away (?connect= from Welcome). */
 function useConnect(asks: Record<string, Ask>, start: NetworkId | null = null) {
@@ -67,32 +67,29 @@ export function AddChannel({ ready, asks }: { ready: NetworkId[]; asks: Record<s
   return (
     <>
       <Button onClick={() => setOpen(true)}>
-        <Plus /> Add channel
+        <Plus /> <span className="max-sm:sr-only">Add channel</span>
       </Button>
       {open ? (
         <Modal title="Add channel" onClose={close}>
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" autoFocus />
+          <Search value={q} onChange={setQ} placeholder="Search" className="w-full" />
           {shown.length ? (
             <div className="-mx-5 -mb-5 max-h-[60vh] divide-y divide-line overflow-y-auto border-t border-line">
               {shown.map((n) => (
-                <div key={n.id} className="flex min-h-12 items-center gap-3 px-5 py-2">
+                <button
+                  key={n.id}
+                  type="button"
+                  aria-label={ready.includes(n.id) ? `Connect ${n.name}` : `${n.name}, soon`}
+                  disabled={!ready.includes(n.id)}
+                  onClick={() => {
+                    close();
+                    connect(n.id);
+                  }}
+                  className="group flex min-h-12 w-full items-center gap-3 px-5 py-2 text-left outline-none enabled:hover:bg-hover focus-visible:bg-hover"
+                >
                   <NetworkLogo id={n.id} size={20} />
                   <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
-                  {ready.includes(n.id) ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        close();
-                        connect(n.id);
-                      }}
-                    >
-                      Connect
-                    </Button>
-                  ) : (
-                    <Badge>Soon</Badge>
-                  )}
-                </div>
+                  {ready.includes(n.id) ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
+                </button>
               ))}
             </div>
           ) : (
@@ -107,8 +104,12 @@ export function AddChannel({ ready, asks }: { ready: NetworkId[]; asks: Record<s
 
 export function ChannelsView({ channels, ready, asks, error, brands = [], start: open = null }: { channels: Channel[]; ready: NetworkId[]; asks: Record<string, Ask>; error: string | null; brands?: { id: string; name: string }[]; start?: NetworkId | null }) {
   const [brand, setBrand] = useState("all");
+  const [moving, setMoving] = useState<Channel | null>(null);
   const [, start] = useTransition();
   const { connect, dialog } = useConnect(asks, open);
+  // One brand picked in the sidebar leaves nothing to filter.
+  const mixed = brands.length > 1 && new Set(channels.map((c) => c.brand_id)).size > 1;
+  const brandName = (id: string | null) => brands.find((b) => b.id === id)?.name ?? "No brand";
   const del = async (c: Channel) => {
     if (!(await askConfirm(`Remove ${c.name}?`, { body: "Scheduled posts stop going to this channel.", ok: "Remove", danger: true }))) return;
     start(async () => {
@@ -127,80 +128,58 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
       {error ? <ErrorNote message={error} /> : null}
       {channels.length ? (
         <section className="flex flex-col gap-3">
-          {brands.length > 1 ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <Select<string>
-                size="sm"
-                lead="Brand"
-                ariaLabel="Brand"
-                className="w-56 max-w-full"
-                value={brand}
-                onChange={setBrand}
-                options={[{ value: "all", label: "All" }, ...brands.map((b) => ({ value: b.id, label: b.name })), { value: "none", label: "No brand" }]}
-              />
-            </div>
+          {mixed ? (
+            <Select<string>
+              rest="all"
+              lead={<Layers />}
+              ariaLabel="Brand"
+              className="max-w-56"
+              value={brand}
+              onChange={setBrand}
+              options={[{ value: "all", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name })), { value: "none", label: "No brand" }]}
+            />
           ) : null}
-          <div className="relative overflow-x-auto rounded-lg bg-panel shadow-card">
-            <table className="w-full min-w-[720px] text-[13px]">
-              <thead>
-                <tr className="border-b border-line text-left text-[12px] text-muted">
-                  <th className={TH}>Channel</th>
-                  <th className={TH}>Network</th>
-                  {brands.length ? <th className={TH}>Brand</th> : null}
-                  <th className={TH}>Status</th>
-                  <th className="h-10 w-px px-2 font-medium">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((c) => (
-                  <tr key={c.id} className="border-b border-line last:border-b-0 hover:bg-hover">
-                    <td className="max-w-[300px] px-4 py-2.5">
-                      <div className="flex items-center gap-2.5">
-                        <ChannelFace channel={c} size={28} badge={12} />
-                        <div className="min-w-0">
-                          <p className="truncate font-medium">{c.name}</p>
-                          {c.username ? <p className="truncate text-[12px] text-muted">@{c.username}</p> : null}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-2.5">
-                      <span className="flex items-center gap-2 whitespace-nowrap">
-                        <NetworkLogo id={c.network} size={14} />
-                        {networkOf(c.network).name}
-                      </span>
-                    </td>
+          {shown.length ? (
+            <Rows label="Channels">
+              {shown.map((c) => (
+                <Row
+                  key={c.id}
+                  lead={<ChannelFace channel={c} size={32} badge={14} />}
+                  title={
+                    <>
+                      {c.name}
+                      <span className="sr-only">, {networkOf(c.network).name}</span>
+                    </>
+                  }
+                  sub={<span className="block truncate">{c.username ? `@${c.username}` : networkOf(c.network).name}</span>}
+                >
+                  {mixed ? <span className="mr-2 hidden text-[12px] text-muted sm:block">{brandName(c.brand_id)}</span> : null}
+                  {c.status === "reconnect" ? (
+                    <Button variant="danger" size="sm" onClick={() => connect(c.network)}>
+                      <RefreshCw /> Reconnect
+                    </Button>
+                  ) : null}
+                  <MenuButton label={`More for ${c.name}`}>
                     {brands.length ? (
-                      <td className="px-4 py-2">
-                        <Select size="sm" ariaLabel="Brand" className="w-40" value={c.brand_id ?? ""} placeholder="No brand" onChange={(v) => move(c, v)} options={brands.map((b) => ({ value: b.id, label: b.name }))} />
-                      </td>
+                      <MenuItem icon={<Layers />} onClick={() => setMoving(c)}>
+                        Move to a brand
+                      </MenuItem>
                     ) : null}
-                    <td className="px-4 py-2.5">{c.status === "reconnect" ? <Badge tone="red">Reconnect</Badge> : <Badge tone="green">Active</Badge>}</td>
-                    <td className="px-2 py-1.5">
-                      <div className="flex items-center justify-end">
-                        {c.status === "reconnect" ? (
-                          <IconButton label="Reconnect" onClick={() => connect(c.network)}>
-                            <RefreshCw />
-                          </IconButton>
-                        ) : null}
-                        <IconButton label="Remove" align="end" onClick={() => del(c)}>
-                          <Trash2 />
-                        </IconButton>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {!shown.length ? (
-                  <tr>
-                    <td colSpan={brands.length ? 5 : 4} className="px-4 py-6 text-center text-muted">
-                      No matches
-                    </td>
-                  </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
+                    {c.status === "reconnect" ? null : (
+                      <MenuItem icon={<RefreshCw />} onClick={() => connect(c.network)}>
+                        Reconnect
+                      </MenuItem>
+                    )}
+                    <MenuItem icon={<Trash2 />} danger onClick={() => void del(c)}>
+                      Remove
+                    </MenuItem>
+                  </MenuButton>
+                </Row>
+              ))}
+            </Rows>
+          ) : (
+            <p className="rounded-lg bg-panel px-4 py-6 text-center text-[13px] text-muted shadow-card">No matches</p>
+          )}
         </section>
       ) : (
         <>
@@ -208,28 +187,44 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
             Connect a channel. <span className="text-muted">Post to it from the calendar.</span>
           </h2>
           <section className="flex flex-col gap-2">
-            <p className="label-mono">Add</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {readyFirst(ready).map((n) => {
                 const on = ready.includes(n.id);
                 return (
-                  <div key={n.id} className="flex h-16 items-center gap-3 rounded-lg bg-panel px-4 shadow-card">
+                  <button
+                    key={n.id}
+                    type="button"
+                    aria-label={on ? `Connect ${n.name}` : `${n.name}, soon`}
+                    disabled={!on}
+                    onClick={() => connect(n.id)}
+                    className="group flex h-16 items-center gap-3 rounded-lg bg-panel px-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] enabled:hover:shadow-hover enabled:active:scale-[0.98]"
+                  >
                     <NetworkLogo id={n.id} size={22} />
                     <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
-                    {on ? (
-                      <Button variant="ghost" size="sm" onClick={() => connect(n.id)}>
-                        Connect
-                      </Button>
-                    ) : (
-                      <Badge>Soon</Badge>
-                    )}
-                  </div>
+                    {on ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
+                  </button>
                 );
               })}
             </div>
           </section>
         </>
       )}
+      {moving ? (
+        <Modal title={`Move ${moving.name}`} onClose={() => setMoving(null)}>
+          <Field label="Brand" icon={<Layers />}>
+            <Select
+              ariaLabel="Brand"
+              value={moving.brand_id ?? ""}
+              placeholder="No brand"
+              onChange={(v) => {
+                move(moving, v);
+                setMoving(null);
+              }}
+              options={brands.map((b) => ({ value: b.id, label: b.name }))}
+            />
+          </Field>
+        </Modal>
+      ) : null}
       {dialog}
     </div>
   );

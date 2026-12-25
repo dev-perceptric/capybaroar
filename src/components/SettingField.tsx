@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check } from "lucide-react";
-import { Button, Empty, Field, Input, TextArea } from "./ui";
+import { Check, FileUp, ImagePlus, X } from "lucide-react";
+import { Button, Empty, Field, IconButton, Input, Switch, TextArea } from "./ui";
+import { FieldIcon } from "./fieldIcons";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { Thumb } from "./MediaThumb";
@@ -14,48 +15,64 @@ export type LibraryFile = { id: string; name: string; mime: string; thumb: strin
 /** How long a value is, the way its network counts it. */
 export const fieldLength = (f: Pick<NetworkField, "kind">, value: string) => (f.kind === "tags" ? tagsLength(value) : [...value].length);
 
-/** One of a network's settings: its box, menu, picture or caption file. `keep`: a picked picture can change but not go. */
+/** A setting with only on and off (or yes and no): it shows as a switch. */
+export const isSwitch = (f: NetworkField) => f.kind === "select" && !!f.initial && !!f.options?.length && f.options.every((o) => ["on", "off", "yes", "no"].includes(o.value));
+
+/** One of a network's settings: its switch, box, menu, picture or caption file. `keep`: a picked picture can change but not go. */
 export function SettingField({ f, value, locked = false, library, keep = false, onChange }: { f: NetworkField; value: string; locked?: boolean; library: LibraryFile[] | null; keep?: boolean; onChange: (v: string) => void }) {
   const label = f.required ? `${f.label} *` : f.label;
+  const icon = <FieldIcon k={f.key} />;
+  if (isSwitch(f)) {
+    const now = value || f.initial!;
+    const to = (on: boolean) => f.options!.find((o) => ["on", "yes"].includes(o.value) === on)?.value;
+    return (
+      <div className="flex min-h-9 items-center gap-2 text-[13px]">
+        <span className="flex shrink-0 text-muted [&_svg]:size-4">{icon}</span>
+        <span className="min-w-0 flex-1 text-body">{f.label}</span>
+        <Switch on={["on", "yes"].includes(now)} label={f.label} disabled={locked || f.options!.length < 2} onChange={(on) => onChange(to(on) ?? now)} />
+      </div>
+    );
+  }
   if (f.kind === "select")
     return (
-      <Field label={label}>
+      <Field label={label} icon={icon}>
         <Select ariaLabel={f.label} value={value || (f.initial ?? "")} onChange={onChange} disabled={locked} placeholder="Choose" options={f.options ?? []} />
       </Field>
     );
   if (f.kind === "textarea")
     return (
-      <Field label={label}>
+      <Field label={label} icon={icon}>
         <TextArea aria-label={f.label} rows={2} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
       </Field>
     );
-  if (f.kind === "cover") return <CoverField label={label} value={value} locked={locked} library={library} keep={keep} onChange={onChange} />;
-  if (f.kind === "captions") return <CaptionsField label={label} value={value} locked={locked} onChange={onChange} />;
+  if (f.kind === "cover") return <CoverField icon={icon} label={label} value={value} locked={locked} library={library} keep={keep} onChange={onChange} />;
+  if (f.kind === "captions") return <CaptionsField icon={icon} label={label} value={value} locked={locked} onChange={onChange} />;
   const len = fieldLength(f, value);
   return (
-    <Field label={label} aside={f.max ? <span className={`text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
+    <Field label={label} icon={icon} aside={f.max ? <span className={`text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
       <Input aria-label={f.label} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );
 }
 
-function CoverField({ label, value, locked, library, keep, onChange }: { label: string; value: string; locked: boolean; library: LibraryFile[] | null; keep: boolean; onChange: (v: string) => void }) {
+function CoverField({ label, icon, value, locked, library, keep, onChange }: { label: string; icon: React.ReactNode; value: string; locked: boolean; library: LibraryFile[] | null; keep: boolean; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
   const cover = library?.find((m) => m.id === value) ?? null;
   const pictures = library?.filter((m) => m.mime.startsWith("image/"));
   return (
-    <Field label={label}>
+    <Field label={label} icon={icon}>
       <div className="flex items-center gap-2">
         {cover ? <Thumb m={cover} small /> : null}
         {!locked ? (
           <>
             <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
-              {cover ? "Change" : "Pick a picture"}
+              <ImagePlus />
+              {cover ? "Change" : "Pick"}
             </Button>
             {cover && !keep ? (
-              <Button variant="plain" onClick={() => onChange("")}>
-                Remove
-              </Button>
+              <IconButton label="Remove" onClick={() => onChange("")}>
+                <X />
+              </IconButton>
             ) : null}
           </>
         ) : null}
@@ -97,7 +114,7 @@ function CoverField({ label, value, locked, library, keep, onChange }: { label: 
 }
 
 /** A caption file, read here and kept as text with the post. */
-function CaptionsField({ label, value, locked, onChange }: { label: string; value: string; locked: boolean; onChange: (v: string) => void }) {
+function CaptionsField({ label, icon, value, locked, onChange }: { label: string; icon: React.ReactNode; value: string; locked: boolean; onChange: (v: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const pick = async (file: File | undefined) => {
@@ -110,7 +127,7 @@ function CaptionsField({ label, value, locked, onChange }: { label: string; valu
   };
   const cues = captionCues(value);
   return (
-    <Field label={label}>
+    <Field label={label} icon={icon}>
       <div className="flex flex-wrap items-center gap-2">
         {value ? (
           <span className="text-[13px] tabular-nums">
@@ -120,12 +137,13 @@ function CaptionsField({ label, value, locked, onChange }: { label: string; valu
         {!locked ? (
           <>
             <Button variant="ghost" onClick={() => input.current?.click()}>
-              {value ? "Change" : "Add an SRT or VTT file"}
+              <FileUp />
+              {value ? "Change" : "SRT or VTT"}
             </Button>
             {value ? (
-              <Button variant="plain" onClick={() => onChange("")}>
-                Remove
-              </Button>
+              <IconButton label="Remove" onClick={() => onChange("")}>
+                <X />
+              </IconButton>
             ) : null}
           </>
         ) : null}

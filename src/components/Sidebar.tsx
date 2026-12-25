@@ -129,10 +129,17 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
       {/* The logo, then the brand. On a phone they share one row with the stacked mark; on a computer the wordmark
           sits above the brand, and the collapsed sidebar shows the stacked mark alone. */}
       <div className="flex items-center gap-2 md:flex-col md:items-stretch md:gap-3">
-        <Link href="/calendar" aria-label="Capybaroar" className="flex h-9 shrink-0 items-center rounded-md px-1 rail:justify-center rail:px-0">
-          <Logo variant="stacked" title="" className="size-9 md:hidden rail:block rail:size-11" />
-          <Logo variant="wordmark" title="" className="hidden h-[22px] w-auto md:block rail:hidden" />
-        </Link>
+        <div className="flex shrink-0 items-center justify-between rail:justify-center">
+          <Link href="/calendar" aria-label="Capybaroar" className="flex h-9 shrink-0 items-center rounded-md px-1 rail:justify-center rail:px-0">
+            <Logo variant="stacked" title="" className="size-9 md:hidden rail:block rail:size-11" />
+            <Logo variant="wordmark" title="" className="hidden h-[22px] w-auto md:block rail:hidden" />
+          </Link>
+          <span className="hidden md:flex rail:hidden">
+            <IconButton label="Collapse sidebar" align="end" onClick={toggleRail}>
+              <PanelLeftClose />
+            </IconButton>
+          </span>
+        </div>
         <BrandSwitcher s={switcher} workspace={workspace} />
       </div>
       <nav aria-label="Main" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:mx-0 md:min-h-0 md:flex-1 md:flex-col md:gap-0.5 md:overflow-y-auto md:px-0 md:pt-2 md:pb-0">
@@ -169,14 +176,12 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
             </IconButton>
           </form>
         </div>
-        <button type="button" onClick={toggleRail} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className={`${item} ${itemOff} w-full`}>
-          <span className="-ml-0.5 flex size-5 shrink-0 items-center justify-center text-muted group-hover:text-ink rail:ml-0 [&_svg]:size-3.5">
-            <PanelLeftClose className="rail:hidden" />
-            <PanelLeftOpen className="hidden rail:block" />
-          </span>
-          <span className="text-muted group-hover:text-ink rail:sr-only">Collapse</span>
-          {rail ? <HoverTip text="Expand sidebar" placement="right-start" /> : null}
-        </button>
+        {/* Open, the sidebar collapses from beside the logo; collapsed, it opens from here. */}
+        <span className="hidden justify-center rail:flex">
+          <IconButton label="Expand sidebar" tip="top" align="start" onClick={toggleRail}>
+            <PanelLeftOpen />
+          </IconButton>
+        </span>
       </div>
     </aside>
   );
@@ -254,6 +259,7 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
           </div>
           {manager ? (
             <Link href="/settings?tab=brands" role="menuitem" className={`${ROW} mt-1 text-muted`} onClick={() => setOpen(false)}>
+              <Settings size={14} />
               Manage brands
             </Link>
           ) : null}

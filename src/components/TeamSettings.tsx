@@ -2,13 +2,14 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Link2, Lock, MoreHorizontal, Palette, Pencil, Plus, Star, StarOff, Trash2, Unlink, UserPlus, Users } from "lucide-react";
-import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Field, IconButton, Input, PaneHead, Switch, TextArea } from "./ui";
+import { BadgeCheck, Ban, Gauge, Globe, Hash, Layers, Link2, Lock, Mail, Mic, Palette, Pencil, Plus, ShieldUser, Signature as SignatureIcon, Star, StarOff, Text, Trash2, Type, Unlink, UserPlus, X } from "lucide-react";
+import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Field, IconButton, Input, PaneHead, Row, RowIcon, Rows, Switch, TextArea } from "./ui";
 import { Modal } from "./Overlay";
-import { FloatingHere, HoverTip } from "./Floating";
+import { HoverTip } from "./Floating";
+import { MenuButton, MenuItem, MenuLine } from "./Menu";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
-import { LockedRow, PlanLock, useLock } from "./Perks";
+import { LockedRow, useLock } from "./Perks";
 import { askConfirm, askText, tell } from "./Dialogs";
 import type { Brand } from "@/lib/brands";
 import { MAX_SIGNATURE_NAME, MAX_SIGNATURE_TEXT, type Signature } from "@/lib/signatureRules";
@@ -80,31 +81,6 @@ function useRun() {
   return { run, busy };
 }
 
-const CARD = "rounded-lg bg-panel shadow-card";
-const HEAD = "border-b border-line text-left text-[12px] text-muted";
-const TH = "h-10 px-4 font-medium whitespace-nowrap";
-const TR = "border-b border-line last:border-b-0 hover:bg-hover";
-const TD = "px-4 py-2.5";
-const ITEM = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-3.5 [&_svg]:text-muted";
-
-/** A row's "..." button and its menu, on the floating layer. */
-function RowMenu({ label, children }: { label: string; children: (close: () => void) => React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
-  return (
-    <span className="relative inline-flex">
-      <IconButton label={label} align="end" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <MoreHorizontal />
-      </IconButton>
-      {open ? (
-        <FloatingHere placement="bottom-end" onClose={close} role="menu" className="min-w-48 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
-          {children(close)}
-        </FloatingHere>
-      ) : null}
-    </span>
-  );
-}
-
 export function BrandsSection({ team }: { team: BrandsInfo }) {
   const { run, busy } = useRun();
   const [kitFor, setKitFor] = useState<Brand | null>(null);
@@ -122,84 +98,87 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
   const revoke = async (b: Brand) => {
     if (await askConfirm(`Turn off the review link for ${b.name}?`, { body: "The link stops working.", ok: "Turn off", danger: true })) run(() => removeReviewLink(b.id), "Couldn't turn off the link");
   };
+  const limit = async (b: TeamBrand) => {
+    const now = b.creditLimit == null ? "" : String(b.creditLimit);
+    const typed = await askText(`Credits a month for ${b.name}`, { initial: now, placeholder: "No limit", ok: "Save", empty: true });
+    if (typed == null || typed.trim() === now) return;
+    const next = typed.trim() === "" ? null : Number(typed.trim());
+    if (next != null && (!Number.isInteger(next) || next < 0)) return void tell("Enter a whole number of credits");
+    run(() => saveBrandLimit(b.id, next), "Couldn't save the limit");
+  };
   const credits = team.creditLimits;
   const oneBrand = useLock("brands");
   const noApprovals = useLock("approvals");
   return (
     <>
-      <PaneHead title="Brands" line="Each brand has its own channels, posts and approvals">
-        <Button variant="ghost" size="sm" disabled={busy} onClick={oneBrand ? oneBrand.peek : add}>
-          {oneBrand ? <Lock /> : <Plus />} Add a brand
+      <PaneHead title="Brands">
+        <Button variant="ghost" size="sm" aria-label="Add a brand" disabled={busy} onClick={oneBrand ? oneBrand.peek : add}>
+          {oneBrand ? <Lock /> : <Plus />} Add
         </Button>
       </PaneHead>
-      <div className={`relative overflow-x-auto ${CARD}`}>
-        <table className={`w-full text-[13px] ${credits ? "min-w-[760px]" : "min-w-[600px]"}`}>
-          <thead>
-            <tr className={HEAD}>
-              <th className={TH}>Brand</th>
-              <th className={`${TH} text-right`}>Channels</th>
-              <th className={TH}>Posts need approval</th>
-              {credits ? <th className={`${TH} text-right`}>Credits used</th> : null}
-              {credits ? <th className={TH}>Credit limit</th> : null}
-              <th className={TH}>Review link</th>
-              <th className={TH}>
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {team.brands.map((b) => (
-              <tr key={b.id} className={TR}>
-                <td className={TD}>
-                  <span className="flex min-w-0 items-center gap-2 font-medium">
-                    <Dot tone={b.color} />
-                    <span className="min-w-0 wrap-break-word">{b.name}</span>
-                  </span>
-                </td>
-                <td className={`${TD} text-right tabular-nums`}>{fmtNum(b.channels)}</td>
-                <td className={TD}>
-                  {/* On since a higher plan: the switch stays, so it can still be turned off. */}
-                  {noApprovals && !b.needs_approval ? <PlanLock perk="approvals" /> : <Switch on={b.needs_approval} label={`Posts for ${b.name} need approval`} disabled={busy} onChange={(on) => run(() => saveApproval(b.id, on), "Couldn't save")} />}
-                </td>
-                {credits ? <td className={`${TD} text-right tabular-nums`}>{fmtNum(b.creditsUsed ?? 0)}</td> : null}
-                {credits ? (
-                  <td className={TD}>
-                    <LimitInput brand={b} />
-                  </td>
-                ) : null}
-                <td className={TD}>{b.reviewLink ? <CopyButton text={b.reviewLink} label="Copy review link" /> : null}</td>
-                <td className={`${TD} w-12 text-right`}>
-                  <RowMenu label={`More for ${b.name}`}>
-                    {(close) => (
-                      <>
-                        {b.reviewLink ? (
-                          <button type="button" role="menuitem" className={ITEM} disabled={busy} onClick={() => (close(), void revoke(b))}>
-                            <Unlink /> Turn off review link
-                          </button>
-                        ) : (
-                          <button type="button" role="menuitem" className={ITEM} disabled={busy} onClick={() => (close(), run(() => newReviewLink(b.id), "Couldn't make the link"))}>
-                            <Link2 /> Make a review link
-                          </button>
-                        )}
-                        <button type="button" role="menuitem" className={ITEM} onClick={() => (close(), setKitFor(b))}>
-                          <Palette /> Brand kit
-                        </button>
-                        <button type="button" role="menuitem" className={ITEM} disabled={busy} onClick={() => (close(), void rename(b))}>
-                          <Pencil /> Rename
-                        </button>
-                        <button type="button" role="menuitem" className={`${ITEM} text-danger hover:bg-danger-soft [&_svg]:text-danger`} disabled={busy || team.brands.length < 2} onClick={() => (close(), void del(b))}>
-                          <Trash2 /> Delete
-                        </button>
-                      </>
-                    )}
-                  </RowMenu>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <LockedRow perk="brandLimits" label="Credit limit for each brand" className="border-t border-line" />
-      </div>
+      <Rows label="Brands">
+        {team.brands.map((b) => (
+          <Row
+            key={b.id}
+            lead={
+              <RowIcon>
+                <Dot tone={b.color} />
+              </RowIcon>
+            }
+            title={b.name}
+            sub={
+              <span className="tabular-nums">
+                {fmtNum(b.channels)} {b.channels === 1 ? "channel" : "channels"}
+                {credits ? `, ${fmtNum(b.creditsUsed ?? 0)}${b.creditLimit != null ? ` of ${fmtNum(b.creditLimit)}` : ""} credits used` : ""}
+              </span>
+            }
+          >
+            {b.needs_approval ? (
+              <span className="mr-1 flex">
+                <Badge>Needs approval</Badge>
+              </span>
+            ) : null}
+            {b.reviewLink ? <CopyButton text={b.reviewLink} label="Copy review link" /> : null}
+            <MenuButton label={`More for ${b.name}`} disabled={busy}>
+              {/* On since a higher plan: it stays, so it can still be turned off. */}
+              {noApprovals && !b.needs_approval ? (
+                <MenuItem icon={<BadgeCheck />} hint={<Lock size={13} />} onClick={noApprovals.peek}>
+                  Posts need approval
+                </MenuItem>
+              ) : (
+                <MenuItem icon={<BadgeCheck />} checked={b.needs_approval} hint={b.needs_approval ? "On" : "Off"} onClick={() => run(() => saveApproval(b.id, !b.needs_approval), "Couldn't save")}>
+                  Posts need approval
+                </MenuItem>
+              )}
+              {b.reviewLink ? (
+                <MenuItem icon={<Unlink />} onClick={() => void revoke(b)}>
+                  Turn off review link
+                </MenuItem>
+              ) : (
+                <MenuItem icon={<Link2 />} onClick={() => run(() => newReviewLink(b.id), "Couldn't make the link")}>
+                  Make a review link
+                </MenuItem>
+              )}
+              {credits ? (
+                <MenuItem icon={<Gauge />} hint={b.creditLimit == null ? "None" : fmtNum(b.creditLimit)} onClick={() => void limit(b)}>
+                  Credit limit
+                </MenuItem>
+              ) : null}
+              <MenuItem icon={<Palette />} onClick={() => setKitFor(b)}>
+                Brand kit
+              </MenuItem>
+              <MenuLine />
+              <MenuItem icon={<Pencil />} onClick={() => void rename(b)}>
+                Rename
+              </MenuItem>
+              <MenuItem icon={<Trash2 />} danger disabled={team.brands.length < 2} onClick={() => void del(b)}>
+                Delete
+              </MenuItem>
+            </MenuButton>
+          </Row>
+        ))}
+        <LockedRow perk="brandLimits" label="Credit limit for each brand" />
+      </Rows>
       {kitFor ? <BrandKitModal brand={kitFor} onClose={() => setKitFor(null)} /> : null}
       {team.signatures ? <SignaturesSection signatures={team.signatures} brands={team.brands} /> : null}
     </>
@@ -217,70 +196,51 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
   return (
     <section className="mt-4 flex flex-col gap-5">
       <PaneHead title="Signatures">
-        <Button variant="ghost" size="sm" disabled={busy} onClick={() => setEditing("new")}>
-          <Plus /> Add a signature
+        <Button variant="ghost" size="sm" aria-label="Add a signature" disabled={busy} onClick={() => setEditing("new")}>
+          <Plus /> Add
         </Button>
       </PaneHead>
       {signatures.length ? (
-        <div className={`relative overflow-x-auto ${CARD}`}>
-          <table className="w-full min-w-[600px] text-[13px]">
-            <thead>
-              <tr className={HEAD}>
-                <th className={TH}>Signature</th>
-                <th className={TH}>Brand</th>
-                <th className={TH}>Text</th>
-                <th className={TH}>
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {signatures.map((s) => {
-                const b = brandOf(s.brand_id);
-                return (
-                  <tr key={s.id} className={TR}>
-                    <td className={TD}>
-                      <span className="flex min-w-0 items-center gap-2 font-medium">
-                        <span className="min-w-0 wrap-break-word">{s.name}</span>
-                        {s.is_default ? <Badge tone="gray">Default</Badge> : null}
-                      </span>
-                    </td>
-                    <td className={TD}>
-                      {b ? (
-                        <span className="flex min-w-0 items-center gap-2">
-                          <Dot tone={b.color} />
-                          <span className="min-w-0 wrap-break-word">{b.name}</span>
-                        </span>
-                      ) : (
-                        <span className="text-muted">All brands</span>
-                      )}
-                    </td>
-                    <td className={`${TD} max-w-72`}>
-                      <span className="line-clamp-2 whitespace-pre-line text-muted">{s.text}</span>
-                    </td>
-                    <td className={`${TD} w-12 text-right`}>
-                      <RowMenu label={`More for ${s.name}`}>
-                        {(close) => (
-                          <>
-                            <button type="button" role="menuitem" className={ITEM} onClick={() => (close(), setEditing(s))}>
-                              <Pencil /> Edit
-                            </button>
-                            <button type="button" role="menuitem" className={ITEM} disabled={busy} onClick={() => (close(), run(() => saveDefaultSignature(s.id, !s.is_default), "Couldn't save"))}>
-                              {s.is_default ? <StarOff /> : <Star />} {s.is_default ? "Remove as default" : "Make default"}
-                            </button>
-                            <button type="button" role="menuitem" className={`${ITEM} text-danger hover:bg-danger-soft [&_svg]:text-danger`} disabled={busy} onClick={() => (close(), void del(s))}>
-                              <Trash2 /> Delete
-                            </button>
-                          </>
-                        )}
-                      </RowMenu>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <Rows label="Signatures">
+          {signatures.map((s) => {
+            const b = brandOf(s.brand_id);
+            return (
+              <Row
+                key={s.id}
+                lead={
+                  <RowIcon>
+                    <SignatureIcon />
+                  </RowIcon>
+                }
+                title={s.name}
+                sub={<span className="block truncate">{s.text}</span>}
+              >
+                <span className="mr-1 flex items-center gap-2 text-[12px] text-muted">
+                  {s.is_default ? <Badge>Default</Badge> : null}
+                  {b ? (
+                    <>
+                      <Dot tone={b.color} />
+                      {b.name}
+                    </>
+                  ) : (
+                    "All brands"
+                  )}
+                </span>
+                <MenuButton label={`More for ${s.name}`} disabled={busy}>
+                  <MenuItem icon={<Pencil />} onClick={() => setEditing(s)}>
+                    Edit
+                  </MenuItem>
+                  <MenuItem icon={s.is_default ? <StarOff /> : <Star />} onClick={() => run(() => saveDefaultSignature(s.id, !s.is_default), "Couldn't save")}>
+                    {s.is_default ? "Remove as default" : "Make default"}
+                  </MenuItem>
+                  <MenuItem icon={<Trash2 />} danger onClick={() => void del(s)}>
+                    Delete
+                  </MenuItem>
+                </MenuButton>
+              </Row>
+            );
+          })}
+        </Rows>
       ) : null}
       {editing ? <SignatureModal signature={editing === "new" ? null : editing} brands={brands} onClose={() => setEditing(null)} /> : null}
     </section>
@@ -320,10 +280,10 @@ function SignatureModal({ signature, brands, onClose }: { signature: Signature |
       }
     >
       <div className="flex flex-col gap-4">
-        <Field label="Name">
+        <Field label="Name" icon={<Type />}>
           <Input value={name} maxLength={MAX_SIGNATURE_NAME} placeholder="Team sign-off" onChange={(e) => setName(e.target.value)} />
         </Field>
-        <Field label="Brand">
+        <Field label="Brand" icon={<Layers />}>
           <Select<string>
             ariaLabel="Brand"
             value={brandId}
@@ -331,43 +291,15 @@ function SignatureModal({ signature, brands, onClose }: { signature: Signature |
             options={[{ value: "", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name, dot: `var(--color-tone-${b.color})` }))]}
           />
         </Field>
-        <Field label="Text" aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
+        <Field label="Text" icon={<Text />} aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
           <TextArea rows={4} value={text} maxLength={MAX_SIGNATURE_TEXT} placeholder="Thanks for reading. The Crumb & Co team" onChange={(e) => setText(e.target.value)} />
         </Field>
-        <Field label="New posts start with it" row>
+        <Field label="New posts start with it" icon={<Star />} row>
           <Switch on={isDefault} label="New posts start with it" onChange={setIsDefault} />
         </Field>
         {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
       </div>
     </Modal>
-  );
-}
-
-/** A brand's monthly credit limit (Agency): saved when the box loses focus or on Enter. Empty means no limit. */
-function LimitInput({ brand }: { brand: TeamBrand }) {
-  const router = useRouter();
-  const limit = brand.creditLimit ?? null;
-  const [value, setValue] = useState(limit == null ? "" : String(limit));
-  const [saving, setSaving] = useState(false);
-  const save = async () => {
-    const t = value.trim();
-    const next = t === "" ? null : Number(t);
-    if (next === limit) return;
-    if (next != null && (!Number.isInteger(next) || next < 0)) {
-      await tell("Enter a whole number of credits");
-      return;
-    }
-    setSaving(true);
-    const r = await saveBrandLimit(brand.id, next);
-    setSaving(false);
-    if (r.error) await tell(r.error);
-    else router.refresh();
-  };
-  return (
-    <span className="flex items-center gap-2">
-      <Input aria-label={`Credit limit for ${brand.name}`} inputMode="numeric" placeholder="No limit" className="w-28" value={value} onChange={(e) => setValue(e.target.value)} onBlur={save} onKeyDown={(e) => e.key === "Enter" && (e.currentTarget as HTMLInputElement).blur()} />
-      {saving ? <Loader /> : null}
-    </span>
   );
 }
 
@@ -407,13 +339,13 @@ function BrandKitModal({ brand, onClose }: { brand: Brand; onClose: () => void }
     >
       {kit ? (
         <div className="flex flex-col gap-4">
-          <Field label="Voice">
+          <Field label="Voice" icon={<Mic />}>
             <TextArea rows={4} value={kit.voice} maxLength={1500} placeholder="Warm and plain. Short sentences. We say we, never I." onChange={(e) => setKit({ ...kit, voice: e.target.value })} />
           </Field>
-          <Field label="Words to avoid">
+          <Field label="Words to avoid" icon={<Ban />}>
             <Input value={kit.avoid} placeholder="cheap, guys, synergy" onChange={(e) => setKit({ ...kit, avoid: e.target.value })} />
           </Field>
-          <Field label="Hashtags to add">
+          <Field label="Hashtags to add" icon={<Hash />}>
             <Input value={kit.hashtags} placeholder="#crumbandco #sourdough" onChange={(e) => setKit({ ...kit, hashtags: e.target.value })} />
           </Field>
           <BrandLook brand={brand} />
@@ -457,7 +389,7 @@ function BrandLook({ brand }: { brand: Brand }) {
   const swatches = style ? [style.bg, style.surface, style.ink, style.accent, style.accent2] : [];
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-4">
-      <Field label="Look from website">
+      <Field label="Look from website" icon={<Globe />}>
         <div className="flex flex-wrap items-center gap-2">
           <Input className="min-w-0 flex-1" value={site} placeholder="yourbrand.com" onChange={(e) => setSite(e.target.value)} />
           <Button variant="ghost" disabled={busy || !site.trim()} onClick={read}>
@@ -500,107 +432,72 @@ export function MembersSection({ team }: { team: MembersInfo }) {
     if (await askConfirm(`Withdraw the invite for ${i.email}?`, { ok: "Withdraw", danger: true })) run(() => withdrawInvite(i.id), "Couldn't withdraw");
   };
   const many = team.brands.length > 1;
-  /** "All brands", the one brand's name, or "N brands" with the names on hover. */
+  /** The brands someone sees: nothing when it's all of them, the one brand's name, or "N brands" with the names on hover. */
   const brandsCell = (role: Role, ids: string[] | null) => {
-    if (role === "owner" || role === "admin" || ids === null) return <span className="text-muted">All brands</span>;
+    if (!many || role === "owner" || role === "admin" || ids === null) return null;
     const names = team.brands.filter((b) => ids.includes(b.id)).map((b) => b.name);
-    if (!names.length) return <span className="text-muted">No brands</span>;
-    if (names.length === 1) return <span className="wrap-break-word">{names[0]}</span>;
     return (
-      <span tabIndex={0} className="cursor-default rounded-xs outline-none focus-visible:shadow-focus">
-        {names.length} brands
-        <HoverTip text={names.join(", ")} wrap />
+      <span tabIndex={0} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[12px] text-muted outline-none focus-visible:shadow-focus">
+        <Layers size={14} />
+        {names.length === 1 ? names[0] : names.length ? `${names.length} brands` : "No brands"}
+        {names.length > 1 ? <HoverTip text={names.join(", ")} wrap /> : null}
       </span>
     );
   };
   return (
     <>
-      <PaneHead title="Members" line="Who can open this workspace">
+      <PaneHead title="Members">
         <Button size="sm" onClick={justYou ? justYou.peek : () => setInviting(true)}>
           {justYou ? <Lock /> : <UserPlus />} Invite
         </Button>
       </PaneHead>
-      <div className={`relative overflow-x-auto ${CARD}`}>
-        <table className="w-full min-w-[680px] text-[13px]">
-          <thead>
-            <tr className={HEAD}>
-              <th className={TH}>Name</th>
-              <th className={TH}>Email</th>
-              <th className={TH}>Role</th>
-              {many ? <th className={TH}>Brands</th> : null}
-              <th className={TH}>Status</th>
-              <th className={TH}>
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {team.members.map((m) => {
-              const fixed = m.role === "owner" || m.userId === team.me;
-              const scoped = many && (m.role === "editor" || m.role === "client");
-              return (
-                <tr key={m.userId} className={TR}>
-                  <td className={TD}>
-                    <span className="flex items-center gap-2 font-medium">
-                      <Avatar label={m.name} size={24} />
-                      <span className="min-w-0 wrap-break-word">
-                        {m.name}
-                        {m.userId === team.me ? <span className="font-normal text-faint"> (you)</span> : null}
-                      </span>
-                    </span>
-                  </td>
-                  <td className={`${TD} wrap-anywhere text-muted`}>{m.email}</td>
-                  <td className={TD}>{fixed ? <Badge>{roleName(m.role)}</Badge> : <Select size="sm" ariaLabel={`Role for ${m.name}`} className="w-32" value={m.role} disabled={busy} onChange={(v) => run(() => saveMemberRole(m.userId, v), "Couldn't change the role")} options={ROLES} />}</td>
-                  {many ? <td className={TD}>{brandsCell(m.role, m.brandIds)}</td> : null}
-                  <td className={TD} />
-                  <td className={`${TD} text-right`}>
-                    <span className="inline-flex items-center justify-end gap-1">
-                      {scoped ? (
-                        <IconButton label="Brands" disabled={busy} onClick={() => setAccess(m)}>
-                          <Users />
-                        </IconButton>
-                      ) : null}
-                      {!fixed ? (
-                        <IconButton label="Remove" align="end" disabled={busy} onClick={() => remove(m)}>
-                          <Trash2 />
-                        </IconButton>
-                      ) : null}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-            {team.invites.map((i) => (
-              <tr key={i.id} className={TR}>
-                <td className={TD}>
-                  <span className="flex items-center gap-2 text-muted">
-                    <Avatar label={i.email} size={24} />
-                  </span>
-                </td>
-                <td className={`${TD} wrap-anywhere`}>{i.email}</td>
-                <td className={TD}>
-                  <Badge>{roleName(i.role)}</Badge>
-                </td>
-                {many ? <td className={TD}>{brandsCell(i.role, i.brandIds)}</td> : null}
-                <td className={TD}>
-                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <Badge tone="yellow">Invited</Badge>
-                    {i.expiresAt ? <span className="text-[12px] whitespace-nowrap text-muted">Until {fmtDate(i.expiresAt)}</span> : null}
-                  </span>
-                </td>
-                <td className={`${TD} text-right`}>
-                  <span className="inline-flex items-center justify-end gap-1">
-                    {i.link ? <CopyButton text={i.link} label="Copy invite link" /> : null}
-                    <IconButton label="Withdraw invite" align="end" disabled={busy} onClick={() => withdraw(i)}>
-                      <Trash2 />
-                    </IconButton>
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Rows label="Members">
+        {team.members.map((m) => {
+          const fixed = m.role === "owner" || m.userId === team.me;
+          const scoped = many && (m.role === "editor" || m.role === "client");
+          return (
+            <Row
+              key={m.userId}
+              lead={<Avatar label={m.name} size={32} />}
+              title={
+                <>
+                  {m.name}
+                  {m.userId === team.me ? <span className="font-normal text-faint"> (you)</span> : null}
+                </>
+              }
+              sub={<span className="block truncate">{m.email}</span>}
+            >
+              {brandsCell(m.role, m.brandIds)}
+              {fixed ? <Badge>{roleName(m.role)}</Badge> : <Select size="sm" ariaLabel={`Role for ${m.name}`} className="w-28" value={m.role} disabled={busy} onChange={(v) => run(() => saveMemberRole(m.userId, v), "Couldn't change the role")} options={ROLES} />}
+              {fixed ? null : (
+                <MenuButton label={`More for ${m.name}`} disabled={busy}>
+                  {scoped ? (
+                    <MenuItem icon={<Layers />} onClick={() => setAccess(m)}>
+                      Brands
+                    </MenuItem>
+                  ) : null}
+                  <MenuItem icon={<Trash2 />} danger onClick={() => void remove(m)}>
+                    Remove
+                  </MenuItem>
+                </MenuButton>
+              )}
+            </Row>
+          );
+        })}
+        {team.invites.map((i) => (
+          <Row key={i.id} lead={<Avatar label={i.email} size={32} />} title={i.email} sub={i.expiresAt ? `Until ${fmtDate(i.expiresAt)}` : undefined}>
+            {brandsCell(i.role, i.brandIds)}
+            <span className="mr-1 flex gap-1.5">
+              <Badge>{roleName(i.role)}</Badge>
+              <Badge tone="yellow">Invited</Badge>
+            </span>
+            {i.link ? <CopyButton text={i.link} label="Copy invite link" /> : null}
+            <IconButton label="Withdraw invite" align="end" disabled={busy} onClick={() => void withdraw(i)}>
+              <X />
+            </IconButton>
+          </Row>
+        ))}
+      </Rows>
       {inviting ? <InviteDialog team={team} onClose={() => setInviting(false)} /> : null}
       {access ? <AccessDialog team={team} member={access} onClose={() => setAccess(null)} /> : null}
     </>
@@ -693,15 +590,15 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
           send();
         }}
       >
-        <Field label="Email">
+        <Field label="Email" icon={<Mail />}>
           <Input type="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" required />
         </Field>
-        <Field label="Role">
+        <Field label="Role" icon={<ShieldUser />}>
           <Select ariaLabel="Role" value={role} onChange={setRole} options={ROLES} />
         </Field>
         {noClients ? <LockedRow perk="approvals" label="Clients who approve posts" className="rounded-lg bg-paper shadow-track" /> : null}
         {role !== "admin" && team.brands.length > 1 ? (
-          <Field label="Brands">
+          <Field label="Brands" icon={<Layers />}>
             <BrandPicks brands={team.brands} value={brands} onChange={setBrands} />
           </Field>
         ) : null}

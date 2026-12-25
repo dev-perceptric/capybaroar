@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUp, CheckCheck, ExternalLink, Eye, EyeOff, RotateCcw, Sparkles, ThumbsUp } from "lucide-react";
+import { ArrowLeft, ArrowUp, AtSign, CheckCheck, ExternalLink, Eye, EyeOff, Inbox, ListFilter, Mail, MessageCircle, MessagesSquare, Plug, Reply, RotateCcw, Sparkles, ThumbsUp, TriangleAlert } from "lucide-react";
 import { Avatar, Badge, Button, Empty, IconButton, IconLink, Loading, Search, Segmented, bareArea, boxClass, timeAgo, useLoad } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
@@ -18,12 +18,12 @@ import { read } from "@/lib/read";
 import { announceInboxCount } from "@/lib/inboxCount";
 
 type Kind = InboxKind | "";
-const KINDS: { value: Kind; label: string }[] = [
-  { value: "", label: "All" },
-  { value: "comment", label: "Comments" },
-  { value: "reply", label: "Replies" },
-  { value: "mention", label: "Mentions" },
-  { value: "dm", label: "Messages" },
+const KINDS: { value: Kind; label: string; icon: React.ReactNode }[] = [
+  { value: "", label: "All", icon: <Inbox size={15} /> },
+  { value: "comment", label: "Comments", icon: <MessageCircle size={15} /> },
+  { value: "reply", label: "Replies", icon: <Reply size={15} /> },
+  { value: "mention", label: "Mentions", icon: <AtSign size={15} /> },
+  { value: "dm", label: "Messages", icon: <Mail size={15} /> },
 ];
 
 type Picked = { key: string; channelId: string; threadId: string };
@@ -131,8 +131,25 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
     <div className="flex h-full min-h-0 bg-panel">
       <section className={`${picked ? "hidden md:flex" : "flex"} w-full shrink-0 flex-col border-line md:w-[380px] md:border-r`}>
         <div className="flex flex-col gap-2.5 border-b border-line p-3">
-          <Search value={q} onChange={setQ} placeholder="Search" className="w-full" />
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1">
+            <Search value={q} onChange={setQ} placeholder="Search" className="min-w-0 flex-1" />
+            <Select<Kind> rest="" lead={<ListFilter />} value={kind} options={KINDS} onChange={setKind} ariaLabel="Kind" className="max-w-32" />
+            {channels.length > 1 ? (
+              <Select<string>
+                rest=""
+                lead={<Plug />}
+                ariaLabel="Channel"
+                className="max-w-32"
+                value={channel ?? ""}
+                onChange={(v) => setChannel(v || null)}
+                options={[
+                  { value: "", label: "All channels", icon: <Inbox size={15} /> },
+                  ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: c.status === "reconnect" ? "Reconnect" : errors[c.id] ? "Error" : undefined })),
+                ]}
+              />
+            ) : null}
+          </div>
+          <div className="flex items-center gap-2">
             <Segmented
               label="Status"
               size="sm"
@@ -146,28 +163,14 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
                 { value: "done", label: "Done" },
               ]}
             />
-            <Select<Kind> size="sm" value={kind} options={KINDS} onChange={setKind} lead="Kind" ariaLabel="Kind" className="w-40" />
             {listBusy ? <Loader /> : null}
+            {attention ? (
+              <Link href="/channels" className="ml-auto flex items-center gap-1.5 text-[12px] text-danger hover:underline">
+                <TriangleAlert size={14} />
+                Reconnect {attention}
+              </Link>
+            ) : null}
           </div>
-          {channels.length > 1 ? (
-            <Select<string>
-              size="sm"
-              lead="Channel"
-              ariaLabel="Channel"
-              className="w-full max-w-72"
-              value={channel ?? ""}
-              onChange={(v) => setChannel(v || null)}
-              options={[
-                { value: "", label: "All channels" },
-                ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: c.status === "reconnect" ? "Reconnect" : errors[c.id] ? "Error" : undefined })),
-              ]}
-            />
-          ) : null}
-          {attention ? (
-            <Link href="/channels" className="text-[12px] text-danger hover:underline">
-              {attention} {attention === 1 ? "channel needs" : "channels need"} attention
-            </Link>
-          ) : null}
           {error ? (
             <p role="alert" className="text-[12px] text-danger">
               {error}
@@ -233,7 +236,12 @@ function Row({ row, channel, on, onClick }: { row: ThreadRow; channel?: Channel;
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="truncate text-[13px] font-medium">{it.author_name || it.author_handle || "Someone"}</span>
-          {row.count > 1 ? <span className="text-[12px] text-faint tabular-nums">{row.count}</span> : null}
+          {row.count > 1 ? (
+            <span className="flex items-center gap-1 text-[11px] text-faint tabular-nums">
+              <MessagesSquare size={12} />
+              {row.count}
+            </span>
+          ) : null}
           <span className="ml-auto shrink-0 text-[11px] text-faint">{timeAgo(it.created_at)}</span>
         </span>
         <span className="mt-0.5 line-clamp-2 text-[12px] text-muted">{it.text || "No text"}</span>
@@ -398,7 +406,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
           {net && text.length ? <span className={`text-[11px] tabular-nums ${[...text].length > net.limit ? "text-danger" : "text-faint"}`}>{net.limit - [...text].length}</span> : null}
           <Button type="button" variant="ghost" size="sm" onClick={() => void draft()} disabled={!target || suggesting}>
             {suggesting ? <Loader /> : <Sparkles />}
-            Suggest reply
+            Suggest
           </Button>
           <IconButton label="Send" variant="primary" type="submit" align="end" disabled={!text.trim() || !target || sending}>
             {sending ? <Loader /> : <ArrowUp size={16} />}

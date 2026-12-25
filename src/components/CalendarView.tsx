@@ -5,7 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 const noop = () => () => {};
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, CalendarDays, Check, ChevronLeft, ChevronRight, Flag, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Calendar1, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Columns3, CopyPlus, Eye, FilePen, Flag, Grid3x3, Heart, ListFilter, Pencil, Plug, Plus, RotateCw, Rows3, Settings2, Trash2 } from "lucide-react";
+import { HoverTip } from "@/components/Floating";
+import { MenuButton, MenuItem } from "@/components/Menu";
 import { Badge, Button, Empty, IconButton, LinkButton, Page, Segmented } from "@/components/ui";
 import { Select } from "@/components/Select";
 import { Sheet } from "@/components/Overlay";
@@ -25,6 +27,9 @@ import { read } from "@/lib/read";
 const loadComposer = () => import("@/components/Composer").then((m) => m.Composer);
 const Composer = dynamic(loadComposer, { ssr: false });
 const BulkSheet = dynamic(() => import("@/components/BulkSheet").then((m) => m.BulkSheet), { ssr: false });
+
+/** The row of the campaign filter that opens the list of campaigns. */
+const MANAGE = "__manage";
 
 type Mode = "day" | "week" | "month" | "list";
 
@@ -192,137 +197,112 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     : undefined;
   const pick = access.write ? (at: Date) => setCompose({ at }) : null;
   // Month and List open at the top (Week scrolls to the working hours itself).
+  const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (mode === "week") return;
-    const box = head.current?.closest(".overflow-auto") as HTMLElement | null;
+    const box = body.current?.closest(".overflow-auto") as HTMLElement | null;
     if (box) box.scrollTop = 0;
   }, [mode, anchor]);
-  // The day header sticks just under the toolbar, whose height changes as it wraps. Where the days are wider than the
-  // screen, the toolbar keeps the screen's own width and stays put while they scroll sideways under it.
-  const head = useRef<HTMLDivElement>(null);
-  const [headH, setHeadH] = useState(0);
-  const [boxW, setBoxW] = useState(0);
-  useEffect(() => {
-    const el = head.current;
-    if (!el) return;
-    const box = el.closest(".overflow-auto");
-    const ro = new ResizeObserver(() => {
-      setHeadH(el.offsetHeight);
-      setBoxW(box?.clientWidth ?? 0);
-    });
-    ro.observe(el);
-    if (box) ro.observe(box);
-    return () => ro.disconnect();
-  }, []);
-
   const step = (dir: -1 | 1) =>
     setAnchor((a) => (mode === "month" ? new Date(a.getFullYear(), a.getMonth() + dir, 1) : new Date(a.getTime() + dir * (mode === "list" ? 28 : mode === "day" ? 1 : 7) * DAY)));
 
-  // The big title: the point in black, the year in gray.
-  const [lead, tail] = useMemo((): [string, string] => {
-    const year = String(anchor.getFullYear());
-    if (mode === "month") return [anchor.toLocaleDateString("en-US", { month: "long" }), year];
-    if (mode === "day") return [anchor.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }), year];
+  // The page's title is where you are: "Dec 21 to 27", with the year only when it isn't this one.
+  const title = useMemo(() => {
+    const year = (d: Date) => (d.getFullYear() === new Date().getFullYear() ? "" : `, ${d.getFullYear()}`);
+    if (mode === "month") return anchor.toLocaleDateString("en-US", { month: "long" }) + year(anchor);
+    if (mode === "day") return anchor.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + year(anchor);
     const s = mode === "list" ? startOfDay(anchor) : startOfWeek(anchor);
     const e = new Date(s.getTime() + (mode === "list" ? 27 : 6) * DAY);
     const md = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     const sameMonth = s.getMonth() === e.getMonth();
-    return [sameMonth ? `${md(s)} to ${e.getDate()}` : `${md(s)} to ${md(e)}`, String(e.getFullYear())];
+    return (sameMonth ? `${md(s)} to ${e.getDate()}` : `${md(s)} to ${md(e)}`) + year(e);
   }, [mode, anchor]);
 
   return (
     <Page
       icon={<CalendarDays />}
-      title="Calendar"
+      title={title}
       flush
-      actions={
-        access.write ? (
-          <>
-            <Button variant="ghost" onClick={() => setCampaignSheet(true)}>
-              <Flag /> Campaigns
-            </Button>
-            <Button variant="ghost" onClick={() => setBulk(true)}>
-              <Layers /> Bulk
-            </Button>
-            <Button onClick={() => setCompose({})}>
-              <Plus /> New post
-            </Button>
-          </>
-        ) : null
+      tabs={
+        <div className="flex h-8 items-stretch overflow-hidden rounded-full bg-panel shadow-outline">
+          <button type="button" onClick={() => step(-1)} aria-label="Previous" className="flex w-8 items-center justify-center pl-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
+            <ChevronLeft size={16} />
+          </button>
+          <button type="button" onClick={() => setAnchor(new Date())} className="border-x border-line px-3 text-[12.5px] font-medium transition-colors hover:bg-paper">
+            Today
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label="Next" className="flex w-8 items-center justify-center pr-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
+            <ChevronRight size={16} />
+          </button>
+        </div>
       }
-    >
-      <div className={`flex min-h-full flex-col ${mode === "list" ? "" : "bg-panel"} ${mode === "week" || mode === "month" ? "min-w-[840px]" : ""}`} style={{ "--cal-head": `${headH}px` } as React.CSSProperties}>
-        <div ref={head} data-cal-sticky className="sticky top-0 left-0 z-30 border-b border-line bg-panel max-md:w-screen" style={boxW ? { width: boxW } : undefined}>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pt-4 pb-3">
-            <h2 className="min-w-0 text-[22px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
-              {lead} <span className="text-muted">{tail}</span>
-            </h2>
-            <div className="flex h-[34px] items-stretch overflow-hidden rounded-full bg-panel shadow-outline">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous" className="flex w-9 items-center justify-center pl-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
-                <ChevronLeft size={16} />
-              </button>
-              <button type="button" onClick={() => setAnchor(new Date())} className="border-x border-line px-3.5 text-[13px] font-medium transition-colors hover:bg-paper">
-                Today
-              </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next" className="flex w-9 items-center justify-center pr-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
-                <ChevronRight size={16} />
-              </button>
-            </div>
-            <span className="flex-1" />
-            {channels.length > 1 ? (
-              <Select<string>
-                size="sm"
-                lead="Channel"
-                ariaLabel="Channel"
-                className="max-w-72"
-                value={channel}
-                onChange={setChannel}
-                options={[
-                  { value: "all", label: "All channels", hint: String(inRange.length) },
-                  ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: c.status === "reconnect" ? "Reconnect" : String(counts.get(c.id) ?? 0) })),
-                ]}
-              />
-            ) : null}
-            {!channels.length && access.write ? (
-              <LinkButton href="/channels" variant="ghost" size="sm">
-                Connect a channel
-              </LinkButton>
-            ) : null}
-            {campaigns.length ? (
-              <Select<string>
-                size="sm"
-                lead="Campaign"
-                ariaLabel="Campaign"
-                className="w-52 max-w-full"
-                value={campaign}
-                onChange={setCampaign}
-                options={[{ value: "all", label: "All" }, ...campaigns.map((c) => ({ value: c.id, label: c.name, dot: `var(--color-tone-${c.tone})` })), { value: "none", label: "No campaign" }]}
-              />
-            ) : null}
-            {loadError ? (
-              <span className="flex items-center gap-2">
-                <span role="alert" title={loadError} className="text-[12px] text-danger">
-                  Couldn&apos;t load posts
-                </span>
-                <Button size="sm" variant="ghost" onClick={reload}>
-                  Try again
-                </Button>
-              </span>
-            ) : null}
-            <Segmented<Mode>
-              label="View"
-              value={mode}
-              onChange={setMode}
+      actions={
+        <>
+          {loadError ? (
+            <Button size="sm" variant="danger" onClick={reload} title={loadError}>
+              <RotateCw /> Couldn&apos;t load posts
+            </Button>
+          ) : null}
+          {channels.length > 1 ? (
+            <Select<string>
+              rest="all"
+              lead={channel === "all" ? <ListFilter /> : undefined}
+              ariaLabel="Channel"
+              value={channel}
+              onChange={setChannel}
               options={[
-                { value: "day", label: "Day" },
-                { value: "week", label: "Week" },
-                { value: "month", label: "Month" },
-                { value: "list", label: "List" },
+                { value: "all", label: "All channels", hint: String(inRange.length) },
+                ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} />, hint: c.status === "reconnect" ? "Reconnect" : String(counts.get(c.id) ?? 0) })),
               ]}
             />
-          </div>
-        </div>
-
+          ) : null}
+          {campaigns.length || access.write ? (
+            <Select<string>
+              rest="all"
+              lead={<Flag />}
+              ariaLabel="Campaign"
+              value={campaign}
+              onChange={(v) => (v === MANAGE ? setCampaignSheet(true) : setCampaign(v))}
+              options={[
+                { value: "all", label: "All campaigns" },
+                ...campaigns.map((c) => ({ value: c.id, label: c.name, dot: `var(--color-tone-${c.tone})` })),
+                ...(campaigns.length ? [{ value: "none", label: "No campaign" }] : []),
+                ...(access.write ? [{ value: MANAGE, label: "Manage campaigns", icon: <Settings2 size={14} /> }] : []),
+              ]}
+            />
+          ) : null}
+          <Segmented<Mode>
+            label="View"
+            size="sm"
+            icons="picked"
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "day", label: "Day", icon: <Calendar1 /> },
+              { value: "week", label: "Week", icon: <Columns3 /> },
+              { value: "month", label: "Month", icon: <Grid3x3 /> },
+              { value: "list", label: "List", icon: <Rows3 /> },
+            ]}
+          />
+          {access.write ? (
+            <>
+              <IconButton label="Add many posts" onClick={() => setBulk(true)}>
+                <CopyPlus />
+              </IconButton>
+              {!channels.length ? (
+                <LinkButton href="/channels" variant="ghost">
+                  <Plug /> Connect a channel
+                </LinkButton>
+              ) : null}
+              <Button onClick={() => setCompose({})}>
+                <Plus /> <span className="max-sm:sr-only">New post</span>
+              </Button>
+            </>
+          ) : null}
+        </>
+      }
+    >
+      <div ref={body} className={`flex min-h-full flex-col ${mode === "list" ? "" : "bg-panel"} ${mode === "week" || mode === "month" ? "min-w-[840px]" : ""}`}>
         <div className={`min-h-0 flex-1 ${mode === "list" ? "flex flex-col" : ""}`}>
           {!ready ? null : mode === "week" || mode === "day" ? (
             <Week anchor={anchor} now={now} posts={shown} byId={byId} onOpen={open} onPick={pick} onDrop={(id, at) => drop(id, at, false)} single={mode === "day"} />
@@ -391,7 +371,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
 /** The channels a post goes to, as overlapping round discs: the channel's picture, or its network's logo. */
 function Faces({ post, byId, size = 18 }: { post: PostRow; byId: Map<string, Channel>; size?: number }) {
   const list = post.post_targets.map((t) => byId.get(t.channel_id)).filter((c): c is Channel => Boolean(c));
-  const step = Math.round(size * 0.4);
+  const step = Math.round(size * 0.15);
   return (
     <span className="flex shrink-0 items-center">
       {list.slice(0, 3).map((c, i) => (
@@ -399,7 +379,7 @@ function Faces({ post, byId, size = 18 }: { post: PostRow; byId: Map<string, Cha
           key={c.id}
           title={c.name}
           style={{ width: size, height: size, marginLeft: i ? -step : 0, zIndex: 3 - i }}
-          className="relative flex items-center justify-center overflow-hidden rounded-full border border-line bg-panel ring-2 ring-panel"
+          className="relative flex items-center justify-center overflow-hidden rounded-full bg-panel shadow-chip"
         >
           {c.avatar ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -410,7 +390,7 @@ function Faces({ post, byId, size = 18 }: { post: PostRow; byId: Map<string, Cha
         </span>
       ))}
       {list.length > 3 ? (
-        <span style={{ width: size, height: size, marginLeft: -step }} className="relative flex items-center justify-center rounded-full border border-line bg-hover text-[9px] font-medium text-muted ring-2 ring-panel tabular-nums">
+        <span style={{ width: size, height: size, marginLeft: -step }} className="relative flex items-center justify-center rounded-full bg-paper text-[9px] font-medium text-muted shadow-chip tabular-nums">
           +{list.length - 3}
         </span>
       ) : null}
@@ -429,6 +409,17 @@ const BAR: Record<PostRow["status"], string> = {
   failed: "bg-danger",
   deleted: "bg-line-strong",
 };
+
+/** The states worth a mark on a card, as an icon with its name on hover. Scheduled is the plain case: no mark. */
+function StatusIcon({ status }: { status: PostRow["status"] }) {
+  const I = { published: Check, partial: AlertTriangle, failed: AlertTriangle, draft: FilePen, review: Eye }[status as "published" | "partial" | "failed" | "draft" | "review"];
+  if (!I) return null;
+  return (
+    <span title={LABEL[status]} role="img" aria-label={LABEL[status]} className={`flex shrink-0 ${status === "failed" ? "text-danger" : status === "partial" ? "text-warning" : status === "review" ? "text-violet" : "text-muted"}`}>
+      <I size={12} />
+    </span>
+  );
+}
 
 function PostCard({ post, byId, onOpen, compact = false, narrow = false, movable: canMove, style }: { post: PostRow; byId: Map<string, Channel>; onOpen: () => void; compact?: boolean; narrow?: boolean; movable: boolean; style?: React.CSSProperties }) {
   const movable = canMove && MOVABLE.includes(post.status);
@@ -459,7 +450,7 @@ function PostCard({ post, byId, onOpen, compact = false, narrow = false, movable
             {narrow ? null : <Faces post={post} byId={byId} />}
             <span className="text-[11px] font-semibold whitespace-nowrap tabular-nums">{narrow ? time.replace(/ ([AP])M/, "$1").toLowerCase() : time}</span>
             <span className="flex-1" />
-            {post.status === "published" ? <Check size={12} className="shrink-0" aria-label="Published" /> : post.status === "failed" ? <AlertTriangle size={12} className="shrink-0 text-danger" aria-label="Failed" /> : post.status === "draft" && !narrow ? <span className="text-[10px] text-muted">Draft</span> : post.status === "review" && !narrow ? <Badge tone="violet">In review</Badge> : null}
+            <StatusIcon status={post.status} />
           </span>
           <span className={`line-clamp-1 text-[12px] leading-snug ${post.status === "draft" ? "text-muted" : "text-ink"}`}>{postText(post)}</span>
         </span>
@@ -508,17 +499,16 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
     const box = row?.closest(".overflow-auto") as HTMLElement | null;
     if (!row || !box) return;
     const grid = row.parentElement!.parentElement!;
-    const sticky = (box.querySelector("[data-cal-sticky]") as HTMLElement | null)?.offsetHeight ?? 0;
     const head = (grid.previousElementSibling as HTMLElement | null)?.offsetHeight ?? 0;
     const hour = thisWeek ? Math.max(0, new Date().getHours() - 2) : 7;
-    box.scrollTop = grid.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + hour * HOUR_PX - sticky - head - 12;
+    box.scrollTop = grid.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + hour * HOUR_PX - head - 12;
     const today = grid.querySelector<HTMLElement>("[data-today]");
     box.scrollLeft = today && box.scrollWidth > box.clientWidth ? today.offsetLeft - HOURS_PX : 0;
   }, [thisWeek, anchor]);
   const nowTop = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX;
   return (
     <div className={`${single ? "" : "min-w-[840px]"} pr-6`}>
-      <div className="sticky top-[var(--cal-head,0px)] z-20 grid border-r border-b border-line bg-panel" style={cols}>
+      <div className="sticky top-0 z-20 grid border-r border-b border-line bg-panel" style={cols}>
         <div className="sticky left-0 z-10 bg-panel" />
         {days.map((d) => {
           const today = sameDay(d, now);
@@ -528,7 +518,9 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
               <span className={`flex h-8 min-w-8 items-center justify-center px-1 text-[20px] leading-none tabular-nums ${today ? "rounded-md bg-signal font-semibold text-on-signal" : isWeekend(d) ? "font-[350] text-muted" : "font-[350]"}`}>{d.getDate()}</span>
               <span className="mb-0.5 flex flex-col leading-tight">
                 <span className={`text-[12px] font-medium ${today ? "text-ink" : "text-muted"}`}>{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
-                <span className="text-[11px] text-faint tabular-nums">{n ? `${n} post${n === 1 ? "" : "s"}` : "\u00a0"}</span>
+                <span className="text-[11px] text-faint tabular-nums" title={n ? `${n} post${n === 1 ? "" : "s"}` : undefined}>
+                  {n || "\u00a0"}
+                </span>
               </span>
             </div>
           );
@@ -596,7 +588,7 @@ function Month({ anchor, now, posts, byId, onOpen, onPick, onDrop, onDay }: View
   const days = Array.from({ length: 42 }, (_, i) => new Date(start.getTime() + i * DAY));
   return (
     <div className="min-w-[840px] px-6 pt-4 pb-6">
-      <div className="sticky top-[var(--cal-head,0px)] z-20 grid grid-cols-7 rounded-t-lg border-x border-t border-b border-line bg-panel">
+      <div className="sticky top-0 z-20 grid grid-cols-7 rounded-t-lg border-x border-t border-b border-line bg-panel">
         {days.slice(0, 7).map((d) => (
           <div key={d.getDay()} className={`border-l border-line px-3 py-2 text-[12px] font-medium first:border-l-0 ${isWeekend(d) ? "text-faint" : "text-muted"}`}>
             {d.toLocaleDateString("en-US", { weekday: "short" })}
@@ -702,7 +694,14 @@ function List({ posts, byId, onOpen }: { posts: PostRow[]; byId: Map<string, Cha
   );
 }
 
-const CAMP_TH = "h-10 px-4 text-right font-medium";
+/** What each campaign counts, as a column with an icon for its head. */
+const COLS = [
+  { key: "scheduled", label: "Scheduled", icon: Clock },
+  { key: "published", label: "Published", icon: Check },
+  { key: "failed", label: "Failed", icon: AlertTriangle },
+  { key: "drafts", label: "Drafts", icon: FilePen },
+  { key: "engagements", label: "Engagements", icon: Heart },
+] as const;
 
 /** Every campaign with its posts by status and their engagements: show its posts, rename it or delete it. */
 function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & { counts: CampaignCounts })[]; onChange: () => void; onShow: (id: string) => void }) {
@@ -735,15 +734,18 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
       </div>
       {campaigns.length ? (
         <div className="relative overflow-x-auto rounded-lg bg-panel shadow-card">
-          <table className="w-full min-w-[560px] text-[13px]">
+          <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-[12px] text-muted">
                 <th className="h-10 px-4 font-medium">Campaign</th>
-                <th className={CAMP_TH}>Scheduled</th>
-                <th className={CAMP_TH}>Published</th>
-                <th className={CAMP_TH}>Failed</th>
-                <th className={CAMP_TH}>Drafts</th>
-                <th className={CAMP_TH}>Engagements</th>
+                {COLS.map((c) => (
+                  <th key={c.key} className="h-10 px-2 font-medium" aria-label={c.label}>
+                    <span className="flex justify-end [&_svg]:size-4">
+                      <c.icon aria-hidden="true" />
+                      <HoverTip text={c.label} />
+                    </span>
+                  </th>
+                ))}
                 <th className="h-10 w-px px-2 font-medium">
                   <span className="sr-only">Actions</span>
                 </th>
@@ -760,20 +762,20 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
                       </button>
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{fmtNum(c.counts.scheduled)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{fmtNum(c.counts.published)}</td>
-                  <td className={`px-4 py-2.5 text-right tabular-nums ${c.counts.failed ? "text-danger" : ""}`}>{fmtNum(c.counts.failed)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{fmtNum(c.counts.drafts)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{fmtNum(c.counts.engagements)}</td>
-                  <td className="px-2 py-1.5">
-                    <div className="flex items-center justify-end">
-                      <IconButton label="Rename" onClick={() => rename(c)}>
-                        <Pencil size={14} />
-                      </IconButton>
-                      <IconButton label="Delete" align="end" onClick={() => del(c)}>
-                        <Trash2 size={14} />
-                      </IconButton>
-                    </div>
+                  {COLS.map((x) => (
+                    <td key={x.key} className={`px-2 py-2.5 text-right tabular-nums ${c.counts[x.key] ? (x.key === "failed" ? "text-danger" : "") : "text-faint"}`}>
+                      {fmtNum(c.counts[x.key])}
+                    </td>
+                  ))}
+                  <td className="px-2 py-1.5 text-right">
+                    <MenuButton label={`More for ${c.name}`}>
+                      <MenuItem icon={<Pencil />} onClick={() => void rename(c)}>
+                        Rename
+                      </MenuItem>
+                      <MenuItem icon={<Trash2 />} danger onClick={() => void del(c)}>
+                        Delete
+                      </MenuItem>
+                    </MenuButton>
                   </td>
                 </tr>
               ))}

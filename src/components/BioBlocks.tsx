@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AtSign, CalendarClock, ChevronDown, GripVertical, Heading, ImagePlus, LayoutGrid, Link2, Mail, Pilcrow, Plus, Trash2, Video, X } from "lucide-react";
+import { AlignLeft, AtSign, CalendarClock, ChevronDown, GripVertical, Heading, ImagePlus, LayoutGrid, Link2, Mail, Pilcrow, Plus, Trash2, Type, Video, X } from "lucide-react";
 import { Badge, Button, Field, IconButton, Input, Panel, Segmented, Switch, TextArea, inputLook } from "./ui";
-import { Floating } from "./Floating";
+import { MenuBox, MenuItem } from "./Menu";
 import { askConfirm } from "./Dialogs";
 import { SocialIcon } from "./BioIcons";
 import {
@@ -131,7 +131,6 @@ export function BioBlocks({
       return next;
     });
   const add = (type: BlockType) => {
-    setAdding(false);
     const b = fresh(type, social);
     setBlocks((all) => [b, ...all]);
     setOpen(b.id);
@@ -185,18 +184,19 @@ export function BioBlocks({
             <Plus /> Add block
           </Button>
         </span>
-        <span className="text-[12px] text-faint tabular-nums">
-          {blocks.length}/{MAX_BLOCKS}
-        </span>
+        {blocks.length > MAX_BLOCKS - 10 ? (
+          <span className="text-[12px] text-faint tabular-nums">
+            {blocks.length}/{MAX_BLOCKS}
+          </span>
+        ) : null}
         {adding ? (
-          <Floating anchor={addButton} placement="bottom-start" onClose={() => setAdding(false)} role="menu" className="min-w-52 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
+          <MenuBox anchor={addButton} label="Add block" placement="bottom-start" onClose={() => setAdding(false)}>
             {ORDER.map((t) => (
-              <button key={t} type="button" role="menuitem" onClick={() => add(t)} className="flex h-8 w-full items-center gap-2.5 rounded-sm px-2.5 text-left hover:bg-hover [&_svg]:size-4 [&_svg]:text-muted">
-                {ICONS[t]}
+              <MenuItem key={t} icon={ICONS[t]} onClick={() => add(t)}>
                 {BLOCK_NAMES[t]}
-              </button>
+              </MenuItem>
             ))}
-          </Floating>
+          </MenuBox>
         ) : null}
         {tools ? <div className="ml-auto flex flex-wrap items-center gap-2">{tools}</div> : null}
       </div>
@@ -208,7 +208,7 @@ export function BioBlocks({
               const state = scheduleState(b, now);
               const isOpen = open === b.id;
               const waiting = placeholdersIn(b).length > 0;
-              const tag = waiting ? <Badge tone="amber">{b.type === "email" ? "Add your email" : "Add your link"}</Badge> : b.hidden ? <Badge>Hidden</Badge> : state === "waiting" ? <Badge tone="amber">Scheduled</Badge> : state === "ended" ? <Badge>Ended</Badge> : state === "live" ? <Badge tone="green">Live</Badge> : null;
+              const tag = waiting ? <Badge tone="amber">{b.type === "email" ? "No email" : "No link"}</Badge> : b.hidden ? <Badge>Hidden</Badge> : state === "waiting" ? <Badge tone="amber">Scheduled</Badge> : state === "ended" ? <Badge>Ended</Badge> : state === "live" ? <Badge tone="green">Live</Badge> : null;
               return (
                 <li key={b.id} data-block={b.id} className={`bg-panel transition-shadow duration-[var(--duration-fast)] first:rounded-t-lg last:rounded-b-lg ${dragging === b.id ? "relative z-10 rounded-lg shadow-hover" : ""}`}>
                   <div className="flex min-h-12 items-center gap-1.5 py-1.5 pr-2 pl-1">
@@ -229,9 +229,6 @@ export function BioBlocks({
                     </button>
                     {tag ? <span className="hidden sm:contents">{tag}</span> : null}
                     <Switch on={!b.hidden} label={b.hidden ? "Show" : "Hide"} onChange={(on) => update(b.id, { hidden: !on || undefined })} />
-                    <IconButton label="Delete" onClick={() => void remove(b)}>
-                      <Trash2 />
-                    </IconButton>
                     <IconButton label={isOpen ? "Close" : "Edit"} align="end" onClick={() => setOpen(isOpen ? null : b.id)}>
                       <ChevronDown className={`transition-transform duration-[var(--duration-fast)] ${isOpen ? "rotate-180" : ""}`} />
                     </IconButton>
@@ -239,6 +236,11 @@ export function BioBlocks({
                   {isOpen ? (
                     <div className="flex flex-col gap-4 border-t border-line px-4 py-4">
                       <BlockFields b={b} update={(p) => update(b.id, p)} images={images} posts={posts} pick={pick} />
+                      <div className="flex justify-end">
+                        <Button variant="danger" size="sm" onClick={() => void remove(b)}>
+                          <Trash2 /> Delete
+                        </Button>
+                      </div>
                     </div>
                   ) : null}
                 </li>
@@ -285,16 +287,16 @@ function BlockFields({ b, update, images, posts, pick }: { b: Block; update: (p:
     case "link":
       return (
         <>
-          <Field label="Label">
+          <Field label="Label" icon={<Type />}>
             <Input aria-label="Label" value={b.label} maxLength={80} onChange={(e) => update({ label: e.target.value })} />
           </Field>
-          <Field label="Link">
+          <Field label="Link" icon={<Link2 />}>
             <Input aria-label="Link" value={shown(b.url)} inputMode="url" placeholder={isPlaceholder(b.url) ? "Add your link" : "https://"} aria-invalid={isPlaceholder(b.url) || undefined} className="aria-invalid:bg-signal-pale" onChange={(e) => update({ url: e.target.value })} onBlur={(e) => leave(b.url, e.target.value, (url) => update({ url }))} />
           </Field>
-          <Field label="Picture">
+          <Field label="Picture" icon={<ImagePlus />}>
             <Picture id={b.thumb} images={images} title="Choose a picture" pick={pick} onChange={(thumb) => update({ thumb })} />
           </Field>
-          <Field label="Show only between" aside={b.start || b.end ? <CalendarClock size={14} className="text-muted" /> : null}>
+          <Field label="Show only between" icon={<CalendarClock />}>
             <div className="flex flex-wrap items-center gap-2">
               <input type="datetime-local" aria-label="Start" value={localValue(b.start)} onChange={(e) => update({ start: fromLocal(e.target.value) })} className={`${inputLook} w-[210px] max-w-full`} />
               <span className="text-[12px] text-muted">and</span>
@@ -359,13 +361,13 @@ function BlockFields({ b, update, images, posts, pick }: { b: Block; update: (p:
     case "video":
       return (
         <>
-          <Field label="YouTube or TikTok link">
+          <Field label="YouTube or TikTok link" icon={<Video />}>
             <Input aria-label="YouTube or TikTok link" value={shown(b.url)} inputMode="url" placeholder={isPlaceholder(b.url) ? "Add your link" : "https://"} aria-invalid={isPlaceholder(b.url) || undefined} className="aria-invalid:bg-signal-pale" onChange={(e) => update({ url: e.target.value })} onBlur={(e) => leave(b.url, e.target.value, (url) => update({ url }))} />
           </Field>
-          <Field label="Title">
+          <Field label="Title" icon={<Type />}>
             <Input aria-label="Title" value={b.title} maxLength={80} onChange={(e) => update({ title: e.target.value })} />
           </Field>
-          <Field label="Picture">
+          <Field label="Picture" icon={<ImagePlus />}>
             <Picture id={b.thumb} images={images} title="Choose a picture" pick={pick} onChange={(thumb) => update({ thumb })} />
           </Field>
         </>
@@ -373,13 +375,13 @@ function BlockFields({ b, update, images, posts, pick }: { b: Block; update: (p:
     case "email":
       return (
         <>
-          <Field label="Label">
+          <Field label="Label" icon={<Type />}>
             <Input aria-label="Label" value={b.label} maxLength={80} onChange={(e) => update({ label: e.target.value })} />
           </Field>
-          <Field label="Email">
+          <Field label="Email" icon={<Mail />}>
             <Input aria-label="Email" type="email" value={isPlaceholderEmail(b.email) ? "" : b.email} placeholder={isPlaceholderEmail(b.email) ? "Add your email" : undefined} aria-invalid={isPlaceholderEmail(b.email) || undefined} className="aria-invalid:bg-signal-pale" maxLength={254} onChange={(e) => update({ email: e.target.value })} />
           </Field>
-          <Field label="Subject">
+          <Field label="Subject" icon={<AlignLeft />}>
             <Input aria-label="Subject" value={b.subject ?? ""} maxLength={120} onChange={(e) => update({ subject: e.target.value })} />
           </Field>
         </>
@@ -426,23 +428,13 @@ function SocialFields({ items, onChange }: { items: SocialItem[]; onChange: (ite
             </Button>
           </span>
           {adding ? (
-            <Floating anchor={button} placement="bottom-start" onClose={() => setAdding(false)} role="menu" className="max-h-72 min-w-48 overflow-y-auto rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
+            <MenuBox anchor={button} label="Add network" placement="bottom-start" onClose={() => setAdding(false)} className="max-h-72 min-w-48 overflow-y-auto">
               {left.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setAdding(false);
-                    onChange([...items, { network: s.id, url: "" }]);
-                  }}
-                  className="flex h-8 w-full items-center gap-2.5 rounded-sm px-2.5 text-left hover:bg-hover"
-                >
-                  <SocialIcon id={s.id} size={15} />
+                <MenuItem key={s.id} icon={<SocialIcon id={s.id} size={15} />} onClick={() => onChange([...items, { network: s.id, url: "" }])}>
                   {s.name}
-                </button>
+                </MenuItem>
               ))}
-            </Floating>
+            </MenuBox>
           ) : null}
         </div>
       ) : null}

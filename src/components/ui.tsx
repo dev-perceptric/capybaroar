@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, SearchIcon } from "./Icons";
 import { Hairline, type FigureName } from "./Hairline";
-import { Tip, useTip } from "./Floating";
+import { HoverTip, Tip, useTip } from "./Floating";
 
 import { fmtDate, fmtDateTime } from "@/lib/format";
 
@@ -168,9 +168,10 @@ export function Panel({ children, className = "", frame = false }: { children: R
 }
 
 /** A card's header bar: its name, a count, and room for actions on the right. */
-export function CardHead({ label, count, children }: { label: string; count?: number | string; children?: React.ReactNode }) {
+export function CardHead({ label, icon, count, children }: { label: string; icon?: React.ReactNode; count?: number | string; children?: React.ReactNode }) {
   return (
     <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-4 py-2">
+      {icon ? <span className="flex shrink-0 text-muted [&_svg]:size-4">{icon}</span> : null}
       <h2 className="min-w-0 truncate text-[14px] font-semibold tracking-[-0.01em]">{label}</h2>
       {count != null ? <span className="text-[12px] text-muted tabular-nums">{count}</span> : null}
       {children ? <div className="ml-auto flex flex-wrap items-center gap-1.5">{children}</div> : null}
@@ -202,6 +203,11 @@ export function Row({ lead, title, sub, children, className = "", top = false }:
       {children ? <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1">{children}</div> : null}
     </div>
   );
+}
+
+/** The small gray tile an icon sits on at the start of a `Row`. */
+export function RowIcon({ children, danger = false }: { children: React.ReactNode; danger?: boolean }) {
+  return <span className={`flex size-8 shrink-0 items-center justify-center rounded-md shadow-track [&_svg]:size-4 ${danger ? "bg-danger-soft text-danger" : "bg-paper text-muted"}`}>{children}</span>;
 }
 
 /** The title of a settings pane or a big section: the name, one gray line, and actions on the right. */
@@ -362,7 +368,7 @@ const tapTall = "relative pointer-coarse:after:absolute pointer-coarse:after:ins
 const tapRound = "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:content-['']";
 
 /** The look of a button, for a link that acts as one (`LinkButton`). */
-function buttonLook(variant: ButtonVariant, size: ButtonSize) {
+export function buttonLook(variant: ButtonVariant, size: ButtonSize) {
   const look =
     variant === "primary"
       ? "bg-brand text-white shadow-primary hover:bg-brand-hover"
@@ -380,7 +386,7 @@ function buttonLook(variant: ButtonVariant, size: ButtonSize) {
 
 /** Buttons are pills: primary is the one dark gray action on a view, ghost is secondary (a soft ring), plain is
  *  tertiary, danger is a red word on white, destroy the red button that confirms a delete. */
-export function Button({ variant = "primary", size = "md", className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: ButtonSize }) {
+export function Button({ variant = "primary", size = "md", className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement>; variant?: ButtonVariant; size?: ButtonSize }) {
   return <button type="button" {...props} className={`${buttonLook(variant, size)} ${className}`} />;
 }
 
@@ -498,8 +504,9 @@ function useSlide(index: number, deps: unknown[]) {
   return { box, at };
 }
 
-/** A row of choices where one is picked: a pill track with a white pill thumb that slides to the pick. */
-export function Segmented<T extends string>({ value, options, onChange, label, size = "md" }: { value: T; options: { value: T; label: string; icon?: React.ReactNode; count?: number; disabled?: boolean }[]; onChange: (v: T) => void; label?: string; size?: "sm" | "md" }) {
+/** A row of choices where one is picked: a pill track with a white pill thumb that slides to the pick. `icons` shows
+ *  each choice as its icon with the name in a tooltip: "all" of them, or all but the "picked" one, which keeps its name. */
+export function Segmented<T extends string>({ value, options, onChange, label, size = "md", icons }: { icons?: "all" | "picked"; value: T; options: { value: T; label: string; icon?: React.ReactNode; count?: number; disabled?: boolean }[]; onChange: (v: T) => void; label?: string; size?: "sm" | "md" }) {
   const { box, at } = useSlide(
     options.findIndex((o) => o.value === value),
     [options.map((o) => o.label).join(), size],
@@ -525,10 +532,11 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
             aria-checked={on}
             disabled={o.disabled}
             onClick={() => onChange(o.value)}
-            className={`${tapTall} inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
+            aria-label={o.label}
+            className={`${tapTall} inline-flex shrink-0 items-center gap-1.5 rounded-full ${icons === "all" || (icons === "picked" && !on) ? "px-2" : "px-3"} text-[12.5px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
           >
             {o.icon}
-            {o.label}
+            {icons === "all" || (icons === "picked" && !on) ? <HoverTip text={o.label} /> : o.label}
             {o.count != null ? <span className="tabular-nums opacity-60">{o.count}</span> : null}
           </button>
         );
@@ -580,7 +588,7 @@ export function Td({ children, className = "", ...rest }: React.TdHTMLAttributes
   );
 }
 
-export type StatCard = { label: string; value: React.ReactNode; note?: React.ReactNode; tone?: "red" | "green" | "amber" };
+export type StatCard = { label: string; icon?: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; tone?: "red" | "green" | "amber" };
 
 /** The key numbers on a screen: separate cards, each a label, a big number and an optional line under it. */
 export function StatCards({ cards, className = "" }: { cards: StatCard[]; className?: string }) {
@@ -588,7 +596,10 @@ export function StatCards({ cards, className = "" }: { cards: StatCard[]; classN
     <div className={`grid grid-cols-2 gap-3 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${className}`}>
       {cards.map((c) => (
         <div key={c.label} className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-panel px-4 py-3.5 shadow-card break-inside-avoid">
-          <span className="truncate text-[12px] text-muted">{c.label}</span>
+          <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0">
+            {c.icon}
+            <span className="truncate">{c.label}</span>
+          </span>
           <span className={`truncate text-[26px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.tone === "red" ? "text-danger" : c.tone === "green" ? "text-success" : c.tone === "amber" ? "text-warning" : ""}`}>{c.value}</span>
           {c.note !== undefined ? <span className="min-h-4 truncate text-[12px] text-faint tabular-nums">{c.note}</span> : null}
         </div>
@@ -691,19 +702,27 @@ export function TextArea({ className = "", ...props }: React.TextareaHTMLAttribu
   return <textarea {...props} className={`${areaClass} ${className}`} />;
 }
 
-/** A label over its control. `aside` sits on the right of the label; `row` puts them side by side. */
-export function Field({ label, aside, row = false, children }: { label: string; aside?: React.ReactNode; row?: boolean; children: React.ReactNode }) {
+const FIELD_LABEL = "flex items-center gap-1.5 text-[12.5px] font-medium text-body [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted";
+
+/** A label over its control, with an optional icon before it. `aside` sits on the right of the label; `row` puts them side by side. */
+export function Field({ label, icon, aside, row = false, children }: { label: string; icon?: React.ReactNode; aside?: React.ReactNode; row?: boolean; children: React.ReactNode }) {
   if (row)
     return (
       <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[160px_1fr] sm:gap-3">
-        <span className="text-[12.5px] font-medium text-body">{label}</span>
+        <span className={FIELD_LABEL}>
+          {icon}
+          {label}
+        </span>
         <div className="min-w-0">{children}</div>
       </div>
     );
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex min-h-5 items-center gap-2">
-        <span className="flex-1 text-[12.5px] font-medium text-body">{label}</span>
+        <span className={`flex-1 ${FIELD_LABEL}`}>
+          {icon}
+          {label}
+        </span>
         {aside}
       </div>
       {children}

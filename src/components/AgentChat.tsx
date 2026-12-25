@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Coins, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
 import { Chip, Empty, IconButton, Page } from "./ui";
 import { Loader } from "./Loader";
 import { PlanLock } from "./Perks";
@@ -60,17 +60,17 @@ const modelsFor = (kind: GenKind) =>
     line: `${creditWord(m.credits({ prompt: "x".repeat(40), seconds: 5 }))}${m.kind === "video" ? " for 5 seconds" : ""}${m.picture === "needs" ? ", needs a picture" : ""}`,
   }));
 
-type Starter = { make: Make; icon: React.ReactNode; title: string; line: string; text: string };
+type Starter = { make: Make; icon: React.ReactNode; title: string; text: string };
 const TEXT_STARTERS: Starter[] = [
-  { make: "auto", icon: <CalendarDays />, title: "Plan a week of posts", line: "One a day for your channels", text: "Plan next week's posts for our channels, one a day at 9 AM" },
-  { make: "auto", icon: <Link2 />, title: "Posts from a link", line: "Turn an article into posts", text: "Write 3 posts from this article: " },
-  { make: "auto", icon: <TrendingUp />, title: "What worked", line: "Your best posts and times", text: "Which of our posts did best in the last 30 days, and when should we post?" },
+  { make: "auto", icon: <CalendarDays />, title: "Plan a week", text: "Plan next week's posts for our channels, one a day at 9 AM" },
+  { make: "auto", icon: <Link2 />, title: "Posts from a link", text: "Write 3 posts from this article: " },
+  { make: "auto", icon: <TrendingUp />, title: "What worked", text: "Which of our posts did best in the last 30 days, and when should we post?" },
 ];
 const MEDIA_STARTERS: Starter[] = [
   TEXT_STARTERS[0],
-  { make: "image", icon: <ImageIcon />, title: "Make a picture", line: "A poster with words that read right", text: 'A poster that says "Grand opening Saturday" on a sunny shop window' },
-  { make: "video", icon: <Video />, title: "Make a video", line: "5 seconds with sound for a reel", text: 'Our barista says "See you Saturday" to the camera, warm morning light' },
-  { make: "audio", icon: <AudioLines />, title: "Make a voiceover", line: "Your words in a natural voice", text: "Welcome! We open this Saturday at 8, and the first coffee is on us." },
+  { make: "image", icon: <ImageIcon />, title: "Make a picture", text: 'A poster that says "Grand opening Saturday" on a sunny shop window' },
+  { make: "video", icon: <Video />, title: "Make a video", text: 'Our barista says "See you Saturday" to the camera, warm morning light' },
+  { make: "audio", icon: <AudioLines />, title: "Make a voiceover", text: "Welcome! We open this Saturday at 8, and the first coffee is on us." },
 ];
 
 export function AgentChat({ chatId, title, messages, ai = false, credits = null }: { chatId: string | null; title: string | null; messages: Shown[]; ai?: boolean; credits?: number | null }) {
@@ -169,8 +169,9 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
     <div className="flex items-center gap-1.5">
       {credits != null ? (
         <span title="Credits left" className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] text-body tabular-nums shadow-chip">
-          <span className="size-2 rounded-full bg-signal shadow-picked" />
-          {credits.toLocaleString("en-US")} credits
+          <Coins size={14} className="text-muted" />
+          {credits.toLocaleString("en-US")}
+          <span className="sr-only">credits left</span>
         </span>
       ) : null}
       {panel ? null : (
@@ -207,7 +208,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                 <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
                   <Hairline name="keyboard" walk="once" className="max-w-[250px]" />
                   <h2 className="rise mt-1 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
-                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "The agent writes and schedules your posts. Capy makes the pictures and videos they need." : "The agent writes and schedules posts for your channels."}</p>
+                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "Your posts written, pictured and scheduled." : "Your posts written and scheduled."}</p>
                   <div className="-mt-3 mb-5 flex justify-center empty:hidden">
                     <PlanLock perk="ai" />
                   </div>
@@ -222,13 +223,10 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                           setText(s.text);
                           requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
                         }}
-                        className="flex min-h-24 flex-col items-start gap-2.5 rounded-lg bg-panel p-3 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
+                        className="flex h-12 min-w-0 items-center gap-2.5 rounded-lg bg-panel px-3 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
                       >
-                        <span className="flex size-[30px] items-center justify-center rounded-md bg-paper-deep text-ink [&_svg]:size-4">{s.icon}</span>
-                        <span>
-                          <span className="block text-[13px] font-medium text-ink">{s.title}</span>
-                          <span className="block text-[12px] leading-snug text-muted">{s.line}</span>
-                        </span>
+                        <span className="flex shrink-0 text-muted [&_svg]:size-4">{s.icon}</span>
+                        <span className="min-w-0 truncate text-[13px] font-medium text-ink">{s.title}</span>
                       </button>
                     ))}
                   </div>

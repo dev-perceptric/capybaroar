@@ -8,7 +8,7 @@ import { Button, inputClass } from "./ui";
 // Call askText, askConfirm or tell from anywhere; <DialogHost /> (mounted once) shows them.
 
 type Request =
-  | { kind: "text"; title: string; initial: string; placeholder?: string; ok: string; resolve: (v: string | null) => void }
+  | { kind: "text"; title: string; initial: string; placeholder?: string; ok: string; empty: boolean; resolve: (v: string | null) => void }
   | { kind: "confirm"; title: string; body?: string; ok: string; danger: boolean; resolve: (v: boolean) => void }
   | { kind: "tell"; title: string; body?: string; resolve: () => void };
 
@@ -16,8 +16,9 @@ let show: ((r: Request) => void) | null = null;
 const queue: Request[] = [];
 const send = (r: Request) => (show ? show(r) : queue.push(r));
 
-export const askText = (title: string, opts: { initial?: string; placeholder?: string; ok?: string } = {}) =>
-  new Promise<string | null>((resolve) => send({ kind: "text", title, initial: opts.initial ?? "", placeholder: opts.placeholder, ok: opts.ok ?? "Save", resolve }));
+/** `empty`: an empty box is an answer too ("" comes back), as for a limit someone clears. Cancel is always null. */
+export const askText = (title: string, opts: { initial?: string; placeholder?: string; ok?: string; empty?: boolean } = {}) =>
+  new Promise<string | null>((resolve) => send({ kind: "text", title, initial: opts.initial ?? "", placeholder: opts.placeholder, ok: opts.ok ?? "Save", empty: opts.empty ?? false, resolve }));
 
 export const askConfirm = (title: string, opts: { body?: string; ok?: string; danger?: boolean } = {}) =>
   new Promise<boolean>((resolve) => send({ kind: "confirm", title, body: opts.body, ok: opts.ok ?? "Continue", danger: opts.danger ?? false, resolve }));
@@ -54,7 +55,7 @@ export function DialogHost() {
   if (!req) return null;
   const finish = async (answer: boolean) => {
     if (leaving.current) return;
-    if (req.kind === "text") req.resolve(answer && text.trim() ? text.trim() : null);
+    if (req.kind === "text") req.resolve(answer && (text.trim() || req.empty) ? text.trim() : null);
     else if (req.kind === "confirm") req.resolve(answer);
     else req.resolve();
     const next = queue.shift() ?? null;
@@ -111,7 +112,7 @@ export function DialogHost() {
           <Button
             type="submit"
             autoFocus={req.kind !== "text"}
-            disabled={req.kind === "text" && !text.trim()}
+            disabled={req.kind === "text" && !req.empty && !text.trim()}
             variant={req.kind === "confirm" && req.danger ? "destroy" : "primary"}
           >
             {req.kind === "tell" ? "OK" : req.ok}

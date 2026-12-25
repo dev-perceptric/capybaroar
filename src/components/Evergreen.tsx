@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Repeat } from "lucide-react";
-import { Button, Field, IconButton, Switch } from "./ui";
+import { Field, IconButton, Switch } from "./ui";
 import { Floating } from "./Floating";
 import { Select } from "./Select";
 import { EVERGREEN_WEEKS } from "@/lib/evergreen";
@@ -54,11 +54,6 @@ export function EvergreenButton({ postId }: { postId: string }) {
             {state ? <p className="text-[12px] text-muted">Next copy {fmtDate(state.nextAt, { weekday: "short" })}</p> : null}
             {state?.error ? <p className="text-[12px] text-danger">{state.error}</p> : null}
             {error ? <p className="text-[12px] text-danger">{error}</p> : null}
-            {!state ? (
-              <Button variant="ghost" disabled={busy} onClick={() => apply(weeks)}>
-                Turn on
-              </Button>
-            ) : null}
           </div>
         </Floating>
       ) : null}

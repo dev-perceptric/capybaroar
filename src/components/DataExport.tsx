@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { Cookie, Download } from "lucide-react";
 import { openCookieSettings } from "./CookieConsent";
-import { Badge, Button, CardHead, LinkButton, Panel, type Tone } from "./ui";
+import { Badge, Button, LinkButton, Row, RowIcon, type Tone } from "./ui";
 import { Loader } from "./Loader";
 import { fmtDateTime } from "@/lib/format";
 import { fmtBytes, type ExportView } from "@/lib/exportRules";
@@ -27,7 +28,8 @@ const STATE: Record<ExportView["status"], { label: string; tone: Tone }> = {
 
 const working = (v: ExportView | null) => v?.status === "queued" || v?.status === "running";
 
-/** Settings: "Download my data" for everyone, "Export workspace" for owners. The link is also emailed. */
+/** Settings: "Download my data" for everyone, "Export workspace" for owners. The link is also emailed.
+ *  Rows for a `Rows` card. */
 export function DataExport({ account, workspace, owner, only }: DataExportProps) {
   const [now, setNow] = useState<Exports>({ account, workspace });
   // New props from the server (a refresh) replace what was looked up here.
@@ -48,23 +50,27 @@ export function DataExport({ account, workspace, owner, only }: DataExportProps)
   }, [busy]);
   return (
     <>
-      {only !== "workspace" ? <Part title="Your data" button="Download my data" kind="account" last={now.account} onChange={setNow} /> : null}
+      {only !== "workspace" ? <Part title="Download my data" kind="account" last={now.account} onChange={setNow} /> : null}
       {only !== "workspace" ? (
-        <Panel className="overflow-hidden">
-          <CardHead label="Cookies" />
-          <div className="px-4 py-3">
-            <Button variant="ghost" onClick={openCookieSettings}>
-              Cookie settings
-            </Button>
-          </div>
-        </Panel>
+        <Row
+          lead={
+            <RowIcon>
+              <Cookie />
+            </RowIcon>
+          }
+          title="Cookies"
+        >
+          <Button variant="ghost" size="sm" aria-label="Cookie settings" onClick={openCookieSettings}>
+            Change
+          </Button>
+        </Row>
       ) : null}
-      {owner && only !== "account" ? <Part title="Workspace data" button="Export workspace" kind="workspace" last={now.workspace} onChange={setNow} /> : null}
+      {owner && only !== "account" ? <Part title="Export workspace" kind="workspace" last={now.workspace} onChange={setNow} /> : null}
     </>
   );
 }
 
-function Part({ title, button, kind, last, onChange }: { title: string; button: string; kind: "account" | "workspace"; last: ExportView | null; onChange: (e: Exports) => void }) {
+function Part({ title, kind, last, onChange }: { title: string; kind: "account" | "workspace"; last: ExportView | null; onChange: (e: Exports) => void }) {
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
   const go = () =>
@@ -76,37 +82,41 @@ function Part({ title, button, kind, last, onChange }: { title: string; button: 
     });
   const state = last ? STATE[last.status] : null;
   return (
-    <Panel className="overflow-hidden">
-      <CardHead label={title} />
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <Button variant="ghost" disabled={pending || working(last)} onClick={go}>
-          {pending ? <Loader /> : null}
-          {button}
-        </Button>
-        {last && state ? (
-          <div className="flex min-w-0 flex-wrap items-center gap-2 text-[12px] text-muted">
-            <Badge tone={state.tone} dot>
-              {state.label}
-            </Badge>
-            {last.status === "ready" ? (
-              <>
-                {last.size != null ? <span className="tabular-nums">{fmtBytes(last.size)}</span> : null}
-                {last.expiresAt ? <span>Until {fmtDateTime(last.expiresAt)}</span> : null}
-                <LinkButton href={`/api/exports/${last.id}`} variant="plain" size="sm" external>
-                  Download
-                </LinkButton>
-              </>
-            ) : (
-              <span>{fmtDateTime(last.createdAt)}</span>
-            )}
-          </div>
-        ) : null}
-        {msg ? (
-          <span role="alert" className="text-[12px] text-danger">
+    <Row
+      lead={
+        <RowIcon>
+          <Download />
+        </RowIcon>
+      }
+      title={title}
+      sub={
+        msg ? (
+          <span role="alert" className="text-danger">
             {msg}
           </span>
-        ) : null}
-      </div>
-    </Panel>
+        ) : last ? (
+          last.status === "ready" ? (
+            [last.size != null ? fmtBytes(last.size) : "", last.expiresAt ? `until ${fmtDateTime(last.expiresAt)}` : ""].filter(Boolean).join(", ")
+          ) : (
+            fmtDateTime(last.createdAt)
+          )
+        ) : undefined
+      }
+    >
+      {state && last?.status !== "ready" ? (
+        <Badge tone={state.tone} dot>
+          {state.label}
+        </Badge>
+      ) : null}
+      {last?.status === "ready" ? (
+        <LinkButton href={`/api/exports/${last.id}`} variant="ghost" size="sm" external>
+          <Download /> Download
+        </LinkButton>
+      ) : null}
+      <Button variant={last?.status === "ready" ? "plain" : "ghost"} size="sm" aria-label={title} disabled={pending || working(last)} onClick={go}>
+        {pending ? <Loader /> : null}
+        {last?.status === "ready" ? "Make a new one" : kind === "workspace" ? "Export" : "Prepare"}
+      </Button>
+    </Row>
   );
 }

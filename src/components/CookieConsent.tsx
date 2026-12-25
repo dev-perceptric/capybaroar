@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Cookie } from "lucide-react";
 import { Button, Switch } from "./ui";
 import { consentCookie, consentHidden, readConsent } from "@/lib/consentRules";
 
@@ -61,10 +62,11 @@ export function CookieConsent() {
 
   return (
     <section ref={box} role="dialog" aria-labelledby="cc-title" className="fixed right-4 bottom-4 left-4 z-[60] rounded-2xl bg-panel p-5 text-[13px] shadow-modal sm:right-auto sm:w-[380px]">
-      <h2 id="cc-title" className="text-[14px] font-semibold text-ink">
+      <h2 id="cc-title" className="flex items-center gap-2 text-[14px] font-semibold text-ink">
+        <Cookie size={16} className="text-muted" />
         Cookies
       </h2>
-      <p className="mt-1 text-muted">We use cookies that keep you signed in and keep the app working. Analytics cookies stay off unless you allow them.</p>
+      <p className="mt-1 text-muted">Some keep you signed in and the app working. Analytics stay off unless you allow them.</p>
       {details ? (
         <div className="mt-3">
           <div className="flex items-start gap-3 border-t border-line py-3">

@@ -2,9 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Plus, Rss, Trash2 } from "lucide-react";
-import { Badge, Button, CardHead, Chip, Field, IconButton, Input, LinkButton, Panel, Row, Segmented, Switch, timeAgo } from "./ui";
+import { FileText, Layers, Link2, ListPlus, Pencil, Plug, Plus, Rss, Trash2, Type, WandSparkles } from "lucide-react";
+import { Button, CardHead, Chip, Field, Input, LinkButton, Panel, Row, RowIcon, Segmented, Switch, timeAgo } from "./ui";
 import { Modal } from "./Overlay";
+import { MenuButton, MenuItem } from "./Menu";
+import { HoverTip } from "./Floating";
 import { MultiSelect, Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
 import { Loader } from "./Loader";
@@ -51,16 +53,16 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
               <Row
                 key={f.id}
                 lead={
-                  <span className="flex size-8 items-center justify-center rounded-md bg-paper text-muted shadow-track">
-                    <Rss size={15} />
-                  </span>
+                  <RowIcon>
+                    <Rss />
+                  </RowIcon>
                 }
                 title={f.title || f.url}
                 sub={
                   <>
                     <span className="block truncate">
                       {f.url}
-                      {f.fetched_at ? `, read ${timeAgo(f.fetched_at)}` : ""}
+                      {f.fetched_at ? `, ${timeAgo(f.fetched_at)}` : ""}
                     </span>
                     {f.error ? <span className="block truncate text-danger">{f.error}</span> : null}
                   </>
@@ -77,16 +79,21 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
                       </span>
                     ))}
                 </span>
-                <Badge tone={f.mode === "queue" ? "yellow" : "gray"}>{f.mode === "queue" ? "Queue" : "Drafts"}</Badge>
+                <span tabIndex={0} aria-label={f.mode === "queue" ? "New items join the queue" : "New items become drafts"} className="mx-1 flex text-muted outline-none focus-visible:shadow-focus">
+                  {f.mode === "queue" ? <ListPlus size={16} /> : <FileText size={16} />}
+                  <HoverTip text={f.mode === "queue" ? "New items join the queue" : "New items become drafts"} />
+                </span>
                 <span className="mx-1 flex">
                   <Switch on={f.active} label="Active" onChange={(v) => toggle(f, v)} />
                 </span>
-                <IconButton label="Edit" onClick={() => setEditing(f)}>
-                  <Pencil />
-                </IconButton>
-                <IconButton label="Remove" align="end" onClick={() => del(f)}>
-                  <Trash2 />
-                </IconButton>
+                <MenuButton label={`More for ${f.title || f.url}`}>
+                  <MenuItem icon={<Pencil />} onClick={() => setEditing(f)}>
+                    Edit
+                  </MenuItem>
+                  <MenuItem icon={<Trash2 />} danger onClick={() => void del(f)}>
+                    Remove
+                  </MenuItem>
+                </MenuButton>
               </Row>
             ))}
           </div>
@@ -140,14 +147,14 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
       }
     >
       {!feed && brands.length > 1 ? (
-        <Field label="Brand">
+        <Field label="Brand" icon={<Layers />}>
           <Select value={brand} onChange={(v) => (setBrand(v), setPicked([]))} options={brands.map((b) => ({ value: b.id, label: b.name }))} />
         </Field>
       ) : null}
-      <Field label="Feed URL">
+      <Field label="Feed URL" icon={<Link2 />}>
         <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/feed" disabled={!!feed} autoFocus={!feed} inputMode="url" />
       </Field>
-      <Field label="Channels">
+      <Field label="Channels" icon={<Plug />}>
         {mine.length ? (
           <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Pick channels" values={picked} onChange={setPicked} options={mine.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
         ) : (
@@ -156,6 +163,7 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
       </Field>
       <Field
         label="Template"
+        icon={<Type />}
         aside={
           <span className="flex gap-1">
             {["{title}", "{link}", "{summary}"].map((t) => (
@@ -168,14 +176,14 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
       >
         <Input value={template} onChange={(e) => setTemplate(e.target.value)} />
       </Field>
-      <Field label="New items">
+      <Field label="New items" icon={<WandSparkles />}>
         <Segmented<"draft" | "queue">
           label="New items"
           value={mode}
           onChange={setMode}
           options={[
-            { value: "draft", label: "Drafts" },
-            { value: "queue", label: "Add to queue" },
+            { value: "draft", label: "Drafts", icon: <FileText /> },
+            { value: "queue", label: "Add to queue", icon: <ListPlus /> },
           ]}
         />
       </Field>

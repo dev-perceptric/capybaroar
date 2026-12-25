@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { CircleHelp, Globe, ListChecks, ListFilter, Sparkles } from "lucide-react";
 import { Button, Chip, ErrorNote, Field, Input, LinkButton, TextArea } from "./ui";
 import { Select } from "./Select";
 import { Modal } from "./Overlay";
@@ -66,7 +66,7 @@ export function TemplateGallery({
       <div>
         <Select<string>
           size="sm"
-          lead="Kind"
+          lead={<ListFilter />}
           ariaLabel="Kind of page"
           className="w-60 max-w-full"
           value={group}
@@ -79,10 +79,9 @@ export function TemplateGallery({
           <li key={t.id} className="relative flex flex-col rounded-lg bg-panel p-1.5 shadow-chip transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus hover:shadow-pill">
             <MiniPage view={view} />
             <div className="min-w-0 px-1.5 pt-2 pb-1">
-              <button type="button" onClick={() => onPick(t)} className="block max-w-full truncate text-left text-[13px] font-medium outline-none after:absolute after:inset-0 after:rounded-lg after:content-['']">
+              <button type="button" title={t.line} onClick={() => onPick(t)} className="block max-w-full truncate text-left text-[13px] font-medium outline-none after:absolute after:inset-0 after:rounded-lg after:content-['']">
                 {t.name}
               </button>
-              <p className="truncate text-[12px] text-muted">{t.line}</p>
             </div>
           </li>
         ))}
@@ -134,13 +133,13 @@ export function BuildForm({
       }
     >
       <ErrorNote message={error} />
-      <Field label="What's this page for?" aside={<span className="text-[11px] text-faint tabular-nums">{about.length}/400</span>}>
+      <Field label="What's this page for?" icon={<CircleHelp />} aside={<span className="text-[11px] text-faint tabular-nums">{about.length}/400</span>}>
         <TextArea aria-label="What's this page for?" autoFocus rows={3} maxLength={400} value={about} onChange={(e) => setAbout(e.target.value)} disabled={busy} />
       </Field>
-      <Field label="Website">
+      <Field label="Website" icon={<Globe />}>
         <Input aria-label="Website" inputMode="url" placeholder="example.com" value={website} onChange={(e) => setWebsite(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} disabled={busy} />
       </Field>
-      <Field label="Include">
+      <Field label="Include" icon={<ListChecks />}>
         <div className="flex flex-wrap gap-2">
           {INCLUDES.map((i) => {
             const on = include.includes(i.id);

@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Floating, type Placement } from "./Floating";
+import { MenuBox, MenuItem } from "./Menu";
 import { askConfirm, tell } from "./Dialogs";
 import { IconButton } from "./ui";
 import {
@@ -87,8 +88,6 @@ export function useChatPanel() {
 
 const row =
   "relative flex h-8 w-full items-center rounded-md pr-8 pl-2.5 text-left text-[13px] transition-colors";
-const item =
-  "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover";
 
 function ChatItem({
   c,
@@ -108,7 +107,6 @@ function ChatItem({
   const [, start] = useTransition();
   const on = c.id === current;
   const star = () => {
-    setMenu(false);
     onChange({ ...c, starred: !c.starred });
     start(async () => {
       const r = await starChat(c.id, !c.starred);
@@ -129,7 +127,6 @@ function ChatItem({
     });
   };
   const remove = async () => {
-    setMenu(false);
     if (
       !(await askConfirm(`Delete "${c.title}"?`, {
         body: "The chat and its messages go for good.",
@@ -188,37 +185,22 @@ function ChatItem({
         <MoreHorizontal size={14} />
       </button>
       {menu ? (
-        <Floating
+        <MenuBox
           anchor={anchor}
-          placement="bottom-end"
           onClose={() => setMenu(false)}
-          role="menu"
-          className="min-w-40 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu"
+          label={`More for ${c.title}`}
+          className="min-w-40"
         >
-          <button type="button" role="menuitem" onClick={star} className={item}>
-            {c.starred ? <StarOff size={14} /> : <Star size={14} />}{" "}
+          <MenuItem icon={c.starred ? <StarOff /> : <Star />} onClick={star}>
             {c.starred ? "Unstar" : "Star"}
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setMenu(false);
-              setEditing(true);
-            }}
-            className={item}
-          >
-            <Pencil size={14} /> Rename
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={remove}
-            className={`${item} text-danger hover:bg-danger-soft`}
-          >
-            <Trash2 size={14} /> Delete
-          </button>
-        </Floating>
+          </MenuItem>
+          <MenuItem icon={<Pencil />} onClick={() => setEditing(true)}>
+            Rename
+          </MenuItem>
+          <MenuItem icon={<Trash2 />} danger onClick={() => void remove()}>
+            Delete
+          </MenuItem>
+        </MenuBox>
       ) : null}
     </div>
   );
@@ -245,14 +227,17 @@ function ChatList({
   const groups = groupChats(searchChats(chats ?? [], q));
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      <Link
-        href="/agents"
-        onClick={onPick}
-        className={`${row} gap-2 font-medium text-ink hover:bg-hover`}
-      >
-        <SquarePen size={14} className="shrink-0 text-muted" />
-        New chat
-      </Link>
+      {/* On a computer New chat is an icon in the panel's header. */}
+      {onPick ? (
+        <Link
+          href="/agents"
+          onClick={onPick}
+          className={`${row} gap-2 font-medium text-ink hover:bg-hover`}
+        >
+          <SquarePen size={14} className="shrink-0 text-muted" />
+          New chat
+        </Link>
+      ) : null}
       <label className="flex h-8 items-center gap-2 rounded-md bg-panel px-2.5 shadow-input focus-within:shadow-focus">
         <Search size={14} className="shrink-0 text-muted" />
         <input
@@ -295,6 +280,7 @@ function ChatList({
 /** The second panel beside the main sidebar on Agents (computers). Collapses to the page's "show chats" button. */
 export function ChatPanel() {
   const [open, setOpen] = useChatPanel();
+  const router = useRouter();
   if (!open) return null;
   return (
     <aside
@@ -302,7 +288,10 @@ export function ChatPanel() {
       className="hidden w-[264px] shrink-0 flex-col gap-2 border-r border-line bg-paper px-2.5 pt-2.5 md:flex"
     >
       <div className="flex h-8 items-center justify-between pl-2.5">
-        <span className="text-[13px] font-medium text-ink">Chats</span>
+        <span className="flex-1 text-[13px] font-medium text-ink">Chats</span>
+        <IconButton label="New chat" onClick={() => router.push("/agents")}>
+          <SquarePen size={16} />
+        </IconButton>
         <IconButton label="Hide chats" onClick={() => setOpen(false)}>
           <PanelLeftClose size={16} />
         </IconButton>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { ListFilter, Plug } from "lucide-react";
 import { Empty, LinkButton, Segmented } from "./ui";
 import { Select } from "./Select";
 import { NetworkLogo } from "./NetworkLogo";
@@ -8,6 +9,8 @@ import { Bars, ChannelTable, Formats, Heatmap, Section, Tiles, TopPosts } from "
 import type { Channel } from "@/lib/channels";
 import type { Analytics } from "@/lib/analytics";
 import { fmtParts } from "@/lib/format";
+
+const day = (d: string) => fmtParts(`${d}T12:00:00`, { month: "short", day: "numeric" });
 
 export function AnalyticsView({ data, channels, channel, timezone }: { data: Analytics; channels: Channel[]; channel: string | null; timezone: string }) {
   const router = useRouter();
@@ -27,11 +30,22 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
     <div className="mx-auto w-full max-w-[1200px] p-4 pb-10 md:p-6 md:pb-12">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
-          Last {data.days} days <span className="text-muted">since {fmtParts(`${data.since}T12:00:00`, { month: "short", day: "numeric" })}</span>
+          {day(data.since)} <span className="text-muted">to {day(data.daily.at(-1)?.day ?? data.since)}</span>
         </h2>
         <span className="flex-1" />
+        {channels.length > 1 ? (
+          <Select<string>
+            rest=""
+            lead={<ListFilter />}
+            ariaLabel="Channel"
+            value={channel ?? ""}
+            onChange={(v) => go("channel", v || null)}
+            options={[{ value: "", label: "All channels", icon: <Plug size={14} /> }, ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))]}
+          />
+        ) : null}
         <Segmented
           label="Period"
+          size="sm"
           value={String(data.days)}
           onChange={(v) => go("days", v)}
           options={[
@@ -41,19 +55,6 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
           ]}
         />
       </div>
-      {channels.length > 1 ? (
-        <div className="mt-4">
-          <Select<string>
-            size="sm"
-            lead="Channel"
-            ariaLabel="Channel"
-            className="w-full max-w-72"
-            value={channel ?? ""}
-            onChange={(v) => go("channel", v || null)}
-            options={[{ value: "", label: "All channels" }, ...channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))]}
-          />
-        </div>
-      ) : null}
 
       {nothing ? (
         <Empty compact figure="plot" title={`No posts out in the last ${data.days} days`} action={<LinkButton href="/calendar">Open the calendar</LinkButton>} />

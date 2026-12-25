@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Badge, Button, Empty, ErrorNote } from "./ui";
+import { Check, Clock3, X } from "lucide-react";
+import { Button, Empty, ErrorNote } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { Logo } from "./Logo";
@@ -52,18 +53,23 @@ function ReviewItem({ token, post }: { token: string; post: ReviewPost }) {
     <section className="grid overflow-hidden rounded-lg bg-panel shadow-card md:grid-cols-[minmax(0,1fr)_360px]">
       <div className="flex flex-col gap-4 p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="violet">In review</Badge>
-          {post.when ? <span className="text-[13px] font-medium">{post.when}</span> : null}
+          {post.when ? (
+            <span className="flex items-center gap-1.5 text-[13px] font-medium">
+              <Clock3 size={15} className="text-muted" />
+              {post.when}
+            </span>
+          ) : null}
         </div>
         <p className="text-[13px] leading-relaxed wrap-anywhere whitespace-pre-line">{t?.text}</p>
         <span className="flex-1" />
         <ErrorNote message={error} />
         <div className="flex gap-2 max-sm:[&>*]:h-11 max-sm:[&>*]:flex-1">
           <Button variant="ghost" disabled={busy} onClick={() => run(false)}>
+            <X />
             Reject
           </Button>
           <Button disabled={busy} onClick={() => run(true)}>
-            {busy ? <Loader /> : null}
+            {busy ? <Loader /> : <Check />}
             Approve
           </Button>
         </div>

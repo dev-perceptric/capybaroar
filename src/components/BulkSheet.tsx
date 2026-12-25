@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Download, FileUp, ImagePlus, Sparkles, X } from "lucide-react";
+import { Check, Clock3, Download, FileSpreadsheet, FileUp, Images, ImagePlus, Plug, Send, Sparkles, Text, X } from "lucide-react";
 import { Badge, Button, Field, IconButton, Input, Segmented, TextArea, Th, inputLook, type Tone } from "./ui";
+import { MenuItem, SplitButton } from "./Menu";
 import { ToolIntro } from "./ToolIntro";
 import { Loader } from "./Loader";
 import { NetworkLogo } from "./NetworkLogo";
@@ -69,18 +70,18 @@ export function BulkSheet({ channels, onClose, onSaved }: { channels: Channel[];
   }, []);
   const work = { busy, setBusy, onSaved: () => setSaved(true) };
   return (
-    <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label="Bulk">
+    <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label="Add many posts">
       <div className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal">
         <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5">
-          <h2 className="text-[16px] font-semibold tracking-[-0.02em]">Bulk</h2>
+          <h2 className="text-[16px] font-semibold tracking-[-0.02em]">Add many posts</h2>
           <Segmented<Tab>
             label="Import from"
             size="sm"
             value={tab}
             onChange={(t) => !busy && setTab(t)}
             options={[
-              { value: "csv", label: "CSV file" },
-              { value: "media", label: "Pictures and videos" },
+              { value: "csv", label: "CSV file", icon: <FileSpreadsheet /> },
+              { value: "media", label: "Media", icon: <Images /> },
             ]}
           />
           <span className="flex-1" />
@@ -103,13 +104,28 @@ function Footer({ note, busy, onDrafts, onSchedule, ready, scheduleCount }: { no
         {note}
       </span>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-        <Button variant="ghost" disabled={busy || !ready} onClick={onDrafts}>
-          Save {ready} as drafts
-        </Button>
-        <Button disabled={busy || !scheduleCount} onClick={onSchedule}>
-          {busy ? <Loader /> : null}
-          Schedule {scheduleCount}
-        </Button>
+        {/* Rows that can't be scheduled yet can still be saved: then that's the button. */}
+        {scheduleCount || !ready ? (
+          <SplitButton
+            disabled={busy || !scheduleCount}
+            menuDisabled={busy || !ready}
+            onClick={onSchedule}
+            menuLabel="Other ways to save"
+            menu={
+              <MenuItem icon={<FileUp />} onClick={onDrafts}>
+                Save {ready} as drafts
+              </MenuItem>
+            }
+          >
+            {busy ? <Loader /> : <Send />}
+            Schedule {scheduleCount}
+          </SplitButton>
+        ) : (
+          <Button disabled={busy} onClick={onDrafts}>
+            {busy ? <Loader /> : <FileUp />}
+            Save {ready} as drafts
+          </Button>
+        )}
       </div>
     </footer>
   );
@@ -222,9 +238,9 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
         {parsed?.skipped ? <span className="text-[12px] text-muted tabular-nums">{parsed.skipped} already published, skipped</span> : null}
         {errors ? <Badge tone="red">{errors} with errors</Badge> : null}
         <span className="flex-1" />
-        <Button variant="ghost" size="sm" onClick={replace} disabled={busy}>
-          <FileUp /> Choose another file
-        </Button>
+        <IconButton label="Choose another file" align="end" onClick={() => void replace()} disabled={busy}>
+          <FileUp />
+        </IconButton>
       </div>
       {parsed && !parsed.error && (parsed.askDateOrder || parsed.unmatched.length) ? (
         <div className="flex max-h-[40%] shrink-0 flex-col gap-3 overflow-y-auto border-b border-line bg-paper px-5 py-3">
@@ -326,7 +342,10 @@ function CsvRow({ row, byId, result }: { row: BulkRow; byId: Map<string, Channel
             <Badge tone="amber">Draft only</Badge>
           </span>
         ) : (
-          <Badge tone="green">Ready</Badge>
+          <span title="Ready" className="flex text-success">
+            <Check size={16} />
+            <span className="sr-only">Ready</span>
+          </span>
         )}
       </td>
     </tr>
@@ -475,10 +494,10 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
       {picker}
       <div className="grid min-h-0 flex-1 lg:grid-cols-[320px_minmax(0,1fr)]" {...drop}>
         <aside className="flex flex-col gap-5 overflow-y-auto border-b border-line bg-paper p-5 lg:border-r lg:border-b-0">
-          <Field label="Channels">
+          <Field label="Channels" icon={<Plug />}>
             <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Pick channels" values={picked} onChange={setPicked} options={channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
           </Field>
-          <Field label="When">
+          <Field label="When" icon={<Clock3 />}>
             <div className="flex flex-wrap items-center gap-2">
               <Segmented<"queue" | "daily">
                 label="When"
@@ -494,7 +513,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
             </div>
             {timesError ? <p className="text-[12px] text-danger">{timesError}</p> : null}
           </Field>
-          <Field label="Captions">
+          <Field label="Captions" icon={<Text />}>
             <div className="flex flex-col gap-2">
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Notes for Claude" maxLength={1000} />
               <Button variant="ghost" onClick={() => void captions()} disabled={busy || !ready.some((i) => !i.text.trim())}>

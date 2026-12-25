@@ -2,9 +2,11 @@
 
 import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Plus, X } from "lucide-react";
-import { Button, CardHead, Chip, ErrorNote, Field, IconButton, Input, Loading, PaneHead, Panel, Switch, inputLook } from "./ui";
+import { Check, Clock3, Code2, CreditCard, Globe, Layers, LogOut, Mail, Plus, ScrollText, Settings2, Sparkles, Trash2, Type, UserRound, Users, WandSparkles, X } from "lucide-react";
+import { Button, Chip, ErrorNote, Field, IconButton, Input, Loading, PaneHead, Panel, Row, RowIcon, Rows, Switch, inputLook } from "./ui";
 import { askConfirm, askText, tell } from "./Dialogs";
+import { MenuButton, MenuItem, MenuLine } from "./Menu";
+import { HoverTip } from "./Floating";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { BillingSection, type BillingInfo } from "./BillingSection";
@@ -25,6 +27,17 @@ import { signOut } from "@/app/login/actions";
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 /** The queue's days in the order they show: Monday first. Values are `DAYS` indexes, as saved. */
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
+
+const TAB_ICON: Record<SettingsTab, React.ReactNode> = {
+  general: <Settings2 />,
+  brands: <Layers />,
+  members: <Users />,
+  queue: <Clock3 />,
+  audit: <ScrollText />,
+  billing: <CreditCard />,
+  api: <Code2 />,
+  account: <UserRound />,
+};
 
 const zones = () => (typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : ["UTC"]);
 
@@ -86,10 +99,9 @@ export function SettingsView({ name, timezone, data, owner = false, email, accou
 
   return (
     <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-5 md:flex-row md:gap-10">
-      <nav ref={nav} aria-label="Settings" className="-mx-4 flex shrink-0 gap-1 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] md:sticky md:top-0 md:mx-0 md:w-48 md:flex-col md:gap-4 md:self-start md:overflow-visible md:px-0">
+      <nav ref={nav} aria-label="Settings" className="-mx-4 flex shrink-0 gap-1 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] md:sticky md:top-0 md:mx-0 md:w-48 md:flex-col md:gap-0.5 md:self-start md:overflow-visible md:px-0">
         {groups.map((g) => (
-          <div key={g.label} className="contents md:flex md:flex-col md:gap-0.5">
-            <span className="label-mono hidden px-3 pb-1 md:block">{g.label}</span>
+          <div key={g.label} role="group" aria-label={g.label} className="contents md:flex md:flex-col md:gap-0.5">
             {g.tabs.map((t) => (
               <button
                 key={t.id}
@@ -98,8 +110,9 @@ export function SettingsView({ name, timezone, data, owner = false, email, accou
                 onClick={() => {
                   if (t.id !== tab) go(t.id);
                 }}
-                className={`flex h-8 shrink-0 items-center rounded-md px-3 text-left text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] ${tab === t.id ? "bg-panel font-medium text-ink shadow-chip" : "text-body hover:bg-hover hover:text-ink"}`}
+                className={`flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-left [&_svg]:size-4 [&_svg]:text-muted text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] ${tab === t.id ? "bg-panel font-medium text-ink shadow-chip" : "text-body hover:bg-hover hover:text-ink"}`}
               >
+                {TAB_ICON[t.id]}
                 {t.label}
               </button>
             ))}
@@ -151,12 +164,12 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
     });
   return (
     <>
-      <PaneHead title="General" line="The name and time zone of this workspace" />
+      <PaneHead title="General" />
       <Panel className="flex flex-col gap-4 p-5">
-        <Field label="Name">
+        <Field label="Name" icon={<Type />}>
           <Input value={n} onChange={(e) => setN(e.target.value)} />
         </Field>
-        <Field label="Time zone">
+        <Field label="Time zone" icon={<Globe />}>
           <Select ariaLabel="Time zone" value={tz} onChange={setTz} options={[...new Set([tz, ...zones()])].map((z) => ({ value: z, label: z.replace(/_/g, " ") }))} />
         </Field>
         <div className="flex items-center gap-3 pt-1">
@@ -167,18 +180,19 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
           <SaveNote msg={msg} />
         </div>
       </Panel>
-      <RequireTwoFactor />
-      {owner ? <DataExport account={null} workspace={exports.workspace} owner only="workspace" /> : null}
-      {owner ? (
-        <Danger
-          title="Delete workspace"
-          button="Delete workspace"
-          ask={`Delete ${name}?`}
-          body="Its posts, channels, files and subscription end for everyone. This can't be undone."
-          typeWhat={name}
-          run={deleteWorkspace}
-        />
-      ) : null}
+      <Rows>
+        <RequireTwoFactor />
+        {owner ? <DataExport account={null} workspace={exports.workspace} owner only="workspace" /> : null}
+        {owner ? (
+          <Danger
+            title="Delete workspace"
+            ask={`Delete ${name}?`}
+            body="Its posts, channels, files and subscription end for everyone. This can't be undone."
+            typeWhat={name}
+            run={deleteWorkspace}
+          />
+        ) : null}
+      </Rows>
     </>
   );
 }
@@ -189,23 +203,25 @@ function Account({ email, exports }: { email: string; exports: Exports }) {
       <PaneHead title="Your account" line={email}>
         {/* The sidebar's sign out is hidden on a phone, so it's here too. */}
         <form action={signOut}>
-          <Button type="submit" variant="ghost">
+          <Button type="submit" variant="ghost" size="sm">
+            <LogOut />
             Sign out
           </Button>
         </form>
       </PaneHead>
       <TwoFactor />
       <Devices />
-      <Tips />
-      <DataExport account={exports.account} workspace={null} owner={false} only="account" />
-      <Danger
-        title="Delete my account"
-        button="Delete my account"
-        ask="Delete your account?"
-        body="You leave every workspace, and workspaces where you're the only member are deleted. This can't be undone."
-        typeWhat={email}
-        run={deleteMyAccount}
-      />
+      <Rows>
+        <Tips />
+        <DataExport account={exports.account} workspace={null} owner={false} only="account" />
+        <Danger
+          title="Delete my account"
+          ask="Delete your account?"
+          body="You leave every workspace, and workspaces where you're the only member are deleted. This can't be undone."
+          typeWhat={email}
+          run={deleteMyAccount}
+        />
+      </Rows>
     </>
   );
 }
@@ -235,24 +251,27 @@ function Tips() {
       }
     });
   return (
-    <Panel>
-      <CardHead label="Emails" />
-      <div className="flex items-center gap-3 px-4 py-3">
-        <span className="flex-1 font-medium">Getting-started tips</span>
-        <Switch on={on} label="Getting-started tips" disabled={busy} onChange={flip} />
-      </div>
-      {msg ? <ErrorNote message={msg} className="mx-4 mb-4" /> : null}
-    </Panel>
+    <Row
+      lead={
+        <RowIcon>
+          <Mail />
+        </RowIcon>
+      }
+      title="Emails with tips"
+      sub={msg ? <SaveNote msg={msg} /> : undefined}
+    >
+      <Switch on={on} label="Emails with tips" disabled={busy} onChange={flip} />
+    </Row>
   );
 }
 
 /** A delete that can't be undone: a confirm, then the name typed, then the server signs the person out. */
-function Danger({ title, button, ask, body, typeWhat, run }: { title: string; button: string; ask: string; body: string; typeWhat: string; run: (typed: string) => Promise<{ error?: string }> }) {
+function Danger({ title, ask, body, typeWhat, run }: { title: string; ask: string; body: string; typeWhat: string; run: (typed: string) => Promise<{ error?: string }> }) {
   const [msg, setMsg] = useState("");
   const [busy, start] = useTransition();
   const go = async () => {
     if (!(await askConfirm(ask, { body, ok: "Continue", danger: true }))) return;
-    const typed = await askText(`Type ${typeWhat} to confirm`, { placeholder: typeWhat, ok: button });
+    const typed = await askText(`Type ${typeWhat} to confirm`, { placeholder: typeWhat, ok: title });
     if (typed == null) return;
     if (typed.trim().toLowerCase() !== typeWhat.trim().toLowerCase()) return setMsg("That doesn't match");
     start(async () => {
@@ -261,16 +280,20 @@ function Danger({ title, button, ask, body, typeWhat, run }: { title: string; bu
     });
   };
   return (
-    <Panel className="overflow-hidden">
-      <CardHead label={title} />
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-        <Button variant="danger" disabled={busy} onClick={() => void go()}>
-          {busy ? <Loader /> : null}
-          {button}
-        </Button>
-        <SaveNote msg={msg} />
-      </div>
-    </Panel>
+    <Row
+      lead={
+        <RowIcon danger>
+          <Trash2 />
+        </RowIcon>
+      }
+      title={title}
+      sub={msg ? <SaveNote msg={msg} /> : undefined}
+    >
+      <Button variant="danger" size="sm" aria-label={title} disabled={busy} onClick={() => void go()}>
+        {busy ? <Loader /> : null}
+        Delete
+      </Button>
+    </Row>
   );
 }
 
@@ -289,19 +312,34 @@ function Queue({ initial, timezone }: { initial: { day: number; time: string }[]
   const remove = (i: number) => setSlots((s) => s.filter((_, j) => j !== i));
   return (
     <>
-      <PaneHead title="Queue" line={`Times that Add to queue fills, in ${timezone.replace(/_/g, " ")}`} />
-      <Panel className="overflow-hidden">
-        <CardHead label="Times" count={slots.length} />
-        <div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3">
+      <PaneHead title="Queue" line={timezone.replace(/_/g, " ")}>
+        <SaveNote msg={msg} />
+        <MenuButton label="Presets" text="Presets" icon={<WandSparkles />}>
           {(Object.keys(QUEUE_PRESETS) as (keyof typeof QUEUE_PRESETS)[]).map((k) => (
-            <Chip key={k} size="sm" onClick={() => void preset(k)}>
+            <MenuItem key={k} icon={<Clock3 />} onClick={() => void preset(k)}>
               {QUEUE_PRESETS[k].label}
-            </Chip>
+            </MenuItem>
           ))}
-          <Chip size="sm" onClick={() => void preset("best")}>
+          <MenuLine />
+          <MenuItem icon={<Sparkles />} onClick={() => void preset("best")}>
             Your best times
-          </Chip>
-        </div>
+          </MenuItem>
+        </MenuButton>
+        <Button
+          size="sm"
+          disabled={busy}
+          onClick={() =>
+            start(async () => {
+              const r = await saveQueue(slots);
+              setMsg(r.error ?? "Saved");
+            })
+          }
+        >
+          {busy ? <Loader /> : null}
+          Save
+        </Button>
+      </PaneHead>
+      <Panel className="overflow-hidden">
         <div className="divide-y divide-line">
           {WEEK.map((day) => (
             <QueueDay
@@ -315,21 +353,6 @@ function Queue({ initial, timezone }: { initial: { day: number; time: string }[]
               onRemove={remove}
             />
           ))}
-        </div>
-        <div className="flex items-center gap-3 border-t border-line bg-paper px-4 py-3">
-          <Button
-            disabled={busy}
-            onClick={() =>
-              start(async () => {
-                const r = await saveQueue(slots);
-                setMsg(r.error ?? "Saved");
-              })
-            }
-          >
-            {busy ? <Loader /> : null}
-            Save
-          </Button>
-          <SaveNote msg={msg} />
         </div>
       </Panel>
     </>
@@ -377,8 +400,9 @@ function QueueDay({ day, times, onAdd, onRemove }: { day: number; times: { time:
             </IconButton>
           </span>
         ) : (
-          <Chip size="sm" dashed onClick={() => setAdding(times.length ? next(times[times.length - 1].time) : "09:00")}>
-            <Plus size={12} /> Add time
+          <Chip size="sm" dashed aria-label={`Add a time on ${DAYS[day]}`} className="!px-2" onClick={() => setAdding(times.length ? next(times[times.length - 1].time) : "09:00")}>
+            <Plus size={12} />
+            <HoverTip text="Add a time" />
           </Chip>
         )}
       </div>

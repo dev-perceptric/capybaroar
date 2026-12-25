@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, LayoutGrid, Link2, Video } from "lucide-react";
+import { Eye, Globe, LayoutGrid, Link2, MousePointerClick, Percent, Video } from "lucide-react";
 import { ErrorNote, Loading, Rows, Segmented, StatCards, useLoad } from "./ui";
 import { DayBars, NoResults, Section, num, pct } from "./Charts";
 import { SocialIcon } from "./BioIcons";
@@ -10,6 +10,8 @@ import type { BioNumbers, TopItem } from "@/lib/bio";
 import { loadBioStats } from "@/app/(app)/bio/actions";
 
 // The Analytics tab: views and clicks by day, the links people pick and where they come from. Days are UTC.
+
+const day = (d: string) => fmtParts(`${d}T12:00:00`, { month: "short", day: "numeric" });
 
 function Lead({ t }: { t: TopItem }) {
   const icon = t.kind === "social" && t.network ? <SocialIcon id={t.network} size={14} /> : t.kind === "post" ? <LayoutGrid /> : t.kind === "video" ? <Video /> : <Link2 />;
@@ -33,11 +35,18 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
     <div className="mx-auto w-full max-w-[1120px] pb-6">
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
-          Last {days} days {since ? <span className="text-muted">since {fmtParts(`${since}T12:00:00`, { month: "short", day: "numeric" })}</span> : null}
+          {since ? (
+            <>
+              {day(since)} <span className="text-muted">to {day(data!.daily.at(-1)!.day)}</span>
+            </>
+          ) : (
+            `Last ${days} days`
+          )}
         </h2>
         <span className="flex-1" />
         <Segmented
           label="Period"
+          size="sm"
           value={days}
           onChange={setDays}
           options={[
@@ -55,9 +64,9 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
           <StatCards
             className="mt-5"
             cards={[
-              { label: "Views", value: num(data.views) },
-              { label: "Clicks", value: num(data.clicks) },
-              { label: "Click rate", value: data.rate != null ? pct(data.rate) : "None yet" },
+              { label: "Views", icon: <Eye />, value: num(data.views) },
+              { label: "Clicks", icon: <MousePointerClick />, value: num(data.clicks) },
+              { label: "Click rate", icon: <Percent />, value: data.rate != null ? pct(data.rate) : "–" },
             ]}
           />
           <div className="grid gap-x-6 lg:grid-cols-2">

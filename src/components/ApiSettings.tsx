@@ -2,9 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AppWindow, BookOpen, KeyRound, Plus, Send, Trash2 } from "lucide-react";
-import { Badge, Button, CardHead, Checkbox, CopyField, Empty, Field, IconButton, Input, LinkButton, PaneHead, Panel, Row, Rows, Switch, timeAgo } from "./ui";
+import { AppWindow, Bell, BookOpen, Handshake, KeyRound, Link2, Plus, Send, Trash2, Webhook } from "lucide-react";
+import { Badge, Button, CardHead, Checkbox, CopyField, Empty, Field, IconButton, Input, LinkButton, PaneHead, Panel, Row, RowIcon, Rows, Switch, timeAgo } from "./ui";
 import { HoverTip } from "./Floating";
+import { MenuButton, MenuItem } from "./Menu";
 import { Modal } from "./Overlay";
 import { askConfirm, askText, tell } from "./Dialogs";
 import { fmtDate } from "@/lib/format";
@@ -47,7 +48,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
   };
   return (
     <>
-      <PaneHead title="API and MCP" line="Keys for apps and AI agents that work in this workspace">
+      <PaneHead title="API and MCP">
         <LinkButton href={api.docs} external variant="ghost" size="sm">
           <BookOpen /> Docs
         </LinkButton>
@@ -57,13 +58,15 @@ export function ApiSection({ api }: { api: ApiInfo }) {
         <CopyField label="REST API" value={`${api.base}/api/v1`} />
       </Rows>
       <Panel className="overflow-hidden">
-        <CardHead label="Keys" count={api.keys.length}>
-          <Button variant="ghost" size="sm" onClick={() => add("partner")} disabled={busy}>
-            <Plus /> New partner key
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => add("member")} disabled={busy}>
-            <Plus /> New key
-          </Button>
+        <CardHead label="Keys" icon={<KeyRound />} count={api.keys.length}>
+          <MenuButton label="Add key" text="Add" icon={<Plus />} disabled={busy}>
+            <MenuItem icon={<KeyRound />} onClick={() => void add("member")}>
+              API key
+            </MenuItem>
+            <MenuItem icon={<Handshake />} onClick={() => void add("partner")}>
+              Partner key
+            </MenuItem>
+          </MenuButton>
         </CardHead>
         {api.keys.length ? (
           <div className="divide-y divide-line">
@@ -71,9 +74,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
               <Row
                 key={k.id}
                 lead={
-                  <span className="flex size-8 items-center justify-center rounded-md bg-paper text-muted shadow-track">
-                    <KeyRound size={15} />
-                  </span>
+                  <RowIcon>{k.kind === "partner" ? <Handshake /> : <KeyRound />}</RowIcon>
                 }
                 title={
                   k.kind === "partner" ? (
@@ -86,7 +87,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
                 }
                 sub={
                   <span className="block truncate">
-                    <span className="font-mono">{k.prefix}…</span> made {fmtDate(k.created_at)}, {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "not used yet"}
+                    <span className="font-mono">{k.prefix}…</span> {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "not used yet"}
                   </span>
                 }
               >
@@ -135,18 +136,18 @@ function ConnectedApps({ apps }: { apps: App[] }) {
   };
   return (
     <Panel className="overflow-hidden">
-      <CardHead label="Connected apps" count={apps.length} />
+      <CardHead label="Connected apps" icon={<AppWindow />} count={apps.length} />
       <div className="divide-y divide-line">
         {apps.map((a) => (
           <Row
             key={a.id}
             lead={
-              <span className="flex size-8 items-center justify-center rounded-md bg-paper text-muted shadow-track">
-                <AppWindow size={15} />
-              </span>
+              <RowIcon>
+                <AppWindow />
+              </RowIcon>
             }
             title={a.name}
-            sub={`Connected ${fmtDate(a.created_at)}, ${a.last_used_at ? `used ${timeAgo(a.last_used_at)}` : "not used yet"}`}
+            sub={a.last_used_at ? `Used ${timeAgo(a.last_used_at)}` : `Connected ${fmtDate(a.created_at)}`}
           >
             <IconButton label="Remove app" align="end" onClick={() => del(a)} disabled={busy}>
               <Trash2 />
@@ -157,9 +158,6 @@ function ConnectedApps({ apps }: { apps: App[] }) {
     </Panel>
   );
 }
-
-const TH = "h-10 px-4 font-medium whitespace-nowrap";
-const TD = "px-4 py-2.5";
 
 /** Webhooks: URLs told when posts go out, fail or wait for approval, and when a channel needs reconnecting. */
 function Webhooks({ hooks }: { hooks: Hook[] }) {
@@ -193,57 +191,42 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
     h.last_error ? h.last_error : h.last_delivered_at ? `Answered ${h.last_status ?? 200}, ${timeAgo(h.last_delivered_at)}` : "Nothing sent yet";
   return (
     <Panel className="overflow-hidden">
-      <CardHead label="Webhooks" count={hooks.length}>
-        <Button variant="ghost" size="sm" onClick={() => setAdding(true)} disabled={busy}>
-          <Plus /> Add webhook
+      <CardHead label="Webhooks" icon={<Webhook />} count={hooks.length}>
+        <Button variant="ghost" size="sm" aria-label="Add webhook" onClick={() => setAdding(true)} disabled={busy}>
+          <Plus /> Add
         </Button>
       </CardHead>
       {hooks.length ? (
-        <div className="relative overflow-x-auto">
-          <table className="w-full min-w-[640px] text-[13px]">
-            <thead>
-              <tr className="border-b border-line text-left text-[12px] text-muted">
-                <th className={TH}>URL</th>
-                <th className={TH}>Events</th>
-                <th className={TH}>Last delivery</th>
-                <th className={TH}>On</th>
-                <th className={TH}>
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {hooks.map((h) => (
-                <tr key={h.id} className="border-b border-line last:border-b-0 hover:bg-hover">
-                  <td className={`${TD} max-w-[280px]`}>
-                    <span className="font-mono text-[12px] wrap-anywhere">{h.url}</span>
-                  </td>
-                  <td className={`${TD} whitespace-nowrap`}>
-                    <span tabIndex={0} className="cursor-default rounded-xs outline-none focus-visible:shadow-focus">
-                      {h.events.length} {h.events.length === 1 ? "event" : "events"}
-                      <HoverTip text={h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")} wrap />
-                    </span>
-                  </td>
-                  <td className={`${TD} text-[12.5px] ${h.last_error ? "text-danger" : "text-muted"}`}>
-                    <span className="wrap-break-word">{last(h)}</span>
-                  </td>
-                  <td className={TD}>
-                    <Switch on={h.enabled} label={h.enabled ? "Turn off" : "Turn on"} disabled={busy} onChange={(on) => run(() => saveWebhookOn(h.id, on), "Couldn't change the webhook")} />
-                  </td>
-                  <td className={`${TD} text-right`}>
-                    <span className="inline-flex items-center justify-end gap-1">
-                      <IconButton label="Send a test" align="end" disabled={busy} onClick={() => run(() => sendTestWebhook(h.id), "Couldn't send the test", "Test sent")}>
-                        <Send />
-                      </IconButton>
-                      <IconButton label="Delete webhook" align="end" disabled={busy} onClick={() => del(h)}>
-                        <Trash2 />
-                      </IconButton>
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="divide-y divide-line">
+          {hooks.map((h) => (
+            <Row
+              key={h.id}
+              lead={
+                <RowIcon danger={!!h.last_error}>
+                  <Webhook />
+                </RowIcon>
+              }
+              title={<span className="font-mono text-[12px]">{h.url}</span>}
+              sub={<span className={`block truncate ${h.last_error ? "text-danger" : ""}`}>{last(h)}</span>}
+            >
+              <span tabIndex={0} aria-label={`Events: ${h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")}`} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[12px] text-muted tabular-nums outline-none focus-visible:shadow-focus">
+                <Bell size={14} />
+                {h.events.length}
+                <HoverTip text={h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")} wrap />
+              </span>
+              <span className="mx-1 flex">
+                <Switch on={h.enabled} label={h.enabled ? "Turn off" : "Turn on"} disabled={busy} onChange={(on) => run(() => saveWebhookOn(h.id, on), "Couldn't change the webhook")} />
+              </span>
+              <MenuButton label="More for this webhook" disabled={busy}>
+                <MenuItem icon={<Send />} onClick={() => run(() => sendTestWebhook(h.id), "Couldn't send the test", "Test sent")}>
+                  Send a test
+                </MenuItem>
+                <MenuItem icon={<Trash2 />} danger onClick={() => void del(h)}>
+                  Delete
+                </MenuItem>
+              </MenuButton>
+            </Row>
+          ))}
         </div>
       ) : (
         <Empty small figure="relay" title="No webhooks yet" />
@@ -263,10 +246,10 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
             </>
           }
         >
-          <Field label="URL">
+          <Field label="URL" icon={<Link2 />}>
             <Input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" inputMode="url" />
           </Field>
-          <Field label="Events">
+          <Field label="Events" icon={<Bell />}>
             <div className="flex flex-col rounded-lg bg-paper p-1 shadow-track">
               {EVENTS.map((e) => (
                 <label key={e} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[13px] hover:bg-hover">

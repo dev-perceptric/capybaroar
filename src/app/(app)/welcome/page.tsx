@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { NetworkLogo } from "@/components/NetworkLogo";
 import { ErrorNote, LinkButton } from "@/components/ui";
 import { listChannels } from "@/lib/channels";
@@ -56,7 +56,9 @@ export default async function WelcomePage() {
                 {channels.length} {channels.length === 1 ? "channel" : "channels"} connected.
               </span>
             </h1>
-            <LinkButton href="/calendar?new=1">New post</LinkButton>
+            <LinkButton href="/calendar?new=1">
+              <Plus /> New post
+            </LinkButton>
           </section>
         )}
       </div>

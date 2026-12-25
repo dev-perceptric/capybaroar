@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Download, ExternalLink, LayoutTemplate, Link2, Lock, Sparkles, Trash2 } from "lucide-react";
-import { Button, CardHead, CopyButton, ErrorNote, Field, IconLink, Input, Panel, Segmented, Switch, TabNav, TextArea, Page as UiPage } from "./ui";
+import { AlignLeft, BarChart3, BadgeCheck, CaseSensitive, Download, ExternalLink, Image as ImageIcon, LayoutList, LayoutTemplate, Layers, Link2, Lock, Palette, Search, Settings2, Sparkles, SquareMousePointer, Trash2, Type, UserRound } from "lucide-react";
+import { Button, CardHead, CopyButton, ErrorNote, Field, IconButton, IconLink, Input, Panel, Row, RowIcon, Rows, Segmented, Switch, TabNav, TextArea, Page as UiPage } from "./ui";
 import { Modal } from "./Overlay";
 import { Select } from "./Select";
 import { ToolIntro } from "./ToolIntro";
@@ -22,11 +22,11 @@ import { buildBio, checkSlug, createBio, removeBio, saveBio } from "@/app/(app)/
 import { creditGate } from "./creditGate";
 
 export type BioTab = "blocks" | "appearance" | "analytics" | "settings";
-const TABS: { value: BioTab; label: string }[] = [
-  { value: "blocks", label: "Blocks" },
-  { value: "appearance", label: "Appearance" },
-  { value: "analytics", label: "Analytics" },
-  { value: "settings", label: "Settings" },
+const TABS: { value: BioTab; label: string; icon: React.ReactNode }[] = [
+  { value: "blocks", label: "Blocks", icon: <LayoutList /> },
+  { value: "appearance", label: "Appearance", icon: <Palette /> },
+  { value: "analytics", label: "Analytics", icon: <BarChart3 /> },
+  { value: "settings", label: "Settings", icon: <Settings2 /> },
 ];
 
 /** A server action's answer, or its error when the call itself failed (offline, a new deploy). */
@@ -119,7 +119,7 @@ export function BioEditor({
 
   const brandPicker =
     brands.length > 1 ? (
-      <Select size="sm" lead="Brand" ariaLabel="Brand" className="w-56 max-w-full" value={brand.id} onChange={(v) => router.push(`/bio?brand=${v}`)} options={brands.map((b) => ({ value: b.id, label: b.name }))} />
+      <Select size="sm" lead={<Layers />} ariaLabel="Brand" className="w-44 max-w-full" value={brand.id} onChange={(v) => router.push(`/bio?brand=${v}`)} options={brands.map((b) => ({ value: b.id, label: b.name }))} />
     ) : null;
 
   /** The brand's page, made now when there isn't one yet. */
@@ -174,6 +174,17 @@ export function BioEditor({
       <Button variant="ghost" onClick={noAi ? noAi.peek : () => setBuilding(true)} disabled={busy || aiBusy}>
         {noAi ? <Lock /> : <Sparkles />} Build with AI
       </Button>
+    </>
+  );
+  // Beside the blocks the same two are icons; on the first screen they have their names.
+  const smallTools = (
+    <>
+      <IconButton label="Templates" variant="ghost" align="end" onClick={() => setGallery(true)} disabled={busy || aiBusy}>
+        <LayoutTemplate />
+      </IconButton>
+      <IconButton label="Build with AI" variant="ghost" align="end" onClick={noAi ? noAi.peek : () => setBuilding(true)} disabled={busy || aiBusy}>
+        {noAi ? <Lock /> : <Sparkles />}
+      </IconButton>
     </>
   );
   const overlays = (
@@ -277,7 +288,7 @@ export function BioEditor({
               />
             ) : null}
             {tab === "blocks" ? (
-              <BioBlocks blocks={draft.blocks} setBlocks={setBlocks} images={images} posts={posts} social={social} pick={pick} tools={tools} />
+              <BioBlocks blocks={draft.blocks} setBlocks={setBlocks} images={images} posts={posts} social={social} pick={pick} tools={smallTools} />
             ) : tab === "appearance" ? (
               <AppearanceTab draft={draft} patch={patch} images={images} pick={pick} />
             ) : (
@@ -337,21 +348,21 @@ function AppearanceTab({ draft, patch, images, pick }: { draft: BioDraft; patch:
   return (
     <>
       <Panel>
-        <CardHead label="Profile" />
+        <CardHead label="Profile" icon={<UserRound />} />
         <div className="flex flex-col gap-4 p-4">
-          <Field label="Picture">
+          <Field label="Picture" icon={<ImageIcon />}>
             <Picture id={draft.avatarMediaId} images={images} title="Choose a picture" pick={pick} onChange={(avatarMediaId) => patch({ avatarMediaId })} />
           </Field>
-          <Field label="Title">
+          <Field label="Title" icon={<Type />}>
             <Input aria-label="Title" value={draft.title} maxLength={80} onChange={(e) => patch({ title: e.target.value })} />
           </Field>
-          <Field label="Bio" aside={<span className="text-[11px] text-faint tabular-nums">{draft.bio.length}/300</span>}>
+          <Field label="Bio" icon={<AlignLeft />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.bio.length}/300</span>}>
             <TextArea aria-label="Bio" rows={3} value={draft.bio} maxLength={300} onChange={(e) => patch({ bio: e.target.value })} />
           </Field>
         </div>
       </Panel>
       <Panel>
-        <CardHead label="Theme" />
+        <CardHead label="Theme" icon={<Palette />} />
         <div className="flex flex-col gap-3 p-4">
           {[
             { label: "Calm", list: BIO_THEMES.filter((t) => !t.bold) },
@@ -369,7 +380,7 @@ function AppearanceTab({ draft, patch, images, pick }: { draft: BioDraft; patch:
         </div>
       </Panel>
       <Panel>
-        <CardHead label="Font" />
+        <CardHead label="Font" icon={<CaseSensitive />} />
         <div role="radiogroup" aria-label="Font" className="grid grid-cols-3 gap-2.5 p-4 sm:grid-cols-6">
           {BIO_FONTS.map((f) => {
             const on = a.font === f.id;
@@ -392,7 +403,7 @@ function AppearanceTab({ draft, patch, images, pick }: { draft: BioDraft; patch:
         </div>
       </Panel>
       <Panel>
-        <CardHead label="Buttons" />
+        <CardHead label="Buttons" icon={<SquareMousePointer />} />
         <div className="flex flex-col gap-3 p-4">
           <Field label="Shape" row>
             <Segmented
@@ -483,7 +494,7 @@ function SettingsTab({
   return (
     <>
       <Panel>
-        <CardHead label="Address">
+        <CardHead label="Address" icon={<Link2 />}>
           <CopyButton text={live} label="Copy link" />
           <IconLink href={live} label="Open page">
             <ExternalLink />
@@ -500,37 +511,49 @@ function SettingsTab({
             </p>
           ) : null}
         </div>
+        <div className="border-t border-line">
+          <QrCode url={live} name={saved.slug} />
+        </div>
       </Panel>
       <Panel>
-        <CardHead label="QR code" />
-        <QrCode url={live} name={saved.slug} />
-      </Panel>
-      <Panel>
-        <CardHead label="Search and sharing" />
+        <CardHead label="Search and sharing" icon={<Search />} />
         <div className="flex flex-col gap-4 p-4">
-          <Field label="Title" aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoTitle.length}/70</span>}>
+          <Field label="Title" icon={<Type />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoTitle.length}/70</span>}>
             <Input aria-label="Search title" value={draft.seoTitle} placeholder={draft.title} maxLength={70} onChange={(e) => patch({ seoTitle: e.target.value })} />
           </Field>
-          <Field label="Description" aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoDescription.length}/200</span>}>
+          <Field label="Description" icon={<AlignLeft />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoDescription.length}/200</span>}>
             <TextArea aria-label="Search description" rows={2} value={draft.seoDescription} placeholder={draft.bio} maxLength={200} onChange={(e) => patch({ seoDescription: e.target.value })} />
           </Field>
-          <Field label="Picture">
+          <Field label="Picture" icon={<ImageIcon />}>
             <Picture id={draft.shareMediaId} images={images} title="Choose a picture" pick={pick} onChange={(shareMediaId) => patch({ shareMediaId })} />
           </Field>
         </div>
       </Panel>
-      <Panel>
-        <div className="flex min-h-14 items-center gap-3 px-4 py-2.5">
-          <span className="min-w-0 flex-1 text-[13px] font-medium">Made with Capybaroar</span>
+      <Rows>
+        <Row
+          lead={
+            <RowIcon>
+              <BadgeCheck />
+            </RowIcon>
+          }
+          title="Made with Capybaroar"
+        >
           <PlanLock perk="badge" />
           <Switch on={badgeOff ? draft.badge : true} disabled={!badgeOff} label="Made with Capybaroar" onChange={(badge) => patch({ badge })} />
-        </div>
-      </Panel>
-      <div>
-        <Button variant="danger" size="sm" onClick={onDelete} disabled={busy}>
-          <Trash2 /> Delete page
-        </Button>
-      </div>
+        </Row>
+        <Row
+          lead={
+            <RowIcon danger>
+              <Trash2 />
+            </RowIcon>
+          }
+          title="Delete page"
+        >
+          <Button variant="danger" size="sm" aria-label="Delete page" onClick={onDelete} disabled={busy}>
+            Delete
+          </Button>
+        </Row>
+      </Rows>
     </>
   );
 }
