@@ -3,8 +3,9 @@
 import { unstable_rethrow } from "next/navigation";
 import { canApprove, getCtx, writerCtx } from "@/lib/session";
 import { getBrandCtx, homeBrand } from "@/lib/brands";
-import { approvePost, assertPostAccess, deletePost, duplicatePost, getPost, listComments, postResults, postsBetween, rejectPost, reschedulePost, savePost, type PostStatus, type SaveInput } from "@/lib/posts";
+import { approvePost, assertPostAccess, deletePost, duplicatePost, getPost, listComments, postsBetween, rejectPost, reschedulePost, savePost, type PostStatus, type SaveInput } from "@/lib/posts";
 import { listMedia, setAlt } from "@/lib/media";
+import { publishedPost } from "@/lib/published";
 import type { ChannelResult, PlanItem } from "@/lib/unpublisher";
 import { postTarget, record } from "@/lib/auditActor";
 
@@ -133,10 +134,11 @@ export async function openLive(id: string): Promise<{ error?: string; copies?: i
   }
 }
 
-export async function loadResults(postId: string) {
+/** A post that went out: its numbers, files and the comments under it (comments for the team only, like the Inbox). */
+export async function loadPublished(postId: string) {
   const ctx = await getCtx();
   await assertPostAccess(ctx.workspaceId, postId, ctx.brandIds);
-  return postResults(ctx.workspaceId, postId);
+  return publishedPost(ctx.workspaceId, postId, ctx.role !== "client");
 }
 
 export async function loadComments(postId: string) {

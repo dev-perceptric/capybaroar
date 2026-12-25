@@ -8,7 +8,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Calendar1, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Columns3, CopyPlus, Eye, FilePen, Flag, Grid3x3, Heart, ListFilter, Pencil, Plug, Plus, RotateCw, Rows3, Settings2, Trash2 } from "lucide-react";
 import { HoverTip } from "@/components/Floating";
 import { MenuButton, MenuItem } from "@/components/Menu";
-import { Badge, Button, Empty, IconButton, LinkButton, Page, Segmented } from "@/components/ui";
+import { Badge, Button, Empty, IconButton, LinkButton, Page, Photo, Segmented } from "@/components/ui";
 import { Select } from "@/components/Select";
 import { Sheet } from "@/components/Overlay";
 import { NetworkLogo } from "@/components/NetworkLogo";
@@ -381,12 +381,7 @@ function Faces({ post, byId, size = 18 }: { post: PostRow; byId: Map<string, Cha
           style={{ width: size, height: size, marginLeft: i ? -step : 0, zIndex: 3 - i }}
           className="relative flex items-center justify-center overflow-hidden rounded-full bg-panel shadow-chip"
         >
-          {c.avatar ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={c.avatar} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-          ) : (
-            <NetworkLogo id={c.network} size={Math.round(size * 0.6)} />
-          )}
+          <Photo src={c.avatar} label={c.name} size={size} fallback={<NetworkLogo id={c.network} size={Math.round(size * 0.6)} />} />
         </span>
       ))}
       {list.length > 3 ? (

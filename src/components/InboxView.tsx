@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUp, AtSign, CheckCheck, ExternalLink, Eye, EyeOff, Inbox, ListFilter, Mail, MessageCircle, MessagesSquare, Plug, Reply, RotateCcw, Sparkles, ThumbsUp, TriangleAlert } from "lucide-react";
-import { Avatar, Badge, Button, Empty, IconButton, IconLink, Loading, Search, Segmented, bareArea, boxClass, timeAgo, useLoad } from "./ui";
+import { Badge, Button, Empty, IconButton, IconLink, Loading, Photo, Search, Segmented, bareArea, boxClass, timeAgo, useLoad } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { NetworkLogo } from "./NetworkLogo";
@@ -207,12 +207,7 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
 function Face({ item, channel, size = 32 }: { item: Pick<Item, "author_name" | "author_avatar">; channel?: Channel; size?: number }) {
   return (
     <span className="relative shrink-0" style={{ width: size, height: size }}>
-      {item.author_avatar ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.author_avatar} alt="" loading="lazy" decoding="async" width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} referrerPolicy="no-referrer" />
-      ) : (
-        <Avatar label={item.author_name || "?"} size={size} />
-      )}
+      <Photo src={item.author_avatar} label={item.author_name || "?"} size={size} />
       {channel ? (
         <span className="absolute -right-1 -bottom-1 flex rounded-xs bg-panel">
           <NetworkLogo id={channel.network} size={14} />

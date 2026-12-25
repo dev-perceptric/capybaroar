@@ -5,7 +5,7 @@
 import { useRef, useState } from "react";
 import { partSettings } from "@/lib/thread";
 import { Bookmark, ChevronDown, FileText, Globe, Heart, MessageCircle, MoreHorizontal, Music2, Play, Repeat2, Send, Share, ThumbsUp } from "lucide-react";
-import { Avatar } from "./ui";
+import { Photo } from "./ui";
 import { NetworkLogo } from "./NetworkLogo";
 import { networkOf } from "@/lib/networks";
 import type { Channel } from "@/lib/channels";
@@ -57,12 +57,9 @@ const handle = (c: Channel) => c.username || c.name.toLowerCase().replace(/[^a-z
 const isVideo = (m: PreviewMedia) => m.mime.startsWith("video/");
 
 function Face({ c, size = 36 }: { c: Channel; size?: number }) {
-  return c.avatar ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={c.avatar} alt="" style={{ width: size, height: size }} className="shrink-0 rounded-full object-cover" />
-  ) : (
+  return (
     <span className="shrink-0 overflow-hidden rounded-full">
-      <Avatar label={c.name} size={size} />
+      <Photo src={c.avatar} label={c.name} size={size} />
     </span>
   );
 }
@@ -148,12 +145,12 @@ function Grid({ media, rounded = "" }: { media: PreviewMedia[]; rounded?: string
   );
 }
 
-function Clamp({ text, lines, more = "more", className = "" }: { text: string; lines: number; more?: string; className?: string }) {
+function Clamp({ text, lines, more = "more", className = "", empty = false }: { text: string; lines: number; more?: string; className?: string; /** A post that went out without text: nothing stands in for it. */ empty?: boolean }) {
   const long = text.split("\n").length > lines || text.length > lines * 60;
   return (
     <p className={`break-words whitespace-pre-wrap ${className}`}>
       <span className={long ? `line-clamp-${lines}` : ""} style={long ? { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" } : undefined}>
-        {text || <span className="opacity-40">Your text shows here</span>}
+        {text || (empty ? null : <span className="opacity-40">Your text shows here</span>)}
       </span>
       {long ? <span className="opacity-60">… {more}</span> : null}
     </p>
@@ -189,7 +186,7 @@ function Instagram({ channel: c, text, media, settings, live }: PreviewProps) {
               <div className="flex items-center gap-2 text-[13px] font-semibold">
                 <Face c={c} size={28} /> {handle(c)} <span className="rounded-md border border-white/70 px-2 py-0.5 text-[11px]">Follow</span>
               </div>
-              <Clamp text={text} lines={2} className="text-[13px]" />
+              <Clamp text={text} lines={2} className="text-[13px]" empty={!!live} />
               <span className="flex items-center gap-1.5 text-[12px] opacity-90">
                 <Music2 size={12} /> {handle(c)} · Original audio
               </span>
@@ -233,7 +230,7 @@ function Instagram({ channel: c, text, media, settings, live }: PreviewProps) {
       </div>
       <div className="px-3 pb-3 text-[13px]">
         <p className="font-semibold">{live?.likes ? `${count(live.likes)} like${live.likes === 1 ? "" : "s"}` : "Be the first to like this"}</p>
-        <Clamp text={text ? `${handle(c)} ${text}` : ""} lines={2} className="mt-0.5" />
+        <Clamp text={text ? `${handle(c)} ${text}` : ""} lines={2} className="mt-0.5" empty={!!live} />
         {live?.comments ? <p className="mt-1 text-neutral-500">View {live.comments === 1 ? "1 comment" : `all ${count(live.comments)} comments`}</p> : settings.first_comment ? <p className="mt-1 text-neutral-500">View 1 comment</p> : null}
         <p className="mt-1 text-[11px] text-neutral-400 uppercase">{long(live)}</p>
       </div>
@@ -256,7 +253,7 @@ function Facebook({ channel: c, text, media, settings, live }: PreviewProps) {
         </div>
         <MoreHorizontal size={20} className="text-[#65676b]" />
       </div>
-      <Clamp text={text} lines={5} more="See more" className="px-4 py-3" />
+      <Clamp text={text} lines={5} more="See more" className="px-4 py-3" empty={!!live} />
       <Grid media={media} />
       <div className="mx-4 flex justify-around border-t border-[#ced0d4] py-1.5 text-[14px] font-semibold text-[#65676b]">
         <span className="flex items-center gap-2 py-1">
@@ -273,7 +270,7 @@ function Facebook({ channel: c, text, media, settings, live }: PreviewProps) {
   );
 }
 
-function LinkedIn({ channel: c, text, media }: PreviewProps) {
+function LinkedIn({ channel: c, text, media, live }: PreviewProps) {
   return (
     <div className="bg-white text-[14px] text-black/90">
       <div className="flex gap-2 px-4 pt-3">
@@ -282,18 +279,18 @@ function LinkedIn({ channel: c, text, media }: PreviewProps) {
           <p className="truncate font-semibold">{c.name}</p>
           <p className="truncate text-[12px] text-black/60">{c.network === "linkedin-page" ? "Company" : "Founder"}</p>
           <p className="flex items-center gap-1 text-[12px] text-black/60">
-            Now · <Globe size={11} />
+            {live ? short(live) : "Now"} · <Globe size={11} />
           </p>
         </div>
         <MoreHorizontal size={20} className="text-black/60" />
       </div>
-      <Clamp text={text} lines={3} more="see more" className="px-4 py-2" />
+      <Clamp text={text} lines={3} more="see more" className="px-4 py-2" empty={!!live} />
       <Grid media={media} />
       <div className="flex items-center gap-1 px-4 py-2 text-[12px] text-black/60">
         <span className="flex size-4 items-center justify-center rounded-full bg-[#378fe9] text-white">
           <ThumbsUp size={9} fill="currentColor" />
         </span>
-        Be the first to react
+        {live?.likes ? count(live.likes) : "Be the first to react"}
       </div>
       <div className="mx-4 flex justify-between border-t border-black/10 py-1 text-[13px] font-semibold text-black/60">
         {[
@@ -323,7 +320,7 @@ function XPost({ channel: c, text, media, settings, live }: PreviewProps) {
         <p className="flex items-center gap-1 truncate">
           <span className="font-bold">{c.name}</span> <span className="text-[#536471]">@{handle(c)} · {short(live)}</span>
         </p>
-        <Clamp text={text} lines={12} className="mt-0.5 leading-snug" />
+        <Clamp text={text} lines={12} className="mt-0.5 leading-snug" empty={!!live} />
         {media.length ? <div className="mt-3 overflow-hidden rounded-2xl border border-[#cfd9de]">{<Grid media={media} />}</div> : null}
         {poll.length ? (
           <div className="mt-3 flex flex-col gap-2">
@@ -370,7 +367,7 @@ function Threads({ channel: c, text, media, live }: PreviewProps) {
           <span className="flex-1" />
           <MoreHorizontal size={18} className="text-neutral-500" />
         </p>
-        <Clamp text={text} lines={10} className="mt-0.5 leading-snug" />
+        <Clamp text={text} lines={10} className="mt-0.5 leading-snug" empty={!!live} />
         {media.length ? (
           <div className="mt-2 flex gap-2 overflow-hidden">
             {media.slice(0, 3).map((m) => (
@@ -445,7 +442,7 @@ function YouTube({ channel: c, text, media, settings, live, cover }: PreviewProp
           <p className="mt-0.5 text-[12px] text-[#606060]">
             {c.name} · {count(live?.views)} view{live?.views === 1 ? "" : "s"} · {long(live)} {settings.privacy && settings.privacy !== "public" ? `· ${settings.privacy}` : ""}
           </p>
-          {text ? <Clamp text={text} lines={2} className="mt-1.5 text-[13px] text-[#606060]" /> : null}
+          {text ? <Clamp text={text} lines={2} className="mt-1.5 text-[13px] text-[#606060]" empty={!!live} /> : null}
         </div>
         <MoreHorizontal size={18} />
       </div>
@@ -463,7 +460,7 @@ function Generic({ channel: c, text, media, live }: PreviewProps) {
           {c.username ? <span className="text-neutral-500">@{c.username}</span> : null}
           <span className="text-neutral-400">· {live ? short(live) : "now"}</span>
         </p>
-        <Clamp text={text} lines={10} className="mt-0.5 leading-snug" />
+        <Clamp text={text} lines={10} className="mt-0.5 leading-snug" empty={!!live} />
         {media.length ? <div className="mt-2 overflow-hidden rounded-xl">{<Grid media={media} />}</div> : null}
         <div className="mt-3 flex gap-6 text-neutral-500">
           <MessageCircle size={18} />

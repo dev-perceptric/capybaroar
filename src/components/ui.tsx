@@ -458,6 +458,31 @@ export function Avatar({ label, size = 24 }: { label: string; size?: number }) {
   );
 }
 
+/** Someone's picture from a network, or their initials when there is none or its link stopped working (networks'
+ *  picture links expire). `fallback` replaces the initials. */
+export function Photo({ src, label, size = 24, fallback }: { src: string | null | undefined; label: string; size?: number; fallback?: React.ReactNode }) {
+  const [broken, setBroken] = useState<string | null>(null);
+  if (!src || broken === src) return fallback ?? <Avatar label={label} size={size} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      // A picture that failed before the page was ready never fires onError again: check it once it's in.
+      ref={(el) => {
+        if (el?.complete && !el.naturalWidth) setBroken(src);
+      }}
+      src={src}
+      alt=""
+      decoding="async"
+      referrerPolicy="no-referrer"
+      width={size}
+      height={size}
+      style={{ width: size, height: size }}
+      onError={() => setBroken(src)}
+      className="shrink-0 rounded-full object-cover"
+    />
+  );
+}
+
 /** A search box: the input look with a magnifier. */
 export function Search({ value, onChange, placeholder, className = "w-64" }: { value: string; onChange: (v: string) => void; placeholder: string; className?: string }) {
   return (

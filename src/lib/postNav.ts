@@ -18,7 +18,8 @@ export function keepsArrows(el: EventTarget | null): boolean {
   const e = el as HTMLElement;
   if (e.isContentEditable) return true;
   const tag = e.tagName;
-  if (tag === "TEXTAREA" || tag === "SELECT") return true;
+  // A video or sound being played seeks with them.
+  if (tag === "TEXTAREA" || tag === "SELECT" || tag === "VIDEO" || tag === "AUDIO") return true;
   if (tag === "INPUT") {
     const type = ((e as HTMLInputElement).type || "text").toLowerCase();
     return !["button", "checkbox", "radio", "submit", "reset", "file", "image", "color"].includes(type);

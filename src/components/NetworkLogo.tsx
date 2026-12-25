@@ -1,6 +1,6 @@
 import { siBluesky, siDiscord, siFacebook, siGoogle, siInstagram, siMastodon, siPinterest, siReddit, siTelegram, siThreads, siTiktok, siWordpress, siX, siYoutube, siTumblr, siSlack, siFarcaster, siLens, siGhost, siDevdotto, siHashnode, siWebflow, siShopify, siVimeo, siVk, siLine } from "simple-icons";
 import { networkOf, type NetworkId } from "@/lib/networks";
-import { Avatar } from "./ui";
+import { Photo } from "./ui";
 
 type Icon = { path: string; hex: string };
 
@@ -62,12 +62,7 @@ export function NetworkLogo({ id, size = 16 }: { id: NetworkId; size?: number })
 export function ChannelFace({ channel, size = 32, badge = Math.max(11, Math.round(size * 0.44)) }: { channel: { name: string; avatar: string | null; network: NetworkId }; size?: number; badge?: number }) {
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
-      {channel.avatar ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={channel.avatar} alt="" style={{ width: size, height: size }} className="rounded-full object-cover" />
-      ) : (
-        <Avatar label={channel.name} size={size} />
-      )}
+      <Photo src={channel.avatar} label={channel.name} size={size} />
       <span className="absolute -right-1 -bottom-1 flex rounded-xs bg-panel">
         <NetworkLogo id={channel.network} size={badge} />
       </span>

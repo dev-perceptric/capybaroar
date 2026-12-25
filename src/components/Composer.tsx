@@ -3,14 +3,15 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Segmented, bareArea, boxClass, inputLook } from "./ui";
+import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Photo, Segmented, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
 import { askConfirm, askText, tell } from "./Dialogs";
 import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
-import { PublishedView, editableTarget } from "./PublishedView";
+import { PublishedEdit, editableTarget } from "./PublishedEdit";
+import { PublishedPost } from "./PublishedPost";
 import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
@@ -22,7 +23,8 @@ import { avoidedIn, type BrandKit } from "@/lib/brandKit";
 import { defaultSignature, endsWithSignature, overLimits, signatureIn, signaturesFor, swapSignature, type Signature as Sign } from "@/lib/signatureRules";
 import type { Channel } from "@/lib/channels";
 import type { CreatorInfo } from "@/lib/providers/tiktok";
-import type { Comment, PostRow, TargetResult } from "@/lib/posts";
+import type { Comment, PostRow } from "@/lib/posts";
+import type { Published } from "@/lib/published";
 import type { LiveCopy } from "@/lib/editor";
 import type { Access } from "./CalendarView";
 import { aiFormat, approve, duplicate, loadMedia, newCampaign, openLive, reject, remove, removeChannelGroup, save, saveAlt, saveChannelGroup } from "@/app/(app)/calendar/actions";
@@ -106,8 +108,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   useEffect(() => {
     if (post) read("loadComments", post.id).then(setComments, () => setComments([]));
   }, [post]);
-  // A post that went out: its numbers, and editing it on the networks that allow it.
-  const [results, setResults] = useState<TargetResult[] | null>(null);
+  // A post that went out: its numbers, files and comments, and editing it on the networks that allow it.
+  const [went, setWent] = useState<Published | null>(null);
+  const loadWent = (id: string) => read("loadPublished", id).then(setWent, () => setWent((w) => w ?? { results: [], files: [], comments: [] }));
   const [liveEdit, setLiveEdit] = useState(false);
   const [live, setLive] = useState<Record<string, LiveCopy> | null>(null);
   // Opens with each post as it is on its network now: people also change them there (YouTube Studio).
@@ -126,7 +129,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     setLive(Object.fromEntries(copies.map((c) => [c.channelId, c])));
   };
   useEffect(() => {
-    if (post && wentOut) read("loadResults", post.id).then(setResults, () => setResults([]));
+    if (post && wentOut) void loadWent(post.id);
   }, [post, wentOut]);
   const [targets, setTargets] = useState<Record<string, Target>>(() => {
     if (post) return Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: t.text, settings: t.settings ?? {} }]));
@@ -337,16 +340,13 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     });
   };
   const shown = picked.find((c) => c.id === view) ?? active ?? picked[0] ?? null;
-  const files = mediaIds.map((id) => (library ?? []).find((m) => m.id === id)).filter((m): m is Media => Boolean(m));
-  const textOf = (c: Channel) => targets[c.id]?.text ?? text;
-  /** When this channel's post went out and how many saw it, for the preview of a post that went out. */
-  const liveOf = (c: Channel) => {
-    const t = post?.post_targets.find((x) => x.channel_id === c.id);
-    const r = t ? results?.find((x) => x.targetId === t.id) : null;
-    if (!r?.publishedAt) return undefined;
-    const m = r.metrics;
-    return { at: r.publishedAt, views: m ? (m.views ?? m.reach ?? m.impressions) : null, likes: m?.likes ?? null, comments: m?.comments ?? null, shares: m?.shares ?? null };
+  // The library's list holds the newest files; a post that went out brings its own.
+  const fileOf = (id: string): Media | undefined => {
+    const own = went?.files.find((m) => m.id === id);
+    return (library ?? []).find((m) => m.id === id) ?? (own ? { ...own, name: "" } : undefined);
   };
+  const files = mediaIds.map(fileOf).filter((m): m is Media => Boolean(m));
+  const textOf = (c: Channel) => targets[c.id]?.text ?? text;
   // Channels that post the thread's later parts; the rest post the first only.
   const threaded = picked.filter((c) => takesThread(c.network));
   const threadLimit = threaded.length ? Math.min(...threaded.map((c) => limitOf(c))) : null;
@@ -354,7 +354,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const kit = picked[0]?.brand_id ? kits[picked[0].brand_id] : undefined;
   const avoided = kit?.avoid.length ? avoidedIn([text, ...picked.map((c) => targets[c.id]?.text ?? ""), ...thread.map((p) => p.text)].join("\n"), kit.avoid) : [];
   const threadPreview = (c: Channel) =>
-    takesThread(c.network) ? thread.map((p) => ({ text: p.text, media: p.mediaIds.map((id) => (library ?? []).find((m) => m.id === id)).filter((m): m is Media => Boolean(m)) })) : [];
+    takesThread(c.network) ? thread.map((p) => ({ text: p.text, media: p.mediaIds.map(fileOf).filter((m): m is Media => Boolean(m)) })) : [];
   const problems = useMemo(
     () =>
       picked.flatMap((c) => {
@@ -652,8 +652,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           void upload(e.dataTransfer.files);
         }}
       >
-        <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5">
-          <h2 className="text-[16px] font-semibold tracking-[-0.02em]">{post ? (locked ? "Post" : "Edit post") : "New post"}</h2>
+        <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5 max-sm:gap-x-1 max-sm:pr-2 max-sm:pl-3">
+          <h2 className={`text-[16px] font-semibold tracking-[-0.02em] ${nav ? "max-sm:sr-only" : ""}`}>{post ? (locked ? "Post" : "Edit post") : "New post"}</h2>
           {nav ? (
             <span className="flex items-center gap-0.5">
               <IconButton label={`Previous post (${isMac() ? "←" : "← or Alt+←"})`} onClick={() => void step(nav.prev)} disabled={!nav.prev}>
@@ -662,7 +662,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               <IconButton label={`Next post (${isMac() ? "→" : "→ or Alt+→"})`} onClick={() => void step(nav.next)} disabled={!nav.next}>
                 <ChevronRight size={16} />
               </IconButton>
-              <span className="px-1 text-[12px] text-muted tabular-nums" aria-label={`Post ${nav.index + 1} of ${nav.total}`}>
+              <span className="px-1 text-[12px] text-muted tabular-nums max-sm:sr-only" aria-label={`Post ${nav.index + 1} of ${nav.total}`}>
                 {nav.index + 1}/{nav.total}
               </span>
             </span>
@@ -724,23 +724,32 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           </div>
         ) : null}
 
+        {wentOut && post && !liveEdit ? (
+          <PublishedPost
+            post={post}
+            channels={channels}
+            approvals={comments}
+            went={went}
+            drafts={targets}
+            canWrite={access.write}
+            settingsFor={(c) => settingsOf(c, fieldsShown(c), false)}
+            onReset={(id) => setTargets((all) => ({ ...all, ...Object.fromEntries(post.post_targets.filter((t) => t.channel_id === id).map((t) => [id, { text: t.text, settings: t.settings ?? {} }])) }))}
+            onDraft={(id, d) => patch(id, d)}
+            onDone={onSaved}
+            onReload={() => void loadWent(post.id)}
+          />
+        ) : (
         <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(440px,560px)]">
           {/* Editor */}
           <div className="min-h-0 overflow-y-auto">
             {wentOut && post ? (
               <div className="mx-auto w-full max-w-[720px] px-5 py-5">
-                <PublishedView
+                <PublishedEdit
                   post={post}
                   channels={channels}
-                  comments={comments}
-                  results={results}
-                  editing={liveEdit}
                   drafts={targets}
                   live={live}
                   library={library}
-                  canRetry={access.write && post.status === "partial"}
-                  settingsFor={(c) => settingsOf(c, fieldsShown(c), false)}
-                  onReset={(id) => setTargets((all) => ({ ...all, ...Object.fromEntries(post.post_targets.filter((t) => t.channel_id === id).map((t) => [id, { text: t.text, settings: t.settings ?? {} }])) }))}
                   onDraft={(id, d) => patch(id, d)}
                   onCancel={() => {
                     setTargets(Object.fromEntries(post.post_targets.map((t) => [t.channel_id, { text: live?.[t.channel_id]?.text ?? t.text, settings: live?.[t.channel_id]?.settings ?? t.settings ?? {} }])));
@@ -1115,9 +1124,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
             <FitBox width={device === "mobile" ? 340 : 560}>
               {shown ? (
                 device === "mobile" ? (
-                  <Phone channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} cover={library?.find((m) => m.id === targets[shown.id]?.settings.cover)} />
+                  <Phone channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} cover={fileOf(targets[shown.id]?.settings.cover ?? "")} />
                 ) : (
-                  <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} live={wentOut && !liveEdit ? liveOf(shown) : undefined} cover={library?.find((m) => m.id === targets[shown.id]?.settings.cover)} />
+                  <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} cover={fileOf(targets[shown.id]?.settings.cover ?? "")} />
                 )
               ) : (
                 <Empty compact figure="phone" title="Pick a channel to see the preview" />
@@ -1125,6 +1134,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
             </FitBox>
           </aside>
         </div>
+        )}
 
         {!locked ? (
           <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3">
@@ -1503,7 +1513,7 @@ function TikTokCreator({ info }: { info: CreatorInfo | { error: string } | undef
   if ("error" in info) return <p className="text-[12.5px] text-danger">{info.error}</p>;
   return (
     <div className="flex items-center gap-2.5">
-      {info.avatar ? <img src={info.avatar} alt="" width={28} height={28} className="size-7 rounded-full object-cover" /> : null}
+      {info.avatar ? <Photo src={info.avatar} label="TikTok" size={28} /> : null}
       <p className="text-[12.5px] text-muted">
         Posting as <span className="font-medium text-ink">{info.nickname}</span>
       </p>
