@@ -194,7 +194,7 @@ function Timeline({ p, skin }: { p: PageProps; skin: Skin }) {
         </div>
       </main>
 
-      <Decor className="hidden w-[350px] shrink-0 pt-1 pl-7 @6xl:block">
+      <Decor className="sticky top-0 hidden h-fit w-[350px] shrink-0 pt-1 pl-7 @6xl:block">
         <span className="flex h-11 items-center gap-2 rounded-full border border-[#cfd9de] px-4 text-[15px] text-[#536471]">
           <Search size={18} /> Search
         </span>
@@ -703,7 +703,7 @@ function LinkedIn({ p }: { p: PageProps }) {
         </span>
       </Decor>
       <div className="mx-auto grid max-w-[1128px] items-start gap-6 @4xl:grid-cols-[225px_minmax(0,1fr)] @4xl:py-6 @6xl:grid-cols-[225px_minmax(0,555px)_300px]">
-        <Decor className={`${card} hidden @4xl:block`}>
+        <Decor className={`${card} sticky top-[77px] hidden @4xl:block`}>
           <span className="block h-14 bg-[#a0b4b7]" />
           <span className="-mt-9 flex flex-col px-3 pb-4">
             <span className="w-fit rounded-full border-2 border-white">
@@ -770,7 +770,7 @@ function LinkedIn({ p }: { p: PageProps }) {
             <Talk p={p} voice="linkedin" color="#0a66c2" />
           </div>
         </article>
-        <Decor className="hidden text-center text-[12px] leading-6 text-black/60 @6xl:block">
+        <Decor className="sticky top-[77px] hidden text-center text-[12px] leading-6 text-black/60 @6xl:block">
           About &nbsp; Accessibility &nbsp; Help Center
           <br />
           Privacy & Terms &nbsp; Ad Choices &nbsp; Advertising
@@ -1105,6 +1105,9 @@ function Vimeo({ p }: { p: PageProps }) {
 }
 
 /* ---------- Which page a post gets ---------- */
+
+/** Pages with no likes, views or comments on them: nothing there can go viral. */
+export const hasNumbers = (id: NetworkId) => !["slack", "discord", "line", "gbp"].includes(id);
 
 export function NetworkPage(p: PageProps) {
   const id = p.channel.network;

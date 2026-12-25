@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
+import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, Rocket, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
 import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Photo, Segmented, bareArea, boxClass, inputLook } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
@@ -11,6 +11,8 @@ import { askConfirm, askText, tell } from "./Dialogs";
 import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
 import { PublishedEdit, editableTarget } from "./PublishedEdit";
+import { setViral, useViral } from "./viralMode";
+import { hasNumbers } from "./network/NetworkPage";
 import { PublishedBar, PublishedPost, targetOn } from "./PublishedPost";
 import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
@@ -112,6 +114,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [went, setWent] = useState<Published | null>(null);
   const loadWent = (id: string) => read("loadPublished", id).then(setWent, () => setWent((w) => w ?? { results: [], files: [], comments: [] }));
   const [liveEdit, setLiveEdit] = useState(false);
+  const viral = useViral();
   const [onTarget, setOnTarget] = useState<string | null>(null);
   const outTarget = post && wentOut && !liveEdit ? targetOn(post, onTarget) : null;
   const [live, setLive] = useState<Record<string, LiveCopy> | null>(null);
@@ -677,7 +680,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               <Badge tone={post.status === "published" ? "green" : post.status === "partial" ? "amber" : "gray"}>{post.status === "published" ? "Published" : post.status === "partial" ? "Partly published" : "Deleted"}</Badge>
             </span>
           ) : null}
-          {post && outTarget ? <PublishedBar post={post} channels={channels} approvals={comments} went={went} target={outTarget} onPick={setOnTarget} /> : <span className="flex-1" />}
+          {post && outTarget ? <PublishedBar post={post} channels={channels} approvals={comments} went={went} target={outTarget} canWrite={access.write} onPick={setOnTarget} /> : <span className="flex-1" />}
           {inReview && access.approve ? (
             <>
               <Button variant="ghost" disabled={busy} onClick={() => decide(false)}>
@@ -699,6 +702,14 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               ) : null}
               {post.status === "published" || post.status === "partial" ? <EvergreenButton postId={post.id} /> : null}
               <MenuButton label="More" disabled={busy}>
+                {/* The bar has its button; a phone has no room for it there. */}
+                {outTarget?.status === "published" && !outTarget.deleted_at && channels.some((c) => c.id === outTarget.channel_id && hasNumbers(c.network)) ? (
+                  <div className="sm:hidden">
+                    <MenuItem icon={<Rocket />} checked={viral} onClick={() => setViral(!viral)}>
+                      Go viral
+                    </MenuItem>
+                  </div>
+                ) : null}
                 <MenuItem icon={<Copy />} onClick={dup}>
                   {post.status === "published" || post.status === "partial" ? "Post again" : "Duplicate"}
                 </MenuItem>

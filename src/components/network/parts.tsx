@@ -9,6 +9,7 @@ import { Photo } from "../ui";
 import { fmtParts } from "@/lib/format";
 import { networkOf } from "@/lib/networks";
 import { conversations } from "@/lib/publishedRules";
+import { isCapy } from "@/lib/viral";
 import { announceInboxCount } from "@/lib/inboxCount";
 import type { Channel } from "@/lib/channels";
 import type { TargetResult } from "@/lib/posts";
@@ -278,12 +279,12 @@ export function Talk({ p, voice, color }: { p: PageProps; voice: Voice; color: s
       ) : null}
       {rest}
       {conversations(p.comments).map((t) => {
-        const last = [...t].reverse().find((c) => !c.mine);
+        const last = [...t].reverse().find((c) => !c.mine && !isCapy(c.id));
         return (
           <div key={t[0].threadId} className={line ? "border-b border-[#eff3f4] py-3" : "py-2"}>
             {t.map((c, i) => {
               const on = likes[c.id] ?? c.liked;
-              const canLike = p.canTalk && !c.mine && !!net.inbox?.like;
+              const canLike = p.canTalk && !c.mine && !isCapy(c.id) && !!net.inbox?.like;
               const canReply = p.canTalk && c.id === last?.id;
               const open = () => {
                 setTo(to === c.id ? null : c.id);

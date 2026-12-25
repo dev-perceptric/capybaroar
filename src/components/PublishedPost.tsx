@@ -3,16 +3,18 @@
 // A post that went out, on its network's own page (network/NetworkPage.tsx). Capybaroar's side of it stays in one bar:
 // which channel, its full numbers, the approval notes and the link. A channel that failed gets a strip with the reason.
 import { useRef, useState, useTransition } from "react";
-import { Bookmark, ChartNoAxesColumn, ClipboardCheck, ExternalLink, Eye, Heart, MessageCircle, MousePointerClick, RotateCw, Share2, TriangleAlert, X } from "lucide-react";
+import { Bookmark, ChartNoAxesColumn, ClipboardCheck, ExternalLink, Eye, Heart, MessageCircle, MousePointerClick, PartyPopper, Rocket, RotateCw, Share2, ThumbsUp, TriangleAlert, X } from "lucide-react";
 import { Floating } from "./Floating";
 import { Badge, Button, Field, IconButton, IconLink, bareArea, boxClass, type Tone } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace } from "./NetworkLogo";
-import { NetworkPage } from "./network/NetworkPage";
+import { NetworkPage, hasNumbers } from "./network/NetworkPage";
+import { setViral, useGrow, useViral } from "./viralMode";
 import { fmtDateTime, fmtNum } from "@/lib/format";
 import { networkOf } from "@/lib/networks";
 import { threadOf } from "@/lib/thread";
+import { capyComments, viralNumbers } from "@/lib/viral";
 import { firstTarget } from "@/lib/publishedRules";
 import type { Channel } from "@/lib/channels";
 import type { Comment, PostRow, TargetResult, TargetRow } from "@/lib/posts";
@@ -35,12 +37,13 @@ const seenBy = (m: Metrics) => (m.views != null ? { label: "Views", n: m.views }
 export const targetOn = (post: PostRow, picked: string | null) => post.post_targets.find((t) => t.id === picked) ?? firstTarget(post.post_targets);
 
 /** The bar's part for a post that went out: its channels, numbers, approval notes and link. */
-export function PublishedBar({ post, channels, approvals, went, target, onPick }: { post: PostRow; channels: Channel[]; approvals: Comment[]; went: Published | null; target: TargetRow; onPick: (id: string) => void }) {
+export function PublishedBar({ post, channels, approvals, went, target, canWrite, onPick }: { post: PostRow; channels: Channel[]; approvals: Comment[]; went: Published | null; target: TargetRow; canWrite: boolean; onPick: (id: string) => void }) {
   const [open, setOpen] = useState<"numbers" | "approval" | null>(null);
   const numbers = useRef<HTMLButtonElement>(null);
   const notes = useRef<HTMLButtonElement>(null);
   const chan = (t: TargetRow) => channels.find((c) => c.id === t.channel_id) ?? null;
   const channel = chan(target);
+  const viral = useViral();
   const live = target.status === "published" && !target.deleted_at;
   const m = live ? (went?.results.find((r) => r.targetId === target.id)?.metrics ?? null) : null;
   const seen = m ? seenBy(m) : null;
@@ -81,6 +84,13 @@ export function PublishedBar({ post, channels, approvals, went, target, onPick }
         <IconButton ref={notes} label="Approval notes" aria-haspopup="dialog" aria-expanded={open === "approval"} on={open === "approval"} onClick={() => setOpen(open === "approval" ? null : "approval")}>
           <ClipboardCheck size={16} />
         </IconButton>
+      ) : null}
+      {canWrite && live && channel && hasNumbers(channel.network) ? (
+        <span className="max-sm:hidden">
+          <IconButton label="Go viral" aria-pressed={viral} on={viral} onClick={() => setViral(!viral)}>
+            <Rocket size={16} />
+          </IconButton>
+        </span>
       ) : null}
       {m && rows.length ? (
         <IconButton ref={numbers} label="Numbers" aria-haspopup="dialog" aria-expanded={open === "numbers"} on={open === "numbers"} onClick={() => setOpen(open === "numbers" ? null : "numbers")}>
@@ -152,11 +162,16 @@ export function PublishedPost({
   onReload: () => void;
 }) {
   const [fixing, setFixing] = useState(false);
+  const [now] = useState(() => Date.now());
+  const { grow, burst } = useGrow();
+  const on = useViral();
   const channel = channels.find((c) => c.id === target.channel_id) ?? null;
   const network = channel ? networkOf(channel.network).name : "the network";
   const result = went?.results.find((r) => r.targetId === target.id) ?? null;
   const failed = target.status === "failed" && !target.deleted_at;
   const live = target.status === "published" && !target.deleted_at;
+  // Only for the team, never for a client: they'd take the numbers for real.
+  const viral = on && canWrite && live && !!channel && hasNumbers(channel.network);
   const settings = target.settings ?? {};
   const file = (id: string) => went?.files.find((f) => f.id === id);
   const filesOf = (ids: string[]) => ids.map(file).filter((f): f is PublishedFile => !!f);
@@ -168,6 +183,15 @@ export function PublishedPost({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {viral ? (
+        <div className="flex min-h-10 shrink-0 items-center gap-2 bg-signal-soft px-5 text-[13px] max-sm:px-3">
+          <PartyPopper size={16} className="shrink-0" />
+          <span className="min-w-0 flex-1 truncate">Just for fun: made-up numbers</span>
+          <button type="button" onClick={() => setViral(false)} className="shrink-0 font-medium underline underline-offset-2">
+            Show real ones
+          </button>
+        </div>
+      ) : null}
       {failed && !fixing ? (
         <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-danger-soft px-5 py-2.5 text-[13px] text-danger max-sm:px-3">
           <TriangleAlert size={16} className="shrink-0" />
@@ -213,14 +237,15 @@ export function PublishedPost({
               parts={threadOf(post.thread).map((x) => ({ text: x.text, files: filesOf(x.mediaIds) }))}
               url={live ? target.url : null}
               at={result?.publishedAt ?? null}
-              n={live ? (result?.metrics ?? null) : null}
-              comments={live ? said : []}
+              n={viral ? viralNumbers(target.id, result?.metrics ?? null, grow) : live ? (result?.metrics ?? null) : null}
+              comments={viral ? [...said, ...capyComments(target.id, now)] : live ? said : []}
               canTalk={canWrite && live}
               onReload={onReload}
             />
           ) : (
             <p className="h-full overflow-y-auto p-6 text-[15px] leading-relaxed whitespace-pre-wrap">{target.text ?? post.text}</p>
           )}
+          {viral && burst ? <Hearts key={burst} /> : null}
         </div>
         {fixing && canFix ? (
           <aside className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-line p-5 lg:w-[440px] lg:border-l" aria-label="Fix and send again">
@@ -253,6 +278,23 @@ export function PublishedPost({
           </aside>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+/** Hearts and likes floating up over the post, once. */
+function Hearts() {
+  const look: [typeof Heart, string][] = [[Heart, "#f91880"], [ThumbsUp, "#0a66c2"], [Heart, "#ff4500"], [PartyPopper, "#e6bd00"]];
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+      {Array.from({ length: 28 }, (_, i) => {
+        const [Icon, color] = look[i % look.length];
+        return (
+          <span key={i} className="float-up absolute bottom-0" style={{ left: `${(i * 37 + 6) % 96}%`, color, "--d": `${(i * 53) % 700}ms`, "--x": `${((i * 29) % 80) - 40}px` } as React.CSSProperties}>
+            <Icon size={20 + ((i * 7) % 22)} fill={Icon === PartyPopper ? "none" : "currentColor"} />
+          </span>
+        );
+      })}
     </div>
   );
 }
