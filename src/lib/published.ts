@@ -15,6 +15,7 @@ export type NetworkComment = {
   targetId: string;
   threadId: string;
   name: string;
+  handle: string | null;
   avatar: string | null;
   text: string;
   at: string;
@@ -54,6 +55,7 @@ async function commentsOn(workspaceId: string, targets: { id: string; channel_id
     targetId: r.target_id as string,
     threadId: r.thread_id as string,
     name: (r.author_name as string) || (r.author_handle as string | null) || "Someone",
+    handle: ((r.author_handle as string | null) ?? "").replace(/^@/, "") || null,
     avatar: r.author_avatar as string | null,
     text: r.text as string,
     at: r.created_at as string,

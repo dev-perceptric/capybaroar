@@ -11,7 +11,7 @@ import { askConfirm, askText, tell } from "./Dialogs";
 import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
 import { PublishedEdit, editableTarget } from "./PublishedEdit";
-import { PublishedPost, hasFiles } from "./PublishedPost";
+import { PublishedBar, PublishedPost, targetOn } from "./PublishedPost";
 import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
@@ -112,6 +112,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [went, setWent] = useState<Published | null>(null);
   const loadWent = (id: string) => read("loadPublished", id).then(setWent, () => setWent((w) => w ?? { results: [], files: [], comments: [] }));
   const [liveEdit, setLiveEdit] = useState(false);
+  const [onTarget, setOnTarget] = useState<string | null>(null);
+  const outTarget = post && wentOut && !liveEdit ? targetOn(post, onTarget) : null;
   const [live, setLive] = useState<Record<string, LiveCopy> | null>(null);
   // Opens with each post as it is on its network now: people also change them there (YouTube Studio).
   const openEdit = async () => {
@@ -220,8 +222,6 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     go();
   };
 
-  // A post of only words, once out, has no picture to fill the screen: its window is as big as what it says.
-  const compact = wentOut && !liveEdit && !!post && !hasFiles(post);
   const keys = useRef<(e: KeyboardEvent) => void>(() => {});
   // Stepping to the post before or after swaps the content in place, without the opening or closing animation.
   useDialogMotion(shell, { still, unless: () => !!document.querySelector("[data-composer]:not([data-leaving])") });
@@ -638,7 +638,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   return (
     <div ref={shell} data-composer className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
       <div
-        className={`relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal ${compact ? "mt-auto max-h-full max-md:rounded-b-none md:m-auto md:max-w-[640px]" : ""}`}
+        className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal"
         onDragOver={(e) => {
           if (locked || !e.dataTransfer.types.includes("Files")) return;
           e.preventDefault();
@@ -671,10 +671,13 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           ) : null}
           {inReview ? <Badge tone="violet">In review</Badge> : null}
           {locked && error ? <span className="min-w-0 truncate text-[12px] text-danger">{error}</span> : null}
+          {/* With several channels, a phone's bar has room for the picker or the tag; the picker says each one's state. */}
           {wentOut && post ? (
-            <Badge tone={post.status === "published" ? "green" : post.status === "partial" ? "amber" : "gray"}>{post.status === "published" ? "Published" : post.status === "partial" ? "Partly published" : "Deleted"}</Badge>
+            <span className={outTarget && post.post_targets.length > 1 ? "max-sm:sr-only" : ""}>
+              <Badge tone={post.status === "published" ? "green" : post.status === "partial" ? "amber" : "gray"}>{post.status === "published" ? "Published" : post.status === "partial" ? "Partly published" : "Deleted"}</Badge>
+            </span>
           ) : null}
-          <span className="flex-1" />
+          {post && outTarget ? <PublishedBar post={post} channels={channels} approvals={comments} went={went} target={outTarget} onPick={setOnTarget} /> : <span className="flex-1" />}
           {inReview && access.approve ? (
             <>
               <Button variant="ghost" disabled={busy} onClick={() => decide(false)}>
@@ -726,11 +729,12 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           </div>
         ) : null}
 
-        {wentOut && post && !liveEdit ? (
+        {post && outTarget ? (
           <PublishedPost
+            key={outTarget.id}
+            target={outTarget}
             post={post}
             channels={channels}
-            approvals={comments}
             went={went}
             drafts={targets}
             canWrite={access.write}
