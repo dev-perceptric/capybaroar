@@ -1,7 +1,7 @@
 "use client";
 
-// A post that went out, laid out like a watch page: the video (or pictures, or the post itself when it's only text)
-// fills the screen, and beside it sit its channel, numbers, text and what people said under it.
+// A post that went out, laid out like a watch page: the video or pictures fill the screen, and beside them sit its
+// channel, numbers, text and what people said under it. A post of only words is one short column in a small window.
 import { useState, useTransition } from "react";
 import { ArrowUp, Bookmark, ChevronLeft, ChevronRight, ExternalLink, Eye, FileText, FileX, Heart, MessageCircle, MousePointerClick, Reply, RotateCw, Share2, ThumbsUp } from "lucide-react";
 import { HoverTip } from "./Floating";
@@ -46,6 +46,9 @@ function statsOf(m: Metrics) {
   return [...(seen ? [{ ...seen, icon: <Eye /> }] : []), ...rest];
 }
 
+/** Whether the post, or any part of its thread, has a video, picture or PDF to show. */
+export const hasFiles = (post: PostRow) => !!post.media_ids?.length || threadOf(post.thread).some((p) => p.mediaIds.length);
+
 export function PublishedPost({
   post,
   channels,
@@ -85,7 +88,9 @@ export function PublishedPost({
   const network = channel ? networkOf(channel.network).name : "the network";
   const result = went?.results.find((r) => r.targetId === target.id) ?? null;
   const metrics = result?.metrics ?? null;
-  const state = stateOf(target);
+  // A failure says so in its own box, with the reason.
+  const failed = target.status === "failed" && !target.deleted_at;
+  const state = failed ? undefined : stateOf(target);
   const live = target.status === "published" && !target.deleted_at;
   const text = target.text ?? post.text;
   const title = target.settings?.title?.trim() ?? "";
@@ -94,7 +99,7 @@ export function PublishedPost({
   const wanted = [...new Set([...(post.media_ids ?? []), ...parts.flatMap((p) => p.mediaIds)])];
   const file = (id: string) => went?.files.find((f) => f.id === id);
   const files = wanted.map(file).filter((f): f is PublishedFile => !!f);
-  const textOnly = !wanted.length;
+  const textOnly = !hasFiles(post);
   const said = went?.comments.filter((c) => c.targetId === target.id) ?? [];
   const hint = (t: TargetRow) => {
     const s = stateOf(t);
@@ -104,14 +109,10 @@ export function PublishedPost({
   };
 
   return (
-    <div className={`min-h-0 flex-1 max-lg:overflow-y-auto lg:grid ${fixing ? "lg:grid-cols-[minmax(0,1fr)_minmax(400px,560px)]" : "lg:grid-cols-[minmax(0,1fr)_400px]"}`}>
-      {textOnly ? (
-        <Words list={[text, ...parts.map((p) => p.text)].filter(Boolean)} poll={(target.settings?.poll ?? "").split(/\r?\n/).map((o) => o.trim()).filter(Boolean)} />
-      ) : (
-        <Stage files={files} cover={file(target.settings?.cover ?? "") ?? null} loading={!went} wide={channel?.network === "youtube" || channel?.network === "vimeo"} />
-      )}
+    <div className={`min-h-0 flex-1 ${textOnly ? "overflow-y-auto" : "max-lg:overflow-y-auto lg:grid"} ${textOnly ? "" : fixing ? "lg:grid-cols-[minmax(0,1fr)_minmax(400px,560px)]" : "lg:grid-cols-[minmax(0,1fr)_400px]"}`}>
+      {textOnly ? null : <Stage files={files} cover={file(target.settings?.cover ?? "") ?? null} loading={!went} wide={channel?.network === "youtube" || channel?.network === "vimeo"} />}
 
-      <aside className="flex min-h-0 flex-col lg:overflow-y-auto lg:border-l lg:border-line" aria-label="About this post">
+      <aside className={`flex min-h-0 flex-col ${textOnly ? "" : "lg:overflow-y-auto lg:border-l lg:border-line"}`} aria-label="About this post">
         <div className="flex flex-col gap-4 p-5">
           {post.post_targets.length > 1 ? (
             <Select<string>
@@ -128,29 +129,33 @@ export function PublishedPost({
             />
           ) : null}
           {title ? <h3 className="text-[18px] leading-snug font-semibold tracking-[-0.02em] wrap-break-word">{title}</h3> : null}
-          <div className="flex min-h-9 items-center gap-3">
-            {/* With several channels the picker above already names this one. */}
-            {post.post_targets.length > 1 ? (
-              <>
-                {state ? <Badge tone={state.tone}>{state.label}</Badge> : null}
-                <span className="min-w-0 flex-1 truncate text-[13px] text-muted">{result?.publishedAt ? fmtDateTime(result.publishedAt) : null}</span>
-              </>
-            ) : (
-              <>
-                {channel ? <ChannelFace channel={channel} size={36} badge={14} /> : null}
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[14px] font-medium">{channel?.name ?? "Removed channel"}</span>
-                  {result?.publishedAt ? <span className="text-[12px] text-muted">{fmtDateTime(result.publishedAt)}</span> : null}
-                </span>
-                {state ? <Badge tone={state.tone}>{state.label}</Badge> : null}
-              </>
-            )}
-            {target.url && live ? (
-              <IconLink href={target.url} label={`Open on ${network}`}>
-                <ExternalLink />
-              </IconLink>
-            ) : null}
-          </div>
+          {post.post_targets.length > 1 && failed ? null : (
+            <div className="flex min-h-9 items-center gap-3">
+              {/* With several channels the picker above already names this one. */}
+              {post.post_targets.length > 1 ? (
+                <>
+                  {state ? <Badge tone={state.tone}>{state.label}</Badge> : null}
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-muted">{result?.publishedAt ? fmtDateTime(result.publishedAt) : null}</span>
+                </>
+              ) : (
+                <>
+                  {channel ? <ChannelFace channel={channel} size={36} badge={14} /> : null}
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-[14px] font-medium">{channel?.name ?? "Removed channel"}</span>
+                    {result?.publishedAt ? <span className="text-[12px] text-muted">{fmtDateTime(result.publishedAt)}</span> : null}
+                  </span>
+                  {state ? <Badge tone={state.tone}>{state.label}</Badge> : null}
+                </>
+              )}
+              {target.url && live ? (
+                <IconLink href={target.url} label={`Open on ${network}`}>
+                  <ExternalLink />
+                </IconLink>
+              ) : null}
+            </div>
+          )}
+
+          {textOnly && !fixing ? <Words list={[text, ...parts.map((p) => p.text)].filter(Boolean)} poll={(target.settings?.poll ?? "").split(/\r?\n/).map((o) => o.trim()).filter(Boolean)} /> : null}
 
           {live && metrics ? (
             <div className="flex flex-wrap gap-1.5">
@@ -164,12 +169,15 @@ export function PublishedPost({
             </div>
           ) : null}
 
-          {target.error || target.note ? (
-            <div className="flex flex-col gap-1 text-[13px]">
-              {target.error ? <p className="text-danger">{target.error}</p> : null}
-              {target.note ? <p className="text-warning">{target.note}</p> : null}
-            </div>
+          {failed ? (
+            <p role="alert" className="rounded-lg bg-danger-soft px-4 py-3 text-[13px] wrap-break-word text-danger">
+              <span className="block font-medium">{`Didn't go out on ${network}`}</span>
+              {target.error}
+            </p>
+          ) : target.error ? (
+            <p className="text-[13px] text-danger">{target.error}</p>
           ) : null}
+          {target.note ? <p className="text-[13px] text-warning">{target.note}</p> : null}
           {canWrite && post.status === "partial" && target.status === "failed" && channel ? (
             <SendAgain key={target.id} post={post} channel={channel} draft={drafts[channel.id]} open={fixing} onOpen={setFixing} settings={settingsFor(channel)} onReset={onReset} onDraft={onDraft} onDone={onDone} />
           ) : null}
@@ -189,7 +197,7 @@ export function PublishedPost({
           ) : null}
         </div>
 
-        {live && went && channel && canWrite && networkOf(channel.network).inbox ? (
+        {live && went && channel && canWrite && networkOf(channel.network).inbox && (!textOnly || said.length || metrics?.comments) ? (
           <Comments key={target.id} list={said} channel={channel} total={metrics?.comments ?? 0} url={target.url} onReload={onReload} />
         ) : null}
 
@@ -277,28 +285,25 @@ function Stage({ files, cover, loading, wide }: { files: PublishedFile[]; cover:
   );
 }
 
-/** A post without files: its words are the picture, larger the fewer there are. A thread's posts follow each other. */
+/** A post without files: its words, a little larger when they're few. A thread's posts follow each other. */
 function Words({ list, poll }: { list: string[]; poll: string[] }) {
-  const most = Math.max(0, ...list.map((t) => t.length));
-  const size = most <= 90 ? "text-[32px] leading-[1.15] tracking-[-0.03em] font-semibold lg:text-[56px]" : most <= 220 ? "text-[24px] leading-[1.25] tracking-[-0.02em] font-semibold lg:text-[38px]" : most <= 600 ? "text-[18px] leading-[1.45] tracking-[-0.01em] font-medium lg:text-[24px]" : "text-[15px] leading-[1.6] lg:text-[17px]";
+  const few = list.every((t) => t.length <= 220);
   return (
-    <div className="flex min-h-0 overflow-y-auto bg-paper px-5 py-10 max-lg:border-b max-lg:border-line lg:p-14">
-      <div className={`m-auto flex w-full max-w-[760px] flex-col gap-8 ${size}`}>
-        {list.map((t, i) => (
-          <p key={i} className={`wrap-break-word whitespace-pre-wrap ${i ? "border-t border-line pt-8" : ""}`}>
-            {t}
-          </p>
-        ))}
-        {poll.length ? (
-          <ul className="flex flex-col gap-2 text-[15px] leading-normal font-medium tracking-normal">
-            {poll.map((o) => (
-              <li key={o} className="rounded-full bg-panel px-5 py-2.5 shadow-chip">
-                {o}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+    <div className={`flex flex-col gap-4 ${few ? "text-[20px] leading-[1.4] tracking-[-0.015em]" : "text-[15px] leading-[1.6]"}`}>
+      {list.map((t, i) => (
+        <p key={i} className={`wrap-break-word whitespace-pre-wrap ${i ? "border-t border-line pt-4" : ""}`}>
+          {t}
+        </p>
+      ))}
+      {poll.length ? (
+        <ul className="flex flex-col gap-2 text-[14px] leading-normal tracking-normal">
+          {poll.map((o) => (
+            <li key={o} className="rounded-full bg-paper px-4 py-2 shadow-chip">
+              {o}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

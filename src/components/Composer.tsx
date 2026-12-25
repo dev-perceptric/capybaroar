@@ -11,7 +11,7 @@ import { askConfirm, askText, tell } from "./Dialogs";
 import { Desktop, Phone } from "./Previews";
 import { DeletePost } from "./DeletePost";
 import { PublishedEdit, editableTarget } from "./PublishedEdit";
-import { PublishedPost } from "./PublishedPost";
+import { PublishedPost, hasFiles } from "./PublishedPost";
 import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
@@ -220,6 +220,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     go();
   };
 
+  // A post of only words, once out, has no picture to fill the screen: its window is as big as what it says.
+  const compact = wentOut && !liveEdit && !!post && !hasFiles(post);
   const keys = useRef<(e: KeyboardEvent) => void>(() => {});
   // Stepping to the post before or after swaps the content in place, without the opening or closing animation.
   useDialogMotion(shell, { still, unless: () => !!document.querySelector("[data-composer]:not([data-leaving])") });
@@ -636,7 +638,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   return (
     <div ref={shell} data-composer className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
       <div
-        className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal"
+        className={`relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal ${compact ? "mt-auto max-h-full max-md:rounded-b-none md:m-auto md:max-w-[640px]" : ""}`}
         onDragOver={(e) => {
           if (locked || !e.dataTransfer.types.includes("Files")) return;
           e.preventDefault();
