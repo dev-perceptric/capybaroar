@@ -11,28 +11,41 @@ Sources in site/build/agents/:
                the tour tiles and the lists of AI apps and networks
   agents.css   every class ag- prefixed and every token --ag- prefixed, so nothing clashes with style.css
   agents.js    the demo and the copy buttons
+  connect.js, connect.css  the "Connect your AI" pop-up, opened by any link with data-connect
 Pictures live in site/public/img/agents/ (Blazed Kitty product photos, used with the owner's permission).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import os, re, json, html as H
 import ai_views as AI
 
 AG = os.path.join(HERE, 'agents')
-AV = '4'  # bump when agents.css or agents.js change, so browsers fetch the new files
+AV = '5'  # bump when agents.css or agents.js change, so browsers fetch the new files
 ADATA = json.load(open(os.path.join(AG, 'agents.json')))
 ABODY = open(os.path.join(AG, 'body.html')).read()
 open(P + 'agents.css', 'w').write(open(os.path.join(AG, 'agents.css')).read())
 open(P + 'agents.js', 'w').write('const DATA=' + json.dumps({k: v for k, v in ADATA.items() if k != 'plat'}, ensure_ascii=False, separators=(',', ':')) + ';\n' + open(os.path.join(AG, 'agents.js')).read())
 
+# The "Connect your AI" pop-up (connect.js and connect.css, loaded by nav.js): the same steps as the pages below. When
+# Capybaroar is in an app's directory, change that app's "go" in agents.json to ["Add to Claude", "<listing link>"].
+# Bump V at the top of site/public/nav.js when these files or agents.json change.
+CX_ORDER = [('Assistants', ['claude', 'chatgpt', 'claude-cowork', 'grok', 'perplexity', 'manus']),
+            ('Coding tools', ['claude-code', 'cursor', 'codex', 'github-copilot', 'gemini-cli', 'windsurf']),
+            ('Automation', ['n8n', 'mcp'])]
+assert sorted(k for _, ks in CX_ORDER for k in ks) == sorted(ADATA['agents'])
+CX = {'groups': CX_ORDER, 'logos': ADATA['logos'], 'keys': AI.KEYS, 'prompt': AI.TEACH,
+      'apps': {k: {**{f: A[f] for f in ('name', 'logo', 'ink', 'title', 'auth', 'body', 'where', 'code', 'go', 'signin', 'note') if f in A}, 'ask': AI.ask(k), 'page': A.get('href') or '/' + k} for k, A in ADATA['agents'].items()}}
+open(P + 'connect.css', 'w').write(open(os.path.join(AG, 'connect.css')).read())
+open(P + 'connect.js', 'w').write('var CONNECT=' + json.dumps(CX, ensure_ascii=False, separators=(',', ':')) + ';\n' + open(os.path.join(AG, 'connect.js')).read())
 
-def agent_faq(A):
+
+def agent_faq(key, A):
     n = A['name']
     qs = [
-        (f'How do I connect Capybaroar to {n}?', f'Open Settings in Capybaroar, then API and MCP, and press New key. Copy the MCP link and add it to {n}. {re.sub("<[^>]+>", "", A["body"])}'),
+        (f'How do I connect Capybaroar to {n}?', AI.how(key)),
         ('Is it on every plan?', 'Yes. Every plan includes the MCP link. Plan limits like brands and channels still apply.'),
         (f'Will {n} post without asking me?', 'It saves drafts unless you ask it to schedule or post now. If a brand needs approval, posts wait for an owner, an admin or the client.'),
         ('Does it use my Capybaroar AI credits?', f'Writing in {n} uses {n}. Capybaroar credits are only spent when you make pictures or videos in Capybaroar, or use its own agent.'),
         ('Can it handle hundreds of posts?', 'Yes. It creates up to 25 posts per call, so a month of posts takes a few calls. Each post is checked on its own, so one bad post does not stop the rest.'),
-        ('How do I disconnect it?', 'Delete the key in Settings, then API and MCP. The link stops working right away.'),
+        ('How do I disconnect it?', 'In Capybaroar, open Settings, then API and MCP, and ' + ('remove it from Connected apps. It stops working right away.' if A['auth'] == 'signin' else 'delete the key. The link stops working right away.')),
     ]
     return qs
 
@@ -62,7 +75,7 @@ def agent_hero(key, A):
 <p class="tag solid a-with">{AI.logo(key)}{n} and Capybaroar</p>
 <h1>Run your socials <span class="dim">from {n}</span></h1>
 <p class="lead">{LEAD[key]}</p>
-<div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
+<div class="cta"><a class="btn" href="#connect-sec" data-connect="{key}">Connect {n}</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
 <div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>
@@ -89,7 +102,7 @@ for key, A in ADATA['agents'].items():
     n = A['name']
     html = page(slug, 'mcp', f'Schedule social media posts from {n} | Capybaroar',
                 f'Connect Capybaroar to {n} with one MCP link. Ask {n} to plan, write, check and schedule posts on Instagram, Pinterest, TikTok, LinkedIn and more. Included on every plan.',
-                agent_body(key, A), agent_faq(A))
+                agent_body(key, A), agent_faq(key, A))
     open(P + key + '.html', 'w').write(html)
     AGENT_URLS.append(slug)
 

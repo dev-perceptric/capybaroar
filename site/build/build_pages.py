@@ -744,7 +744,7 @@ mcp_body = f'''<section class="hero f-hero">
 <p class="tag solid">{ico("i-bot")}MCP and API</p>
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
 <p class="lead">Connect the AI you already use, then ask in plain words.</p>
-<div class="cta"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my link</a><a class="btn ghost" href="#how">See the setup</a></div>
+<div class="cta"><a class="btn" href="#how" data-connect>Connect your AI</a><a class="btn ghost" href="#how">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
 <div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
@@ -760,11 +760,11 @@ mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers">
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI the same actions you have in the app.'),
-    ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Apps that take only a link use your MCP link with the key inside it.'),
+    ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Most of them ask you to sign in to Capybaroar. Apps that can\'t sign in use a private MCP link with a key inside it.'),
     ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every plan.'),
     ('Will my AI post without asking me?', 'It saves drafts unless you ask it to schedule. If a brand needs approval, posts wait for a yes from an owner, an admin or the client.'),
-    ('Is my MCP link safe?', 'Treat it like a password. It acts as you. If it leaks, delete the key in Settings, then API and MCP, and make a new one.'),
-    ('Does ChatGPT need a paid plan?', 'Yes. ChatGPT adds custom connectors in Developer mode, which needs a paid ChatGPT plan.'),
+    ('Is my MCP link safe?', 'If your app signs in, there is no secret to keep: the address is the same for everyone. A private link with a key in it is like a password, because it acts as you. If it leaks, delete the key in Settings, then API and MCP, and make a new one.'),
+    ('Does ChatGPT need a paid plan?', 'Usually, yes. OpenAI lists custom MCP servers for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. Claude works on every plan, Free included.'),
 ]
 open(P + 'mcp.html', 'w').write(page('/mcp', 'mcp', 'Social media MCP server for Claude, ChatGPT and Cursor | Capybaroar',
      'Connect Capybaroar to Claude, ChatGPT or Cursor with MCP. Plan, write and schedule posts, make pictures and check results from your own AI. Step by step guide and prompts.',

@@ -508,24 +508,24 @@
 <div class="guide">
 <ol class="g-steps">
 <li class="g-step"><span class="g-n">1</span><div class="g-b">
-<h3>Copy your link from Capybaroar</h3>
-<p>Open <b>Settings</b>, then <b>API and MCP</b>, and press <b>New key</b>. Copy the <b>MCP link</b>.</p>
-<div class="g-field">https://app.capybaroar.com/api/mcp/cbr_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
-<p class="g-note">Keep it private. Anyone with the link can post as you.</p>
-<a class="btn sm" href="https://app.capybaroar.com/settings?tab=api">Get my link<svg class="ico"><use href="#i-arrow"/></svg></a>
+<h3>Copy the Capybaroar address</h3>
+<p>It’s the same for everyone, because you sign in when you connect.</p>
+<div class="g-code"><pre>https://app.capybaroar.com/api/mcp</pre><button class="g-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<p class="g-note">Cursor and other apps that can’t sign in need a private link instead. In <b>Settings</b>, open <b>API and MCP</b>, press <b>Add</b>, then <b>API key</b>. Keep that link private, because it can post as you.</p>
+<a class="btn ghost sm" href="https://app.capybaroar.com/settings?tab=api">Make a private link<svg class="ico"><use href="#i-arrow"/></svg></a>
 </div></li>
 <li class="g-step"><span class="g-n">2</span><div class="g-b">
 <h3>Add it to <span id="g-app">Claude</span></h3>
-<div class="g-pane" role="tabpanel" id="g-p0" aria-labelledby="g-t0"><ol class="g-sub"><li>Open <b>Settings</b>, then <b>Connectors</b></li><li>Press <b>Add custom connector</b></li><li>Name it <b>Capybaroar</b> and paste your link</li><li>Press <b>Add</b>, then start a new chat</li></ol></div>
-<div class="g-pane" role="tabpanel" id="g-p1" aria-labelledby="g-t1" hidden><ol class="g-sub"><li>Open <b>Settings</b>, then <b>Apps and Connectors</b></li><li>Under <b>Advanced</b>, turn on <b>Developer mode</b></li><li>Press <b>Create</b>, name it <b>Capybaroar</b> and paste your link</li><li>In a new chat, open <b>+</b> and pick <b>Capybaroar</b></li></ol><p class="g-note">Needs a paid ChatGPT plan.</p></div>
-<div class="g-pane" role="tabpanel" id="g-p2" aria-labelledby="g-t2" hidden><ol class="g-sub"><li>Open <b>Cursor Settings</b>, then <b>MCP</b></li><li>Press <b>Add new MCP server</b> and paste this, with your link in place of the example</li></ol><div class="g-code"><pre>{
+<div class="g-pane" role="tabpanel" id="g-p0" aria-labelledby="g-t0"><ol class="g-sub"><li>Open <a href="https://claude.ai/customize/connectors"><b>Connectors</b></a></li><li>Press <b>Add</b>, then <b>Add custom connector</b></li><li>Paste the address, press <b>Continue</b>, then <b>Add</b></li><li>Press <b>Connect</b>, sign in to Capybaroar and press <b>Allow</b></li></ol></div>
+<div class="g-pane" role="tabpanel" id="g-p1" aria-labelledby="g-t1" hidden><ol class="g-sub"><li>On the web, open <b>Plugins</b> and press <b>+</b></li><li>Pick <b>Add custom MCP server</b></li><li>Name it <b>Capybaroar</b>, paste the address and choose <b>OAuth</b></li><li>Sign in to Capybaroar and press <b>Allow</b></li></ol><p class="g-note">OpenAI lists this for Business, Enterprise and Edu plans.</p></div>
+<div class="g-pane" role="tabpanel" id="g-p2" aria-labelledby="g-t2" hidden><ol class="g-sub"><li>Open <b>Cursor Settings</b>, then <b>MCP</b></li><li>Press <b>Add new MCP server</b> and paste this, with your private link in place of the example</li></ol><div class="g-code"><pre>{
   &quot;mcpServers&quot;: {
     &quot;capybaroar&quot;: {
       &quot;url&quot;: &quot;https://app.capybaroar.com/api/mcp/cbr_your_key&quot;
     }
   }
 }</pre><button class="g-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
-<div class="g-pane" role="tabpanel" id="g-p3" aria-labelledby="g-t3" hidden><ol class="g-sub"><li>Paste this into your terminal, with your link in place of the example</li><li>Run <b>claude</b> and ask away</li></ol><div class="g-code"><pre>claude mcp add --transport http capybaroar https://app.capybaroar.com/api/mcp/cbr_your_key</pre><button class="g-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
+<div class="g-pane" role="tabpanel" id="g-p3" aria-labelledby="g-t3" hidden><ol class="g-sub"><li>Paste this into your terminal</li><li>Run <b>claude</b>, type <b>/mcp</b> and sign in to Capybaroar</li></ol><div class="g-code"><pre>claude mcp add --transport http capybaroar https://app.capybaroar.com/api/mcp</pre><button class="g-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div></div>
 </div></li>
 <li class="g-step"><span class="g-n">3</span><div class="g-b">
 <h3>Copy a prompt into your AI</h3>

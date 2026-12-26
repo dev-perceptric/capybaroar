@@ -7,10 +7,17 @@
    "cli": false,
    "title": "Add it to ChatGPT",
    "time": "about a minute",
-   "body": "In ChatGPT, open <b>Settings</b>, then <b>Apps &amp; Connectors</b>. Turn on <b>Developer mode</b>, press <b>Create</b>, name it Capybaroar and paste your link.",
-   "where": "Settings → Connectors → Create",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Custom connectors need a paid ChatGPT plan on the web."
+   "body": "In ChatGPT on the web, open <b>Plugins</b>, press <b>+</b> and pick <b>Add custom MCP server</b>. Name it Capybaroar, paste this address and choose <b>OAuth</b>.",
+   "where": "MCP server address",
+   "code": "https://app.capybaroar.com/api/mcp",
+   "note": "OpenAI lists this for Business, Enterprise and Edu plans, where an admin adds it. You may not see it on other plans.",
+   "group": "Assistants",
+   "auth": "signin",
+   "go": [
+    "Open ChatGPT",
+    "https://chatgpt.com/"
+   ],
+   "signin": "Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "claude": {
    "name": "Claude",
@@ -19,10 +26,17 @@
    "cli": false,
    "title": "Add it to Claude",
    "time": "about a minute",
-   "body": "In Claude, open <b>Settings</b>, then <b>Connectors</b>, and press <b>Add custom connector</b>. Name it Capybaroar and paste your link.",
-   "where": "Settings → Connectors → Add custom connector",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Works in Claude on the web, desktop and mobile once added."
+   "body": "On Claude’s <b>Connectors</b> page, press <b>Add</b>, then <b>Add custom connector</b>. Paste this address, press <b>Continue</b>, then <b>Add</b>.",
+   "where": "Connector address",
+   "code": "https://app.capybaroar.com/api/mcp",
+   "note": "Works on every Claude plan. Free plans hold one custom connector, and on Team and Enterprise an owner adds it first.",
+   "group": "Assistants",
+   "auth": "signin",
+   "go": [
+    "Open Claude connectors",
+    "https://claude.ai/customize/connectors"
+   ],
+   "signin": "Press <b>Connect</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "claude-code": {
    "name": "Claude Code",
@@ -31,10 +45,13 @@
    "cli": true,
    "title": "Add it to Claude Code",
    "time": "one command",
-   "body": "Run this in your terminal. Claude Code picks up the Capybaroar tools in your next session.",
+   "body": "Run this in your terminal.",
    "where": "Terminal",
-   "code": "claude mcp add --transport http capybaroar \\\n  https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Type /mcp inside Claude Code to check it is connected."
+   "code": "claude mcp add --transport http capybaroar https://app.capybaroar.com/api/mcp",
+   "note": "Type /mcp any time to check it is connected.",
+   "group": "Coding tools",
+   "auth": "signin",
+   "signin": "Open Claude Code, type <b>/mcp</b> and pick <b>capybaroar</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "claude-cowork": {
    "name": "Claude Cowork",
@@ -43,10 +60,17 @@
    "cli": false,
    "title": "Add it to Claude Cowork",
    "time": "about a minute",
-   "body": "In the Claude desktop app, open <b>Settings</b>, then <b>Connectors</b>, and press <b>Add custom connector</b>. Cowork can then use Capybaroar inside any task.",
-   "where": "Claude desktop → Settings → Connectors",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Give Cowork a whole job, like a month of posts, and check back later."
+   "body": "Cowork uses the same connectors as Claude. On the <b>Connectors</b> page, press <b>Add</b>, then <b>Add custom connector</b>. Paste this address, press <b>Continue</b>, then <b>Add</b>.",
+   "where": "Connector address",
+   "code": "https://app.capybaroar.com/api/mcp",
+   "note": "Already added it to Claude? Then Cowork has it too.",
+   "group": "Assistants",
+   "auth": "signin",
+   "go": [
+    "Open Claude connectors",
+    "https://claude.ai/customize/connectors"
+   ],
+   "signin": "Press <b>Connect</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "codex": {
    "name": "Codex",
@@ -55,10 +79,13 @@
    "cli": true,
    "title": "Add it to Codex",
    "time": "about a minute",
-   "body": "Add Capybaroar to <b>~/.codex/config.toml</b>, then start a new Codex session.",
-   "where": "~/.codex/config.toml",
-   "code": "[mcp_servers.capybaroar]\nurl = \"https://app.capybaroar.com/api/mcp/cbr_••••••••\"",
-   "note": "Codex lists connected tools when a session starts."
+   "body": "Run this in your terminal.",
+   "where": "Terminal",
+   "code": "codex mcp add capybaroar --url https://app.capybaroar.com/api/mcp",
+   "note": "Start a new Codex session so it picks up the tools.",
+   "group": "Coding tools",
+   "auth": "signin",
+   "signin": "Then run <b>codex mcp login capybaroar</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "cursor": {
    "name": "Cursor",
@@ -67,10 +94,12 @@
    "cli": false,
    "title": "Add it to Cursor",
    "time": "about a minute",
-   "body": "Open <b>Cursor Settings</b>, then <b>MCP</b>, and press <b>Add new server</b>. Or paste this into <b>~/.cursor/mcp.json</b>.",
+   "body": "Paste this into <b>~/.cursor/mcp.json</b>, with your link where it says PASTE_YOUR_MCP_LINK.",
    "where": "~/.cursor/mcp.json",
-   "code": "{\n  \"mcpServers\": {\n    \"capybaroar\": {\n      \"url\": \"https://app.capybaroar.com/api/mcp/cbr_••••••••\"\n    }\n  }\n}",
-   "note": "Ask in Agent mode so Cursor can call the tools."
+   "code": "{\n  \"mcpServers\": {\n    \"capybaroar\": {\n      \"url\": \"PASTE_YOUR_MCP_LINK\"\n    }\n  }\n}",
+   "note": "Ask in Agent mode so Cursor can call the tools.",
+   "group": "Coding tools",
+   "auth": "key"
   },
   "gemini-cli": {
    "name": "Gemini CLI",
@@ -79,10 +108,13 @@
    "cli": true,
    "title": "Add it to Gemini CLI",
    "time": "about a minute",
-   "body": "Add Capybaroar to <b>~/.gemini/settings.json</b>, then restart Gemini CLI.",
-   "where": "~/.gemini/settings.json",
-   "code": "{\n  \"mcpServers\": {\n    \"capybaroar\": {\n      \"httpUrl\": \"https://app.capybaroar.com/api/mcp/cbr_••••••••\"\n    }\n  }\n}",
-   "note": "Type /mcp in Gemini CLI to see the Capybaroar tools."
+   "body": "Run this in your terminal.",
+   "where": "Terminal",
+   "code": "gemini mcp add --transport http capybaroar https://app.capybaroar.com/api/mcp",
+   "note": "Type /mcp in Gemini CLI to see the Capybaroar tools.",
+   "group": "Coding tools",
+   "auth": "signin",
+   "signin": "Open Gemini CLI and type <b>/mcp auth capybaroar</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "github-copilot": {
    "name": "GitHub Copilot",
@@ -91,10 +123,17 @@
    "cli": false,
    "title": "Add it to GitHub Copilot",
    "time": "about a minute",
-   "body": "In VS Code, add this to <b>.vscode/mcp.json</b>, then switch Copilot Chat to <b>Agent</b> mode.",
+   "body": "Press <b>Add to VS Code</b>, or paste this into <b>.vscode/mcp.json</b>. Then switch Copilot Chat to <b>Agent</b> mode.",
    "where": ".vscode/mcp.json",
-   "code": "{\n  \"servers\": {\n    \"capybaroar\": {\n      \"type\": \"http\",\n      \"url\": \"https://app.capybaroar.com/api/mcp/cbr_••••••••\"\n    }\n  }\n}",
-   "note": "Press Start above the server name in mcp.json to connect."
+   "code": "{\n  \"servers\": {\n    \"capybaroar\": {\n      \"type\": \"http\",\n      \"url\": \"https://app.capybaroar.com/api/mcp\"\n    }\n  }\n}",
+   "note": "Press Start above the server name in mcp.json if it doesn’t connect by itself.",
+   "group": "Coding tools",
+   "auth": "signin",
+   "go": [
+    "Add to VS Code",
+    "https://vscode.dev/redirect/mcp/install?name=capybaroar&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.capybaroar.com%2Fapi%2Fmcp%22%7D"
+   ],
+   "signin": "VS Code opens your browser when it connects. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   },
   "windsurf": {
    "name": "Windsurf",
@@ -103,10 +142,12 @@
    "cli": false,
    "title": "Add it to Windsurf",
    "time": "about a minute",
-   "body": "Open <b>Windsurf Settings</b>, then <b>Cascade</b>, then <b>MCP servers</b>. Or paste this into <b>~/.codeium/windsurf/mcp_config.json</b>.",
+   "body": "Paste this into <b>~/.codeium/windsurf/mcp_config.json</b>, with your link where it says PASTE_YOUR_MCP_LINK.",
    "where": "mcp_config.json",
-   "code": "{\n  \"mcpServers\": {\n    \"capybaroar\": {\n      \"serverUrl\": \"https://app.capybaroar.com/api/mcp/cbr_••••••••\"\n    }\n  }\n}",
-   "note": "Refresh the server list in Cascade after saving."
+   "code": "{\n  \"mcpServers\": {\n    \"capybaroar\": {\n      \"serverUrl\": \"PASTE_YOUR_MCP_LINK\"\n    }\n  }\n}",
+   "note": "Refresh the server list in Cascade after saving.",
+   "group": "Coding tools",
+   "auth": "key"
   },
   "perplexity": {
    "name": "Perplexity",
@@ -115,10 +156,10 @@
    "cli": false,
    "title": "Add it to Perplexity",
    "time": "about a minute",
-   "body": "In the Perplexity app, open <b>Settings</b>, then <b>Connectors</b>, and add a custom connector with your link.",
-   "where": "Settings → Connectors",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Available in the Perplexity desktop app."
+   "body": "In Perplexity, open <b>Settings</b>, then <b>Connectors</b>, and add a <b>custom connector</b>. Choose <b>Remote</b> and paste your link.",
+   "note": "Custom connectors usually need a paid Perplexity plan.",
+   "group": "Assistants",
+   "auth": "key"
   },
   "manus": {
    "name": "Manus",
@@ -127,10 +168,10 @@
    "cli": false,
    "title": "Add it to Manus",
    "time": "about a minute",
-   "body": "In Manus, open <b>Settings</b>, then <b>Connectors</b>, and add a <b>custom MCP server</b> with your link.",
-   "where": "Settings → Connectors → Custom MCP",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Manus can run a whole posting plan as one task."
+   "body": "In Manus, open <b>Settings</b>, then <b>Integrations</b>, then <b>Custom MCP Servers</b>. Press <b>Add Server</b> and paste your link.",
+   "note": "Manus can run a whole posting plan as one task.",
+   "group": "Assistants",
+   "auth": "key"
   },
   "grok": {
    "name": "Grok",
@@ -139,10 +180,14 @@
    "cli": false,
    "title": "Add it to Grok",
    "time": "about a minute",
-   "body": "In Grok, open <b>Settings</b>, then <b>Connectors</b>, and add a custom connector with your link.",
-   "where": "Settings → Connectors",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Check that your Grok plan includes custom connectors."
+   "body": "On Grok’s <b>Connectors</b> page, press <b>New Connector</b>, then <b>Custom</b>. Name it Capybaroar and paste your link.",
+   "note": "Check that your Grok plan includes custom connectors.",
+   "group": "Assistants",
+   "auth": "key",
+   "go": [
+    "Open Grok connectors",
+    "https://grok.com/connectors"
+   ]
   },
   "n8n": {
    "name": "n8n",
@@ -152,9 +197,9 @@
    "title": "Add it to n8n",
    "time": "two minutes",
    "body": "Add an <b>MCP Client Tool</b> node to your AI Agent. Set <b>Endpoint</b> to your link and <b>Server Transport</b> to HTTP Streamable.",
-   "where": "MCP Client Tool → Endpoint",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "Run it on a schedule to post every new product automatically."
+   "note": "Run it on a schedule to post every new product automatically.",
+   "group": "Automation",
+   "auth": "key"
   },
   "mcp": {
    "name": "Any MCP client",
@@ -163,11 +208,14 @@
    "cli": true,
    "title": "Add it to your MCP client",
    "time": "about a minute",
-   "body": "Paste your link into any client that supports remote MCP servers over <b>Streamable HTTP</b>.",
-   "where": "Remote MCP server URL",
-   "code": "https://app.capybaroar.com/api/mcp/cbr_••••••••",
-   "note": "No install, no API key header. The key is part of the link.",
-   "href": "/mcp"
+   "body": "Add a remote MCP server over <b>Streamable HTTP</b> and paste this address.",
+   "where": "MCP server address",
+   "code": "https://app.capybaroar.com/api/mcp",
+   "note": "App can’t sign in? Make a private link in Capybaroar’s Settings, under API and MCP, and paste that instead.",
+   "href": "/mcp",
+   "group": "Automation",
+   "auth": "signin",
+   "signin": "If your app asks how to sign in, choose <b>OAuth</b>. Sign in to Capybaroar, or start a free 14-day trial. Pick your workspace and press <b>Allow</b>."
   }
  },
  "logos": {

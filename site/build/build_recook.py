@@ -102,7 +102,7 @@ build = f"""<!-- For builders -->
 <div class="bd2-tx">
 <h2 id="build-title">Build on the same calendar. <span>API, MCP and webhooks.</span></h2>
 <p>Your code and your AI use the same calendar as your team.</p>
-<p class="bd2-go"><a class="btn" href="/api">Read the API docs</a><a class="btn ghost" href="/mcp">Set up MCP</a></p>
+<p class="bd2-go"><a class="btn" href="/api">Read the API docs</a><a class="btn ghost" href="/mcp" data-connect>Set up MCP</a></p>
 </div>
 <div class="bd2-code"><p><b>Schedule a post</b><span>cURL</span></p><pre tabindex="0" aria-label="Example request"><code>{CURL.replace('"', "&quot;")}</code></pre><p class="bd2-ok">{ico("i-check-circle")}Goes on your calendar for Jan 12 at 9:00 AM</p></div>
 </div>

@@ -149,7 +149,7 @@ def mcp_live(spec):
 <div class="ml-status"><span class="ai-dot"></span><span class="ml-s0">Waiting for your AI</span><span class="ml-s1">Your AI is working</span><span class="ml-s2">Saved</span></div>
 </div>
 </div>
-<div class="ml-foot"><a class="btn" href="/mcp">Connect your AI{ico("i-arrow")}</a></div>
+<div class="ml-foot"><a class="btn" href="/mcp" data-connect>Connect your AI{ico("i-arrow")}</a></div>
 </div>
 </section>'''
 

@@ -138,19 +138,53 @@ def tour(keys, title):
 
 
 # ---------- Setup ----------
+KEYS = 'https://app.capybaroar.com/settings?tab=api'
+TEACH = """I use Capybaroar, a social media scheduler. Help me connect it to you as a remote MCP server, then use it for my social posts.
+
+- MCP server (Streamable HTTP): https://app.capybaroar.com/api/mcp
+- Sign-in: OAuth. I sign in to Capybaroar, pick a workspace and press Allow.
+- If you can't sign in with OAuth, I can make a private MCP link in Capybaroar, under Settings, then API and MCP. Tell me where to paste it, and don't ask me to put it in this chat.
+- Guide: https://capybaroar.com/mcp
+
+Once it's connected, start with list_channels. Save posts as drafts unless I ask you to schedule or publish them. If you can't connect to MCP servers, tell me."""
+
+
+def ask(key):
+    """A first thing to ask, for the way people use that app."""
+    dev = 'Use Capybaroar. Read CHANGELOG.md and draft launch posts for each of my channels.'
+    return {'cli': dev, 'ide': dev, 'flow': 'Use Capybaroar. Write a post for each new product and add it to my queue.'}.get(KIND.get(key), 'Use Capybaroar. Plan a week of posts about [your topic] and save them as drafts.')
+
+
+def how(key):
+    """The setup in a few plain sentences, for the FAQ."""
+    A = DATA['agents'][key]
+    first = '' if A['auth'] == 'signin' else 'In Capybaroar, open Settings, then API and MCP. Press Add, then API key, and copy the MCP link. '
+    text = f'{first}{A["body"]} {A.get("signin", "")}'.replace('this address', 'https://app.capybaroar.com/api/mcp')
+    if KIND.get(key) == 'cli':
+        text = text.replace('Run this in your terminal.', f'In your terminal, run {A["code"]}.')
+    return re.sub('<[^>]+>', '', text).strip()
+
+
 def setup(key):
+    """The three steps on an app's page. connect.js shows the same ones in the pop-up."""
     A = DATA['agents'][key]
     N = H.escape(A['name'])
-    prompt = {'cli': 'Use Capybaroar. Read CHANGELOG.md and draft launch posts for each of my channels.', 'ide': 'Use Capybaroar. Read CHANGELOG.md and draft launch posts for each of my channels.',
-              'flow': 'Use Capybaroar. Write a post for each new product and add it to my queue.'}.get(KIND.get(key), 'Use Capybaroar. Plan a week of posts about [your topic] and save them as drafts.')
     copy = lambda where, text, cls='': f'<div class="a-paste {cls}"><div><span>{H.escape(where)}</span><button type="button" class="btn ghost sm" data-copy="{H.escape(text)}">Copy</button></div><pre>{H.escape(text)}</pre></div>'  # noqa: E731
     step = lambda i, t, p, ui, note='': f'<article class="bt-2"><span class="hs-n">{i}</span><h3>{t}</h3><p>{p}</p>{ui}{f"<p class=a-note>{note}</p>" if note else ""}</article>'  # noqa: E731
+    btn = lambda t, u: f'<div class="a-get"><a class="btn" href="{H.escape(u)}">{H.escape(t)}</a></div>'  # noqa: E731
+    parts = [btn(*A['go']) if A.get('go') else '', copy(A['where'], A['code']) if A.get('code') else '']  # the button first only when it adds it in one click
+    add = (H.escape(A['title']), A['body'], ''.join(parts if A.get('go', [''])[0].startswith('Add to') else parts[::-1]), H.escape(A['note']))
+    if A['auth'] == 'key':
+        first = ('Get your private link', 'In <b>Settings</b>, open <b>API and MCP</b>. Press <b>Add</b>, then <b>API key</b>, and copy the <b>MCP link</b>. Keep it private, because it can post as you.', btn('Get my link', KEYS))
+        two = [first, add]
+    else:
+        two = [add, ('Sign in and press Allow', A['signin'], '')]
     return f'''<section id="connect-sec" class="band-gray a-setup" aria-labelledby="con-title"><div class="wrap">
 <header class="head"><h2 id="con-title">How do I connect Capybaroar <span>to {N}?</span></h2></header>
 <div class="bt">
-{step(1, "Copy your link", "In <b>Settings</b>, open <b>API and MCP</b> and press <b>New key</b>. Keep the link private, because it can post as you.", '<div class="a-get"><a class="btn" href="https://app.capybaroar.com/settings?tab=api">Get my MCP link</a></div>')}
-{step(2, H.escape(A["title"]), A["body"], copy(A["where"], A["code"]), H.escape(A["note"]))}
-{step(3, "Ask for something", "Write the job in your <b>AI Agent</b> node." if key == "n8n" else "Ask in plain words. It saves drafts unless you say to schedule.", copy("Try this", prompt, "say"))}
+{step(1, *two[0])}
+{step(2, *two[1])}
+{step(3, "Ask for something", "Write the job in your <b>AI Agent</b> node." if key == "n8n" else "Ask in plain words. It saves drafts unless you say to schedule.", copy("Try this", ask(key), "say"))}
 </div>
 </div></section>'''
 

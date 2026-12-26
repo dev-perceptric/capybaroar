@@ -1,3 +1,22 @@
+/* A link with data-connect="<app>" opens the "Connect your AI" pop-up (connect.js, loaded the first time it's needed).
+   With a new-tab click, or if the files don't load, it stays a normal link to the setup page. */
+(function(){
+var V='1', loading;
+function load(){
+ return loading||(loading=Promise.all([
+  new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='/connect.css?v='+V;l.onload=ok;l.onerror=no;document.head.appendChild(l)}),
+  new Promise(function(ok,no){var s=document.createElement('script');s.src='/connect.js?v='+V;s.onload=ok;s.onerror=no;document.head.appendChild(s)})
+ ]));
+}
+function link(e){return e.target.closest&&e.target.closest('a[data-connect]')}
+document.addEventListener('pointerover',function(e){if(link(e)) load().catch(function(){})});
+document.addEventListener('click',function(e){
+ var a=link(e); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||!window.HTMLDialogElement) return;
+ e.preventDefault();
+ load().then(function(){window.capyConnect(a.dataset.connect,a)}).catch(function(){location.href=a.href});
+});
+})();
+
 /* Menus: each dropdown becomes a wide sheet with grouped items and a live preview of the one you point at. */
 (function(){
 var nav=document.querySelector('.nav-links'); if(!nav) return;
@@ -45,7 +64,7 @@ var MK={
 };
 
 function preview(it, kind){
- var t=it.title, mock='', desc=it.desc, chips='', go='Open '+t;
+ var t=it.title, mock='', desc=it.desc, chips='', go='Open '+t, at='';
  if(kind==='channels'){
   var col=BRAND[t]||'#999';
   mock=MK.post(it.icon,col);
@@ -55,14 +74,14 @@ function preview(it, kind){
  } else if(kind==='agents'){
   mock=MK.chat(it.icon,t);
   desc='Connect '+t+' to Capybaroar and plan, write and schedule posts in plain words.';
-  go='Set up '+t;
+  go='Set up '+t; at=' data-connect="'+it.href.slice(1)+'"';
  } else if(kind==='platform'){
   mock=(MK[KIND[t]]||MK.doc)();
   desc=DESC[t]||it.small;
  } else {
   mock=(kind==='utilities'?MK.tool:MK.doc)();
  }
- return '<div class="mx-pv">'+mock+'<h4>'+t+'</h4><p>'+desc+'</p>'+chips+'<a class="mx-go" href="'+it.href+'">'+go+ARROW+'</a></div>';
+ return '<div class="mx-pv">'+mock+'<h4>'+t+'</h4><p>'+desc+'</p>'+chips+'<a class="mx-go" href="'+it.href+'"'+at+'>'+go+ARROW+'</a></div>';
 }
 
 [].slice.call(nav.querySelectorAll('.dd')).forEach(function(dd){
