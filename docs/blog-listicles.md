@@ -15,11 +15,11 @@ Bottom-of-funnel posts at `/blog/<slug>`, each a ranked list of tools with real 
 
 ## Rules
 
+- Section headings are plain labels with a few natural questions near the top. The full rule is "Article headings are plain labels, with a few natural questions" in the root `CLAUDE.md`.
 - Every price and feature comes from the captured text. If it isn't there, it isn't on the page.
 - Prices say "billed yearly" when the vendor shows a yearly price.
 - Capybaroar is #1 and gets honest cons like every other tool. Each post says it is our product.
 - When a post covers a job Capybaroar doesn't do (`social-listening-tools`), Capybaroar goes last, says plainly what it doesn't do, and the cover avoids the ranked list scene.
-- Every section heading except the numbered tools is a question people search, with the keyword in it ("What Is a LinkedIn Post Scheduler?", "How Much Do LinkedIn Post Schedulers Cost?"). The full rule is "Article headings are questions people search" in `CLAUDE.md`.
 - Every tool section opens with what the tool is: "{Tool} is a {kind}." The kinds live in `facts.json` (`kind`), worded from the vendor's own site.
 - Links are added by the build: Capybaroar's own pages (agent, inbox, analytics, link in bio, MCP, API, pricing, channel pages) where Capybaroar is reviewed, the channel pages and other lists where the intro and bottom line name them, once per page. Each post ends with 4 related lists.
 - Every post has a sticky contents list with a small sign-up card (a closed menu on phones) and a sign-up block after the comparison table.

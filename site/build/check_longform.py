@@ -65,8 +65,9 @@ def heads(fm, b):
     topic = (kw | toks(title) | toks(fm.get('tags', '').replace(',', ' ')) | toks(fm.get('tool', ''))) - {stem(g) for g in GENERIC} | (kw if not kw - {stem(g) for g in GENERIC} else set())
     phrase = [x for x in h2 if len(toks(x) & kw) >= max(1, round(len(kw) * .6))]
     if len(phrase) < 2: E.append(f'only {len(phrase)} ## headings carry the keyword, use at least 2')
-    plain = [x for x in h2 if not re.search(r'\?$|^How to |^Step \d|^\d', x, re.I)]
-    if plain: W.append(f'{len(plain)} of {len(h2)} ## headings are not a question people search: "{plain[0]}"')
+    if len(h2) > 4 and sum(fm.get('keyword', '').lower() in x.lower() for x in h2) > len(h2) * .7: W.append('nearly every ## repeats the exact keyword, vary a few')
+    asks = sum(x.endswith('?') for x in h2)
+    if asks > 4: W.append(f'{asks} ## headings are questions, keep 1 to 4 and make the rest plain labels')
     if len(set(x.lower() for x in h2)) < len(h2): E.append('two ## headings are the same')
     for x in h2:
         if not toks(x) & (topic | {stem(g) for g in GENERIC}): E.append(f'heading does not name its topic: "{x}"')

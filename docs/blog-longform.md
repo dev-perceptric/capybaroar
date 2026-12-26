@@ -38,7 +38,7 @@ publish: 2027-01-01T14:07:00Z                           set for you
 3. **4 to 8 `##` sections** in the order the reader needs them, with headings written for search (see below).
 4. **One helpful extra** that fits the topic: a table, steps, a copy block, prompts, a checklist or a small chart. Two or three is fine. Use what the topic earns.
 5. **Capybaroar where it truly helps**, in one `::capy` card plus 2 to 5 mentions in the text. **One sister product** in one `::product` card, where the reader would need it.
-6. **A last section** with one helpful next step and a warm final line. Call it `## Conclusion`, or give it a search heading when it holds real steps ("How Do You Get Started With Social Media Listening?").
+6. **A last section** with one helpful next step and a warm final line. Call it `## Conclusion`, or give it a search heading when it holds real steps ("How to Get Started With Social Media Listening").
 7. **`## FAQ`**: 3 to 5 questions people ask, 1 to 3 sentences each. New questions, not a repeat of the headings.
 
 Length: tutorials 700 to 1,200 words, guides 1,000 to 1,500, definitions 700 to 1,000, templates 900 to 1,800 (the templates
@@ -47,19 +47,19 @@ are most of it), reviews 1,000 to 1,500, pricing 700 to 1,100. Stop when the rea
 ## Headings for search
 
 Someone scanning Google, an AI answer or the contents list should know what each section holds without reading the post. So
-headings are the questions people type, word for word. Boring and repetitive is right. The full rule, with examples, is
-"Article headings are questions people search" in `CLAUDE.md`. Our list posts already do this ("What Is a LinkedIn Post
-Scheduler?", "Why Do You Need a LinkedIn Post Scheduler?").
+headings are plain and a little boring, and they use the words people type. Our list posts already do this ("What Is a
+LinkedIn Post Scheduler?", "Why Do You Need a LinkedIn Post Scheduler?"). Keep questions to 1 to 4 per post, mostly near the
+top, and make the rest plain labels. The full rule is "Article headings are plain labels, with a few natural questions" in the root `CLAUDE.md`.
 
 1. **The title has the keyword**, near the front, in a form people know: "How to X", "X: What It Is and How It Works", "X Pricing in 2027: Plans and Costs", "X Review: Features, Pricing, Pros and Cons", "25 X Templates".
-2. **Every `##` is a question people search.** Start with "What Is", "Why", "How Do You", "How Does", "How Much Does", "How Often", "When Should You", "Which", "Is", "Does" or "Can". "The plans" becomes "How Much Does Iconosquare Cost?", and "Write for one job" becomes "How Do You Write LinkedIn Posts for One Job Title?".
-3. **Most `##` headings carry the keyword** or a close form of it. Repeating it in every heading is fine, and the rest use the other searches people make around the topic.
-4. **These can stay as they are:** "How to ..." headings, steps ("Step 2: Choose Your Channels"), numbered items, `## FAQ` and `## Conclusion`.
+2. **Every `##` names its topic.** Read it alone. "The plans" could be about anything, and "Iconosquare Pricing Plans" can't. "Write for one job" becomes "How to Write LinkedIn Posts for One Job Title".
+3. **At least two `##` headings carry the keyword** or a close form of it. Aim for a third to a half of them, and use the other searches people make around the topic for the rest.
+4. **Use the shapes people search:** "What Is...", "How to...", "How Much Does...", "Why...", "When to...", "X vs Y", "X Examples", "X for Small Businesses", "Best Time to...", "Common X Mistakes". A step can be "Step 2: Choose Your Channels".
 5. **No clever lines.** Leave out metaphors, jokes, teasers, mottos and commands to the reader ("Book Wednesday first", "Let the scheduler hold the post back", "Draw it on one sheet of paper"). Leave out the second half after a comma, too ("The posting limit, explained").
 6. **Title Case for the title and `##`**, sentence case for `###`. Under 65 characters. No period at the end.
 7. **`###` and FAQ questions name the subject** as well: "Can I add more than 20 profiles to Iconosquare?" beats "Can I add more than 20 profiles?"
 8. **The first sentence under a heading answers it.** Google and AI tools quote that sentence, so it should make sense alone.
-9. **Card, checklist and prompt titles** say what's inside.
+9. **Card, checklist and prompt titles** follow the same rule: say what's inside.
 
 The keyword also belongs in the first 100 words and in `desc`. After that, write for the reader. If a sentence sounds odd with
 the keyword in it, take the keyword out.
