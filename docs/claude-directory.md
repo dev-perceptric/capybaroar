@@ -7,7 +7,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
 - **Name:** Capybaroar
 - **Server URL:** https://app.capybaroar.com/api/mcp
 - **Auth:** OAuth 2.0 (sign in with Capybaroar, PKCE, dynamic client registration)
-- **One-liner:** Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and 8 more networks, and see what worked.
+- **One-liner:** Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and 7 more networks, and see what worked.
 - **Description:**
 
   Capybaroar is a social media scheduler for teams and creators. Connect it to Claude and ask for a week of posts, a LinkedIn version of your latest article or a recap of last month's results.
@@ -20,7 +20,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
   - Attach pictures and videos from your media library.
   - Read your analytics: reach, engagement, top posts and the formats that work.
 
-  Networks: Instagram, Facebook, TikTok, LinkedIn profiles and Pages, YouTube, X, Threads, Pinterest, Bluesky, Mastodon and Discord.
+  Networks: Instagram, Facebook, TikTok, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon and Discord. YouTube isn't available through this connector: people post and reply there in Capybaroar itself.
 
   You sign in with your Capybaroar account and pick one workspace. Claude acts with your role and brand access, and every post goes through the same checks as the app (limits, required media, approvals). Remove the connection any time in Settings, API and MCP, Connected apps. Capybaroar has a free plan.
 

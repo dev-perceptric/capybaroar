@@ -136,19 +136,30 @@ per million reads after 10 million, downloads free; cloudflare.com/developer-pla
    `TOKEN_KEY`) in one encrypted tarball. A restored database is no use without them.
 3. A plain manifest with the dump's size, checksum, the Postgres image, and the row count of every table in `public`,
    `auth` and `storage`.
-4. rclone uploads them to `db/daily/` (newest 30 kept) and, on the first run of each month, `db/monthly/` (newest 12).
+4. rclone uploads them to `db/daily/` (newest 4 kept). There are no monthly copies.
 5. `rclone sync` of the Storage files volume (`MEDIA_DIR`) to `media/current/`. Files deleted or replaced on the
-   server move to `media/deleted/<date>/` and stay 30 days.
+   server move to `media/deleted/<date>/` and stay 3 days.
 6. `PING_URL` is called only when all of that worked: point a heartbeat monitor (Healthchecks.io, Better Stack) at it
    so a missed night alerts you.
+
+Why so short: the privacy policy says deleted data is gone from backups within 7 days, because YouTube's developer
+policies ask for it and one dump holds everyone's data. The price is that a mistake noticed after more than 4 days can't
+be undone from a backup. Provider snapshots of the server (OVH's automated backups) count too: keep them off, or under
+7 days.
+
+Moving from the old settings: remove any `KEEP_*` line from `backup.env`, change the bucket's default retention and
+rules as below, copy the new `backup.sh` up and run it once. It clears `db/monthly/` and all but 4 daily backups. Files
+already locked for 30 days stay until their lock ends, so wait for that before telling anyone 7 days.
 
 ### Storage (once)
 
 Backblaze B2, or any S3 store with object lock:
 
 1. Create a private bucket `capybaroar-backups` with **Object Lock on** (only possible when creating it) and a default
-   retention of 30 days. Add a lifecycle rule "Keep only the last version" (hidden versions are removed 1 day after
-   their lock ends). With the lock, nothing on the server can destroy a backup younger than 30 days, even with the key.
+   retention of 4 days. Add two lifecycle rules, for the prefixes `db/` and `media/deleted/`: hide files 4 days after
+   upload, delete them 1 day after hiding, so old copies go even when a nightly run fails. For `media/current/`: keep
+   only the last version. With the lock, nothing on the server can destroy a backup younger than 4 days, even with the
+   key.
 2. Create an application key for that bucket only, with `listBuckets, listFiles, readFiles, writeFiles` and **without**
    `deleteFiles`: the script's deletes only hide files.
 
@@ -194,7 +205,7 @@ up for the bucket and the same `backup.env` settings:
 ```sh
 export AGE_IDENTITY=~/capybaroar-backup.key
 ops/restore.sh list
-ops/restore.sh test latest            # or a name like capybaroar-2026-11-13T0317Z; FROM=monthly for monthly ones
+ops/restore.sh test latest            # or a name like capybaroar-2026-11-13T0317Z
 rm -rf ./restore                      # it holds decrypted data and secrets
 rclone cat --head 65536 b2:capybaroar-backups/media/current/<path> | file -    # one media file opens
 ```
@@ -215,7 +226,7 @@ Where it runs. The test needs the age private key, and the backup policy keeps t
 
 - **A second machine (keeps the policy as written).** Any small Linux box with Docker, age and rclone, a B2 key for the
   bucket with only `listBuckets, listFiles, readFiles`, the same `backup.env` and the age key.
-- **The VPS.** The key then lives on the server, so a break-in there could also read the last 30 days of backups and
+- **The VPS.** The key then lives on the server, so a break-in there could also read the last 4 days of backups and
   the saved secrets. Change rule 3 of the backup policy in the private repo and note the risk before doing this. The
   test also runs a second Postgres next to production for a few minutes: it needs free disk for about twice the
   dump's unpacked size (`MIN_FREE_GB`, default 10) and spare memory.

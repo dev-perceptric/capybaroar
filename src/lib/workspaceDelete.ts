@@ -9,6 +9,7 @@ import { storedPaths } from "./thumbRules";
 import { stored, withThumb } from "./media";
 import { record } from "./auditActor";
 import { partnerChannelEvent } from "./partnerHooks";
+import { auditLabel } from "./appOnly";
 
 // Deleting a workspace or an account (rules and order in retention.ts). The request removes everyone's access at
 // once; a "workspace_delete" job does the rest, so a slow network or Stripe never holds up the person.
@@ -63,7 +64,7 @@ export async function disconnectChannel(workspaceId: string, ch: Removing, by: P
   const { data, error } = await adminClient().from("channels").delete().eq("id", ch.id).eq("workspace_id", workspaceId).select("id");
   if (error) throw new Error(error.message);
   if (!data?.length) return false;
-  await record({ workspaceId, action: "channel.removed", target: { type: "channel", id: ch.id, label: ch.name }, meta: { network: ch.network, ...meta } }, by);
+  await record({ workspaceId, action: "channel.removed", target: { type: "channel", id: ch.id, label: auditLabel(ch.network, ch.name) }, meta: { network: ch.network, ...meta } }, by);
   await partnerChannelEvent("channel.lost", [{ id: ch.id, workspace_id: workspaceId, brand_id: ch.brand_id, network: ch.network, name: ch.name }]);
   return true;
 }

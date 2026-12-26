@@ -77,7 +77,7 @@ Show "Ready to buy" first, with the exact words the person used. If you aren't s
 
 The words people use are often small. "Asking for my office", "is this available in oak" and "do you do trade prices" are all worth a quick reply. We list more of them in [buying signals in social media comments](/blog/buying-signals-in-social-media-comments).
 
-If you've connected Capybaroar to Claude through its MCP server (the part that lets AI apps work with your account), you can skip the pasting. The assistant can read the open comments on the channels Capybaroar's [Inbox](/social-media-inbox) covers, such as Instagram, Facebook, LinkedIn Pages and YouTube, and suggest a reply to each.
+If you've connected Capybaroar to Claude through its MCP server (the part that lets AI apps work with your account), you can skip the pasting. The assistant can read the open comments on the channels Capybaroar's [Inbox](/social-media-inbox) covers, such as Instagram, Facebook and LinkedIn Pages (YouTube comments stay in Capybaroar), and suggest a reply to each.
 
 ::capy inbox | Find buying questions in your comments | Comments from your channels arrive in one list, and Suggest reply writes a first draft in your brand's voice for you to edit and send. | /social-media-inbox | See the inbox
 

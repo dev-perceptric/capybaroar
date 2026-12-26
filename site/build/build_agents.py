@@ -43,6 +43,7 @@ def agent_faq(key, A):
         (f'How do I connect Capybaroar to {n}?', AI.how(key)),
         ('Is it on every plan?', 'Yes. Every plan includes the MCP link. Plan limits like brands and channels still apply.'),
         (f'Will {n} post without asking me?', 'It saves drafts unless you ask it to schedule or post now. If a brand needs approval, posts wait for an owner, an admin or the client.'),
+        (f'Can {n} use my YouTube channel?', f"No. YouTube stays inside Capybaroar, so {n} can't see your YouTube channel, videos, comments or results, and can't post or reply there. A person on your team reviews every YouTube upload and reply in Capybaroar."),
         ('Does it use my Capybaroar AI credits?', f'Writing in {n} uses {n}. Capybaroar credits are only spent when you make pictures or videos in Capybaroar, or use its own agent.'),
         ('Can it handle hundreds of posts?', 'Yes. It creates up to 25 posts per call, so a month of posts takes a few calls. Each post is checked on its own, so one bad post does not stop the rest.'),
         ('How do I disconnect it?', 'In Capybaroar, open Settings, then API and MCP, and ' + ('remove it from Connected apps. It stops working right away.' if A['auth'] == 'signin' else 'delete the key. The link stops working right away.')),

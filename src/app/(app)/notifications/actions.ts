@@ -7,6 +7,7 @@ import { retryIds, seenTime, type BellGroup } from "@/lib/notificationGroups";
 import { retryPost } from "@/lib/posts";
 import { record } from "@/lib/auditActor";
 import { adminClient } from "@/lib/supabase/server";
+import { auditLabel } from "@/lib/appOnly";
 
 // The bell in the sidebar (src/components/NotificationBell.tsx). Read state is the app's only: not in the API or MCP.
 
@@ -39,7 +40,7 @@ export async function retryGroup(postIds: string[], channelId: string): Promise<
   }
   if (done) {
     const { data: ch } = await adminClient().from("channels").select("name, network").eq("id", channelId).eq("workspace_id", ctx.workspaceId).maybeSingle();
-    await record({ workspaceId: ctx.workspaceId, action: "post.retried", target: { type: "channel", id: channelId, label: (ch?.name as string | undefined) ?? null }, meta: { posts: done, failed: failed.length, network: (ch?.network as string | undefined) ?? null } }, ctx);
+    await record({ workspaceId: ctx.workspaceId, action: "post.retried", target: { type: "channel", id: channelId, label: auditLabel(ch?.network, ch?.name as string | undefined) }, meta: { posts: done, failed: failed.length, network: (ch?.network as string | undefined) ?? null } }, ctx);
   }
   return { done, failed };
 }

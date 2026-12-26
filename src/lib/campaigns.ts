@@ -47,16 +47,16 @@ export async function assertCampaign(workspaceId: string, id: string, brandId: s
   if (!fitsBrand(data.brand_id as string | null, brandId)) throw new Error("That campaign belongs to another brand");
 }
 
-/** Each campaign's posts by status and the engagements of what went out. */
-export async function campaignCounts(workspaceId: string, ids: string[]): Promise<Record<string, CampaignCounts>> {
+/** Each campaign's posts by status and the engagements of what went out, without those of the `skip` channels. */
+export async function campaignCounts(workspaceId: string, ids: string[], skip: ReadonlySet<string> = new Set()): Promise<Record<string, CampaignCounts>> {
   if (!ids.length) return {};
-  const { data, error } = await adminClient().from("posts").select("campaign_id, status, post_targets(post_metrics(engagement))").eq("workspace_id", workspaceId).in("campaign_id", ids);
+  const { data, error } = await adminClient().from("posts").select("campaign_id, status, post_targets(channel_id, post_metrics(engagement))").eq("workspace_id", workspaceId).in("campaign_id", ids);
   if (error) throw new Error(error.message);
-  type Row = { campaign_id: string | null; status: string; post_targets: { post_metrics: { engagement: number | null } | { engagement: number | null }[] | null }[] };
+  type Row = { campaign_id: string | null; status: string; post_targets: { channel_id: string; post_metrics: { engagement: number | null } | { engagement: number | null }[] | null }[] };
   const rows = ((data ?? []) as unknown as Row[]).map((p) => ({
     campaign_id: p.campaign_id,
     status: p.status,
-    engagement: p.post_targets.reduce((s, t) => s + [t.post_metrics ?? []].flat().reduce((a, m) => a + (m.engagement ?? 0), 0), 0),
+    engagement: p.post_targets.filter((t) => !skip.has(t.channel_id)).reduce((s, t) => s + [t.post_metrics ?? []].flat().reduce((a, m) => a + (m.engagement ?? 0), 0), 0),
   }));
   return Object.fromEntries(countCampaigns(rows));
 }

@@ -6,6 +6,7 @@
 // Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { RETENTION, accountPlan, cutoffs, deleteWorkspaceWith, expired, revokeBlocked, type ChannelRef, type DeleteSteps } from "../src/lib/retention";
 import { PROVIDERS } from "../src/lib/providers";
 import type { Secret } from "../src/lib/providers/types";
@@ -33,10 +34,21 @@ test("agent chats go 365 days after their last message, or after being made when
   assert.equal(expired.agentChat({ created_at: ago(364 * DAY), last_message_at: null }, NOW), false);
 });
 
-test("finished jobs go after 30 days; waiting or running jobs never do", () => {
-  assert.equal(expired.job({ done_at: ago(29 * DAY) }, NOW), false);
-  assert.equal(expired.job({ done_at: ago(31 * DAY) }, NOW), true);
+test("finished jobs go after 2 days; waiting or running jobs never do", () => {
+  assert.equal(expired.job({ done_at: ago(DAY) }, NOW), false);
+  assert.equal(expired.job({ done_at: ago(2 * DAY + 1000) }, NOW), true);
   assert.equal(expired.job({ done_at: null }, NOW), false);
+});
+
+test("with backups counted, a removed channel is gone within 7 days and stale YouTube data within 30", () => {
+  const sh = readFileSync(new URL("../ops/backup.sh", import.meta.url), "utf8");
+  const keep = (k: string) => Number(new RegExp(`^${k}="\\$\\{${k}:-(\\d+)\\}"`, "m").exec(sh)?.[1]);
+  assert.equal(keep("KEEP_MONTHLY"), 0);
+  // One more day for the storage's own clean-up of hidden files.
+  const backups = Math.max(keep("KEEP_DAILY"), keep("KEEP_DELETED_DAYS")) + 1;
+  assert.ok(RETENTION.jobsDoneDays + backups <= 7);
+  assert.ok(RETENTION.errorsDays + backups <= 7);
+  for (const cut of [cutoffs(NOW).youtubeInbox, cutoffs(NOW).youtubeLost]) assert.ok(NOW.getTime() - cut.getTime() + backups * DAY <= 30 * DAY);
 });
 
 const ch = (id: string, network: string, accountId: string, workspaceId = "w1"): ChannelRef => ({ id, workspaceId, network, accountId });

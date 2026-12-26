@@ -9,7 +9,7 @@ product: arrowsterr
 cover: {"type": "flow", "from": ["claude"], "to": ["instagram", "linkedin", "tiktok"]}
 publish: 2027-01-22T10:49:00Z
 ---
-If you want your own code to put posts on 14 networks, the Capybaroar REST API lets you do it with one key and one kind of request. This review covers what it handles well, where it stops, and who'd be happier with something else.
+If you want your own code to put posts on 13 networks, the Capybaroar REST API lets you do it with one key and one kind of request. This review covers what it handles well, where it stops, and who'd be happier with something else.
 
 Capybaroar is our own tool, so weigh that as you read. We've based this on the public docs and API page, and we've listed the gaps as plainly as the strengths.
 
@@ -81,6 +81,7 @@ The Capybaroar API can't connect channels, upload files from your computer or ed
 - **Files need a public link.** You can't send a file straight from your computer. Files can be up to 250 MB, or 100 MB for a PDF.
 - **Published posts can't be edited.** You can delete them, on networks that allow it.
 - **Requests that time out need care.** The docs don't describe a way to mark a request as a repeat. If a `POST` times out, look for the post with `GET /posts` before you send it again, or you could end up with two.
+- **YouTube isn't in the API.** You upload videos and answer comments there in the app, so a person reviews each one first.
 - **Some networks send few numbers.** `/analytics` can only return what the networks share. TikTok, Discord, Telegram and WordPress don't send post results to Capybaroar yet.
 
 ## Capybaroar API Rate Limits and Size Limits

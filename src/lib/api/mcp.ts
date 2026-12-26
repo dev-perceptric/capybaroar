@@ -36,7 +36,7 @@ const POST_PROPS: Json = {
   settings: {
     type: "object",
     additionalProperties: { type: "object", additionalProperties: { type: "string" } },
-    description: 'Network settings by channel id, like {"<channel id>": {"first_comment": "..."}}. list_channels lists each channel\'s settings and which are required. YouTube: playlist takes a playlist\'s name or id, captions the text of an SRT or VTT file (set language too), cover a picture\'s id.',
+    description: 'Network settings by channel id, like {"<channel id>": {"first_comment": "..."}}. list_channels lists each channel\'s settings and which are required. cover takes a picture\'s id.',
   },
 };
 
@@ -48,7 +48,7 @@ export const TOOLS: Tool[] = [
   {
     name: "list_channels",
     title: "List channels",
-    description: "Connected social channels with their id, network, character limit and the settings each network takes. Call this before writing posts.",
+    description: "Connected social channels with their id, network, character limit and the settings each network takes. Call this before writing posts. YouTube channels aren't listed: people post to YouTube and answer its comments in Capybaroar themselves.",
     inputSchema: { type: "object", properties: { brand_id: { type: "string", description: "Only this brand's channels" } } },
     annotations: read,
   },

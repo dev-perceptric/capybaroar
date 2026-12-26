@@ -114,7 +114,11 @@ export async function itemChannel(workspaceId: string, id: string): Promise<stri
 
 /** Open items in the workspace (or these brands), for the sidebar. */
 export async function openCount(workspaceId: string, scope: string[] | null = null): Promise<number> {
-  const ids = await channelsIn(workspaceId, scope);
+  return openIn(workspaceId, await channelsIn(workspaceId, scope));
+}
+
+/** Open items on these channels (null: every channel). */
+export async function openIn(workspaceId: string, ids: string[] | null): Promise<number> {
   if (ids && !ids.length) return 0;
   let q = adminClient().from("inbox_items").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("status", "open").eq("mine", false);
   if (ids) q = q.in("channel_id", ids);

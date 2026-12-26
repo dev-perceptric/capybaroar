@@ -139,7 +139,6 @@ export function StepPanel({ step: s, body, networks, onChange }: { step: Step; b
           ))}
         </ul>
       </Field>
-      {s.kind === "hide" && networks.some((n) => networkOf(n).inbox?.hideOnce) ? <p className="text-[12px] text-muted">YouTube removes hidden comments permanently.</p> : null}
     </>
   ) : null;
 }

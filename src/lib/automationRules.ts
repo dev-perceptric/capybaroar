@@ -61,7 +61,8 @@ export const LIMITS = { steps: 30, depth: 3, keywords: 20, keyword: 60, text: 20
 // Where it works -----------------------------------------------------------------------------------------------------
 
 // X is left out: every read and reply there costs money, and X wants its own approval for automatic replies.
-const ALL: NetworkId[] = ["facebook", "instagram", "threads", "linkedin-page", "youtube", "bluesky", "mastodon"];
+// YouTube is left out: a person writes or approves every reply there (appOnly.ts).
+const ALL: NetworkId[] = ["facebook", "instagram", "threads", "linkedin-page", "bluesky", "mastodon"];
 const WHERE: Record<TriggerKind, NetworkId[]> = { comment: ALL, mention: ["bluesky", "mastodon"], message: ["facebook", "instagram", "mastodon"], published: ALL, engagement: ALL };
 
 /** Whether a trigger works on a network. `metaMessages`: Facebook and Instagram messages are read (Meta approved the app). */

@@ -19,17 +19,19 @@ import { adminClient } from "../supabase/server";
 import { analytics, suggestedTimes } from "../analytics";
 import { unpublishPost } from "../unpublish";
 import { UnpublishError } from "../unpublisher";
+import { APP_ONLY_POST, appOnlyIds, hasAppOnly, isAppOnly, outsideChannels, outsidePost } from "../appOnly";
 import { ApiError, isId } from "./input";
 import type { PostFields } from "./input";
 import type { ApiChannel, ApiChannelGroup, ApiCredits, ApiCtx, ApiGeneration, ApiInboxItem, ApiMedia, ApiPost, Ops } from "./types";
 import { listGroups } from "../channelGroups";
 import { groupChannels } from "../groupRules";
 import { postTarget, record, runAs, type Actor } from "../auditActor";
-import { channelsIn, getThread, inboxErrors, itemChannel, listThreads, openCount, replyTo, setLiked, setThreadStatus, suggestReply, type Item } from "../inbox";
+import { getThread, inboxErrors, itemChannel, listThreads, openIn, replyTo, setLiked, setThreadStatus, suggestReply, type Item } from "../inbox";
 import { providerOf } from "../providers";
 
 // The API's actions on the real workspace. Every write goes through savePost, the same checks the calendar runs:
-// character limits, required settings, media, plan limits, brands and approvals.
+// character limits, required settings, media, plan limits, brands and approvals. YouTube stays in the app (appOnly.ts):
+// its channels, posts, comments and results aren't here to read, and nothing here can act on it.
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const EDITABLE = ["draft", "review", "scheduled", "failed"];
@@ -113,6 +115,12 @@ export function apiActor(ctx: Pick<ApiCtx, "keyId" | "userId" | "via">): Actor {
   return { id: ctx.userId, kind: ctx.keyId === "agent" ? "user" : ctx.via === "oauth" ? "app" : "api", label: null };
 }
 
+/** Throws when a post also goes to YouTube: only people in the app change those (the agent's attach_when_done). */
+export async function assertOutsidePost(workspaceId: string, postId: string) {
+  const [p, channels] = await Promise.all([getPost(workspaceId, postId), listChannels(workspaceId)]);
+  if (p && hasAppOnly(p, appOnlyIds(channels))) throw new ApiError(403, "forbidden", APP_ONLY_POST);
+}
+
 /** Every action runs as the request's actor, so the lib functions it reaches record it as the API or an app. */
 export function realOps(ctx: ApiCtx): Ops {
   // A brand key (partner API) gets a second lock that checks every id and answer against its one brand.
@@ -154,15 +162,24 @@ function opsFor(ctx: ApiCtx): Ops {
     if (!mayUseBrand(ctx, brandId)) throw notFound("Brand");
     return [brandId];
   };
+  // Every list of channels below comes from here, so a YouTube channel is never shown and its id is never accepted.
+  const channelsFor = async (brandIds: string[] | null) => outsideChannels(await listChannels(ctx.workspaceId, brandIds));
+  const hiddenIds = async () => appOnlyIds(await listChannels(ctx.workspaceId));
   const load = async (id: string) => {
-    const p = await getPost(ctx.workspaceId, id);
-    if (!p || !mayUseBrand(ctx, p.brand_id)) throw notFound("Post");
-    return p;
+    const [p, hidden] = await Promise.all([getPost(ctx.workspaceId, id), hiddenIds()]);
+    const seen = p && mayUseBrand(ctx, p.brand_id) ? outsidePost(p, hidden) : null;
+    if (!seen) throw notFound("Post");
+    return { post: seen, locked: hasAppOnly(p!, hidden) };
+  };
+  const loadToChange = async (id: string) => {
+    const { post, locked } = await load(id);
+    if (locked) throw new ApiError(403, "forbidden", APP_ONLY_POST);
+    return post;
   };
   // publish_at "best": the next of the workspace's best hours, at least 30 minutes from now.
   const resolveBest = async <F extends { publishAt?: string | null }>(f: F): Promise<F> => {
     if (f.publishAt !== "best") return f;
-    const at = nextBestTime(await suggestedTimes(ctx.workspaceId, ctx.timezone, 7), ctx.timezone);
+    const at = nextBestTime(await suggestedTimes(ctx.workspaceId, ctx.timezone, 7, (await channelsFor(null)).map((c) => c.id)), ctx.timezone);
     if (!at) throw new ApiError(400, "invalid_request", "There aren't enough results yet to know the best times. Send a time, or use mode queue.");
     return { ...f, publishAt: at.toISOString() };
   };
@@ -183,12 +200,12 @@ function opsFor(ctx: ApiCtx): Ops {
     }
   };
   const save = async (input: SaveInput) => {
-    const channels = new Map((await listChannels(ctx.workspaceId, ctx.brandIds)).map((c) => [c.id, c]));
+    const channels = new Map((await channelsFor(ctx.brandIds)).map((c) => [c.id, c]));
     for (const t of input.targets) if (!channels.has(t.channelId)) throw new ApiError(400, "invalid_request", `Channel ${t.channelId} isn't in this workspace. Use an id from list_channels.`);
     checkSettings(channels, Object.fromEntries(input.targets.map((t) => [t.channelId, t.settings])));
     await checkFiles([...input.mediaIds, ...input.targets.map((t) => t.settings.cover ?? ""), ...(input.thread ?? []).flatMap((p) => p.mediaIds)]);
     const r = await savePost(ctx.workspaceId, ctx.userId, input, actor);
-    return toPost(await load(r.id));
+    return toPost((await load(r.id)).post);
   };
   const targetsOf = (channelIds: string[], f: PostFields, cur?: PostRow) => {
     const before = new Map((cur?.post_targets ?? []).map((t) => [t.channel_id, t]));
@@ -201,18 +218,15 @@ function opsFor(ctx: ApiCtx): Ops {
     }));
   };
 
-  // The Inbox, like its screen: the channels of the brands the key may use (channelsIn; null is every channel), and
-  // a message only through its channel. Anything else is "not found".
-  const inboxScope = () => channelsIn(ctx.workspaceId, ctx.brandIds);
+  // The Inbox: the channels of the brands the key may use, and a message only through its channel. Anything else is
+  // "not found".
+  const inboxScope = async () => (await channelsFor(ctx.brandIds)).map((c) => c.id);
   const inboxChannel = async (channelId: string) => {
-    const ids = await inboxScope();
-    const ok = ids ? ids.includes(channelId) : (await listChannels(ctx.workspaceId)).some((c) => c.id === channelId);
-    if (!ok) throw notFound("Channel");
+    if (!(await inboxScope()).includes(channelId)) throw notFound("Channel");
   };
   const inboxItem = async (itemId: string) => {
     const ch = await itemChannel(ctx.workspaceId, itemId);
-    const ids = ch ? await inboxScope() : null;
-    if (!ch || (ids && !ids.includes(ch))) throw notFound("Message");
+    if (!ch || !(await inboxScope()).includes(ch)) throw notFound("Message");
   };
 
   const oneMedia = async (mediaId: string): Promise<ApiMedia | null> => {
@@ -241,22 +255,23 @@ function opsFor(ctx: ApiCtx): Ops {
       return list.filter((b) => mayUseBrand(ctx, b.id)).map((b) => ({ id: b.id, name: b.name, needs_approval: b.needs_approval, website: flags.get(b.id)?.website ?? null, has_style: flags.get(b.id)?.hasStyle ?? false }));
     },
     async channels(brandId) {
-      return (await listChannels(ctx.workspaceId, scopeFor(brandId))).map(toChannel);
+      return (await channelsFor(scopeFor(brandId))).map(toChannel);
     },
     async channelGroups(): Promise<ApiChannelGroup[]> {
-      const [groups, channels] = await Promise.all([listGroups(ctx.workspaceId, ctx.brandIds), listChannels(ctx.workspaceId, ctx.brandIds)]);
+      const [groups, channels] = await Promise.all([listGroups(ctx.workspaceId, ctx.brandIds), channelsFor(ctx.brandIds)]);
       return groups.map((g) => ({ id: g.id, name: g.name, brand_id: g.brand_id, channel_ids: groupChannels(g, channels) })).filter((g) => g.channel_ids.length);
     },
     async campaigns() {
       const all = await listCampaigns(ctx.workspaceId, ctx.brandIds);
-      const counts = await campaignCounts(ctx.workspaceId, all.map((c) => c.id));
+      const counts = await campaignCounts(ctx.workspaceId, all.map((c) => c.id), await hiddenIds());
       return all.map((c) => ({ id: c.id, name: c.name, color: c.tone, brand_id: c.brand_id, ...(counts[c.id] ?? { scheduled: 0, published: 0, failed: 0, drafts: 0, engagements: 0 }) }));
     },
     async posts(from, to, brandId) {
-      return (await postsBetween(ctx.workspaceId, from, to, scopeFor(brandId))).map(toPost);
+      const [list, hidden] = await Promise.all([postsBetween(ctx.workspaceId, from, to, scopeFor(brandId)), hiddenIds()]);
+      return list.flatMap((p) => outsidePost(p, hidden) ?? []).map(toPost);
     },
     async post(id) {
-      return toPost(await load(id));
+      return toPost((await load(id)).post);
     },
     async create(f) {
       f = await resolveBest(f);
@@ -264,7 +279,7 @@ function opsFor(ctx: ApiCtx): Ops {
     },
     async update(id, f) {
       f = await resolveBest(f);
-      const cur = await load(id);
+      const cur = await loadToChange(id);
       if (!EDITABLE.includes(cur.status)) throw new ApiError(409, "conflict", "This post is already published");
       const mode = f.mode ?? (cur.status === "draft" ? "draft" : "schedule");
       const publishAt = f.publishAt !== undefined ? f.publishAt : cur.publish_at;
@@ -273,7 +288,7 @@ function opsFor(ctx: ApiCtx): Ops {
       return save({ id, text: f.text ?? cur.text, mediaIds: f.mediaIds ?? cur.media_ids ?? [], thread: f.thread ?? threadOf(cur.thread), campaignId: f.campaignId, targets: targetsOf(channelIds, f, cur), publishAt, mode });
     },
     async remove(id) {
-      const cur = await load(id);
+      const cur = await loadToChange(id);
       if (cur.status === "publishing") throw new ApiError(409, "conflict", "This post is going out right now. Try again in a minute.");
       await assertPostAccess(ctx.workspaceId, id, ctx.brandIds);
       const target = await postTarget(ctx.workspaceId, id);
@@ -321,7 +336,7 @@ function opsFor(ctx: ApiCtx): Ops {
       await testWebhook(ctx.workspaceId, id);
     },
     async unpublish(id, channelIds) {
-      const cur = await load(id);
+      const cur = await loadToChange(id);
       const inPost = new Set(cur.post_targets.map((t) => t.channel_id));
       const missing = (channelIds ?? []).find((c) => !inPost.has(c));
       if (missing) throw new ApiError(400, "invalid_request", `Channel ${missing} isn't in this post`);
@@ -337,9 +352,9 @@ function opsFor(ctx: ApiCtx): Ops {
       }
     },
     async retry(id, channelIds, fixes = {}) {
-      await load(id);
+      await loadToChange(id);
       const settings = Object.fromEntries(Object.entries(fixes).map(([c, f]) => [c, f.settings ?? {}]));
-      checkSettings(new Map((await listChannels(ctx.workspaceId, ctx.brandIds)).map((c) => [c.id, c])), settings);
+      checkSettings(new Map((await channelsFor(ctx.brandIds)).map((c) => [c.id, c])), settings);
       await checkFiles(Object.values(settings).map((x) => x.cover ?? ""));
       try {
         await retryPost(ctx.workspaceId, ctx.userId, id, channelIds, actor, fixes);
@@ -347,10 +362,12 @@ function opsFor(ctx: ApiCtx): Ops {
         if (e instanceof RetryError) throw new ApiError(e.code === "conflict" ? 409 : 400, e.code, e.message);
         throw e;
       }
-      return toPost(await load(id));
+      return toPost((await load(id)).post);
     },
     async notifications(q) {
-      return listNotifications(ctx.workspaceId, scopeFor(q.brandId), q);
+      // A page can hold fewer than its limit: YouTube events are left out after it's cut, so the cursor still works.
+      const page = await listNotifications(ctx.workspaceId, scopeFor(q.brandId), q);
+      return { ...page, notifications: page.notifications.filter((n) => !isAppOnly(n.network)) };
     },
     async media() {
       return (await listMedia(ctx.workspaceId, mediaScope)).map((m) => ({ id: m.id, name: m.name, mime: m.mime, size: m.size, alt: m.alt, created_at: m.created_at, preview_url: m.thumb, brand_id: m.brand_id ?? null }));
@@ -364,7 +381,8 @@ function opsFor(ctx: ApiCtx): Ops {
     },
     async inbox(q) {
       if (q.channelId) await inboxChannel(q.channelId);
-      const [ids, channels] = await Promise.all([inboxScope(), listChannels(ctx.workspaceId, ctx.brandIds)]);
+      const channels = await channelsFor(ctx.brandIds);
+      const ids = channels.map((c) => c.id);
       // Errors only for channels whose network has an Inbox that's switched on, like the Inbox screen.
       const reading = channels.filter((c) => {
         const box = providerOf(c.network)?.inbox;
@@ -372,7 +390,7 @@ function opsFor(ctx: ApiCtx): Ops {
       });
       const [rows, open, errors] = await Promise.all([
         listThreads(ctx.workspaceId, { status: q.status, channelIds: ids, channelId: q.channelId, kind: q.kind }),
-        openCount(ctx.workspaceId, ctx.brandIds),
+        openIn(ctx.workspaceId, ids),
         inboxErrors(reading.map((c) => c.id)),
       ]);
       return { threads: rows.map((r) => ({ channel_id: r.channelId, thread_id: r.threadId, last: toInboxItem(r.last), count: r.count, open_count: r.open })), open_count: open, errors };
@@ -402,9 +420,9 @@ function opsFor(ctx: ApiCtx): Ops {
       await setThreadStatus(ctx.workspaceId, channelId, threadId, status);
     },
     async analytics(days, channelId) {
-      const allowed = await listChannels(ctx.workspaceId, ctx.brandIds);
+      const allowed = await channelsFor(ctx.brandIds);
       if (channelId && !allowed.some((c) => c.id === channelId)) throw notFound("Channel");
-      const scope = channelId ?? (ctx.brandIds ? allowed.map((c) => c.id) : null);
+      const scope = channelId ?? allowed.map((c) => c.id);
       const a = await analytics(ctx.workspaceId, ctx.timezone, days, scope);
       const t = (x: typeof a.current) => ({ posts: x.posts, reach: x.views, engagements: x.engagement, engagement_rate: x.rate, posts_with_results: x.withStats });
       const enough = a.best.reduce((s, c) => s + c.posts, 0) >= 10;

@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { isAppOnly } from "./appOnly";
 import { pickBest, pickPopular } from "./queue";
 
 type Metrics = { views: number | null; reach: number | null; impressions: number | null; likes: number | null; comments: number | null; shares: number | null; saves: number | null; clicks: number | null; engagement: number };
@@ -127,7 +128,8 @@ export async function popularTimes(timeZone: string): Promise<Record<string, { d
   const byNetwork = new Map<string, P[]>();
   for (const r of (data ?? []) as unknown as P[]) {
     const n = one(r.channels)?.network;
-    if (n) byNetwork.set(n, [...(byNetwork.get(n) ?? []), r]);
+    // YouTube results are never added up across different people's channels.
+    if (n && !isAppOnly(n)) byNetwork.set(n, [...(byNetwork.get(n) ?? []), r]);
   }
   const value = Object.fromEntries([...byNetwork].map(([n, rows]) => [n, pickPopular(bestCells(rows, timeZone))]).filter(([, v]) => (v as unknown[]).length));
   popular.set(timeZone, { at: Date.now(), value });
@@ -135,8 +137,8 @@ export async function popularTimes(timeZone: string): Promise<Record<string, { d
 }
 
 /** The best `n` slots (3 by default), once there's enough data to mean something (10 posts with results). */
-export async function suggestedTimes(workspaceId: string, timeZone: string, n = 3) {
-  return pickBest(await bestTimes(workspaceId, timeZone), n);
+export async function suggestedTimes(workspaceId: string, timeZone: string, n = 3, channels: Channels = null) {
+  return pickBest(await bestTimes(workspaceId, timeZone, channels), n);
 }
 
 /** The last `days` days up to now, or a fixed `span` (a report's whole days); either is compared with the same length before it. */

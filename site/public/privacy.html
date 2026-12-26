@@ -25,7 +25,7 @@
 <main id="main" class="wrap doc">
 <div class="fg doc-fg" data-fig="doors" aria-hidden="true"></div>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated November 13, 2026</p>
+<p class="muted">Last updated December 26, 2026</p>
 <p>This policy explains what Capybaroar (run by Perceptric) collects and how we use it.</p>
 <h2>What we collect</h2>
 <ul><li>Account details: name, email, password (stored hashed).</li>
@@ -37,22 +37,44 @@
 <p>We use your data to run the service: to publish your posts, show analytics, send account emails and handle billing. We don&rsquo;t sell your data.</p>
 <h2>Data from social networks</h2>
 <p>We use the data a network gives us only to publish and manage posts and show analytics for you. Capybaroar&rsquo;s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<h2>YouTube</h2>
+<h2 id="youtube">YouTube</h2>
 <p>Capybaroar uses YouTube API Services. When you connect a YouTube channel, you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google&rsquo;s handling of your data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<p>With your permission we use your YouTube data to: upload the videos you schedule with the title, description, visibility and thumbnail you choose (youtube.upload); show your channel&rsquo;s name, picture and subscriber count, and the views, likes and comments of videos you posted through Capybaroar (youtube.readonly); and, when you ask, reply to and hide comments on your videos and delete a video you posted through Capybaroar (youtube.force-ssl). We never sell YouTube data, use it for advertising, or share it with anyone except the service providers that run Capybaroar for you.</p>
-<p>We keep your YouTube access token encrypted and your videos&rsquo; results for as long as the channel stays connected. When you disconnect the channel in Capybaroar, we delete its access token and ask Google to end our access, and you can ask us to delete its stored data at any time at <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>. You can also remove Capybaroar&rsquo;s access at any time in your Google Account&rsquo;s security settings: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>With your permission, here&rsquo;s what we use your YouTube data for:</p>
+<ul><li><strong>Uploading (youtube.upload):</strong> we upload the videos you schedule, with the title, description, visibility and thumbnail you choose.</li>
+<li><strong>Reading (youtube.readonly):</strong> we show your channel&rsquo;s name, picture and subscriber count, your playlists so you can pick one, and the views, likes and comments of videos you posted through Capybaroar.</li>
+<li><strong>Changing and deleting (youtube.force-ssl):</strong> when you ask, we add a video to a playlist, reply to and hide comments on your videos, and change or delete a video you posted through Capybaroar. These changes happen on YouTube itself. A comment you hide or a video you delete is removed there for good.</li></ul>
+<p>We never sell YouTube data, use it for advertising, or share it with anyone except the service providers that run Capybaroar for you.</p>
+<h3 id="youtube-ai">YouTube, AI apps and our API</h3>
+<p>YouTube works only for people signed in to Capybaroar. Our REST API, our MCP server (the part that lets AI apps such as Claude and ChatGPT work with your account), our partner connections, webhooks and Capybaroar&rsquo;s own AI agent can&rsquo;t read any YouTube data, and they can&rsquo;t upload, change, reply or delete on YouTube.</p>
+<p>A person decides on everything that goes to YouTube. Someone on your team reviews each video and chooses to publish or schedule it, and someone reads each reply and presses Send. Posts that repeat on their own leave YouTube out.</p>
+<p>There&rsquo;s one place where AI can help with YouTube, and it only runs when you ask. If you press Suggest on a comment, we send that comment&rsquo;s thread to Anthropic, our AI writing provider, which drafts an answer. You can edit the draft or ignore it, and nothing is sent to YouTube until you press Send. Anthropic&rsquo;s commercial terms say it doesn&rsquo;t train its models on what we send.</p>
+<h3 id="youtube-deletion">How long we keep YouTube data, and how to delete it</h3>
+<p>We keep your YouTube access tokens and your videos&rsquo; results while the channel stays connected. Comments are deleted within 30 days of being read. You can have everything deleted in any of these ways:</p>
+<ul><li><strong>Disconnect the channel</strong> in Capybaroar, under Channels. We ask Google to end our access and delete the channel&rsquo;s tokens, name, picture, results and comments right away.</li>
+<li><strong>Delete your workspace or your account</strong> in Settings. The YouTube data goes with it.</li>
+<li><strong>Email us</strong> at <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a> and ask us to delete it.</li></ul>
+<p>In all of these cases, every copy of your YouTube data, including Inbox items, records of background work and backups, is gone within 7 calendar days.</p>
+<p>You can also remove Capybaroar&rsquo;s access in your Google Account&rsquo;s security settings: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. We then can&rsquo;t reach your channel anymore. If you don&rsquo;t reconnect it, we delete its stored data within 30 days, and you can ask for it sooner with any of the steps above.</p>
 <h2>Who we share it with</h2>
-<p>Only the services we need to run Capybaroar: hosting (Fly.io), database and file storage (Supabase), email (our mail provider), payments (Stripe), AI writing and the agent (Anthropic), AI pictures and video (fal.ai) and the social networks you connect.</p>
+<p>Only the services we need to run Capybaroar: hosting and the database (OVHcloud), file storage (Cloudflare), email (our mail provider), payments (Stripe), AI writing and the agent (Anthropic), AI pictures and video (fal.ai) and the social networks you connect.</p>
 <h2>How long we keep it</h2>
 <p>We keep your data while your workspace is open, and delete some of it sooner:</p>
 <ul><li>Unfinished sign-ins to a network: 1 hour.</li>
 <li>Inbox comments and messages you&rsquo;ve closed: 180 days.</li>
-<li>Agent chats: 365 days after the last message.</li>
-<li>Records of background work, like publishing and reading jobs: 30 days.</li>
-<li>Backups: 14 days.</li></ul>
-<p>When you disconnect a channel, we delete its access token and its Inbox, and ask the network to end our access where it offers a way to. An owner can delete a workspace in Settings: we cancel its subscription, end its access on the networks that offer a way to, and delete its files and data. You can delete your account in Settings too, which deletes workspaces where you&rsquo;re the only member. What&rsquo;s deleted is gone from backups within 14 days, except what the law requires us to keep, like invoices.</p>
+<li>Agent chats: 365 days after the last message. They hold nothing from YouTube.</li>
+<li>YouTube comments, open ones included: 30 days at most.</li>
+<li>Records of background work, like publishing and reading jobs: 2 days.</li>
+<li>Backups: 5 days.</li></ul>
+<p>When you disconnect a channel, we delete its access token, results and Inbox right away, and ask the network to end our access where it offers a way to. An owner can delete a workspace in Settings: we cancel its subscription, end its access on the networks that offer a way to, and delete its files and data. You can delete your account in Settings too, which deletes workspaces where you&rsquo;re the only member. If you&rsquo;d rather ask us, email us and we&rsquo;ll do it for you. In each case the deleted data is gone everywhere, backups included, within 7 calendar days, except what the law requires us to keep, like invoices.</p>
+<h2 id="security">How we protect Google user data and everything else</h2>
+<p>These protections cover all the data we receive from Google, including your YouTube data and the name and email you share when you sign in with Google:</p>
+<ul><li><strong>In transit:</strong> data moving between you, Capybaroar, Google and our service providers is encrypted with HTTPS (TLS).</li>
+<li><strong>At rest:</strong> the database that stores Google user data is on a disk encrypted with AES-256, so channel details, comments and results are encrypted as well as tokens. Access and refresh tokens are encrypted a second time with AES-256-GCM before they&rsquo;re saved. Backups are encrypted before they leave our server.</li>
+<li><strong>Access controls:</strong> only Capybaroar&rsquo;s own server can read the database, and each workspace is kept apart from every other. Inside a workspace, people see only what their role and brands allow. Access to our servers is limited to the people who run Capybaroar, and they use it only to keep the service working, to help when you ask, to handle security problems or when the law requires it.</li>
+<li><strong>Records:</strong> connecting and removing channels is written to your workspace&rsquo;s audit log, without the YouTube channel&rsquo;s name.</li></ul>
+<p>There&rsquo;s more on our <a href="/security">security page</a>.</p>
 <h2>Your rights</h2>
-<p>You can see, export, fix or delete your data. Email us and we will reply within 30 days.</p>
+<p>You can see, export, fix or delete your data, and most of it you can do yourself in Settings. When you email us to delete data, we finish within 7 calendar days. For other requests, we reply within 30 days.</p>
 <h2>Contact</h2>
 <p><a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a></p>
 </main>

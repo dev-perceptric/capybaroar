@@ -93,6 +93,7 @@ ch('youtube', slug='/youtube-video-scheduler', name='YouTube', h1='YouTube Video
         ('Can I schedule YouTube Shorts?', 'You can upload vertical videos like any other. YouTube decides which videos it shows as Shorts, usually vertical videos up to 3 minutes.'),
         ('Can I upload as unlisted or private?', 'Yes. Pick public, unlisted or private for each video.'),
         ('Can I answer YouTube comments?', 'Yes. Comments land in the inbox, where you can reply and hide them. A hidden YouTube comment cannot be shown again.'),
+        ('Can AI apps or the API use my YouTube channel?', "No. YouTube stays inside Capybaroar: AI apps such as Claude and ChatGPT, our own agent, the MCP server and the REST API can't see your YouTube channel, videos, comments or results, and they can't upload, reply or delete there. A person on your team reviews every YouTube upload and every reply in Capybaroar before it goes out."),
         ('How long can descriptions be?', 'Up to 5,000 characters. Titles are up to 100.'),
         ('Is the YouTube scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $15 a month, and every plan has unlimited posts.')])
 

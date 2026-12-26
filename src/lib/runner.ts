@@ -520,8 +520,11 @@ export async function upkeep() {
     try {
       const s = await readSecret(c.id);
       if (p.refresh && canRefresh(p, s) && s.expiresAt && s.expiresAt.getTime() < Date.now() + 7 * 86400000) await writeSecret(c.id, await p.refresh(s));
-      if (p.followers && !counted.has(c.id)) {
-        const followers = await p.followers(await readSecret(c.id), c.account_id);
+      if ((p.profile || p.followers) && !counted.has(c.id)) {
+        const secret = await readSecret(c.id);
+        const now = p.profile ? await p.profile(secret, c.account_id) : null;
+        if (now) await db.from("channels").update({ name: now.name, username: now.username, avatar: now.avatar }).eq("id", c.id);
+        const followers = p.profile ? (now?.followers ?? null) : await p.followers!(secret, c.account_id);
         if (followers != null) await db.from("metrics").upsert({ channel_id: c.id, workspace_id: c.workspace_id, day: today, followers });
       }
     } catch (e) {

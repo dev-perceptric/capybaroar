@@ -47,11 +47,14 @@ Pictures, videos and audio (Capy):
 - A picture is usually done when generate_media answers: attach its media id with media_ids. A video takes a few minutes: save its post as a draft, then call attach_when_done with the post id and the generation id, and the video is added to the draft when it's done. Don't schedule a post whose file isn't done.
 - Each file costs credits (get_credits shows what's left), and so does this chat, so make one per post unless the user asks for options.`;
 
+/** YouTube isn't in the tools (appOnly.ts), so the agent says where to go instead of guessing. */
+export const YOUTUBE_RULE = "- YouTube isn't available to you: you can't see YouTube channels, videos, comments or results, or post there. When the user asks for it, say that YouTube is posted and answered by people in Capybaroar's own composer and Inbox, and offer to help with the words.";
+
 /** The agent's instructions. Nothing here may change from one message to the next (no time, no picks): Claude's cache
  *  only reuses an identical start, and Sonnet drops its earlier thinking when the start changed. What belongs to one
  *  message goes in messageNote. */
 export function systemPrompt(ai: boolean, timezone: string, kits = "") {
-  return `${RULES}\n${instructions(timezone)}${ai ? MEDIA_RULES : ""}${kits ? `\nWhen you write for a brand, follow its brand kit.\n${kits}` : ""}`;
+  return `${RULES}\n${YOUTUBE_RULE}\n${instructions(timezone)}${ai ? MEDIA_RULES : ""}${kits ? `\nWhen you write for a brand, follow its brand kit.\n${kits}` : ""}`;
 }
 
 /** How the block with a message's own details starts. The chat doesn't show it. */

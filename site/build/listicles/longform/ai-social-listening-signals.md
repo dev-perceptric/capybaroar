@@ -102,7 +102,7 @@ For a small team, a month of free alerts and a log will teach you which words ma
 
 The comments under your own posts are full of signals too, so it's a good idea to read those before you search the whole internet. Those people have already taken the time to write to you.
 
-That's the part Capybaroar can help with. It has no listening feature, so it won't search the web for mentions of your brand. Capybaroar's inbox does gather comments, replies and mentions from your own channels, across Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon. You can search them, filter by kind, and if you [connect Claude](/claude) to Capybaroar, you can ask it which questions came up more than once this week. If you sell something, it's also a good place to practice [spotting buying signals](/blog/buying-signals-in-social-media-comments).
+That's the part Capybaroar can help with. It has no listening feature, so it won't search the web for mentions of your brand. Capybaroar's inbox does gather comments, replies and mentions from your own channels, across Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon. You can search them, filter by kind, and if you [connect Claude](/claude) to Capybaroar, you can ask it which questions came up more than once this week. YouTube comments are the exception, since AI apps can't read those through Capybaroar. If you sell something, it's also a good place to practice [spotting buying signals](/blog/buying-signals-in-social-media-comments).
 
 ::capy inbox | Find signals in the comments under your posts | Comments from your channels arrive in one list, where you can search, sort and answer them before a small worry becomes a loud one. | /social-media-inbox | See the inbox
 

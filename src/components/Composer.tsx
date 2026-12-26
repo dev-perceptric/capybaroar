@@ -18,6 +18,7 @@ import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
 import { creditGate } from "./creditGate";
+import { isAppOnly } from "@/lib/appOnly";
 import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
 import { threadOf } from "@/lib/thread";
 import { toUploadable } from "@/lib/imageConvert";
@@ -700,7 +701,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   <Pencil size={16} />
                 </IconButton>
               ) : null}
-              {post.status === "published" || post.status === "partial" ? <EvergreenButton postId={post.id} /> : null}
+              {(post.status === "published" || post.status === "partial") && post.post_targets.some((t) => !isAppOnly(channels.find((c) => c.id === t.channel_id)?.network)) ? <EvergreenButton postId={post.id} /> : null}
               <MenuButton label="More" disabled={busy}>
                 {/* The bar has its button; a phone has no room for it there. */}
                 {outTarget?.status === "published" && !outTarget.deleted_at && channels.some((c) => c.id === outTarget.channel_id && hasNumbers(c.network)) ? (

@@ -5,7 +5,7 @@ keyword: chatgpt for community management
 tags: chatgpt, community management, prompts
 kind: guide
 product: magpiereply
-cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
+cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "threads"], "mix": true}
 publish: 2027-02-18T17:42:00Z
 ---
 You can use ChatGPT for community management to take on the reading, sorting and first drafts that eat up hours before you get to the people. The people part, which is most of running a community, stays yours.
@@ -127,7 +127,7 @@ Capybaroar, Hootsuite and Agorapulse let ChatGPT reach your comments, while Metr
 
 | Tool | Can ChatGPT reach your comments through it? |
 |---|---|
-| Capybaroar | Yes. It can list the inbox, open a thread, suggest and send a reply, like a comment and mark it done |
+| Capybaroar | Yes. It can list the inbox, open a thread, suggest and send a reply, like a comment and mark it done, on every inbox network except YouTube |
 | Hootsuite | Yes, through its [Nest connection](https://www.hootsuite.com/integrations/mcp), which can also assign conversations and add notes |
 | Agorapulse | Yes, and it [asks you to confirm](https://www.agorapulse.com/blog/agorapulse-news/agorapulse-mcp-announcement/) before a reply is sent |
 | Metricool | No. Its [help page](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/) lists inbox messages and comments among the things it can't do |

@@ -39,7 +39,7 @@ To get comments ready for an AI summary, copy them together with the post they b
 4. Take out names, handles, emails and phone numbers. You don't need them for a summary, and it's kinder to the people who wrote them.
 5. Keep replies under the comment they answer, or the summary may count an argument as many separate opinions.
 
-If you use Capybaroar with Claude, you can skip steps 2 and 3. Its [MCP server](/mcp) (the part that lets AI apps work with your account) lets the assistant list the comments in your Inbox, open or done, on Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon. It looks at recent posts and keeps finished items for 180 days, so it works well for this month's comments and won't reach back to your first post. On LinkedIn you can also [export comments and reactions](/blog/export-linkedin-post-comments-and-reactions).
+If you use Capybaroar with Claude, you can skip steps 2 and 3. Its [MCP server](/mcp) (the part that lets AI apps work with your account) lets the assistant list the comments in your Inbox, open or done, on Instagram, Facebook, LinkedIn Pages, Threads, Bluesky and Mastodon. YouTube comments stay in Capybaroar's own Inbox, so for those you'd copy and paste. It looks at recent posts and keeps finished items for 180 days, so it works well for this month's comments and won't reach back to your first post. On LinkedIn you can also [export comments and reactions](/blog/export-linkedin-post-comments-and-reactions).
 
 ## AI Comment Summary Prompts for Claude or ChatGPT
 

@@ -6,6 +6,7 @@ import { mailReady, sendEmail } from "./alerts";
 import { reportError, type AppError, type OpsStore } from "./ops";
 import { pruneLimits } from "./limits";
 import { errorLine, logLine } from "./logLines";
+import { RETENTION } from "./retention";
 
 // The Supabase side of ops.ts: turns, kept locks, the heartbeat and error tracking.
 export const MACHINE = process.env.FLY_MACHINE_ID || hostname();
@@ -67,11 +68,11 @@ export async function beat(startedAt: Date) {
   if (error) throw new Error(error.message);
 }
 
-/** Hourly: drop errors not seen in 30 days, beats from servers gone for a week, old limit counters and OAuth apps
+/** Hourly: drop errors not seen in 2 days, beats from servers gone for a week, old limit counters and OAuth apps
  * never approved after a week (prune_limits in 032_auth_limits.sql). */
 export async function cleanupOps() {
   const db = adminClient();
-  const { error } = await db.from("app_errors").delete().lt("last_seen", new Date(Date.now() - 30 * 86400000).toISOString());
+  const { error } = await db.from("app_errors").delete().lt("last_seen", new Date(Date.now() - RETENTION.errorsDays * 86400000).toISOString());
   if (error) throw new Error(error.message);
   const { error: e2 } = await db.from("runner_beats").delete().lt("beat_at", new Date(Date.now() - 7 * 86400000).toISOString());
   if (e2) throw new Error(e2.message);

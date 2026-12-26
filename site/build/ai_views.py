@@ -65,7 +65,7 @@ def board(items, note, title='Your calendar'):
     return win(f'{CAPY}<b>{title}</b>{SP}{pick("Leaf &amp; Loaf")}', rows(post_row(p, t, x, w, tag(s, c)) for p, t, x, w, s, c in items) + foot(ico('i-shield'), f'<small>{note}</small>'))
 
 
-WEEK = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM', 'Draft', 'n'), ('shape', 'How we shape a loaf', 'tiktok youtube', 'Tue, 12:30 PM', 'Draft', 'n'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM', 'Draft', 'n'),
+WEEK = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM', 'Draft', 'n'), ('shape', 'How we shape a loaf', 'tiktok pinterest', 'Tue, 12:30 PM', 'Draft', 'n'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM', 'Draft', 'n'),
         ('loaf', 'Tomorrow, 7 AM', 'x threads', 'Thu, 12:30 PM', 'Draft', 'n'), ('croissant', 'Rye is here', 'instagram pinterest', 'Fri, 8:30 AM', 'Draft', 'n')]
 SAFE = 'Drafts stay here until you say go'
 
@@ -95,7 +95,7 @@ def hero_for(key):
 
 # ---------- The tour ----------
 def mini():
-    on = {1: 'instagram', 2: 'linkedin', 4: 'tiktok', 5: 'x', 7: 'youtube', 8: 'instagram', 9: 'threads', 10: 'pinterest', 11: 'facebook', 14: 'instagram', 15: 'linkedin', 16: 'tiktok', 17: 'bluesky', 18: 'instagram', 21: 'youtube', 22: 'threads', 23: 'facebook', 24: 'instagram', 28: 'pinterest', 29: 'x', 30: 'instagram', 31: 'facebook'}
+    on = {1: 'instagram', 2: 'linkedin', 4: 'tiktok', 5: 'x', 7: 'mastodon', 8: 'instagram', 9: 'threads', 10: 'pinterest', 11: 'facebook', 14: 'instagram', 15: 'linkedin', 16: 'tiktok', 17: 'bluesky', 18: 'instagram', 21: 'linkedin', 22: 'threads', 23: 'facebook', 24: 'instagram', 28: 'pinterest', 29: 'x', 30: 'instagram', 31: 'facebook'}
     d = ''.join(f'<small>{x}</small>' for x in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')) + '<i></i>' + ''.join(f'<i style="--i:{k}"{" class=on" if k in on else ""}>{k}{n(on[k]) if k in on else ""}</i>' for k in range(1, 32))
     return win(f'{CAPY}<b>December 2026</b>{SP}<small>22 drafts</small>', f'<span class="a-mini">{d}</span>')
 
