@@ -134,6 +134,13 @@ per million reads after 10 million, downloads free; cloudflare.com/developer-pla
 
 ## Backups
 
+**What runs today** is the server's own `db-backups` project (`/docker/db-backups`), which dumps several products'
+databases every night at 03:00 UTC. `ops/db-backups/setup.sh` makes it encrypt each dump with age and upload it to R2,
+keep Capybaroar's for 4 days and the others for 30, and check that every backup opens. The private key is only in the
+password manager. It covers the databases, not stored files or the app's env file (`TOKEN_KEY`).
+
+The fuller setup below also covers those, but isn't installed on the current server.
+
 `ops/backup.sh` runs on the VPS from cron every night:
 
 1. `pg_dumpall` of the whole cluster inside the Supabase Postgres container (`DB_CONTAINER`, default
