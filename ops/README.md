@@ -77,6 +77,14 @@ deletions, SSH root sign-ins, Caddy 5xx spikes, restart loops and an app gone si
 also prints one JSON line with no personal data (`src/lib/logLines.ts`). Setup and costs: `ops/monitoring/README.md`;
 the VPS side is step 12 of `ops/vps/CHECKLIST.md`.
 
+## Encryption at rest
+
+`ops/encrypt-data.sh` moves the database's Docker volume onto an encrypted disk (LUKS2, AES-256), as the privacy policy
+says. Run `check`, then `run`, then `finish` a day later; `WHAT=files` does the same for Storage while its files are on
+this server. It only stops the `sb-capybaroar` containers and pauses `autodeploy`. The key is in `/etc/capybaroar`, so
+the server can restart on its own, and must also be in the password manager. The header of the script says what to do if
+the disk ever doesn't open after a restart.
+
 ## Encryption keys
 
 Channel tokens, link tokens and webhook secrets are sealed with AES-256-GCM (`src/lib/sealing.ts`). Values carry the
