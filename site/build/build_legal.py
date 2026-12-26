@@ -83,7 +83,7 @@ page('security', 'Security', 'How Capybaroar protects your data and how to repor
 <h2>Data in transit and at rest</h2>
 <ul><li>Every connection uses HTTPS, and browsers are told to never use plain HTTP (HSTS).</li>
 <li>The tokens that let us post to your channels are encrypted with AES-256-GCM before they're stored, and never sent to your browser.</li>
-<li>The database is on a disk encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
+<li>The database and stored files are on disks encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
 <li>API keys and share links are stored only as hashes. We can't read them back.</li>
 <li>Files you upload sit in private storage. They're shown through links that stop working after two hours.</li></ul>
 <h2>Access to your data</h2>
@@ -156,7 +156,7 @@ page('dpa', 'Data Processing Agreement', 'The Capybaroar Data Processing Agreeme
 <p>As set out in the DPA Standard Terms.</p>
 <h2>Annex II: Technical and organizational security measures</h2>
 <p>See the Security Policy. In short:</p>
-<ul><li><strong>Encryption:</strong> HTTPS for every connection; the database kept on a disk encrypted with AES-256; access tokens also encrypted with AES-256-GCM before storage; backups encrypted; API keys and share links stored only as hashes.</li>
+<ul><li><strong>Encryption:</strong> HTTPS for every connection; the database and stored files kept on disks encrypted with AES-256; access tokens also encrypted with AES-256-GCM before storage; backups encrypted; API keys and share links stored only as hashes.</li>
 <li><strong>Access control:</strong> each workspace kept apart from every other; roles and brand limits inside a workspace; only Provider&rsquo;s server reads the database; uploaded files kept private and shown through links that expire after two hours.</li>
 <li><strong>Abuse limits:</strong> limits on sign-in attempts, sign-ups, password resets, invites, report emails and API calls.</li>
 <li><strong>Secure development:</strong> every change passes the full test suite before release; weekly scans of the code and its packages.</li>

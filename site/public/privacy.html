@@ -56,7 +56,7 @@
 <p>In all of these cases, every copy of your YouTube data, including Inbox items, records of background work and backups, is gone within 7 calendar days.</p>
 <p>You can also remove Capybaroar&rsquo;s access in your Google Account&rsquo;s security settings: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. We then can&rsquo;t reach your channel anymore. If you don&rsquo;t reconnect it, we delete its stored data within 30 days, and you can ask for it sooner with any of the steps above.</p>
 <h2>Who we share it with</h2>
-<p>Only the services we need to run Capybaroar: hosting and the database (OVHcloud), file storage (Cloudflare), email (our mail provider), payments (Stripe), AI writing and the agent (Anthropic), AI pictures and video (fal.ai) and the social networks you connect.</p>
+<p>Only the services we need to run Capybaroar: hosting, the database and file storage (OVHcloud), email (our mail provider), payments (Stripe), AI writing and the agent (Anthropic), AI pictures and video (fal.ai) and the social networks you connect.</p>
 <h2>How long we keep it</h2>
 <p>We keep your data while your workspace is open, and delete some of it sooner:</p>
 <ul><li>Unfinished sign-ins to a network: 1 hour.</li>
@@ -69,7 +69,7 @@
 <h2 id="security">How we protect Google user data and everything else</h2>
 <p>These protections cover all the data we receive from Google, including your YouTube data and the name and email you share when you sign in with Google:</p>
 <ul><li><strong>In transit:</strong> data moving between you, Capybaroar, Google and our service providers is encrypted with HTTPS (TLS).</li>
-<li><strong>At rest:</strong> the database that stores Google user data is on a disk encrypted with AES-256, so channel details, comments and results are encrypted as well as tokens. Access and refresh tokens are encrypted a second time with AES-256-GCM before they&rsquo;re saved. Backups are encrypted before they leave our server.</li>
+<li><strong>At rest:</strong> the database that stores Google user data, and the storage that holds your files and data exports, are on disks encrypted with AES-256, so channel details, comments and results are encrypted as well as tokens. Access and refresh tokens are encrypted a second time with AES-256-GCM before they&rsquo;re saved. Backups are encrypted before they leave our server.</li>
 <li><strong>Access controls:</strong> only Capybaroar&rsquo;s own server can read the database, and each workspace is kept apart from every other. Inside a workspace, people see only what their role and brands allow. Access to our servers is limited to the people who run Capybaroar, and they use it only to keep the service working, to help when you ask, to handle security problems or when the law requires it.</li>
 <li><strong>Records:</strong> connecting and removing channels is written to your workspace&rsquo;s audit log, without the YouTube channel&rsquo;s name.</li></ul>
 <p>There&rsquo;s more on our <a href="/security">security page</a>.</p>

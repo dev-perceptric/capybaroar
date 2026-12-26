@@ -52,16 +52,23 @@ pause_deploys() { PAUSED=""; if [ -n "$(docker ps -q --filter "name=^$DEPLOYER\$
 resume_deploys() { [ -z "${PAUSED:-}" ] || docker start "$DEPLOYER" >/dev/null; PAUSED=""; }
 # 2 minutes for Postgres to finish what it is doing and close properly.
 stop_all() { WERE="$(running)"; [ -z "$WERE" ] || docker stop -t 120 $WERE >/dev/null; [ -z "$(running)" ] || die "containers of $PROJECT came back while stopping"; }
-start_all() {
+up() {
   local i s
-  docker start "$CONTAINER" >/dev/null
   for i in $(seq 1 "${WAIT:-90}"); do
-    s="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$CONTAINER")"
-    case "$s" in healthy | running) break ;; esac
+    s="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$1")"
+    case "$s" in healthy | running) return 0 ;; esac
     sleep 2
   done
-  case "$s" in healthy | running) ;; *) say "$CONTAINER is $s" >&2; return 1 ;; esac
-  [ -z "${WERE:-}" ] || docker start $WERE >/dev/null
+  say "$1 is $s" >&2; return 1
+}
+# The database first: the others, Storage included, can't start without it. All are started even when one is slow.
+start_all() {
+  local ok=0
+  docker start "$PROJECT-db-1" >/dev/null || ok=1
+  up "$PROJECT-db-1" || ok=1
+  [ -z "${WERE:-}" ] || docker start $WERE >/dev/null || ok=1
+  up "$CONTAINER" || ok=1
+  return $ok
 }
 forget() { sed -i "\\#^/dev/mapper/$NAME #d" "$FSTAB"; [ ! -e "$CRYPTTAB" ] || sed -i "/^$NAME /d" "$CRYPTTAB"; systemctl daemon-reload || true; }
 

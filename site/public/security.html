@@ -31,7 +31,7 @@
 <h2>Data in transit and at rest</h2>
 <ul><li>Every connection uses HTTPS, and browsers are told to never use plain HTTP (HSTS).</li>
 <li>The tokens that let us post to your channels are encrypted with AES-256-GCM before they're stored, and never sent to your browser.</li>
-<li>The database is on a disk encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
+<li>The database and stored files are on disks encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
 <li>API keys and share links are stored only as hashes. We can't read them back.</li>
 <li>Files you upload sit in private storage. They're shown through links that stop working after two hours.</li></ul>
 <h2>Access to your data</h2>
