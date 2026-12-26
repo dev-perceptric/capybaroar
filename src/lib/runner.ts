@@ -189,7 +189,10 @@ export const supabaseStore: Store = {
         clicks: n(st.clicks),
       });
     if (error) throw new Error(error.message);
+    // Automations that wait for this many engagements. The results are saved: a failure here never reads them again.
+    await import("./automations").then((m) => m.queueForResults(t.id, t.channelId)).catch((e) => console.error("automations:", e instanceof Error ? e.message : e));
   },
+  arrived: (c, ids) => import("./automations").then((m) => m.queueForItems(c.id, c.network, ids)),
   async inboxChannel(id) {
     const { data } = await adminClient().from("channels").select("id, workspace_id, network, account_id, name, status, inbox_state(cursor, fetched_at)").eq("id", id).maybeSingle();
     if (!data) return null;
@@ -250,13 +253,17 @@ export const supabaseStore: Store = {
       hidden: Boolean(r.hidden),
       extra: r.extra ?? {},
     }));
+    const fresh: string[] = [];
     for (let i = 0; i < records.length; i += 500) {
-      const { error } = await db.from("inbox_items").upsert(records.slice(i, i + 500), { onConflict: "channel_id,network_id", ignoreDuplicates: true });
+      // With ignoreDuplicates only the rows that were new come back.
+      const { data, error } = await db.from("inbox_items").upsert(records.slice(i, i + 500), { onConflict: "channel_id,network_id", ignoreDuplicates: true }).select("id");
       if (error) throw new Error(error.message);
+      for (const r of data ?? []) fresh.push(r.id as string);
     }
     // The cursor moves only once the items are in: a failure above reads them again next round.
     const { error } = await db.from("inbox_state").upsert({ channel_id: c.id, cursor, fetched_at: at.toISOString(), error: null });
     if (error) throw new Error(error.message);
+    return fresh;
   },
   async closeThread(channelId, threadId, before) {
     const { error } = await adminClient().from("inbox_items").update({ status: "done" }).eq("channel_id", channelId).eq("thread_id", threadId).eq("status", "open").eq("mine", false).lt("created_at", before.toISOString());
@@ -371,6 +378,23 @@ export function startRunner() {
     }
   };
   setInterval(exportJobs, 20000);
+  // Automations (automations.ts): their own loop, so a slow network never holds up publishing or Inbox reads.
+  let automating = false;
+  const automate = async () => {
+    if (automating) return;
+    automating = true;
+    try {
+      const { runAutomations } = await import("./automations");
+      const until = Date.now() + 30000;
+      while ((await runAutomations(10)) === 10 && Date.now() < until);
+    } catch (e) {
+      console.error("automations:", e instanceof Error ? e.message : e);
+      void trackError(e, "runner: automations");
+    } finally {
+      automating = false;
+    }
+  };
+  setInterval(automate, 15000);
   // Automatic credit top-ups: each request is claimed by one server (credits.ts).
   let topping = false;
   const topUps = async () => {

@@ -18,6 +18,7 @@ export const AUDIT_GROUPS = [
   { value: "brands", label: "Brands", areas: ["brand"] },
   { value: "channels", label: "Channels", areas: ["channel"] },
   { value: "posts", label: "Posts", areas: ["post", "media"] },
+  { value: "automations", label: "Automations", areas: ["automation"] },
   { value: "api", label: "API and apps", areas: ["api_key", "app", "webhook"] },
   { value: "billing", label: "Billing", areas: ["billing"] },
   { value: "workspace", label: "Workspace", areas: ["workspace", "data", "account"] },

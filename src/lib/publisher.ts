@@ -74,8 +74,11 @@ export interface Store {
   inboxChannel(channelId: string): Promise<InboxChannel | null>;
   /** Saved items' threads, by network id. */
   threadsOf(channelId: string, networkIds: string[]): Promise<Map<string, string>>;
-  /** Saves new rows (rows already saved stay as they are), then the cursor and the read time, and clears the error. */
-  saveInbox(c: InboxChannel, rows: InboxRow[], cursor: string | null, at: Date): Promise<void>;
+  /** Saves new rows (rows already saved stay as they are), then the cursor and the read time, and clears the error.
+   *  Returns the new rows' ids. */
+  saveInbox(c: InboxChannel, rows: InboxRow[], cursor: string | null, at: Date): Promise<string[] | void>;
+  /** Items just saved, for the channel's automations. Optional; never fails the read. */
+  arrived?(c: InboxChannel, ids: string[]): Promise<void>;
   /** Marks a thread's open items written before `before` done: the channel answered them. */
   closeThread(channelId: string, threadId: string, before: Date): Promise<void>;
   /** Keeps why reading stopped (a missing permission) to show on the channel. */
@@ -262,11 +265,19 @@ async function collectInbox(store: Store, providers: (network: string) => Provid
     throw e;
   }
   const rows = await inboxRows(store, c.id, batch.items, since);
-  await store.saveInbox(c, rows, batch.cursor, new Date(now));
+  const fresh = await store.saveInbox(c, rows, batch.cursor, new Date(now));
   // The channel answered on the network (or from here): what came before its answer is handled.
   const answered = new Map<string, number>();
   for (const r of rows) if (r.mine) answered.set(r.threadId, Math.max(answered.get(r.threadId) ?? 0, r.createdAt.getTime()));
   for (const [thread, at] of answered) await store.closeThread(c.id, thread, new Date(at));
+  if (fresh?.length) {
+    try {
+      await store.arrived?.(c, fresh);
+    } catch (e) {
+      // the items are saved and open for a person
+      console.error("automations:", e instanceof Error ? e.message : e);
+    }
+  }
 }
 
 /** Items to save: one per network id, none older than `since`, each with its thread. */

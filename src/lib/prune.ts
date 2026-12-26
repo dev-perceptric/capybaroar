@@ -21,6 +21,11 @@ export async function pruneOld(now = new Date()) {
     // White-label sign-ins (051) a day after they were started: they work for 30 minutes, their picks 30 more.
     ["partner_connects", () => db.from("partner_connects").delete().lt("created_at", iso(new Date(now.getTime() - 86400000)))],
     ["inbox_items", () => db.from("inbox_items").delete().eq("status", "done").lt("created_at", iso(c.inboxDone))],
+    // What automations did (058), kept as long as closed Inbox items. Not there until the migration is applied.
+    ["automation_runs", async () => {
+      const r = await db.from("automation_runs").delete().lt("created_at", iso(c.inboxDone));
+      return r.error && ["42P01", "PGRST205"].includes(r.error.code) ? { error: null } : r;
+    }],
     ["agent_chats", () => db.rpc("prune_agent_chats", { before: iso(c.agentChats) })],
     // Waiting and running jobs have no done_at, so they never match.
     ["jobs", () => db.from("jobs").delete().lt("done_at", iso(c.jobsDone))],

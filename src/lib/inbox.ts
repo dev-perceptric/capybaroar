@@ -174,8 +174,9 @@ async function onNetwork<T>(item: Item, run: (p: NonNullable<ReturnType<typeof p
 }
 
 /** Answer an item on its network. The answer joins the thread, and the thread is done. Returns the answer as saved,
- *  or null when it went out but couldn't be saved or read back here (it is sent: never send it again). */
-export async function replyTo(workspaceId: string, userId: string, itemId: string, text: string): Promise<Item | null> {
+ *  or null when it went out but couldn't be saved or read back here (it is sent: never send it again). `userId` is null
+ *  for an automatic reply (automations.ts). */
+export async function replyTo(workspaceId: string, userId: string | null, itemId: string, text: string): Promise<Item | null> {
   const body = text.trim();
   if (!body) throw new Error("Write a reply");
   const item = await itemOf(workspaceId, itemId);

@@ -369,6 +369,14 @@ export const youtube: Provider = {
       );
       return { id: r.id };
     },
+    // commentThreads.insert: a top-level comment on the video (50 quota units).
+    comment: async (s, channelId, videoId, text) => {
+      await call(
+        `${API}/commentThreads?${qs({ part: "snippet" })}`,
+        { method: "POST", headers: { ...auth(s.accessToken), "Content-Type": "application/json" }, body: JSON.stringify({ snippet: { channelId, videoId, topLevelComment: { snippet: { textOriginal: text } } } }) },
+        { what: "YouTube comment" },
+      );
+    },
     // Rejecting removes the comment from the channel for good; YouTube can't show it again (50 quota units).
     hide: async (s, _channelId, to, on) => {
       if (!on) throw new PostError("YouTube can't show a removed comment again");

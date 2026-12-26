@@ -26,6 +26,11 @@ Schedule posts to every social channel from one calendar. Our own code on the Om
 ## Rule: every build includes its running cost
 - State what a feature adds to the monthly bill at Beta (50 teams) and Growth (500 teams). Mark unconfirmed prices "check".
 
+## Automations
+- `058_automations.sql`, `src/lib/automationRules.ts` (pure), `src/lib/automations.ts`: a trigger, one action, some channels. Inbox reads and post results queue runs; a loop in the runner acts on them within about 15 seconds of the read.
+- An automatic reply never goes out twice: unique indexes allow one run per comment, one reply per person on a post and one automatic reply per comment, and a run is taken once and never retried. A failed one shows its error and stays open in the Inbox. At most 30 an hour a channel; comments over 24 hours old, or from before it was switched on, are left alone.
+- X is left out (each reply costs money and needs X's approval). Facebook and Instagram messages need `META_MESSAGING=1`. App only: not in the REST API or MCP.
+
 ## API and MCP
 - The REST API (`/api/v1`) and the MCP server (`/api/mcp`, and `/api/mcp/<key>` for apps that take only a link) run the same actions (`src/lib/api/ops.ts`). Add a feature to both or to neither.
 - Every write goes through `savePost`, so the API keeps the app's checks: limits, settings, media, plan, brands and approvals.

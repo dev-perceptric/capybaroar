@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, use, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles, Zap } from "lucide-react";
 import { Avatar, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
@@ -24,6 +24,7 @@ const ITEMS: { href: string; label: string; icon: React.ReactNode; client?: bool
   { href: "/inbox", label: "Inbox", icon: <Inbox /> },
   { href: "/channels", label: "Channels", icon: <Plug /> },
   { href: "/agents", label: "Agents", icon: <Bot />, perk: "ai" },
+  { href: "/automations", label: "Automations", icon: <Zap /> },
   { href: "/analytics", label: "Analytics", icon: <BarChart3 /> },
   { href: "/reports", label: "Reports", icon: <FileText />, perk: "reports" },
   { href: "/media", label: "Media", icon: <ImageIcon /> },

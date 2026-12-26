@@ -370,6 +370,13 @@ export const linkedinPage: Provider = {
   postStats: (s, accountId, remoteId) => stats(s.accessToken, remoteId, `urn:li:organization:${accountId}`),
   inbox: {
     fetch: linkedinInbox,
+    comment: async (s, accountId, postId, text) => {
+      await call(
+        `https://api.linkedin.com/rest/socialActions/${encodeURIComponent(postId)}/comments`,
+        { method: "POST", headers: rest(s.accessToken), body: JSON.stringify({ actor: `urn:li:organization:${accountId}`, object: postId, message: { text } }) },
+        { what: "LinkedIn comment" },
+      );
+    },
     reply: async (s, accountId, to, text) => {
       const org = `urn:li:organization:${accountId}`;
       // An answer goes under the top-level comment (LinkedIn keeps two levels).

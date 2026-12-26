@@ -108,6 +108,8 @@ export type Inbox = {
   reply: (s: Secret, accountId: string, to: InboxRef, text: string) => Promise<{ id: string; url?: string | null }>;
   like?: (s: Secret, accountId: string, to: InboxRef, on: boolean) => Promise<string | null>;
   hide?: (s: Secret, accountId: string, to: InboxRef, on: boolean) => Promise<void>;
+  /** A comment by the channel under its own post, for automations. Networks with threads (`thread` in networks.ts) use publish. */
+  comment?: (s: Secret, accountId: string, postId: string, text: string) => Promise<void>;
 };
 
 /** Values a person typed before signing in (a Mastodon server) and values kept between the two steps of sign-in. */

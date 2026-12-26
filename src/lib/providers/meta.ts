@@ -355,6 +355,9 @@ export const facebook: Provider = {
   postStats: (s, _pageId, remoteId) => (remoteId.startsWith(FB_STORY) ? Promise.resolve({}) : stats(() => facebookStats(s.accessToken, remoteId))),
   inbox: {
     fetch: facebookInbox,
+    comment: async (s, _id, postId, text) => {
+      await call(G(`${postId}/comments`), { method: "POST", body: form({ message: text, access_token: s.accessToken }) }, { what: "Facebook comment" });
+    },
     reply: async (s, _pageId, to, text) => {
       if (to.kind === "dm") return sendMessage(s.accessToken, to, text, "Messenger reply");
       // Facebook keeps two levels: an answer to a reply goes under its top-level comment.
@@ -467,6 +470,9 @@ export const instagram: Provider = {
   postStats: (s, _igId, remoteId) => stats(() => instagramStats(s.accessToken, remoteId)),
   inbox: {
     fetch: instagramInbox,
+    comment: async (s, _id, postId, text) => {
+      await call(G(`${postId}/comments`), { method: "POST", body: form({ message: text, access_token: s.accessToken }) }, { what: "Instagram comment" });
+    },
     reply: async (s, _igId, to, text) => {
       if (to.kind === "dm") return sendMessage(s.accessToken, to, text, "Instagram message");
       // Instagram keeps two levels: an answer to a reply goes under its top-level comment.
