@@ -38,7 +38,7 @@ const TITLES: Record<Exclude<Mode, "mfa">, [string, string]> = {
   signup: ["Create your account.", "Free plan, no card needed."],
   link: ["Sign in with email.", "We'll send a link and a code."],
   forgot: ["Reset your password.", "We'll email you a link."],
-  reset: ["Choose a new password.", "Then you're back in."],
+  reset: ["Choose a new password.", "You'll be signed in afterwards."],
 };
 
 // The way someone signed in last on this computer, tagged "Last used" on /login.

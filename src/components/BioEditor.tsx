@@ -34,7 +34,7 @@ async function ask<T extends { error?: string }>(run: () => Promise<T>): Promise
   try {
     return await run();
   } catch {
-    return { error: "Couldn't reach Capybaroar. Check your connection and try again." };
+    return { error: "Unable to reach Capybaroar. Check your connection and try again." };
   }
 }
 
@@ -126,17 +126,17 @@ export function BioEditor({
   const ensurePage = async (): Promise<{ page?: BioPage; error?: string }> => {
     if (saved) return { page: saved };
     const r = await ask(() => createBio(brand.id));
-    if (r.error || !("page" in r) || !r.page) return { error: r.error ?? "Couldn't make the page" };
+    if (r.error || !("page" in r) || !r.page) return { error: r.error ?? "Unable to create the page" };
     setSaved(r.page);
     return { page: r.page };
   };
   const pickTemplate = async (t: BioTemplate) => {
-    if (draft?.blocks.length && !(await askConfirm("Use this template?", { body: "It replaces the page's blocks and look.", ok: "Use template" }))) return;
+    if (draft?.blocks.length && !(await askConfirm("Use this template?", { body: "The page's current blocks and design will be replaced.", ok: "Use template" }))) return;
     setGallery(false);
     start(async () => {
       setError("");
       const r = await ensurePage();
-      if (!r.page) return setError(r.error ?? "Couldn't make the page");
+      if (!r.page) return setError(r.error ?? "Unable to create the page");
       const { blocks, appearance } = applyTemplate(t, social);
       setDraft({ ...(draft ?? draftOf(r.page)), blocks, appearance });
       setError("");
@@ -149,12 +149,12 @@ export function BioEditor({
     setAiBusy(true);
     void (async () => {
       const made = await ensurePage();
-      const r = made.page ? await ask(() => buildBio(brand.id, input)) : { error: made.error ?? "Couldn't make the page" };
+      const r = made.page ? await ask(() => buildBio(brand.id, input)) : { error: made.error ?? "Unable to create the page" };
       setAiBusy(false);
       if (!made.page || r.error || !("draft" in r) || !r.draft) {
         if (made.page && !draft) setDraft(draftOf(made.page));
         if (await creditGate(r.error)) return;
-        return setAiError(r.error ?? "Couldn't build the page");
+        return setAiError(r.error ?? "Unable to build the page");
       }
       const d = r.draft;
       const before = draft ?? draftOf(made.page);
@@ -199,7 +199,7 @@ export function BioEditor({
       start(async () => {
         setError("");
         const r = await ask(() => createBio(brand.id));
-        if (r.error || !("page" in r) || !r.page) return setError(r.error ?? "Couldn't make the page");
+        if (r.error || !("page" in r) || !r.page) return setError(r.error ?? "Unable to create the page");
         setSaved(r.page);
         setDraft(draftOf(r.page));
         setTab("blocks");
@@ -209,8 +209,8 @@ export function BioEditor({
         <ErrorNote message={error} className="mx-auto max-w-md" />
         <ToolIntro
           figure="phone"
-          title={"Link in bio\none page for every profile"}
-          lead="Your links and posts on one page at your own address, with every visit and click counted."
+          title={"Link in bio page"}
+          lead="Links and posts on one page at a custom address, with visit and click tracking."
           action={
             <>
               <Button onClick={create} disabled={busy || aiBusy}>
@@ -238,7 +238,7 @@ export function BioEditor({
     start(async () => {
       setError("");
       const r = await ask(() => saveBio(brand.id, sent));
-      if (r.error || !("page" in r) || !r.page) return setError(r.error ?? "Couldn't save");
+      if (r.error || !("page" in r) || !r.page) return setError(r.error ?? "Unable to save");
       const page = r.page;
       setSaved(page);
       // Changes made while saving stay; otherwise take the saved page (links get https://, codes are set).
@@ -246,7 +246,7 @@ export function BioEditor({
     });
   };
   const del = async () => {
-    if (!(await askConfirm("Delete this page?", { body: "Its address stops working.", ok: "Delete", danger: true }))) return;
+    if (!(await askConfirm("Delete this page?", { body: "Its address will no longer work.", ok: "Delete", danger: true }))) return;
     start(async () => {
       const r = await ask(() => removeBio(brand.id));
       if (r.error) return setError(r.error);
@@ -324,7 +324,7 @@ export function BioEditor({
               ))}
             </div>
           ) : (
-            <p className="text-[13px] text-muted">Upload a picture in Media first</p>
+            <p className="text-[13px] text-muted">No pictures in the media library</p>
           )}
         </Modal>
       ) : null}

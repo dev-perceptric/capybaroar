@@ -13,6 +13,6 @@ export async function acceptPolicies(sent: Record<string, string>): Promise<{ er
     await recordAcceptance(ctx.userId, docs, "notice");
     return {};
   } catch {
-    return { error: "Couldn't save that. Try again." };
+    return { error: "Unable to save that. Try again." };
   }
 }

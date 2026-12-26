@@ -68,7 +68,7 @@ export function SaveNote({ msg }: { msg: string }) {
  * Settings, like Claritia's: a nav on the left (a row of tabs on a phone) and one pane at a time. The open pane is in
  * the address (`?tab=brands`) and the page reads only that pane's data (`data`); picking another pane changes the
  * address, so the server reads that one's. Older links with a hash (`#brands`, `#billing`) open the same pane. `owner`
- * adds Delete workspace to General; `accountOnly` (members who don't run the workspace) shows only Your account.
+ * adds Delete workspace to General; `accountOnly` (members who don't run the workspace) shows only Account.
  */
 export function SettingsView({ name, timezone, data, owner = false, email, accountOnly = false }: { name: string; timezone: string; data: SettingsData; owner?: boolean; email: string; accountOnly?: boolean }) {
   const [tz, setTz] = useState(timezone);
@@ -98,7 +98,7 @@ export function SettingsView({ name, timezone, data, owner = false, email, accou
   }, [tab]);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-5 md:flex-row md:gap-10">
+    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-5 md:flex-row md:gap-6">
       <nav ref={nav} aria-label="Settings" className="-mx-4 flex shrink-0 gap-1 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] md:sticky md:top-0 md:mx-0 md:w-48 md:flex-col md:gap-0.5 md:self-start md:overflow-visible md:px-0">
         {groups.map((g) => (
           <div key={g.label} role="group" aria-label={g.label} className="contents md:flex md:flex-col md:gap-0.5">
@@ -119,7 +119,7 @@ export function SettingsView({ name, timezone, data, owner = false, email, accou
           </div>
         ))}
       </nav>
-      <div className="flex max-w-[760px] min-w-0 flex-1 flex-col gap-5">{pending || tab !== data.tab ? <Loading /> : <Pane data={data} name={name} tz={tz} setTz={setTz} owner={owner} email={email} />}</div>
+      <div className="flex min-w-0 flex-1 flex-col gap-4">{pending || tab !== data.tab ? <Loading /> : <Pane data={data} name={name} tz={tz} setTz={setTz} owner={owner} email={email} />}</div>
     </div>
   );
 }
@@ -143,7 +143,7 @@ function Pane({ data, name, tz, setTz, owner, email }: { data: SettingsData; nam
       ) : (
         <>
           <PaneHead title="API and MCP" />
-          <ErrorNote message="API keys aren't available in this workspace yet" />
+          <ErrorNote message="API keys aren't available in this workspace" />
         </>
       );
     case "billing":
@@ -165,14 +165,16 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
   return (
     <>
       <PaneHead title="General" />
-      <Panel className="flex flex-col gap-4 p-5">
-        <Field label="Name" icon={<Type />}>
-          <Input value={n} onChange={(e) => setN(e.target.value)} />
-        </Field>
-        <Field label="Time zone" icon={<Globe />}>
-          <Select ariaLabel="Time zone" value={tz} onChange={setTz} options={[...new Set([tz, ...zones()])].map((z) => ({ value: z, label: z.replace(/_/g, " ") }))} />
-        </Field>
-        <div className="flex items-center gap-3 pt-1">
+      <Panel className="flex flex-col gap-4 p-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Name" icon={<Type />}>
+            <Input value={n} onChange={(e) => setN(e.target.value)} />
+          </Field>
+          <Field label="Time zone" icon={<Globe />}>
+            <Select ariaLabel="Time zone" value={tz} onChange={setTz} options={[...new Set([tz, ...zones()])].map((z) => ({ value: z, label: z.replace(/_/g, " ") }))} />
+          </Field>
+        </div>
+        <div className="flex items-center gap-3">
           <Button onClick={save} disabled={busy}>
             {busy ? <Loader /> : null}
             Save
@@ -187,7 +189,7 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
           <Danger
             title="Delete workspace"
             ask={`Delete ${name}?`}
-            body="Its posts, channels, files and subscription end for everyone. This can't be undone."
+            body="All posts, channels, files and the subscription will be removed for every member. This can't be undone."
             typeWhat={name}
             run={deleteWorkspace}
           />
@@ -200,7 +202,7 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
 function Account({ email, exports }: { email: string; exports: Exports }) {
   return (
     <>
-      <PaneHead title="Your account" line={email}>
+      <PaneHead title="Account" line={email}>
         {/* The sidebar's sign out is hidden on a phone, so it's here too. */}
         <form action={signOut}>
           <Button type="submit" variant="ghost" size="sm">
@@ -215,9 +217,9 @@ function Account({ email, exports }: { email: string; exports: Exports }) {
         <Tips />
         <DataExport account={exports.account} workspace={null} owner={false} only="account" />
         <Danger
-          title="Delete my account"
+          title="Delete account"
           ask="Delete your account?"
-          body="You leave every workspace, and workspaces where you're the only member are deleted. This can't be undone."
+          body="You will leave every workspace. Workspaces with no other members will be deleted. This can't be undone."
           typeWhat={email}
           run={deleteMyAccount}
         />
@@ -247,7 +249,7 @@ function Tips() {
       const r = await saveTips(next);
       if (r.error) {
         setOn(!next);
-        setMsg("That didn't save. Try again.");
+        setMsg("Unable to save. Try again.");
       }
     });
   return (
@@ -257,10 +259,10 @@ function Tips() {
           <Mail />
         </RowIcon>
       }
-      title="Emails with tips"
+      title="Product tips by email"
       sub={msg ? <SaveNote msg={msg} /> : undefined}
     >
-      <Switch on={on} label="Emails with tips" disabled={busy} onChange={flip} />
+      <Switch on={on} label="Product tips by email" disabled={busy} onChange={flip} />
     </Row>
   );
 }
@@ -273,7 +275,7 @@ function Danger({ title, ask, body, typeWhat, run }: { title: string; ask: strin
     if (!(await askConfirm(ask, { body, ok: "Continue", danger: true }))) return;
     const typed = await askText(`Type ${typeWhat} to confirm`, { placeholder: typeWhat, ok: title });
     if (typed == null) return;
-    if (typed.trim().toLowerCase() !== typeWhat.trim().toLowerCase()) return setMsg("That doesn't match");
+    if (typed.trim().toLowerCase() !== typeWhat.trim().toLowerCase()) return setMsg("The text does not match");
     start(async () => {
       const r = await run(typed);
       setMsg(r?.error ?? "");
@@ -303,8 +305,8 @@ function Queue({ initial, timezone }: { initial: { day: number; time: string }[]
   const [busy, start] = useTransition();
   const preset = async (k: QueuePreset) => {
     const next = k === "best" ? await bestQueue().catch(() => []) : [...QUEUE_PRESETS[k].slots];
-    if (!next.length) return tell("Not enough results yet", "Your best times show once 10 posts have results. Pick another set for now.");
-    if (slots.length && !(await askConfirm("Replace your times?", { ok: "Replace" }))) return;
+    if (!next.length) return tell("Insufficient data", "Best posting times require 10 posts with results. Select another preset.");
+    if (slots.length && !(await askConfirm("Replace the current times?", { ok: "Replace" }))) return;
     setSlots(next);
     setMsg("");
   };
@@ -322,7 +324,7 @@ function Queue({ initial, timezone }: { initial: { day: number; time: string }[]
           ))}
           <MenuLine />
           <MenuItem icon={<Sparkles />} onClick={() => void preset("best")}>
-            Your best times
+            Best posting times
           </MenuItem>
         </MenuButton>
         <Button
@@ -402,7 +404,7 @@ function QueueDay({ day, times, onAdd, onRemove }: { day: number; times: { time:
         ) : (
           <Chip size="sm" dashed aria-label={`Add a time on ${DAYS[day]}`} className="!px-2" onClick={() => setAdding(times.length ? next(times[times.length - 1].time) : "09:00")}>
             <Plus size={12} />
-            <HoverTip text="Add a time" />
+            <HoverTip text="Add time" />
           </Chip>
         )}
       </div>

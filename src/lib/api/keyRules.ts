@@ -40,7 +40,7 @@ export const MAX_KEYS = 25;
 export const MAX_BRAND_KEYS = 5;
 
 const unauthorized = (message: string) => new ApiError(401, "unauthorized", message);
-const unavailable = () => new ApiError(503, "unavailable", "Couldn't check the key just now. Try again in a moment.");
+const unavailable = () => new ApiError(503, "unavailable", "Unable to check the key just now. Try again in a moment.");
 
 export type KeyRow = { id: string; kind: KeyKind; workspace_id: string; user_id: string; brand_id: string | null };
 export type MemberRow = { role: string; brand_ids: string[] | null; workspace: { name: string; timezone: string } };

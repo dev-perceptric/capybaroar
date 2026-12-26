@@ -66,12 +66,12 @@ export function CookieConsent() {
         <Cookie size={16} className="text-muted" />
         Cookies
       </h2>
-      <p className="mt-1 text-muted">Some keep you signed in and the app working. Analytics stay off unless you allow them.</p>
+      <p className="mt-1 text-muted">Essential cookies keep the app working. Analytics cookies are optional and off by default.</p>
       {details ? (
         <div className="mt-3">
           <div className="flex items-start gap-3 border-t border-line py-3">
             <div className="min-w-0 flex-1">
-              <p className="font-medium text-ink">Needed</p>
+              <p className="font-medium text-ink">Essential</p>
               <p className="text-muted">Sign-in, security and your settings</p>
             </div>
             <span className="rounded-sm bg-shell px-2 py-0.5 text-[12px] font-medium text-muted">Always on</span>
@@ -79,7 +79,7 @@ export function CookieConsent() {
           <div className="flex items-start gap-3 border-t border-line py-3">
             <div className="min-w-0 flex-1">
               <p className="font-medium text-ink">Analytics</p>
-              <p className="text-muted">Counts visits so we can improve the app</p>
+              <p className="text-muted">Visit counts used to improve the app</p>
             </div>
             <Switch on={analytics} label="Analytics" onChange={setAnalytics} />
           </div>

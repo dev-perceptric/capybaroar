@@ -192,10 +192,10 @@ const channelOf = (g: BellGroup) => g.channel_name ?? "a channel";
 const TITLES: Record<BellGroup["type"], (g: BellGroup) => string> = {
   "post.failed": (g) => (g.count > 1 ? `${g.count} posts to ${channelOf(g)} failed` : `Post to ${channelOf(g)} failed`),
   "channel.reconnect": (g) => (g.resolved ? `${channelOf(g)} was reconnected` : `Reconnect ${channelOf(g)}`),
-  "post.in_review": () => "Post waiting for approval",
-  "post.rejected": () => "Post sent back",
+  "post.in_review": () => "Post awaiting approval",
+  "post.rejected": () => "Changes requested",
   "post.approved": () => "Post approved",
-  "post.published": (g) => `Posted to ${channelOf(g)}`,
+  "post.published": (g) => `Published to ${channelOf(g)}`,
 };
 
 const isNetwork = (id: string | null): id is NetworkId => NETWORKS.some((n) => n.id === id);
@@ -216,9 +216,9 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
     setBusy(true);
     try {
       const r = await retryGroup(postIds, channelId);
-      if (r.failed.length) await tell("Some posts didn't retry", r.failed[0].error);
+      if (r.failed.length) await tell("Some posts were not retried", r.failed[0].error);
     } catch (e) {
-      await tell("Some posts didn't retry", e instanceof Error ? e.message : String(e));
+      await tell("Some posts were not retried", e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
       onDone();
@@ -231,12 +231,12 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
     try {
       if (brand && g.brand_id && g.brand_id !== brand) {
         const r = await switchBrand(g.brand_id);
-        if (r.error) return await tell("Couldn't switch brand", r.error);
+        if (r.error) return await tell("Unable to switch brand", r.error);
       }
       onLeave();
       router.push(href);
     } catch (e) {
-      await tell("Couldn't switch brand", e instanceof Error ? e.message : String(e));
+      await tell("Unable to switch brand", e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
@@ -280,7 +280,7 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <p className="min-w-0 truncate text-[13px] font-medium">{title}</p>
-          {g.resolved ? <Badge tone="green">Fixed</Badge> : null}
+          {g.resolved ? <Badge tone="green">Resolved</Badge> : null}
           <time dateTime={g.at} title={fmtDateTime(g.at)} className="ml-auto shrink-0 text-[11px] text-faint">
             {timeAgo(g.at)}
           </time>

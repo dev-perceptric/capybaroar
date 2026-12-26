@@ -57,7 +57,7 @@ A posting queue is a list of times that you set once. Each finished post drops i
 
 With several networks, one shared [posting queue](/posting-queue) saves you booking each post by hand. In Capybaroar, which is our own tool, it goes like this:
 
-1. Open **Settings**, then **Queue**, and choose a preset such as **Weekdays at 9**, or add your own times for each day.
+1. Open **Settings**, then **Queue**, and choose a preset such as **Weekdays, 9 AM**, or add your own times for each day.
 2. Write a post and press **Add to queue**. It takes the next free time by itself.
 3. Do the same with your reserve, then open the [calendar](/social-media-calendar) and look for empty days.
 

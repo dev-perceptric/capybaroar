@@ -18,8 +18,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <Page icon={<BarChart3 />} title="Analytics">
         <ToolIntro
           figure="plot"
-          title="See how your posts do"
-          lead="How each channel is growing, and the best times to post."
+          title="Post analytics"
+          lead="Channel growth, engagement and best posting times."
           action={<LinkButton href="/channels">Connect a channel</LinkButton>}
         />
       </Page>
@@ -28,9 +28,5 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const days = RANGES.includes(Number(q.days)) ? Number(q.days) : 30;
   const channel = channels.some((c) => c.id === q.channel) ? q.channel! : null;
   const data = await analytics(ctx.workspaceId, ctx.timezone, days, channel ?? (ctx.scope ? channels.map((c) => c.id) : null));
-  return (
-    <Page icon={<BarChart3 />} title="Analytics" flush>
-      <AnalyticsView data={data} channels={channels} channel={channel} timezone={ctx.timezone} />
-    </Page>
-  );
+  return <AnalyticsView data={data} channels={channels} channel={channel} timezone={ctx.timezone} />;
 }

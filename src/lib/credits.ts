@@ -205,8 +205,8 @@ async function autoTopUp(s: Stripe, workspaceId: string) {
   if (!pm && ws.stripe_subscription_id) pm = (await s.subscriptions.retrieve(ws.stripe_subscription_id as string)).default_payment_method ?? null;
   const failed = (why: string) =>
     alertOnce(workspaceId, "topup_failed", `${workspaceId}:${new Date().toISOString().slice(0, 10)}`, {
-      subject: "An automatic top-up didn't go through",
-      title: "An automatic top-up didn't go through",
+      subject: "Automatic top-up failed",
+      title: "Automatic top-up failed",
       body: why,
       button: "Open billing",
       href: `${appUrl()}/settings?tab=billing`,
@@ -282,8 +282,8 @@ export async function setBrandLimit(workspaceId: string, brandId: string, limit:
 }
 
 export async function setAutoTopUp(workspaceId: string, pack: number | null, max: number) {
-  if (pack != null && !packOf(pack)) throw new Error("Pick a pack");
-  if (!Number.isInteger(max) || max < 1 || max > 10) throw new Error("Pick 1 to 10 a month");
+  if (pack != null && !packOf(pack)) throw new Error("Select a pack");
+  if (!Number.isInteger(max) || max < 1 || max > 10) throw new Error("Select 1 to 10 a month");
   if (pack != null && effectivePlan(await getBilling(workspaceId)) === "free") throw new Error("Automatic top-ups come with paid plans");
   const { error } = await adminClient().from("workspaces").update({ auto_topup_pack: pack, auto_topup_max: max }).eq("id", workspaceId);
   if (error) throw new Error(error.message);

@@ -100,7 +100,7 @@ The news matters because scheduled posts don't know that something sad happened 
 
 A weekly LinkedIn automation routine takes about an hour if you post three times a week. You could do this with several tools, and we've used Capybaroar for the details.
 
-1. Set your posting times once, under **Settings**, then **Queue**. "Weekdays at 9" is one of the ready-made choices.
+1. Set your posting times once, under **Settings**, then **Queue**. "Weekdays, 9 AM" is one of the ready-made choices.
 2. Every Monday, open your notes and pick three things to share. Customer questions are the easiest place to look.
 3. Write the three posts, or ask the agent for drafts and edit them until they sound like you.
 4. Add a first comment where you want a link, then press **Add to queue** for each one.

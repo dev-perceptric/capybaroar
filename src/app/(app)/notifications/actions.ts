@@ -25,7 +25,7 @@ export async function markBellSeen(at: string): Promise<void> {
 /** Send these posts' failed part on one channel again, one post after another. Owners, admins and editors only. */
 export async function retryGroup(postIds: string[], channelId: string): Promise<{ done: number; failed: { postId: string; error: string }[] }> {
   const ctx = await writerCtx();
-  if (typeof channelId !== "string" || !channelId) throw new Error("Pick a channel");
+  if (typeof channelId !== "string" || !channelId) throw new Error("Select a channel");
   const actor = { role: ctx.role, brandIds: ctx.brandIds, brandId: null };
   let done = 0;
   const failed: { postId: string; error: string }[] = [];

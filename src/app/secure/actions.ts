@@ -26,7 +26,7 @@ export async function secureAccount(_: SecureState, form: FormData): Promise<Sec
   const { error } = await db.rpc("revoke_user_sessions", { p_user: who.userId });
   if (error) {
     console.error("secure:", error.message);
-    return { error: "Couldn't sign out every device. Try again in a minute." };
+    return { error: "Unable to sign out every device. Try again in a minute." };
   }
   await db.from("login_devices").delete().eq("user_id", who.userId).eq("device", who.device);
   const { data } = await db.auth.admin.getUserById(who.userId);

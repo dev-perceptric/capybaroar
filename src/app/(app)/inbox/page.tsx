@@ -24,8 +24,8 @@ export default async function InboxPage() {
       <Page icon={<Inbox />} title="Inbox">
         <ToolIntro
           figure="basket"
-          title="Answer comments and messages"
-          lead="Comments, replies, mentions and messages from your channels, in one place."
+          title="Social inbox"
+          lead="Comments, replies, mentions and messages from every connected channel."
           action={reading.length ? undefined : <LinkButton href="/channels">Connect a channel</LinkButton>}
         />
       </Page>

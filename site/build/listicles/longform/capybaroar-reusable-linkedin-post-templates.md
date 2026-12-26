@@ -137,7 +137,7 @@ It's a slightly dull job, and you only need to do it once for each template.
 
 To avoid posting an unfinished template, end each one with XX and let Capybaroar warn you when the XX is still there. That makes it much less likely that a post goes out saying "Hi [first name]", and it takes one setting.
 
-Go to **Settings**, then **Brands**, open your brand's **Brand kit**, and add XX to **Words to avoid**. From then on, whenever a post still contains XX, the editor shows *Words to avoid: XX* in amber next to the buttons.
+Go to **Settings**, then **Brands**, open your brand's **Brand kit**, and add XX to **Excluded words**. From then on, whenever a post still contains XX, the editor shows *Words to avoid: XX* in amber next to the buttons.
 
 Fill in every bracket, then delete the XX as the very last thing. If the amber line is still there, a blank might be too. It's a warning and won't block the post, so give the preview a quick read as well.
 

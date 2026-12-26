@@ -120,7 +120,7 @@ In Capybaroar, our own scheduler, you can run an A/B test by giving each version
 3. When the test ends, open **Campaigns** to see the engagements for each label side by side. For rates, open each post and note its reach as well, since the campaign panel only shows totals.
 4. For a Reel, you can switch on **Trial Reel** in the Instagram settings of the post editor.
 
-Capybaroar's **Rewrite** menu also has a **Stronger first line** option, which is a quick way to get a version B when you're out of ideas.
+Capybaroar's **Rewrite** menu also has a **Stronger opening** option, which is a quick way to get a version B when you're out of ideas.
 
 ::capy week | Label both versions of a test on your calendar | Label each version, drop the pairs into matching slots, and check the totals when the test is over. | /social-media-scheduler | See the scheduler
 

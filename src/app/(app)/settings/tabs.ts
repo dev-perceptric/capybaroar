@@ -5,9 +5,9 @@ export type SettingsTab = "general" | "brands" | "members" | "queue" | "audit" |
 
 export type TabGroup = { label: string; tabs: { id: SettingsTab; label: string }[] };
 
-/** The nav: members who don't run the workspace (`manager` false) see only Your account. */
+/** The nav: members who don't run the workspace (`manager` false) see only Account. */
 export function settingsGroups(manager: boolean): TabGroup[] {
-  const account: TabGroup = { label: "Account", tabs: [{ id: "account", label: "Your account" }] };
+  const account: TabGroup = { label: "Account", tabs: [{ id: "account", label: "Account" }] };
   if (!manager) return [account];
   return [
     {

@@ -12,7 +12,7 @@ const opts = { path: "/", maxAge: YEAR, sameSite: "lax" as const, httpOnly: true
 export async function switchBrand(id: string): Promise<{ error?: string }> {
   const ctx = await getCtx();
   if (id === ALL_BRANDS) {
-    if (!canManage(ctx.role)) return { error: "Pick a brand" };
+    if (!canManage(ctx.role)) return { error: "Select a brand" };
   } else {
     const brands = await listBrands(ctx.workspaceId);
     if (!brands.some((b) => b.id === id && (!ctx.brandIds || ctx.brandIds.includes(b.id)))) return { error: "Brand not found" };

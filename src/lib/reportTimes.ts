@@ -19,9 +19,9 @@ export const SECTIONS: { key: SectionKey; label: string }[] = [
   { key: "summary", label: "Summary" },
   { key: "growth", label: "Followers" },
   { key: "top", label: "Top posts" },
-  { key: "best", label: "Best time to post" },
-  { key: "formats", label: "By format" },
-  { key: "channels", label: "By channel" },
+  { key: "best", label: "Best posting times" },
+  { key: "formats", label: "Performance by format" },
+  { key: "channels", label: "Channel performance" },
   { key: "notes", label: "Notes" },
 ];
 export const RANGES: { value: RangeKey; label: string }[] = [
@@ -108,7 +108,7 @@ export async function runReportJob(store: ReportStore, job: ReportJob, now = new
   if (r.lastSentAt && r.lastSentAt.getTime() >= new Date(job.at).getTime()) return "already sent";
   if (!r.sendTo.length) return "no recipients";
   if (!store.mailReady()) return "no mail";
-  if (!(await store.send(job.reportId))) throw new Error("Couldn't send the report email");
+  if (!(await store.send(job.reportId))) throw new Error("Unable to send the report email");
   await store.sent(job.reportId, now);
   return "sent";
 }

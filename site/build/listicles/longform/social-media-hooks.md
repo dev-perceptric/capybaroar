@@ -136,7 +136,7 @@ To write a social media hook, write the whole post first and then move its livel
 4. **Swap one general word for a real one.** "A customer" becomes "a retired bus driver", if that's who it was and they don't mind.
 5. **Read it with the next line.** They should sound like one person talking.
 
-If you get stuck on step 2, a second pair of eyes helps. Capybaroar's editor has a **Rewrite** menu with an option called **Stronger first line**, and you can choose or ignore what it suggests. We also have [AI prompts for writing hooks](/blog/ai-generated-hooks) you can use in Claude or ChatGPT.
+If you get stuck on step 2, a second pair of eyes helps. Capybaroar's editor has a **Rewrite** menu with an option called **Stronger opening**, and you can choose or ignore what it suggests. We also have [AI prompts for writing hooks](/blog/ai-generated-hooks) you can use in Claude or ChatGPT.
 
 ::capy composer | Check how your hook looks on each network | Write the post in Capybaroar, open the phone preview, and check where the text might get cut off on each network before you book it. | /social-media-scheduler | See the post editor
 

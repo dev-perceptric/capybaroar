@@ -33,6 +33,6 @@ test("the callback finishes only for the same person in the same browser, in tim
 
 test("a network's error text is never shown as is", () => {
   assert.equal(networkError("access_denied"), "Sign-in was cancelled");
-  assert.equal(networkError("server_error"), "Sign-in didn't finish");
-  assert.equal(networkError(null), "Sign-in didn't finish");
+  assert.equal(networkError("server_error"), "Sign-in not completed");
+  assert.equal(networkError(null), "Sign-in not completed");
 });

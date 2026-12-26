@@ -182,7 +182,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
         setProgress(`Saving ${Math.min(i + CHUNK, todo.length)} of ${todo.length}`);
         const r = await bulkCsv(file.text, part.map((x) => x.line), mode, choices);
         if (r.error) {
-          await tell("Couldn't save the posts", r.error);
+          await tell("Unable to save the posts", r.error);
           break;
         }
         const next: Record<number, Result> = {};
@@ -207,8 +207,8 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
         {picker}
         <ToolIntro
           figure="format"
-          title={"Import posts\nfrom a CSV file"}
-          lead="One row is one post, with the columns date, time, channels, text, media URL and first comment. Files from Buffer and Hootsuite work as they are."
+          title={"CSV import"}
+          lead="One post per row, with the columns date, time, channels, text, media URL and first comment. Buffer and Hootsuite exports are supported."
           action={
             <>
               <Button onClick={() => input.current?.click()}>
@@ -263,7 +263,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
               <MultiSelect<string>
                 ariaLabel={`Channels for ${u.label || "rows with no channel"}`}
                 noun={["channel", "channels"]}
-                placeholder="Pick channels"
+                placeholder="Select channels"
                 allowAll={false}
                 disabled={busy}
                 values={channelMap[norm(u.label)] ?? []}
@@ -406,7 +406,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
       const info = { name: f.name, type: f.type, size: f.size };
       const s = await startUpload(info);
       if (s.error || !s.path || !s.token) {
-        patch(item.key, { uploadError: s.error ?? "Couldn't start the upload" });
+        patch(item.key, { uploadError: s.error ?? "Unable to start the upload" });
         continue;
       }
       const { error } = await (await storage).browserClient().storage.from("media").uploadToSignedUrl(s.path, s.token, f, { contentType: f.type });
@@ -415,7 +415,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
         continue;
       }
       const done = await endUpload({ ...info, path: s.path });
-      if (done.error || !done.id) patch(item.key, { uploadError: done.error ?? "Upload didn't finish" });
+      if (done.error || !done.id) patch(item.key, { uploadError: done.error ?? "Upload not completed" });
       else patch(item.key, { mediaId: done.id });
     }
   };
@@ -429,7 +429,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
         setProgress(`Writing ${n + 1} of ${todo.length}`);
         const r = await bulkCaption(it.mediaId!, notes, network);
         if (r.error) {
-          if (!(await creditGate(r.error))) await tell("Couldn't write captions", r.error);
+          if (!(await creditGate(r.error))) await tell("Unable to write captions", r.error);
           break;
         }
         patch(it.key, { text: r.text ?? "" });
@@ -441,9 +441,9 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
   };
   const run = async (mode: "draft" | "schedule") => {
     if (!ready.length) return;
-    if (!picked.length) return tell("Pick at least one channel");
+    if (!picked.length) return tell("Select at least one channel");
     if (uploading) return tell("Wait for the uploads to finish");
-    if (ready.some((i) => !timeOf(i.key))) return tell("Couldn't place every file", timesError || undefined);
+    if (ready.some((i) => !timeOf(i.key))) return tell("Unable to place every file", timesError || undefined);
     if (mode === "schedule") {
       const check = await bulkCheck(ready.length);
       if (check.error) return tell("Can't schedule these posts", check.error);
@@ -456,7 +456,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
         setProgress(`Saving ${Math.min(i + CHUNK, plan.length)} of ${plan.length}`);
         const r = await bulkMedia(plan.slice(i, i + CHUNK), picked, mode);
         if (r.error) {
-          await tell("Couldn't save the posts", r.error);
+          await tell("Unable to save the posts", r.error);
           break;
         }
         for (const x of r.results ?? []) {
@@ -479,8 +479,8 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
         {picker}
         <ToolIntro
           figure="stack"
-          title="Drop pictures and videos"
-          lead="Each file becomes its own post, spread over your queue or one a day."
+          title="Bulk media upload"
+          lead="One post per file, scheduled through the queue or one per day."
           action={
             <Button onClick={() => input.current?.click()}>
               <ImagePlus /> Choose files
@@ -495,7 +495,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[320px_minmax(0,1fr)]" {...drop}>
         <aside className="flex flex-col gap-5 overflow-y-auto border-b border-line bg-paper p-5 lg:border-r lg:border-b-0">
           <Field label="Channels" icon={<Plug />}>
-            <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Pick channels" values={picked} onChange={setPicked} options={channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
+            <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Select channels" values={picked} onChange={setPicked} options={channels.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
           </Field>
           <Field label="When" icon={<Clock3 />}>
             <div className="flex flex-wrap items-center gap-2">
@@ -506,7 +506,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
                 onChange={setHow}
                 options={[
                   { value: "queue", label: "Queue" },
-                  { value: "daily", label: "One a day" },
+                  { value: "daily", label: "One per day" },
                 ]}
               />
               {how === "daily" ? <input type="time" aria-label="Time" value={time} onChange={(e) => setTime(e.target.value)} className={`${inputLook} w-28`} /> : null}
@@ -515,7 +515,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
           </Field>
           <Field label="Captions" icon={<Text />}>
             <div className="flex flex-col gap-2">
-              <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Notes for Claude" maxLength={1000} />
+              <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Caption instructions" maxLength={1000} />
               <Button variant="ghost" onClick={() => void captions()} disabled={busy || !ready.some((i) => !i.text.trim())}>
                 <Sparkles /> Write captions
               </Button>

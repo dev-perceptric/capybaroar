@@ -163,7 +163,7 @@ async function deliverOne(d: Delivery) {
     status = res.status;
     if (status < 200 || status >= 300) error = `Answered ${status}`;
   } catch (e) {
-    error = e instanceof BlockedAddress ? e.message : `Couldn't reach it: ${e instanceof Error ? e.message : String(e)}`;
+    error = e instanceof BlockedAddress ? e.message : `Unable to reach it: ${e instanceof Error ? e.message : String(e)}`;
   }
   const next = afterTry(d.attempts, status);
   const tries = Math.min(d.max_attempts, HOOK_TRIES);

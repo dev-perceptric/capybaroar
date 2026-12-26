@@ -94,7 +94,7 @@ The last row is easy to skip past. Buffer looked at nearly 2 million posts and f
 
 A regular posting schedule is much easier to keep when the posts are made ahead of time. Write a week's worth in one sitting, then let them go out on their own.
 
-In Capybaroar, our own scheduler, you choose your posting times once in the [queue](/posting-queue), and each finished post takes the next free slot. A preset such as **Weekdays at 9** gives you a five-post week, and you can set each weekday's times yourself if five is too many. You can also write a different version for each network in the same editor, so your LinkedIn post and your Bluesky post don't have to share a length.
+In Capybaroar, our own scheduler, you choose your posting times once in the [queue](/posting-queue), and each finished post takes the next free slot. A preset such as **Weekdays, 9 AM** gives you a five-post week, and you can set each weekday's times yourself if five is too many. You can also write a different version for each network in the same editor, so your LinkedIn post and your Bluesky post don't have to share a length.
 
 When a post does well, you can mark it as evergreen in Capybaroar, and it will come back every few weeks or months in a free slot. That fills a thin week with something your audience already liked. For the hours themselves, our guides to the best times on [LinkedIn](/blog/time-to-post-on-linkedin) and [TikTok](/blog/time-to-post-on-tiktok) are a good start.
 

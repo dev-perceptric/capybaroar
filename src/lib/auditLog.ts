@@ -38,7 +38,7 @@ async function read(workspaceId: string, filter: AuditFilter, limit: number, cur
   for (let i = 1; ; i++) {
     const { data, error } = await query(workspaceId, filter, limit, cursor);
     if (!error) return (data ?? []) as Raw[];
-    if (i >= 3) throw new Error("Couldn't load the audit log. Try again.");
+    if (i >= 3) throw new Error("Unable to load the audit log. Try again.");
     await new Promise((r) => setTimeout(r, 300 * i));
   }
 }

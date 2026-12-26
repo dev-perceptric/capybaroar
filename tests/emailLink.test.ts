@@ -25,7 +25,7 @@ test("an address with no account gets the same answer as one with an account", (
 test("code errors read as one plain line", () => {
   assert.equal(codeError("Token has expired or is invalid"), "That code didn't work. Check it or send a new one");
   assert.equal(codeError("Request rate limit reached"), "Too many tries. Wait a few minutes");
-  assert.equal(codeError("fetch failed"), "Couldn't check the code. Try again");
+  assert.equal(codeError("fetch failed"), "Unable to check the code. Try again");
 });
 
 test("the link comes back to the callback, with next only when it isn't home", () => {

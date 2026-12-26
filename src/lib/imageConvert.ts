@@ -17,7 +17,7 @@ async function viaCanvas(blob: Blob): Promise<Blob> {
   canvas.height = bmp.height;
   canvas.getContext("2d")!.drawImage(bmp, 0, 0);
   bmp.close();
-  return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("Couldn't convert the picture"))), "image/jpeg", 0.92));
+  return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("Unable to convert the picture"))), "image/jpeg", 0.92));
 }
 
 /** A JPEG copy of a HEIC, HEIF or AVIF photo; any other file comes back as it is. */
@@ -27,7 +27,7 @@ export async function toUploadable(file: File): Promise<File> {
   try {
     jpeg = await viaCanvas(file);
   } catch {
-    if (/avif/i.test(file.type) || /\.avif$/i.test(file.name)) throw new Error(`Couldn't read ${file.name}. Save it as JPG and try again.`);
+    if (/avif/i.test(file.type) || /\.avif$/i.test(file.name)) throw new Error(`Unable to read ${file.name}. Save it as JPG and try again.`);
     const { heicTo } = await import("heic-to/next");
     jpeg = await heicTo({ blob: file, type: "image/jpeg", quality: 0.92 });
   }

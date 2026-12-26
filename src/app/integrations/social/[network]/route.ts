@@ -50,7 +50,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     if (started) {
       const back = backTo("/connect");
       if (q.get("error")) return back(networkError(q.get("error")));
-      if (!code) return back("Sign-in didn't finish");
+      if (!code) return back("Sign-in not completed");
       // Checked before the state is used up.
       const early = linkCallbackProblem({ state: state!, cookieState, createdAt: started.created_at as string });
       if (early) return back(early);
@@ -62,11 +62,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   const back = backTo("/channels");
   if (q.get("error")) return back(networkError(q.get("error")));
-  if (!state || !code) return back("Sign-in didn't finish");
+  if (!state || !code) return back("Sign-in not completed");
   const { data: claims } = await (await userClient()).auth.getClaims();
   const sessionUserId = (claims?.claims?.sub as string | undefined) ?? null;
   // Only the person who started it, in the browser that started it, can finish it. Checked before the state is used up.
-  if (!sessionUserId || cookieState !== state) return back(callbackProblem({ state, cookieState, rowUserId: null, sessionUserId, createdAt: new Date() }) ?? "Sign-in didn't finish");
+  if (!sessionUserId || cookieState !== state) return back(callbackProblem({ state, cookieState, rowUserId: null, sessionUserId, createdAt: new Date() }) ?? "Sign-in not completed");
   const { data: row } = await db.from("oauth_states").delete().eq("state", state).eq("network", network).eq("user_id", sessionUserId).is("connect_link_id", null).select(ROW).maybeSingle();
   if (!row) return back("Sign-in expired, try again");
   const problem = callbackProblem({ state, cookieState, rowUserId: row.user_id as string | null, sessionUserId, createdAt: row.created_at as string });

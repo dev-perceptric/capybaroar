@@ -36,7 +36,7 @@ Before you begin, check that the tool shares comments with ChatGPT, because some
 
 You connect the two by adding your private Capybaroar link to ChatGPT as a custom MCP server. Capybaroar is our own tool, and the link comes with every plan. These are the steps at the time of writing, and [OpenAI's help page](https://help.openai.com/en/articles/12584461) has the current ones if a button has moved.
 
-1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, then **Make key**, and copy the MCP link.
+1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, then **Create key**, and copy the MCP link.
    - It's shown once, and only owners and admins can make one.
 2. In ChatGPT on the web, open **Plugins**, select the plus button, then **Add custom MCP server**. On a Business plan, an admin or owner needs to do this step.
 3. Name it "Capybaroar" and paste your link as the server address.

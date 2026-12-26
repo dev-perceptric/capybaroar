@@ -89,7 +89,7 @@ If a tool asks for your main password instead of sending you to the network's ow
 
 To set up social media automation, choose your posting times, add your blog feed, bring back a few good posts, and check who hears about failures. Say you run a small bakery with a blog and four channels. This setup covers most of a normal week, and here's how it goes in Capybaroar's [automation tools](/social-media-automation):
 
-1. **Set your times.** Open **Settings**, then **Queue**, and pick a preset such as **Morning and lunch**.
+1. **Set your times.** Open **Settings**, then **Queue**, and pick a preset such as **Weekdays, morning and midday**.
 2. **Add your blog.** In **Channels**, open the **Feeds** tab and choose **Add feed**. Paste your blog's RSS address, which is a file listing your newest articles, and set new items to **Drafts**.
 3. **Bring back three good posts.** Open each one on the calendar, press **Evergreen**, and choose every 8 or 12 weeks.
 4. **Check who gets the failure emails.** Owners and admins are emailed when a post fails, so make sure that's somebody who reads email.

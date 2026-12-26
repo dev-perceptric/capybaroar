@@ -126,7 +126,7 @@ Here's what changed, and you can make the same four edits to almost any draft:
 
 Please keep that detail true. If there's no Sam, use the real reason, even when it's a duller one.
 
-If you're writing in the Capybaroar editor, the **Rewrite** menu has a **Stronger first line** option for the first edit, and a box where you can tell it what to change in your own words.
+If you're writing in the Capybaroar editor, the **Rewrite** menu has a **Stronger opening** option for the first edit, and a box where you can tell it what to change in your own words.
 
 ## How to Keep a Consistent Brand Voice Across Networks
 

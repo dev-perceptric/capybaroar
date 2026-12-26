@@ -115,7 +115,7 @@ Please approve each one, or tell me what you'd change. A few words are enough, f
 If I hear from you by [day and time], they'll start going out on [date].
 ::end
 
-In Capybaroar, which is our own tool, each client is a brand with its own channels and calendar. You turn on **Posts need approval**, make a review link and paste it into the email above. Your client opens the link without making an account, then approves each post or writes what should change. Anyone who has the link can approve, so ask them to keep it private.
+In Capybaroar, which is our own tool, each client is a brand with its own channels and calendar. You turn on **Post approval**, make a review link and paste it into the email above. Your client opens the link without making an account, then approves each post or writes what should change. Anyone who has the link can approve, so ask them to keep it private.
 
 The approval step holds posts written by people with the editor role, and posts from owners and admins skip it. If you're a team of one, you can put the five posts on the calendar as drafts and share them on a call instead. [Approvals](/post-approval) are on the Pro and Agency plans and in the 14-day trial.
 

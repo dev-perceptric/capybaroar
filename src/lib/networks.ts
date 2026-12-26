@@ -115,7 +115,7 @@ export const NETWORKS: Network[] = [
     documents: true,
     fields: [
       FIRST_COMMENT,
-      { key: "visibility", label: "Who can see it", kind: "select", initial: "PUBLIC", options: [{ value: "PUBLIC", label: "Anyone" }, { value: "CONNECTIONS", label: "Connections only" }, { value: "LOGGED_IN", label: "LinkedIn members" }] },
+      { key: "visibility", label: "Visibility", kind: "select", initial: "PUBLIC", options: [{ value: "PUBLIC", label: "Anyone" }, { value: "CONNECTIONS", label: "Connections only" }, { value: "LOGGED_IN", label: "LinkedIn members" }] },
       RESHARE,
       DOC_TITLE,
     ],
@@ -192,7 +192,7 @@ export const NETWORKS: Network[] = [
     limit: 5000,
     needsMedia: true,
     fields: [
-      { key: "title", label: "Title", kind: "text", required: true, max: 100, placeholder: "What the video is called" },
+      { key: "title", label: "Title", kind: "text", required: true, max: 100, placeholder: "Video title" },
       { key: "tags", more: true, label: "Tags", kind: "tags", max: 500, placeholder: "launch, product" },
       { key: "privacy", label: "Visibility", kind: "select", initial: "public", options: [{ value: "public", label: "Public" }, { value: "unlisted", label: "Unlisted" }, { value: "private", label: "Private" }] },
       { key: "for_kids", label: "Made for kids", kind: "select", initial: "no", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
@@ -242,7 +242,7 @@ export const NETWORKS: Network[] = [
     fields: [
       {
         key: "reply_settings",
-        label: "Who can reply",
+        label: "Reply permissions",
         kind: "select",
         initial: "everyone",
         options: [
@@ -415,7 +415,7 @@ export const NETWORKS: Network[] = [
       { key: "status", label: "Status", kind: "select", initial: "publish", options: [{ value: "publish", label: "Publish" }, { value: "draft", label: "Draft" }] },
       { key: "tags", label: "Tags", kind: "tags", placeholder: "javascript, webdev (4 at most)" },
       { key: "description", more: true, label: "Description", kind: "textarea", placeholder: "Shown in previews" },
-      { key: "series", more: true, label: "Series", kind: "text", placeholder: "Made if it doesn't exist" },
+      { key: "series", more: true, label: "Series", kind: "text", placeholder: "New or existing series" },
       { key: "canonical_url", more: true, label: "Original URL", kind: "text", placeholder: "https://, when it was first posted elsewhere" },
       { key: "cover", more: true, label: "Cover image link", kind: "text", placeholder: "https://… a picture that stays online" },
     ],

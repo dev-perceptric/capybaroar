@@ -67,7 +67,7 @@ function CoverField({ label, icon, value, locked, library, keep, onChange }: { l
           <>
             <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
               <ImagePlus />
-              {cover ? "Change" : "Pick"}
+              {cover ? "Change" : "Select"}
             </Button>
             {cover && !keep ? (
               <IconButton label="Remove" onClick={() => onChange("")}>
@@ -105,7 +105,7 @@ function CoverField({ label, icon, value, locked, library, keep, onChange }: { l
               ))}
             </div>
           ) : (
-            <Empty small figure="drawer" title="No pictures in your library yet" />
+            <Empty small title="No pictures in the media library" />
           )}
         </div>
       ) : null}
@@ -121,7 +121,7 @@ function CaptionsField({ label, icon, value, locked, onChange }: { label: string
     if (!file) return;
     setError("");
     const text = file.size > 1024 * 1024 ? null : await file.text().catch(() => null);
-    const problem = text === null ? "Couldn't read that file. Use an SRT or VTT file." : captionsProblem(text);
+    const problem = text === null ? "Unable to read that file. Use an SRT or VTT file." : captionsProblem(text);
     if (problem) return setError(problem);
     onChange(text!);
   };

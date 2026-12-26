@@ -10,7 +10,7 @@ export async function send(chatId: string | null, text: string, capy?: unknown, 
   const ctx = await getCtx();
   if (ctx.role === "client") return { error: "Clients can only approve or reject posts" };
   if (!text.trim()) return { error: "Write a message" };
-  if (!process.env.ANTHROPIC_API_KEY) return { error: "The agent isn't set up yet" };
+  if (!process.env.ANTHROPIC_API_KEY) return { error: "The agent isn't available" };
   try {
     // Files added with + must be this workspace's.
     const ids = [...new Set((Array.isArray(mediaIds) ? mediaIds : []).filter((x) => typeof x === "string"))].slice(0, 10);

@@ -72,7 +72,7 @@ const URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
 const AI: { how: string; label: string; icon: React.ReactNode }[] = [
   { how: "improve", label: "Improve", icon: <Sparkles /> },
   { how: "fit", label: "Fit to this network", icon: <Ruler /> },
-  { how: "hook", label: "Stronger first line", icon: <Zap /> },
+  { how: "hook", label: "Stronger opening", icon: <Zap /> },
   { how: "shorter", label: "Shorter", icon: <Minimize2 /> },
   { how: "longer", label: "Longer", icon: <Maximize2 /> },
   { how: "casual", label: "More casual", icon: <Smile /> },
@@ -86,7 +86,7 @@ const ROW = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hove
 
 /** The bar under a post's text, inside the text's box (`boxClass`): formatting, short links, snippets and Claude. */
 export type FormatKind = "thread" | "poll" | "carousel" | "slideshow";
-const FORMAT_LABELS: Record<FormatKind, string> = { thread: "Write a thread", poll: "Write an X poll", carousel: "Make a LinkedIn carousel", slideshow: "Make a TikTok slideshow" };
+const FORMAT_LABELS: Record<FormatKind, string> = { thread: "Write a thread", poll: "Write an X poll", carousel: "LinkedIn carousel", slideshow: "TikTok slideshow" };
 
 const FORMAT_ICONS: Record<FormatKind, React.ReactNode> = { thread: <ListOrdered />, poll: <ChartBar />, carousel: <GalleryHorizontal />, slideshow: <Images /> };
 
@@ -149,7 +149,7 @@ export function TextTools({
     for (const m of found.reverse()) {
       const r = await shortLink(m[0]);
       if (r.error || !r.url) {
-        onError(r.error ?? "Couldn't shorten a link");
+        onError(r.error ?? "Unable to shorten a link");
         break;
       }
       const at = a.value.indexOf(m[0]);
@@ -170,14 +170,14 @@ export function TextTools({
     const to = whole ? a.value.length : e;
     const part = a.value.slice(from, to);
     if (!part.trim()) {
-      onError("Write something first");
+      onError("Enter text first");
       return;
     }
     setWorking("ai");
     const r = await aiRewrite(part, how, network, brandId, instruction);
     setWorking(null);
     if (r.error && (await creditGate(r.error))) return;
-    if (r.error || r.text == null) onError(r.error ?? "Claude didn't answer, try again");
+    if (r.error || r.text == null) onError(r.error ?? "No response received. Try again.");
     else replaceRange(a, from, to, r.text, true);
   };
 
@@ -197,7 +197,7 @@ export function TextTools({
     const name = await askText("Save as snippet", { placeholder: "Name, like Brand hashtags", ok: "Save" });
     if (!name?.trim()) return;
     const r = await newSnippet(name, body);
-    if (r.error || !r.snippet) onError(r.error ?? "Couldn't save");
+    if (r.error || !r.snippet) onError(r.error ?? "Unable to save");
     else setSnips((s) => [r.snippet!, ...(s ?? [])]);
   };
   const delSnip = async (s: Snippet) => {
@@ -250,11 +250,11 @@ export function TextTools({
           >
             <input
               autoFocus
-              aria-label="Ask for a change"
+              aria-label="Rewrite instructions"
               value={asked}
               maxLength={500}
               onChange={(e) => setAsked(e.target.value)}
-              placeholder="Tell Claude what to change"
+              placeholder="Rewrite instructions"
               className="h-8 w-full rounded-sm bg-paper px-2.5 text-[13px] outline-none placeholder:text-faint focus:shadow-focus"
             />
           </form>

@@ -90,7 +90,7 @@ A few things make the cutting easier:
 
 If you'd like software to find the moments for you, [OpusClip](/blog/opus-clip-review) cuts long videos into clips with AI and has a free plan with 60 credits a month.
 
-Once the clips are ready, the job is spreading them out. In Capybaroar, our scheduler, you can upload the whole set together and choose **One a day** or let them fill your [posting queue](/posting-queue), so one filming day covers several weeks. The long version goes on the same calendar with its own YouTube title and thumbnail.
+Once the clips are ready, the job is spreading them out. In Capybaroar, our scheduler, you can upload the whole set together and choose **One per day** or let them fill your [posting queue](/posting-queue), so one filming day covers several weeks. The long version goes on the same calendar with its own YouTube title and thumbnail.
 
 ::capy calendar | Plan a long video and its clips together | Put the long video on its day in Capybaroar, then place the clips around it and see the whole month at a glance. | /social-media-calendar | See the calendar
 

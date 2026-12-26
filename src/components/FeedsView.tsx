@@ -27,13 +27,13 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
   const toggle = (f: FeedRow, active: boolean) =>
     start(async () => {
       const r = await editFeed(f.id, { active });
-      if (r.error) await tell("Couldn't change the feed", r.error);
+      if (r.error) await tell("Unable to change the feed", r.error);
     });
   const del = async (f: FeedRow) => {
-    if (!(await askConfirm(`Remove ${f.title || f.url}?`, { body: "Posts it already made stay on the calendar.", ok: "Remove", danger: true }))) return;
+    if (!(await askConfirm(`Remove ${f.title || f.url}?`, { body: "Existing posts will remain on the calendar.", ok: "Remove", danger: true }))) return;
     start(async () => {
       const r = await removeFeed(f.id);
-      if (r.error) await tell("Couldn't remove the feed", r.error);
+      if (r.error) await tell("Unable to remove the feed", r.error);
     });
   };
   const add = (size: "sm" | "md") => (
@@ -42,7 +42,7 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
     </Button>
   );
   return (
-    <div className="mx-auto w-full max-w-[960px]">
+    <div className="mx-auto w-full max-w-[1320px]">
       {feeds.length ? (
         <Panel className="overflow-hidden">
           <CardHead label="Feeds" count={feeds.length}>
@@ -79,9 +79,9 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
                       </span>
                     ))}
                 </span>
-                <span tabIndex={0} aria-label={f.mode === "queue" ? "New items join the queue" : "New items become drafts"} className="mx-1 flex text-muted outline-none focus-visible:shadow-focus">
+                <span tabIndex={0} aria-label={f.mode === "queue" ? "New items added to the queue" : "New items saved as drafts"} className="mx-1 flex text-muted outline-none focus-visible:shadow-focus">
                   {f.mode === "queue" ? <ListPlus size={16} /> : <FileText size={16} />}
-                  <HoverTip text={f.mode === "queue" ? "New items join the queue" : "New items become drafts"} />
+                  <HoverTip text={f.mode === "queue" ? "New items added to the queue" : "New items saved as drafts"} />
                 </span>
                 <span className="mx-1 flex">
                   <Switch on={f.active} label="Active" onChange={(v) => toggle(f, v)} />
@@ -99,7 +99,7 @@ export function FeedsView({ feeds, channels, brands, brandId }: { feeds: FeedRow
           </div>
         </Panel>
       ) : (
-        <ToolIntro figure="slow" title="Add your first feed" lead="New items from a blog or news feed become drafts or queued posts, every 30 minutes." action={channels.length ? add("md") : <LinkButton href="/channels">Connect a channel</LinkButton>} />
+        <ToolIntro figure="slow" title="RSS feeds" lead="New items from a blog or news feed, saved as drafts or queued posts every 30 minutes." action={channels.length ? add("md") : <LinkButton href="/channels">Connect a channel</LinkButton>} />
       )}
       {editing ? (
         <FeedDialog
@@ -156,9 +156,9 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
       </Field>
       <Field label="Channels" icon={<Plug />}>
         {mine.length ? (
-          <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Pick channels" values={picked} onChange={setPicked} options={mine.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
+          <MultiSelect<string> ariaLabel="Channels" noun={["channel", "channels"]} placeholder="Select channels" values={picked} onChange={setPicked} options={mine.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
         ) : (
-          <span className="text-[12px] text-muted">Connect a channel that posts text first</span>
+          <span className="text-[12px] text-muted">No channels that accept text posts</span>
         )}
       </Field>
       <Field

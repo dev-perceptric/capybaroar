@@ -13,7 +13,7 @@ type FileInfo = { name: string; type: string; size: number };
 /** A server action takes anything: keep only the fields, with their types. */
 function fileInfo(raw: unknown): FileInfo & { path?: string } {
   const f = (raw ?? {}) as Record<string, unknown>;
-  if (typeof f.name !== "string" || typeof f.type !== "string" || typeof f.size !== "number" || (f.path !== undefined && typeof f.path !== "string")) throw new Error("Upload didn't finish");
+  if (typeof f.name !== "string" || typeof f.type !== "string" || typeof f.size !== "number" || (f.path !== undefined && typeof f.path !== "string")) throw new Error("Upload not completed");
   return { name: f.name, type: f.type, size: f.size, ...(typeof f.path === "string" ? { path: f.path } : {}) };
 }
 
@@ -32,7 +32,7 @@ export async function endUpload(file: FileInfo & { path: string }): Promise<{ er
   try {
     const ctx = await writerCtx();
     const f = fileInfo(file);
-    if (!f.path) throw new Error("Upload didn't finish");
+    if (!f.path) throw new Error("Upload not completed");
     // A brand-limited member's upload belongs to the brand they're working in, so it stays with that brand.
     const { getBrandCtx, homeBrand } = await import("@/lib/brands");
     const b = await getBrandCtx();
@@ -77,7 +77,7 @@ export async function generate(body: unknown): Promise<{ error?: string; id?: st
     const { startGeneration } = await import("@/lib/generations");
     const { getBrandCtx, homeBrand } = await import("@/lib/brands");
     const g = await startGeneration({ workspaceId: ctx.workspaceId, userId: ctx.userId, brandId: homeBrand(await getBrandCtx()) }, genRequest(body));
-    return g.status === "failed" ? { error: g.error ?? "Couldn't make it. Try again." } : { id: g.id };
+    return g.status === "failed" ? { error: g.error ?? "Unable to make it. Try again." } : { id: g.id };
   } catch (e) {
     unstable_rethrow(e);
     return { error: e instanceof Error ? e.message : String(e) };

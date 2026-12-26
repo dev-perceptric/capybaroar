@@ -132,7 +132,7 @@ export function postFields(body: unknown, partial: boolean): PostFields {
   }
   if (body.channel_ids !== undefined) {
     out.channelIds = ids(body.channel_ids, "channel_ids", MAX_CHANNELS);
-    if (!out.channelIds.length) throw bad("Pick at least one channel");
+    if (!out.channelIds.length) throw bad("Select at least one channel");
   }
   if (body.media_ids !== undefined) out.mediaIds = ids(body.media_ids, "media_ids", MAX_MEDIA);
   if (body.mode !== undefined) {
@@ -179,7 +179,7 @@ export function retryArgs(channelsV: unknown): { channelIds: string[] | null } {
   if (channelsV == null || channelsV === "") return { channelIds: null };
   const list = typeof channelsV === "string" ? channelsV.split(",").map((x) => x.trim()).filter(Boolean) : channelsV;
   const out = ids(list, "channel_ids", MAX_CHANNELS);
-  if (!out.length) throw bad("Pick at least one channel");
+  if (!out.length) throw bad("Select at least one channel");
   return { channelIds: out };
 }
 
@@ -388,7 +388,7 @@ export function deleteArgs(everywhereV: unknown, channelsV: unknown): { everywhe
   if (!flag) throw bad("channel_ids only goes with everywhere: true");
   const list = typeof channelsV === "string" ? channelsV.split(",").map((x) => x.trim()).filter(Boolean) : channelsV;
   const out = ids(list, "channel_ids", MAX_CHANNELS);
-  if (!out.length) throw bad("Pick at least one channel");
+  if (!out.length) throw bad("Select at least one channel");
   return { everywhere: true, channelIds: out };
 }
 

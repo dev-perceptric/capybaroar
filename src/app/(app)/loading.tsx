@@ -8,7 +8,7 @@ export default function AppLoading() {
         <span className="bone size-4 rounded-xs" />
         <span className="bone h-3 w-28" />
       </div>
-      <div className="mx-auto w-full max-w-[960px] md:p-2">
+      <div className="mx-auto w-full max-w-[1320px] md:p-2">
         <Loading />
       </div>
     </div>

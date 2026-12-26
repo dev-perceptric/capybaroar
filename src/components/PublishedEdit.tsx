@@ -54,7 +54,7 @@ export function PublishedEdit({
       );
       if (r.error) return setError(r.error);
       const failed = (r.results ?? []).filter((x: EditResult) => x.result === "failed");
-      if (failed.length) return setErrors(Object.fromEntries(failed.map((x) => [x.channelId, x.error ?? "Couldn't save"])));
+      if (failed.length) return setErrors(Object.fromEntries(failed.map((x) => [x.channelId, x.error ?? "Unable to save"])));
       onDone();
     });
 

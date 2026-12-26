@@ -27,8 +27,8 @@ export function ReviewBoard({ token, brand, posts }: { token: string; brand: str
         {posts.length ? (
           posts.map((p) => <ReviewItem key={p.id} token={token} post={p} />)
         ) : (
-          <Empty title="Nothing to review">
-            Posts show up here when they&rsquo;re ready for you.
+          <Empty title="No posts to review">
+            New posts appear here when ready for review.
           </Empty>
         )}
       </main>
@@ -42,7 +42,7 @@ function ReviewItem({ token, post }: { token: string; post: ReviewPost }) {
   const [busy, start] = useTransition();
   const t = post.targets.find((x) => x.channel.id === view) ?? post.targets[0];
   const run = async (ok: boolean) => {
-    const comment = ok ? "" : await askText("Reject this post", { placeholder: "What should change?", ok: "Reject" });
+    const comment = ok ? "" : await askText("Reject this post", { placeholder: "Requested changes", ok: "Reject" });
     if (comment === null) return;
     start(async () => {
       const r = await decide(token, post.id, ok, comment);

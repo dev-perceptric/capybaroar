@@ -79,9 +79,9 @@ To set up a social media webhook, you paste a web address that can receive messa
 1. Get a web address that can receive messages. In an automation tool, start a new workflow with its webhook trigger, and copy the address it gives you.
 2. In Capybaroar, open **Settings**, then **API and MCP**, and press **Add webhook**. You need to be an owner or admin.
 3. Paste the address. It has to start with `https://` and be reachable from the public internet, so an address on your own laptop won't work.
-4. Tick the events you want. "A post went out" and "A post failed" are ticked for you.
+4. Tick the events you want. "Post published" and "Post failed" are ticked for you.
 5. Copy the signing secret and keep it somewhere safe. It's shown once, and you'll need it to check that messages are real.
-6. Press **Send a test**. A small `ping` message should show up in your workflow.
+6. Press **Send test**. A small `ping` message should show up in your workflow.
 7. Add the next step in your workflow, such as "send a chat message with the link from `data`".
 
 One thing trips people up with Slack. Capybaroar sends its own message format, so pasting a Slack address straight into the webhook box won't give you a nice message. Put an automation tool in the middle to turn the event into a sentence, and it works well. We go through that in [sending post events to Slack](/blog/how-to-send-post-events-to-slack-with-capybaroar-webhooks).

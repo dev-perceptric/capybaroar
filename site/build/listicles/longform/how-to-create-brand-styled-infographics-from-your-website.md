@@ -13,7 +13,7 @@ Brand-styled infographics use your own colors, fonts and logo, and your website 
 Your site can give you the content as well. The FAQ, the prices and the "how it works" page all make good infographics, so we'll set up the look first and then find the words.
 
 ::answer
-In Capybaroar, open **Settings**, then **Brands**, then your brand's **Brand kit**. Type your site in **Look from website**, press **Read website**, and save. From then on, pick **CapyInfographic** under **Generate**, write what the graphic should say, choose a shape and press **Generate**.
+In Capybaroar, open **Settings**, then **Brands**, then your brand's **Brand kit**. Type your site in **Website style**, press **Import**, and save. From then on, pick **CapyInfographic** under **Generate**, write what the graphic should say, choose a shape and press **Generate**.
 
 - An infographic costs 14 AI credits, or 24 for the detailed version.
 - Setting up the brand kit takes an owner or admin. Editors can make graphics once it's there.
@@ -25,13 +25,13 @@ To set up a brand kit, you give Capybaroar your web address and it reads your co
 
 1. Open **Settings**, then **Brands**.
 2. Open the menu at the end of your brand's row and press **Brand kit**.
-3. Type your address in **Look from website**. Use the site your customers know, since an old campaign page may still have last year's colors.
-4. Press **Read website**. Capybaroar looks for your colors, fonts and logo.
+3. Type your address in **Website style**. Use the site your customers know, since an old campaign page may still have last year's colors.
+4. Press **Import**. Capybaroar looks for your colors, fonts and logo.
 5. Press **Save**.
 
 Redesigned your site? Come back and press **Read again**. If you typed the wrong address, **Clear** makes it forget the look so you can start over.
 
-While you're there, it helps to fill in **Voice** and **Words to avoid** too, because the AI follows them when it writes your captions.
+While you're there, it helps to fill in **Voice** and **Excluded words** too, because the AI follows them when it writes your captions.
 
 ## Which Website Pages Make Good Infographics?
 

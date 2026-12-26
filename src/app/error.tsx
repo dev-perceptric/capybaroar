@@ -16,8 +16,8 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-shell px-6 py-10 text-center">
       <Logo className="mb-3 h-7 w-auto" />
-      <h1 className="text-[22px] leading-[1.2] font-medium tracking-[-0.025em] text-balance">{stale ? "Capybaroar was updated" : "Something went wrong"}</h1>
-      <p className="max-w-sm text-[13px] text-muted">{stale ? "Loading the new version." : "Reload the page to try again."}</p>
+      <h1 className="text-[22px] leading-[1.2] font-medium tracking-[-0.025em] text-balance">{stale ? "Capybaroar was updated" : "Unexpected error"}</h1>
+      <p className="max-w-sm text-[13px] text-muted">{stale ? "Loading the new version." : "Reload the page to continue."}</p>
       {!stale && error.digest ? (
         <p className="text-[12px] text-muted">
           Error id <code className="font-mono text-body select-all">{error.digest}</code>

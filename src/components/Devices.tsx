@@ -6,7 +6,7 @@ import { Badge, Button, CardHead, ErrorNote, IconButton, Loading, Panel, Row, Ro
 import { askConfirm } from "./Dialogs";
 import { forgetDevice, loadDevices, signOutOthers } from "@/app/devices/actions";
 
-// Settings › Your account: where this person is signed in (044_login_devices.sql), with Sign out other devices and a
+// Settings › Account: where this person is signed in (044_login_devices.sql), with Sign out other devices and a
 // way to forget one. Rows come from sign-ins since the list started; the first device never sent an alert.
 export function Devices() {
   const list = useLoad(loadDevices, "devices");
@@ -29,7 +29,7 @@ export function Devices() {
           disabled={busy || !rows}
           aria-label="Sign out other devices"
           onClick={async () => {
-            if (await askConfirm("Sign out other devices?", { body: "Every device but this one is signed out.", ok: "Sign out" })) run(signOutOthers);
+            if (await askConfirm("Sign out other devices?", { body: "All other devices will be signed out.", ok: "Sign out" })) run(signOutOthers);
           }}
         >
           <LogOut />
@@ -40,7 +40,7 @@ export function Devices() {
       {!rows ? (
         list.error ? null : <Loading />
       ) : rows.length === 0 ? (
-        <p className="px-4 py-3 text-[13px] text-muted">Devices show here after your next sign-in.</p>
+        <p className="px-4 py-3 text-[13px] text-muted">No devices recorded</p>
       ) : (
         <div className="divide-y divide-line">
           {rows.map((d) => (

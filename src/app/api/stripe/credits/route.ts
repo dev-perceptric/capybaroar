@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   if (!canManage(ctx.role)) return NextResponse.json({ error: "Only owners and admins can buy credits" }, { status: 403 });
   const body = (await request.json().catch(() => ({}))) as { credits?: number };
   const pack = packOf(body.credits);
-  if (!pack) return NextResponse.json({ error: "Pick a pack" }, { status: 400 });
+  if (!pack) return NextResponse.json({ error: "Select a pack" }, { status: 400 });
   try {
     const ws = await getBilling(ctx.workspaceId);
     if (ws.plan === "free" || effectivePlan(ws) === "free" || !ws.stripe_customer_id) return NextResponse.json({ error: "Credit packs come with paid plans" }, { status: 400 });
@@ -32,6 +32,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("stripe credits", e);
-    return NextResponse.json({ error: "Couldn't start checkout" }, { status: 502 });
+    return NextResponse.json({ error: "Unable to start checkout" }, { status: 502 });
   }
 }

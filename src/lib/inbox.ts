@@ -135,7 +135,7 @@ export async function hasItems(workspaceId: string, channelIds: string[] | null 
 async function itemOf(workspaceId: string, id: string): Promise<Item> {
   const { data, error } = await adminClient().from("inbox_items").select(COLS).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
   if (error) throw new Error(error.message);
-  if (!data) throw new Error("This message is gone");
+  if (!data) throw new Error("Message unavailable");
   return data as Item;
 }
 

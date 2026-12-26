@@ -2,7 +2,7 @@
 
 import { Download } from "lucide-react";
 import { Button, Empty } from "./ui";
-import { Bars, ChannelTable, Formats, Heatmap, Section, Tiles, TopPosts } from "./Charts";
+import { Bars, ChannelTable, dailyTitle, Formats, Heatmap, Section, Tiles, TopPosts } from "./Charts";
 import { Logo } from "./Logo";
 import type { ReportView as Report } from "@/lib/reports";
 import type { SectionKey } from "@/lib/reportTimes";
@@ -13,12 +13,13 @@ export function ReportView({ report: r }: { report: Report }) {
   const accent = r.white?.accent ?? null;
   const blocks: { key: SectionKey; title: string; note?: string; body: React.ReactNode }[] = [];
   const add = (key: SectionKey, title: string, body: () => React.ReactNode, note?: string) => {
-    if (r.sections.includes(key)) blocks.push({ key, title, note, body: key === "notes" || d ? body() : <Empty compact figure="plug" title="No channels yet" /> });
+    if (r.sections.includes(key)) blocks.push({ key, title, note, body: key === "notes" || d ? body() : <Empty compact figure="plug" title="No channels" /> });
   };
   add("summary", "Summary", () => (
     <>
       <Tiles data={d!} />
-      <div className="mt-3">
+      <div className="mt-4">
+        <p className="mb-2 text-[12px] text-muted">{dailyTitle(d!.daily)}</p>
         <Bars daily={d!.daily} />
       </div>
     </>
@@ -26,9 +27,9 @@ export function ReportView({ report: r }: { report: Report }) {
   // Followers and By channel are one table; it shows once, under the first of the two that's on.
   const channelsAt = r.sections.find((k) => k === "growth" || k === "channels");
   add("top", "Top posts", () => <TopPosts top={d!.top} channels={r.channels} timezone={r.timezone} />);
-  add("best", "Best time to post", () => <Heatmap cells={d!.best} />, r.timezone.replace(/_/g, " "));
-  add("formats", "By format", () => <Formats formats={d!.formats} />);
-  if (channelsAt) add(channelsAt, "Channels", () => <ChannelTable data={d!} channels={r.channels} />);
+  add("best", "Best posting times", () => <Heatmap cells={d!.best} />, r.timezone.replace(/_/g, " "));
+  add("formats", "Performance by format", () => <Formats formats={d!.formats} />);
+  if (channelsAt) add(channelsAt, "Channel performance", () => <ChannelTable data={d!} channels={r.channels} />);
   if (r.notes) add("notes", "Notes", () => <p className="rounded-lg bg-panel p-4 text-[13px] leading-relaxed whitespace-pre-line shadow-card">{r.notes}</p>);
 
   return (

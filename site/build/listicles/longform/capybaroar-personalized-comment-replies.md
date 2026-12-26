@@ -40,7 +40,7 @@ To set up your brand voice, describe how you talk in your brand kit, and Capybar
 
 1. Open **Settings**, then **Brands**.
 2. Open the menu on your brand and press **Brand kit**.
-3. Fill in **Voice** and **Words to avoid**, then press **Save**.
+3. Fill in **Voice** and **Excluded words**, then press **Save**.
 
 The voice box takes up to 1,500 characters. Describing yourself as "friendly and professional" won't get you far, because nearly everyone does. Habits and examples work better, so here's a layout you can fill in:
 
@@ -58,7 +58,7 @@ A reply that sounds like us: "[paste a real one you were proud of]"
 Another one: "[paste a second, for a complaint]"
 ::end
 
-Under **Words to avoid**, add the phrases you'd never say out loud, such as "valued customer" or "reach out". Capybaroar's agent, captions and rewrites follow the same kit, so your posts will benefit too.
+Under **Excluded words**, add the phrases you'd never say out loud, such as "valued customer" or "reach out". Capybaroar's agent, captions and rewrites follow the same kit, so your posts will benefit too.
 
 ## How to Write a Personalized Comment Reply in Capybaroar
 

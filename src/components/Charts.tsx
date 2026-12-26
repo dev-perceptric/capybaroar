@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ExternalLink, Eye, Film, Heart, Image as ImageIcon, Percent, Send, Type } from "lucide-react";
 import { Badge, Empty, StatCards } from "./ui";
-import type { FigureName } from "./Hairline";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
 import type { Channel } from "@/lib/channels";
 import type { Analytics, BestCell } from "@/lib/analytics";
@@ -20,25 +19,26 @@ const hourLong = (h: number) => (h === 0 ? "12 AM" : h < 12 ? `${h} AM` : h === 
 const dayLabel = (day: string) => fmtParts(`${day}T12:00:00`, { month: "short", day: "numeric" });
 const CARD = "rounded-lg bg-panel shadow-card";
 
+/** A titled part of a screen. What's inside grows to the row's height, so cards side by side end on the same line. */
 export function Section({ title, note, className = "", children }: { title: string; note?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section className={`mt-8 ${className}`}>
-      <div className="mb-2.5 flex items-baseline gap-2">
+    <section className={`mt-5 flex min-w-0 flex-col ${className}`}>
+      <div className="mb-2 flex h-5 items-baseline gap-2">
         <h2 className="text-[14px] font-semibold tracking-[-0.01em]">{title}</h2>
         {note ? <span className="text-[12px] text-faint">{note}</span> : null}
       </div>
-      {children}
+      <div className="flex min-h-0 flex-1 flex-col *:flex-1 print:block">{children}</div>
     </section>
   );
 }
 
-/** Posts out, reach, engagements and rate, each against the period before. */
+/** Published posts, reach, engagements and rate, each against the period before. */
 export function Tiles({ data }: { data: Analytics }) {
   const stats = data.current.withStats > 0;
   return (
     <StatCards
       cards={[
-        { label: "Posts out", icon: <Send />, value: num(data.current.posts), note: <Delta cur={data.current.posts} prev={data.previous.posts} /> },
+        { label: "Published posts", icon: <Send />, value: num(data.current.posts), note: <Delta cur={data.current.posts} prev={data.previous.posts} /> },
         { label: "Reach", icon: <Eye />, value: stats ? num(data.current.views) : "–", note: <Delta cur={data.current.views} prev={data.previous.views} show={stats} /> },
         { label: "Engagements", icon: <Heart />, value: stats ? num(data.current.engagement) : "–", note: <Delta cur={data.current.engagement} prev={data.previous.engagement} show={stats} /> },
         {
@@ -56,7 +56,7 @@ function Delta({ cur, prev, show = true, ratio = false }: { cur: number; prev: n
   const delta = show && prev > 0 ? (cur - prev) / prev : null;
   if (delta == null) return null;
   return (
-    <span title="Against the period before" className={`inline-flex items-center gap-0.5 ${delta >= 0 ? "text-success" : "text-danger"}`}>
+    <span title="Change from the previous period" className={`inline-flex items-center gap-0.5 ${delta >= 0 ? "text-success" : "text-danger"}`}>
       {delta >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
       {ratio ? `${((cur - prev) * 100).toFixed(1)} pts` : pct(Math.abs(delta))}
       <span className="ml-1 hidden text-faint print:inline">vs previous</span>
@@ -68,9 +68,13 @@ function Num({ v }: { v: number | null | undefined }) {
   return <td className="px-4 py-2.5 text-right tabular-nums">{v != null ? num(v) : <span className="text-faint">–</span>}</td>;
 }
 
-/** Engagements per day, with the posts that went out each day on hover. */
+/** What the day chart shows: engagements, or the posts themselves while none has any, so it's never an empty box. */
+export const dailyTitle = (daily: { engagement: number }[]) => (daily.some((d) => d.engagement) ? "Daily engagements" : "Daily posts");
+
+/** Engagements per day, with the posts that went out each day on hover (posts per day while there are no engagements). */
 export function Bars({ daily }: { daily: { day: string; posts: number; engagement: number }[] }) {
-  return <DayBars label="Engagements by day" unit="engagements" days={daily.map((d) => ({ day: d.day, value: d.engagement, note: `${d.posts} post${d.posts === 1 ? "" : "s"}` }))} />;
+  if (!daily.some((d) => d.engagement)) return <DayBars label="Daily posts" unit="posts" days={daily.map((d) => ({ day: d.day, value: d.posts }))} />;
+  return <DayBars label="Daily engagements" unit="engagements" days={daily.map((d) => ({ day: d.day, value: d.engagement, note: `${d.posts} post${d.posts === 1 ? "" : "s"}` }))} />;
 }
 
 /** One series by day, so one color and no legend. Hover shows the day. */
@@ -78,17 +82,18 @@ export function DayBars({ days, label, unit }: { days: { day: string; value: num
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(1, ...days.map((d) => d.value));
   const h = hover != null ? days[hover] : null;
+  if (!days.some((d) => d.value)) return <NoResults text={`No ${unit} in this period`} />;
   return (
-    <figure className={`relative px-4 pt-9 pb-3 ${CARD}`}>
+    <figure className={`relative px-4 pt-8 pb-2.5 ${CARD}`}>
       {h ? (
-        <figcaption className="pointer-events-none absolute top-2.5 right-3 rounded-md bg-panel px-2 py-0.5 text-[11px] tabular-nums shadow-menu">
+        <figcaption className="pointer-events-none absolute top-2 right-3 rounded-md bg-panel px-2 py-0.5 text-[11px] tabular-nums shadow-menu">
           {dayLabel(h.day)}: {num(h.value)} {unit}
           {h.note ? `, ${h.note}` : ""}
         </figcaption>
       ) : (
-        <figcaption className="absolute top-3 right-4 text-[11px] text-faint tabular-nums">Max {num(max)}</figcaption>
+        <figcaption className="absolute top-2.5 right-4 text-[11px] text-faint tabular-nums">Max {num(max)}</figcaption>
       )}
-      <div className="flex h-36 items-end gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
+      <div className="flex h-28 items-end gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
         {days.map((d, i) => (
           <div key={d.day} className="flex h-full min-w-0 flex-1 items-end" onMouseEnter={() => setHover(i)}>
             <div className={`grow-up mx-auto w-full max-w-10 rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
@@ -113,18 +118,18 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
   const shade = ["bg-chart/10", "bg-chart/30", "bg-chart/50", "bg-chart/75", "bg-chart"];
   const best = [...cells].filter((c) => c.posts >= 2).sort((a, b) => b.engagement - a.engagement)[0];
   return (
-    <figure className={`p-4 ${CARD}`}>
-      <figcaption className="mb-2.5 h-4 text-[12px] tabular-nums">
+    <figure className={`px-4 py-3 ${CARD}`}>
+      <figcaption className="mb-2 h-4 text-[12px] tabular-nums">
         {hover ? (
           <span>
-            {DAYS[hover.day]} {hourLong(hover.hour)}: {num(hover.engagement)} avg engagements over {hover.posts} post{hover.posts === 1 ? "" : "s"}
+            {DAYS[hover.day]} {hourLong(hover.hour)}: {num(hover.engagement)} average engagements, {hover.posts} post{hover.posts === 1 ? "" : "s"}
           </span>
         ) : best ? (
           <span className="text-muted">
-            Best: <span className="font-medium text-ink">{DAYS[best.day]} at {hourLong(best.hour)}</span>
+            Peak: <span className="font-medium text-ink">{DAYS[best.day]}, {hourLong(best.hour)}</span>
           </span>
         ) : (
-          <span className="text-muted">Fills in as your posts get results</span>
+          <span className="text-muted">Average engagements by weekday and hour</span>
         )}
       </figcaption>
       <div className="grid grid-cols-[32px_repeat(24,minmax(0,1fr))] gap-[2px]" onMouseLeave={() => setHover(null)}>
@@ -133,7 +138,7 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
             <span className="flex items-center text-[10px] text-faint">{DAYS[d]}</span>
             {Array.from({ length: 24 }, (_, h) => {
               const c = map.get(`${d}:${h}`);
-              return <div key={h} onMouseEnter={() => setHover(c ?? null)} className={`aspect-square rounded-[2px] ${c ? shade[step(c.engagement)] : "bg-paper shadow-track"} ${c && best && c.day === best.day && c.hour === best.hour ? "outline outline-2 outline-signal-strong" : ""}`} />;
+              return <div key={h} onMouseEnter={() => setHover(c ?? null)} className={`h-[22px] rounded-[3px] ${c ? shade[step(c.engagement)] : "bg-paper shadow-track"} ${c && best && c.day === best.day && c.hour === best.hour ? "outline outline-2 outline-signal-strong" : ""}`} />;
             })}
           </div>
         ))}
@@ -151,16 +156,16 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
 /** Posts and average engagements by format: video, picture, text. */
 export function Formats({ formats }: { formats: Analytics["formats"] }) {
   return (
-    <div className={`divide-y divide-line overflow-hidden ${CARD}`}>
+    <div className={`flex flex-col divide-y divide-line overflow-hidden ${CARD}`}>
       {formats.map((f) => (
-        <div key={f.format} className="flex min-h-12 items-center gap-3 px-4 py-2.5">
+        <div key={f.format} className="flex min-h-12 flex-1 items-center gap-3 px-4 py-2.5">
           <span className="flex text-muted [&_svg]:size-4">{f.format === "video" ? <Film /> : f.format === "picture" ? <ImageIcon /> : <Type />}</span>
           <span className="w-16 text-[13px] font-medium capitalize">{f.format}</span>
           <span className="flex-1 text-[12px] text-muted tabular-nums">
             {num(f.posts)} post{f.posts === 1 ? "" : "s"}
           </span>
           {f.avg != null ? (
-            <span title="Average engagements a post" className="flex items-center gap-1.5 text-[13px] tabular-nums">
+            <span title="Average engagements per post" className="flex items-center gap-1.5 text-[13px] tabular-nums">
               <Heart size={14} className="text-muted" />
               {num(f.avg)}
               <span className="sr-only print:not-sr-only">average engagements</span>
@@ -177,10 +182,10 @@ export function Formats({ formats }: { formats: Analytics["formats"] }) {
 const TH = "h-10 px-4 text-right font-medium";
 const HEAD = "border-b border-line text-left text-[12px] text-muted";
 
-export function NoResults({ text = "No results in this period yet", figure = "plot" }: { text?: string; figure?: FigureName }) {
+export function NoResults({ text = "No results in this period" }: { text?: string }) {
   return (
-    <div className="rounded-lg bg-panel shadow-card">
-      <Empty small figure={figure} title={text} />
+    <div className="flex flex-col justify-center rounded-lg bg-panel shadow-card">
+      <Empty small title={text} />
     </div>
   );
 }
@@ -239,10 +244,9 @@ export function TopPosts({ top, channels, timezone }: { top: Analytics["top"]; c
   );
 }
 
-/** Each channel's followers over the period. */
 /** One row per channel: followers and their change, then posts, reach, engagements and rate in the period. */
 export function ChannelTable({ data, channels }: { data: Analytics; channels: Channel[] }) {
-  if (!channels.length) return <NoResults text="No channels yet" figure="plug" />;
+  if (!channels.length) return <NoResults text="No channels" />;
   const by = new Map(data.byChannel.map((r) => [r.channelId, r]));
   return (
     <div className={`relative overflow-x-auto ${CARD}`}>

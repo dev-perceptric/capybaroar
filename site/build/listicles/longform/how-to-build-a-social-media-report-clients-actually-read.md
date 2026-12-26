@@ -128,10 +128,10 @@ If you don't know the reason yet, say that too, and tell them when you'll have a
 
 In Capybaroar, you set a report up once per client, and it fills in the numbers each month. It's our own tool, and reports are part of its [Pro and Agency plans](/pricing).
 
-1. Open **Reports** and click **New report**. Choose the client's brand and set **Range** to **Last month**.
+1. Open **Reports** and click **New report**. Choose the client's brand and set **Period** to **Last month**.
 2. Pick your **Sections**. For a one-pager, try **Summary**, **Top posts** and **Notes**, and leave the rest off.
 3. Write your opening sentences and next steps in **Notes**. This part can't be automated well, and it's the part clients read.
-4. Share it with **Copy link** or **Download PDF**, or set **Email** to **Monthly** so it goes out on the 1st at 9 AM.
+4. Share it with **Copy link** or **Download PDF**, or set **Email schedule** to **Monthly** so it goes out on the 1st at 9 AM.
 
 ::capy analytics | A client report with your words in it | Choose the sections, add your notes, and send a link or a PDF. Clients can open it without making an account. | /client-reports | See client reports
 

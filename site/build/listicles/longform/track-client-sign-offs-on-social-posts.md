@@ -81,9 +81,9 @@ Try coloring the Waiting rows whose reply date has passed. That way your Monday 
 
 A scheduler with approvals holds each post back until your client says yes. A sheet can tell you that a post isn't approved, but it can't stop that post from going out. In Capybaroar, our own tool, approvals are part of the Pro and Agency plans. Here's how to set them up:
 
-1. Open **Settings**, then **Brands**, and switch on **Posts need approval** for the client.
+1. Open **Settings**, then **Brands**, and switch on **Post approval** for the client.
 2. Invite your client under **Settings**, **Members** with the **Client** role. They can see the calendar and approve or reject posts for their own brand, and they don't use up a seat.
-   - If they'd prefer not to have a login, choose **Make a review link** in the brand's menu and send them that.
+   - If they'd prefer not to have a login, choose **Create review link** in the brand's menu and send them that.
 3. Have an editor write and schedule the posts. Each one waits as **In review**, and nothing goes out until someone approves it.
 4. When a client presses **Reject**, they're asked what should change. The post goes back to a draft and its author gets an email with the reason.
 

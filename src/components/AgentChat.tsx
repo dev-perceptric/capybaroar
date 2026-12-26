@@ -46,7 +46,7 @@ const creditWord = (n: number) => `${n} credit${n === 1 ? "" : "s"}`;
 const MAKES: { value: Make; label: string; line: string }[] = [
   { value: "infographic", label: CAPY.infographic.name, line: `Graphics, charts and banners in your brand, from ${creditWord(fromCredits("infographic"))}` },
   { value: "motion", label: CAPY.motion.name, line: `Animated videos with your words and numbers, from ${creditWord(fromCredits("motion"))}` },
-  { value: "auto", label: "Auto", line: "The agent decides what each post needs" },
+  { value: "auto", label: "Auto", line: "Format chosen for each post" },
   { value: "image", label: CAPY.image.name, line: `Pictures and edits, from ${creditWord(fromCredits("image"))}` },
   { value: "video", label: CAPY.video.name, line: `Short videos with sound, from ${creditWord(fromCredits("video"))}` },
   { value: "audio", label: CAPY.audio.name, line: `Voiceovers, music and sound effects, from ${creditWord(fromCredits("audio"))}` },
@@ -62,15 +62,15 @@ const modelsFor = (kind: GenKind) =>
 
 type Starter = { make: Make; icon: React.ReactNode; title: string; text: string };
 const TEXT_STARTERS: Starter[] = [
-  { make: "auto", icon: <CalendarDays />, title: "Plan a week", text: "Plan next week's posts for our channels, one a day at 9 AM" },
+  { make: "auto", icon: <CalendarDays />, title: "Weekly plan", text: "Plan next week's posts for our channels, one a day at 9 AM" },
   { make: "auto", icon: <Link2 />, title: "Posts from a link", text: "Write 3 posts from this article: " },
-  { make: "auto", icon: <TrendingUp />, title: "What worked", text: "Which of our posts did best in the last 30 days, and when should we post?" },
+  { make: "auto", icon: <TrendingUp />, title: "Top performers", text: "Which of our posts did best in the last 30 days, and when should we post?" },
 ];
 const MEDIA_STARTERS: Starter[] = [
   TEXT_STARTERS[0],
-  { make: "image", icon: <ImageIcon />, title: "Make a picture", text: 'A poster that says "Grand opening Saturday" on a sunny shop window' },
-  { make: "video", icon: <Video />, title: "Make a video", text: 'Our barista says "See you Saturday" to the camera, warm morning light' },
-  { make: "audio", icon: <AudioLines />, title: "Make a voiceover", text: "Welcome! We open this Saturday at 8, and the first coffee is on us." },
+  { make: "image", icon: <ImageIcon />, title: "Picture", text: 'A poster that says "Grand opening Saturday" on a sunny shop window' },
+  { make: "video", icon: <Video />, title: "Video", text: 'Our barista says "See you Saturday" to the camera, warm morning light' },
+  { make: "audio", icon: <AudioLines />, title: "Voiceover", text: "Welcome! We open this Saturday at 8, and the first coffee is on us." },
 ];
 
 export function AgentChat({ chatId, title, messages, ai = false, credits = null }: { chatId: string | null; title: string | null; messages: Shown[]; ai?: boolean; credits?: number | null }) {
@@ -207,8 +207,8 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
               <div className="min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
                   <Hairline name="keyboard" walk="once" className="max-w-[250px]" />
-                  <h2 className="rise mt-1 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
-                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "Your posts written, pictured and scheduled." : "Your posts written and scheduled."}</p>
+                  <h2 className="rise mt-1 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">Content agent</h2>
+                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "Post drafting, media generation and scheduling." : "Post drafting and scheduling."}</p>
                   <div className="-mt-3 mb-5 flex justify-center empty:hidden">
                     <PlanLock perk="ai" />
                   </div>
@@ -340,8 +340,8 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
             </Chip>
           ) : null}
           {ai && make !== "auto" ? (
-            <Chip ref={modelBtn} on={!!model} aria-haspopup="listbox" aria-expanded={open === "model"} aria-label={`Model: ${model ? (modelOf(model)?.name ?? "Capy picks") : "Capy picks"}`} onClick={() => setOpen(open === "model" ? null : "model")} className="font-medium">
-              <span className="truncate">{model ? (modelOf(model)?.name ?? "Capy picks") : "Capy picks"}</span>
+            <Chip ref={modelBtn} on={!!model} aria-haspopup="listbox" aria-expanded={open === "model"} aria-label={`Model: ${model ? (modelOf(model)?.name ?? "Automatic") : "Automatic"}`} onClick={() => setOpen(open === "model" ? null : "model")} className="font-medium">
+              <span className="truncate">{model ? (modelOf(model)?.name ?? "Automatic") : "Automatic"}</span>
               <ChevronDown size={12} className="text-faint" />
             </Chip>
           ) : null}
@@ -384,7 +384,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
       {open === "model" && make !== "auto" ? (
         <Floating anchor={modelBtn} placement="top-start" gap={8} onClose={() => setOpen(null)} role="listbox" className="w-[320px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-1.5 shadow-menu">
           <p className="px-2 pt-1 pb-1.5 text-[11.5px] font-medium text-faint">Model</p>
-          {[{ id: null as string | null, name: "Capy picks", line: "The best model for each request" }, ...modelsFor(make)].map((m) => (
+          {[{ id: null as string | null, name: "Automatic", line: "Best model for each request" }, ...modelsFor(make)].map((m) => (
             <button
               key={m.id ?? "auto"}
               type="button"
@@ -452,7 +452,7 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
           ))}
         </div>
       ) : (
-        <Empty small figure="drawer" title="No files yet" />
+        <Empty small title="No files" />
       )}
     </Floating>
   );
@@ -480,7 +480,7 @@ function Bubble({ m, first, last, onRetry }: { m: Shown; first: boolean; last: b
           <div className="-ml-1.5 flex gap-0.5">
             <CopyText text={m.text} />
             {last && onRetry ? (
-              <IconButton label="Ask again" onClick={onRetry}>
+              <IconButton label="Retry" onClick={onRetry}>
                 <RotateCcw size={14} />
               </IconButton>
             ) : null}
@@ -516,7 +516,7 @@ function Body({ m }: { m: Shown }) {
     const f = m.media;
     const label = f.kind === "image" ? "Picture" : f.kind === "video" ? "Video" : "Audio";
     let body: React.ReactNode;
-    if (f.status === "failed") body = <p className="w-fit max-w-[80%] rounded-lg bg-danger-soft px-3 py-2 text-[12px] text-danger">{f.error ?? "Couldn't make it"}</p>;
+    if (f.status === "failed") body = <p className="w-fit max-w-[80%] rounded-lg bg-danger-soft px-3 py-2 text-[12px] text-danger">{f.error ?? "Generation failed"}</p>;
     else if (f.status !== "done" || !f.thumb)
       body = (
         <div className={`flex items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong text-[12px] text-muted ${f.kind === "audio" ? "h-12 w-64" : "size-40 flex-col"}`}>

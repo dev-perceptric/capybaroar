@@ -228,12 +228,13 @@ export const late = (n: number) => ({ "--d": `${n * 45}ms` }) as React.CSSProper
 
 /** Nothing to show yet, like Twenty: a blank page with one line figure in the middle, a short title, one line and the
  *  button that makes the first one. The figure moves by itself one time, then answers the pointer. `compact` is for a
- *  section inside a page, `small` for a card or a popup. */
+ *  section inside a page. `small` is for a card or a popup: one line of text, so an empty list takes a row's height. */
 export function Empty({ title, children, figure = "loupe", action, compact = false, small = false }: { title: string; children?: React.ReactNode; figure?: FigureName; action?: React.ReactNode; compact?: boolean; small?: boolean }) {
+  if (small) return <p className="flex min-h-12 items-center justify-center px-4 py-3 text-center text-[13px] text-muted">{title}</p>;
   return (
-    <section className={`flex flex-col items-center justify-center text-center ${small ? "px-4 py-4" : compact ? "px-6 py-10" : "min-h-[calc(100dvh-200px)] px-6 py-10"}`}>
-      <Hairline name={figure} walk="once" className={small ? "max-w-[120px]" : compact ? "max-w-[190px]" : "max-w-[270px]"} />
-      <h2 className={`rise font-medium ${small ? "mt-1 text-[13px] text-muted" : "mt-3 text-[16px] tracking-[-0.01em]"}`} style={late(0)}>
+    <section className={`flex flex-col items-center justify-center text-center ${compact ? "px-6 py-10" : "min-h-[calc(100dvh-200px)] px-6 py-10"}`}>
+      <Hairline name={figure} walk="once" className={compact ? "max-w-[190px]" : "max-w-[270px]"} />
+      <h2 className="rise mt-3 text-[16px] font-medium tracking-[-0.01em]" style={late(0)}>
         {title}
       </h2>
       {children ? (
@@ -615,18 +616,20 @@ export function Td({ children, className = "", ...rest }: React.TdHTMLAttributes
 
 export type StatCard = { label: string; icon?: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; tone?: "red" | "green" | "amber" };
 
-/** The key numbers on a screen: separate cards, each a label, a big number and an optional line under it. */
+/** The key numbers on a screen: separate cards, each a label and a big number with an optional note beside it. */
 export function StatCards({ cards, className = "" }: { cards: StatCard[]; className?: string }) {
   return (
     <div className={`grid grid-cols-2 gap-3 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${className}`}>
       {cards.map((c) => (
-        <div key={c.label} className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-panel px-4 py-3.5 shadow-card break-inside-avoid">
+        <div key={c.label} className="flex min-w-0 flex-col gap-2 rounded-xl bg-panel px-4 py-3 shadow-card break-inside-avoid">
           <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0">
             {c.icon}
             <span className="truncate">{c.label}</span>
           </span>
-          <span className={`truncate text-[26px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.tone === "red" ? "text-danger" : c.tone === "green" ? "text-success" : c.tone === "amber" ? "text-warning" : ""}`}>{c.value}</span>
-          {c.note !== undefined ? <span className="min-h-4 truncate text-[12px] text-faint tabular-nums">{c.note}</span> : null}
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className={`truncate text-[24px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.tone === "red" ? "text-danger" : c.tone === "green" ? "text-success" : c.tone === "amber" ? "text-warning" : ""}`}>{c.value}</span>
+            {c.note != null ? <span className="truncate text-[12px] text-faint tabular-nums">{c.note}</span> : null}
+          </span>
         </div>
       ))}
     </div>

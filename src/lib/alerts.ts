@@ -82,9 +82,9 @@ export async function sendReviewMail(kind: "submitted" | "approved" | "rejected"
     } else if (p.authorId) ids = [p.authorId];
     const to = await emailsOf(ids);
     const href = `${appUrl()}/calendar`;
-    if (kind === "submitted") await sendEmail(to, `A ${p.brandName} post needs approval`, { title: `A ${p.brandName} post needs approval`, body: preview, button: "Review", href });
-    else if (kind === "approved") await sendEmail(to, `Your ${p.brandName} post was approved`, { title: `Your ${p.brandName} post was approved`, body: preview, button: "Open the calendar", href });
-    else await sendEmail(to, `Your ${p.brandName} post needs changes`, { title: `Your ${p.brandName} post needs changes`, body: p.comment ? `${p.comment}\n\n${preview}` : preview, button: "Open the post", href });
+    if (kind === "submitted") await sendEmail(to, `${p.brandName} post awaiting approval`, { title: `${p.brandName} post awaiting approval`, body: preview, button: "Review", href });
+    else if (kind === "approved") await sendEmail(to, `${p.brandName} post approved`, { title: `${p.brandName} post approved`, body: preview, button: "Open the calendar", href });
+    else await sendEmail(to, `Changes requested on a ${p.brandName} post`, { title: `Changes requested on a ${p.brandName} post`, body: p.comment ? `${p.comment}\n\n${preview}` : preview, button: "Open the post", href });
   } catch (e) {
     console.error("review mail:", e instanceof Error ? e.message : e);
   }
@@ -103,7 +103,7 @@ export async function sendAlert(kind: "post_failed" | "reconnect", t: Pick<Targe
     const net = networkOf(t.network as NetworkId)?.name ?? t.network;
     const mail =
       kind === "post_failed"
-        ? { subject: `A post to ${t.channelName} didn't go out`, html: html(`A post to ${t.channelName} (${net}) didn't go out`, error, "Open the calendar", `${appUrl()}/calendar`) }
+        ? { subject: `Post to ${t.channelName} failed`, html: html(`Post to ${t.channelName} (${net}) failed`, error, "Open the calendar", `${appUrl()}/calendar`) }
         : { subject: `Reconnect ${t.channelName}`, html: html(`Reconnect ${t.channelName} (${net})`, `${net} stopped accepting posts from Capybaroar: ${error}. Scheduled posts to it wait until you reconnect.`, "Reconnect", `${appUrl()}/channels`) };
     await mailer().sendMail({ from: mailFrom(), to: emails, ...mail });
   } catch (e) {

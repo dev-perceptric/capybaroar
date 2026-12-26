@@ -64,7 +64,7 @@ test("bio blocks: links are http or https only, never javascript:, data: or a hi
 
   assert.throws(() => cleanBlock(link({ url: "javascript:alert(1)" }), 1), /"Shop": use an http or https link/);
   assert.throws(() => cleanBlock(link({ label: "" }), 3), /Link 3: add a label/);
-  assert.throws(() => cleanBlock(link({ thumb: "javascript:x" }), 1), /pick a picture/);
+  assert.throws(() => cleanBlock(link({ thumb: "javascript:x" }), 1), /select a picture/);
   assert.throws(() => cleanBlock({ id: "x", type: "link", label: "a", url: "https://a.co" }, 1), /bad id/);
   assert.throws(() => cleanBlock({ id: "abcd1234", type: "script" }, 1), /unknown type/);
   // Custom post links and social links go through the same check.

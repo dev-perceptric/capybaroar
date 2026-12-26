@@ -17,12 +17,12 @@ type App = { id: string; name: string; created_at: string; last_used_at: string 
 export type ApiInfo = { base: string; docs: string; keys: { id: string; name: string; prefix: string; kind?: "member" | "partner"; created_at: string; last_used_at: string | null }[]; apps: App[]; hooks: Hook[] | null };
 
 const EVENT_LABEL: Record<string, string> = {
-  "post.published": "A post went out",
-  "post.failed": "A post failed",
-  "post.in_review": "A post waits for approval",
-  "post.approved": "A post was approved",
-  "post.rejected": "A post was sent back",
-  "channel.reconnect": "A channel needs reconnecting",
+  "post.published": "Post published",
+  "post.failed": "Post failed",
+  "post.in_review": "Post awaiting approval",
+  "post.approved": "Post approved",
+  "post.rejected": "Post rejected",
+  "channel.reconnect": "Channel disconnected",
 };
 
 /** Keys for the REST API and the MCP server. A key acts as the person who made it. */
@@ -31,19 +31,19 @@ export function ApiSection({ api }: { api: ApiInfo }) {
   const [made, setMade] = useState<{ key: string; kind: "member" | "partner" } | null>(null);
   const mcp = `${api.base}/api/mcp`;
   const add = async (kind: "member" | "partner") => {
-    const name = await askText(kind === "partner" ? "New partner key" : "New API key", { placeholder: kind === "partner" ? "Morning Telos" : "Claude, Cursor, our website", ok: "Make key" });
+    const name = await askText(kind === "partner" ? "New partner key" : "New API key", { placeholder: kind === "partner" ? "Morning Telos" : "Claude, Cursor, our website", ok: "Create key" });
     if (!name) return;
     start(async () => {
       const r = await newApiKey(name, kind);
-      if (r.error) await tell("Couldn't make the key", r.error);
+      if (r.error) await tell("Unable to create the key", r.error);
       else if (r.key) setMade({ key: r.key, kind });
     });
   };
   const del = async (k: ApiInfo["keys"][number]) => {
-    if (!(await askConfirm(`Delete ${k.name}?`, { body: "Apps using this key stop working.", ok: "Delete", danger: true }))) return;
+    if (!(await askConfirm(`Delete ${k.name}?`, { body: "Apps using this key will lose access.", ok: "Delete", danger: true }))) return;
     start(async () => {
       const r = await removeApiKey(k.id);
-      if (r.error) await tell("Couldn't delete the key", r.error);
+      if (r.error) await tell("Unable to delete the key", r.error);
     });
   };
   return (
@@ -87,7 +87,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
                 }
                 sub={
                   <span className="block truncate">
-                    <span className="font-mono">{k.prefix}…</span> {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "not used yet"}
+                    <span className="font-mono">{k.prefix}…</span> {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "never used"}
                   </span>
                 }
               >
@@ -98,14 +98,14 @@ export function ApiSection({ api }: { api: ApiInfo }) {
             ))}
           </div>
         ) : (
-          <Empty small figure="lockers" title="No keys yet" />
+          <Empty small title="No API keys" />
         )}
       </Panel>
       {api.apps.length ? <ConnectedApps apps={api.apps} /> : null}
       {api.hooks ? <Webhooks hooks={api.hooks} /> : null}
       {made ? (
-        <Modal title="Your new key" wide onClose={() => setMade(null)} footer={<Button onClick={() => setMade(null)}>Done</Button>}>
-          <p className="text-[13px] text-muted">It shows only once. Keep it somewhere safe.</p>
+        <Modal title="New key" wide onClose={() => setMade(null)} footer={<Button onClick={() => setMade(null)}>Done</Button>}>
+          <p className="text-[13px] text-muted">Shown only once. Store it securely.</p>
           {made.kind === "partner" ? (
             <Rows>
               <CopyField label="Partner key" value={made.key} />
@@ -128,10 +128,10 @@ export function ApiSection({ api }: { api: ApiInfo }) {
 function ConnectedApps({ apps }: { apps: App[] }) {
   const [busy, start] = useTransition();
   const del = async (a: App) => {
-    if (!(await askConfirm(`Remove ${a.name}?`, { body: "It stops working right away. You can connect it again later.", ok: "Remove", danger: true }))) return;
+    if (!(await askConfirm(`Remove ${a.name}?`, { body: "Access ends immediately. The app can be reconnected later.", ok: "Remove", danger: true }))) return;
     start(async () => {
       const r = await removeConnectedApp(a.id);
-      if (r.error) await tell("Couldn't remove the app", r.error);
+      if (r.error) await tell("Unable to remove the app", r.error);
     });
   };
   return (
@@ -185,10 +185,10 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
       setSecret(r.secret ?? null);
     });
   const del = async (h: Hook) => {
-    if (await askConfirm("Delete this webhook?", { body: h.url, ok: "Delete", danger: true })) run(() => removeWebhook(h.id), "Couldn't delete the webhook");
+    if (await askConfirm("Delete this webhook?", { body: h.url, ok: "Delete", danger: true })) run(() => removeWebhook(h.id), "Unable to delete the webhook");
   };
   const last = (h: Hook) =>
-    h.last_error ? h.last_error : h.last_delivered_at ? `Answered ${h.last_status ?? 200}, ${timeAgo(h.last_delivered_at)}` : "Nothing sent yet";
+    h.last_error ? h.last_error : h.last_delivered_at ? `Answered ${h.last_status ?? 200}, ${timeAgo(h.last_delivered_at)}` : "No deliveries";
   return (
     <Panel className="overflow-hidden">
       <CardHead label="Webhooks" icon={<Webhook />} count={hooks.length}>
@@ -215,11 +215,11 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
                 <HoverTip text={h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")} wrap />
               </span>
               <span className="mx-1 flex">
-                <Switch on={h.enabled} label={h.enabled ? "Turn off" : "Turn on"} disabled={busy} onChange={(on) => run(() => saveWebhookOn(h.id, on), "Couldn't change the webhook")} />
+                <Switch on={h.enabled} label={h.enabled ? "Turn off" : "Turn on"} disabled={busy} onChange={(on) => run(() => saveWebhookOn(h.id, on), "Unable to change the webhook")} />
               </span>
               <MenuButton label="More for this webhook" disabled={busy}>
-                <MenuItem icon={<Send />} onClick={() => run(() => sendTestWebhook(h.id), "Couldn't send the test", "Test sent")}>
-                  Send a test
+                <MenuItem icon={<Send />} onClick={() => run(() => sendTestWebhook(h.id), "Unable to send the test", "Test sent")}>
+                  Send test
                 </MenuItem>
                 <MenuItem icon={<Trash2 />} danger onClick={() => void del(h)}>
                   Delete
@@ -229,7 +229,7 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
           ))}
         </div>
       ) : (
-        <Empty small figure="relay" title="No webhooks yet" />
+        <Empty small title="No webhooks" />
       )}
       {adding ? (
         <Modal
@@ -265,7 +265,7 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
       ) : null}
       {secret ? (
         <Modal title="Webhook added" onClose={() => setSecret(null)} footer={<Button onClick={() => setSecret(null)}>Done</Button>}>
-          <p className="text-[13px] text-muted">The signing secret shows only once.</p>
+          <p className="text-[13px] text-muted">The signing secret is shown only once.</p>
           <Rows>
             <CopyField label="Secret" value={secret} />
           </Rows>

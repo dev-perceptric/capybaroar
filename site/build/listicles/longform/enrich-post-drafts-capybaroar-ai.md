@@ -58,7 +58,7 @@ To enrich a draft in the editor, you paste in your facts, press **Rewrite**, add
 
 1. Open the draft from your calendar and paste your facts below the text. Rough notes are fine.
 2. Press **Rewrite** in the text toolbar, or Ctrl+J (⌘J on a Mac), and choose **Improve**.
-3. Read the first line on its own. If it wouldn't stop you, open the menu again and choose **Stronger first line**. Our list of [first lines that work](/blog/social-media-hooks) can help you judge.
+3. Read the first line on its own. If it wouldn't stop you, open the menu again and choose **Stronger opening**. Our list of [first lines that work](/blog/social-media-hooks) can help you judge.
    - Didn't like the change? Ctrl+Z (⌘Z on a Mac) takes it back.
 4. If the post goes to several networks, pick one in the **Text for** menu and choose **Fit to this network**. That way your X version can be short while LinkedIn keeps the whole story.
 5. Press **Generate** in the Media area to make a picture, or upload a real photo. Real photos of people and places are hard to beat, so use one when you have it.
@@ -71,7 +71,7 @@ Look at the preview before you save. A paragraph that felt short on your compute
 
 ## AI Rewrite Prompts for Post Drafts
 
-A clear rewrite prompt names one change and tells the AI what to keep. You can type it in the box called **Tell Claude what to change** in the Rewrite menu, which helps when the ready-made choices don't fit.
+A clear rewrite prompt names one change and tells the AI what to keep. You can type it in the box called **Rewrite instructions** in the Rewrite menu, which helps when the ready-made choices don't fit.
 
 | How the draft feels | What you could type |
 |---|---|

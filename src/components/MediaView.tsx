@@ -41,7 +41,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
         try {
           f = await toUploadable(raw);
         } catch (e) {
-          setError(e instanceof Error ? e.message : `Couldn't read ${raw.name}`);
+          setError(e instanceof Error ? e.message : `Unable to read ${raw.name}`);
           break;
         }
         const info = { name: f.name, type: f.type, size: f.size };
@@ -66,13 +66,13 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
   };
   const del = async (f: File) => {
     const used = await mediaUsage(f.id).catch(() => 0);
-    const body = used ? `It's in ${used} post${used === 1 ? "" : "s"} still to go out. They'll go out without it.` : undefined;
+    const body = used ? `Used in ${used} unpublished post${used === 1 ? "" : "s"}, which will publish without it.` : undefined;
     if (!(await askConfirm(`Delete ${f.name}?`, { ok: "Delete", danger: true, body }))) return;
     start(async () => {
       try {
         await removeMedia(f.id);
       } catch (e) {
-        setError(e instanceof Error ? e.message : `Couldn't delete ${f.name}`);
+        setError(e instanceof Error ? e.message : `Unable to delete ${f.name}`);
       }
     });
   };
@@ -159,7 +159,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
             ))}
           </div>
         ) : (
-          <ToolIntro figure="drawer" title="Add your first file" lead={ai ? "Pictures and videos you upload, and files Capy makes, are ready for any post." : "Pictures and videos you upload here are ready for any post."} action={button} />
+          <ToolIntro figure="drawer" title="Media library" lead={ai ? "Uploads and AI-generated files, available to every post." : "Uploaded pictures and videos, available to every post."} action={button} />
         )}
         {making ? (
           <Modal title="Generate" onClose={() => setMaking(false)} wide>

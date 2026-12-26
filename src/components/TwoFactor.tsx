@@ -11,7 +11,7 @@ import { askText } from "./Dialogs";
 import { Download } from "./Icons";
 import { confirmTwoFactor, loadTwoFactor, newBackupCodes, openWorkspace, startTwoFactor, turnOffTwoFactor, type Enrollment, type TwoFactorState } from "@/app/mfa/actions";
 
-// Two-factor sign-in with an authenticator app, for Settings (Your account) and /mfa/setup. Turning on shows the QR
+// Two-factor sign-in with an authenticator app, for Settings (Account) and /mfa/setup. Turning on shows the QR
 // code and secret, takes the first code, then shows the 10 backup codes once. Turning off and new backup codes ask
 // for a current code.
 
@@ -69,13 +69,13 @@ export function TwoFactor({ initial, next }: { initial?: TwoFactorState; next?: 
     if (typed) run(() => fn(typed));
   };
 
-  const turnOff = withCode("Code from your authenticator app", "Turn off 2FA", async (c) => {
+  const turnOff = withCode("Authenticator app code", "Disable 2FA", async (c) => {
     const r = await turnOffTwoFactor(c);
     if (r.error) return setError(r.error);
     loaded.reload();
   });
 
-  const remake = withCode("Code from your authenticator app", "Make new codes", async (c) => {
+  const remake = withCode("Authenticator app code", "Create new codes", async (c) => {
     const r = await newBackupCodes(c);
     if ("error" in r) return setError(r.error);
     setStep({ kind: "codes", codes: r.codes });
@@ -138,12 +138,12 @@ export function TwoFactor({ initial, next }: { initial?: TwoFactorState; next?: 
                   New backup codes
                 </MenuItem>
                 <MenuItem icon={<ShieldOff />} danger onClick={() => (state.required.length ? setError(`${state.required[0]} requires 2FA`) : void turnOff())}>
-                  Turn off 2FA
+                  Disable 2FA
                 </MenuItem>
               </MenuButton>
             </>
           ) : (
-            <Button size={next ? "md" : "sm"} variant={next ? "primary" : "ghost"} aria-label="Turn on 2FA" disabled={busy} onClick={turnOn}>
+            <Button size={next ? "md" : "sm"} variant={next ? "primary" : "ghost"} aria-label="Enable 2FA" disabled={busy} onClick={turnOn}>
               {busy ? <Loader /> : null}
               Turn on
             </Button>

@@ -104,7 +104,7 @@ export async function spreadTimes(workspaceId: string, n: number, how: "queue" |
   const { timeZone, slots } = await workspaceZone(workspaceId);
   if (how === "daily") {
     const times = dailyTimes(n, time, timeZone);
-    if (times.length < n) throw new Error("Pick a time like 09:30");
+    if (times.length < n) throw new Error("Select a time like 09:30");
     return times.map((d) => d.toISOString());
   }
   if (!slots.length) throw new Error("Add time slots to your queue in Settings first");

@@ -147,7 +147,7 @@ function once(url: URL, maxBytes: number, deadline: number, accept?: string): Pr
     });
     const timer = setTimeout(() => req.destroy(new Error("The site took too long to answer")), left);
     req.on("timeout", () => req.destroy(new Error("The site took too long to answer")));
-    req.on("error", (e: Error & { code?: string }) => reject(e.code === "EBLOCKED" ? e : new Error(/took too long|up to/.test(e.message) ? e.message : `Couldn't reach ${url.hostname}`)));
+    req.on("error", (e: Error & { code?: string }) => reject(e.code === "EBLOCKED" ? e : new Error(/took too long|up to/.test(e.message) ? e.message : `Unable to reach ${url.hostname}`)));
     req.on("close", () => clearTimeout(timer));
   });
 }

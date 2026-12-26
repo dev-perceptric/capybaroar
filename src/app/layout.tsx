@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Capybaroar",
-  description: "Schedule every post from one place.",
+  description: "Social media scheduling, inbox and analytics.",
   applicationName: "Capybaroar",
 };
 

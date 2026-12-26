@@ -40,7 +40,7 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
       res = await safeGet(url, 30000);
     } catch (e) {
       if (e instanceof BlockedAddress) throw bad(`Can't download from that link: ${e.message}`);
-      throw bad(`Couldn't reach the link: ${e instanceof Error ? e.message : String(e)}`);
+      throw bad(`Unable to reach the link: ${e instanceof Error ? e.message : String(e)}`);
     }
     if (res.status < 200 || res.status >= 300) {
       res.body.resume();
@@ -95,7 +95,7 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
       if (had) return had.id as string;
     }
     const up = await db.storage.from("media").upload(path, createReadStream(file), { contentType: mime, duplex: "half", upsert: !!fixed });
-    if (up.error) throw new ApiError(503, "unavailable", `Couldn't save the file: ${up.error.message}`);
+    if (up.error) throw new ApiError(503, "unavailable", `Unable to save the file: ${up.error.message}`);
     const { data, error } = await db.from("media").insert({ workspace_id: workspaceId, brand_id: opts.brandId ?? null, path, name, mime, size, alt: opts.alt, created_by: userId }).select("id").single();
     if (error) {
       // Another try saved it first: that copy is the one.
@@ -104,7 +104,7 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
         if (first) return first.id as string;
       }
       await db.storage.from("media").remove([path]);
-      throw new ApiError(503, "unavailable", `Couldn't save the file: ${error.message}`);
+      throw new ApiError(503, "unavailable", `Unable to save the file: ${error.message}`);
     }
     // The download is still on disk: the thumbnail is made from it, not from a second download.
     const bytes = thumbable(mime, size) ? await readFile(file).catch(() => undefined) : undefined;

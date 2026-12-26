@@ -111,20 +111,20 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
   const mixed = brands.length > 1 && new Set(channels.map((c) => c.brand_id)).size > 1;
   const brandName = (id: string | null) => brands.find((b) => b.id === id)?.name ?? "No brand";
   const del = async (c: Channel) => {
-    if (!(await askConfirm(`Remove ${c.name}?`, { body: "Scheduled posts stop going to this channel.", ok: "Remove", danger: true }))) return;
+    if (!(await askConfirm(`Remove ${c.name}?`, { body: "Scheduled posts will no longer publish to this channel.", ok: "Remove", danger: true }))) return;
     start(async () => {
       const r = await removeChannel(c.id);
-      if (r.error) await tell("Couldn't remove the channel", r.error);
+      if (r.error) await tell("Unable to remove the channel", r.error);
     });
   };
   const move = (c: Channel, brandId: string) =>
     start(async () => {
       const r = await setChannelBrand(c.id, brandId);
-      if (r.error) await tell("Couldn't move the channel", r.error);
+      if (r.error) await tell("Unable to move the channel", r.error);
     });
   const shown = brand === "all" ? channels : brand === "none" ? channels.filter((c) => !c.brand_id) : channels.filter((c) => c.brand_id === brand);
   return (
-    <div className="mx-auto flex w-full max-w-[960px] flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-5">
       {error ? <ErrorNote message={error} /> : null}
       {channels.length ? (
         <section className="flex flex-col gap-3">
@@ -181,34 +181,30 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
             <p className="rounded-lg bg-panel px-4 py-6 text-center text-[13px] text-muted shadow-card">No matches</p>
           )}
         </section>
-      ) : (
-        <>
-          <h2 className="text-[22px] leading-[1.15] font-medium tracking-[-0.025em] text-balance">
-            Connect a channel. <span className="text-muted">Post to it from the calendar.</span>
-          </h2>
-          <section className="flex flex-col gap-2">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {readyFirst(ready).map((n) => {
-                const on = ready.includes(n.id);
-                return (
-                  <button
-                    key={n.id}
-                    type="button"
-                    aria-label={on ? `Connect ${n.name}` : `${n.name}, soon`}
-                    disabled={!on}
-                    onClick={() => connect(n.id)}
-                    className="group flex h-16 items-center gap-3 rounded-lg bg-panel px-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] enabled:hover:shadow-hover enabled:active:scale-[0.98]"
-                  >
-                    <NetworkLogo id={n.id} size={22} />
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
-                    {on ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        </>
-      )}
+      ) : null}
+      {/* Every network, under the connected channels too: the next one is a click away, and the page isn't left blank. */}
+      <section className="flex flex-col gap-2">
+        <h2 className="text-[14px] font-semibold tracking-[-0.01em]">Available networks</h2>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {readyFirst(ready).map((n) => {
+            const on = ready.includes(n.id);
+            return (
+              <button
+                key={n.id}
+                type="button"
+                aria-label={on ? `Connect ${n.name}` : `${n.name}, soon`}
+                disabled={!on}
+                onClick={() => connect(n.id)}
+                className="group flex h-13 items-center gap-3 rounded-lg bg-panel px-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] enabled:hover:shadow-hover enabled:active:scale-[0.98]"
+              >
+                <NetworkLogo id={n.id} size={20} />
+                <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
+                {on ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
+              </button>
+            );
+          })}
+        </div>
+      </section>
       {moving ? (
         <Modal title={`Move ${moving.name}`} onClose={() => setMoving(null)}>
           <Field label="Brand" icon={<Layers />}>

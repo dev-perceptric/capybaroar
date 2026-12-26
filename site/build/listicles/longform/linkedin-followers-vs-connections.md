@@ -79,7 +79,7 @@ Followers can see the LinkedIn posts you share with **Anyone**. Each time you po
 
 If it says **Connections only**, your followers won't see the post at all, however many you have. That suits something personal, such as news about a job you're leaving. If you were hoping the post would bring new people in, though, you'll want **Anyone**, so give that menu a glance before you publish.
 
-Capybaroar, our own [scheduling tool](/linkedin-post-scheduler), has the same setting for LinkedIn profiles. It's called **Who can see it**, and it starts on **Anyone**, so you can check it for every post while you plan the week.
+Capybaroar, our own [scheduling tool](/linkedin-post-scheduler), has the same setting for LinkedIn profiles. It's called **Visibility**, and it starts on **Anyone**, so you can check it for every post while you plan the week.
 
 ::capy composer | Choose who can see each LinkedIn post | When you write a LinkedIn post in Capybaroar, the audience setting sits right beside your text, along with the first comment and a preview. | /linkedin-post-scheduler | See LinkedIn scheduling
 

@@ -45,7 +45,7 @@ Then you can ask for a week of drafts in plain words. Our [MCP page](/mcp) cover
 
 The script needs two API keys, one from Capybaroar and one from Anthropic, plus two Python packages.
 
-1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, name it something like "Friday drafts", and press **Make key**.
+1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, name it something like "Friday drafts", and press **Create key**.
    - Copy it right away, since it's shown only once. Owners and admins can make keys.
 2. Make an Anthropic API key in the Claude Console.
 3. Install what the script needs, and save both keys in your terminal session:

@@ -19,7 +19,7 @@ the records that prove the controls ran. This public repo holds the code, the pu
 | Code changes were reviewed and tested | GitHub pull requests and the `checks` workflow runs |
 | Security scans | GitHub → Security → Code scanning, Dependabot pull requests, issues opened by the weekly scan |
 | Subprocessor list and change notices | `compliance/subprocessors.json`, capybaroar.com/subprocessors, table `subprocessor_notices` |
-| Data export and deletion work | Settings → Your account and General, tables `data_exports`, `workspaces.deleting_at` |
+| Data export and deletion work | Settings → Account and General, tables `data_exports`, `workspaces.deleting_at` |
 | Backups and restore tests | Backblaze B2 bucket, results of `ops/restore.sh test` (once backups run) |
 | Access reviews, drills, restore tests and policy sign-offs | `records/` in the private compliance repo |
 

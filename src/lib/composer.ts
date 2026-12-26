@@ -211,7 +211,7 @@ export async function shorten(workspaceId: string, url: string): Promise<string>
     if (!error) return `${appUrl()}/l/${c}`;
     if (error.code !== "23505") throw new Error(error.message);
   }
-  throw new Error("Couldn't make a short link, try again");
+  throw new Error("Unable to make a short link, try again");
 }
 
 /**
@@ -236,18 +236,18 @@ const run = promisify(execFile);
  * from that local file: no other demuxer, no network or other protocols, no references to other files.
  */
 export async function trimVideo(workspaceId: string, userId: string, id: string, start: number, end: number): Promise<string> {
-  if (!(start >= 0) || !(end > start) || end - start < 0.5) throw new Error("Pick at least half a second");
+  if (!(start >= 0) || !(end > start) || end - start < 0.5) throw new Error("Select at least half a second");
   const db = adminClient();
   const { data: m } = await db.from("media").select("path, name, mime").eq("id", id).eq("workspace_id", workspaceId).single();
   if (!m || !String(m.mime).startsWith("video/")) throw new Error("Video not found");
   const { data: link, error } = await db.storage.from("media").createSignedUrl(m.path as string, 600);
-  if (error || !link) throw new Error(error?.message ?? "Couldn't read the video");
+  if (error || !link) throw new Error(error?.message ?? "Unable to read the video");
   const dir = await mkdtemp(join(tmpdir(), "trim-"));
   try {
     const src = join(dir, "in");
     const out = join(dir, "out.mp4");
     const got = await fetch(link.signedUrl, { signal: AbortSignal.timeout(300000) });
-    if (!got.ok || !got.body) throw new Error("Couldn't read the video");
+    if (!got.ok || !got.body) throw new Error("Unable to read the video");
     await pipeline(Readable.fromWeb(got.body as WebStream<Uint8Array>), createWriteStream(src));
     const head = Buffer.alloc(16);
     const fh = await open(src, "r");

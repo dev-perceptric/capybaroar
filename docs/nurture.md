@@ -19,7 +19,7 @@ asks for one thing and is skipped once that thing is done. When: `src/lib/nurtur
 
 Rules: one a day at most, 9:00 to 18:00 in the workspace's time zone (the welcome goes out right away). Paying
 workspaces only get the setup emails (days 1 to 7). Someone who was already in another workspace doesn't get them.
-Each person can turn them off in Settings, Your account, or with the link in each email (`/api/email/tips`).
+Each person can turn them off in Settings, Account, or with the link in each email (`/api/email/tips`).
 
 The look: a yellow hero (#FFD202, ink on it), a kicker, the title and one big visual (a number, a row of numbers, a
 progress bar, a post card, a link-in-bio card or the sender). Then one short list on white and the dark gray pill.

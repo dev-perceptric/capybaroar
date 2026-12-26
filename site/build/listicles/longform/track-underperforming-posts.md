@@ -99,7 +99,7 @@ Then make the same post again with only that one thing changed. If you change se
 
 It helps to be careful with conclusions, too, because small differences need huge numbers before they mean anything. By a [common rule of thumb](https://www.evanmiller.org/how-not-to-run-an-ab-test.html), telling a 2% click rate from a 2.4% one takes about 19,600 views of each version. Most small accounts will never have that, so look for big changes that repeat, such as reach that doubles twice in a row.
 
-In Capybaroar, our own tool, you can open a published post on the calendar to see its results, press **Post again** to get a fresh draft, and use **Stronger first line** in the Rewrite menu for some other openings to choose from.
+In Capybaroar, our own tool, you can open a published post on the calendar to see its results, press **Post again** to get a fresh draft, and use **Stronger opening** in the Rewrite menu for some other openings to choose from.
 
 Capybaroar's Analytics screen lists your top posts and which kinds do best. It doesn't list your weakest ones, so the log is still worth keeping.
 

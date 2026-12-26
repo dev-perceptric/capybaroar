@@ -59,7 +59,7 @@ async function photoOf(workspaceId: string, id: string | null): Promise<string |
   const { data: m } = await db.from("media").select("path, mime").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
   if (!m || !/^image\/(jpeg|png|webp|gif)$/.test(m.mime as string)) throw new Error("Use a JPG, PNG or WebP picture from the library");
   const { data, error } = await db.storage.from("media").download(m.path as string);
-  if (error || !data) throw new Error("Couldn't open the picture. Try again.");
+  if (error || !data) throw new Error("Unable to open the picture. Try again.");
   const sharp = (await import("sharp")).default;
   const jpg = await sharp(Buffer.from(await data.arrayBuffer())).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82 }).toBuffer();
   return `data:image/jpeg;base64,${jpg.toString("base64")}`;

@@ -23,7 +23,7 @@ export async function setEvergreen(workspaceId: string, userId: string, postId: 
     if (error) throw new Error(error.message);
     return null;
   }
-  if (!(EVERGREEN_WEEKS as readonly number[]).includes(weeks)) throw new Error("Pick how often");
+  if (!(EVERGREEN_WEEKS as readonly number[]).includes(weeks)) throw new Error("Select how often");
   const { data: p } = await db.from("posts").select("status").eq("id", postId).eq("workspace_id", workspaceId).maybeSingle();
   if (!p) throw new Error("Post not found");
   if (!REPOSTABLE.includes(p.status as string)) throw new Error("Only published posts can be evergreen");

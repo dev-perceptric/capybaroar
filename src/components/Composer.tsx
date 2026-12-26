@@ -124,10 +124,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     setError("");
     setLive(null);
     setLiveEdit(true);
-    const r = await openLive(post.id).catch(() => ({ error: "Couldn't load the post. Try again.", copies: undefined }));
+    const r = await openLive(post.id).catch(() => ({ error: "Unable to load the post. Try again.", copies: undefined }));
     if (!r.copies) {
       setLiveEdit(false);
-      return setError(r.error ?? "Couldn't load the post. Try again.");
+      return setError(r.error ?? "Unable to load the post. Try again.");
     }
     const copies = r.copies;
     setTargets((t) => ({ ...t, ...Object.fromEntries(copies.map((c) => [c.channelId, { text: c.text, settings: c.settings }])) }));
@@ -215,13 +215,13 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     setRestoreSeen(true);
   };
   const requestClose = async () => {
-    if (dirty && !locked && !(await askConfirm("Close without saving?", { body: "Your changes stay on this device. Open this post again to get them back.", ok: "Close" }))) return;
+    if (dirty && !locked && !(await askConfirm("Close without saving?", { body: "Changes are kept on this device and restored when the post is reopened.", ok: "Close" }))) return;
     onClose();
   };
   // Moving to the post before or after asks first when there are changes, like closing.
   const step = async (go: (() => void) | null | undefined) => {
     if (!go) return;
-    if (dirty && !locked && !(await askConfirm("Leave without saving?", { body: "Your changes stay on this device. Open this post again to get them back.", ok: "Leave" }))) return;
+    if (dirty && !locked && !(await askConfirm("Leave without saving?", { body: "Changes are kept on this device and restored when the post is reopened.", ok: "Leave" }))) return;
     go();
   };
 
@@ -301,7 +301,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
       tiktokAsked.current.add(id);
       fetch(`/api/tiktok/creator?channel=${encodeURIComponent(id)}`)
         .then(async (r) => ((await r.json()) as CreatorInfo | { error: string }))
-        .catch(() => ({ error: "Couldn't reach TikTok" }))
+        .catch(() => ({ error: "Unable to reach TikTok" }))
         .then((info) => {
           setTiktokInfo((m) => ({ ...m, [id]: info }));
           // A choice TikTok no longer allows for this account is cleared, so the person picks again.
@@ -393,7 +393,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     const name = await askText("Name this group", { placeholder: "All socials", ok: "Save" });
     if (!name?.trim()) return;
     const r = await saveChannelGroup(name, pickedIds);
-    if (r.error || !r.group) return setError(r.error ?? "Couldn't save the group");
+    if (r.error || !r.group) return setError(r.error ?? "Unable to save the group");
     setGroups((g) => [...g, r.group!]);
   };
   const deleteGroup = async (g: ChannelGroup) => {
@@ -481,7 +481,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
       const fail = (msg: string) => setUploading((u) => u.map((x) => (x.key === key ? { ...x, error: msg } : x)));
       const s = await startUpload(info);
       if (s.error || !s.path || !s.token) {
-        fail(s.error ?? "Couldn't start the upload");
+        fail(s.error ?? "Unable to start the upload");
         continue;
       }
       const sb = (await storage).browserClient();
@@ -492,7 +492,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
       }
       const done = await endUpload({ ...info, path: s.path });
       if (done.error || !done.id) {
-        fail(done.error ?? "Upload didn't finish");
+        fail(done.error ?? "Upload not completed");
         continue;
       }
       const fresh = (await loadMedia()) as Media[];
@@ -534,7 +534,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const [making, setMaking] = useState(false);
   const makeFormat = async (kind: FormatKind) => {
     const source = (active ? textOf(active) : text).trim();
-    if (!source) return setError("Write what it's about first");
+    if (!source) return setError("Enter a topic first");
     if (kind === "thread" && thread.length && !(await askConfirm("Replace the thread?", { ok: "Replace" }))) return;
     if ((kind === "carousel" || kind === "slideshow") && mediaIds.length && !(await askConfirm("Replace the files on this post?", { ok: "Replace" }))) return;
     setError("");
@@ -560,7 +560,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
     const name = await askText("New campaign", { placeholder: "Spring launch", ok: "Create" });
     if (!name?.trim()) return;
     const r = await newCampaign(name);
-    if (r.error || !r.campaign) return setError(r.error ?? "Couldn't make the campaign");
+    if (r.error || !r.campaign) return setError(r.error ?? "Unable to create the campaign");
     setCampaigns((all) => [...all, r.campaign!]);
     setCampaignId(r.campaign.id);
   };
@@ -574,7 +574,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   };
   const decide = async (ok: boolean) => {
     if (!post) return;
-    const comment = ok ? "" : await askText("Reject this post", { placeholder: "What should change?", ok: "Reject" });
+    const comment = ok ? "" : await askText("Reject this post", { placeholder: "Requested changes", ok: "Reject" });
     if (comment === null) return;
     start(async () => {
       const r = ok ? await approve(post.id) : await reject(post.id, comment);
@@ -593,7 +593,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
       else onSaved();
     });
   const editAlt = async (m: Media) => {
-    const v = await askText("Alt text", { initial: m.alt ?? "", placeholder: "Describe the picture for people who can't see it" });
+    const v = await askText("Alt text", { initial: m.alt ?? "", placeholder: "Picture description for screen readers" });
     if (v == null) return;
     const r = await saveAlt(m.id, v);
     if (r.error) setError(r.error);
@@ -706,7 +706,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                 {outTarget?.status === "published" && !outTarget.deleted_at && channels.some((c) => c.id === outTarget.channel_id && hasNumbers(c.network)) ? (
                   <div className="sm:hidden">
                     <MenuItem icon={<Rocket />} checked={viral} onClick={() => setViral(!viral)}>
-                      Go viral
+                      Viral simulation
                     </MenuItem>
                   </div>
                 ) : null}
@@ -782,7 +782,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     <MultiSelect<string>
                       ariaLabel="Channels"
                       noun={["channel", "channels"]}
-                      placeholder="Pick channels"
+                      placeholder="Select channels"
                       disabled={locked}
                       allowAll={false}
                       values={pickedIds}
@@ -803,7 +803,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   {/* Everything about picking many at once: all of them, a saved group, saving or deleting one. */}
                   {!locked && channels.length > 1 ? (
                     <MenuButton label="Channel groups" icon={<Layers />} variant="ghost" className="min-w-60">
-                      <MenuItem icon={allOn ? <X /> : <CheckCheck />} disabled={!everyone} title={everyone ? undefined : "Pick a channel first to choose its brand"} onClick={() => setPicked(allOn ? [] : (everyone ?? []))}>
+                      <MenuItem icon={allOn ? <X /> : <CheckCheck />} disabled={!everyone} title={everyone ? undefined : "Select a channel first to set the brand"} onClick={() => setPicked(allOn ? [] : (everyone ?? []))}>
                         {allOn ? "Clear" : "Select all"}
                       </MenuItem>
                       {usable.length ? <MenuLine /> : null}
@@ -874,7 +874,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                             void upload(e.clipboardData.files);
                           }
                         }}
-                        placeholder={solo?.network === "youtube" ? "Description" : "What do you want to share?"}
+                        placeholder={solo?.network === "youtube" ? "Description" : "Post text"}
                         className={`${bareArea} resize-y !px-4 !pt-3.5 text-[14px] leading-relaxed`}
                       />
                     )}
@@ -928,7 +928,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                                 </button>
                               </span>
                               {!m.mime.startsWith("video/") && !isPdf(m) ? (
-                                <button type="button" onClick={() => editAlt(m)} title={m.alt ?? "Describe the picture for people who can't see it"} className={`absolute bottom-1.5 left-1.5 inline-flex h-5 items-center gap-0.5 rounded-full bg-panel px-1.5 text-[10px] font-medium shadow-chip ${m.alt ? "" : "text-muted"}`}>
+                                <button type="button" onClick={() => editAlt(m)} title={m.alt ?? "Picture description for screen readers"} className={`absolute bottom-1.5 left-1.5 inline-flex h-5 items-center gap-0.5 rounded-full bg-panel px-1.5 text-[10px] font-medium shadow-chip ${m.alt ? "" : "text-muted"}`}>
                                                                   {m.alt ? <Check size={10} /> : <Plus size={10} />}
                                 Alt
                                 </button>
@@ -1028,7 +1028,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                             })}
                         </div>
                       ) : (
-                        <Empty small figure="drawer" title="No files yet. Drop some here." />
+                        <Empty small title="No files. Drop files here to upload." />
                       )}
                     </div>
                   ) : null}
@@ -1060,7 +1060,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                               <ChannelFace channel={c} size={24} badge={11} />
                               <span className="min-w-0 truncate text-[13px] font-medium">{c.name}</span>
                               <span className="flex-1" />
-                              {nag && fields.some((f) => f.required && !targets[c.id].settings[f.key]?.trim()) ? <TriangleAlert size={14} className="shrink-0 text-warning" aria-label="Something is missing" /> : null}
+                              {nag && fields.some((f) => f.required && !targets[c.id].settings[f.key]?.trim()) ? <TriangleAlert size={14} className="shrink-0 text-warning" aria-label="Required fields missing" /> : null}
                               <ChevronDown size={16} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
                             </button>
                             {open ? <div className="flex flex-col gap-4 border-t border-line p-4">{settingsOf(c, fields)}</div> : null}
@@ -1077,7 +1077,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       <div key={c.id} className="flex flex-col gap-0.5 text-[12px]">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">{c.author_name || "Review link"}</span>
-                          {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes asked</Badge> : null}
+                          {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes requested</Badge> : null}
                           <span className="text-faint">{fmtDateTime(c.created_at)}</span>
                         </span>
                         {c.body ? <p className="whitespace-pre-line text-ink">{c.body}</p> : null}
@@ -1146,7 +1146,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   <Desktop channel={shown} text={textOf(shown)} media={files} settings={targets[shown.id]?.settings ?? {}} thread={threadPreview(shown)} cover={fileOf(targets[shown.id]?.settings.cover ?? "")} />
                 )
               ) : (
-                <Empty compact figure="phone" title="Pick a channel to see the preview" />
+                <Empty compact figure="phone" title="No channel selected" />
               )}
             </FitBox>
           </aside>
@@ -1159,7 +1159,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               value={when}
               onChange={setWhen}
               times={(best.length ? best : shown ? (popular[shown.network] ?? []) : []).map((b) => nextAt(b.day, b.hour))}
-              why={best.length ? "Your best times" : shown ? `Popular on ${networkOf(shown.network).name}` : ""}
+              why={best.length ? "Best posting times" : shown ? `Popular on ${networkOf(shown.network).name}` : ""}
             />
             <Select<string>
               rest=""
@@ -1331,7 +1331,7 @@ function WhenPick({ value, onChange, times, why }: { value: string; onChange: (v
   const ref = useRef<HTMLButtonElement>(null);
   const d = value ? new Date(value) : null;
   const today = new Date();
-  const day = d ? (d.toDateString() === today.toDateString() ? "Today" : d.toDateString() === new Date(today.getTime() + 86400000).toDateString() ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", ...(d.getFullYear() === today.getFullYear() ? {} : { year: "numeric" }) })) : "Pick a time";
+  const day = d ? (d.toDateString() === today.toDateString() ? "Today" : d.toDateString() === new Date(today.getTime() + 86400000).toDateString() ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", ...(d.getFullYear() === today.getFullYear() ? {} : { year: "numeric" }) })) : "Select a time";
   const clock = (x: Date) => x.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   return (
     <>

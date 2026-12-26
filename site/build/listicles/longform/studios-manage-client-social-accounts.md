@@ -90,7 +90,7 @@ Tap Approve if you're happy. If something's off, tap Reject and tell me what to 
 If I hear back by [day], the first one goes out on [date]. Would that work for you?
 ::end
 
-With Capybaroar you switch on **Posts need approval** for a client, then make a review link. Your client opens it without an account and says yes or no to each post.
+With Capybaroar you switch on **Post approval** for a client, then make a review link. Your client opens it without an account and says yes or no to each post.
 
 One detail catches small studios out: posts by owners and admins skip approval. If everyone on your team is an admin, give the people who write the editor role, so their posts wait for the client as they should.
 

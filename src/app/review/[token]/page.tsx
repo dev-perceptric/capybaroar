@@ -9,13 +9,13 @@ import { fmtParts } from "@/lib/format";
 import { ReviewBoard, type ReviewPost } from "@/components/ReviewBoard";
 import { InviteCard } from "@/components/InviteCard";
 
-export const metadata: Metadata = { title: "Review posts", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Post review", robots: { index: false, follow: false } };
 
 export default async function ReviewPage({ params }: { params: Promise<{ token: string }> }) {
   await connection(); // always fresh: posts move in and out of review
   const { token } = await params;
   const brand = await brandForReview(token);
-  if (!brand) return <InviteCard title="This review link was turned off" line="Ask for a new one." />;
+  if (!brand) return <InviteCard title="Review link disabled" line="Request a new link from the sender." />;
   const [posts, channels, { data: ws }] = await Promise.all([
     postsInReview(brand.workspaceId, brand.id),
     listChannels(brand.workspaceId, [brand.id]),

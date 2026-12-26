@@ -95,7 +95,7 @@ If approvals turn out to be your longest gap, our guide to [setting up an approv
 
 ## How Approval Software Helps with Turnaround Time
 
-Approval software can't decide for people, but it can stop posts from getting lost between them. In Capybaroar, which is ours, you can switch on **Posts need approval** for a brand on the Pro and Agency plans. An editor's post then shows as **In review**, and the people who can approve it get an email. Clients can say yes through a [review link](/post-approval) without making an account.
+Approval software can't decide for people, but it can stop posts from getting lost between them. In Capybaroar, which is ours, you can switch on **Post approval** for a brand on the Pro and Agency plans. An editor's post then shows as **In review**, and the people who can approve it get an email. Clients can say yes through a [review link](/post-approval) without making an account.
 
 If you have a developer around, Capybaroar's webhooks (automatic messages to another program) can report when a post enters review and when it's approved. That measures your approval gap without anybody writing down dates.
 

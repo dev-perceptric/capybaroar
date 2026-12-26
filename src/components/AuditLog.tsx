@@ -42,7 +42,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
       if (r.error) setMoreError(r.error);
       else setExtra((cur) => ({ key: at, rows: [...(cur?.key === at ? cur.rows : []), ...(r.rows ?? [])], next: r.next ?? null }));
     } catch {
-      setMoreError("Couldn't load more. Try again.");
+      setMoreError("Unable to load more. Try again.");
     } finally {
       setMore(false);
     }
@@ -78,7 +78,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
         first.error ? null : <Loading shape="table" />
       ) : !rows.length ? (
         <Panel>
-          <Empty compact figure={filtered ? "sieve" : "cabinet"} title={filtered ? "No matches" : "No events yet"} />
+          <Empty compact figure={filtered ? "sieve" : "cabinet"} title={filtered ? "No matches" : "No events"} />
         </Panel>
       ) : (
         <Panel className="overflow-hidden">
@@ -87,7 +87,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
               <thead>
                 <tr className={HEAD}>
                   <th className={TH}>Time</th>
-                  <th className={TH}>Who</th>
+                  <th className={TH}>Actor</th>
                   <th className={TH}>Action</th>
                   <th className={TH}>Target</th>
                   <th className={TH}>Details</th>

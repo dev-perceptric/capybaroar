@@ -37,7 +37,7 @@ You need these four things to create this MCP server:
 - An API key from your scheduler
 - Claude Code or Claude Desktop to test it in
 
-In Capybaroar, an owner or admin makes the key: open **Settings**, then **API and MCP**, press **New key**, then **Make key**. It's shown once, so save it somewhere safe right away. The 14-day trial is enough to follow along.
+In Capybaroar, an owner or admin makes the key: open **Settings**, then **API and MCP**, press **New key**, then **Create key**. It's shown once, so save it somewhere safe right away. The 14-day trial is enough to follow along.
 
 ## Step 1: Set Up the Python Project for Your MCP Server
 

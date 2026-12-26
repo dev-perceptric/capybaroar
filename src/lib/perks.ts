@@ -20,18 +20,18 @@ const n = (v: number) => v.toLocaleString("en-US");
 
 /** In the order they show, the most wanted of each plan first. */
 const PERKS: Perk[] = [
-  { key: "ai", short: "AI", has: (p) => p.ai, title: () => "AI that writes and draws", lead: () => "The agent writes and schedules your posts, and Capy makes the pictures and videos they need." },
-  { key: "posts", short: "unlimited posts", has: (p) => p.postsPerMonth == null, title: () => "Unlimited posts", lead: () => "Schedule as far ahead as you like, with no monthly limit to keep an eye on." },
-  { key: "badge", short: "your own link page", has: (p) => p.bioBadgeOff, title: () => "A link page that's all yours", lead: () => "Turn off the Made with Capybaroar line, so visitors see only your brand." },
-  { key: "team", short: "teammates", has: (p) => p.members == null || p.members > 1, title: (p) => (p.members == null ? "Your whole team" : `A team of ${n(p.members)}`), lead: () => "Invite teammates to write and schedule with you, each with their own sign-in." },
-  { key: "channels", short: "more channels", has: (p) => p.channels >= 10, title: (p) => `${n(p.channels)} channels`, lead: () => "Connect more accounts and plan them all from the same calendar." },
-  { key: "credits", short: "more AI credits", has: (p) => p.aiCredits >= 1000, title: (p) => `${n(p.aiCredits)} AI credits a month`, lead: () => "More room for pictures, videos and drafts. They refill every month." },
-  { key: "reports", short: "reports", has: (p) => p.reports, title: () => "Reports for your clients", lead: () => "Share each brand's results as a link or a PDF, and have them emailed every week or month." },
-  { key: "approvals", short: "approvals", has: (p) => p.approvals, title: () => "Client approvals", lead: () => "Invite clients to approve or reject each post before it goes live, without the email back and forth." },
-  { key: "brands", short: "more brands", has: (p) => p.brands == null || p.brands > 1, title: (p) => (p.brands == null ? "Unlimited brands" : `Room for ${n(p.brands)} brands`), lead: () => "Give each client a space of their own, with separate channels, posts and approvals." },
-  { key: "whiteLabel", short: "your logo on reports", has: (p) => p.whiteLabel, title: () => "Reports with your logo", lead: () => "Add your logo and color, so the reports clients open look like they came from you." },
-  { key: "brandLimits", short: "credit limits", has: (p) => p.brandLimits, title: () => "Credit limits for each brand", lead: () => "Set how many credits each brand can use in a month, so one busy client can't use them all." },
-  { key: "allBrands", short: "unlimited brands", has: (p) => p.brands == null, title: () => "Unlimited brands", lead: () => "Take on new clients without counting. Every one gets their own space." },
+  { key: "ai", short: "AI", has: (p) => p.ai, title: () => "AI content creation", lead: () => "Post drafting and scheduling by the agent, with AI pictures and videos." },
+  { key: "posts", short: "unlimited posts", has: (p) => p.postsPerMonth == null, title: () => "Unlimited posts", lead: () => "No monthly limit on scheduled posts." },
+  { key: "badge", short: "unbranded link page", has: (p) => p.bioBadgeOff, title: () => "Unbranded link page", lead: () => "Link in bio page without the Made with Capybaroar line." },
+  { key: "team", short: "teammates", has: (p) => p.members == null || p.members > 1, title: (p) => (p.members == null ? "Unlimited members" : `${n(p.members)} members`), lead: () => "Individual sign-ins for teammates who write and schedule." },
+  { key: "channels", short: "more channels", has: (p) => p.channels >= 10, title: (p) => `${n(p.channels)} channels`, lead: () => "More connected accounts in one calendar." },
+  { key: "credits", short: "more AI credits", has: (p) => p.aiCredits >= 1000, title: (p) => `${n(p.aiCredits)} monthly AI credits`, lead: () => "Credits for AI pictures, videos and drafts, refilled every month." },
+  { key: "reports", short: "reports", has: (p) => p.reports, title: () => "Client reports", lead: () => "Brand results as a link or PDF, with weekly or monthly emails." },
+  { key: "approvals", short: "approvals", has: (p) => p.approvals, title: () => "Client approvals", lead: () => "Client approval of each post before publication." },
+  { key: "brands", short: "more brands", has: (p) => p.brands == null || p.brands > 1, title: (p) => (p.brands == null ? "Unlimited brands" : `${n(p.brands)} brands`), lead: () => "Separate channels, posts and approvals for each client." },
+  { key: "whiteLabel", short: "branded reports", has: (p) => p.whiteLabel, title: () => "Branded reports", lead: () => "Custom logo and color on client reports." },
+  { key: "brandLimits", short: "credit limits", has: (p) => p.brandLimits, title: () => "Brand credit limits", lead: () => "A monthly credit limit for each brand." },
+  { key: "allBrands", short: "unlimited brands", has: (p) => p.brands == null, title: () => "Unlimited brands", lead: () => "No limit on client brands." },
 ];
 
 const ORDER: PlanId[] = ["free", "solo", "creator", "pro", "agency"];
@@ -56,8 +56,8 @@ export function plansAhead(plans: Record<PlanId, Plan>, current: PlanId): PlanAh
 
 /** "30 channels, unlimited team, 2,500 AI credits a month" */
 function planLine(p: Plan) {
-  const team = p.members == null ? "unlimited team" : p.members === 1 ? "just you" : `a team of ${n(p.members)}`;
-  return [`${n(p.channels)} channels`, team, ...(p.ai ? [`${n(p.aiCredits)} AI credits a month`] : [])].join(", ");
+  const team = p.members == null ? "unlimited members" : p.members === 1 ? "1 member" : `${n(p.members)} members`;
+  return [`${n(p.channels)} channels`, team, ...(p.ai ? [`${n(p.aiCredits)} monthly AI credits`] : [])].join(", ");
 }
 
 /** The sidebar's line: "Reports, Approvals and 4 more". */

@@ -122,12 +122,12 @@ The safest place for approvals is the tool you schedule from, because the post t
 
 In Capybaroar, our own scheduler, [approvals](/post-approval) work like this:
 
-1. Open **Settings**, then **Brands**, and switch on **Posts need approval** for a brand.
+1. Open **Settings**, then **Brands**, and switch on **Post approval** for a brand.
 2. Give your writers the **Editor** role. When an editor schedules a post, it goes to **In review** and the approvers get an email.
 3. An owner, an admin or the client opens it and presses **Approve**, which books it for its time, or **Reject**, which asks what should change.
 4. A rejected post goes back to its writer as a draft, with the note attached.
 
-For clients who don't want another login, **Make a review link** creates a page with every waiting post and the two buttons. Anyone who has that link can approve, so send it only to the people who sign off.
+For clients who don't want another login, **Create review link** creates a page with every waiting post and the two buttons. Anyone who has that link can approve, so send it only to the people who sign off.
 
 There's one thing to know before you choose it. Capybaroar has a single approval step, so if your company needs a lawyer to approve first and a director second, in that order, you'll have to collect the first yes yourself. Posts by owners and admins skip the review.
 

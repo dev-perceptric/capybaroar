@@ -70,8 +70,8 @@ To turn a folder of photos or videos into posts, upload the files together, and 
 
 1. Press **Bulk** and pick **Pictures and videos**.
 2. Drop in up to 100 files, then choose your **Channels**.
-3. Under **When**, pick **Queue** to use your posting times, or **One a day** to spread them out.
-4. Write a caption for each one. If you'd like a first version, **Write captions** drafts them for 4 credits a file, and a line in **Notes for Claude** ("we're a flower shop, keep it short") makes them sound more like you.
+3. Under **When**, pick **Queue** to use your posting times, or **One per day** to spread them out.
+4. Write a caption for each one. If you'd like a first version, **Write captions** drafts them for 4 credits a file, and a line in **Caption instructions** ("we're a flower shop, keep it short") makes them sound more like you.
 
 PDFs don't work here, so add LinkedIn document posts one at a time in the editor.
 

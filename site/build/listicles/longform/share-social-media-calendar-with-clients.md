@@ -70,8 +70,8 @@ Here's how it works in Capybaroar, our own scheduler. [Client approvals](/post-a
 **With a link, for clients who don't want another account:**
 
 1. Open **Settings**, then **Brands**, and find your client.
-2. Turn on **Posts need approval**.
-3. Open that client's menu, choose **Make a review link**, then **Copy review link**.
+2. Turn on **Post approval**.
+3. Open that client's menu, choose **Create review link**, then **Copy review link**.
 4. Send it. Your client opens it, reads each waiting post and presses **Approve** or **Reject**. If they reject one, they're asked what should change.
 
 **With a login, for clients who want to see the calendar itself:**

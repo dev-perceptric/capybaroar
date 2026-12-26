@@ -109,7 +109,7 @@ Look closely and you'll spot something to check. "Nine times out of ten" became 
 
 ## Step 4: Edit Your Social Posts in Capybaroar
 
-To fit a draft to a network, open it on the calendar, select the text and press **Rewrite**. From there you can shorten it, make it sound more casual, or choose **Fit to this network**. The same menu has bigger changes too: **Write a thread** for X, Threads, Bluesky or Mastodon, and **Make a LinkedIn carousel** or **Make a TikTok slideshow** when your video had steps in it.
+To fit a draft to a network, open it on the calendar, select the text and press **Rewrite**. From there you can shorten it, make it sound more casual, or choose **Fit to this network**. The same menu has bigger changes too: **Write a thread** for X, Threads, Bluesky or Mastodon, and **LinkedIn carousel** or **TikTok slideshow** when your video had steps in it.
 
 ### How many AI credits do transcript posts cost?
 

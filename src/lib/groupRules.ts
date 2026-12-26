@@ -15,7 +15,7 @@ export function groupName(v: unknown): string {
 
 /** The brand a set of channels belongs to. Throws when they span brands or one isn't in the workspace. */
 export function groupBrand(ids: string[], channels: GroupChannel[]): string | null {
-  if (!ids.length) throw new Error("Pick at least one channel");
+  if (!ids.length) throw new Error("Select at least one channel");
   const byId = new Map(channels.map((c) => [c.id, c]));
   const missing = ids.find((id) => !byId.has(id));
   if (missing) throw new Error("A channel in this group was removed");

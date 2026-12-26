@@ -79,7 +79,7 @@ export async function mark(channelId: string, threadId: string, status: InboxSta
 }
 
 export async function suggest(itemId: string): Promise<{ error?: string; text?: string }> {
-  if (!process.env.ANTHROPIC_API_KEY) return { error: "Suggestions aren't set up yet" };
+  if (!process.env.ANTHROPIC_API_KEY) return { error: "Suggestions aren't available" };
   try {
     const ctx = await allowed({ itemId });
     return { text: await suggestReply(ctx.workspaceId, ctx.userId, itemId) };

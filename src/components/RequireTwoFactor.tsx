@@ -27,7 +27,7 @@ export function RequireTwoFactor() {
           <ShieldCheck />
         </RowIcon>
       }
-      title="Require two-factor sign-in"
+      title="Two-factor sign-in requirement"
       sub={
         wrong ? (
           <span role="alert" className="text-danger">

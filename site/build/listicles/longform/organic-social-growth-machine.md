@@ -38,8 +38,8 @@ Set up your brand voice first, because everything the AI writes later will follo
 
 1. Open **Settings**, then **Brands**, and choose **Brand kit** from your brand's menu.
 2. Fill in **Voice**. Describe how you talk and paste in two or three sentences you're proud of. Examples teach it more than words like "friendly" do, and there are more tips in [keeping your brand voice with AI](/blog/how-to-keep-your-brand-voice-when-using-ai-for-social-posts).
-3. Add **Words to avoid**. Put in the phrases that make you wince.
-4. Add any **Hashtags to add**, if you use them.
+3. Add **Excluded words**. Put in the phrases that make you wince.
+4. Add any **Default hashtags**, if you use them.
 
 Then write down three topics you want to be known for. Say you run a small plant shop. Yours could be rescuing sad plants, choosing plants for dark rooms, and life behind the counter. Three is enough to stay interesting and few enough that people remember you.
 
@@ -48,10 +48,10 @@ Then write down three topics you want to be known for. Say you run a small plant
 You can set your posting schedule once with a queue, which is a list of times you choose. Each new post takes the next free one, so you never have to ask "when should this go out?" again.
 
 1. Go to **Settings**, then **Queue**.
-2. Pick a starting point. **Weekdays at 9** is a calm one for a new account.
+2. Pick a starting point. **Weekdays, 9 AM** is a calm one for a new account.
 3. Change or add times for each day, then press **Save**.
 
-How many times a week should you choose? Buffer's data suggests [three to five posts a week on Instagram](https://buffer.com/resources/how-often-to-post-on-instagram/) and [two to five on LinkedIn](https://buffer.com/resources/social-media-frequency-guide/). Go with the low end first. You can add slots later, and an empty slot week after week is discouraging. After ten of your posts have results, you can switch to the **Your best times** preset, which uses your own numbers.
+How many times a week should you choose? Buffer's data suggests [three to five posts a week on Instagram](https://buffer.com/resources/how-often-to-post-on-instagram/) and [two to five on LinkedIn](https://buffer.com/resources/social-media-frequency-guide/). Go with the low end first. You can add slots later, and an empty slot week after week is discouraging. After ten of your posts have results, you can switch to the **Best posting times** preset, which uses your own numbers.
 
 All brands in a workspace share the same queue. If you look after several clients, you may prefer to pick dates by hand.
 
@@ -94,7 +94,7 @@ It covers comments on Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Blu
 Track your organic growth once a week with a short look at your numbers. Every Friday, open **Analytics**, set the period to 30 days and answer three questions:
 
 - Which two posts reached the most people, and what do they share?
-- Under **What works**, is video, picture or text ahead for you?
+- Under **Performance by format**, is video, picture or text ahead for you?
 - Did followers go up more in the weeks you posted more?
 
 Write one sentence with your answer and paste it into next week's planning prompt. That one sentence is what turns five separate chores into a loop, because each week starts from what you learned in the last.
@@ -127,7 +127,7 @@ Organic social growth is easier to keep up when it's a weekly loop of planning, 
 Yes. The agent, queue, Inbox, Analytics and Evergreen are on every plan. Solo has 5 channels, 1 person and 300 AI credits for $15 a month.
 
 ### Can I grow organically without posting video?
-You can. Text and picture posts still do well on networks such as LinkedIn and Threads. The **What works** view will tell you if video would be worth the extra effort for your audience.
+You can. Text and picture posts still do well on networks such as LinkedIn and Threads. The **Performance by format** view will tell you if video would be worth the extra effort for your audience.
 
 ### Does organic growth still work without ads?
 Yes, though it's slower than paying for reach. It suits you if you can give it a few months and enjoy talking with people.

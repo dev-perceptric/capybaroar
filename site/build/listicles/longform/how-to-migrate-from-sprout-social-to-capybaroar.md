@@ -64,7 +64,7 @@ Capybaroar has four team roles: owner, admin, editor and client. For each person
 | Writes and schedules posts for certain brands | Editor |
 | Only says yes or no to posts | Client, which doesn't use a seat |
 
-Turn on **Posts need approval** for the brand, and every post an editor schedules will wait for a yes. Posts by owners and admins skip that step. If your current workflow has three approvers in a row, try agreeing on who has the final word, and let the others comment before the post is submitted. We have more ideas in [how to set up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up).
+Turn on **Post approval** for the brand, and every post an editor schedules will wait for a yes. Posts by owners and admins skip that step. If your current workflow has three approvers in a row, try agreeing on who has the final word, and let the others comment before the post is submitted. We have more ideas in [how to set up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up).
 
 ## How to Import Sprout Social Posts into Capybaroar
 

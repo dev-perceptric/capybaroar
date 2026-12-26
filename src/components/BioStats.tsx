@@ -22,7 +22,7 @@ export function BioStats({ brandId }: { brandId: string }) {
   const [days, setDays] = useState("30");
   const { data, error } = useLoad<BioNumbers>(async () => {
     const r = await loadBioStats(brandId, Number(days));
-    if (r.error || !r.stats) throw new Error(r.error ?? "Couldn't load the numbers");
+    if (r.error || !r.stats) throw new Error(r.error ?? "Unable to load the numbers");
     return r.stats;
   }, `${brandId}:${days}`);
   return <BioNumbersView days={days} setDays={setDays} data={data} error={error} />;
@@ -32,9 +32,9 @@ export function BioStats({ brandId }: { brandId: string }) {
 export function BioNumbersView({ days, setDays, data, error }: { days: string; setDays: (d: string) => void; data: BioNumbers | null; error: string }) {
   const since = data?.daily[0]?.day;
   return (
-    <div className="mx-auto w-full max-w-[1120px] pb-6">
+    <div className="mx-auto w-full max-w-[1320px]">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
+        <h2 className="text-[15px] leading-none font-semibold tracking-[-0.01em]">
           {since ? (
             <>
               {day(since)} <span className="text-muted">to {day(data!.daily.at(-1)!.day)}</span>
@@ -62,7 +62,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
       ) : (
         <>
           <StatCards
-            className="mt-5"
+            className="mt-4"
             cards={[
               { label: "Views", icon: <Eye />, value: num(data.views) },
               { label: "Clicks", icon: <MousePointerClick />, value: num(data.clicks) },
@@ -70,11 +70,11 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
             ]}
           />
           <div className="grid gap-x-6 lg:grid-cols-2">
-            <Section title="Views by day">
-              <DayBars label="Views by day" unit="views" days={data.daily.map((d) => ({ day: d.day, value: d.views }))} />
+            <Section title="Daily views">
+              <DayBars label="Daily views" unit="views" days={data.daily.map((d) => ({ day: d.day, value: d.views }))} />
             </Section>
-            <Section title="Clicks by day">
-              <DayBars label="Clicks by day" unit="clicks" days={data.daily.map((d) => ({ day: d.day, value: d.clicks }))} />
+            <Section title="Daily clicks">
+              <DayBars label="Daily clicks" unit="clicks" days={data.daily.map((d) => ({ day: d.day, value: d.clicks }))} />
             </Section>
           </div>
           <div className="grid gap-x-6 lg:grid-cols-2">
@@ -96,7 +96,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
                   ))}
                 </Rows>
               ) : (
-                <NoResults text="No clicks in this period yet" />
+                <NoResults text="No clicks in this period" />
               )}
             </Section>
             <Section title="Top referrers">
@@ -114,7 +114,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
                   ))}
                 </Rows>
               ) : (
-                <NoResults text="No visits in this period yet" figure="dish" />
+                <NoResults text="No visits in this period" />
               )}
             </Section>
           </div>

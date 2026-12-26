@@ -37,7 +37,7 @@ export const recentEvents = <T extends { at: string }>(events: T[], now: number)
 
 /** The posts one Retry sends again: each once, in the order given, at most RETRY_MAX. Anything not a string is dropped. */
 export function retryIds(ids: string[]): string[] {
-  if (!Array.isArray(ids)) throw new Error("Pick the posts to retry");
+  if (!Array.isArray(ids)) throw new Error("Select the posts to retry");
   return [...new Set(ids.filter((id): id is string => typeof id === "string" && id.length > 0))].slice(0, RETRY_MAX);
 }
 

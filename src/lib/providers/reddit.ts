@@ -50,7 +50,7 @@ export function redditProblem(p: Pick<Publishable, "media" | "settings" | "cover
   if (link && p.media.length) return "A Reddit post has a link or files, not both";
   const videos = p.media.filter(isVideo);
   if (videos.length && p.media.length > 1) return "Reddit takes one video on its own, or up to 20 pictures";
-  if (videos.length && !p.cover) return "Pick a cover picture for the Reddit video";
+  if (videos.length && !p.cover) return "Select a cover picture for the Reddit video";
   if (p.media.length > MAX_GALLERY) return "Reddit takes up to 20 pictures";
   if (p.media.length > 1 && p.media.some((m) => m.mime === "image/gif")) return "A Reddit gallery can't hold GIFs";
   if (p.media.some((m) => !isVideo(m) && m.size > MAX_IMAGE)) return "Reddit pictures must be under 20 MB";

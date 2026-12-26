@@ -80,7 +80,7 @@ To set up an evergreen content queue in Capybaroar, open a published post, press
 1. Open **Settings**, then **Queue**, and make sure you have enough times for new posts and repeats together.
 2. Go to **Analytics**, set the period to 90 days, and scroll to **Top posts** to find your candidates.
 3. Open one of them from the calendar and press **Evergreen** in the top bar.
-4. Under **Post again**, choose how often. You can pick every week, or every 2, 4, 8, 12 or 26 weeks.
+4. Under **Repeat interval**, choose how often. You can pick every week, or every 2, 4, 8, 12 or 26 weeks.
 5. Press **Turn on**. The panel shows the date of the next copy.
 
 The first copy appears one full period later and takes the next free time in your [queue](/posting-queue). If the queue has no space, it's saved as a draft so you can place it yourself.

@@ -40,18 +40,18 @@ test("numbers come from the plan", () => {
   const ahead = plansAhead(PLANS, "solo");
   const title = (k: string) => ahead.flatMap((p) => p.perks).find((p) => p.key === k)?.title;
   assert.equal(title("channels"), "10 channels");
-  assert.equal(title("team"), "A team of 3");
-  assert.equal(title("credits"), "1,000 AI credits a month");
-  assert.equal(title("brands"), "Room for 5 brands");
+  assert.equal(title("team"), "3 members");
+  assert.equal(title("credits"), "1,000 monthly AI credits");
+  assert.equal(title("brands"), "5 brands");
   assert.deepEqual(ahead.map((p) => [p.name, p.price, p.line]), [
-    ["Creator", 29, "10 channels, a team of 3, 1,000 AI credits a month"],
-    ["Pro", 49, "30 channels, unlimited team, 2,500 AI credits a month"],
-    ["Agency", 99, "100 channels, unlimited team, 8,000 AI credits a month"],
+    ["Creator", 29, "10 channels, 3 members, 1,000 monthly AI credits"],
+    ["Pro", 49, "30 channels, unlimited members, 2,500 monthly AI credits"],
+    ["Agency", 99, "100 channels, unlimited members, 8,000 monthly AI credits"],
   ]);
 });
 
 test("the sidebar's line names two and counts the rest", () => {
   assert.equal(perksLine(plansAhead(PLANS, "creator")), "Reports, approvals and 4 more");
-  assert.equal(perksLine([{ ...plansAhead(PLANS, "pro")[0], perks: plansAhead(PLANS, "pro")[0].perks.slice(0, 2) }]), "Your logo on reports and credit limits");
+  assert.equal(perksLine([{ ...plansAhead(PLANS, "pro")[0], perks: plansAhead(PLANS, "pro")[0].perks.slice(0, 2) }]), "Branded reports and credit limits");
   assert.equal(perksLine([]), "");
 });

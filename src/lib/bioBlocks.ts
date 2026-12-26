@@ -238,12 +238,12 @@ const text = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max + 
 const when = (v: unknown): string | null => {
   if (v == null || v === "") return null;
   const t = Date.parse(String(v));
-  if (!Number.isFinite(t)) throw new Error("Pick a valid date and time");
+  if (!Number.isFinite(t)) throw new Error("Select a valid date and time");
   return new Date(t).toISOString();
 };
 const media = (v: unknown): string | null => {
   if (v == null || v === "") return null;
-  if (typeof v !== "string" || !UUID.test(v)) throw new Error("Pick a picture from Media");
+  if (typeof v !== "string" || !UUID.test(v)) throw new Error("Select a picture from Media");
   return v;
 };
 const code = (v: unknown) => (typeof v === "string" && CODE.test(v) ? { code: v } : {});

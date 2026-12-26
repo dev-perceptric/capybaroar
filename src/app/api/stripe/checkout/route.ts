@@ -39,6 +39,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("stripe checkout", e);
-    return NextResponse.json({ error: "Couldn't start checkout" }, { status: 502 });
+    return NextResponse.json({ error: "Unable to start checkout" }, { status: 502 });
   }
 }

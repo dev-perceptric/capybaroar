@@ -19,7 +19,7 @@ export function errorResponse(e: unknown) {
     const headers: Record<string, string> = e.status === 401 ? { "www-authenticate": 'Bearer realm="capybaroar"' } : {};
     return json({ error: { code: e.code, message: e.message } }, e.status, headers);
   }
-  // Rules the app shows people ("Pick a time in the future", plan limits) come back as they are.
+  // Rules the app shows people ("Select a time in the future", plan limits) come back as they are.
   const message = e instanceof Error ? e.message : String(e);
   console.error("[api]", message);
   return json({ error: { code: "invalid_request", message } }, 400);

@@ -67,7 +67,7 @@ If you try it, tell me [one easy question they can answer in a comment].
 
 Say you run a bakery. Your first line could be "If your sourdough comes out flat, your starter was probably hungry." Anyone who has ever pulled a flat loaf from the oven will want to hear the next sentence.
 
-If openings are the bit you struggle with, our list of [social media hooks](/blog/social-media-hooks) has more to borrow from. You can also type your first line into a Capybaroar post and choose **Stronger first line** in the **Rewrite** menu, then say the version you like best.
+If openings are the bit you struggle with, our list of [social media hooks](/blog/social-media-hooks) has more to borrow from. You can also type your first line into a Capybaroar post and choose **Stronger opening** in the **Rewrite** menu, then say the version you like best.
 
 ## How to Record a Talking Head Video Step by Step
 

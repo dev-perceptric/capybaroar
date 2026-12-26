@@ -39,7 +39,7 @@ These are the presets:
 | Every day, twice | 9:00 and 17:00, all week | 14 |
 | Your best times | Up to 7 hours when your own posts did well | Up to 7 |
 
-A preset replaces the times you had, and Capybaroar asks before it does that. **Your best times** needs at least 10 posts with results, so if you see "Not enough results yet", start with another one and come back in a month.
+A preset replaces the times you had, and Capybaroar asks before it does that. **Best posting times** needs at least 10 posts with results, so if you see "Insufficient data", start with another one and come back in a month.
 
 If you're unsure how many times to pick, go for fewer than you think. Three slots you can fill feel good every week, and empty ones tend to feel like homework.
 

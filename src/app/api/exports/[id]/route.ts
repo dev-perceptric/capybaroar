@@ -21,6 +21,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     return text("Export not found.", 404);
   } catch (e) {
     console.error("export link:", e instanceof Error ? e.message : e);
-    return text("Couldn't open the export. Try again in a minute.", 503);
+    return text("Unable to open the export. Try again in a minute.", 503);
   }
 }

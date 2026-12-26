@@ -13,7 +13,7 @@ In Capybaroar, our own scheduler, you save drafts and send them for approval wit
 It's easy to get stuck looking for a button called "Send for approval", because there isn't one. Once a brand needs approval, pressing **Schedule** sends an editor's post to the reviewer first, and we'll show you how that works from both sides.
 
 ::answer
-In Capybaroar, press **Save draft** to keep a post on your calendar without sending it anywhere. When it's ready, open it and press **Schedule**. If the brand has **Posts need approval** switched on and you're an editor, the post goes to **In review**, and the approvers get an email. It's published only after someone presses **Approve**.
+In Capybaroar, press **Save draft** to keep a post on your calendar without sending it anywhere. When it's ready, open it and press **Schedule**. If the brand has **Post approval** switched on and you're an editor, the post goes to **In review**, and the approvers get an email. It's published only after someone presses **Approve**.
 
 - Approvals come with the Pro and Agency plans, and with the free trial.
 - Owners' and admins' own posts don't wait for approval.
@@ -52,7 +52,7 @@ Capybaroar also remembers what you type as you go, but only in the browser you'r
 An owner or admin turns on post approval once for each brand, in the brand settings.
 
 1. Open **Settings**, then **Brands**.
-2. Switch on **Posts need approval** in the brand's row.
+2. Switch on **Post approval** in the brand's row.
 3. Open **Settings**, then **Members**, and check the roles. Everyone whose posts should be checked needs to be an **Editor**.
 4. Decide who says yes. Owners and admins can already approve. For someone outside your team, press **Invite** and choose the **Client** role, or make a review link they can open without an account.
 

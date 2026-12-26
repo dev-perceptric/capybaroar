@@ -34,7 +34,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
       if (r.error) await tell(failTitle, r.error);
     });
   const del = async (r: Report) => {
-    if (await askConfirm(`Delete ${r.name}?`, { body: "Its link stops working.", ok: "Delete", danger: true })) run(() => removeReport(r.id), "Couldn't delete the report");
+    if (await askConfirm(`Delete ${r.name}?`, { body: "Its link will no longer work.", ok: "Delete", danger: true })) run(() => removeReport(r.id), "Unable to delete the report");
   };
   const brandOf = (id: string | null) => brands.find((b) => b.id === id) ?? null;
   const add = (
@@ -45,7 +45,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
   return (
     <Page icon={<FileText />} title="Reports" count={reports.length || undefined} actions={reports.length ? add : undefined}>
       {reports.length ? (
-        <Rows label="Reports" className="mx-auto w-full max-w-[960px]">
+        <Rows label="Reports" className="mx-auto w-full max-w-[1320px]">
           {reports.map((r) => {
             const range = RANGES.find((x) => x.value === r.range)?.label;
             const emailed = r.schedule === "weekly" ? "Mondays, 9 AM" : r.schedule === "none" ? null : "1st of the month, 9 AM";
@@ -72,7 +72,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
                   <span tabIndex={0} className="mr-3 flex items-center gap-1.5 text-[12px] text-muted outline-none focus-visible:shadow-focus">
                     <CalendarClock size={14} />
                     {emailed}
-                    <HoverTip text={r.lastSentAt ? `Last sent ${fmtDate(r.lastSentAt)}` : "Not sent yet"} />
+                    <HoverTip text={r.lastSentAt ? `Last sent ${fmtDate(r.lastSentAt)}` : "Not sent"} />
                   </span>
                 ) : null}
                 {r.sendTo.length ? (
@@ -91,7 +91,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
                   </>
                 ) : null}
                 <MenuButton label={`More for ${r.name}`} disabled={busy}>
-                  <MenuItem icon={<Send />} disabled={!r.sendTo.length} onClick={() => run(() => sendNow(r.id), "Couldn't send the report")}>
+                  <MenuItem icon={<Send />} disabled={!r.sendTo.length} onClick={() => run(() => sendNow(r.id), "Unable to send the report")}>
                     Send now
                   </MenuItem>
                   <MenuItem icon={<Pencil />} onClick={() => setEditing(r)}>
@@ -106,7 +106,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
           })}
         </Rows>
       ) : (
-        <ToolIntro figure="riffle" title="Make your first report" lead="A brand's results as a link to share or a PDF, emailed every week or month if you like." action={add} />
+        <ToolIntro figure="riffle" title="Performance reports" lead="Brand results as a shareable link or PDF, with optional weekly or monthly emails." action={add} />
       )}
       {editing ? (
         <ReportDialog
@@ -170,7 +170,7 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
           }}
         >
           <Field label="Name" icon={<Type />}>
-            <Input autoFocus value={draft.name} maxLength={80} onChange={(e) => set("name", e.target.value)} placeholder="Monthly results" />
+            <Input autoFocus value={draft.name} maxLength={80} onChange={(e) => set("name", e.target.value)} placeholder="Monthly performance" />
           </Field>
           {allBrands ? (
             <Field label="Brand" icon={<Layers />}>
@@ -182,9 +182,9 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               />
             </Field>
           ) : null}
-          <Field label="Range" icon={<CalendarRange />}>
+          <Field label="Period" icon={<CalendarRange />}>
             <div>
-              <Segmented label="Range" value={draft.range} onChange={(v) => set("range", v)} options={RANGES} />
+              <Segmented label="Period" value={draft.range} onChange={(v) => set("range", v)} options={RANGES} />
             </div>
           </Field>
           <Field label="Sections" icon={<LayoutList />}>
@@ -202,12 +202,12 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               <TextArea rows={4} maxLength={5000} value={draft.notes} onChange={(e) => set("notes", e.target.value)} />
             </Field>
           ) : null}
-          <Field label="Email" icon={<CalendarClock />}>
+          <Field label="Email schedule" icon={<CalendarClock />}>
             <div>
-              <Segmented label="Email" value={draft.schedule} onChange={(v) => set("schedule", v)} options={SCHEDULES} />
+              <Segmented label="Email schedule" value={draft.schedule} onChange={(v) => set("schedule", v)} options={SCHEDULES} />
             </div>
           </Field>
-          <Field label="Send to" icon={<Mail />}>
+          <Field label="Recipients" icon={<Mail />}>
             <Input value={sendTo} onChange={(e) => setSendTo(e.target.value)} placeholder="name@client.com, other@client.com" autoComplete="off" />
           </Field>
           {whiteLabel ? (
@@ -223,7 +223,7 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               </Field>
             </>
           ) : (
-            <LockedRow perk="whiteLabel" label="Your logo and color" className="rounded-lg bg-paper shadow-track" />
+            <LockedRow perk="whiteLabel" label="Custom logo and color" className="rounded-lg bg-paper shadow-track" />
           )}
           {error ? <p className="text-[12px] text-danger">{error}</p> : null}
         </form>
@@ -249,7 +249,7 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               ))}
             </div>
           ) : (
-            <p className="text-[13px] text-muted">Upload a picture in Media first</p>
+            <p className="text-[13px] text-muted">No pictures in the media library</p>
           )}
         </Modal>
       ) : null}

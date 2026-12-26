@@ -67,7 +67,7 @@ export function youtubeTextProblem(p: Pick<Publishable, "text" | "settings">): s
 function extrasProblem(p: Publishable): string | null {
   if (p.cover && !p.cover.mime.startsWith("image/")) return "A YouTube thumbnail must be a picture";
   if (!p.settings.captions) return null;
-  return captionsProblem(p.settings.captions) ?? (p.settings.language ? null : "Pick the video language for the captions");
+  return captionsProblem(p.settings.captions) ?? (p.settings.language ? null : "Select the video language for the captions");
 }
 
 /** Google raised the thumbnail limit in 2026, but some uploads are still held to 2 MB, so every thumbnail stays under it. */

@@ -68,7 +68,7 @@ async function cleanBrands(workspaceId: string, brandIds: string[] | null) {
   const { data } = await adminClient().from("brands").select("id").eq("workspace_id", workspaceId);
   const all = (data ?? []).map((b) => b.id as string);
   const keep = [...new Set(brandIds)].filter((id) => all.includes(id));
-  if (!keep.length) throw new Error("Pick at least one brand");
+  if (!keep.length) throw new Error("Select at least one brand");
   return keep.length === all.length ? null : keep;
 }
 
@@ -76,7 +76,7 @@ async function cleanBrands(workspaceId: string, brandIds: string[] | null) {
 export async function createInvite(ctx: Ctx, input: { email: string; role: Role; brandIds: string[] | null }): Promise<{ link: string; emailed: boolean }> {
   const email = input.email.trim().toLowerCase();
   if (!EMAIL.test(email) || email.length > 320) throw new Error("Enter an email address");
-  if (!INVITE_ROLES.includes(input.role)) throw new Error("Pick a role");
+  if (!INVITE_ROLES.includes(input.role)) throw new Error("Select a role");
   const brandIds = await cleanBrands(ctx.workspaceId, input.brandIds);
   const members = await listMembers(ctx.workspaceId);
   if (members.some((m) => m.email.toLowerCase() === email)) throw new Error(`${email} is already a member`);
@@ -118,7 +118,7 @@ async function memberRow(workspaceId: string, userId: string) {
 
 /** Change a member's role. The owner's role stays; nobody changes their own. */
 export async function setMemberRole(ctx: Ctx, userId: string, role: Role) {
-  if (!INVITE_ROLES.includes(role)) throw new Error("Pick a role");
+  if (!INVITE_ROLES.includes(role)) throw new Error("Select a role");
   if (userId === ctx.userId) throw new Error("You can't change your own role");
   const cur = await memberRow(ctx.workspaceId, userId);
   if (cur === "owner") throw new Error("The owner's role can't change");

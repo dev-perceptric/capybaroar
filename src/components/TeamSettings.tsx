@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, Ban, Gauge, Globe, Hash, Layers, Link2, Lock, Mail, Mic, Palette, Pencil, Plus, ShieldUser, Signature as SignatureIcon, Star, StarOff, Text, Trash2, Type, Unlink, UserPlus, X } from "lucide-react";
-import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Field, IconButton, Input, PaneHead, Row, RowIcon, Rows, Switch, TextArea } from "./ui";
+import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Empty, Field, IconButton, Input, PaneHead, Panel, Row, RowIcon, Rows, Switch, TextArea } from "./ui";
 import { Modal } from "./Overlay";
 import { HoverTip } from "./Floating";
 import { MenuButton, MenuItem, MenuLine } from "./Menu";
@@ -86,25 +86,25 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
   const [kitFor, setKitFor] = useState<Brand | null>(null);
   const add = async () => {
     const name = await askText("New brand", { placeholder: "Brand name", ok: "Add" });
-    if (name) run(() => addBrand(name), "Couldn't add the brand");
+    if (name) run(() => addBrand(name), "Unable to add the brand");
   };
   const rename = async (b: Brand) => {
     const name = await askText("Rename brand", { initial: b.name });
-    if (name && name !== b.name) run(() => saveBrandName(b.id, name), "Couldn't rename the brand");
+    if (name && name !== b.name) run(() => saveBrandName(b.id, name), "Unable to rename the brand");
   };
   const del = async (b: Brand) => {
-    if (await askConfirm(`Delete ${b.name}?`, { ok: "Delete", danger: true })) run(() => removeBrand(b.id), "Couldn't delete the brand");
+    if (await askConfirm(`Delete ${b.name}?`, { ok: "Delete", danger: true })) run(() => removeBrand(b.id), "Unable to delete the brand");
   };
   const revoke = async (b: Brand) => {
-    if (await askConfirm(`Turn off the review link for ${b.name}?`, { body: "The link stops working.", ok: "Turn off", danger: true })) run(() => removeReviewLink(b.id), "Couldn't turn off the link");
+    if (await askConfirm(`Disable the review link for ${b.name}?`, { body: "The link will no longer work.", ok: "Disable", danger: true })) run(() => removeReviewLink(b.id), "Unable to disable the link");
   };
   const limit = async (b: TeamBrand) => {
     const now = b.creditLimit == null ? "" : String(b.creditLimit);
-    const typed = await askText(`Credits a month for ${b.name}`, { initial: now, placeholder: "No limit", ok: "Save", empty: true });
+    const typed = await askText(`Monthly credit limit for ${b.name}`, { initial: now, placeholder: "No limit", ok: "Save", empty: true });
     if (typed == null || typed.trim() === now) return;
     const next = typed.trim() === "" ? null : Number(typed.trim());
     if (next != null && (!Number.isInteger(next) || next < 0)) return void tell("Enter a whole number of credits");
-    run(() => saveBrandLimit(b.id, next), "Couldn't save the limit");
+    run(() => saveBrandLimit(b.id, next), "Unable to save the limit");
   };
   const credits = team.creditLimits;
   const oneBrand = useLock("brands");
@@ -135,7 +135,7 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
           >
             {b.needs_approval ? (
               <span className="mr-1 flex">
-                <Badge>Needs approval</Badge>
+                <Badge>Approval required</Badge>
               </span>
             ) : null}
             {b.reviewLink ? <CopyButton text={b.reviewLink} label="Copy review link" /> : null}
@@ -143,20 +143,20 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
               {/* On since a higher plan: it stays, so it can still be turned off. */}
               {noApprovals && !b.needs_approval ? (
                 <MenuItem icon={<BadgeCheck />} hint={<Lock size={13} />} onClick={noApprovals.peek}>
-                  Posts need approval
+                  Post approval
                 </MenuItem>
               ) : (
-                <MenuItem icon={<BadgeCheck />} checked={b.needs_approval} hint={b.needs_approval ? "On" : "Off"} onClick={() => run(() => saveApproval(b.id, !b.needs_approval), "Couldn't save")}>
-                  Posts need approval
+                <MenuItem icon={<BadgeCheck />} checked={b.needs_approval} hint={b.needs_approval ? "On" : "Off"} onClick={() => run(() => saveApproval(b.id, !b.needs_approval), "Unable to save")}>
+                  Post approval
                 </MenuItem>
               )}
               {b.reviewLink ? (
                 <MenuItem icon={<Unlink />} onClick={() => void revoke(b)}>
-                  Turn off review link
+                  Disable review link
                 </MenuItem>
               ) : (
-                <MenuItem icon={<Link2 />} onClick={() => run(() => newReviewLink(b.id), "Couldn't make the link")}>
-                  Make a review link
+                <MenuItem icon={<Link2 />} onClick={() => run(() => newReviewLink(b.id), "Unable to create the link")}>
+                  Create review link
                 </MenuItem>
               )}
               {credits ? (
@@ -177,7 +177,7 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
             </MenuButton>
           </Row>
         ))}
-        <LockedRow perk="brandLimits" label="Credit limit for each brand" />
+        <LockedRow perk="brandLimits" label="Brand credit limits" />
       </Rows>
       {kitFor ? <BrandKitModal brand={kitFor} onClose={() => setKitFor(null)} /> : null}
       {team.signatures ? <SignaturesSection signatures={team.signatures} brands={team.brands} /> : null}
@@ -191,10 +191,10 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
   const [editing, setEditing] = useState<Signature | "new" | null>(null);
   const brandOf = (id: string | null) => brands.find((b) => b.id === id) ?? null;
   const del = async (s: Signature) => {
-    if (await askConfirm(`Delete the signature ${s.name}?`, { body: "Posts that already have it keep their text.", ok: "Delete", danger: true })) run(() => removeSignatureFrom(s.id), "Couldn't delete the signature");
+    if (await askConfirm(`Delete the signature ${s.name}?`, { body: "Existing posts will keep their text.", ok: "Delete", danger: true })) run(() => removeSignatureFrom(s.id), "Unable to delete the signature");
   };
   return (
-    <section className="mt-4 flex flex-col gap-5">
+    <section className="mt-2 flex flex-col gap-4">
       <PaneHead title="Signatures">
         <Button variant="ghost" size="sm" aria-label="Add a signature" disabled={busy} onClick={() => setEditing("new")}>
           <Plus /> Add
@@ -230,8 +230,8 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
                   <MenuItem icon={<Pencil />} onClick={() => setEditing(s)}>
                     Edit
                   </MenuItem>
-                  <MenuItem icon={s.is_default ? <StarOff /> : <Star />} onClick={() => run(() => saveDefaultSignature(s.id, !s.is_default), "Couldn't save")}>
-                    {s.is_default ? "Remove as default" : "Make default"}
+                  <MenuItem icon={s.is_default ? <StarOff /> : <Star />} onClick={() => run(() => saveDefaultSignature(s.id, !s.is_default), "Unable to save")}>
+                    {s.is_default ? "Remove as default" : "Set as default"}
                   </MenuItem>
                   <MenuItem icon={<Trash2 />} danger onClick={() => void del(s)}>
                     Delete
@@ -241,7 +241,11 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
             );
           })}
         </Rows>
-      ) : null}
+      ) : (
+        <Panel>
+          <Empty small title="No signatures" />
+        </Panel>
+      )}
       {editing ? <SignatureModal signature={editing === "new" ? null : editing} brands={brands} onClose={() => setEditing(null)} /> : null}
     </section>
   );
@@ -294,8 +298,8 @@ function SignatureModal({ signature, brands, onClose }: { signature: Signature |
         <Field label="Text" icon={<Text />} aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
           <TextArea rows={4} value={text} maxLength={MAX_SIGNATURE_TEXT} placeholder="Thanks for reading. The Crumb & Co team" onChange={(e) => setText(e.target.value)} />
         </Field>
-        <Field label="New posts start with it" icon={<Star />} row>
-          <Switch on={isDefault} label="New posts start with it" onChange={setIsDefault} />
+        <Field label="Default for new posts" icon={<Star />} row>
+          <Switch on={isDefault} label="Default for new posts" onChange={setIsDefault} />
         </Field>
         {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
       </div>
@@ -342,10 +346,10 @@ function BrandKitModal({ brand, onClose }: { brand: Brand; onClose: () => void }
           <Field label="Voice" icon={<Mic />}>
             <TextArea rows={4} value={kit.voice} maxLength={1500} placeholder="Warm and plain. Short sentences. We say we, never I." onChange={(e) => setKit({ ...kit, voice: e.target.value })} />
           </Field>
-          <Field label="Words to avoid" icon={<Ban />}>
+          <Field label="Excluded words" icon={<Ban />}>
             <Input value={kit.avoid} placeholder="cheap, guys, synergy" onChange={(e) => setKit({ ...kit, avoid: e.target.value })} />
           </Field>
-          <Field label="Hashtags to add" icon={<Hash />}>
+          <Field label="Default hashtags" icon={<Hash />}>
             <Input value={kit.hashtags} placeholder="#crumbandco #sourdough" onChange={(e) => setKit({ ...kit, hashtags: e.target.value })} />
           </Field>
           <BrandLook brand={brand} />
@@ -389,12 +393,12 @@ function BrandLook({ brand }: { brand: Brand }) {
   const swatches = style ? [style.bg, style.surface, style.ink, style.accent, style.accent2] : [];
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-4">
-      <Field label="Look from website" icon={<Globe />}>
+      <Field label="Website style" icon={<Globe />}>
         <div className="flex flex-wrap items-center gap-2">
           <Input className="min-w-0 flex-1" value={site} placeholder="yourbrand.com" onChange={(e) => setSite(e.target.value)} />
           <Button variant="ghost" disabled={busy || !site.trim()} onClick={read}>
             {busy ? <Loader /> : null}
-            {style ? "Read again" : "Read website"}
+            {style ? "Refresh" : "Import"}
           </Button>
         </div>
       </Field>
@@ -426,10 +430,10 @@ export function MembersSection({ team }: { team: MembersInfo }) {
   const justYou = useLock("team");
   const [access, setAccess] = useState<Member | null>(null);
   const remove = async (m: Member) => {
-    if (await askConfirm(`Remove ${m.name}?`, { body: `${m.email} loses access to this workspace.`, ok: "Remove", danger: true })) run(() => removeMemberFrom(m.userId), "Couldn't remove");
+    if (await askConfirm(`Remove ${m.name}?`, { body: `${m.email} loses access to this workspace.`, ok: "Remove", danger: true })) run(() => removeMemberFrom(m.userId), "Unable to remove");
   };
   const withdraw = async (i: Invite) => {
-    if (await askConfirm(`Withdraw the invite for ${i.email}?`, { ok: "Withdraw", danger: true })) run(() => withdrawInvite(i.id), "Couldn't withdraw");
+    if (await askConfirm(`Withdraw the invite for ${i.email}?`, { ok: "Withdraw", danger: true })) run(() => withdrawInvite(i.id), "Unable to withdraw");
   };
   const many = team.brands.length > 1;
   /** The brands someone sees: nothing when it's all of them, the one brand's name, or "N brands" with the names on hover. */
@@ -468,7 +472,7 @@ export function MembersSection({ team }: { team: MembersInfo }) {
               sub={<span className="block truncate">{m.email}</span>}
             >
               {brandsCell(m.role, m.brandIds)}
-              {fixed ? <Badge>{roleName(m.role)}</Badge> : <Select size="sm" ariaLabel={`Role for ${m.name}`} className="w-28" value={m.role} disabled={busy} onChange={(v) => run(() => saveMemberRole(m.userId, v), "Couldn't change the role")} options={ROLES} />}
+              {fixed ? <Badge>{roleName(m.role)}</Badge> : <Select size="sm" ariaLabel={`Role for ${m.name}`} className="w-28" value={m.role} disabled={busy} onChange={(v) => run(() => saveMemberRole(m.userId, v), "Unable to change the role")} options={ROLES} />}
               {fixed ? null : (
                 <MenuButton label={`More for ${m.name}`} disabled={busy}>
                   {scoped ? (
@@ -568,7 +572,7 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
     );
   return (
     <Modal
-      title="Invite to this workspace"
+      title="Workspace invite"
       onClose={onClose}
       footer={
         <>
@@ -596,7 +600,7 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
         <Field label="Role" icon={<ShieldUser />}>
           <Select ariaLabel="Role" value={role} onChange={setRole} options={ROLES} />
         </Field>
-        {noClients ? <LockedRow perk="approvals" label="Clients who approve posts" className="rounded-lg bg-paper shadow-track" /> : null}
+        {noClients ? <LockedRow perk="approvals" label="Client approvals" className="rounded-lg bg-paper shadow-track" /> : null}
         {role !== "admin" && team.brands.length > 1 ? (
           <Field label="Brands" icon={<Layers />}>
             <BrandPicks brands={team.brands} value={brands} onChange={setBrands} />

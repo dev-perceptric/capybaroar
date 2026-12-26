@@ -33,7 +33,7 @@ The best webhook events to send to Slack are the ones where somebody has to act,
 | A post was approved | It's now scheduled | Usually not needed |
 | A post went out | It's live, with its link | Good for launches, busy for daily posting |
 
-Say you post five times a week to four channels. "A post went out" alone would bring 20 messages a week, while the first two events might bring none at all. **A post went out** and **A post failed** are ticked when you open the form, so untick the first one if you'd like a calm channel.
+Say you post five times a week to four channels. "Post published" alone would bring 20 messages a week, while the first two events might bring none at all. **Post published** and **Post failed** are ticked when you open the form, so untick the first one if you'd like a calm channel.
 
 ## How to Create an Incoming Webhook in Slack
 
@@ -48,7 +48,7 @@ An automation tool is the easier way to connect Capybaroar to Slack if you don't
 1. In the tool, start a new workflow with a webhook trigger. It gives you a web address, so copy it.
 2. In Capybaroar, open **Settings**, then **API and MCP**, and press **Add webhook**. Paste the address and tick your events.
 3. Copy the signing secret somewhere safe, because it's shown only once.
-4. Press **Send a test** on the webhook. Your tool should catch a message that says "A test from Capybaroar".
+4. Press **Send test** on the webhook. Your tool should catch a message that says "A test from Capybaroar".
 5. Add a filter or router, so each event type goes down its own path.
 6. End each path with a step that posts to Slack, using the wording in the next section.
 
@@ -132,7 +132,7 @@ createServer(async (req, res) => {
 }).listen(PORT);
 ::end
 
-Put it on any host with a public https address, and set two values there: `CAPY_SECRET` is the signing secret from Capybaroar, and `SLACK_URL` is the address from Slack. Then add your host's address as the webhook in Capybaroar and press **Send a test**.
+Put it on any host with a public https address, and set two values there: `CAPY_SECRET` is the signing secret from Capybaroar, and `SLACK_URL` is the address from Slack. Then add your host's address as the webhook in Capybaroar and press **Send test**.
 
 You can change any sentence, or remove a line to ignore that event. [How webhooks work](/blog/social-media-webhooks-how-they-work-use-cases-and-setup) explains signatures in more depth, if that part is new to you.
 
@@ -150,7 +150,7 @@ Missed messages aren't always lost. Capybaroar tries each one up to 8 times over
 
 ## Conclusion
 
-Capybaroar webhooks can tell your team in Slack when a post fails, goes live or needs approval, as long as a small translator sits in between. To begin, set up the one event you'd least like to miss, which for most teams is **A post failed**. Let it run for two weeks, then ask the channel what else they'd like to hear about. A quiet channel that people trust is a lovely thing to have.
+Capybaroar webhooks can tell your team in Slack when a post fails, goes live or needs approval, as long as a small translator sits in between. To begin, set up the one event you'd least like to miss, which for most teams is **Post failed**. Let it run for two weeks, then ask the channel what else they'd like to hear about. A quiet channel that people trust is a lovely thing to have.
 
 ## FAQ
 

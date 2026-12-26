@@ -93,8 +93,8 @@ export async function memberActor(workspaceId: string, userId: string | null, br
 /** Everything that would stop this post going out, checked per channel before anything is saved. */
 async function validate(workspaceId: string, input: SaveInput, publishAt: Date, channels: Awaited<ReturnType<typeof listChannels>>) {
   const byId = new Map(channels.map((c) => [c.id, c]));
-  if (!input.targets.length) throw new Error("Pick at least one channel");
-  if (publishAt.getTime() < Date.now() - 60000) throw new Error("Pick a time in the future");
+  if (!input.targets.length) throw new Error("Select at least one channel");
+  if (publishAt.getTime() < Date.now() - 60000) throw new Error("Select a time in the future");
   const thread = input.thread ?? [];
   const coverIds = input.targets.map((t) => t.settings.cover).filter(Boolean);
   const all = await mediaInfo(workspaceId, [...new Set([...input.mediaIds, ...coverIds, ...thread.flatMap((p) => p.mediaIds)])]);
@@ -152,7 +152,7 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
     const { data } = await db.from("posts").select("status, brand_id, campaign_id").eq("id", input.id).eq("workspace_id", workspaceId).maybeSingle();
     if (!data || (actor && !mayUseBrand(actor, data.brand_id as string | null))) throw new Error("Post not found");
     cur = data as Cur;
-    if (!EDITABLE.includes(cur.status) && !(input.retry && cur.status === "partial")) throw new Error("This post already went out");
+    if (!EDITABLE.includes(cur.status) && !(input.retry && cur.status === "partial")) throw new Error("This post is already published");
   } else if (input.retry) throw new Error("Post not found");
   const channels = await listChannels(workspaceId);
   // Every channel and file must be this workspace's, drafts too (the API checks the same in ops.ts).
@@ -160,7 +160,7 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
   const fileIds = [...new Set([...input.mediaIds, ...(input.thread ?? []).flatMap((p) => p.mediaIds)])];
   if (fileIds.length && (await mediaInfo(workspaceId, fileIds)).length !== fileIds.length) throw new Error("File not found");
   const brands = [...new Set(input.targets.map((t) => channels.find((c) => c.id === t.channelId)?.brand_id ?? null))];
-  if (brands.length > 1) throw new Error("Pick channels from one brand");
+  if (brands.length > 1) throw new Error("Select channels from one brand");
   const brandId = input.targets.length ? brands[0] : (cur?.brand_id ?? actor?.brandId ?? null);
   if (actor && !mayUseBrand(actor, brandId)) throw new Error("You can't post to this brand");
   const campaignId = input.campaignId === undefined ? (cur?.campaign_id ?? null) : input.campaignId;
@@ -173,7 +173,7 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
   const status: PostStatus = !sending ? "draft" : review ? "review" : "scheduled";
   const at = input.mode === "now" ? new Date() : input.mode === "queue" ? await queueTime(workspaceId) : input.publishAt ? new Date(input.publishAt) : null;
   if (sending) {
-    if (!at) throw new Error("Pick a time");
+    if (!at) throw new Error("Select a time");
     await validate(workspaceId, input, input.mode === "now" ? new Date(Date.now() + 60000) : at, channels);
   }
   const row = { workspace_id: workspaceId, brand_id: brandId, text: input.text.trim(), media_ids: input.mediaIds, thread: storedThread(input.thread ?? []), campaign_id: campaignId, status, publish_at: at?.toISOString() ?? null, updated_at: new Date().toISOString(), ...(review ? { submitted_by: userId } : {}) };
@@ -276,7 +276,7 @@ export async function reschedulePost(workspaceId: string, id: string, publishAt:
   const db = adminClient();
   const { data: cur } = await db.from("posts").select("status").eq("id", id).eq("workspace_id", workspaceId).single();
   if (!cur || !EDITABLE.includes(cur.status as PostStatus)) throw new Error("This post can't move");
-  if (cur.status !== "draft" && publishAt.getTime() < Date.now()) throw new Error("Pick a time in the future");
+  if (cur.status !== "draft" && publishAt.getTime() < Date.now()) throw new Error("Select a time in the future");
   await cancelPostJobs(id);
   // Drafts and posts in review keep waiting; the rest are scheduled at the new time.
   const status = cur.status === "draft" || cur.status === "review" ? cur.status : "scheduled";

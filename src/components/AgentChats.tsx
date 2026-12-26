@@ -110,7 +110,7 @@ function ChatItem({
     onChange({ ...c, starred: !c.starred });
     start(async () => {
       const r = await starChat(c.id, !c.starred);
-      if (r.error) await tell("Couldn't change the star", r.error);
+      if (r.error) await tell("Unable to change the star", r.error);
       chatsChanged();
     });
   };
@@ -121,7 +121,7 @@ function ChatItem({
     onChange({ ...c, title });
     start(async () => {
       const r = await renameChat(c.id, title);
-      if (r.error) await tell("Couldn't rename the chat", r.error);
+      if (r.error) await tell("Unable to rename the chat", r.error);
       chatsChanged();
       if (on) router.refresh();
     });
@@ -129,7 +129,7 @@ function ChatItem({
   const remove = async () => {
     if (
       !(await askConfirm(`Delete "${c.title}"?`, {
-        body: "The chat and its messages go for good.",
+        body: "The chat and its messages will be permanently deleted.",
         ok: "Delete",
         danger: true,
       }))
@@ -138,7 +138,7 @@ function ChatItem({
     onChange(null);
     start(async () => {
       const r = await deleteChat(c.id);
-      if (r.error) await tell("Couldn't delete the chat", r.error);
+      if (r.error) await tell("Unable to delete the chat", r.error);
       chatsChanged();
       if (on) router.push("/agents");
     });
@@ -252,7 +252,7 @@ function ChatList({
       <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-2">
         {chats && !groups.length ? (
           <p className="px-2.5 py-2 text-[12.5px] text-muted">
-            {q.trim() ? "No chats match" : "No chats yet"}
+            {q.trim() ? "No chats match" : "No chats"}
           </p>
         ) : null}
         {groups.map((g) => (

@@ -49,7 +49,7 @@ test("import: Buffer's bulk upload file, with a blank Posting Time going to the 
   assert.equal(source, "buffer");
   assert.deepEqual(unmatched, [{ label: "", rows: 2 }]);
   // Buffer files name no channel: every row asks for one until it is picked.
-  assert.deepEqual(rows[0].errors, ["Pick a channel for this row"]);
+  assert.deepEqual(rows[0].errors, ["Select a channel for this row"]);
   assert.equal(rows[0].at, "2026-12-06T08:00:00.000Z");
   assert.equal(rows[0].mediaUrl, "https://cdn.example.com/spring.jpg");
   assert.deepEqual([rows[1].at, rows[1].queue], [null, true]);
@@ -196,7 +196,7 @@ test("channels: labels that match nothing ask for a pick on every row, and the p
     { label: "Acme Old Account", rows: 2 },
     { label: "", rows: 1 },
   ]);
-  assert.deepEqual(first.rows.map((r) => r.errors), [['No channel called "Acme Old Account": pick one for it'], ['No channel called "Acme Old Account": pick one for it'], ["Pick a channel for this row"]]);
+  assert.deepEqual(first.rows.map((r) => r.errors), [['No channel called "Acme Old Account": select one'], ['No channel called "Acme Old Account": select one'], ["Select a channel for this row"]]);
   assert.deepEqual(first.rows[1].channelIds, ["x1"]);
   // Picks are keyed by the label as written in any case; ids that aren't this person's channels are ignored.
   const picked = parseBulk(csv, CH, "UTC", NOW, { channelMap: { "acme old account": ["lp"], "": ["nope"] } });

@@ -12,7 +12,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
   const next = encodeURIComponent(`/invite/${token}`);
   if (!invite || invite.state !== "open")
     return (
-      <InviteCard title={!invite ? "This invite was withdrawn" : invite.state === "expired" ? "This invite has expired" : "This invite was already used"} line={invite?.state === "expired" ? "Ask for a new one." : undefined}>
+      <InviteCard title={!invite ? "Invite withdrawn" : invite.state === "expired" ? "Invite expired" : "Invite already used"} line={invite?.state === "expired" ? "Request a new invite from the workspace owner." : undefined}>
         <LinkButton href="/calendar" variant="ghost">
           Open Capybaroar
         </LinkButton>

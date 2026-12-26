@@ -13,7 +13,7 @@ You can get a clear answer from Capybaroar Analytics in a few minutes when you r
 We'll go from top to bottom with an example cafe, explain what each part counts, and finish with a table of common patterns and what to try for each one.
 
 ::answer
-In Capybaroar, open **Analytics**, set **Period** to 30 days, and read the four cards: posts out, reach, engagements and engagement rate. Each shows the change from the 30 days before. Then look at **What works** and **Top posts** to see which posts caused the change, and **Best time to post** to plan the next ones.
+In Capybaroar, open **Analytics**, choose **30 days**, and read the four cards: published posts, reach, engagements and engagement rate. Each shows the change from the 30 days before. Then look at **Performance by format** and **Top posts** to see which posts caused the change, and **Best posting times** to plan the next ones.
 
 - Judge a post after about a week, since its numbers keep filling in.
 - Compare each channel with its own past.
@@ -31,7 +31,7 @@ In Capybaroar, reach counts the people your posts reached, engagements add up li
 
 | Card | Your number | What it counts |
 |---|---|---|
-| Posts out | 24 | Every post that went out, counted once for each channel. Eight posts to three channels make 24. |
+| Published posts | 24 | Every post that went out, counted once for each channel. Eight posts to three channels make 24. |
 | Reach | 8,000 | People reached, added up. If a network doesn't share reach, its views or impressions are used. |
 | Engagements | 360 | Likes, comments, shares, saves and clicks, added up |
 | Engagement rate | 4.5% | Engagements divided by reach, for posts that have reach |
@@ -58,9 +58,9 @@ Read these as "about", since they're rounded medians across many kinds of accoun
 
 ## How to Find Your Top Posts in Capybaroar
 
-To see which posts changed your numbers, look at **What works** and **Top posts**, the next two parts of the screen.
+To see which posts changed your numbers, look at **Performance by format** and **Top posts**, the next two parts of the screen.
 
-**What works** shows the average engagements for video, picture and text posts. If pictures average 20 and text averages 6, you've got a hint about next month. Check how many posts are behind each average first, since two videos can't tell you much.
+**Performance by format** shows the average engagements for video, picture and text posts. If pictures average 20 and text averages 6, you've got a hint about next month. Check how many posts are behind each average first, since two videos can't tell you much.
 
 **Top posts** lists the ones with the most engagements, and **Open post** takes you to each on its network. Read the top three side by side and look for something they share, such as a face, a question or a price. That shared thing is what you'll want to try again.
 
@@ -72,7 +72,7 @@ If one of them is still true and useful, you can press **Evergreen** on the post
 
 To check follower growth, look at the **Channels** table, which has a row for each account with its followers, the change over the period and a small trend line. Growth here is usually slow, so look at the direction of the line more than at the exact number.
 
-For your best times, look at **Best time to post**, a grid of the week by hour. Darker hours are the ones where your posts did better. It needs some history before it means much: once 10 of your posts have results, the best time chips in the post editor start using your own hours too. The grid uses your workspace's time zone, which you can check in **Settings**, then **General**. If you'd like general times for each network, our free page on the [best time to post](/tools/best-time-to-post) has them.
+For your best times, look at **Best posting times**, a grid of the week by hour. Darker hours are the ones where your posts did better. It needs some history before it means much: once 10 of your posts have results, the best time chips in the post editor start using your own hours too. The grid uses your workspace's time zone, which you can check in **Settings**, then **General**. If you'd like general times for each network, our free page on the [best time to post](/tools/best-time-to-post) has them.
 
 ## Why Are Some Capybaroar Analytics Missing or Late?
 
@@ -92,7 +92,7 @@ Changes in your analytics often come from how much you posted and who ended up s
 |---|---|---|
 | Reach down, rate up | You posted less, or to a smaller but keener group | Add one or two posts a week in the style of your top posts |
 | Reach up, rate down | A post traveled beyond your usual followers | Look at Top posts, and give newcomers a reason to follow |
-| Engagements up, posts out up | More posts, about the same quality | Divide engagements by posts out, and compare that number |
+| Engagements up, published posts up | More posts, about the same quality | Divide engagements by published posts, and compare that number |
 | One post made most of the total | A nice surprise that may not repeat | Reuse its topic with a new angle before you call it a trend |
 | Everything says "None yet" | Results haven't come in | Wait a day, and check that your channels say Active |
 

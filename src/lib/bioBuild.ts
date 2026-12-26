@@ -46,7 +46,7 @@ async function readSite(address: string): Promise<SiteInfo> {
     return extractSite(Buffer.concat(chunks).subarray(0, SITE_BYTES).toString("utf8"), res.url);
   } catch (e) {
     console.error("bio build: site:", e instanceof Error ? e.message : e);
-    throw new Error(`Couldn't open ${host}. Check the address or leave it empty.`);
+    throw new Error(`Unable to open ${host}. Check the address or leave it empty.`);
   }
 }
 

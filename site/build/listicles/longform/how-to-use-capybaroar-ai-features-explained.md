@@ -40,8 +40,8 @@ The brand kit tells every Capybaroar AI tool how you sound, so you don't have to
 
 1. Go to **Settings**, then **Brands**, and open the menu beside your brand.
 2. Choose **Brand kit** and fill in **Voice**. A few plain lines work well, such as "Warm and direct. Short sentences. We say we, never I."
-3. Add **Words to avoid** and **Hashtags to add**.
-4. Type your website in **Look from website** and press **Read website**, so graphics can use your colors, fonts and logo.
+3. Add **Excluded words** and **Default hashtags**.
+4. Type your website in **Website style** and press **Import**, so graphics can use your colors, fonts and logo.
 
 Owners and admins can do this. If you're an editor, it's a good five-minute favor to ask for.
 
@@ -64,9 +64,9 @@ Two habits of the agent are worth knowing. It saves drafts unless you clearly as
 
 ## How to Rewrite Posts with Capybaroar AI
 
-**Rewrite** changes a draft you already have, and it sits in the text toolbar of the post editor. The menu has common changes ready to press, such as **Shorter**, **More casual** and **Stronger first line**. **Fit to this network** adapts one post for the channel you're looking at, which saves you from cutting a LinkedIn post down to X's 280 characters by hand.
+**Rewrite** changes a draft you already have, and it sits in the text toolbar of the post editor. The menu has common changes ready to press, such as **Shorter**, **More casual** and **Stronger opening**. **Fit to this network** adapts one post for the channel you're looking at, which saves you from cutting a LinkedIn post down to X's 280 characters by hand.
 
-If none of those is what you mean, type your own request in the box that says **Tell Claude what to change**. For a closer look, we took one weak draft and [improved it step by step](/blog/enrich-post-drafts-capybaroar-ai).
+If none of those is what you mean, type your own request in the box that says **Rewrite instructions**. For a closer look, we took one weak draft and [improved it step by step](/blog/enrich-post-drafts-capybaroar-ai).
 
 ## How to Make AI Pictures and Videos in Capybaroar
 

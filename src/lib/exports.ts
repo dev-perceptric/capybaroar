@@ -256,7 +256,7 @@ export async function startExport(userId: string, kind: ExportKind, workspaceId:
     await withRetry(() => enqueue("data_export", { exportId: id }));
   } catch (e) {
     // Shown as failed, so asking again starts it without waiting a day.
-    await db().from("data_exports").update({ status: "failed", error: "Couldn't queue the export" }).eq("id", id).neq("status", "ready");
+    await db().from("data_exports").update({ status: "failed", error: "Unable to queue the export" }).eq("id", id).neq("status", "ready");
     throw e;
   }
 }

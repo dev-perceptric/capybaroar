@@ -41,12 +41,12 @@ To make an AI picture in Capybaroar, you describe it inside a post, check the pr
    - Want the picture for later? Press **Generate** in **Media**, and it waits there until you need it.
 2. Pick what to make in the menu at the top. It starts on CapyInfographic, so choose CapyImage if you'd like a photo or a scene.
 3. Write your prompt. The next section has four to copy.
-4. Choose a **Shape**: 1:1 for a square, 9:16 for Stories and Reels, or 16:9 for wide. Infographics and animations also come in 4:5.
+4. Choose a **Aspect ratio**: 1:1 for a square, 9:16 for Stories and Reels, or 16:9 for wide. Infographics and animations also come in 4:5.
 5. Read the line under the form. It names the model and the price, for example FLUX.2 Pro at 6 credits. If you'd like a different one, press **Other models**.
 6. Press **Generate**. A tile holds the place while it's being made, and then the picture appears.
 
 ::note Add your brand colors, fonts and logo
-CapyInfographic and CapyMotion can use your own colors, fonts and logo. Go to **Settings**, then **Brands**, open the brand's menu and choose **Brand kit**. Type your site in **Look from website** and press **Read website**. After that, every graphic starts out looking like yours.
+CapyInfographic and CapyMotion can use your own colors, fonts and logo. Go to **Settings**, then **Brands**, open the brand's menu and choose **Brand kit**. Type your site in **Website style** and press **Import**. After that, every graphic starts out looking like yours.
 ::end
 
 ## AI Picture, Video and Voiceover Prompts to Copy

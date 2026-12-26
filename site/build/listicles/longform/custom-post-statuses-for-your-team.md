@@ -13,7 +13,7 @@ Custom post statuses help you look at your calendar and know which posts need a 
 One thing to know before you plan around it: Capybaroar, our own scheduler, doesn't have custom statuses today. Its statuses are fixed, and you can't rename them or add new ones. What you can do is put your own steps on top of them, and for many small teams that's enough.
 
 ::answer
-Capybaroar gives every post one of seven fixed statuses, such as Draft, In review and Scheduled. To follow your own steps before that, use **campaigns** as colored labels ("1 Needs photo", "2 Legal check"), and filter the calendar by them. For sign-off, turn on **Posts need approval**, which gives you a real In review stage.
+Capybaroar gives every post one of seven fixed statuses, such as Draft, In review and Scheduled. To follow your own steps before that, use **campaigns** as colored labels ("1 Needs photo", "2 Legal check"), and filter the calendar by them. For sign-off, turn on **Post approval**, which gives you a real In review stage.
 
 - A post can be in one campaign at a time, so choose steps or launches.
 - Keep it to four or five steps. More than that rarely stays up to date.
@@ -68,7 +68,7 @@ If you also use campaigns to group a spring sale or a launch, those posts can't 
 
 ## Way 2: Use a Warning Word to Flag Unfinished Posts
 
-A word such as TBC can flag an unfinished post, because Capybaroar's editor warns you about words your brand avoids. It's a small trick, and handy for the last missing detail. Pick a word you'd never use in a real post and add it to your brand's **Words to avoid** (in **Settings**, then **Brands**, then **Brand kit**).
+A word such as TBC can flag an unfinished post, because Capybaroar's editor warns you about words your brand avoids. It's a small trick, and handy for the last missing detail. Pick a word you'd never use in a real post and add it to your brand's **Excluded words** (in **Settings**, then **Brands**, then **Brand kit**).
 
 Now your writers can type "Doors open at TBC" in a draft. Whenever someone opens that post, the editor shows a line in amber: *Words to avoid: TBC*. It's hard to miss when you're about to press **Schedule**.
 
@@ -76,7 +76,7 @@ It's a reminder and won't stop the post, so please don't lean on it for anything
 
 ## Way 3: Use Post Approval as a Sign-Off Status
 
-Post approval gives you a real sign-off status, because the post can't go out until someone says yes. Use it for any brand where a manager or client has to see posts first. The switch is called **Posts need approval**, and it's in **Settings**, then **Brands**.
+Post approval gives you a real sign-off status, because the post can't go out until someone says yes. Use it for any brand where a manager or client has to see posts first. The switch is called **Post approval**, and it's in **Settings**, then **Brands**.
 
 From then on, when an editor presses **Schedule**, the post turns violet and waits In review. An owner, an admin or the client approves it, or sends it back with a note on what to change.
 

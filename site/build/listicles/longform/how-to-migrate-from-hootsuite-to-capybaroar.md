@@ -50,7 +50,7 @@ In the first week, set up your channels, team and approvals in Capybaroar while 
 2. Set your time zone in **Settings**, then **General**. Do this before any upload, since times in your file are read in that zone.
 3. [Connect your channels](/blog/how-to-connect-your-social-channels-to-capybaroar). If you look after several clients, add a brand for each one first, so their accounts stay apart.
 4. Invite people in **Settings**, then **Members**. Pick **Editor** for those who write, **Admin** for those who manage, and **Client** for people who only approve. Clients don't use up a seat.
-5. If posts need a sign-off, turn on **Posts need approval** for that brand under **Settings**, then **Brands**.
+5. If posts need a sign-off, turn on **Post approval** for that brand under **Settings**, then **Brands**.
 6. Write two or three new posts from scratch, so everyone gets a feel for the editor.
 
 ## How to Import Hootsuite Posts into Capybaroar

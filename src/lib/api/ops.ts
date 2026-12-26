@@ -128,7 +128,7 @@ export function realOps(ctx: ApiCtx): Ops {
 async function mediaBrands(workspaceId: string, ids: string[]): Promise<Map<string, string | null>> {
   if (!ids.every(isId)) throw new ApiError(400, "invalid_request", "A file must be an id from list_media");
   const { data, error } = await adminClient().from("media").select("id, brand_id").eq("workspace_id", workspaceId).in("id", ids);
-  if (error) throw new ApiError(503, "unavailable", "Couldn't check the files just now. Try again in a moment.");
+  if (error) throw new ApiError(503, "unavailable", "Unable to check the files just now. Try again in a moment.");
   return new Map((data ?? []).map((m) => [m.id as string, (m.brand_id as string | null) ?? null]));
 }
 
@@ -176,7 +176,7 @@ function opsFor(ctx: ApiCtx): Ops {
       const only = mediaFilter(mediaScope);
       if (only) q = q.or(only);
       const { data, error } = await q;
-      if (error) throw new ApiError(503, "unavailable", "Couldn't check the files just now. Try again in a moment.");
+      if (error) throw new ApiError(503, "unavailable", "Unable to check the files just now. Try again in a moment.");
       const found = new Set((data ?? []).map((m) => m.id as string));
       const missing = files.find((f) => !found.has(f));
       if (missing) throw new ApiError(400, "invalid_request", `File ${missing} isn't in this workspace's media library`);
@@ -265,7 +265,7 @@ function opsFor(ctx: ApiCtx): Ops {
     async update(id, f) {
       f = await resolveBest(f);
       const cur = await load(id);
-      if (!EDITABLE.includes(cur.status)) throw new ApiError(409, "conflict", "This post already went out");
+      if (!EDITABLE.includes(cur.status)) throw new ApiError(409, "conflict", "This post is already published");
       const mode = f.mode ?? (cur.status === "draft" ? "draft" : "schedule");
       const publishAt = f.publishAt !== undefined ? f.publishAt : cur.publish_at;
       if ((mode === "draft" || mode === "schedule") && !publishAt) throw new ApiError(400, "invalid_request", `publish_at is required when mode is ${mode}`);

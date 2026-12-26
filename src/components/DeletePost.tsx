@@ -27,7 +27,7 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
         setItems(r.items ?? []);
         setPicked(new Set((r.items ?? []).filter((i) => !i.deleted && !i.reason).map((i) => i.channelId)));
       },
-      () => live && (setError("Couldn't load this post"), setItems([])),
+      () => live && (setError("Unable to load this post"), setItems([])),
     );
     return () => {
       live = false;
@@ -64,7 +64,7 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
             </span>
           ) : null}
           <Button variant="ghost" disabled={busy || !items} onClick={recordOnly}>
-            Remove here only
+            Remove from Capybaroar only
           </Button>
           {results ? (
             <Button onClick={onDone}>Done</Button>

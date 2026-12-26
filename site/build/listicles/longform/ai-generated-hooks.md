@@ -103,7 +103,7 @@ For each line, tell me what you'd expect to come next and whether the post gives
 Then pick one. Don't be polite about it.
 ::end
 
-If the draft is already in Capybaroar, there's a shorter route. Select **Rewrite** in the post editor and choose **Stronger first line**, and it'll suggest a new opening that follows the voice in your brand kit. It costs 4 AI credits, and every plan has some.
+If the draft is already in Capybaroar, there's a shorter route. Select **Rewrite** in the post editor and choose **Stronger opening**, and it'll suggest a new opening that follows the voice in your brand kit. It costs 4 AI credits, and every plan has some.
 
 ::capy composer | Rewrite your hook in the post editor | Capybaroar's editor has a preview for each network, on phone and desktop, so you can see how the opening looks before anyone else does. | /social-media-scheduler | See the post editor
 

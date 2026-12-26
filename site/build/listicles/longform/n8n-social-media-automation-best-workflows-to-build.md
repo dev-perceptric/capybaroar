@@ -68,7 +68,7 @@ This n8n workflow sends you a message when a post fails, so you don't have to fi
 2. In Capybaroar, open **Settings**, then **API and MCP**, choose **Add webhook** and paste that address. The event for a failed post is ticked already, so you can leave it as it is.
 3. Pick out the channel and the reason from what arrives.
 4. Send yourself a message in your team chat or by email.
-5. Press **Send a test** in Capybaroar to see whether it gets through.
+5. Press **Send test** in Capybaroar to see whether it gets through.
 
 You can add the event for a channel that needs reconnecting to the same address. That way you hear about an expired sign-in before the next three posts fail too.
 

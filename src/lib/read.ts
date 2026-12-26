@@ -18,7 +18,7 @@ export async function read<K extends ReadName>(name: K, ...args: Parameters<Read
     if (res) {
       const json = (res.headers.get("content-type") ?? "").includes("application/json");
       if (res.ok && json) return (await res.json()) as Awaited<ReturnType<Reads[K]>>;
-      if (res.status < 500 || i >= 2) throw new Error(res.redirected || !json ? "Sign in again" : `Couldn't load (${res.status})`);
+      if (res.status < 500 || i >= 2) throw new Error(res.redirected || !json ? "Sign in again" : `Unable to load (${res.status})`);
     }
     await new Promise((r) => setTimeout(r, 300 * (i + 1)));
   }

@@ -87,13 +87,13 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
       ) : null}
       {canWrite && live && channel && hasNumbers(channel.network) ? (
         <span className="max-sm:hidden">
-          <IconButton label="Go viral" aria-pressed={viral} on={viral} onClick={() => setViral(!viral)}>
+          <IconButton label="Viral simulation" aria-pressed={viral} on={viral} onClick={() => setViral(!viral)}>
             <Rocket size={16} />
           </IconButton>
         </span>
       ) : null}
       {m && rows.length ? (
-        <IconButton ref={numbers} label="Numbers" aria-haspopup="dialog" aria-expanded={open === "numbers"} on={open === "numbers"} onClick={() => setOpen(open === "numbers" ? null : "numbers")}>
+        <IconButton ref={numbers} label="Metrics" aria-haspopup="dialog" aria-expanded={open === "numbers"} on={open === "numbers"} onClick={() => setOpen(open === "numbers" ? null : "numbers")}>
           <ChartNoAxesColumn size={16} />
         </IconButton>
       ) : null}
@@ -103,7 +103,7 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
         </IconLink>
       ) : null}
       {open === "numbers" && m ? (
-        <Floating anchor={numbers} placement="bottom-end" onClose={() => setOpen(null)} role="dialog" aria-label="Numbers" className={box}>
+        <Floating anchor={numbers} placement="bottom-end" onClose={() => setOpen(null)} role="dialog" aria-label="Metrics" className={box}>
           {rows.map((r) => (
             <p key={r.label} className="flex h-8 items-center gap-2.5 px-2.5 [&_svg]:size-4 [&_svg]:text-muted">
               {r.icon}
@@ -120,7 +120,7 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
             <div key={c.id} className="flex flex-col gap-0.5 px-2.5 py-2">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{c.author_name || "Review link"}</span>
-                {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes asked</Badge> : null}
+                {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes requested</Badge> : null}
               </span>
               <span className="text-[12px] text-faint">{fmtDateTime(c.created_at)}</span>
               {c.body ? <p className="whitespace-pre-line">{c.body}</p> : null}
@@ -179,16 +179,16 @@ export function PublishedPost({
   const canFix = canWrite && post.status === "partial" && failed && !!channel;
   const said = went?.comments.filter((c) => c.targetId === target.id) ?? [];
   const links = target.parts?.filter((x) => x.url) ?? [];
-  const waiting = target.deleted_at ? `Deleted on ${network}` : target.status === "pending" || target.status === "publishing" ? `Not on ${network} yet` : null;
+  const waiting = target.deleted_at ? `Deleted on ${network}` : target.status === "pending" || target.status === "publishing" ? `Not published on ${network}` : null;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {viral ? (
         <div className="flex min-h-10 shrink-0 items-center gap-2 bg-signal-soft px-5 text-[13px] max-sm:px-3">
           <PartyPopper size={16} className="shrink-0" />
-          <span className="min-w-0 flex-1 truncate">Just for fun: made-up numbers</span>
+          <span className="min-w-0 flex-1 truncate">Simulated numbers, not real results</span>
           <button type="button" onClick={() => setViral(false)} className="shrink-0 font-medium underline underline-offset-2">
-            Show real ones
+            Show actual numbers
           </button>
         </div>
       ) : null}
@@ -196,12 +196,12 @@ export function PublishedPost({
         <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-danger-soft px-5 py-2.5 text-[13px] text-danger max-sm:px-3">
           <TriangleAlert size={16} className="shrink-0" />
           <p className="min-w-0 flex-1 wrap-break-word">
-            <span className="font-medium">{`Didn't go out on ${network}.`}</span> {target.error}
+            <span className="font-medium">{`Publishing failed on ${network}.`}</span> {target.error}
           </p>
           {canFix ? (
             <Button size="sm" onClick={() => setFixing(true)}>
               <RotateCw />
-              Fix and send again
+              Edit and resend
             </Button>
           ) : null}
         </div>
@@ -248,9 +248,9 @@ export function PublishedPost({
           {viral && burst ? <Hearts key={burst} /> : null}
         </div>
         {fixing && canFix ? (
-          <aside className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-line p-5 lg:w-[440px] lg:border-l" aria-label="Fix and send again">
+          <aside className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-line p-5 lg:w-[440px] lg:border-l" aria-label="Edit and resend">
             <div className="flex items-center justify-between">
-              <h3 className="text-[14px] font-semibold">Fix and send again</h3>
+              <h3 className="text-[14px] font-semibold">Edit and resend</h3>
               <IconButton
                 label="Close"
                 align="end"
@@ -262,7 +262,7 @@ export function PublishedPost({
                 <X />
               </IconButton>
             </div>
-            <p className="rounded-lg bg-danger-soft px-4 py-3 text-[13px] wrap-break-word text-danger">{target.error || `Didn't go out on ${network}`}</p>
+            <p className="rounded-lg bg-danger-soft px-4 py-3 text-[13px] wrap-break-word text-danger">{target.error || `Publishing failed on ${network}`}</p>
             <SendAgain
               post={post}
               channel={channel}
@@ -325,7 +325,7 @@ function SendAgain({ post, channel, draft, settings, onDraft, onDone, onCancel }
         </Button>
         <Button disabled={busy} onClick={send}>
           {busy ? <Loader /> : null}
-          Send again
+          Resend
         </Button>
       </div>
     </div>

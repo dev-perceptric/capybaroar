@@ -19,7 +19,7 @@ type TT<T> = { data: T; error: { code: string; message: string } };
 // TikTok's own message for these is a link to its guidelines, so say what to do instead.
 const PLAIN: Record<string, string> = {
   unaudited_client_can_only_post_to_private_accounts: "Until TikTok approves Capybaroar, set the TikTok account to private and post as Only me",
-  privacy_level_option_mismatch: "This TikTok account can't post with that Who can watch choice. Pick another",
+  privacy_level_option_mismatch: "This TikTok account can't post with that \"Who can watch\" setting. Select another",
   spam_risk_too_many_posts: "TikTok's daily post limit for this account is reached. Try again tomorrow",
   spam_risk_user_banned_from_posting: "TikTok has blocked this account from posting for now",
   reached_active_user_cap: "TikTok's daily limit for apps like Capybaroar is reached. Try again later",

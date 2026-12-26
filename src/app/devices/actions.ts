@@ -8,7 +8,7 @@ import { trustedIp } from "@/lib/clientIp";
 import { cleanDevice } from "@/lib/deviceRules";
 import { DEVICE_COOKIE } from "@/lib/devices";
 
-// Settings › Your account › Signed-in devices (src/components/Devices.tsx): the devices this person has signed in on
+// Settings › Account › Signed-in devices (src/components/Devices.tsx): the devices this person has signed in on
 // (044_login_devices.sql), sign out every other one, and forget one so it alerts again next time.
 
 export type DeviceRow = { id: string; label: string; lastSeen: string; current: boolean };
@@ -28,7 +28,7 @@ export async function signOutOthers(): Promise<{ error?: string }> {
   const m = await me();
   if (!m) return { error: "Sign in again" };
   const { error } = await m.sb.auth.signOut({ scope: "others" });
-  if (error) return { error: "Couldn't sign out other devices. Try again." };
+  if (error) return { error: "Unable to sign out other devices. Try again." };
   const here = cleanDevice((await cookies()).get(DEVICE_COOKIE)?.value);
   // The other devices alert again if they sign back in.
   if (here) await adminClient().from("login_devices").delete().eq("user_id", m.userId).neq("device", here);

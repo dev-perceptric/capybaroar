@@ -48,8 +48,8 @@ export function EvergreenButton({ postId }: { postId: string }) {
               <span className="flex-1 text-[13px] font-medium">Evergreen</span>
               <Switch on={!!state} label="Evergreen" disabled={busy} onChange={(on) => apply(on ? weeks : null)} />
             </div>
-            <Field label="Post again">
-              <Select ariaLabel="Post again" value={weeks} onChange={(w) => (setWeeks(w), state ? apply(w) : undefined)} options={EVERGREEN_WEEKS.map((w) => ({ value: w, label: label(w) }))} disabled={busy} />
+            <Field label="Repeat interval">
+              <Select ariaLabel="Repeat interval" value={weeks} onChange={(w) => (setWeeks(w), state ? apply(w) : undefined)} options={EVERGREEN_WEEKS.map((w) => ({ value: w, label: label(w) }))} disabled={busy} />
             </Field>
             {state ? <p className="text-[12px] text-muted">Next copy {fmtDate(state.nextAt, { weekday: "short" })}</p> : null}
             {state?.error ? <p className="text-[12px] text-danger">{state.error}</p> : null}

@@ -73,6 +73,15 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
     return () => clearInterval(t);
   }, [refresh]);
 
+  // Wide screens show a conversation beside the list, so the newest one opens instead of a blank pane. On a phone the
+  // list comes first.
+  const top = threads[0];
+  useEffect(() => {
+    if (picked || !top || !window.matchMedia("(min-width: 768px)").matches) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- needs the screen's width, which only the browser knows
+    setPicked({ key: top.key, channelId: top.channelId, threadId: top.threadId });
+  }, [picked, top]);
+
   const pick = (r: ThreadRow | undefined) => setPicked(r ? { key: r.key, channelId: r.channelId, threadId: r.threadId } : null);
   const at = picked ? threads.findIndex((t) => t.key === picked.key) : -1;
   const step = (d: 1 | -1) => {
@@ -95,9 +104,11 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
     } else announceInboxCount(r.open);
   };
 
-  /** The list is empty: said once, in the big pane beside it, or in the list's own place on a phone. */
+  /** The list is empty: it takes the whole width and says so once, with no second blank pane beside it. */
   const filtered = !!(term || channel || kind);
-  const none = <Empty compact figure={filtered ? "sieve" : status === "open" ? "settle" : "basket"} title={filtered ? "No matches" : status === "open" ? "All answered" : "Nothing done yet"} />;
+  const none = <Empty compact figure={filtered ? "sieve" : status === "open" ? "settle" : "basket"} title={filtered ? "No matches" : status === "open" ? "No open conversations" : "No completed conversations"} />;
+
+  const split = threads.length > 0 || !!picked;
 
   const keys = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
@@ -129,9 +140,9 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
 
   return (
     <div className="flex h-full min-h-0 bg-panel">
-      <section className={`${picked ? "hidden md:flex" : "flex"} w-full shrink-0 flex-col border-line md:w-[380px] md:border-r`}>
-        <div className="flex flex-col gap-2.5 border-b border-line p-3">
-          <div className="flex items-center gap-1">
+      <section className={`${picked ? "hidden md:flex" : "flex"} w-full shrink-0 flex-col border-line ${split ? "md:w-[380px] md:border-r" : ""}`}>
+        <div className={`flex flex-col gap-2.5 border-b border-line p-3 ${split ? "" : "md:flex-row-reverse md:items-center md:justify-end"}`}>
+          <div className={`flex items-center gap-1 ${split ? "" : "md:w-[420px]"}`}>
             <Search value={q} onChange={setQ} placeholder="Search" className="min-w-0 flex-1" />
             <Select<Kind> rest="" lead={<ListFilter />} value={kind} options={KINDS} onChange={setKind} ariaLabel="Kind" className="max-w-32" />
             {channels.length > 1 ? (
@@ -181,11 +192,11 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
           {threads.length ? (
             threads.map((t) => <Row key={t.key} row={t} channel={byId.get(t.channelId)} on={picked?.key === t.key} onClick={() => pick(t)} />)
           ) : (
-            <div className="md:hidden">{none}</div>
+            none
           )}
         </div>
       </section>
-      <section className={`${picked ? "flex" : "hidden md:flex"} min-w-0 flex-1 flex-col`}>
+      <section className={`${picked ? "flex" : split ? "hidden md:flex" : "hidden"} min-w-0 flex-1 flex-col`}>
         {picked ? (
           <ThreadPane
             key={picked.key}
@@ -197,7 +208,9 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
             onSent={() => void refresh()}
           />
         ) : (
-          <div className="m-auto w-full">{threads.length ? <Empty compact figure="terminal" title="Pick a conversation" /> : none}</div>
+          <div className="m-auto w-full">
+            <Empty compact figure="terminal" title="No conversation selected" />
+          </div>
         )}
       </section>
     </div>
@@ -248,7 +261,7 @@ function Row({ row, channel, on, onClick }: { row: ThreadRow; channel?: Channel;
 function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { picked: Picked; channel?: Channel; status: InboxStatus; onBack: () => void; onToggle: () => void; onSent: () => void }) {
   const loaded = useLoad(async (): Promise<Thread> => {
     const r = await read("loadThread", picked.channelId, picked.threadId);
-    if (r.error || !r.thread) throw new Error(r.error ?? "This conversation is gone");
+    if (r.error || !r.thread) throw new Error(r.error ?? "Conversation unavailable");
     return r.thread;
   }, picked.key);
   const thread = loaded.data;
@@ -309,7 +322,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
   };
 
   const toggleHide = async (i: Item) => {
-    if (!i.hidden && can.hideOnce && !(await askConfirm(`Remove this comment from ${net?.name}?`, { body: `${net?.name} can't show it again.`, ok: "Remove", danger: true }))) return;
+    if (!i.hidden && can.hideOnce && !(await askConfirm(`Remove this comment from ${net?.name}?`, { body: `${net?.name} does not allow it to be restored.`, ok: "Remove", danger: true }))) return;
     patch(i.id, { hidden: !i.hidden });
     const r = await hide(i.id, !i.hidden);
     if (r.error) {
@@ -335,7 +348,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
         ) : (
           <span className="flex-1" />
         )}
-        <IconButton label={status === "open" ? "Mark done (e)" : "Open again (e)"} align="end" onClick={onToggle}>
+        <IconButton label={status === "open" ? "Mark done (e)" : "Reopen (e)"} align="end" onClick={onToggle}>
           {status === "open" ? <CheckCheck size={16} /> : <RotateCcw size={16} />}
         </IconButton>
       </header>

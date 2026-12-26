@@ -39,8 +39,8 @@ Give each client their own brand in Capybaroar, so that their channels, calendar
 
 Three settings do a lot of the watching for you:
 
-- **Posts need approval**, in **Settings**, then **Brands**. Your editors' posts wait for a yes, and you can see at a glance which ones are stuck.
-- **A monthly report.** In **Reports**, set **Range** to **Last month** and **Email** to **Monthly**. Your client gets their numbers on the 1st, so they see a dip at the same time you do. We've written about [reports clients read to the end](/blog/how-to-build-a-social-media-report-clients-actually-read).
+- **Post approval**, in **Settings**, then **Brands**. Your editors' posts wait for a yes, and you can see at a glance which ones are stuck.
+- **A monthly report.** In **Reports**, set **Period** to **Last month** and **Email schedule** to **Monthly**. Your client gets their numbers on the 1st, so they see a dip at the same time you do. We've written about [reports clients read to the end](/blog/how-to-build-a-social-media-report-clients-actually-read).
 - **A review link.** The client can approve posts from a web page without making an account, so there's one less login standing between them and a yes.
 
 There's more on the setup in [managing several brands without mixing up accounts](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).

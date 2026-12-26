@@ -11,7 +11,7 @@ const fail = (e: unknown) => {
   unstable_rethrow(e);
   if (e instanceof ExportRefused) return { error: e.message };
   console.error("export:", e instanceof Error ? e.message : e);
-  return { error: "Couldn't reach the export. Try again." };
+  return { error: "Unable to reach the export. Try again." };
 };
 
 /** "Download my data" (anyone) or "Export workspace" (owners). A job builds it and emails the link. */

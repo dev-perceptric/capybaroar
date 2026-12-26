@@ -93,31 +93,31 @@ export function actionLabel(name: string, input: Record<string, unknown> | undef
     case "create_posts":
     case "bulk_create_posts":
     case "save_posts": // chats from before the agent had every action
-      return `Saved ${n} post${n === 1 ? "" : "s"}`;
+      return `${n} post${n === 1 ? "" : "s"} saved`;
     case "update_post":
-      return "Changed a post";
+      return "Post updated";
     case "retry_failed_post":
-      return "Retried a post";
+      return "Post retried";
     case "delete_post":
-      return input?.everywhere ? "Deleted a post everywhere" : "Deleted a post";
+      return input?.everywhere ? "Post deleted everywhere" : "Post deleted";
     case "upload_media":
-      return "Added a file";
+      return "File added";
     case "attach_when_done":
-      return "Will attach when done";
+      return "Attachment pending";
     case "create_webhook":
-      return "Added a webhook";
+      return "Webhook added";
     case "set_webhook":
-      return input?.enabled ? "Turned a webhook on" : "Turned a webhook off";
+      return input?.enabled ? "Webhook enabled" : "Webhook disabled";
     case "delete_webhook":
-      return "Deleted a webhook";
+      return "Webhook deleted";
     case "test_webhook":
-      return "Tested a webhook";
+      return "Webhook tested";
     case "reply_inbox":
-      return "Answered a message";
+      return "Message answered";
     case "like_inbox_item":
-      return input?.on ? "Liked a message" : "Took a like back";
+      return input?.on ? "Message liked" : "Like removed";
     case "set_inbox_status":
-      return input?.status === "open" ? "Opened a thread again" : "Marked a thread done";
+      return input?.status === "open" ? "Conversation reopened" : "Conversation completed";
     default:
       return null;
   }

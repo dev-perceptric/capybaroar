@@ -19,7 +19,7 @@ export default async function WelcomePage() {
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 py-10 md:py-16">
         <ol className="grid grid-cols-2 gap-1 rounded-full bg-paper-deep p-1 shadow-track" aria-label="Progress">
-          {["Connect a channel", "Schedule a post"].map((label, i) => {
+          {["Channel setup", "First post"].map((label, i) => {
             const done = i + 1 < step;
             const on = i + 1 === step;
             return (
@@ -33,9 +33,9 @@ export default async function WelcomePage() {
         {step === 1 ? (
           <section className="flex flex-col gap-5">
             <h1 className="text-[30px] leading-[1.1] font-medium tracking-[-0.035em]">
-              Connect your first channel
+              Channel setup
               <br />
-              <span className="text-muted">Pick where you post.</span>
+              <span className="text-muted">Select a network to connect.</span>
             </h1>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {ready.map((n) => (
@@ -45,12 +45,12 @@ export default async function WelcomePage() {
                 </a>
               ))}
             </div>
-            {!ready.length ? <ErrorNote message="No networks are set up yet" /> : null}
+            {!ready.length ? <ErrorNote message="No networks available" /> : null}
           </section>
         ) : (
           <section className="flex flex-col items-start gap-5">
             <h1 className="text-[30px] leading-[1.1] font-medium tracking-[-0.035em]">
-              Schedule your first post
+              First post
               <br />
               <span className="text-muted">
                 {channels.length} {channels.length === 1 ? "channel" : "channels"} connected.

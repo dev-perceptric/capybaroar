@@ -20,6 +20,8 @@ Schedule posts to every social channel from one calendar. Our own code on the Om
 
 ## Copy
 - Working screens: labels, buttons and real errors only. Explain once, on a tool's first screen (`ToolIntro`).
+- Titles, section headings, field labels and empty states are professional nouns: "Performance by format", not "What works"; "No open conversations", not "All answered". Buttons and menu items that do something keep their verb ("Create key"). Errors say "Unable to …". No chatty lines.
+- No blank space: a page uses its width (`max-w-[1320px]`), cards side by side end on the same line, filters sit in the header bar, and an empty list or chart is one line (`Empty small`), never an empty box.
 
 ## Rule: every build includes its running cost
 - State what a feature adds to the monthly bill at Beta (50 teams) and Growth (500 teams). Mark unconfirmed prices "check".

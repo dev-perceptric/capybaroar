@@ -111,7 +111,7 @@ Setting it up goes like this:
 3. Write the post, add your pictures, and fill in **First comment** if your link belongs there.
 4. Choose a **Publish time** and press **Schedule**, or press **Add to queue** to take the next free slot in [your posting times](/posting-queue).
 
-To have posts checked first, switch on **Posts need approval** for that brand in the settings. After that, a post from anyone with the editor role waits as **In review** until an owner, an admin or the client says yes. Clients can use a [review link](/post-approval) without making an account.
+To have posts checked first, switch on **Post approval** for that brand in the settings. After that, a post from anyone with the editor role waits as **In review** until an owner, an admin or the client says yes. Clients can use a [review link](/post-approval) without making an account.
 
 ::capy approvals | Approve LinkedIn Page posts before they go out | Turn on approvals for your Page, send your client one link, and booked posts wait until someone presses Approve. | /post-approval | See how approvals work
 

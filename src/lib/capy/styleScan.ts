@@ -108,7 +108,7 @@ export async function scanStyle(website: string): Promise<{ style: BrandStyle; t
     throw new Error("That website address doesn't look right");
   }
   const home = await read(start.href, PAGE_BYTES, /html/i);
-  if (!home) throw new Error(`Couldn't open ${start.hostname}. Check the address.`);
+  if (!home) throw new Error(`Unable to open ${start.hostname}. Check the address.`);
   const a = pageAssets(home.text, home.url);
   const more = await Promise.all(a.pages.map((p) => read(p, PAGE_BYTES, /html/i)));
   const pages = [home, ...more.filter((x): x is NonNullable<typeof x> => !!x)];
@@ -135,7 +135,7 @@ export async function scanStyle(website: string): Promise<{ style: BrandStyle; t
     messages: [{ role: "user", content: [{ type: "text", text: facts }] }],
     output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
   } as unknown as Anthropic.Beta.MessageCreateParamsNonStreaming);
-  if (res.stop_reason === "refusal") throw new Error("Couldn't read this website's style");
+  if (res.stop_reason === "refusal") throw new Error("Unable to read this website's style");
   const text = res.content
     .filter((b) => b.type === "text")
     .map((b) => (b as { text: string }).text)
@@ -144,7 +144,7 @@ export async function scanStyle(website: string): Promise<{ style: BrandStyle; t
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new Error("Couldn't read this website's style. Try again.");
+    throw new Error("Unable to read this website's style. Try again.");
   }
   const pick = typeof raw.logo === "string" && a.logos.includes(raw.logo) ? raw.logo : a.logos[0];
   const logo = pick ? await readLogo(pick) : null;

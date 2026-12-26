@@ -13,7 +13,7 @@ Client approval requests can go out the moment a post is finished, without you w
 Some teams look for this as a tag: mark a post "for review", and a rule emails the client. Capybaroar, our own scheduler, has no post tags or rules like that. It uses the moment your editor presses **Schedule** as the signal, so there's no tag for anyone to forget.
 
 ::answer
-Switch on **Posts need approval** for the client's brand in Capybaroar. When an editor schedules a post for that brand, it goes to **In review** and the client gets an email, if you've invited them with the **Client** role. If they use a review link without an account, you send them the link yourself.
+Switch on **Post approval** for the client's brand in Capybaroar. When an editor schedules a post for that brand, it goes to **In review** and the client gets an email, if you've invited them with the **Client** role. If they use a review link without an account, you send them the link yourself.
 
 - Approvals are part of [Pro and Agency](/pricing), from $49 a month. Clients don't take a seat.
 - Posts written by owners and admins skip review, so write as an editor.
@@ -35,10 +35,10 @@ Because your client's click does the moving, you won't have to read "looks good!
 
 ## How to Set Up Approval Requests for a Client
 
-To set up approval requests, switch on **Posts need approval** for the client's brand and then add the client as an approver. It takes about ten minutes, and you'll need to be an owner or admin.
+To set up approval requests, switch on **Post approval** for the client's brand and then add the client as an approver. It takes about ten minutes, and you'll need to be an owner or admin.
 
 1. Make sure the client has their own brand, with their channels in it. If everything's in one brand, approvals would switch on for all of it.
-2. Open **Settings**, then **Brands**, and switch on **Posts need approval** in the client's row.
+2. Open **Settings**, then **Brands**, and switch on **Post approval** in the client's row.
 3. Open **Settings**, then **Members**, and check that everyone who writes for this client has the **Editor** role.
 4. Add your client, with one of the two options in the next section.
 5. Have an editor schedule one test post for next week, and watch it turn violet on the calendar.
@@ -61,7 +61,7 @@ With a client login, Capybaroar emails the client about each post, and with a re
 
 **For a login:** in **Members**, press **Invite**, type their email, choose **Client**, tick their brand and press **Invite**. They have 7 days to accept.
 
-**For a link:** in **Brands**, open the menu in the client's row, press **Make a review link**, then **Copy review link**. There's one link for each brand, and it keeps working, so your client can bookmark it. If it ends up with the wrong people, press **Turn off review link** and make a new one.
+**For a link:** in **Brands**, open the menu in the client's row, press **Create review link**, then **Copy review link**. There's one link for each brand, and it keeps working, so your client can bookmark it. If it ends up with the wrong people, press **Disable review link** and make a new one.
 
 ::capy approvals | Clients approve posts without an account | They open one link, see each post the way it'll look on every network, and press Approve or Reject. | /post-approval | See client approvals
 
@@ -117,8 +117,8 @@ You can send approval updates to a project board with webhooks, which are small 
 
 1. Open **Settings**, then **API and MCP**, and press **Add webhook**.
 2. Paste the address your tool gives you.
-3. Tick **A post waits for approval**, **A post was approved** and **A post was sent back**.
-4. Copy the secret, which is shown once, and press **Send a test**.
+3. Tick **Post awaiting approval**, **Post approved** and **Post rejected**.
+4. Copy the secret, which is shown once, and press **Send test**.
 
 When a post is sent back, the message includes the client's comment, so it can turn up as a task for the writer.
 

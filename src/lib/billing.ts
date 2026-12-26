@@ -45,7 +45,7 @@ export function effectivePlan(ws: Pick<Billing, "plan" | "trial_ends_at">): Plan
 export type PlanView = { name: string; trial: boolean; ahead: PlanAhead[] };
 
 /** What the app shows about the plan: its name and what the plans above it add (perks.ts). Read once per page, for the
- *  sidebar, the lock chips and More to try. */
+ *  sidebar, the lock chips and Plan upgrades. */
 export const planView = cache(async (workspaceId: string): Promise<PlanView> => {
   const ws = await getBilling(workspaceId);
   const id = effectivePlan(ws);

@@ -40,11 +40,11 @@ test("what the agent sends to generate_media passes the app's checks", () => {
 });
 
 test("the chat names each action and stays quiet for reads", () => {
-  assert.equal(actionLabel("create_posts", { posts: [{}, {}] }), "Saved 2 posts");
-  assert.equal(actionLabel("create_posts", { posts: [{}] }), "Saved 1 post");
-  assert.equal(actionLabel("save_posts", { posts: [{}, {}, {}] }), "Saved 3 posts");
-  assert.equal(actionLabel("delete_post", { id: "x", everywhere: true }), "Deleted a post everywhere");
-  assert.equal(actionLabel("set_webhook", { enabled: false }), "Turned a webhook off");
+  assert.equal(actionLabel("create_posts", { posts: [{}, {}] }), "2 posts saved");
+  assert.equal(actionLabel("create_posts", { posts: [{}] }), "1 post saved");
+  assert.equal(actionLabel("save_posts", { posts: [{}, {}, {}] }), "3 posts saved");
+  assert.equal(actionLabel("delete_post", { id: "x", everywhere: true }), "Post deleted everywhere");
+  assert.equal(actionLabel("set_webhook", { enabled: false }), "Webhook disabled");
   for (const read of ["list_channels", "list_posts", "get_post", "list_media", "get_analytics", "next_queue_slot", "get_generation"]) assert.equal(actionLabel(read, {}), null, read);
 });
 

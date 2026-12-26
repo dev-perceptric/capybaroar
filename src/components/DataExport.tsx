@@ -10,7 +10,7 @@ import { fmtBytes, type ExportView } from "@/lib/exportRules";
 import { exportStatus, requestExport, type Exports } from "@/app/(app)/settings/export-actions";
 
 export type DataExportProps = {
-  /** This person's last "Download my data" (lastExports in src/lib/exports.ts). */
+  /** This person's last "Personal data export" (lastExports in src/lib/exports.ts). */
   account: ExportView | null;
   /** The workspace's last export by this person; only shown to owners. */
   workspace: ExportView | null;
@@ -23,12 +23,12 @@ const STATE: Record<ExportView["status"], { label: string; tone: Tone }> = {
   queued: { label: "Preparing", tone: "amber" },
   running: { label: "Preparing", tone: "amber" },
   ready: { label: "Ready", tone: "green" },
-  failed: { label: "Didn't finish", tone: "red" },
+  failed: { label: "Failed", tone: "red" },
 };
 
 const working = (v: ExportView | null) => v?.status === "queued" || v?.status === "running";
 
-/** Settings: "Download my data" for everyone, "Export workspace" for owners. The link is also emailed.
+/** Settings: "Personal data export" for everyone, "Workspace data export" for owners. The link is also emailed.
  *  Rows for a `Rows` card. */
 export function DataExport({ account, workspace, owner, only }: DataExportProps) {
   const [now, setNow] = useState<Exports>({ account, workspace });
@@ -50,7 +50,7 @@ export function DataExport({ account, workspace, owner, only }: DataExportProps)
   }, [busy]);
   return (
     <>
-      {only !== "workspace" ? <Part title="Download my data" kind="account" last={now.account} onChange={setNow} /> : null}
+      {only !== "workspace" ? <Part title="Personal data export" kind="account" last={now.account} onChange={setNow} /> : null}
       {only !== "workspace" ? (
         <Row
           lead={
@@ -65,7 +65,7 @@ export function DataExport({ account, workspace, owner, only }: DataExportProps)
           </Button>
         </Row>
       ) : null}
-      {owner && only !== "account" ? <Part title="Export workspace" kind="workspace" last={now.workspace} onChange={setNow} /> : null}
+      {owner && only !== "account" ? <Part title="Workspace data export" kind="workspace" last={now.workspace} onChange={setNow} /> : null}
     </>
   );
 }
@@ -76,7 +76,7 @@ function Part({ title, kind, last, onChange }: { title: string; kind: "account" 
   const go = () =>
     start(async () => {
       setMsg("");
-      const r = await requestExport(kind).catch(() => ({ error: "Couldn't reach the export. Try again.", exports: undefined }));
+      const r = await requestExport(kind).catch(() => ({ error: "Unable to reach the export. Try again.", exports: undefined }));
       if (r.exports) onChange(r.exports);
       setMsg(r.error ?? "");
     });
@@ -115,7 +115,7 @@ function Part({ title, kind, last, onChange }: { title: string; kind: "account" 
       ) : null}
       <Button variant={last?.status === "ready" ? "plain" : "ghost"} size="sm" aria-label={title} disabled={pending || working(last)} onClick={go}>
         {pending ? <Loader /> : null}
-        {last?.status === "ready" ? "Make a new one" : kind === "workspace" ? "Export" : "Prepare"}
+        {last?.status === "ready" ? "Create new export" : kind === "workspace" ? "Export" : "Prepare"}
       </Button>
     </Row>
   );

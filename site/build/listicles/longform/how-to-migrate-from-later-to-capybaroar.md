@@ -64,7 +64,7 @@ To rebuild your Later posts, upload the files on Capybaroar's **Bulk** screen, w
 1. Open **Calendar** and press **Bulk**, then pick **Pictures and videos**.
 2. Drop in your files, up to 100 at a time. They're saved in your media library as they upload.
 3. Pick the channels. Every file in this batch goes to the same ones, so do a second batch if Pinterest should get different pictures.
-4. Under **When**, choose **Queue** to use your weekly times, or **One a day** if you'd like something simpler.
+4. Under **When**, choose **Queue** to use your weekly times, or **One per day** if you'd like something simpler.
 5. Paste each caption under its file. For any that never had one, **Write captions** drafts them for 4 AI credits each.
 6. Press **Save as drafts**. That way you can look over the calendar before anything is booked.
 

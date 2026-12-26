@@ -54,9 +54,9 @@ async function checkInput(workspaceId: string, brandId: string, input: Input) {
   if (!template) throw new Error("Write a template");
   if (template.length > 1000) throw new Error("Templates are up to 1,000 characters");
   if (!template.includes("{title}") && !template.includes("{link}") && !template.includes("{summary}")) throw new Error("Use {title}, {link} or {summary} in the template");
-  if (!input.channelIds.length) throw new Error("Pick at least one channel");
+  if (!input.channelIds.length) throw new Error("Select at least one channel");
   const channels = await listChannels(workspaceId, [brandId]);
-  for (const id of input.channelIds) if (!channels.some((c) => c.id === id)) throw new Error("Pick channels from this brand");
+  for (const id of input.channelIds) if (!channels.some((c) => c.id === id)) throw new Error("Select channels from this brand");
   for (const id of input.channelIds) {
     const n = networkOf(channels.find((c) => c.id === id)!.network);
     if (n.needsMedia) throw new Error(`${n.name} needs a picture or video, so it can't post feed items`);
@@ -69,7 +69,7 @@ export async function addFeed(workspaceId: string, userId: string, brandId: stri
   const checked = await checkInput(workspaceId, brandId, input);
   const feed = await readFeed(input.url);
   const url = new URL(input.url.trim()).toString();
-  if (!feed.items.length) throw new Error("This feed has no items yet");
+  if (!feed.items.length) throw new Error("This feed has no items");
   const newest = newItems(feed.items, new Set(), 1)[0];
   const seen = feed.items.map((i) => i.guid).filter((g) => g !== newest.guid).slice(0, KEEP_SEEN);
   const { data, error } = await adminClient()

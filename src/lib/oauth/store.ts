@@ -42,7 +42,7 @@ export async function createCode(a: { clientId: string; workspaceId: string; use
   const { error } = await adminClient()
     .from("oauth_codes")
     .insert({ hash: hashToken(code), client_id: a.clientId, workspace_id: a.workspaceId, user_id: a.userId, redirect_uri: a.redirectUri, challenge: a.challenge, resource: a.resource, expires_at: new Date(Date.now() + CODE_MINUTES * 60000).toISOString() });
-  if (error) throw new Error("Couldn't finish connecting. Try again.");
+  if (error) throw new Error("Unable to finish connecting. Try again.");
   return code;
 }
 
@@ -153,12 +153,12 @@ export async function oauthCtx(token: string): Promise<ApiCtx> {
   if (!isAccessToken(token)) throw unauthorized("Connect again");
   const db = adminClient();
   const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(workspace_id, user_id, revoked_at, last_used_at, oauth_clients(redirect_uris))").eq("access_hash", hashToken(token)).maybeSingle();
-  if (error) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
+  if (error) throw new ApiError(503, "unavailable", "Unable to check the sign-in just now. Try again in a moment.");
   const g = t?.oauth_grants as unknown as { workspace_id: string; user_id: string; revoked_at: string | null; last_used_at: string | null; oauth_clients: { redirect_uris: string[] | null } | null } | null;
   if (!t || !g || g.revoked_at) throw unauthorized("This connection was removed. Connect again.");
   if (new Date(t.access_expires_at as string).getTime() < Date.now()) throw unauthorized("The access token expired");
   const { data: m, error: e2 } = await db.from("members").select("role, brand_ids, workspaces(name, timezone)").eq("workspace_id", g.workspace_id).eq("user_id", g.user_id).maybeSingle();
-  if (e2) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
+  if (e2) throw new ApiError(503, "unavailable", "Unable to check the sign-in just now. Try again in a moment.");
   if (!m) throw unauthorized("You're no longer in this workspace");
   const role = m.role as ApiCtx["role"] | "client";
   if (role === "client") throw new ApiError(403, "forbidden", "Clients can't use the MCP server");

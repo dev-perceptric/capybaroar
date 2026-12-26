@@ -70,7 +70,7 @@ export function PlanLock({ perk: key }: { perk: PerkKey }) {
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={`${lock.perk.title}, comes with ${lock.perk.planName}`}
+      aria-label={`${lock.perk.title}, included in ${lock.perk.planName}`}
       onClick={lock.peek}
       className="relative inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-panel pr-2.5 pl-2 text-[12px] leading-none font-medium text-ink shadow-chip transition-shadow duration-[var(--duration-fast)] hover:shadow-pill pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-['']"
     >
@@ -91,7 +91,7 @@ export function LockedRow({ perk, label, className = "" }: { perk: PerkKey; labe
   );
 }
 
-const priced = (p: { planName: string; price: number }) => `Comes with ${p.planName}, $${p.price} a month`;
+const priced = (p: { planName: string; price: number }) => `Included in ${p.planName}, $${p.price} per month`;
 
 function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boolean; onClose: () => void }) {
   const router = useRouter();
@@ -107,7 +107,7 @@ function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boo
         canUpgrade ? (
           <>
             <Button variant="plain" onClick={() => go(`${MORE}#${perk.plan}`)}>
-              See all of {perk.planName}
+              {perk.planName} plan details
             </Button>
             <Button onClick={() => go(BILLING)}>Upgrade</Button>
           </>
@@ -123,7 +123,7 @@ function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boo
       </div>
       <div>
         <p className="text-[14px] leading-relaxed text-body">{perk.lead}</p>
-        <p className="mt-2 text-[12px] text-muted">{canUpgrade ? priced(perk) : `Comes with ${perk.planName}. An owner or admin can upgrade.`}</p>
+        <p className="mt-2 text-[12px] text-muted">{canUpgrade ? priced(perk) : `Included in ${perk.planName}. Upgrades require an owner or admin.`}</p>
       </div>
     </Modal>
   );
@@ -140,19 +140,19 @@ export function LockedTool({ perk, canUpgrade }: { perk: LockedPerk; canUpgrade:
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <LinkButton href={BILLING}>Upgrade</LinkButton>
           <LinkButton href={`${MORE}#${perk.plan}`} variant="ghost">
-            See all of {perk.planName}
+            {perk.planName} plan details
           </LinkButton>
         </div>
       ) : null}
       <p className="mt-4 flex items-center gap-1.5 text-[12px] text-muted">
         <Lock size={12} />
-        {canUpgrade ? priced(perk) : `Comes with ${perk.planName}. An owner or admin can upgrade.`}
+        {canUpgrade ? priced(perk) : `Included in ${perk.planName}. Upgrades require an owner or admin.`}
       </p>
     </section>
   );
 }
 
-/** The sidebar's way to More to try, for people who can change the plan. */
+/** The sidebar's way to Plan upgrades, for people who can change the plan. */
 export function MoreCard() {
   const { plan, canUpgrade } = usePerks();
   if (!canUpgrade || !plan.ahead.length) return null;
@@ -160,37 +160,29 @@ export function MoreCard() {
     <Link href={MORE} className="group flex items-center gap-3 rounded-lg bg-panel py-2 pr-3 pl-2.5 shadow-chip transition-shadow duration-[var(--duration-fast)] hover:shadow-pill rail:hidden">
       <PadlockMark className="h-10 w-auto shrink-0" />
       <span className="min-w-0">
-        <span className="block text-[13px] font-medium">More to try</span>
+        <span className="block text-[13px] font-medium">Plan upgrades</span>
         <span className="block text-[11px] leading-snug text-pretty text-muted">{perksLine(plan.ahead)}</span>
       </span>
     </Link>
   );
 }
 
-/** More to try: every plan above this one with only what it adds, each thing drawn and locked. */
+/** Plan upgrades: every plan above this one with only what it adds, each thing drawn and locked. */
 export function MoreView() {
   const { plan, canUpgrade } = usePerks();
   return (
-    <Page icon={<Sparkles />} title="More to try">
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 pb-10">
-        <header className="rise flex flex-col items-center gap-x-10 rounded-2xl bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-2 sm:pr-4 sm:pl-10">
-          <div className="min-w-0 flex-1 max-sm:order-2 max-sm:text-center">
-            <h2 className="text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
-              There&apos;s more here <span className="text-muted">when you&apos;re ready for it.</span>
-            </h2>
-            <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted max-sm:mx-auto">
-              {plan.trial ? `Your trial includes everything in ${plan.name}. Here's what the plan above it adds.` : `You're on ${plan.name}. Here's what each plan above it adds, and your posts and channels stay as they are when you move up.`}
-            </p>
-          </div>
-          <Hairline name="padlock" className="max-w-[300px] shrink-0" />
-        </header>
+    <Page icon={<Sparkles />} title="Plan upgrades">
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-7">
+        <p className="-mb-4 text-[13px] text-muted">
+          Current plan: <span className="font-medium text-ink">{plan.trial ? `${plan.name} trial` : plan.name}</span>. Existing posts and channels carry over to every higher plan.
+        </p>
         {plan.ahead.map((p, i) => (
           <section key={p.id} id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-6">
-            <div className="mb-4 flex flex-wrap items-end gap-x-4 gap-y-3">
+            <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-3">
               <div className="min-w-0 flex-1">
                 <h2 id={`${p.id}-name`} className="flex items-baseline gap-2 text-[20px] leading-tight font-semibold tracking-[-0.02em]">
                   {p.name}
-                  <span className="text-[13px] font-normal tracking-normal text-muted tabular-nums">${p.price} a month</span>
+                  <span className="text-[13px] font-normal tracking-normal text-muted tabular-nums">${p.price} per month</span>
                 </h2>
                 <p className="mt-1 text-[13px] text-muted">{p.line}</p>
               </div>
@@ -204,7 +196,7 @@ export function MoreView() {
               {p.perks.map((k, j) => (
                 <li key={k.key} className="rise relative flex flex-col rounded-xl bg-panel p-1.5 shadow-card transition-shadow duration-[var(--duration-normal)] hover:shadow-hover" style={{ "--d": `${j * 40}ms` } as React.CSSProperties}>
                   <div className="rounded-lg bg-paper">
-                    <Hairline name={FIGURE[k.key]} className="mx-auto max-w-[280px]" />
+                    <Hairline name={FIGURE[k.key]} className="mx-auto max-w-[200px]" />
                   </div>
                   <span className="absolute top-3.5 right-3.5 flex size-6 items-center justify-center rounded-full bg-panel text-muted shadow-chip">
                     <Lock size={12} aria-label="Locked" />
@@ -218,7 +210,7 @@ export function MoreView() {
             </ul>
           </section>
         ))}
-        {canUpgrade ? null : <p className="text-center text-[13px] text-muted">An owner or admin can change the plan.</p>}
+        {canUpgrade ? null : <p className="text-center text-[13px] text-muted">Plan changes require an owner or admin.</p>}
       </div>
     </Page>
   );

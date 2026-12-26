@@ -62,7 +62,7 @@ Set up your new scheduler while SocialPilot is still running, so your posts keep
 1. Go to **Settings**, then **Brands**, and add one brand per client. The Pro plan has room for 5 brands, and Agency has no limit.
 2. Open **Channels**, click **Add channel** and connect each account. Being connected to two tools at once is usually fine, since nothing goes out until you schedule it.
 3. Set your posting times under **Settings**, then **Queue**. All your brands share these times, so posts that need their own hour get one when you schedule them.
-4. Invite your team, and turn on **Posts need approval** for the clients who sign things off.
+4. Invite your team, and turn on **Post approval** for the clients who sign things off.
 
 Connecting accounts can take the longest, because you may be waiting for a client to give you access. Start there, and do the rest in the meantime.
 

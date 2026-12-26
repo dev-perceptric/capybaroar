@@ -105,7 +105,7 @@ test("Reddit: link, gallery, video and labels are checked before anything is sen
   assert.equal(redditProblem({ media: [pic, pic, pic], settings: base }), null);
   assert.equal(redditProblem({ media: Array(TOO_MANY_PICTURES).fill(pic), settings: base }), "Reddit takes up to 20 pictures");
   assert.equal(redditProblem({ media: [vid, pic], settings: base }), "Reddit takes one video on its own, or up to 20 pictures");
-  assert.equal(redditProblem({ media: [vid], settings: base }), "Pick a cover picture for the Reddit video");
+  assert.equal(redditProblem({ media: [vid], settings: base }), "Select a cover picture for the Reddit video");
   assert.equal(redditProblem({ media: [vid], settings: base, cover: pic }), null);
   assert.equal(redditProblem({ media: [file("a.gif", "image/gif"), pic], settings: base }), "A Reddit gallery can't hold GIFs");
 });

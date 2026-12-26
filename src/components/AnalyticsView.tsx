@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { ListFilter, Plug } from "lucide-react";
-import { Empty, LinkButton, Segmented } from "./ui";
+import { BarChart3, ListFilter, Plug } from "lucide-react";
+import { Empty, LinkButton, Page, Segmented } from "./ui";
 import { Select } from "./Select";
 import { NetworkLogo } from "./NetworkLogo";
-import { Bars, ChannelTable, Formats, Heatmap, Section, Tiles, TopPosts } from "./Charts";
+import { Bars, ChannelTable, dailyTitle, Formats, Heatmap, Section, Tiles, TopPosts } from "./Charts";
 import type { Channel } from "@/lib/channels";
 import type { Analytics } from "@/lib/analytics";
 import { fmtParts } from "@/lib/format";
@@ -26,13 +26,9 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
   const nothing = !data.current.posts && !data.top.length && data.daily.every((d) => !d.posts && !d.engagement);
   const noStats = data.current.posts > 0 && data.current.withStats === 0;
 
-  return (
-    <div className="mx-auto w-full max-w-[1200px] p-4 pb-10 md:p-6 md:pb-12">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
-          {day(data.since)} <span className="text-muted">to {day(data.daily.at(-1)?.day ?? data.since)}</span>
-        </h2>
-        <span className="flex-1" />
+  // The period and the filters sit in the header bar, so the numbers start at the top of the page.
+  const actions = (
+    <>
         {channels.length > 1 ? (
           <Select<string>
             rest=""
@@ -54,39 +50,41 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
             { value: "90", label: "90 days" },
           ]}
         />
-      </div>
-
-      {nothing ? (
-        <Empty compact figure="plot" title={`No posts out in the last ${data.days} days`} action={<LinkButton href="/calendar">Open the calendar</LinkButton>} />
-      ) : (
-        <>
-          <div className="mt-5">
+    </>
+  );
+  return (
+    <Page icon={<BarChart3 />} title="Analytics" count={`${day(data.since)} to ${day(data.daily.at(-1)?.day ?? data.since)}`} actions={actions} flush>
+      <div className="mx-auto w-full max-w-[1320px] p-4 md:p-5">
+        {nothing ? (
+          <Empty compact figure="plot" title={`No published posts in the last ${data.days} days`} action={<LinkButton href="/calendar">Open calendar</LinkButton>} />
+        ) : (
+          <>
             <Tiles data={data} />
-          </div>
-          {noStats ? <p className="mt-2 text-[12px] text-muted">Results arrive 1 hour after a post goes out.</p> : null}
+            {noStats ? <p className="mt-2 text-[12px] text-muted">Metrics update 1 hour after publication.</p> : null}
 
-          <Section title="Engagements by day">
-            <Bars daily={data.daily} />
-          </Section>
-
-          <div className="grid gap-x-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <Section title="Best time to post" note={timezone.replace(/_/g, " ")}>
-              <Heatmap cells={data.best} />
+            <Section title={dailyTitle(data.daily)}>
+              <Bars daily={data.daily} />
             </Section>
-            <Section title="What works">
-              <Formats formats={data.formats} />
+
+            <div className="grid gap-x-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+              <Section title="Best posting times" note={timezone.replace(/_/g, " ")}>
+                <Heatmap cells={data.best} />
+              </Section>
+              <Section title="Performance by format">
+                <Formats formats={data.formats} />
+              </Section>
+            </div>
+
+            <Section title="Top posts">
+              <TopPosts top={data.top} channels={channels} timezone={timezone} />
             </Section>
-          </div>
+          </>
+        )}
 
-          <Section title="Top posts">
-            <TopPosts top={data.top} channels={channels} timezone={timezone} />
-          </Section>
-        </>
-      )}
-
-      <Section title="Channels">
-        <ChannelTable data={data} channels={shown} />
-      </Section>
-    </div>
+        <Section title="Channel performance">
+          <ChannelTable data={data} channels={shown} />
+        </Section>
+      </div>
+    </Page>
   );
 }

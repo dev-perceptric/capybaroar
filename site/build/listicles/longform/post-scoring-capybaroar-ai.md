@@ -89,10 +89,10 @@ The Capybaroar editor already checks length, required fields and words to avoid,
 
 - It counts characters for each network, and won't let you schedule a post that's too long.
 - It tells you in amber when something required is missing, such as a YouTube title or a picture for Instagram.
-- It warns you when your text has one of the **Words to avoid** in your brand kit.
+- It warns you when your text has one of the **Excluded words** in your brand kit.
 - **Best time** chips suggest an hour, so timing doesn't need a row of its own.
 
-For the rows you do score, the **Rewrite** menu has a matching fix. **Stronger first line** helps with a low first row, and **Fit to this network** helps with the fourth. Each costs 4 credits.
+For the rows you do score, the **Rewrite** menu has a matching fix. **Stronger opening** helps with a low first row, and **Fit to this network** helps with the fourth. Each costs 4 credits.
 
 ## How to Compare Post Scores with Your Analytics
 

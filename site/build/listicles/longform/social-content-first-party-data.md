@@ -118,7 +118,7 @@ Compare a month of posts that used your data with a month that didn't, and choos
 
 ::capy analytics | Your own results, ready to learn from | See your top posts, the formats that do well and your best hours, for every channel that shares its numbers. | /social-media-analytics | See analytics
 
-Your posting history is first-party data too. In Capybaroar, **What works** compares your videos, pictures and text posts, and the best times come from your own results once 10 of your posts have numbers.
+Your posting history is first-party data too. In Capybaroar, **Performance by format** compares your videos, pictures and text posts, and the best times come from your own results once 10 of your posts have numbers.
 
 You can ask the [AI agent](/ai-social-media-agent) to read your Capybaroar results and suggest next week's posts based on them. TikTok, Discord, Telegram and WordPress don't send post numbers to Capybaroar today, so you'd look at those separately.
 

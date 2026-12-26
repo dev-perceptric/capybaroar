@@ -61,12 +61,12 @@ function Crop({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
       c.getContext("2d")!.drawImage(img.current, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height);
       const type = m.mime === "image/png" ? "image/png" : "image/jpeg";
       const blob = await new Promise<Blob | null>((res) => c.toBlob(res, type, 0.92));
-      if (!blob) throw new Error("Couldn't make the picture");
+      if (!blob) throw new Error("Unable to create the picture");
       const base = m.name.replace(/\.[^.]+$/, "");
       await onDone(new File([blob], `${base}-crop.${type === "image/png" ? "png" : "jpg"}`, { type }));
       onClose();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Couldn't crop");
+      setError(e instanceof Error ? e.message : "Unable to crop");
       setBusy(false);
     }
   };
@@ -172,7 +172,7 @@ function Trim({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
     setError("");
     const r = await trim(m.id, range[0], range[1]);
     if (r.error || !r.id) {
-      setError(r.error ?? "Couldn't trim");
+      setError(r.error ?? "Unable to trim");
       setBusy(false);
       return;
     }

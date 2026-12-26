@@ -18,7 +18,7 @@ test("CSV cells are quoted and formulas are defused", () => {
   assert.equal(csvCell(null), '""');
   const csv = auditCsv([{ created_at: "2026-11-14T00:00:00Z", actor_label: "Ana", actor_kind: "user", action: "member.role_changed", target_type: "member", target_label: "Bo", meta: { from: "editor", to: "admin" } }]);
   assert.match(csv, /^"Time \(UTC\)"/);
-  assert.match(csv, /"Changed a role"/);
+  assert.match(csv, /"Role changed"/);
 });
 
 test("every action reads in plain words and follows the area.verb shape", () => {

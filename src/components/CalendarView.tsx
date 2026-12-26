@@ -96,7 +96,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
         setPosts(p);
         setLoadError("");
       },
-      (e: unknown) => setLoadError(e instanceof Error ? e.message : "Couldn't load the posts"),
+      (e: unknown) => setLoadError(e instanceof Error ? e.message : "Unable to load the posts"),
     );
   }, [range]);
   // The first range comes with the page when the server's covers it; after that, load on every change.
@@ -158,7 +158,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
     }
     setPosts((all) => all.map((x) => (x.id === postId ? { ...x, publish_at: to.toISOString() } : x)));
     const r = await move(postId, to.toISOString());
-    if (r.error) await tell("Couldn't move the post", r.error);
+    if (r.error) await tell("Unable to move the post", r.error);
     reload();
   };
   const open = (p: PostRow) => setCompose({ post: p });
@@ -182,7 +182,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
         if (p.publish_at) setAnchor(new Date(p.publish_at));
         setCompose({ post: p });
       },
-      (e: unknown) => void tell("Couldn't open the post", e instanceof Error ? e.message : String(e)),
+      (e: unknown) => void tell("Unable to open the post", e instanceof Error ? e.message : String(e)),
     );
   }, [linked, params, path, router]);
   // The arrows in the post editor: the post before and after this one among the posts on screen, by time.
@@ -240,7 +240,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
         <>
           {loadError ? (
             <Button size="sm" variant="danger" onClick={reload} title={loadError}>
-              <RotateCw /> Couldn&apos;t load posts
+              <RotateCw /> Unable to load posts
             </Button>
           ) : null}
           {channels.length > 1 ? (
@@ -704,20 +704,20 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
     const name = await askText("New campaign", { placeholder: "Spring launch", ok: "Create" });
     if (!name?.trim()) return;
     const r = await newCampaign(name);
-    if (r.error) return tell("Couldn't make the campaign", r.error);
+    if (r.error) return tell("Unable to create the campaign", r.error);
     onChange();
   };
   const rename = async (c: Campaign) => {
     const name = await askText("Rename campaign", { initial: c.name, ok: "Save" });
     if (!name?.trim() || name.trim() === c.name) return;
     const r = await renameCampaign(c.id, name);
-    if (r.error) return tell("Couldn't rename the campaign", r.error);
+    if (r.error) return tell("Unable to rename the campaign", r.error);
     onChange();
   };
   const del = async (c: Campaign) => {
-    if (!(await askConfirm(`Delete the campaign "${c.name}"?`, { ok: "Delete", danger: true, body: "Its posts stay on the calendar." }))) return;
+    if (!(await askConfirm(`Delete the campaign "${c.name}"?`, { ok: "Delete", danger: true, body: "Its posts will remain on the calendar." }))) return;
     const r = await removeCampaign(c.id);
-    if (r.error) return tell("Couldn't delete the campaign", r.error);
+    if (r.error) return tell("Unable to delete the campaign", r.error);
     onChange();
   };
   return (
@@ -778,7 +778,7 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
           </table>
         </div>
       ) : (
-        <Empty compact figure="hub" title="No campaigns yet" />
+        <Empty compact figure="hub" title="No campaigns" />
       )}
     </div>
   );

@@ -59,7 +59,7 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
       setError("");
       const r = await generate({ kind, model: model === auto.model && !chosen ? undefined : model.id, prompt, aspect, seconds: kind === "image" || kind === "infographic" || kind === "motion" ? undefined : secs, source_media_id: picture ? source : undefined });
       if (r.error || !r.id) {
-        if (!(await creditGate(r.error))) setError(r.error ?? "Couldn't start it. Try again.");
+        if (!(await creditGate(r.error))) setError(r.error ?? "Unable to start generation. Try again.");
         return;
       }
       setPrompt("");
@@ -69,23 +69,23 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Select value={kind} onChange={pickKind} options={KIND_OPTIONS} ariaLabel="What to make" size="sm" className="w-auto" />
+        <Select value={kind} onChange={pickKind} options={KIND_OPTIONS} ariaLabel="Media type" size="sm" className="w-auto" />
         {left != null ? (
           <span title="Credits left" className="ml-auto text-[12px] text-muted tabular-nums">
             {left.toLocaleString("en-US")} left
           </span>
         ) : null}
       </div>
-      <TextArea value={prompt} onChange={(e) => setPrompt(e.target.value)} maxLength={kind === "audio" || kind === "infographic" || kind === "motion" ? MAX_SCRIPT : MAX_PROMPT} rows={3} placeholder={PLACEHOLDER[kind]} aria-label="Describe it" />
+      <TextArea value={prompt} onChange={(e) => setPrompt(e.target.value)} maxLength={kind === "audio" || kind === "infographic" || kind === "motion" ? MAX_SCRIPT : MAX_PROMPT} rows={3} placeholder={PLACEHOLDER[kind]} aria-label="Description" />
       <div className="flex flex-wrap items-end gap-4">
         {kind !== "audio" && starts.length ? (
           <Field label={kind === "image" ? "Edit a picture" : kind === "infographic" || kind === "motion" ? "Add a photo" : "Start from"} icon={<ImagePlus />}>
-            <Select value={source} onChange={setSource} options={[{ value: "", label: "Nothing" }, ...starts.map((p) => ({ value: p.id, label: p.name }))]} ariaLabel={kind === "image" ? "Edit a picture" : kind === "infographic" || kind === "motion" ? "Add a photo" : "Start from"} size="sm" className="w-auto" />
+            <Select value={source} onChange={setSource} options={[{ value: "", label: "None" }, ...starts.map((p) => ({ value: p.id, label: p.name }))]} ariaLabel={kind === "image" ? "Edit a picture" : kind === "infographic" || kind === "motion" ? "Add a photo" : "Start from"} size="sm" className="w-auto" />
           </Field>
         ) : null}
         {kind !== "audio" && !(kind === "video" && picture) ? (
-          <Field label="Shape" icon={<Ratio />}>
-            <Segmented value={aspect} options={(kind === "infographic" || kind === "motion" ? ALL_ASPECTS : ASPECTS).map((a) => ({ value: a, label: a }))} onChange={setAspect} label="Shape" size="sm" />
+          <Field label="Aspect ratio" icon={<Ratio />}>
+            <Segmented value={aspect} options={(kind === "infographic" || kind === "motion" ? ALL_ASPECTS : ASPECTS).map((a) => ({ value: a, label: a }))} onChange={setAspect} label="Aspect ratio" size="sm" />
           </Field>
         ) : null}
         {timed ? (
@@ -154,7 +154,7 @@ export function useGenerations(onDone: (mediaId: string, kind: GenKind) => void 
           handed.current.add(g.id);
           await done.current(g.media_id, g.kind as GenKind);
           setPending((all) => all.filter((p) => p.id !== g.id));
-        } else if (g.status === "failed") setPending((all) => all.map((p) => (p.id === g.id ? { ...p, error: g.error ?? "Couldn't make it. Try again." } : p)));
+        } else if (g.status === "failed") setPending((all) => all.map((p) => (p.id === g.id ? { ...p, error: g.error ?? "Generation failed. Try again." } : p)));
       }
     };
     const t = setInterval(look, 4000);

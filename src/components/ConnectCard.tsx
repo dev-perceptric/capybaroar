@@ -20,7 +20,7 @@ export function StartCard({ token, brand }: { token: string; brand: string }) {
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
   return (
-    <PublicCard title="Connect your social accounts" line={`For ${brand}. No account needed.`}>
+    <PublicCard title="Social account connection" line={`For ${brand}. No account needed.`}>
       <ErrorNote message={error} className="mt-6" />
       <div className="mt-6 flex flex-col [&>*]:w-full max-sm:[&>*]:h-11">
         <Button
@@ -46,7 +46,7 @@ type Channel = { id: string; name: string; avatar: string | null; network: Netwo
 export function ConnectCard({ brand, channels, networks, error }: { brand: string; channels: Channel[]; networks: NetworkId[]; error: string | null }) {
   const [busy, start] = useTransition();
   return (
-    <PublicCard title="Connect your social accounts" line={brand}>
+    <PublicCard title="Social account connection" line={brand}>
       <ErrorNote message={error ?? ""} className="mt-6" />
       {channels.length ? (
         <Rows label="Connected" className="mt-6">

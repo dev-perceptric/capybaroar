@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
   try {
     out = await auditCsvFor(ctx.workspaceId, filter);
   } catch (e) {
-    return new Response(e instanceof Error ? e.message : "Couldn't make the file. Try again.", { status: 503 });
+    return new Response(e instanceof Error ? e.message : "Unable to make the file. Try again.", { status: 503 });
   }
   await record({ workspaceId: ctx.workspaceId, action: "data.exported", target: { type: "audit_log", label: "Audit log" }, meta: { rows: out.rows, group: filter.group, period: filter.period } }, userActor(ctx));
   return new Response(out.csv, {

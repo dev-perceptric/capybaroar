@@ -233,7 +233,7 @@ export function liveMail(l: { published: number; channels: number; scheduled: nu
       title: l.published === 1 ? "Your first post is live" : "You're posting from one calendar",
       sub: l.scheduled ? "Here's what's next." : "Your queue is empty. Fill the week ahead.",
       visual: stats([
-        { n: n(l.published), label: "Posts out" },
+        { n: n(l.published), label: "Published posts" },
         { n: n(l.channels), label: l.channels === 1 ? "Channel" : "Channels" },
         { n: n(l.scheduled), label: "Scheduled" },
       ]),

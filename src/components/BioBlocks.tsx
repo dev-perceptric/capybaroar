@@ -354,7 +354,7 @@ function BlockFields({ b, update, images, posts, pick }: { b: Block; update: (p:
               ))}
             </div>
           ) : (
-            <p className="text-[12.5px] text-muted">No published posts with pictures yet</p>
+            <p className="text-[12.5px] text-muted">No published posts with pictures</p>
           )}
         </>
       );

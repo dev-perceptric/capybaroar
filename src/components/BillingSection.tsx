@@ -40,7 +40,7 @@ async function go(path: string, body?: object) {
   const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}) });
   const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
   if (data.url) window.location.assign(data.url);
-  else await tell(data.error ?? "Something went wrong");
+  else await tell(data.error ?? "Unexpected error");
 }
 
 export function BillingSection({ info }: { info: BillingInfo }) {
@@ -136,7 +136,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
                 {p.approvals ? <Has icon={<BadgeCheck />}>Approvals</Has> : null}
                 {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
                 {p.reports || p.whiteLabel ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
-                <Has icon={<Link2 />}>{p.bioBadgeOff ? "Bio page, no badge" : "Bio page"}</Has>
+                <Has icon={<Link2 />}>{p.bioBadgeOff ? "Unbranded link page" : "Link in bio page"}</Has>
               </ul>
               {info.ready && info.canManage && p.id !== "free" && !current && !info.paying && higher ? (
                 <Button variant={primary ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/checkout", { plan: p.id, interval })}>
@@ -199,9 +199,9 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
           title={<span className="tabular-nums">{fmtNum(c.left)} credits left</span>}
           sub={
             <span className="tabular-nums">
-              {fmtNum(c.planLeft)} of {fmtNum(c.planTotal)} from the plan
-              {c.bought ? `, ${fmtNum(c.bought)} bought` : ""}
-              {c.refillAt ? `. Refills ${fmtDate(c.refillAt)}` : ""}
+              {fmtNum(c.planLeft)} of {fmtNum(c.planTotal)} included
+              {c.bought ? `, ${fmtNum(c.bought)} purchased` : ""}
+              {c.refillAt ? `. Next refill ${fmtDate(c.refillAt)}` : ""}
             </span>
           }
         >
@@ -230,9 +230,9 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
                 <Select size="sm" ariaLabel="Pack" className="w-44 max-w-full" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
                 <Select
                   size="sm"
-                  ariaLabel="Most a month"
-                  lead="Most a month"
-                  className="w-40 max-w-full"
+                  ariaLabel="Monthly maximum"
+                  lead="Monthly maximum"
+                  className="w-48 max-w-full"
                   disabled={saving}
                   value={auto.max}
                   onChange={(v) => save({ ...auto, max: v })}
@@ -271,9 +271,9 @@ function History({ rows }: { rows: BillingInfo["history"] }) {
           <thead>
             <tr className={HEAD}>
               <th className={TH}>Date</th>
-              <th className={TH}>What</th>
+              <th className={TH}>Description</th>
               <th className={TH}>Model</th>
-              <th className={TH}>Person</th>
+              <th className={TH}>Member</th>
               <th className={`${TH} text-right`}>Credits</th>
             </tr>
           </thead>

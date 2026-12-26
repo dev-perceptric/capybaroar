@@ -85,16 +85,16 @@ export async function prepareUpload(workspaceId: string, file: { name: string; t
   const safe = String(file.name ?? "").replace(/[^\w.-]+/g, "-").slice(-80) || "file";
   const path = `${workspaceId}/${crypto.randomUUID()}-${safe}`;
   const { data, error } = await adminClient().storage.from(BUCKET).createSignedUploadUrl(path);
-  if (error || !data) throw new Error(error?.message ?? "Couldn't start the upload");
+  if (error || !data) throw new Error(error?.message ?? "Unable to start the upload");
   return { path, token: data.token };
 }
 
 /** The first bytes of a stored file, without downloading the rest. */
 async function headOf(path: string): Promise<Uint8Array> {
   const { data: s, error } = await adminClient().storage.from(BUCKET).createSignedUrl(path, 60);
-  if (error || !s) throw new Error(error?.message ?? "Couldn't read the upload");
+  if (error || !s) throw new Error(error?.message ?? "Unable to read the upload");
   const res = await fetch(s.signedUrl, { headers: { Range: `bytes=0-${HEAD_BYTES - 1}` }, signal: AbortSignal.timeout(30000) });
-  if (!res.ok || !res.body) throw new Error("Couldn't read the upload");
+  if (!res.ok || !res.body) throw new Error("Unable to read the upload");
   // A server that ignores Range sends the whole file: read only the start, then stop.
   const reader = res.body.getReader();
   const out = new Uint8Array(HEAD_BYTES);
@@ -120,17 +120,17 @@ async function headOf(path: string): Promise<Uint8Array> {
  */
 export async function finishUpload(workspaceId: string, userId: string, file: { path: string; name: string; type: string; size: number }, brandId: string | null = null) {
   if (!isUploadPath(workspaceId, file.path)) throw new Error("Wrong workspace");
-  if (typeof file.type !== "string" || typeof file.name !== "string") throw new Error("Upload didn't finish");
+  if (typeof file.type !== "string" || typeof file.name !== "string") throw new Error("Upload not completed");
   const db = adminClient();
   const dir = file.path.slice(0, file.path.lastIndexOf("/"));
   const base = file.path.slice(file.path.lastIndexOf("/") + 1);
   const { data: found } = await db.storage.from(BUCKET).list(dir, { search: base, limit: 5 });
   const obj = found?.find((f) => f.name === base);
-  if (!obj) throw new Error("Upload didn't finish");
+  if (!obj) throw new Error("Upload not completed");
   const { data: had } = await db.from("media").select("id").eq("workspace_id", workspaceId).eq("path", file.path).maybeSingle();
   if (had) return had.id as string;
   const stored = Number((obj.metadata as { size?: unknown } | null)?.size);
-  if (!Number.isFinite(stored)) throw new Error("Upload didn't finish");
+  if (!Number.isFinite(stored)) throw new Error("Upload not completed");
   // A hiccup reading the file leaves it in place for a retry; only a refused file is deleted.
   const head = await headOf(file.path);
   let real: { mime: string; size: number };
@@ -158,7 +158,7 @@ export async function makeThumb(workspaceId: string, id: string, path: string, m
     let src = bytes;
     if (!src) {
       const { data, error } = await db.storage.from(BUCKET).download(path);
-      if (error || !data) throw new Error(error?.message ?? "Couldn't read the file");
+      if (error || !data) throw new Error(error?.message ?? "Unable to read the file");
       src = new Uint8Array(await data.arrayBuffer());
     }
     const out = await renderThumb(src);
@@ -195,7 +195,7 @@ export async function mediaFiles(workspaceId: string, ids: string[]): Promise<Me
     const r = byId.get(id);
     if (!r) throw new Error("A file in this post was deleted");
     const { data: s, error: e } = await db.storage.from(BUCKET).createSignedUrl(r.path, 3600);
-    if (e || !s) throw new Error(e?.message ?? "Couldn't link a file");
+    if (e || !s) throw new Error(e?.message ?? "Unable to link a file");
     out.push({
       url: s.signedUrl,
       mime: r.mime,
@@ -204,7 +204,7 @@ export async function mediaFiles(workspaceId: string, ids: string[]): Promise<Me
       alt: r.alt,
       bytes: async () => {
         const { data: blob, error: e3 } = await db.storage.from(BUCKET).download(r.path);
-        if (e3 || !blob) throw new Error(e3?.message ?? "Couldn't read a file");
+        if (e3 || !blob) throw new Error(e3?.message ?? "Unable to read a file");
         return Buffer.from(await blob.arrayBuffer());
       },
     });
@@ -245,7 +245,7 @@ export async function saveMadeFile(workspaceId: string, userId: string, bytes: B
   const path = `${workspaceId}/${crypto.randomUUID()}-${safe}`;
   const db = adminClient();
   const up = await db.storage.from(BUCKET).upload(path, bytes, { contentType: mime });
-  if (up.error) throw new Error(`Couldn't save ${name}: ${up.error.message}`);
+  if (up.error) throw new Error(`Unable to save ${name}: ${up.error.message}`);
   const { data, error } = await db.from("media").insert({ workspace_id: workspaceId, path, name: name.slice(0, 200), mime, size: bytes.length, created_by: userId }).select("id").single();
   if (error) throw new Error(error.message);
   await makeThumb(workspaceId, data.id as string, path, mime, bytes.length, bytes);

@@ -111,7 +111,7 @@ Write five different first lines, each under 12 words. Two should be a clear, us
 Don't add facts that aren't in my draft, and don't promise anything the post doesn't deliver. Tell me which one you'd pick and why.
 ::end
 
-If you write in Capybaroar, the Rewrite menu in the editor has a **Stronger first line** option that does a quick version of this. It costs 4 AI credits, and it follows your brand's voice if you've filled that in.
+If you write in Capybaroar, the Rewrite menu in the editor has a **Stronger opening** option that does a quick version of this. It costs 4 AI credits, and it follows your brand's voice if you've filled that in.
 
 ::capy composer | Try a stronger first line before you post | Write once in Capybaroar, ask for a sharper opening, and see how it looks on each network before it goes out. | /social-media-scheduler | See how writing works
 

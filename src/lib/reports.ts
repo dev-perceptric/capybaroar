@@ -79,10 +79,10 @@ function clean(input: ReportInput, whiteLabel: boolean) {
   const name = input.name.trim();
   if (!name) throw new Error("Enter a name");
   if (name.length > 80) throw new Error("Names are up to 80 characters");
-  if (!RANGES.some((r) => r.value === input.range)) throw new Error("Pick a range");
-  if (!SCHEDULES.some((s) => s.value === input.schedule)) throw new Error("Pick a schedule");
+  if (!RANGES.some((r) => r.value === input.range)) throw new Error("Select a range");
+  if (!SCHEDULES.some((s) => s.value === input.schedule)) throw new Error("Select a schedule");
   const sections = SECTIONS.map((s) => s.key).filter((k) => input.sections.includes(k));
-  if (!sections.length) throw new Error("Pick at least one section");
+  if (!sections.length) throw new Error("Select at least one section");
   const notes = input.notes.trim();
   if (notes.length > 5000) throw new Error("Notes are up to 5,000 characters");
   const sendTo = [...new Set(input.sendTo.map((e) => e.trim().toLowerCase()).filter(Boolean))];
@@ -104,10 +104,10 @@ export async function saveReport(ctx: Pick<Ctx, "workspaceId" | "userId" | "time
   if (input.brandId) {
     const { data: b } = await db.from("brands").select("id").eq("id", input.brandId).eq("workspace_id", ctx.workspaceId).maybeSingle();
     if (!b || !mayUseBrand(ctx, input.brandId)) throw new Error("Brand not found");
-  } else if (ctx.brandIds) throw new Error("Pick a brand");
+  } else if (ctx.brandIds) throw new Error("Select a brand");
   if (row.logo_media_id) {
     const { data: m } = await db.from("media").select("mime").eq("id", row.logo_media_id).eq("workspace_id", ctx.workspaceId).maybeSingle();
-    if (!m || !String(m.mime).startsWith("image/")) throw new Error("Pick an image for the logo");
+    if (!m || !String(m.mime).startsWith("image/")) throw new Error("Select an image for the logo");
   }
   // A schedule set after this period's due time starts with the next period.
   const queued = periodAt(row.schedule, ctx.timezone, new Date())?.key ?? null;
@@ -253,7 +253,7 @@ export async function sendReportNow(ctx: Pick<Ctx, "workspaceId" | "brandIds">, 
   const day = await take(`report-ws:${r.workspace_id}`, LIMITS.reportWorkspaceDay, r.send_to.length);
   if (day) throw new Error(`Daily limit of ${LIMITS.reportWorkspaceDay.max} report emails reached. ${retryIn(day)}`);
   const ws = await workspaceOf(r.workspace_id);
-  if (!ws || !(await deliver(r, ws))) throw new Error("Couldn't send the email");
+  if (!ws || !(await deliver(r, ws))) throw new Error("Unable to send the email");
   await adminClient().from("reports").update({ last_sent_at: new Date().toISOString() }).eq("id", id);
 }
 

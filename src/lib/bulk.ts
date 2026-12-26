@@ -128,18 +128,18 @@ export function parseBulk(csv: string, channels: BulkChannel[], timeZone: string
     const queue = source === "buffer" && !date;
     const when = queue ? null : whenOf(readStamp(date, time, orders), timeZone);
     if (!queue) {
-      if (!when && familyOf(date, time) === "last" && !orders.last) errors.push("Pick how dates are written: day/month or month/day");
+      if (!when && familyOf(date, time) === "last" && !orders.last) errors.push("Select how dates are written: day/month or month/day");
       else if (!when) errors.push(source === "capybaroar" ? "Use a date like 2026-11-05 and a time like 09:30" : `Can't read the date "${[date, time].filter(Boolean).join(" ")}"`);
-      else if (when.getTime() < now.getTime() + 60000) errors.push("Pick a time in the future");
+      else if (when.getTime() < now.getTime() + 60000) errors.push("Select a time in the future");
     }
     const named = cell(r, "channels");
     const { ids: fileIds, unknown } = named ? matchChannels(named, channels) : { ids: [], unknown: [""] };
     const unmatched = unknown.filter((u) => !mapped(u).length);
     for (const u of unknown) counts.set(norm(u), { label: u, rows: (counts.get(norm(u))?.rows ?? 0) + 1 });
     const ids = [...new Set([...fileIds, ...unknown.flatMap(mapped)])];
-    for (const u of unmatched) errors.push(u ? `No channel called "${u}": pick one for it` : "Pick a channel for this row");
+    for (const u of unmatched) errors.push(u ? `No channel called "${u}": select one` : "Select a channel for this row");
     const picked = ids.map((id) => byId.get(id)!);
-    if (new Set(picked.map((c) => c.brand_id)).size > 1) errors.push("Pick channels from one brand");
+    if (new Set(picked.map((c) => c.brand_id)).size > 1) errors.push("Select channels from one brand");
     if (mediaUrl && !/^https?:\/\/\S+$/i.test(mediaUrl)) errors.push("The media URL must start with http:// or https://");
     if (!text && !mediaUrl) errors.push("Write something or add a media URL");
     if (firstComment && picked.length && !picked.some((c) => (networkOf(c.network).fields ?? []).some((f) => f.key === "first_comment"))) errors.push("These channels don't take a first comment");

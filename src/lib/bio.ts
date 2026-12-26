@@ -108,7 +108,7 @@ export async function createBioPage(workspaceId: string, brand: { id: string; na
     // Someone made this brand's page at the same moment: use theirs.
     if (/brand_id/.test(error.message)) return (await getBioPage(workspaceId, brand.id))!;
   }
-  if (!made) throw new Error("Couldn't find a free address, try again");
+  if (!made) throw new Error("Unable to find a free address, try again");
   const page = toPage(made);
   // A first block of social icons from the brand's channels. The page is made either way.
   try {
@@ -161,7 +161,7 @@ async function pageCodes(workspaceId: string, pageId: string, targets: { item: s
       missing.length = 0;
     } else if (e.code !== "23505") throw new Error(e.message);
   }
-  if (missing.length) throw new Error("Couldn't make short links, try again");
+  if (missing.length) throw new Error("Unable to make short links, try again");
   return codes;
 }
 
@@ -188,7 +188,7 @@ export async function saveBioPage(workspaceId: string, brandId: string, draft: B
   const share = draft.shareMediaId || null;
   const used = [avatar, share, ...blockMedia(blocks)].filter((m): m is string => !!m);
   const ok = await pictures(workspaceId, used);
-  if (used.some((id) => !ok.has(id))) throw new Error("Pick pictures from Media");
+  if (used.some((id) => !ok.has(id))) throw new Error("Select pictures from Media");
   blocks = withCodes(blocks, await pageCodes(workspaceId, page.id, countedLinks(blocks)));
   const badge = (await limitsOf(workspaceId)).bioBadgeOff ? !!draft.badge : true;
   const row = {

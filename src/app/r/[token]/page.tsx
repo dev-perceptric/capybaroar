@@ -17,6 +17,6 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
 export default async function ReportPage({ params }: { params: Promise<{ token: string }> }) {
   await connection(); // always today's numbers
   const report = await load((await params).token);
-  if (!report) return <InviteCard title="This report link was turned off" line="Ask for a new one." />;
+  if (!report) return <InviteCard title="Report link disabled" line="Request a new link from the sender." />;
   return <ReportView report={report} />;
 }

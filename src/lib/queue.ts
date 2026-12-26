@@ -69,9 +69,9 @@ const WEEKDAYS = [1, 2, 3, 4, 5];
 
 /** Ready-made queues. "best" comes from the workspace's own results. */
 export const QUEUE_PRESETS = {
-  weekdays: { label: "Weekdays at 9", slots: WEEKDAYS.map((d) => at(d, "09:00")) },
-  lunch: { label: "Morning and lunch", slots: WEEKDAYS.flatMap((d) => [at(d, "08:30"), at(d, "12:30")]) },
-  daily: { label: "Every day, twice", slots: [0, 1, 2, 3, 4, 5, 6].flatMap((d) => [at(d, "09:00"), at(d, "17:00")]) },
+  weekdays: { label: "Weekdays, 9 AM", slots: WEEKDAYS.map((d) => at(d, "09:00")) },
+  lunch: { label: "Weekdays, morning and midday", slots: WEEKDAYS.flatMap((d) => [at(d, "08:30"), at(d, "12:30")]) },
+  daily: { label: "Daily, morning and evening", slots: [0, 1, 2, 3, 4, 5, 6].flatMap((d) => [at(d, "09:00"), at(d, "17:00")]) },
 } as const;
 export type QueuePreset = keyof typeof QUEUE_PRESETS | "best";
 

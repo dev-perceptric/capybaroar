@@ -18,7 +18,7 @@ export function quietLinkError(message: string | null | undefined): boolean {
 export function codeError(message: string | null | undefined): string {
   if (/expired|invalid|not found|otp/i.test(message ?? "")) return "That code didn't work. Check it or send a new one";
   if (/rate limit|too many/i.test(message ?? "")) return "Too many tries. Wait a few minutes";
-  return "Couldn't check the code. Try again";
+  return "Unable to check the code. Try again";
 }
 
 /** Where the link comes back to: the callback, with `next` when it isn't home. */
@@ -42,7 +42,7 @@ export const LINK_NOTICE: Record<LinkTrouble, string> = {
   confirmed: "Your email is confirmed. Sign in to continue.",
   other: "That link opened in a different browser. Sign in here, or open it where you asked for it.",
   expired: "That link has expired or was already used. Sign in, or send a new one.",
-  failed: "Sign-in didn't finish. Try again.",
+  failed: "Sign-in not completed. Try again.",
 };
 
 /** The line for /login?link=<kind> (or /reset?link=<kind> with `reset`), or undefined for anything else. */

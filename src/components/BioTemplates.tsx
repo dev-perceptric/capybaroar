@@ -133,8 +133,8 @@ export function BuildForm({
       }
     >
       <ErrorNote message={error} />
-      <Field label="What's this page for?" icon={<CircleHelp />} aside={<span className="text-[11px] text-faint tabular-nums">{about.length}/400</span>}>
-        <TextArea aria-label="What's this page for?" autoFocus rows={3} maxLength={400} value={about} onChange={(e) => setAbout(e.target.value)} disabled={busy} />
+      <Field label="Page purpose" icon={<CircleHelp />} aside={<span className="text-[11px] text-faint tabular-nums">{about.length}/400</span>}>
+        <TextArea aria-label="Page purpose" autoFocus rows={3} maxLength={400} value={about} onChange={(e) => setAbout(e.target.value)} disabled={busy} />
       </Field>
       <Field label="Website" icon={<Globe />}>
         <Input aria-label="Website" inputMode="url" placeholder="example.com" value={website} onChange={(e) => setWebsite(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} disabled={busy} />

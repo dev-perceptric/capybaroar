@@ -37,8 +37,8 @@ import type { AuthState } from "@/app/login/actions";
 // These take the cookie session at any level (lib/mfa.ts me()), never getCtx, which sends aal1 sessions here.
 // Codes and secrets never go into the audit log.
 
-const WRONG = "That code didn't work";
-const FAILED = "Couldn't check the code. Try again.";
+const WRONG = "Incorrect code";
+const FAILED = "Unable to check the code. Try again.";
 const LOCKED = "Too many wrong codes. Try again in 15 minutes.";
 const ip = async () => trustedIp(await headers());
 
@@ -160,7 +160,7 @@ export async function startTwoFactor(): Promise<Enrollment | { error: string }> 
     return { factorId: data.id, qr: qrSrc(data.totp.qr_code), secret: data.totp.secret };
   } catch (e) {
     console.error("mfa: enroll:", e instanceof Error ? e.message : e);
-    return { error: "Couldn't start. Try again." };
+    return { error: "Unable to start. Try again." };
   }
 }
 
@@ -215,7 +215,7 @@ export async function turnOffTwoFactor(code: string): Promise<{ error?: string }
   } catch (e) {
     console.error("mfa: unenroll:", e instanceof Error ? e.message : e);
     forgetAuthenticator(m.userId);
-    return { error: "Couldn't turn off 2FA. Try again." };
+    return { error: "Unable to turn off 2FA. Try again." };
   }
   forgetAuthenticator(m.userId);
   await clearBackupCodes(m.userId).catch((e) => console.error("mfa: clear codes:", e instanceof Error ? e.message : e));
@@ -237,7 +237,7 @@ export async function newBackupCodes(code: string): Promise<{ codes: string[] } 
     return { codes: await saveBackupCodes(m.userId) };
   } catch (e) {
     console.error("mfa: backup codes:", e instanceof Error ? e.message : e);
-    return { error: "Couldn't make new codes. Try again." };
+    return { error: "Unable to make new codes. Try again." };
   }
 }
 

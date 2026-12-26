@@ -75,7 +75,7 @@ test("install: a refused join (private channel) still connects; no channel or a 
   );
   await withFetch(
     () => ({ ok: true, access_token: "x", team: { id: "T1" } }),
-    () => assert.rejects(slack.oauth!.exchange({ code: "c", redirect: "r", verifier: "v", input: {} }), (e) => e instanceof PostError && /Pick a channel/.test(e.message)),
+    () => assert.rejects(slack.oauth!.exchange({ code: "c", redirect: "r", verifier: "v", input: {} }), (e) => e instanceof PostError && /Select a channel/.test(e.message)),
   );
   await withFetch(
     () => ({ ok: false, error: "invalid_code" }),

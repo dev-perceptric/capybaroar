@@ -52,7 +52,7 @@ If your scheduler isn't in the directory, you can add its server address to Chat
 
 Here are the steps, with Capybaroar as the example since that's the one we make:
 
-1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, then **Make key**, and copy the **MCP link**.
+1. In Capybaroar, open **Settings**, then **API and MCP**. Press **New key**, then **Create key**, and copy the **MCP link**.
    - Only owners and admins of the workspace can make a key.
    - You'll see the link once. Anyone who has it can post as you, so treat it like a password.
 2. In ChatGPT on the web, go to **Plugins**, select the plus button, then **Add custom MCP server**.

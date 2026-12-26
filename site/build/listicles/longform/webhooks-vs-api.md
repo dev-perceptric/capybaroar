@@ -69,7 +69,7 @@ Webhooks and APIs work together when the API makes the changes and the webhook t
 
 There aren't webhook events for new comments or for results, so those jobs start with you: open the [Inbox](/social-media-inbox) for comments, and ask the API for numbers.
 
-You'll find both in **Settings**, under **API and MCP**. Owners and admins can make up to 25 keys and add up to 10 webhooks per workspace, and there's a **Send a test** button so you can see a message arrive before you rely on it.
+You'll find both in **Settings**, under **API and MCP**. Owners and admins can make up to 25 keys and add up to 10 webhooks per workspace, and there's a **Send test** button so you can see a message arrive before you rely on it.
 
 ::capy approvals | Know the moment a post is approved or sent back | When a client approves a post or asks for a change, your own tools can hear about it right away, along with the comment they left. | /post-approval | See approvals
 

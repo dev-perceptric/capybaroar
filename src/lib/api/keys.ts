@@ -47,7 +47,7 @@ export async function deleteApiKey(workspaceId: string, id: string) {
 export async function createBrandKey(p: PartnerCtx, brandId: string, brandName: string): Promise<{ key: string; prefix: string }> {
   const db = adminClient();
   const { count, error: e1 } = await db.from("api_keys").select("id", { count: "exact", head: true }).eq("brand_id", brandId);
-  if (e1) throw new ApiError(503, "unavailable", "Couldn't make the key just now. Try again in a moment.");
+  if (e1) throw new ApiError(503, "unavailable", "Unable to make the key just now. Try again in a moment.");
   if ((count ?? 0) >= MAX_BRAND_KEYS) throw new ApiError(409, "too_many_keys", `A brand can have up to ${MAX_BRAND_KEYS} keys. Revoke them first.`);
   const key = newKey("brand");
   const prefix = shownPrefix(key);
@@ -56,7 +56,7 @@ export async function createBrandKey(p: PartnerCtx, brandId: string, brandName: 
     .insert({ workspace_id: p.workspaceId, user_id: p.userId, brand_id: brandId, kind: "brand", name: brandName.slice(0, 60) || "Brand", prefix, hash: hashToken(key) })
     .select("id")
     .single();
-  if (error) throw new ApiError(503, "unavailable", "Couldn't make the key just now. Try again in a moment.");
+  if (error) throw new ApiError(503, "unavailable", "Unable to make the key just now. Try again in a moment.");
   await record({ workspaceId: p.workspaceId, action: "api_key.created", target: { type: "api_key", id: data.id as string, label: brandName }, meta: { prefix, kind: "brand", brand_id: brandId } });
   return { key, prefix };
 }
@@ -64,7 +64,7 @@ export async function createBrandKey(p: PartnerCtx, brandId: string, brandName: 
 /** Revoke every key of this brand at once. */
 export async function revokeBrandKeys(workspaceId: string, brandId: string) {
   const { data, error } = await adminClient().from("api_keys").delete().eq("workspace_id", workspaceId).eq("brand_id", brandId).eq("kind", "brand").select("id, name, prefix");
-  if (error) throw new ApiError(503, "unavailable", "Couldn't revoke the keys just now. Try again in a moment.");
+  if (error) throw new ApiError(503, "unavailable", "Unable to revoke the keys just now. Try again in a moment.");
   for (const k of data ?? []) await record({ workspaceId, action: "api_key.deleted", target: { type: "api_key", id: k.id as string, label: k.name as string }, meta: { prefix: k.prefix as string, kind: "brand" } });
 }
 

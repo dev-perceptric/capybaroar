@@ -14,7 +14,7 @@ import { adminClient } from "@/lib/supabase/server";
 export async function loadRequireTwoFactor(): Promise<{ on: boolean; owner: boolean }> {
   const ctx = await getCtx();
   const { data, error } = await adminClient().from("workspaces").select("require_mfa").eq("id", ctx.workspaceId).single();
-  if (error) throw new Error("Couldn't load the 2FA rule");
+  if (error) throw new Error("Unable to load the 2FA rule");
   return { on: Boolean(data.require_mfa), owner: ctx.role === "owner" };
 }
 
@@ -30,7 +30,7 @@ export async function setRequireTwoFactor(on: boolean): Promise<{ error?: string
     });
   } catch (e) {
     console.error("mfa rule:", e instanceof Error ? e.message : e);
-    return { error: "Couldn't save" };
+    return { error: "Unable to save" };
   }
   await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, actorLabel: ctx.email, action: "auth.mfa_required", meta: { on }, ip: trustedIp(await headers()) });
   return {};

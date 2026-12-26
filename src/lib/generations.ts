@@ -207,7 +207,7 @@ export async function startGeneration(sp: Spender, r: GenRequest): Promise<Start
     if (!/^image\/(jpeg|png|webp)$/.test(m.mime as string)) throw new ApiError(400, "invalid_request", "Use a JPG, PNG or WebP picture");
     // fal fetches it when the request starts, which can wait in fal's queue: the link lasts 6 hours.
     const { data: s, error: e } = await db.storage.from("media").createSignedUrl(m.path as string, 6 * 3600);
-    if (e || !s) throw new ApiError(503, "unavailable", "Couldn't link the picture. Try again in a moment.");
+    if (e || !s) throw new ApiError(503, "unavailable", "Unable to link the picture. Try again in a moment.");
     imageUrl = s.signedUrl;
   }
   const call = falCall(r, imageUrl);
@@ -241,7 +241,7 @@ export async function startGeneration(sp: Spender, r: GenRequest): Promise<Start
     .single();
   if (error || !data) {
     await settle(workspaceId, key, 0).catch(() => undefined);
-    throw new ApiError(503, "unavailable", "Couldn't save the request. Try again in a moment.");
+    throw new ApiError(503, "unavailable", "Unable to save the request. Try again in a moment.");
   }
   if (capy) void (r.kind === "motion" ? runMotion(id, sp, r) : runInfographic(id, sp, r));
   else await advance(genStore, falApi, toRow(data as Db));
@@ -261,7 +261,7 @@ async function runInfographic(id: string, sp: Spender, r: GenRequest) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("infographic:", msg);
-    await genStore.failed(id, /^[A-Z]/.test(msg) && msg.length < 200 && !/ECONN|ENOENT|spawn|browser|chromium/i.test(msg) ? msg : "Couldn't make the infographic. Try again.").catch((x) => console.error("infographic fail:", x instanceof Error ? x.message : x));
+    await genStore.failed(id, /^[A-Z]/.test(msg) && msg.length < 200 && !/ECONN|ENOENT|spawn|browser|chromium/i.test(msg) ? msg : "Unable to make the infographic. Try again.").catch((x) => console.error("infographic fail:", x instanceof Error ? x.message : x));
   }
 }
 
@@ -277,7 +277,7 @@ async function runMotion(id: string, sp: Spender, r: GenRequest) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("motion:", msg);
-    await genStore.failed(id, /^[A-Z]/.test(msg) && msg.length < 200 && !/ECONN|ENOENT|spawn|browser|chromium|remotion/i.test(msg) ? msg : "Couldn't make the video. Try again.").catch((x) => console.error("motion fail:", x instanceof Error ? x.message : x));
+    await genStore.failed(id, /^[A-Z]/.test(msg) && msg.length < 200 && !/ECONN|ENOENT|spawn|browser|chromium|remotion/i.test(msg) ? msg : "Unable to make the video. Try again.").catch((x) => console.error("motion fail:", x instanceof Error ? x.message : x));
   }
 }
 
@@ -288,12 +288,12 @@ async function bufferToMedia(workspaceId: string, userId: string | null, png: Bu
   const { data: had } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
   if (had) return had.id as string;
   const up = await db.storage.from("media").upload(path, png, { contentType: mime, upsert: true });
-  if (up.error) throw new Error(`Couldn't save the picture: ${up.error.message}`);
+  if (up.error) throw new Error(`Unable to save the picture: ${up.error.message}`);
   const { data, error } = await db.from("media").insert({ workspace_id: workspaceId, brand_id: brandId, path, name, mime, size: png.length, alt, created_by: userId }).select("id").single();
   if (error) {
     const { data: first } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
     if (first) return first.id as string;
-    throw new Error(`Couldn't save the picture: ${error.message}`);
+    throw new Error(`Unable to save the picture: ${error.message}`);
   }
   await makeThumb(workspaceId, data.id as string, path, mime, png.length, png);
   return data.id as string;
@@ -301,7 +301,7 @@ async function bufferToMedia(workspaceId: string, userId: string | null, png: Bu
 
 export async function getGeneration(workspaceId: string, id: string): Promise<Generation> {
   const { data, error } = await adminClient().from("generations").select(COLUMNS).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
-  if (error) throw new ApiError(503, "unavailable", "Couldn't read the request just now. Try again in a moment.");
+  if (error) throw new ApiError(503, "unavailable", "Unable to read the request just now. Try again in a moment.");
   if (!data) throw new ApiError(404, "not_found", "Generation not found");
   return data as Generation;
 }

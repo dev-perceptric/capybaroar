@@ -106,7 +106,7 @@ Posts without a yes will wait, and we'll move them to a later date once we hear 
 If you'd like a colleague to do this instead, tell me who and I'll send it to them.
 ::end
 
-Every brand can have its own review link, and the client doesn't need an account to use it. Turn **Posts need approval** on for the clients who want it, and leave it off for those who told you to go ahead. It's also good to check that your writers have the editor role, because posts from admins skip the approval step.
+Every brand can have its own review link, and the client doesn't need an account to use it. Turn **Post approval** on for the clients who want it, and leave it off for those who told you to go ahead. It's also good to check that your writers have the editor role, because posts from admins skip the approval step.
 
 We have a longer guide to [keeping track of client sign-offs](/blog/track-client-sign-offs-on-social-posts) if that's the part that hurts most.
 

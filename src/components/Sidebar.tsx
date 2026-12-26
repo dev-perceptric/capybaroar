@@ -123,7 +123,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
   const rail = useRail();
   const { plan, canUpgrade } = usePerks();
   const locks = new Set(plan.ahead.flatMap((p) => p.perks.map((k) => k.key)));
-  const more = canUpgrade && plan.ahead.length ? <NavLink href={MORE} label="More to try" icon={<Sparkles />} /> : null;
+  const more = canUpgrade && plan.ahead.length ? <NavLink href={MORE} label="Plan upgrades" icon={<Sparkles />} /> : null;
   return (
     <aside className="flex shrink-0 flex-col gap-2 border-b border-line px-3 pt-2.5 pb-2 md:w-[240px] md:gap-3 md:border-b-0 md:pt-4 md:pb-3 rail:w-[60px] rail:px-2">
       {/* The logo, then the brand. On a phone they share one row with the stacked mark; on a computer the wordmark
@@ -215,7 +215,7 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
     start(async () => {
       // The switch action revalidates the whole layout, and its answer already carries the new pages: no refresh here.
       const r = await fn();
-      if (r.error) await tell("Couldn't switch", r.error);
+      if (r.error) await tell("Unable to switch", r.error);
     });
   };
   return (

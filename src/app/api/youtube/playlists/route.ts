@@ -16,6 +16,6 @@ export async function GET(request: NextRequest) {
     const s = await supabaseStore.secret(id, youtube);
     return NextResponse.json({ playlists: await playlists(s.accessToken) });
   } catch (e) {
-    return NextResponse.json({ error: e instanceof AuthError ? "Reconnect this YouTube channel" : "Couldn't load playlists" }, { status: e instanceof AuthError ? 401 : 502 });
+    return NextResponse.json({ error: e instanceof AuthError ? "Reconnect this YouTube channel" : "Unable to load playlists" }, { status: e instanceof AuthError ? 401 : 502 });
   }
 }

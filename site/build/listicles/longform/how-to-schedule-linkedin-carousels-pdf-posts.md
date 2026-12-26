@@ -92,7 +92,7 @@ Capybaroar, our own scheduler, can book a LinkedIn carousel from a PDF of up to 
 4. Write your text, and add a **First comment** if you want your link there.
 5. Choose the **Publish time** and press **Schedule**.
 
-No slides yet? Write your points as a normal post, open the **Rewrite** menu and choose **Make a LinkedIn carousel**. It draws a PDF from your text and uses 10 AI credits. You'll want to read every page before you book it, as you would with anything AI has made.
+No slides yet? Write your points as a normal post, open the **Rewrite** menu and choose **LinkedIn carousel**. It draws a PDF from your text and uses 10 AI credits. You'll want to read every page before you book it, as you would with anything AI has made.
 
 ::capy composer | Schedule a LinkedIn carousel from a PDF | Capybaroar checks your file before you schedule, shows how the post will look, and lets you set the document title and the first comment in the same place. | /linkedin-post-scheduler | See LinkedIn scheduling
 

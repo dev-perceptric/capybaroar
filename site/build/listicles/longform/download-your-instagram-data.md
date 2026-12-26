@@ -80,7 +80,7 @@ For most people, backing up Instagram data twice a year is plenty, and every thr
 
 You can also cut down how much you'd lose in the first place, by keeping your originals outside Instagram. Say you run a pottery studio and film a Reel every week. If the finished videos and captions live in a folder as well as in the app, losing the account would hurt, but you'd still have your work.
 
-A posting tool can take care of some of this. In Capybaroar your pictures and videos stay in a [media library](/media-library), captions stay with each post, and **Export workspace** in the settings gives you a ZIP file with your posts and their results. It only covers what you've made in Capybaroar, so you'd still want Instagram's own copy beside it.
+A posting tool can take care of some of this. In Capybaroar your pictures and videos stay in a [media library](/media-library), captions stay with each post, and **Workspace data export** in the settings gives you a ZIP file with your posts and their results. It only covers what you've made in Capybaroar, so you'd still want Instagram's own copy beside it.
 
 ::capy calendar | Keep your Instagram captions and videos in one place | In Capybaroar, every caption stays on your calendar and every picture and video stays in your library, ready to use again. | /social-media-calendar | See the calendar
 

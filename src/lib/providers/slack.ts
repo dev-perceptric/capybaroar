@@ -146,7 +146,7 @@ export const slack: Provider = {
       );
       if (!r?.ok) throw new PostError(`Slack sign-in: ${r?.error ?? "failed"}`);
       const hook = r.incoming_webhook;
-      if (!r.access_token || !hook?.channel_id) throw new PostError("Pick a channel when adding Capybaroar to Slack");
+      if (!r.access_token || !hook?.channel_id) throw new PostError("Select a channel when adding Capybaroar to Slack");
       const team = r.team ?? r.enterprise ?? null;
       // "#general" → "general".
       const channel = (hook.channel ?? hook.channel_id).replace(/^#/, "");
