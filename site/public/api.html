@@ -28,6 +28,8 @@
 <h1>API and MCP server</h1>
 <p class="lead">Let Claude, Cursor, ChatGPT or your own code plan and schedule posts, upload media and hear when posts go out. Every plan includes it, from Solo at $15 a month.</p>
 
+<p><strong>YouTube isn&rsquo;t part of the API or the MCP server.</strong> No key, app or AI agent can read your YouTube channel, videos, comments or results, or upload, reply or delete there. People do that in Capybaroar itself, so someone reviews every upload and reply before it goes out. A post that also goes to YouTube can only be changed in the app.</p>
+
 <h2>1. Make a key</h2>
 <p>In the app, open <strong>Settings</strong>, then <strong>API and MCP</strong>, and press <strong>New key</strong>. The key starts with <code>cbr_</code> and shows only once. A key acts as the person who made it, with their role and brands. Delete it any time, and apps using it stop working.</p>
 
@@ -124,7 +126,7 @@
 <tr><th><code>media_ids</code></th><td>Files from the media library, in order</td></tr>
 <tr><th><code>thread</code></th><td>A thread's posts after the first, each <code>{ "text", "media_ids" }</code>, up to 24. They go out as replies on X, Bluesky, Threads and Mastodon. Other channels post the first only.</td></tr>
 <tr><th><code>channel_text</code></th><td>Own text for some channels, by channel id</td></tr>
-<tr><th><code>settings</code></th><td>Network settings by channel id, like a first comment, a YouTube title or a Pinterest board</td></tr>
+<tr><th><code>settings</code></th><td>Network settings by channel id, like a first comment or a Pinterest board</td></tr>
 </tbody></table></div>
 <p>Posts get the same checks as in the app: character limits, required settings, media, plan limits, brands and approvals. In a brand that needs approval, an editor's post waits in review.</p>
 

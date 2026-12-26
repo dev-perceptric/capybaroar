@@ -9,6 +9,7 @@ import { ApiError } from "./api/input";
 import { OFFERED, isPaused, type NetworkId } from "./networks";
 import { PROVIDERS } from "./providers";
 import { BrandTaken, LINK_TTL_MS, linkProblem, sha256, type ConnectLink, type LinkProblem, type PartnerBrand, type PartnerStore } from "./partnerRules";
+import { isAppOnly, outsideChannels } from "./appOnly";
 import { storedPaths } from "./thumbRules";
 import { stored, withThumb } from "./media";
 
@@ -80,7 +81,7 @@ export const partnerStore: PartnerStore = {
   async channels(workspaceId, brandId) {
     const { data, error } = await adminClient().from("channels").select("id, network, name, status").eq("workspace_id", workspaceId).eq("brand_id", brandId).order("created_at");
     if (error) throw busy();
-    return (data ?? []) as { id: string; network: string; name: string; status: "active" | "reconnect" }[];
+    return outsideChannels((data ?? []) as { id: string; network: string; name: string; status: "active" | "reconnect" }[]);
   },
   async removeChannel(p, b, c) {
     try {
@@ -99,9 +100,9 @@ export const partnerStore: PartnerStore = {
   async usage(workspaceId, brandId, from, to) {
     const db = adminClient();
     const range = <Q extends { gte(c: string, v: string): Q; lt(c: string, v: string): Q }>(q: Q, col: string) => q.gte(col, from.toISOString()).lt(col, to.toISOString());
-    const { data: chans, error: e0 } = await db.from("channels").select("id").eq("workspace_id", workspaceId).eq("brand_id", brandId);
+    const { data: chans, error: e0 } = await db.from("channels").select("id, network").eq("workspace_id", workspaceId).eq("brand_id", brandId);
     if (e0) throw busy();
-    const ids = (chans ?? []).map((c) => c.id as string);
+    const ids = outsideChannels((chans ?? []) as { id: string; network: string }[]).map((c) => c.id as string);
     const [published, created, files, spent] = await Promise.all([
       ids.length ? range(db.from("post_targets").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("status", "published").in("channel_id", ids), "published_at") : Promise.resolve({ count: 0, error: null }),
       range(db.from("posts").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("brand_id", brandId), "created_at"),
@@ -170,5 +171,5 @@ export async function brandName(id: string): Promise<string | null> {
 }
 
 /** The networks a connect link offers: those with a one-click sign-in that's set up on this server. Networks that
- *  ask for a form (Bluesky, Telegram, Discord) or a server name (Mastodon) are connected in the app. */
-export const linkNetworks = (): NetworkId[] => OFFERED.filter((n) => !isPaused(n.id) && !!PROVIDERS[n.id].oauth?.configured() && !PROVIDERS[n.id].oauth?.asks?.length).map((n) => n.id);
+ *  ask for a form (Bluesky, Telegram, Discord) or a server name (Mastodon) are connected in the app, and so is YouTube (appOnly.ts). */
+export const linkNetworks = (): NetworkId[] => OFFERED.filter((n) => !isAppOnly(n.id) && !isPaused(n.id) && !!PROVIDERS[n.id].oauth?.configured() && !PROVIDERS[n.id].oauth?.asks?.length).map((n) => n.id);

@@ -7,10 +7,10 @@
 # 2. The Supabase .env and compose files (JWT secret, keys, passwords) and any EXTRA_FILES (the app's env with
 #    TOKEN_KEY), in one encrypted tarball. Without them a restored database can't be used.
 # 3. Row counts of the main tables, in a plain manifest next to the dump, so a test restore can be compared.
-# 4. Uploads to off-server storage with rclone: db/daily/ (newest 30 kept) and, the first run of each month,
-#    db/monthly/ (newest 12 kept).
+# 4. Uploads to off-server storage with rclone: db/daily/ (newest 4 kept). No monthly copies: the privacy policy says
+#    deleted data is gone from backups within 7 days, which YouTube's developer policies ask for.
 # 5. Syncs the Storage media directory to media/current; files deleted or replaced on the server move to
-#    media/deleted/<date>/ and are kept 30 days.
+#    media/deleted/<date>/ and are kept 3 days.
 # 6. Calls PING_URL (a heartbeat monitor) only when everything above worked.
 #
 # Settings come from the environment, or from BACKUP_ENV (default /etc/capybaroar/backup.env, chmod 600):
@@ -23,7 +23,7 @@
 #                   is on R2 (r2:capybaroar-media, with RCLONE_CONFIG_R2_* set here); "" to skip media
 #   MEDIA_REMOTE    where media goes ($RCLONE_REMOTE/media); point it at an rclone crypt remote to encrypt media too
 #   EXTRA_FILES     more files for the config tarball, space separated (the app's .env)
-#   KEEP_DAILY (30), KEEP_MONTHLY (12), KEEP_DELETED_DAYS (30), WORK_DIR (/var/tmp), PING_URL
+#   KEEP_DAILY (4), KEEP_MONTHLY (0), KEEP_DELETED_DAYS (3): raising one breaks the 7 days above. WORK_DIR (/var/tmp), PING_URL
 set -euo pipefail
 umask 077
 
@@ -37,9 +37,9 @@ PG_USER="${PG_USER:-supabase_admin}"
 SUPABASE_DIR="${SUPABASE_DIR:-/docker/sb-capybaroar}"
 MEDIA_DIR="${MEDIA_DIR-${SUPABASE_DIR}/volumes/storage}"
 MEDIA_REMOTE="${MEDIA_REMOTE:-${RCLONE_REMOTE%/}/media}"
-KEEP_DAILY="${KEEP_DAILY:-30}"
-KEEP_MONTHLY="${KEEP_MONTHLY:-12}"
-KEEP_DELETED_DAYS="${KEEP_DELETED_DAYS:-30}"
+KEEP_DAILY="${KEEP_DAILY:-4}"
+KEEP_MONTHLY="${KEEP_MONTHLY:-0}"
+KEEP_DELETED_DAYS="${KEEP_DELETED_DAYS:-3}"
 WORK_DIR="${WORK_DIR:-/var/tmp}"
 REMOTE="${RCLONE_REMOTE%/}"
 
@@ -128,8 +128,8 @@ up "$MANIFEST" "${REMOTE}/db/daily/${NAME}.manifest.txt"
 GOT="$(rclone size --json "${REMOTE}/db/daily/${NAME}.sql.gz.${EXT}" | grep -oE '"bytes": *[0-9]+' | grep -oE '[0-9]+$')" || true
 [ "$GOT" = "$SIZE" ] || die "uploaded size ${GOT:-none} is not ${SIZE}"
 
-# The first backup of each month is also kept as that month's.
-if ! rclone lsf "${REMOTE}/db/monthly/" 2>/dev/null | grep -q "^capybaroar-${MONTH}"; then
+# With KEEP_MONTHLY above 0, the first backup of each month is also kept as that month's.
+if [ "$KEEP_MONTHLY" -gt 0 ] && ! rclone lsf "${REMOTE}/db/monthly/" 2>/dev/null | grep -q "^capybaroar-${MONTH}"; then
   log "keeping it as the backup for ${MONTH}"
   up "$DUMP" "${REMOTE}/db/monthly/${NAME}.sql.gz.${EXT}"
   up "$MANIFEST" "${REMOTE}/db/monthly/${NAME}.manifest.txt"

@@ -21,4 +21,5 @@ Uses the Capybaroar MCP server. Posts are saved as drafts, so nothing goes out u
 
 - Never use `mode: "now"` or `"schedule"` unless the person asks to publish or schedule.
 - Never delete posts without asking first.
-- Instagram, TikTok, YouTube and Pinterest need media. If the person hasn't given any, call `list_media` and suggest files, or save the draft and say it needs a picture or video.
+- YouTube isn't available here: people post to it in Capybaroar.
+- Instagram, TikTok and Pinterest need media. If the person hasn't given any, call `list_media` and suggest files, or save the draft and say it needs a picture or video.

@@ -171,6 +171,8 @@ const reconnectFor = (what: string) => (e: unknown) => {
   throw e;
 };
 
+const shown = (c: Channel) => ({ name: c.snippet.title, username: c.snippet.customUrl ?? null, avatar: c.snippet.thumbnails?.medium?.url ?? c.snippet.thumbnails?.default?.url ?? null });
+
 export const youtube: Provider = {
   network: "youtube",
   oauth: {
@@ -196,9 +198,7 @@ export const youtube: Provider = {
       if (!r.items?.length) throw new NoAccounts("This Google account has no YouTube channel");
       return r.items.map((c) => ({
         accountId: c.id,
-        name: c.snippet.title,
-        username: c.snippet.customUrl ?? null,
-        avatar: c.snippet.thumbnails?.medium?.url ?? c.snippet.thumbnails?.default?.url ?? null,
+        ...shown(c),
         accessToken: t.access_token,
         refreshToken: t.refresh_token ?? null,
         expiresAt: new Date(Date.now() + t.expires_in * 1000),
@@ -298,10 +298,13 @@ export const youtube: Provider = {
     }
     return { text: typeof v.snippet?.description === "string" ? v.snippet.description : r.text, settings };
   },
-  followers: async (s, channelId) => {
-    const r = await call<{ items?: Channel[] }>(`${API}/channels?${qs({ part: "statistics", id: channelId })}`, { headers: auth(s.accessToken) }, { what: "YouTube subscribers" });
-    const st = r.items?.[0]?.statistics;
-    return st && !st.hiddenSubscriberCount && st.subscriberCount ? Number(st.subscriberCount) : null;
+  // One read a day (1 quota unit) keeps the name and picture fresh too: YouTube asks for that at least every 30 days.
+  profile: async (s, channelId) => {
+    const r = await call<{ items?: Channel[] }>(`${API}/channels?${qs({ part: "snippet,statistics", id: channelId })}`, { headers: auth(s.accessToken) }, { what: "YouTube channel" });
+    const c = r.items?.[0];
+    if (!c) return null;
+    const st = c.statistics;
+    return { ...shown(c), followers: st && !st.hiddenSubscriberCount && st.subscriberCount ? Number(st.subscriberCount) : null };
   },
   postStats: async (s, _channelId, videoId) => {
     try {

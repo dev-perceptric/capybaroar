@@ -5,7 +5,7 @@ keyword: chatgpt social inbox
 tags: chatgpt, inbox, mcp, comments
 kind: tutorial
 product: magpiereply
-cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true}
+cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "threads"], "mix": true}
 publish: 2027-02-26T13:57:00Z
 ---
 Connecting ChatGPT to your social inbox lets it read your comments, suggest an answer and wait for your yes. You keep the last word on everything your followers see, and you no longer have to begin from a blank reply box.
@@ -59,12 +59,11 @@ Once it's connected to Capybaroar's inbox, ChatGPT can list your open comments, 
 | Instagram | Yes | Not yet |
 | Facebook Pages | Yes | Not yet |
 | LinkedIn Pages | Yes | No |
-| YouTube | Yes | No |
 | Threads | Yes | No |
 | Bluesky | Yes | No |
 | Mastodon | Yes | Yes |
 
-LinkedIn profiles, TikTok and Pinterest aren't part of the inbox, and new comments arrive about every 10 minutes (30 for YouTube). It suits a daily or twice-daily round better than a live chat with customers.
+LinkedIn profiles, TikTok and Pinterest aren't part of the inbox, and new comments arrive about every 10 minutes. YouTube comments are in Capybaroar's own Inbox, where people answer them, and ChatGPT can't read or answer those. It suits a daily or twice-daily round better than a live chat with customers.
 
 ::capy inbox | A social inbox that works with ChatGPT | Go through every open comment in one list. Answer in your own words, start from a suggested reply, or let ChatGPT prepare them. | /social-media-inbox | See the inbox
 

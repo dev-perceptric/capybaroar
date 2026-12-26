@@ -11,7 +11,7 @@ export const MCP_DOCS_URL = "https://docs.capybaroar.com/ai/mcp/";
 export const API_DOCS_URL = "https://capybaroar.com/api";
 
 export const DESCRIPTION =
-  "Schedule posts to Instagram, Facebook, TikTok, LinkedIn, YouTube, X, Threads, Pinterest, Bluesky, Mastodon and Discord from one calendar, with approvals, analytics and AI pictures and videos.";
+  "Schedule posts to Instagram, Facebook, TikTok, LinkedIn, X, Threads, Pinterest, Bluesky, Mastodon and Discord from one calendar, with approvals, analytics and AI pictures and videos.";
 
 export const apiBaseOf = (origin: string) => `${origin}/api/v1`;
 export const serverCardUrl = (origin: string) => `${origin}/.well-known/mcp/server-card.json`;
@@ -25,7 +25,7 @@ export function llmsTxt(origin: string): string {
   return [
     "# Capybaroar",
     "",
-    `> ${DESCRIPTION} People and AI agents use the same actions through a REST API and an MCP server.`,
+    `> ${DESCRIPTION} AI agents and your own code use the same actions through a REST API and an MCP server. YouTube is available to people in the app only: the API, the MCP server and AI agents can't read it or post to it.`,
     "",
     "## Docs",
     "",

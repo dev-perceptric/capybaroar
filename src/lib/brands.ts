@@ -8,6 +8,7 @@ import { assertCanAddBrand } from "./billing";
 import { hashToken, newToken, open, seal } from "./crypto";
 import { appUrl } from "./channels";
 import { record } from "./auditActor";
+import { auditLabel } from "./appOnly";
 
 // Brands are an agency's clients. Channels and posts belong to one; the switcher at the top of the sidebar picks the
 // brand every screen shows (a cookie). Owners and admins can also pick "All brands".
@@ -105,7 +106,7 @@ export async function moveChannel(workspaceId: string, channelId: string, brandI
   const { error } = await db.from("channels").update({ brand_id: brandId }).eq("id", channelId).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
   const from = (ch?.brands as unknown as { name: string } | null)?.name ?? null;
-  if (ch && from !== b.name) await record({ workspaceId, action: "channel.moved", target: { type: "channel", id: channelId, label: ch.name as string }, meta: { from, to: b.name as string, network: ch.network as string } });
+  if (ch && from !== b.name) await record({ workspaceId, action: "channel.moved", target: { type: "channel", id: channelId, label: auditLabel(ch.network, ch.name as string) }, meta: { from, to: b.name as string, network: ch.network as string } });
 }
 
 // Review links: one per brand, opened without signing in.

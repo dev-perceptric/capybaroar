@@ -759,7 +759,8 @@ mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers">
 <a class="btn" href="/api">Read the API docs{ico("i-arrow")}</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
-    ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI the same actions you have in the app.'),
+    ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI most of the actions you have in the app, on every network except YouTube.'),
+    ('Can AI apps or the API use my YouTube channel?', "No. YouTube stays inside Capybaroar: AI apps such as Claude and ChatGPT, our own agent, the MCP server and the REST API can't see your YouTube channel, videos, comments or results, and they can't upload, reply or delete there. A person on your team reviews every YouTube upload and every reply in Capybaroar before it goes out."),
     ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Most of them ask you to sign in to Capybaroar. Apps that can\'t sign in use a private MCP link with a key inside it.'),
     ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every plan.'),
     ('Will my AI post without asking me?', 'It saves drafts unless you ask it to schedule. If a brand needs approval, posts wait for a yes from an owner, an admin or the client.'),
@@ -905,7 +906,7 @@ feature('/social-media-automation', 'auto', 'Automation', 'Posts that keep', 'yo
          ['RSS and Atom feeds', 'Checked every 30 minutes', 'Drafts, or straight into your queue', 'Links shortened so clicks are counted'], rows_mock('Feeds', 'i-rss', [
              ('New', ['linkedin', 'x'], 'How we source our flour'), ('New', ['facebook'], 'Bread club, June box'), ('Seen', ['linkedin', 'x'], 'Opening our second shop')]), flip=True),
 ], '', ('Post more,', 'plan less.'), [
-    ('What is an evergreen post?', 'A post that still works months later. Capybaroar can send it out again every 1 to 26 weeks as a fresh copy.'),
+    ('What is an evergreen post?', 'A post that still works months later. Capybaroar can send it out again every 1 to 26 weeks as a fresh copy. Copies leave YouTube out, because a person should review every upload there.'),
     ('How often are RSS feeds checked?', 'Every 30 minutes.'),
     ('Does a new feed post every old article?', 'No. A new feed posts only its newest article. Older ones count as seen.'),
     ('Do automated posts need approval?', 'If the brand needs approval, they wait for a yes like any other post.'),
@@ -999,7 +1000,8 @@ feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', '
     zrow('i-shield', 'Safe', 'You stay', 'in charge.', 'It follows the same approvals as you, and asks before deleting.',
          ['Drafts unless you ask to schedule', 'Asks before deleting', 'Approvals still apply', 'Or use your own AI through MCP'], ZVIS['z-prev']),
 ], '', ('Your week,', 'planned for you.'), [
-    ('What can the agent do?', 'Everything you can do in the app through the API: read channels and results, write, schedule and change posts, and make pictures and videos.'),
+    ('What can the agent do?', 'It reads your channels and results, writes, schedules and changes posts, and makes pictures and videos. It works with every network except YouTube.'),
+    ('Can the agent use my YouTube channel?', "No. The agent can't see your YouTube channel, videos, comments or results, and it can't post or reply there. A person on your team reviews every YouTube upload and every reply in Capybaroar before it goes out."),
     ('Will it post without asking?', 'No. It writes drafts unless you ask it to schedule, and asks before deleting.'),
     ('Which plans have the agent?', 'Every plan, Solo included. It uses your AI credits.'),
     ('Can I use my own AI instead?', 'Yes. Connect Claude, ChatGPT or Cursor with MCP on any plan.'),

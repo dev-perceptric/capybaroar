@@ -78,17 +78,19 @@ page('subprocessors', 'Subprocessors', 'The companies that help Capybaroar run t
 # ---------- /security ----------
 page('security', 'Security', 'How Capybaroar protects your data and how to report a security problem.', '''
 <h1>Security</h1>
-<p class="muted">Last updated November 14, 2026</p>
+<p class="muted">Last updated December 26, 2026</p>
 <p class="lead">How we protect your data, and how to tell us about a problem.</p>
 <h2>Data in transit and at rest</h2>
 <ul><li>Every connection uses HTTPS, and browsers are told to never use plain HTTP (HSTS).</li>
 <li>The tokens that let us post to your channels are encrypted with AES-256-GCM before they're stored, and never sent to your browser.</li>
+<li>The database is on a disk encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
 <li>API keys and share links are stored only as hashes. We can't read them back.</li>
 <li>Files you upload sit in private storage. They're shown through links that stop working after two hours.</li></ul>
 <h2>Access to your data</h2>
 <ul><li>Each workspace is kept apart from every other. Inside a workspace, people can be limited to some brands, and clients can only review and approve.</li>
 <li>Only Capybaroar's own server reads the database. Browsers and outside tools have no direct access to it.</li>
 <li>Sign-in attempts, sign-ups, password resets, invites, report emails and API calls all have limits, so they can't be abused.</li>
+<li>YouTube works only for people signed in to Capybaroar. The REST API, the MCP server, AI apps and our own agent can't read YouTube data or do anything on YouTube.</li>
 <li>Apps that connect through MCP sign in with OAuth (PKCE). You approve each one and can disconnect it any time.</li></ul>
 <h2>The app itself</h2>
 <ul><li>Every change runs the full test suite before it can go live.</li>
@@ -99,9 +101,10 @@ page('security', 'Security', 'How Capybaroar protects your data and how to repor
 <h2>AI</h2>
 <p>When you use AI features, the text or files you ask it to work on go to <a href="/subprocessors">our AI providers</a>. Anthropic&rsquo;s commercial terms say it doesn&rsquo;t train its models on what we send, and fal.ai handles it under its data processing addendum.</p>
 <h2>Keeping and deleting data</h2>
-<ul><li>Closed inbox items are deleted after 180 days, agent chats 365 days after the last message, and unfinished sign-ins after an hour.</li>
-<li>Disconnecting a channel deletes its token and asks the network to end our access where it offers a way to.</li>
-<li>Owners can delete a whole workspace, and anyone can delete their account, from Settings.</li></ul>
+<ul><li>Closed inbox items are deleted after 180 days, agent chats 365 days after the last message, and unfinished sign-ins after an hour. YouTube comments are deleted within 30 days.</li>
+<li>Disconnecting a channel deletes its tokens, results and comments right away, and asks the network to end our access where it offers a way to.</li>
+<li>Owners can delete a whole workspace, and anyone can delete their account, from Settings.</li>
+<li>Deleted data is gone everywhere, backups included, within 7 calendar days.</li></ul>
 <p>More detail is in our <a href="/privacy">privacy policy</a>, and the companies we work with are on the <a href="/subprocessors">subprocessors</a> page.</p>
 <h2>Report a security problem</h2>
 <p>Email <a href="mailto:hello@capybaroar.com?subject=Security">hello@capybaroar.com</a> with &ldquo;Security&rdquo; in the subject. We reply within 2 business days. Please give us time to fix a problem before you share it, and don't access other people's data or disrupt the service while testing.</p>
@@ -153,7 +156,7 @@ page('dpa', 'Data Processing Agreement', 'The Capybaroar Data Processing Agreeme
 <p>As set out in the DPA Standard Terms.</p>
 <h2>Annex II: Technical and organizational security measures</h2>
 <p>See the Security Policy. In short:</p>
-<ul><li><strong>Encryption:</strong> HTTPS for every connection; access tokens encrypted with AES-256-GCM before storage; API keys and share links stored only as hashes.</li>
+<ul><li><strong>Encryption:</strong> HTTPS for every connection; the database kept on a disk encrypted with AES-256; access tokens also encrypted with AES-256-GCM before storage; backups encrypted; API keys and share links stored only as hashes.</li>
 <li><strong>Access control:</strong> each workspace kept apart from every other; roles and brand limits inside a workspace; only Provider&rsquo;s server reads the database; uploaded files kept private and shown through links that expire after two hours.</li>
 <li><strong>Abuse limits:</strong> limits on sign-in attempts, sign-ups, password resets, invites, report emails and API calls.</li>
 <li><strong>Secure development:</strong> every change passes the full test suite before release; weekly scans of the code and its packages.</li>
@@ -165,6 +168,13 @@ page('dpa', 'Data Processing Agreement', 'The Capybaroar Data Processing Agreeme
 """)
 
 # ---------- /privacy ----------
+# The live page (site/public/privacy.html, edited by hand until policies.json says published) has the reviewed wording
+# for Google and YouTube data. The full policy takes those parts from it, so the two can't drift apart.
+def live_part(start, end):
+    return tpl[tpl.index(start):tpl.index(end, tpl.index(start))].strip()
+YOUTUBE = live_part('<h2 id="youtube">', '<h2>Who we share it with</h2>' if 'id="youtube-ai"' in tpl and '<h2>AI features</h2>' not in tpl else '<h2>AI features</h2>')
+PROTECT = live_part('<h2 id="security">', '<h2>Your rights</h2>')
+DELETED = live_part('<p>When you disconnect a channel, we delete its access token, results', '\n<h2')
 shared = ', '.join(f'{e(x["purpose"].split(";")[0].lower())} ({e(x["name"])})' for x in active)
 page('privacy', 'Privacy Policy', 'How Capybaroar collects, uses and protects personal data.', f"""
 <h1>Privacy Policy</h1>
@@ -192,12 +202,9 @@ page('privacy', 'Privacy Policy', 'How Capybaroar collects, uses and protects pe
 <p>We don&rsquo;t sell your data or use it for advertising. See AI features below for what our AI providers may do with it.</p>
 <h2>Data from social networks</h2>
 <p>We use the data a network gives us only to publish and manage posts and show analytics for you. Capybaroar&rsquo;s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<h2>YouTube</h2>
-<p>Capybaroar uses YouTube API Services. When you connect a YouTube channel, you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google&rsquo;s handling of your data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<p>With your permission we use your YouTube data to: upload the videos you schedule with the title, description, visibility and thumbnail you choose (youtube.upload); show your channel&rsquo;s name, picture and subscriber count, and the views, likes and comments of videos you posted through Capybaroar (youtube.readonly); and, when you ask, reply to and hide comments on your videos, change a video you posted through Capybaroar, and delete it (youtube.force-ssl). We never sell YouTube data, use it for advertising, or share it with anyone except the service providers that run Capybaroar for you.</p>
-<p>We keep your YouTube access token encrypted and your videos&rsquo; results for as long as the channel stays connected. When you disconnect the channel in Capybaroar, we delete its access token and ask Google to end our access, and you can ask us to delete its stored data at any time at {MAIL}. You can also remove Capybaroar&rsquo;s access at any time in your Google Account&rsquo;s security settings: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+{YOUTUBE}
 <h2>AI features</h2>
-<p>When you use AI writing, the agent or AI pictures and video, the text or files you ask it to work on go to our AI providers to produce the result. Anthropic&rsquo;s commercial terms say it doesn&rsquo;t train its models on what we send, and fal.ai handles it under its data processing addendum. AI results are suggestions: nothing is posted unless you or a teammate schedules it.</p>
+<p>When you use AI writing, the agent or AI pictures and video, the text or files you ask it to work on go to our AI providers to produce the result. Anthropic&rsquo;s commercial terms say it doesn&rsquo;t train its models on what we send, and fal.ai handles it under its data processing addendum. AI results are suggestions: nothing is posted unless you or a teammate schedules it. For YouTube, see <a href="#youtube-ai">YouTube, AI apps and our API</a>.</p>
 <h2>Who we share it with</h2>
 <p>Only the companies we need to run Capybaroar: {shared}. Each is bound by data protection terms. The full list, with what each one handles and where, is on the <a href="/subprocessors">subprocessors</a> page. We also send your posts to the social networks you connect, which use them under their own terms.</p>
 <h2>Where your data is stored</h2>
@@ -206,16 +213,17 @@ page('privacy', 'Privacy Policy', 'How Capybaroar collects, uses and protects pe
 <p>We keep your data while your workspace is open, and delete some of it sooner:</p>
 <ul><li>Unfinished sign-ins to a network: 1 hour.</li>
 <li>Inbox comments and messages you&rsquo;ve closed: 180 days.</li>
-<li>Agent chats: 365 days after the last message.</li>
-<li>Records of background work, like publishing and reading jobs: 30 days.</li>
+<li>Agent chats: 365 days after the last message. They hold nothing from YouTube.</li>
+<li>YouTube comments, open ones included: 30 days at most.</li>
+<li>Records of background work, like publishing and reading jobs: 2 days.</li>
+<li>Backups: 5 days.</li>
 <li>Exports you download: 24 hours.</li>
 <li>The security log of who did what in a workspace (Settings, Audit log): 365 days. It keeps the name or email of the person who acted, even after their account is deleted, so the workspace keeps an accurate record.</li>
 <li>Sign-ups for subprocessor change emails: 7 days if never confirmed, 30 days after you unsubscribe.</li></ul>
-<p>When you disconnect a channel, we delete its access token and its inbox, and ask the network to end our access where it offers a way to. An owner can delete a workspace in Settings: we cancel its subscription, end its access on the networks that offer a way to, and delete its files and data. You can delete your account in Settings too, which also deletes workspaces where you&rsquo;re the only member. We keep invoices as long as tax law requires.</p>
-<h2>How we protect it</h2>
-<p>See our <a href="/security">security page</a>.</p>
+{DELETED}
+{PROTECT}
 <h2>Your rights</h2>
-<p>Wherever you live, you can ask to see your data, get a copy of it, fix it or delete it. Under the GDPR you can also limit or object to how we use it, and withdraw consent you gave. You can delete channels, workspaces and your account yourself in Settings. For anything else, email {MAIL}. We reply within 30 days. If you think we got something wrong, you can complain to the data protection authority where you live.</p>
+<p>Wherever you live, you can ask to see your data, get a copy of it, fix it or delete it. Under the GDPR you can also limit or object to how we use it, and withdraw consent you gave. You can delete channels, workspaces and your account yourself in Settings. For anything else, email {MAIL}. When you ask us to delete data, we finish within 7 calendar days, and we reply to other requests within 30 days. If you think we got something wrong, you can complain to the data protection authority where you live.</p>
 <h2>EU representative</h2>
 <p>We don&rsquo;t have an office in the EU. Our representative there under Article 27 of the GDPR is: {e(CO["eu_representative"])}.</p>
 <h2>Cookies</h2>

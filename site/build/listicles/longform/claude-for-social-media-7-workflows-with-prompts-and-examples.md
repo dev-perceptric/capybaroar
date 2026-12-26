@@ -198,7 +198,7 @@ If anyone sounds upset, don't draft anything. Put those at the top so I can answ
 Shall I send it?
 ::end
 
-This works for the networks [the Capybaroar Inbox](/social-media-inbox) covers, such as Instagram, Facebook, YouTube, Threads and LinkedIn Pages. It handles comments and replies, so your Instagram messages stay in the Instagram app for now.
+This works for the networks [the Capybaroar Inbox](/social-media-inbox) covers, such as Instagram, Facebook, Threads and LinkedIn Pages. YouTube comments are in the Inbox too, but only people can read and answer them there. It handles comments and replies, so your Instagram messages stay in the Instagram app for now.
 
 ## What to Check When You Use Claude for Social Media
 

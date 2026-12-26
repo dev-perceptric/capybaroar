@@ -12,7 +12,7 @@ import { aiReady, attachToPost, waitForGeneration } from "./generations";
 import { brandKits } from "./brands";
 import { kitPrompt } from "./brandKit";
 import { callTool } from "./api/mcp";
-import { realOps } from "./api/ops";
+import { assertOutsidePost, realOps } from "./api/ops";
 import { ApiError, id as checkId } from "./api/input";
 import type { ApiCtx } from "./api/types";
 
@@ -40,6 +40,7 @@ async function runTool(ctx: Ctx, brandId: string | null, name: string, input: Re
     if (!ids.length) throw new ApiError(400, "invalid_request", "generation_ids must list at least one id");
     const post = await ops.post(postId);
     if (post.status !== "draft" && post.status !== "review") throw new ApiError(409, "conflict", "Only drafts and posts in review take files later. Save it as a draft first.");
+    await assertOutsidePost(ctx.workspaceId, postId);
     for (const g of ids) await ops.generation(g);
     await attachToPost(ctx.workspaceId, ids, postId);
     return JSON.stringify({ post_id: postId, generation_ids: ids, note: "Each file is added to the post when it's done." });

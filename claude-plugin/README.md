@@ -1,6 +1,6 @@
 # Capybaroar for Claude
 
-Plan, write and schedule social media posts to 12 networks from Claude, and recap what worked.
+Plan, write and schedule social media posts to 11 networks from Claude, and recap what worked.
 
 - **Connector:** the Capybaroar MCP server (`https://app.capybaroar.com/api/mcp`). Claude signs you in with Capybaroar and you pick the workspace.
 - **Skills:**
@@ -8,7 +8,7 @@ Plan, write and schedule social media posts to 12 networks from Claude, and reca
   - `repurpose-into-posts`: an article, newsletter or transcript turned into posts for each network.
   - `social-results-recap`: results, top posts and what to post next.
 
-Networks: Instagram, Facebook, TikTok, LinkedIn (profiles and Pages), YouTube, X, Threads, Pinterest, Bluesky, Mastodon and Discord.
+Networks: Instagram, Facebook, TikTok, LinkedIn (profiles and Pages), X, Threads, Pinterest, Bluesky, Mastodon and Discord. YouTube isn't available through the plugin: people post and reply there in Capybaroar itself.
 
 ## Install in Claude Code
 

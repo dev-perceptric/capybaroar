@@ -151,9 +151,9 @@ p0, p1 = block('<section id="pricing"')
 f0, f1 = block('<section id="faq"')
 faq = "\n".join(lines[f0:f1 + 1])
 details = re.findall(r"<details.*?</details>", faq, re.S)
-keep = [d for d in details if any(k in d for k in ("agentic social media platform", "post without asking", "Which networks", "Claude, ChatGPT or Cursor", "for agencies"))]
+keep = [d for d in details if any(k in d for k in ("agentic social media platform", "post without asking", "Which networks", "Claude, ChatGPT or Cursor", "use my YouTube channel", "for agencies"))]
 faq = faq.replace("\n".join(details), "\n".join(keep)) if "\n".join(details) in faq else faq
-if len(keep) == 5 and "\n".join(details) not in faq:
+if len(keep) == 6 and "\n".join(details) not in faq:
     for d in details:
         if d not in keep:
             faq = faq.replace(d + "\n", "").replace(d, "")

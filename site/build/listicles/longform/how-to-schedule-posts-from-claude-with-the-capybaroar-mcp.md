@@ -116,7 +116,7 @@ To add a picture, upload it to Capybaroar or give Claude a public link, because 
 - Upload the picture to **Media** in Capybaroar, then say "attach the newest picture in my media library to Tuesday's post".
 - If the picture is already online, give Claude the public link and it can add it to your library from there.
 
-Instagram, TikTok, YouTube and Pinterest always need a picture or video, so it helps to have the file ready before you ask to schedule those.
+Instagram, TikTok and Pinterest always need a picture or video, so it helps to have the file ready before you ask to schedule those. YouTube isn't available to AI apps: you upload videos there yourself in Capybaroar, so a person reviews each one before it goes out.
 
 Claude can make pictures through Capybaroar as well, using your AI credits, but only if you connect with a private MCP link. In Capybaroar, open **Settings**, then **API and MCP**, press **New key** and copy the **MCP link**. Anyone who has that link can post as you, so treat it like a password.
 

@@ -290,7 +290,8 @@ export async function reschedulePost(workspaceId: string, id: string, publishAt:
 }
 
 /** Copy a post as a draft a day later, or (`queue`) into the queue's next free slot. */
-export async function duplicatePost(workspaceId: string, userId: string, id: string, actor?: Actor, mode: "draft" | "queue" = "draft"): Promise<{ id: string; status: PostStatus }> {
+/** `skip`: channels the copy leaves out. */
+export async function duplicatePost(workspaceId: string, userId: string, id: string, actor?: Actor, mode: "draft" | "queue" = "draft", skip: ReadonlySet<string> = new Set()): Promise<{ id: string; status: PostStatus }> {
   const db = adminClient();
   const { data: p } = await db.from("posts").select(COLS).eq("id", id).eq("workspace_id", workspaceId).single();
   if (!p) throw new Error("Post not found");
@@ -302,7 +303,7 @@ export async function duplicatePost(workspaceId: string, userId: string, id: str
     mediaIds: src.media_ids,
     thread: threadOf(src.thread),
     campaignId: src.campaign_id,
-    targets: src.post_targets.map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} })),
+    targets: src.post_targets.filter((t) => !skip.has(t.channel_id)).map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} })),
     publishAt: at.toISOString(),
     mode,
   }, actor);

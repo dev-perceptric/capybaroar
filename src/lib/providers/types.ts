@@ -148,6 +148,9 @@ export type Provider = {
   /** Ends the app's access on the network's side when someone disconnects the channel. Best effort. */
   revoke?: (s: Secret) => Promise<void>;
   followers?: (s: Secret, accountId: string) => Promise<number | null>;
+  /** The channel as it is now, with its followers, for networks whose rules ask for stored details to be kept fresh.
+   *  Read once a day in place of `followers`; null when the network no longer has it. */
+  profile?: (s: Secret, accountId: string) => Promise<{ name: string; username: string | null; avatar: string | null; followers: number | null } | null>;
   /**
    * Results for one published post. `remoteId` is exactly what publish returned as `id`.
    * Throw AuthError when the token is bad; return {} when the post is gone or the network has no numbers for it.

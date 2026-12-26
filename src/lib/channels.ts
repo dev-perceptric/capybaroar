@@ -6,6 +6,7 @@ import type { NetworkId } from "./networks";
 import { AuthError, type Account, type Secret } from "./providers/types";
 import { record } from "./auditActor";
 import { partnerChannelEvent } from "./partnerHooks";
+import { auditLabel } from "./appOnly";
 
 /** A connected account: one LinkedIn profile, one Facebook Page, one TikTok account. */
 export type Channel = { id: string; network: NetworkId; account_id: string; name: string; username: string | null; avatar: string | null; status: "active" | "reconnect"; brand_id: string | null; text_limit?: number | null };
@@ -57,7 +58,7 @@ export async function saveAccounts(workspaceId: string, network: NetworkId, acco
       extra: a.extra ?? {},
     });
     if (e2) throw new Error(e2.message);
-    await record({ workspaceId, action: "channel.connected", target: { type: "channel", id: ch.id as string, label: a.name }, meta: { network, ...(known.has(a.accountId) ? { reconnected: true } : {}) } });
+    await record({ workspaceId, action: "channel.connected", target: { type: "channel", id: ch.id as string, label: auditLabel(network, a.name) }, meta: { network, ...(known.has(a.accountId) ? { reconnected: true } : {}) } });
   }
   // A partner brand's partner hears about it (channel.connected), reconnected ones too.
   await partnerChannelEvent("channel.connected", connected);
