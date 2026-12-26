@@ -27,9 +27,10 @@ Schedule posts to every social channel from one calendar. Our own code on the Om
 - State what a feature adds to the monthly bill at Beta (50 teams) and Growth (500 teams). Mark unconfirmed prices "check".
 
 ## Automations
-- `058_automations.sql`, `src/lib/automationRules.ts` (pure), `src/lib/automations.ts`: a trigger, one action, some channels. Inbox reads and post results queue runs; a loop in the runner acts on them within about 15 seconds of the read.
-- An automatic reply never goes out twice: unique indexes allow one run per comment, one reply per person on a post and one automatic reply per comment, and a run is taken once and never retried. A failed one shows its error and stays open in the Inbox. At most 30 an hour a channel; comments over 24 hours old, or from before it was switched on, are left alone.
-- X is left out (each reply costs money and needs X's approval). Facebook and Instagram messages need `META_MESSAGING=1`. App only: not in the REST API or MCP.
+- A canvas, like Omniscient's workflows: a trigger (comment, mention, message, published post, engagement milestone), then steps and branches. `058_automations.sql`; `src/lib/automationRules.ts` and `automationTree.ts` (pure: the shape, what works where, how a run moves); `src/lib/automations.ts` (the engine); `src/components/automation/` (canvas, panels, runs).
+- The draft saves by itself; Turn on and Publish changes put a version live, and a run stays on the version it started on. What's missing shows only when someone turns it on (`problems`), never on the canvas.
+- Nothing goes out twice: one run per comment and per person on a post, one automatic reply per comment, and every send is written to `automation_sends` first. A failed step ends its run and shows why. At most 30 sends an hour a channel; comments over 24 hours old, or from before it was switched on, start nothing. Pausing stops the runs under way.
+- X is left out (each reply costs money and needs X's approval). Facebook and Instagram messages need `META_MESSAGING=1`. Email the team goes to owners and admins and needs `SMTP_HOST`. App only: not in the REST API or MCP.
 
 ## API and MCP
 - The REST API (`/api/v1`) and the MCP server (`/api/mcp`, and `/api/mcp/<key>` for apps that take only a link) run the same actions (`src/lib/api/ops.ts`). Add a feature to both or to neither.

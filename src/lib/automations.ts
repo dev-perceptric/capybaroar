@@ -1,19 +1,20 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
-import { listChannels } from "./channels";
+import { appUrl, listChannels } from "./channels";
 import { providerOf } from "./providers";
 import { AuthError } from "./providers/types";
-import { takesThread, type NetworkId } from "./networks";
-import { replyTo, setHidden, setThreadStatus } from "./inbox";
+import { networkOf, takesThread, type NetworkId } from "./networks";
+import { replyTo, setHidden, setLiked, setThreadStatus } from "./inbox";
 import { supabaseStore } from "./runner";
-import { sendAlert } from "./alerts";
-import { FRESH_MS, HOURLY, applies, cleanAutomation, personKey, type Action, type Automation, type AutomationInput, type Rule, type RuleItem } from "./automationRules";
+import { emailsOf, mailReady, sendAlert, sendEmail } from "./alerts";
+import { FRESH_MS, HOURLY, advance, cleanBody, emptyBody, hasKeyword, personKey, problems, starts, worksOn, type Automation, type Body, type Entry, type RuleItem, type RunStatus, type Status, type Step, type TriggerKind } from "./automationRules";
+import { find, walk } from "./automationTree";
 
-// Automations (058_automations.sql). New inbox items and fresh results queue runs here; a loop in the runner acts on
-// them. A run is taken once, so nothing is ever answered twice; one that fails shows its error on the automation and
-// leaves the comment open in the Inbox. App only, not in the REST API or MCP.
+// Automations (058_automations.sql). New inbox items, published posts and fresh results start runs of the published
+// workflows; a loop in the runner moves each run from step to step and wakes the ones that wait. Anything that leaves
+// for a network is written down first (automation_sends), so it never goes out twice, even after a crash. App only.
 
-const COLS = "id, brand_id, trigger, keywords, threshold, channel_ids, action, text, active, runs, last_run_at, error";
+const COLS = "id, brand_id, name, status, draft, revision, live, runs, last_run_at, error";
 const MAX = 50;
 /** The tables aren't there yet: migration 058 is applied by hand (ops/README.md). */
 const missing = (e: { code?: string } | null) => !!e && ["42P01", "PGRST202", "PGRST205"].includes(e.code ?? "");
@@ -22,6 +23,11 @@ const fail = (e: { code?: string; message: string }) => new Error(missing(e) ? "
 /** Facebook and Instagram messages are read only once Meta approved the app for them (providers/meta.ts). */
 export const metaMessages = () => process.env.META_MESSAGING === "1";
 
+const shaped = (r: Record<string, unknown>): Automation => {
+  const { draft, live, ...rest } = r;
+  return { ...rest, body: cleanBody(draft), live: live ? cleanBody(live) : null } as Automation;
+};
+
 export async function listAutomations(workspaceId: string, scope: string[] | null): Promise<Automation[]> {
   if (scope && !scope.length) return [];
   let q = adminClient().from("automations").select(COLS).eq("workspace_id", workspaceId);
@@ -29,110 +35,174 @@ export async function listAutomations(workspaceId: string, scope: string[] | nul
   const { data, error } = await q.order("created_at");
   if (missing(error)) return [];
   if (error) throw new Error(error.message);
-  return (data ?? []) as Automation[];
+  return (data ?? []).map(shaped);
 }
 
-async function checked(workspaceId: string, brandId: string, input: AutomationInput) {
-  const ids = [...new Set(Array.isArray(input.channelIds) ? input.channelIds : [])];
-  const channels = (await listChannels(workspaceId, [brandId])).filter((c) => ids.includes(c.id));
-  if (channels.length !== ids.length) throw new Error("Select channels from this brand");
-  return { ...cleanAutomation(input, channels.map((c) => c.network), metaMessages()), channel_ids: ids };
+/** One automation, or null when it isn't there or belongs to a brand this person can't use. */
+export async function getAutomation(workspaceId: string, id: string, brandIds: string[] | null): Promise<Automation | null> {
+  const { data, error } = await adminClient().from("automations").select(COLS).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  if (missing(error) || error?.code === "22P02") return null; // 22P02: the address isn't an id
+  if (error) throw new Error(error.message);
+  return data && (!brandIds || brandIds.includes(data.brand_id as string)) ? shaped(data) : null;
+}
+async function need(workspaceId: string, id: string, brandIds: string[] | null) {
+  const a = await getAutomation(workspaceId, id, brandIds);
+  if (!a) throw new Error("Automation not found");
+  return a;
 }
 
-export async function addAutomation(workspaceId: string, userId: string, brandId: string, input: AutomationInput): Promise<string> {
-  const row = await checked(workspaceId, brandId, input);
+export async function createAutomation(workspaceId: string, userId: string, brandId: string): Promise<string> {
   const db = adminClient();
   // Not a HEAD request: those come back without the error's code.
   const { count, error: e } = await db.from("automations").select("id", { count: "exact" }).eq("workspace_id", workspaceId).limit(1);
   if (e) throw fail(e);
   if ((count ?? 0) >= MAX) throw new Error(`Up to ${MAX} automations`);
-  const { data, error } = await db.from("automations").insert({ ...row, workspace_id: workspaceId, brand_id: brandId, created_by: userId }).select("id").single();
+  const { data, error } = await db.from("automations").insert({ workspace_id: workspaceId, brand_id: brandId, created_by: userId, draft: emptyBody() }).select("id").single();
   if (error) throw fail(error);
   return data.id as string;
 }
 
-async function find(workspaceId: string, id: string, brandIds: string[] | null) {
-  const { data, error } = await adminClient().from("automations").select("brand_id, active").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
-  if (error) throw fail(error);
-  if (!data || (brandIds && !brandIds.includes(data.brand_id as string))) throw new Error("Automation not found");
-  return data as { brand_id: string; active: boolean };
+/** Saves the draft. `revision` is the one it was edited from. Returns the new one, or null when someone else saved in
+ *  between: their draft is kept. */
+export async function saveDraft(workspaceId: string, id: string, brandIds: string[] | null, name: string, body: unknown, revision: number): Promise<number | null> {
+  await need(workspaceId, id, brandIds);
+  const { data, error } = await adminClient()
+    .from("automations")
+    .update({ name: name.trim().slice(0, 80) || "Untitled automation", draft: cleanBody(body), revision: revision + 1, updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("workspace_id", workspaceId)
+    .eq("revision", revision)
+    .select("revision")
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data?.revision as number | undefined) ?? null;
 }
 
-export async function updateAutomation(workspaceId: string, id: string, brandIds: string[] | null, input: AutomationInput) {
-  const cur = await find(workspaceId, id, brandIds);
-  // Changed rules start from now: a comment the old ones left alone isn't answered by the new ones.
-  const { error } = await adminClient().from("automations").update({ ...(await checked(workspaceId, cur.brand_id, input)), enabled_at: new Date().toISOString(), error: null }).eq("id", id).eq("workspace_id", workspaceId);
-  if (error) throw fail(error);
+/** Puts the saved draft live. New runs follow it; runs under way finish on the version they started on. */
+export async function publishAutomation(workspaceId: string, id: string, brandIds: string[] | null) {
+  const a = await need(workspaceId, id, brandIds);
+  const ids = a.body.trigger.channelIds;
+  const channels = (await listChannels(workspaceId, [a.brand_id])).filter((c) => ids.includes(c.id));
+  // A channel removed since it was picked is left out.
+  const body: Body = { ...a.body, trigger: { ...a.body.trigger, channelIds: channels.map((c) => c.id) } };
+  const wrong = problems(body, channels.map((c) => c.network), metaMessages());
+  if (wrong.length) throw new Error(wrong[0].text);
+  const db = adminClient();
+  const { data: cur, error: e } = await db.from("automations").select("version").eq("id", id).single();
+  if (e) throw new Error(e.message);
+  const version = (cur.version as number) + 1;
+  // The version first: two people publishing at once can't both write it.
+  const { error: v } = await db.from("automation_versions").insert({ automation_id: id, version, workspace_id: workspaceId, body });
+  if (v) throw new Error(v.code === "23505" ? "Someone else just published this automation" : v.message);
+  // It starts from now: what the old version left alone isn't picked up by the new one.
+  const { error } = await db.from("automations").update({ status: "live", live: body, version, trigger: body.trigger.kind, channel_ids: body.trigger.channelIds, enabled_at: new Date().toISOString(), error: null }).eq("id", id);
+  if (error) throw new Error(error.message);
 }
 
-export async function switchAutomation(workspaceId: string, id: string, brandIds: string[] | null, on: boolean) {
-  const cur = await find(workspaceId, id, brandIds);
-  if (cur.active === on) return;
-  const { error } = await adminClient().from("automations").update(on ? { active: true, enabled_at: new Date().toISOString(), error: null } : { active: false }).eq("id", id).eq("workspace_id", workspaceId);
-  if (error) throw fail(error);
+/** Pauses it, which stops the runs under way, or resumes the published version. */
+export async function setAutomationStatus(workspaceId: string, id: string, brandIds: string[] | null, to: "live" | "paused") {
+  const a = await need(workspaceId, id, brandIds);
+  if (a.status === to) return;
+  if (!a.live) throw new Error("Turn on the automation first");
+  const db = adminClient();
+  const { error } = await db.from("automations").update(to === "live" ? { status: to, enabled_at: new Date().toISOString(), error: null } : { status: to }).eq("id", id);
+  if (error) throw new Error(error.message);
+  if (to === "paused") {
+    const { error: e } = await db.from("automation_runs").update({ status: "stopped", reason: "Automation paused", ended_at: new Date().toISOString() }).eq("automation_id", id).in("status", ["pending", "running", "waiting"]);
+    if (e) throw new Error(e.message);
+  }
 }
 
 export async function deleteAutomation(workspaceId: string, id: string, brandIds: string[] | null) {
-  await find(workspaceId, id, brandIds);
+  await need(workspaceId, id, brandIds);
   const { error } = await adminClient().from("automations").delete().eq("id", id).eq("workspace_id", workspaceId);
-  if (error) throw fail(error);
+  if (error) throw new Error(error.message);
 }
 
-type Live = Rule & { id: string; workspace_id: string; threshold: number | null };
+export type RunRow = { id: string; version: number; channel_id: string; label: string; status: RunStatus; step_id: string | null; log: Entry[]; wake_at: string; reason: string | null; created_at: string; ended_at: string | null };
+/** Its last 100 runs, and the workflow each of their versions had. */
+export async function listRuns(workspaceId: string, id: string): Promise<{ runs: RunRow[]; bodies: Record<number, Body> }> {
+  const db = adminClient();
+  const { data, error } = await db.from("automation_runs").select("id, version, channel_id, label, status, step_id, log, wake_at, reason, created_at, ended_at").eq("automation_id", id).eq("workspace_id", workspaceId).order("created_at", { ascending: false }).limit(100);
+  if (error) throw new Error(error.message);
+  const runs = (data ?? []) as RunRow[];
+  const versions = [...new Set(runs.map((r) => r.version))];
+  if (!versions.length) return { runs, bodies: {} };
+  const { data: v, error: e } = await db.from("automation_versions").select("version, body").eq("automation_id", id).in("version", versions);
+  if (e) throw new Error(e.message);
+  return { runs, bodies: Object.fromEntries((v ?? []).map((x) => [x.version as number, cleanBody(x.body)])) };
+}
 
-async function liveOn(channelId: string, milestone: boolean): Promise<Live[]> {
-  let q = adminClient().from("automations").select("id, workspace_id, trigger, keywords, threshold, action, enabled_at").eq("active", true).contains("channel_ids", [channelId]);
-  q = milestone ? q.eq("trigger", "engagement") : q.neq("trigger", "engagement");
-  const { data, error } = await q.order("created_at");
+export async function stopRun(workspaceId: string, id: string, runId: string, brandIds: string[] | null) {
+  await need(workspaceId, id, brandIds);
+  const { error } = await adminClient().from("automation_runs").update({ status: "stopped", reason: "Stopped by the team", ended_at: new Date().toISOString() }).eq("id", runId).eq("automation_id", id).in("status", ["pending", "running", "waiting"]);
+  if (error) throw new Error(error.message);
+}
+
+// Starting -----------------------------------------------------------------------------------------------------------
+
+type Live = { id: string; workspace_id: string; version: number; body: Body; enabled_at: string };
+async function liveOn(channelId: string, triggers: TriggerKind[]): Promise<Live[]> {
+  const { data, error } = await adminClient().from("automations").select("id, workspace_id, version, live, enabled_at").eq("status", "live").in("trigger", triggers).contains("channel_ids", [channelId]).order("created_at");
   if (missing(error)) return [];
   if (error) throw new Error(error.message);
-  return (data ?? []) as Live[];
+  return (data ?? []).map((a) => ({ id: a.id as string, workspace_id: a.workspace_id as string, version: a.version as number, body: cleanBody(a.live), enabled_at: a.enabled_at as string }));
 }
 
-/** Queues one run. The table's unique indexes turn down a second one for the same comment or person. */
-async function queue(a: Live, channelId: string, subject: string, person: string): Promise<boolean> {
-  const db = adminClient();
-  if (a.action === "reply" || a.action === "comment") {
-    const { count, error } = await db.from("automation_runs").select("id", { count: "exact", head: true }).eq("channel_id", channelId).in("action", ["reply", "comment"]).neq("status", "skipped").gt("created_at", new Date(Date.now() - 3600_000).toISOString());
-    if (error) throw new Error(error.message);
-    if ((count ?? 0) >= HOURLY) return false;
-  }
-  const { error } = await db.from("automation_runs").insert({ automation_id: a.id, workspace_id: a.workspace_id, channel_id: channelId, action: a.action, subject, person });
+/** Starts one run. The table's unique indexes turn down a second one for the same subject or person. */
+async function start(a: Live, channelId: string, subject: string, person: string, label: string, delay = 0) {
+  const { error } = await adminClient().from("automation_runs").insert({ automation_id: a.id, version: a.version, workspace_id: a.workspace_id, channel_id: channelId, subject, person, label: label.replace(/\s+/g, " ").trim().slice(0, 120), wake_at: new Date(Date.now() + delay).toISOString() });
   if (error && error.code !== "23505") throw new Error(error.message);
-  return !error;
 }
+const hides = (b: Body) => {
+  let yes = false;
+  walk(b.steps, (s) => void (yes ||= s.kind === "hide"));
+  return yes;
+};
 
-/** After an Inbox read: queue what the channel's automations do with the items that just arrived. */
+/** After an Inbox read: starts the channel's automations for the items that just arrived. */
 export async function queueForItems(channelId: string, network: string, itemIds: string[]) {
-  const rules = await liveOn(channelId, false);
-  if (!rules.length) return;
+  const live = await liveOn(channelId, ["comment", "mention", "message"]);
+  if (!live.length) return;
   for (let i = 0; i < itemIds.length; i += 200) {
-    const { data, error } = await adminClient().from("inbox_items").select("id, channel_id, kind, network_id, thread_id, post_remote_id, author_id, text, created_at, mine").in("id", itemIds.slice(i, i + 200)).order("created_at");
+    const { data, error } = await adminClient().from("inbox_items").select("id, channel_id, kind, network_id, thread_id, post_remote_id, author_id, author_name, text, created_at, mine").in("id", itemIds.slice(i, i + 200)).order("created_at");
     if (error) throw new Error(error.message);
     for (const item of (data ?? []) as RuleItem[]) {
-      const hits = rules.filter((a) => applies(a, item, network, Date.now()));
-      // A comment that gets hidden gets no answer.
-      const hide = hits.some((a) => a.action === "hide");
-      for (const a of hits) if (!hide || a.action !== "reply") await queue(a, channelId, item.id, personKey(a.action, item));
+      const hits = live.filter((a) => starts(a.body.trigger, a.enabled_at, item, network, Date.now()));
+      // Automations that may hide the comment go first: a hidden comment gets no answer.
+      const hiding = hits.some((a) => hides(a.body));
+      for (const a of hits) await start(a, channelId, item.id, personKey(a.body, item), `${item.author_name}: ${item.text}`, hiding && !hides(a.body) ? 60_000 : 0);
     }
   }
 }
 
-/** After a post's results are read (1 hour, 1 day, 7 days and 30 days after it went out). */
-export async function queueForResults(targetId: string, channelId: string) {
-  const rules = await liveOn(channelId, true);
-  if (!rules.length) return;
-  const { data, error } = await adminClient().from("post_targets").select("published_at, deleted_at, post_metrics(engagement)").eq("id", targetId).eq("status", "published").maybeSingle();
+async function postOf(targetId: string) {
+  const { data, error } = await adminClient().from("post_targets").select("published_at, deleted_at, posts(text), post_metrics(engagement)").eq("id", targetId).eq("status", "published").maybeSingle();
   if (error) throw new Error(error.message);
-  if (!data?.published_at || data.deleted_at) return;
-  const m = data.post_metrics as unknown as { engagement: number } | { engagement: number }[] | null;
-  const engagement = (Array.isArray(m) ? m[0] : m)?.engagement ?? 0;
-  for (const a of rules) if (a.threshold != null && engagement >= a.threshold && Date.parse(data.published_at as string) >= Date.parse(a.enabled_at)) await queue(a, channelId, targetId, targetId);
+  if (!data?.published_at || data.deleted_at) return null;
+  const one = <T>(v: unknown) => (Array.isArray(v) ? v[0] : v) as T | null | undefined;
+  return { at: Date.parse(data.published_at as string), text: one<{ text: string }>(data.posts)?.text || "Post", engagement: one<{ engagement: number }>(data.post_metrics)?.engagement ?? 0 };
 }
 
-type Run = { id: string; automation_id: string; workspace_id: string; channel_id: string; action: Action; subject: string; created_at: string };
+/** After a post is published. */
+export async function queueForPost(targetId: string, channelId: string) {
+  const live = await liveOn(channelId, ["published"]);
+  const post = live.length ? await postOf(targetId) : null;
+  if (post) for (const a of live) await start(a, channelId, targetId, targetId, post.text);
+}
 
-/** Acts on queued runs. Returns how many it took. */
+/** After a post's results are read (1 hour, 1 day, 7 days and 30 days after it went out). */
+export async function queueForResults(targetId: string, channelId: string) {
+  const live = await liveOn(channelId, ["engagement"]);
+  const post = live.length ? await postOf(targetId) : null;
+  if (post) for (const a of live) if (post.engagement >= a.body.trigger.count && post.at >= Date.parse(a.enabled_at)) await start(a, channelId, targetId, targetId, post.text);
+}
+
+// Running ------------------------------------------------------------------------------------------------------------
+
+type Run = { id: string; automation_id: string; version: number; workspace_id: string; channel_id: string; subject: string; label: string; step_id: string | null; log: Entry[]; tries: number; created_at: string };
+
+/** Moves on the runs that are due. Returns how many it took. */
 export async function runAutomations(n = 10): Promise<number> {
   const db = adminClient();
   const { data, error } = await db.rpc("claim_automation_runs", { n });
@@ -140,54 +210,136 @@ export async function runAutomations(n = 10): Promise<number> {
   if (error) throw new Error(error.message);
   const runs = (data ?? []) as Run[];
   for (const run of runs) {
-    let result: "done" | "skipped" | "failed" = "failed";
-    let why: string | null = null;
+    const save = async (status: RunStatus, step: string | null, log: Entry[], wake: string | null, why: string | null) => {
+      const { data: ok, error: e } = await db.rpc("save_automation_run", { run: run.id, try: run.tries, to_status: status, step, entries: log, wake, why });
+      if (e) throw new Error(e.message);
+      return ok === true;
+    };
     try {
-      result = (await act(run)) ? "done" : "skipped";
+      const { data: a } = await db.from("automations").select("name, status, automation_versions(version, body)").eq("id", run.automation_id).eq("automation_versions.version", run.version).maybeSingle();
+      const body = (a?.automation_versions as { body: unknown }[] | undefined)?.[0]?.body;
+      if (!a || !body || (a.status as Status) !== "live") {
+        await save("stopped", run.step_id, run.log, null, "Automation paused");
+        continue;
+      }
+      // Queued while the server was down: a late automatic reply is worse than none.
+      if (!run.step_id && !run.log.length && Date.now() - Date.parse(run.created_at) > FRESH_MS) {
+        await save("stopped", null, run.log, null, "Too late to run");
+        continue;
+      }
+      const flow = cleanBody(body);
+      const end = await advance(
+        flow,
+        { stepId: run.step_id, log: run.log },
+        { act: (s) => act(run, s, a.name as string, flow), test: (s) => test(run, s), save: (step, log) => ((run.log = log), save("running", step, log, null, null)), now: Date.now },
+      );
+      if (end) await save(end.status, end.stepId, end.log, end.wakeAt, end.reason);
     } catch (e) {
-      why = e instanceof Error ? e.message : String(e);
+      // The database, not a step: the run comes back in 10 minutes.
+      console.error("automation run:", e instanceof Error ? e.message : e);
     }
-    const { error: e } = await db.rpc("finish_automation_run", { run: run.id, result, why });
-    if (e) console.error("automation finish:", e.message);
   }
   return runs.length;
 }
 
-/** Does one run. False when there's nothing to do any more: switched off, too late, or a person got there first. */
-async function act(run: Run): Promise<boolean> {
-  if (Date.now() - Date.parse(run.created_at) > FRESH_MS) return false;
+async function itemOf(run: Run) {
+  const { data, error } = await adminClient().from("inbox_items").select("id, thread_id, status, reply_text, replied_by, hidden, liked, text, url, created_at, author_name").eq("id", run.subject).eq("workspace_id", run.workspace_id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as { id: string; thread_id: string; status: string; reply_text: string | null; replied_by: string | null; hidden: boolean; liked: boolean; text: string; url: string | null; created_at: string; author_name: string } | null;
+}
+/** Whether a person on the team answered: here, or on the network itself. Automatic replies don't count. */
+async function answered(run: Run, item: NonNullable<Awaited<ReturnType<typeof itemOf>>>) {
+  if (item.replied_by) return true;
+  const { data, error } = await adminClient().from("inbox_items").select("text").eq("channel_id", run.channel_id).eq("thread_id", item.thread_id).eq("mine", true).gt("created_at", item.created_at).limit(20);
+  if (error) throw new Error(error.message);
+  const auto = item.reply_text?.trim();
+  return (data ?? []).some((r) => (r.text as string).trim() !== auto);
+}
+async function networkOfChannel(run: Run) {
+  const { data, error } = await adminClient().from("channels").select("name, network").eq("id", run.channel_id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as { name: string; network: NetworkId } | null;
+}
+
+async function test(run: Run, s: Extract<Step, { kind: "branch" }>): Promise<boolean> {
+  if (s.test === "network") return s.networks.includes((await networkOfChannel(run))?.network ?? "");
+  if (s.test === "engagement") return ((await postOf(run.subject))?.engagement ?? 0) >= s.count;
+  const item = await itemOf(run);
+  if (s.test === "answered") return !!item && answered(run, item);
+  const text = item?.text ?? (await postOf(run.subject))?.text ?? "";
+  return s.keywords.some((k) => hasKeyword(text, k));
+}
+
+/** Writes down that a step is about to send. Null when it may, or why not. */
+async function claimSend(run: Run, s: Step): Promise<string | null> {
   const db = adminClient();
-  const { data: a } = await db.from("automations").select("active, action, text").eq("id", run.automation_id).maybeSingle();
-  // Changed to do something else since it was queued: the person's newer choice counts.
-  if (!a?.active || a.action !== run.action) return false;
-  if (run.action === "comment") return comment(run, a.text as string);
-  const { data: item } = await db.from("inbox_items").select("id, thread_id, status, reply_text, hidden").eq("id", run.subject).eq("workspace_id", run.workspace_id).maybeSingle();
-  if (!item) return false;
-  if (run.action === "hide") {
-    if (item.hidden) return false;
-    await setHidden(run.workspace_id, item.id as string, true);
-    await db.from("inbox_items").update({ status: "done" }).eq("id", item.id);
-    return true;
+  const { error } = await db.from("automation_sends").insert({ run_id: run.id, step_id: s.id, workspace_id: run.workspace_id, channel_id: run.channel_id, kind: s.kind, subject: run.subject });
+  if (error?.code === "23505") return error.message.includes("one_reply") ? "Already answered automatically" : "Already sent";
+  if (error) throw new Error(error.message);
+  const { count, error: e } = await db.from("automation_sends").select("run_id", { count: "exact", head: true }).eq("channel_id", run.channel_id).gt("created_at", new Date(Date.now() - 3600_000).toISOString());
+  if (!e && (count ?? 0) <= HOURLY) return null;
+  await db.from("automation_sends").delete().eq("run_id", run.id).eq("step_id", s.id);
+  if (e) throw new Error(e.message);
+  return `Limit of ${HOURLY} an hour reached`;
+}
+
+/** Does one step. Returns why it was skipped, or null when it was done. */
+async function act(run: Run, s: Step, name: string, flow: Body): Promise<string | null> {
+  if (s.kind === "comment") return comment(run, s, s.text);
+  if (s.kind === "notify") return notify(run, s, s.text, name);
+  const ch = await networkOfChannel(run);
+  if (!ch) return "Channel removed";
+  if (!worksOn(ch.network, s.kind)) return `Not supported on ${networkOf(ch.network).name}`;
+  const item = await itemOf(run);
+  if (!item) return "No longer in the Inbox";
+  if (s.kind === "like") {
+    if (item.liked) return "Already liked";
+    await setLiked(run.workspace_id, item.id, true);
+  } else if (s.kind === "hide") {
+    if (item.hidden) return "Already hidden";
+    await setHidden(run.workspace_id, item.id, true);
+    await adminClient().from("inbox_items").update({ status: "done" }).eq("id", item.id);
+  } else if (s.kind === "done") {
+    await setThreadStatus(run.workspace_id, run.channel_id, item.thread_id, "done");
+  } else if (s.kind === "reply") {
+    if (item.hidden) return "Comment hidden";
+    if (item.reply_text || (await answered(run, item))) return "Already answered";
+    // Closed by a person, not by this run's own Mark as done.
+    if (item.status !== "open" && !run.log.some((e) => e.status === "done" && find(flow.steps, e.id)?.step.kind === "done")) return "Closed by the team";
+    const why = await claimSend(run, s);
+    if (why) return why;
+    await replyTo(run.workspace_id, null, item.id, s.text);
   }
-  if (item.status !== "open" || item.reply_text) return false;
-  if (run.action === "reply") await replyTo(run.workspace_id, null, item.id as string, a.text as string);
-  else await setThreadStatus(run.workspace_id, run.channel_id, item.thread_id as string, "done");
-  return true;
+  return null;
+}
+
+async function notify(run: Run, s: Step, text: string, name: string): Promise<string | null> {
+  if (!mailReady()) return "Email isn't set up";
+  const why = await claimSend(run, s);
+  if (why) return why;
+  const db = adminClient();
+  const [{ data: members }, item, ch] = await Promise.all([db.from("members").select("user_id").eq("workspace_id", run.workspace_id).in("role", ["owner", "admin"]), itemOf(run), networkOfChannel(run)]);
+  const to = await emailsOf((members ?? []).map((m) => m.user_id as string));
+  const about = item ? `${item.author_name}: ${item.text}` : run.label;
+  const sent = await sendEmail(to, name, { title: name, body: `${text.trim()}\n\n${ch ? `${ch.name} (${networkOf(ch.network).name})\n` : ""}${about.slice(0, 600)}`, button: item ? "Open the Inbox" : "Open the calendar", href: `${appUrl()}${item ? "/inbox" : "/calendar"}` });
+  if (!sent) throw new Error("The email couldn't be sent");
+  return null;
 }
 
 /** A comment by the channel under its own post. */
-async function comment(run: Run, text: string): Promise<boolean> {
+async function comment(run: Run, s: Step, text: string): Promise<string | null> {
   const t = await supabaseStore.target(run.subject);
-  if (!t || t.status !== "published" || !t.remoteId || t.deletedAt || t.workspaceId !== run.workspace_id) return false;
+  if (!t || t.status !== "published" || !t.remoteId || t.deletedAt || t.workspaceId !== run.workspace_id) return "Post deleted";
   if (t.channelStatus === "reconnect") throw new Error(`Reconnect ${t.channelName} first`);
   const p = providerOf(t.network as NetworkId);
-  if (!p) return false;
+  if (!p || (!p.inbox?.comment && !takesThread(t.network))) return `Not supported on ${networkOf(t.network as NetworkId).name}`;
+  const why = await claimSend(run, s);
+  if (why) return why;
   try {
     const secret = await supabaseStore.secret(t.channelId, p);
-    if (p.inbox?.comment) await p.inbox.comment(secret, t.accountId, t.remoteId, text);
-    else if (takesThread(t.network)) await p.publish(secret, t.accountId, { text, media: [], settings: {}, cover: null, reply: { parent: t.remoteId, root: t.remoteId } });
-    else return false;
-    return true;
+    if (p.inbox?.comment) await p.inbox.comment(secret, t.accountId, t.remoteId, text.trim());
+    else await p.publish(secret, t.accountId, { text: text.trim(), media: [], settings: {}, cover: null, reply: { parent: t.remoteId, root: t.remoteId } });
+    return null;
   } catch (e) {
     if (e instanceof AuthError) {
       await supabaseStore.reconnect(t.channelId);

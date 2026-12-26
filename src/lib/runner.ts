@@ -145,6 +145,8 @@ export const supabaseStore: Store = {
     await partnerChannelEvent("channel.lost", (data ?? []) as { id: string; workspace_id: string; brand_id: string | null; network: string; name: string }[]);
   },
   async event(type, t, extra) {
+    // Automations that start when a post goes out. Never holds up the webhooks below.
+    if (type === "post.published") await import("./automations").then((m) => m.queueForPost(t.id, t.channelId)).catch((e) => console.error("automations:", e instanceof Error ? e.message : e));
     const { data: p } = await adminClient().from("posts").select("brand_id").eq("id", t.postId).maybeSingle();
     await emit(t.workspaceId, type, {
       post_id: t.postId,
