@@ -432,10 +432,6 @@ export function Badge({ children, tone = "gray", dot = false }: { children: Reac
   );
 }
 
-export function Dot({ tone }: { tone: Tone }) {
-  return <span className={`inline-block size-2 shrink-0 rounded-full ${TONES[tone].dot}`} />;
-}
-
 const initialsOf = (label: string) =>
   label
     .replace(/@.*/, "")

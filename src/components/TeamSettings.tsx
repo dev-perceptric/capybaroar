@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, Ban, Gauge, Globe, Hash, Layers, Link2, Lock, Mail, Mic, Palette, Pencil, Plus, ShieldUser, Signature as SignatureIcon, Star, StarOff, Text, Trash2, Type, Unlink, UserPlus, X } from "lucide-react";
-import { Avatar, Badge, Button, Checkbox, CopyButton, Dot, Empty, Field, IconButton, Input, PaneHead, Panel, Row, RowIcon, Rows, Switch, TextArea } from "./ui";
+import { Avatar, Badge, Button, Checkbox, CopyButton, Empty, Field, IconButton, Input, PaneHead, Panel, Row, RowIcon, Rows, Switch, TextArea } from "./ui";
 import { Modal } from "./Overlay";
 import { HoverTip } from "./Floating";
 import { MenuButton, MenuItem, MenuLine } from "./Menu";
@@ -122,7 +122,7 @@ export function BrandsSection({ team }: { team: BrandsInfo }) {
             key={b.id}
             lead={
               <RowIcon>
-                <Dot tone={b.color} />
+                <Layers />
               </RowIcon>
             }
             title={b.name}
@@ -217,14 +217,7 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
               >
                 <span className="mr-1 flex items-center gap-2 text-[12px] text-muted">
                   {s.is_default ? <Badge>Default</Badge> : null}
-                  {b ? (
-                    <>
-                      <Dot tone={b.color} />
-                      {b.name}
-                    </>
-                  ) : (
-                    "All brands"
-                  )}
+                  {b ? b.name : "All brands"}
                 </span>
                 <MenuButton label={`More for ${s.name}`} disabled={busy}>
                   <MenuItem icon={<Pencil />} onClick={() => setEditing(s)}>
@@ -292,7 +285,7 @@ function SignatureModal({ signature, brands, onClose }: { signature: Signature |
             ariaLabel="Brand"
             value={brandId}
             onChange={setBrandId}
-            options={[{ value: "", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name, dot: `var(--color-tone-${b.color})` }))]}
+            options={[{ value: "", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name }))]}
           />
         </Field>
         <Field label="Text" icon={<Text />} aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
@@ -527,7 +520,6 @@ function BrandPicks({ brands, value, onChange }: { brands: Brand[]; value: strin
               onChange(next.length === brands.length ? null : next);
             }}
           />
-          <Dot tone={b.color} />
           <span className="truncate">{b.name}</span>
         </label>
       ))}

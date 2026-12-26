@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, use, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname } from "next/navigation";
 import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles } from "lucide-react";
-import { Avatar, Dot, IconButton, Input } from "./ui";
+import { Avatar, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
 import { Logo } from "./Logo";
@@ -233,7 +233,10 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
         title={`${workspace}: ${current?.name ?? "All brands"}`}
         className="flex h-9 w-full items-center gap-2 rounded-md bg-panel px-3 text-left text-[13px] font-medium shadow-chip transition-shadow hover:shadow-pill aria-expanded:shadow-focus disabled:opacity-60 rail:size-9 rail:justify-center rail:px-0"
       >
-        {current ? <Dot tone={current.color} /> : <span className="size-2 rounded-full border border-line-strong" />}
+        {/* The collapsed sidebar has room for one letter. */}
+        <span aria-hidden="true" className="hidden rail:block">
+          {[...(current?.name ?? "All brands")][0]?.toUpperCase()}
+        </span>
         <span className="min-w-0 flex-1 truncate rail:sr-only">{current?.name ?? "All brands"}</span>
         <ChevronsUpDown size={14} className="shrink-0 text-muted rail:hidden" />
       </button>
@@ -243,14 +246,12 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
           <div className="max-h-72 overflow-y-auto">
             {manager && s.brands.length > 1 && !term ? (
               <button type="button" role="menuitem" className={ROW} onClick={() => pick(() => switchBrand("all"))}>
-                <span className="size-2 rounded-full border border-line-strong" />
                 <span className="flex-1">All brands</span>
                 {!current ? <Check size={14} /> : null}
               </button>
             ) : null}
             {brands.map((b) => (
               <button key={b.id} type="button" role="menuitem" className={ROW} onClick={() => pick(() => switchBrand(b.id))}>
-                <Dot tone={b.color} />
                 <span className="min-w-0 flex-1 truncate">{b.name}</span>
                 {current?.id === b.id ? <Check size={14} /> : null}
               </button>
