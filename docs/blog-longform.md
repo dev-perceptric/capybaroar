@@ -115,7 +115,7 @@ Be fair. Say what the other tool does well, and who should pick it over ours. A 
 
 ## Voice
 
-Write like a friendly expert sitting next to a smart beginner.
+Write like a friendly expert sitting next to a smart beginner. Make it interesting too: follow one example person or shop through the guide, ask the reader's next question for them, and show real posts and messages. The full list is "Make articles interesting to read" in the root `CLAUDE.md`.
 
 - "You", and contractions. 9th grade words. Explain a new term the first time, in the same sentence.
 - Mix short and longer sentences. Most paragraphs need one sentence that says why.
