@@ -537,7 +537,7 @@ for p in POSTS:
         {"@type": "ListItem", "position": 3, "name": p['title'], "item": "https://capybaroar.com" + slug}]}
     ld = ''.join('<script type="application/ld+json">' + json.dumps(x, separators=(',', ':')) + '</script>\n' for x in ((art, crumbs) if p.get('longform') else (art, lst, crumbs)))
     html = html.replace('</head>', ld + '</head>', 1)
-    html = MO.add_assets(html.replace('/home.css?v=12', '/home.css?v=12'))
+    html = MO.add_assets(html.replace('/home.css?v=13', '/home.css?v=13'))
     html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + (LF_JS if p.get('longform') else QUIZ_JS) + '\n</body>', 1)
     if p.get('longform'):
         html = html.replace('</head>', '<link rel="stylesheet" href="/guide.css?v=1">\n</head>', 1)
@@ -563,7 +563,7 @@ for k, cs in cards.items():
     bp = re.sub(r'<div class="wrap"><div class="soon">.*?</div></div>|<div class="wrap"><ul class="lx-cards">.*?</ul></div>|<div class="wrap lx-index">.*?</div></div><script>.*?</script>', lambda m: grid, bp, count=1, flags=re.S)
     assert 'lx-index' in bp
     if '/blog.css' not in bp:
-        bp = bp.replace('<link rel="stylesheet" href="/home.css?v=12">', '<link rel="stylesheet" href="/home.css?v=12">\n<link rel="stylesheet" href="/blog.css?v=2">', 1)
+        bp = bp.replace('<link rel="stylesheet" href="/home.css?v=13">', '<link rel="stylesheet" href="/home.css?v=13">\n<link rel="stylesheet" href="/blog.css?v=2">', 1)
     open(P + k + '.html', 'w').write(bp)
 
 # ---------- covers and sitemap ----------

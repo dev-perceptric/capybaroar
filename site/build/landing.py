@@ -13,7 +13,7 @@ import views  # the detailed app views
 import build_recook as recook_parts  # line figures, the drifting calendar and the motion switch
 import json as _json, os as _os, html as _H
 
-LV = '5'  # bump when landing.css or landing.js change
+LV = '6'  # bump when landing.css or landing.js change
 LANDING_CSS = f'<link rel="stylesheet" href="/landing.css?v={LV}">'
 LANDING_JS = f'<script src="/landing.js?v={LV}" defer></script>'
 _ALOGOS = _json.load(open(_os.path.join(_os.path.dirname(HOME_BASE), 'agents', 'agents.json')))['logos']

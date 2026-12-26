@@ -99,8 +99,9 @@ function preview(it, kind){
   if(k===cur) return; cur=k;
   links.forEach(function(l){l.classList.toggle('act', +l.dataset.k===k)});
   prev.innerHTML=preview(flat[k], kind);
-  var el=links[k], w=wrap.getBoundingClientRect(), r=el.getBoundingClientRect();
-  if(r.width){hl.style.width=r.width+'px';hl.style.height=r.height+'px';hl.style.transform='translate('+(r.left-w.left)+'px,'+(r.top-w.top)+'px)';hl.classList.add('on')}
+  // Items slide in as the menu opens, so take that offset out: the box goes where the item will rest.
+  var el=links[k], w=wrap.getBoundingClientRect(), r=el.getBoundingClientRect(), m=new DOMMatrix(getComputedStyle(el).transform);
+  if(r.width){hl.style.width=r.width+'px';hl.style.height=r.height+'px';hl.style.transform='translate('+(r.left-w.left-m.m41)+'px,'+(r.top-w.top-m.m42)+'px)';hl.classList.add('on')}
  }
  links.forEach(function(l){l.addEventListener('mouseenter',function(){show(+l.dataset.k)});l.addEventListener('focus',function(){show(+l.dataset.k)})});
  dd.addEventListener('mouseenter',function(){requestAnimationFrame(function(){cur=-1;show(0)})});

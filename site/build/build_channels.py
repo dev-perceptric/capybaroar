@@ -362,8 +362,8 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=5">
-<link rel="stylesheet" href="/home.css?v=12">
+<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/home.css?v=13">
 </head>
 <body>
 {sprites}<a class="skip" href="#main">Skip to content</a>
@@ -376,7 +376,7 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 
 {footer}
 
-<script src="/nav.js?v=3" defer></script>
+<script src="/nav.js?v=4" defer></script>
 <script src="/consent.js?v=2" defer></script>
 </body>
 </html>

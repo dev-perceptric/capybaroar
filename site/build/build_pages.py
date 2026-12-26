@@ -162,7 +162,7 @@ def renav(s):
     if 'id="n-instagram"' not in s:
         s = s.replace('<body>\n', '<body>\n' + NAV_SPRITE, 1)
     if '/nav.js' not in s:
-        s = s.replace('</body>', '<script src="/nav.js?v=3" defer></script>\n</body>', 1)
+        s = s.replace('</body>', '<script src="/nav.js?v=4" defer></script>\n</body>', 1)
     if '/consent.js' not in s:
         s = s.replace('</body>', '<script src="/consent.js?v=2" defer></script>\n</body>', 1)
     return s
@@ -369,8 +369,8 @@ def page(slug, key, title, desc, body, faqs):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=5">
-<link rel="stylesheet" href="/home.css?v=12">
+<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/home.css?v=13">
 {lcss}<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
 <body>
@@ -386,7 +386,7 @@ def page(slug, key, title, desc, body, faqs):
 {footer}
 
 <script src="/site.js?v=2" defer></script>
-<script src="/nav.js?v=3" defer></script>
+<script src="/nav.js?v=4" defer></script>
 <script src="/consent.js?v=2" defer></script>
 {ljs}</body>
 </html>

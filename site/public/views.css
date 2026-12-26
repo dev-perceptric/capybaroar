@@ -244,8 +244,8 @@
 .u-tab+.u-foot{border:0}
 
 /* ---------- Pricing: a line figure on each plan ---------- */
-.pz-fig{display:grid;place-items:center;height:172px;margin:-6px 0 -4px;overflow:hidden}
-.pz-fig .fg{width:236px}
+.pz-fig{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:172px;margin:-6px 0 -4px;overflow:hidden}
+.pz-fig .fg{width:min(236px,100%)}
 
 /* ---------- Pricing: each plan's list folds ---------- */
 .pz-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
@@ -273,8 +273,7 @@
 
 /* ---------- Feature, network and agent pages: tiles with a heading each, and the views that only they use ---------- */
 .v-tour{padding-block:88px 96px!important}
-.bt>article{display:flex;flex-direction:column;min-width:0;padding:28px;overflow:hidden;border-radius:16px;background:var(--panel);box-shadow:var(--sh-rest)}
-.bt>.bt-3{padding:24px}
+.bt>article{display:flex;flex-direction:column;min-width:0;padding:24px;overflow:hidden;border-radius:16px;background:var(--panel);box-shadow:var(--sh-rest)}
 .bt .tag{align-self:flex-start;width:max-content;margin:0 0 14px;max-width:none;font-size:13px;color:var(--ink-2)}
 .bt h2{max-width:720px;font-size:32px;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
 .bt h2 span{color:var(--head-2)}
@@ -286,7 +285,7 @@
 ul.bt-f{list-style:none}
 .bt-f>li{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
 .bt-f>li .ico{flex:none;margin-top:2px}
-.bt>.bt-s{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px}
+.bt>.bt-s{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:40px;align-items:center}
 .bt>.bt-s.fl{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
 .bt-s.fl .bt-tx{order:2}
 .bt-s .bt-f{flex-direction:column;gap:10px;font-size:15px}
@@ -606,7 +605,7 @@ ul.bt-f{list-style:none}
 .a-flow .a-calls{align-self:stretch;margin-top:auto;background:var(--panel)}
 .a-flow .a-drop+.a-node{margin-bottom:24px}
 /* setup */
-.a-setup .bt>article{gap:0;padding:24px}
+.a-setup .bt>article{gap:0}
 .a-setup h3{margin-top:18px}
 .a-setup .bt-ui{flex:none;min-height:0}
 .a-setup .a-note{margin-top:auto;padding-top:16px;font-size:13.5px}
@@ -656,7 +655,7 @@ ul.bt-f{list-style:none}
 }
 @media (max-width:760px){
   .v-tour{padding-block:56px 64px!important}
-  .bt>article,.bt>.bt-3{padding:20px 16px}
+  .bt>article{padding:20px 16px}
   .bt h2,.bt .bt-3 h2{font-size:26px}
   .bt-s .bt-f{flex-direction:column}
   .bt-s .bt-ui,.bt-3 .bt-ui{min-height:0}
@@ -750,7 +749,7 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 
 /* ---------- Calm: fewer words, more room ---------- */
 .v-tour .bt h2+p,.bt h3+p{color:var(--gray)}
-.bt>article>.bt-ui{margin-top:24px}
+.bt>article:not(.bt-s)>.bt-ui{margin-top:24px}
 .h-more{margin-top:32px}
 .pz-big{margin-top:12px;text-align:center;font-size:14px;color:var(--gray)}
 .pz-big a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -769,6 +768,12 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
 .credit-more .scroll{margin-top:20px}
 .every li>div{align-self:center}
 @media (min-width:561px) and (max-width:900px){.related.rf:has(li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}.related.rf a{padding:16px 12px 20px}.related.rf .fg{width:min(150px,100%)}}
+/* Five cards on a tablet: three, then two that fill the row */
+@media (min-width:561px) and (max-width:1080px){
+  .related.rf:has(>li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .related.rf:has(>li:nth-child(5):last-child)>li{grid-column:span 2}
+  .related.rf:has(>li:nth-child(5):last-child)>li:nth-child(n+4){grid-column:span 3}
+}
 @media (max-width:560px){
   .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .pr-card{padding:14px!important}
