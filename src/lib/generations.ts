@@ -185,10 +185,10 @@ async function usageOf(workspaceId: string): Promise<GenUse> {
   return { open: count ?? 0 };
 }
 
-/** The workspace's credits: this period's plan credits and what's left in all (plan and bought). */
-export async function aiCreditsOf(workspaceId: string): Promise<{ total: number; left: number }> {
+/** The workspace's credits: this period's plan credits and what's left in all (plan and bought). ai: the plan has AI. */
+export async function aiCreditsOf(workspaceId: string): Promise<{ ai: boolean; total: number; left: number }> {
   const c = await creditsOf(workspaceId);
-  return { total: c.planTotal, left: c.left };
+  return { ai: c.ai, total: c.planTotal, left: c.left };
 }
 
 export type Started = Generation & { creditsLeft: number };

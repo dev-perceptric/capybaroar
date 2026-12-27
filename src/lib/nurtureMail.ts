@@ -2,6 +2,7 @@
 // scripts/nurture-previews.ts run it. Each email opens with a yellow hero (the brand's one accent, always a fill with
 // ink on it): a kicker, the title and one big visual. Then one short list on white and the dark gray pill button.
 // Built for mail apps: tables, inline styles, a PNG wordmark, light only. Which one goes out when: nurturePlan.ts.
+import { PLANS } from "./plans";
 
 const FONT = "Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const INK = "#0A0A0A";
@@ -287,7 +288,8 @@ export function bioMail(b: { name: string; url: string }, f: Foot): Mail {
   );
 }
 
-export function endingMail(e: { days: number; ends: Date; channels: number; url: string }, f: Foot): Mail {
+/** free: the workspace is from when there was a Free plan, which it falls back to. Without one it needs a plan to go on. */
+export function endingMail(e: { days: number; ends: Date; channels: number; free: boolean; url: string }, f: Foot): Mail {
   const left = plural(e.days, "day");
   return mail(
     {
@@ -298,33 +300,40 @@ export function endingMail(e: { days: number; ends: Date; channels: number; url:
       sub: `Your trial ends ${day(e.ends)}. Your posts stay either way.`,
       visual: big(String(e.days), `${e.days === 1 ? "day" : "days"} of Pro left`),
       body:
-        label("Free doesn't include") +
-        tagged([
+        label(e.free ? "Free doesn't include" : "Pick a plan to keep") +
+        tagged(e.free ? [
           { main: "Capy's writing, images and videos", tag: "Creator", tone: "gray" },
           { main: e.channels > 3 ? `More than 3 channels (you have ${e.channels})` : "More than 3 channels", tag: "Creator", tone: "gray" },
           { main: "More than 30 posts a month", tag: "Creator", tone: "gray" },
           { main: "Approvals, reports and a team", tag: "Pro", tone: "gray" },
+        ] : [
+          { main: "Posting and scheduling", tag: "Creator", tone: "gray" },
+          { main: "Your AI, and Capy's pictures and videos", tag: "Creator", tone: "gray" },
+          { main: e.channels > PLANS.creator.channels ? `More than ${PLANS.creator.channels} channels (you have ${e.channels})` : `More than ${PLANS.creator.channels} channels`, tag: e.channels > PLANS.pro.channels ? "Agency" : "Pro", tone: "gray" },
+          { main: "Approvals and reports", tag: "Pro", tone: "gray" },
         ]),
       button: { label: "Pick a plan", url: e.url },
-      text: [`Your Pro trial ends ${day(e.ends)}.`, "Free doesn't include AI, more than 3 channels, more than 30 posts a month, approvals, reports or a team."],
+      text: [`Your Pro trial ends ${day(e.ends)}.`, e.free ? "Free doesn't include AI, more than 3 channels, more than 30 posts a month, approvals, reports or a team." : `Pick a plan to keep posting. Plans start at $${PLANS.creator.price} a month.`],
     },
     f,
   );
 }
 
-export function overMail(o: { cols: string[]; rows: { label: string; values: string[] }[]; pick: number; price: number; url: string; stayUrl: string }, f: Foot): Mail {
+/** stayUrl: where someone from the old plans goes to stay on Free, or null when there's no Free plan to stay on. */
+export function overMail(o: { cols: string[]; rows: { label: string; values: string[] }[]; pick: number; price: number; url: string; stayUrl: string | null }, f: Foot): Mail {
+  const now = o.stayUrl ? "You're on Free now. Nothing was deleted." : "Pick a plan to keep posting. Nothing was deleted.";
   return mail(
     {
       subject: "Your Pro trial ended. Your posts are safe.",
-      preheader: "You're on Free now. Nothing was deleted.",
+      preheader: now,
       kicker: "Trial over",
       title: "Your trial ended. Your posts are safe.",
-      sub: "You're on Free now. Nothing was deleted.",
-      visual: big("Free", "is where you are now"),
+      sub: now,
+      ...(o.stayUrl ? { visual: big("Free", "is where you are now") } : {}),
       body: compare(o.cols, o.rows, o.pick),
       button: { label: `Get ${o.cols[o.pick]}, $${n(o.price)} a month`, url: o.url },
-      after: note(`<a href="${esc(o.stayUrl)}" style="color:${BODY};text-decoration:underline">Stay on Free</a>&nbsp;&nbsp;Two months free when you pay yearly.`),
-      text: ["You're on Free now. Nothing was deleted.", o.cols.join(" | "), ...o.rows.map((r) => `${r.label}: ${r.values.join(" | ")}`)],
+      after: note(`${o.stayUrl ? `<a href="${esc(o.stayUrl)}" style="color:${BODY};text-decoration:underline">Stay on Free</a>&nbsp;&nbsp;` : ""}Two months free when you pay yearly.`),
+      text: [now, o.cols.join(" | "), ...o.rows.map((r) => `${r.label}: ${r.values.join(" | ")}`)],
     },
     f,
   );

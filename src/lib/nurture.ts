@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { sendBuiltMail, mailReady } from "./alerts";
-import { effectivePlan, onTrial, PAID, PLANS, trialDaysLeft, type PlanId } from "./billing";
+import { effectivePlan, onTrial, PAID, PLANS, trialDaysLeft, type Billing, type PlanId } from "./billing";
 import { appUrl } from "./channels";
 import { creditsOf } from "./credits";
 import { aiMail, awayMail, bioMail, channelMail, endingMail, firstPostMail, helpMail, liveMail, overMail, welcomeMail, type Foot, type Mail, type Sign } from "./nurtureMail";
@@ -85,7 +85,7 @@ const line = (text: string | null) => {
   return t ? (t.length > 60 ? `${t.slice(0, 57).trimEnd()}...` : t) : "A post";
 };
 
-type Ws = { id: string; name: string; timezone: string | null; created_at: string; queue: unknown; plan: PlanId; plan_status: string | null; trial_ends_at: string | null };
+type Ws = { id: string; name: string; timezone: string | null; created_at: string; queue: unknown; plan: PlanId; plan_status: string | null; trial_ends_at: string | null } & Pick<Billing, "old_plans_at">;
 type Owner = { user_id: string; tips?: boolean; created_at: string };
 type Db = ReturnType<typeof adminClient>;
 
@@ -208,11 +208,11 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
       return (f) => bioMail({ name: w.name, url: `${app}/bio` }, f);
     case "ending":
       if (!Number.isFinite(c.trialEnd)) return null;
-      return (f) => endingMail({ days: trialDaysLeft(w), ends: new Date(c.trialEnd), channels: c.channels, url: `${app}/settings?tab=billing` }, f);
+      return (f) => endingMail({ days: trialDaysLeft(w), ends: new Date(c.trialEnd), channels: c.channels, free: !!w.old_plans_at, url: `${app}/settings?tab=billing` }, f);
     case "over": {
-      const cols: PlanId[] = ["solo", "creator", "pro"];
+      const cols: PlanId[] = ["creator", "pro", "agency"];
       const unlimited = (v: number | null) => (v === null ? "Unlimited" : String(v));
-      const pick = c.channels > PLANS.creator.channels ? 2 : c.channels > PLANS.solo.channels ? 1 : 0;
+      const pick = c.channels > PLANS.pro.channels ? 2 : c.channels > PLANS.creator.channels ? 1 : 0;
       return (f) =>
         overMail(
           {
@@ -220,14 +220,14 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
             rows: [
               { label: "Channels", values: cols.map((p) => String(PLANS[p].channels)) },
               { label: "Posts a month", values: cols.map((p) => unlimited(PLANS[p].postsPerMonth)) },
-              { label: "AI credits a month", values: cols.map((p) => (PLANS[p].aiCredits ? PLANS[p].aiCredits.toLocaleString("en-US") : "None")) },
+              { label: "Brands", values: cols.map((p) => unlimited(PLANS[p].brands)) },
               { label: "Team", values: cols.map((p) => (PLANS[p].members == null ? "Unlimited" : PLANS[p].members === 1 ? "Just you" : String(PLANS[p].members))) },
               { label: "Price a month", values: cols.map((p) => `$${PLANS[p].price}`) },
             ],
             pick,
             price: PLANS[cols[pick]].price,
             url: `${app}/settings?tab=billing`,
-            stayUrl: `${app}/calendar`,
+            stayUrl: w.old_plans_at ? `${app}/calendar` : null,
           },
           f,
         );
@@ -251,7 +251,7 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
 export async function sendNurture(): Promise<number> {
   if (!mailReady() || process.env.NURTURE_OFF?.trim() === "1") return 0;
   const db = adminClient();
-  const { data: list, error } = await db.from("workspaces").select("id, name, timezone, created_at, queue, plan, plan_status, trial_ends_at").gte("created_at", start()).is("deleting_at", null).order("created_at");
+  const { data: list, error } = await db.from("workspaces").select("id, name, timezone, created_at, queue, plan, plan_status, trial_ends_at, old_plans_at").gte("created_at", start()).is("deleting_at", null).order("created_at");
   if (error) {
     console.error("nurture:", error.message);
     return 0;

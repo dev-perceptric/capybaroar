@@ -276,3 +276,26 @@ test("ledger rows must have the right sign, and only the server role may call th
   assert.equal(one(`select has_function_privilege('service_role', 'public.credit_settle(uuid, text, int, text, uuid)', 'execute')`), "t");
   assert.equal(one(`select relrowsecurity from pg_class where relname = 'credit_entries'`), "t");
 });
+
+test("061: workspaces from before keep the old plans, new ones don't, and running it again changes nothing", { skip }, () => {
+  const before = newWs("creator");
+  const migration = readFileSync(join(import.meta.dirname, "../supabase/migrations/061_new_plans.sql"), "utf8");
+  const apply = () => execFileSync(psqlBin!, ["-h", dir, "-p", String(port), "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-q"], { input: migration, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
+  const old = (id: string) => one(`select old_plans_at is not null from public.workspaces where id = '${id}'`);
+  apply();
+  const after = newWs("creator");
+  assert.deepEqual([old(before), old(after)], ["t", "f"]);
+  apply();
+  assert.deepEqual([old(before), old(after)], ["t", "f"]);
+});
+
+test("pay as you go: with no plan credits, a spend comes from bought ones, and a brand's limit starts fresh each month", { skip }, () => {
+  const ws = newWs("agency");
+  const brand = one(`insert into public.brands (workspace_id, credit_limit) values ('${ws}', 50) returning id`)!;
+  assert.throws(() => take(ws, "gen:none", 1, "2027-01-10"), /out_of_credits/);
+  grantLot(ws, "topup:1", 1000);
+  assert.equal(take(ws, "gen:jan", 50, "2027-01-10", { brand }), 50);
+  assert.throws(() => take(ws, "gen:more", 1, "2027-01-10", { brand }), /brand_limit/);
+  assert.equal(take(ws, "gen:feb", 50, "2027-02-10", { brand }), 50);
+  assert.deepEqual(left(ws, "2027-02-10"), [0, 900]);
+});

@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import { adminClient } from "./supabase/server";
 import { NO_AI, PLANS, effectivePlan, getBilling, monthStart, onTrial, stripe, type Billing, type PlanId } from "./billing";
+import { planTable } from "./plans";
 import { ApiError } from "./api/input";
 import { emailsOf, sendEmail } from "./alerts";
 import { appUrl } from "./channels";
@@ -47,7 +48,8 @@ const now = () => new Date();
 /** The period a workspace's plan credits are in, from its billing row. */
 export function periodOfBilling(ws: Billing, at = now()): PeriodInfo & { plan: PlanId } {
   const plan = effectivePlan(ws);
-  const info = periodFor({ credits: PLANS[plan].aiCredits, trial: onTrial(ws), anchor: ws.credit_anchor ?? ws.current_period_end ?? ws.created_at }, at);
+  const { ai, aiCredits } = planTable(ws)[plan];
+  const info = periodFor({ ai, credits: aiCredits, trial: onTrial(ws), anchor: ws.credit_anchor ?? ws.current_period_end ?? ws.created_at }, at);
   return { ...info, plan };
 }
 

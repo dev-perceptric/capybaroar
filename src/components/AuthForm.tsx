@@ -35,7 +35,7 @@ const SUBMIT = {
 };
 const TITLES: Record<Exclude<Mode, "mfa">, [string, string]> = {
   login: ["Welcome back.", "Sign in to your calendar."],
-  signup: ["Create your account.", "Free plan, no card needed."],
+  signup: ["Create your account.", "14 days free, no card needed."],
   link: ["Sign in with email.", "We'll send a link and a code."],
   forgot: ["Reset your password.", "We'll email you a link."],
   reset: ["Choose a new password.", "Then you're back in."],

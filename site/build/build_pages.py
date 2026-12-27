@@ -590,7 +590,7 @@ inbox_faq = [
     ('Which networks does the inbox cover?', 'Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon. LinkedIn profiles, TikTok, Pinterest and Discord are for posting only.'),
     ('Does it include direct messages?', 'Yes, for Instagram, Facebook and Mastodon. The other networks bring comments, replies and mentions.'),
     ('Can I reply from Capybaroar?', 'Yes. Your reply goes out on the network as your account, in the same thread.'),
-    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. Suggested replies come with every plan.'),
+    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. It works on every plan and uses 4 credits a draft.'),
     ('Can my team share the inbox?', 'Yes. Everyone in the workspace sees the same threads, and each brand sees its own channels.'),
     ('Is the inbox on every plan?', 'Yes. Every plan includes the inbox for all your channels.'),
 ]

@@ -45,19 +45,20 @@ export type PlanAhead = { id: PlanId; name: string; price: number; line: string;
 /** Everything this plan doesn't have yet, grouped by the first plan that has it, cheapest plan first. Plans that add
  *  nothing are left out. Empty on the top plan. */
 export function plansAhead(plans: Record<PlanId, Plan>, current: PlanId): PlanAhead[] {
-  const above = ORDER.slice(ORDER.indexOf(current) + 1);
+  const above = ORDER.slice(ORDER.indexOf(current) + 1).filter((id) => plans[id].sold);
   return above.flatMap((id) => {
     const p = plans[id];
-    const below = ORDER.slice(0, ORDER.indexOf(id)).map((x) => plans[x]);
+    // A plan nobody can pick only counts when it is the one they have.
+    const below = ORDER.slice(0, ORDER.indexOf(id)).filter((x) => plans[x].sold || x === current || x === "free").map((x) => plans[x]);
     const perks = PERKS.filter((k) => k.has(p) && !below.some(k.has)).map((k): LockedPerk => ({ key: k.key, short: k.short, title: k.title(p), lead: k.lead(p), plan: id, planName: p.name, price: p.price }));
     return perks.length ? [{ id, name: p.name, price: p.price, line: planLine(p), perks }] : [];
   });
 }
 
-/** "30 channels, unlimited team, 2,500 AI credits a month" */
+/** "5 channels, unlimited team", with the monthly AI credits on the plans that have them. */
 function planLine(p: Plan) {
   const team = p.members == null ? "unlimited team" : p.members === 1 ? "just you" : `a team of ${n(p.members)}`;
-  return [`${n(p.channels)} channels`, team, ...(p.ai ? [`${n(p.aiCredits)} AI credits a month`] : [])].join(", ");
+  return [`${n(p.channels)} channels`, team, ...(p.aiCredits ? [`${n(p.aiCredits)} AI credits a month`] : [])].join(", ");
 }
 
 /** The sidebar's line: "Reports, Approvals and 4 more". */

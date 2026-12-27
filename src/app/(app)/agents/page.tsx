@@ -66,5 +66,5 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
       }),
     );
   }
-  return <AgentChat chatId={mine ? (chat ?? null) : null} title={(mine?.title as string | undefined) ?? null} messages={shown} ai={ai} credits={credits && credits.total + credits.left > 0 ? credits.left : null} />;
+  return <AgentChat chatId={mine ? (chat ?? null) : null} title={(mine?.title as string | undefined) ?? null} messages={shown} ai={ai} credits={credits?.ai ? credits.left : null} />;
 }

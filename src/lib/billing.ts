@@ -4,7 +4,7 @@ import Stripe from "stripe";
 import { adminClient } from "./supabase/server";
 import { NO_AI } from "./creditRules";
 import { plansAhead, type PlanAhead } from "./perks";
-import { PLANS, type Plan, type PlanId } from "./plans";
+import { PLANS, movesToNewPlans, planTable, plansOffered, type Plan, type PlanId } from "./plans";
 
 export type Interval = "month" | "year";
 
@@ -15,12 +15,11 @@ export const isPlan = (v: unknown): v is PlanId => typeof v === "string" && v in
 
 export const TRIAL_DAYS = 14;
 
-export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; created_at: string };
+export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; old_plans_at: string | null; created_at: string };
 
-const COLUMNS = "plan, plan_status, stripe_customer_id, stripe_subscription_id, trial_ends_at, current_period_end, billing_interval, credit_anchor, created_at";
-
-// The columns from before 025, so the app keeps working in the minutes between a deploy and its migration.
-const OLD_COLUMNS = "plan, plan_status, stripe_customer_id, stripe_subscription_id, trial_ends_at, current_period_end, created_at";
+// The columns from before 061, so the app keeps working in the minutes between a deploy and its migration.
+const OLD_COLUMNS = "plan, plan_status, stripe_customer_id, stripe_subscription_id, trial_ends_at, current_period_end, billing_interval, credit_anchor, created_at";
+const COLUMNS = `${OLD_COLUMNS}, old_plans_at`;
 
 export async function getBilling(workspaceId: string): Promise<Billing> {
   const db = adminClient();
@@ -29,7 +28,8 @@ export async function getBilling(workspaceId: string): Promise<Billing> {
   if (error.code !== "42703") throw new Error(error.message);
   const old = await db.from("workspaces").select(OLD_COLUMNS).eq("id", workspaceId).single();
   if (old.error) throw new Error(old.error.message);
-  return { ...(old.data as unknown as Billing), billing_interval: null, credit_anchor: null };
+  // Every workspace from before 061 is on the old plans.
+  return { ...(old.data as unknown as Billing), old_plans_at: (old.data as unknown as Billing).created_at };
 }
 
 export const onTrial = (ws: Pick<Billing, "plan" | "trial_ends_at">) => ws.plan === "free" && !!ws.trial_ends_at && new Date(ws.trial_ends_at).getTime() > Date.now();
@@ -42,17 +42,21 @@ export function effectivePlan(ws: Pick<Billing, "plan" | "trial_ends_at">): Plan
   return onTrial(ws) ? "pro" : "free";
 }
 
-export type PlanView = { name: string; trial: boolean; ahead: PlanAhead[] };
+/** none: the trial is over and no plan was picked. */
+export type PlanView = { name: string; none: boolean; trial: boolean; ahead: PlanAhead[] };
 
 /** What the app shows about the plan: its name and what the plans above it add (perks.ts). Read once per page, for the
  *  sidebar, the lock chips and More to try. */
 export const planView = cache(async (workspaceId: string): Promise<PlanView> => {
   const ws = await getBilling(workspaceId);
   const id = effectivePlan(ws);
-  return { name: PLANS[id].name, trial: onTrial(ws), ahead: plansAhead(PLANS, id) };
+  return { name: planTable(ws)[id].name, none: id === "free" && !ws.old_plans_at, trial: onTrial(ws), ahead: plansAhead(plansOffered(ws), id) };
 });
 
-export const limitsOf = async (workspaceId: string) => PLANS[effectivePlan(await getBilling(workspaceId))];
+export const limitsOf = async (workspaceId: string) => {
+  const ws = await getBilling(workspaceId);
+  return planTable(ws)[effectivePlan(ws)];
+};
 
 /** Throws when connecting these accounts would pass the plan's channel limit. `adding` counts only new accounts. */
 export async function assertCanAddChannel(workspaceId: string, adding: number) {
@@ -60,6 +64,7 @@ export async function assertCanAddChannel(workspaceId: string, adding: number) {
   const limits = await limitsOf(workspaceId);
   const { count, error } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
+  if (!limits.channels) throw new Error("Your trial has ended. Pick a plan to connect accounts.");
   if ((count ?? 0) + adding > limits.channels) throw new Error(`Your plan allows ${limits.channels} channels. Upgrade to add more.`);
 }
 
@@ -107,10 +112,13 @@ export async function postsThisMonth(workspaceId: string, exceptId?: string) {
   return count ?? 0;
 }
 
+const NO_PLAN = "Your trial has ended. Pick a plan to keep posting.";
+
 /** Throws when the plan's monthly post limit is used up. */
 export async function assertCanSchedule(workspaceId: string, editingId?: string) {
   const limits = await limitsOf(workspaceId);
   if (limits.postsPerMonth == null) return;
+  if (!limits.postsPerMonth) throw new Error(NO_PLAN);
   if ((await postsThisMonth(workspaceId, editingId)) >= limits.postsPerMonth) throw new Error(`Your plan allows ${limits.postsPerMonth} scheduled posts a month. Upgrade to schedule more.`);
 }
 
@@ -118,6 +126,7 @@ export async function assertCanSchedule(workspaceId: string, editingId?: string)
 export async function assertCanScheduleMany(workspaceId: string, n: number) {
   const limits = await limitsOf(workspaceId);
   if (limits.postsPerMonth == null || n <= 0) return;
+  if (!limits.postsPerMonth) throw new Error(`${NO_PLAN} You can still save these as drafts.`);
   const left = Math.max(0, limits.postsPerMonth - (await postsThisMonth(workspaceId)));
   if (n > left) throw new Error(`Your plan allows ${limits.postsPerMonth} scheduled posts a month and ${left} are left. Upgrade to schedule more, or save these as drafts.`);
 }
@@ -214,7 +223,18 @@ export async function applySubscription(sub: Stripe.Subscription, workspaceHint?
       credit_anchor: live ? anchor : null,
     })
     .eq("id", workspaceId);
-  if (error) console.error("stripe: workspace update failed", workspaceId, error.message);
+  if (error) {
+    console.error("stripe: workspace update failed", workspaceId, error.message);
+    return;
+  }
+  // A subscription from after the plans changed gets the new ones. One from before keeps the old ones, however often it
+  // changes, lapses or renews.
+  if (!live) return;
+  const created = new Date(sub.created * 1000);
+  const { data: terms } = await db.from("workspaces").select("old_plans_at").eq("id", workspaceId).maybeSingle();
+  if (!terms || !movesToNewPlans(terms as { old_plans_at: string | null }, created)) return;
+  const { error: e2 } = await db.from("workspaces").update({ old_plans_at: null }).eq("id", workspaceId);
+  if (e2) console.error("stripe: moving to the new plans failed", workspaceId, e2.message);
 }
 
 /** How many of these accounts aren't connected yet (reconnecting doesn't count against the limit). */

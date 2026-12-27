@@ -87,14 +87,15 @@ export const TRIAL_PERIOD = "trial";
 export type PeriodInfo = { period: string; total: number; refillAt: string | null };
 
 /** The plan-credit period a workspace is in now and what it comes to. A trial is one period of TRIAL_CREDITS; a
- *  paid plan refills monthly from its anchor (the subscription's start, else its renewal date, else the day the
- *  workspace was made); a plan without credits has none. */
-export function periodFor(o: { credits: number; trial: boolean; anchor: string | null }, now: Date): PeriodInfo {
-  if (o.credits <= 0) return { period: "none", total: 0, refillAt: null };
+ *  plan with AI has monthly periods from its anchor (the subscription's start, else its renewal date, else the day the
+ *  workspace was made), which brand limits count by even when the plan has no credits of its own; without AI there's
+ *  no period. */
+export function periodFor(o: { ai: boolean; credits: number; trial: boolean; anchor: string | null }, now: Date): PeriodInfo {
   if (o.trial) return { period: TRIAL_PERIOD, total: TRIAL_CREDITS, refillAt: null };
+  if (!o.ai) return { period: "none", total: 0, refillAt: null };
   const a = o.anchor ? new Date(o.anchor) : null;
   const p = periodOf(a && !Number.isNaN(a.getTime()) ? a : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)), now);
-  return { period: p.key, total: o.credits, refillAt: p.next.toISOString() };
+  return { period: p.key, total: o.credits, refillAt: o.credits > 0 ? p.next.toISOString() : null };
 }
 
 /** What a period's plan credits should come to, and the grant still owed: an upgrade mid-period adds the difference

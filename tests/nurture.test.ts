@@ -72,7 +72,7 @@ const all = {
   live: liveMail({ published: 1, channels: 2, scheduled: 4, next: [{ line: "Our spring menu is here", when: "Thu 9:00 AM" }], url }, foot),
   ai: aiMail({ credits: 200, url }, foot),
   bio: bioMail({ name: "Northwind", url }, foot),
-  ending: endingMail({ days: 3, ends: new Date("2026-12-02T12:00:00Z"), channels: 5, url }, foot),
+  ending: endingMail({ days: 3, ends: new Date("2026-12-02T12:00:00Z"), channels: 5, free: true, url }, foot),
   over: overMail({ cols: ["Free", "Creator", "Pro"], rows: [{ label: "Channels", values: ["3", "8", "30"] }], pick: 1, price: 29, url, stayUrl: url }, foot),
   help: helpMail({ url, sign: { name: "Sam Reed", role: "Founder" } }, foot),
   away: awayMail({ lastPost: "23 days ago", published: 14, slots: ["Tue 9:00 AM"], url }, foot),
@@ -100,4 +100,14 @@ test("the emails carry the workspace's real numbers", () => {
   assert.match(all.over.html, /Get Creator, \$29 a month/);
   assert.match(all.help.html, />SR</);
   assert.match(all.away.text, /14 posts last month, 0 scheduled now\./);
+});
+
+test("without a Free plan to fall back to, the trial emails say to pick a plan", () => {
+  const ending = endingMail({ days: 3, ends: new Date("2026-12-02T12:00:00Z"), channels: 5, free: false, url }, foot);
+  const over = overMail({ cols: ["Creator", "Pro", "Agency"], rows: [], pick: 1, price: 49, url, stayUrl: null }, foot);
+  assert.match(ending.text, /Pick a plan to keep posting\. Plans start at \$29 a month\./);
+  assert.match(ending.html, /More than 3 channels \(you have 5\)/);
+  assert.match(over.text, /Pick a plan to keep posting\. Nothing was deleted\./);
+  for (const m of [ending, over]) assert.doesNotMatch(m.html + m.text, /on Free|Free doesn/);
+  assert.match(all.over.html, /Stay on Free/);
 });

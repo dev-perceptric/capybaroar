@@ -3,9 +3,11 @@
 // copy are the plan table's own.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PLANS, type Plan, type PlanId } from "../src/lib/plans";
+import { OLD_PLANS, PLANS as NOW, type Plan, type PlanId } from "../src/lib/plans";
 import { perksLine, plansAhead } from "../src/lib/perks";
 
+// The old table has all four plans, so it covers every perk. The plans sold now have their own test below.
+const PLANS = OLD_PLANS;
 const shown = (id: PlanId, plans = PLANS) => Object.fromEntries(plansAhead(plans, id).map((p) => [p.id, p.perks.map((k) => k.key)]));
 
 const SOLO = ["ai", "posts", "badge"];
@@ -54,4 +56,10 @@ test("the sidebar's line names two and counts the rest", () => {
   assert.equal(perksLine(plansAhead(PLANS, "creator")), "Reports, approvals and 4 more");
   assert.equal(perksLine([{ ...plansAhead(PLANS, "pro")[0], perks: plansAhead(PLANS, "pro")[0].perks.slice(0, 2) }]), "Your logo on reports and credit limits");
   assert.equal(perksLine([]), "");
+});
+
+test("the plans sold now: Solo never shows, and no monthly credits are promised", () => {
+  assert.deepEqual(shown("free", NOW), { creator: ["ai", "posts", "badge", "team"], pro: PRO, agency: ["channels", ...AGENCY] });
+  assert.deepEqual(plansAhead(NOW, "creator").map((p) => p.line), ["5 channels, unlimited team", "30 channels, unlimited team"]);
+  assert.deepEqual(plansAhead(NOW, "agency"), []);
 });

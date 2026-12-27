@@ -34,7 +34,7 @@ const FIGURE: Record<PerkKey, FigureName> = {
 };
 
 type Perks = { plan: PlanView; canUpgrade: boolean; peek: (key: PerkKey) => void };
-const NONE: Perks = { plan: { name: "", trial: false, ahead: [] }, canUpgrade: false, peek: () => {} };
+const NONE: Perks = { plan: { name: "", none: false, trial: false, ahead: [] }, canUpgrade: false, peek: () => {} };
 const PerksContext = createContext<Perks>(NONE);
 
 /** Gives every screen the locked list and draws the one peek dialog. `plan` is null when it couldn't be read: nothing
@@ -179,7 +179,7 @@ export function MoreView() {
               There&apos;s more here <span className="text-muted">when you&apos;re ready for it.</span>
             </h2>
             <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted max-sm:mx-auto">
-              {plan.trial ? `Your trial includes everything in ${plan.name}. Here's what the plan above it adds.` : `You're on ${plan.name}. Here's what each plan above it adds, and your posts and channels stay as they are when you move up.`}
+              {plan.trial ? `Your trial includes everything in ${plan.name}. Here's what the plan above it adds.` : plan.none ? "Your trial has ended. Here's what each plan comes with, and your posts and channels are all still here." : `You're on ${plan.name}. Here's what each plan above it adds, and your posts and channels stay as they are when you move up.`}
             </p>
           </div>
           <Hairline name="padlock" className="max-w-[300px] shrink-0" />

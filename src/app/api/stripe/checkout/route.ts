@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { canManage, getCtx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/channels";
-import { PAID, getBilling, priceFor, stripe, type Interval, type PlanId } from "@/lib/billing";
+import { PLANS, getBilling, isPlan, priceFor, stripe, type Interval } from "@/lib/billing";
 
 // Start a subscription, monthly or yearly: make the Stripe customer once, then send the owner to Checkout.
 export async function POST(request: NextRequest) {
@@ -12,12 +12,17 @@ export async function POST(request: NextRequest) {
   const db = adminClient();
   if (!canManage(ctx.role)) return NextResponse.json({ error: "Only owners and admins can change the plan" }, { status: 403 });
   const body = (await request.json().catch(() => ({}))) as { plan?: string; interval?: string };
-  const plan = body.plan as PlanId;
+  const plan = isPlan(body.plan) && PLANS[body.plan].sold ? body.plan : null;
   const interval: Interval = body.interval === "year" ? "year" : "month";
-  const price = PAID.includes(plan) ? priceFor(plan, interval) : null;
-  if (!price) return NextResponse.json({ error: "Unknown plan" }, { status: 400 });
+  const price = plan ? priceFor(plan, interval) : null;
+  if (!plan || !price) return NextResponse.json({ error: "Unknown plan" }, { status: 400 });
   try {
     const ws = await getBilling(ctx.workspaceId);
+    // A trial can have more accounts than the plan they pick: say so before they pay.
+    const { count, error: counting } = await db.from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", ctx.workspaceId);
+    if (counting) throw new Error(counting.message);
+    const { name, channels } = PLANS[plan];
+    if ((count ?? 0) > channels) return NextResponse.json({ error: `${name} has ${channels} channels and you have ${count} connected. Remove ${count! - channels} or pick a bigger plan.` }, { status: 400 });
     let customer = ws.stripe_customer_id;
     if (!customer) {
       const c = await s.customers.create({ email: ctx.email, name: ctx.workspaceName, metadata: { workspace_id: ctx.workspaceId } });

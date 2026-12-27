@@ -7,6 +7,7 @@ import type { ApiInfo } from "@/components/ApiSettings";
 import { canManage, getCtx, type Ctx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { PLANS, billingReady, effectivePlan, getBilling, postsThisMonth, seatsUsed, trialDaysLeft, type PlanId } from "@/lib/billing";
+import { planTable, plansOffered } from "@/lib/plans";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
 import { PACKS } from "@/lib/creditRules";
 import { modelOf } from "@/lib/genRules";
@@ -125,9 +126,11 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
   // Who made each credit entry: only the people in the history are looked up, not every member.
   const people = [...new Set(history.map((h) => h.userId).filter((x): x is string => !!x))];
   const names = Object.fromEntries(await Promise.all(people.map(async (id) => [id, (await emailsOf([id]).catch(() => []))[0] ?? null] as const)));
+  const offered = plansOffered(ws);
+  const id = effectivePlan(ws);
   return {
     plan: ws.plan,
-    effective: effectivePlan(ws),
+    own: { id, ...planTable(ws)[id] },
     status: ws.plan_status,
     interval: ws.billing_interval,
     trialDays: trialDaysLeft(ws),
@@ -135,7 +138,8 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     paying: ws.plan !== "free" && !!ws.stripe_subscription_id,
     ready: billingReady(),
     canManage: true,
-    plans: (Object.keys(PLANS) as PlanId[]).filter((id) => id !== "free" || ws.plan === "free").map((id) => ({ id, ...PLANS[id] })),
+    // The plan they have is always there, even when it isn't sold any more.
+    plans: (Object.keys(offered) as PlanId[]).filter((p) => offered[p].sold || (p === ws.plan && p !== "free")).map((p) => ({ id: p, ...offered[p] })),
     usage: { channels: channels.count ?? 0, posts, members: seats, brands: brands.length },
     credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, refillAt: credits.refillAt } : null,
     packs: PACKS.map((p) => ({ credits: p.credits, price: p.price })),

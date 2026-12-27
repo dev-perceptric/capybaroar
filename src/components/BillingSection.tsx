@@ -13,11 +13,12 @@ import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
 type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
-export type PlanCard = { id: PlanId; name: string; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type PlanCard = { id: PlanId; name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
 
 export type BillingInfo = {
   plan: PlanId;
-  effective: PlanId;
+  /** The plan whose limits apply now (a trial is Pro). */
+  own: PlanCard;
   status: string | null;
   interval: "month" | "year" | null;
   trialDays: number;
@@ -46,7 +47,9 @@ async function go(path: string, body?: object) {
 export function BillingSection({ info }: { info: BillingInfo }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [interval, setBillingInterval] = useState<"month" | "year">(info.interval ?? "month");
-  const cur = info.plans.find((p) => p.id === info.effective)!;
+  const cur = info.own;
+  // The trial is over and no plan was picked, so there are no limits to count against.
+  const ended = cur.id === "free" && !cur.channels;
   const run = async (key: string, path: string, body?: object) => {
     setBusy(key);
     try {
@@ -61,8 +64,8 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     { label: "Posts this month", icon: <Send />, used: info.usage.posts, max: cur.postsPerMonth },
     { label: "Members", icon: <Users />, used: info.usage.members, max: cur.members },
   ];
-  const next = ORDER[ORDER.indexOf(info.plan) + 1];
-  const paid = info.effective !== "free" && info.plan !== "free";
+  const next = info.plans.find((p) => ORDER.indexOf(p.id) > ORDER.indexOf(info.plan))?.id;
+  const paid = cur.id !== "free" && info.plan !== "free";
   return (
     <>
       <PaneHead title="Billing">
@@ -73,10 +76,11 @@ export function BillingSection({ info }: { info: BillingInfo }) {
           </Button>
         ) : null}
       </PaneHead>
-      {(info.paying && info.interval) || info.trialDays > 0 || info.status === "past_due" || (info.paying && info.periodEnd) ? (
+      {(info.paying && info.interval) || ended || info.trialDays > 0 || info.status === "past_due" || (info.paying && info.periodEnd) ? (
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           {info.paying && info.interval ? <Badge>{info.interval === "year" ? "Yearly" : "Monthly"}</Badge> : null}
           {info.trialDays > 0 ? <Badge tone="yellow">{cur.name} trial, {info.trialDays} {info.trialDays === 1 ? "day" : "days"} left</Badge> : null}
+          {ended ? <Badge>Trial ended</Badge> : null}
           {info.status === "past_due" ? <Badge tone="red">Payment due</Badge> : null}
           {info.paying && info.periodEnd ? (
             <span className="flex items-center gap-1.5 text-muted">
@@ -91,8 +95,8 @@ export function BillingSection({ info }: { info: BillingInfo }) {
           label: u.label,
           icon: u.icon,
           value: fmtNum(u.used),
-          note: u.max == null ? "Unlimited" : `of ${limit(u.max)}`,
-          tone: u.max != null && u.used >= u.max ? ("red" as const) : undefined,
+          note: ended ? undefined : u.max == null ? "Unlimited" : `of ${limit(u.max)}`,
+          tone: !ended && u.max != null && u.used >= u.max ? ("red" as const) : undefined,
         }))}
       />
 
@@ -111,9 +115,9 @@ export function BillingSection({ info }: { info: BillingInfo }) {
           ]}
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className={`grid gap-3 ${info.plans.length > 3 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
         {info.plans.map((p) => {
-          const current = p.id === info.plan && (info.paying || p.id === "free");
+          const current = p.id === info.plan && info.paying;
           const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
           const primary = !info.paying && p.id === "pro";
           const price = interval === "year" ? p.yearly : p.price;
@@ -132,13 +136,13 @@ export function BillingSection({ info }: { info: BillingInfo }) {
                 <Has icon={<Layers />}>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</Has>
                 <Has icon={<Plug />}>{limit(p.channels)} channels</Has>
                 <Has icon={<Send />}>{p.postsPerMonth == null ? "Unlimited posts" : `${fmtNum(p.postsPerMonth)} posts a month`}</Has>
-                {p.ai ? <Has icon={<Coins />}>{fmtNum(p.aiCredits)} monthly credits</Has> : null}
+                {p.ai ? <Has icon={<Coins />}>{p.aiCredits ? `${fmtNum(p.aiCredits)} monthly credits` : "Pay-as-you-go AI"}</Has> : null}
                 {p.approvals ? <Has icon={<BadgeCheck />}>Approvals</Has> : null}
                 {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
                 {p.reports || p.whiteLabel ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
                 <Has icon={<Link2 />}>{p.bioBadgeOff ? "Bio page, no badge" : "Bio page"}</Has>
               </ul>
-              {info.ready && info.canManage && p.id !== "free" && !current && !info.paying && higher ? (
+              {info.ready && info.canManage && !current && !info.paying && higher ? (
                 <Button variant={primary ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/checkout", { plan: p.id, interval })}>
                   {busy === p.id ? <Loader /> : null}
                   Upgrade
@@ -199,8 +203,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
           title={<span className="tabular-nums">{fmtNum(c.left)} credits left</span>}
           sub={
             <span className="tabular-nums">
-              {fmtNum(c.planLeft)} of {fmtNum(c.planTotal)} from the plan
-              {c.bought ? `, ${fmtNum(c.bought)} bought` : ""}
+              {c.planTotal ? `${fmtNum(c.planLeft)} of ${fmtNum(c.planTotal)} from ${info.trialDays > 0 ? "the trial" : "the plan"}${c.bought ? `, ${fmtNum(c.bought)} bought` : ""}` : "For AI made in Capybaroar"}
               {c.refillAt ? `. Refills ${fmtDate(c.refillAt)}` : ""}
             </span>
           }

@@ -5,17 +5,42 @@ export type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
 /** Every plan's price and limits. Change the numbers here. null means unlimited. */
 /** members counts the team (owners, admins, editors); clients who only approve don't take a seat. null means unlimited. */
-/** free is no longer sold: it is where a workspace lands when its trial ends without a plan, and where older free accounts stay. */
-/** yearly: the price for a year (20% off). ai: the agent, AI writing and AI media; Free has none. */
-/** aiCredits: credits each month, refilled on the billing date (creditRules.ts has the price list). */
+/** sold: people can pick it. free is where a workspace lands when its trial ends without a plan. */
+/** yearly: the price for a year (20% off). ai: the agent, AI writing and AI media; without a plan there's none. */
+/** aiCredits: credits each month, refilled on the billing date. 0 on the plans sold now: AI is pay as you go, from
+ *  credit packs (creditRules.ts has the price list). */
 /** approvals: brands can ask for approval and clients can be invited. brandLimits: a credit limit for each brand. */
 /** reports: saved reports with share links and scheduled emails; whiteLabel: the agency's logo and color on them. */
-/** bioBadgeOff: link-in-bio pages may turn off "Made with Capybaroar" (on Free it always shows). */
-export type Plan = { name: string; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+/** bioBadgeOff: link-in-bio pages may turn off "Made with Capybaroar" (without a plan it always shows). */
+export type Plan = { name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+
+/** The plans sold now. The site shows the same numbers (site/build/sell.json, checked by tests/site.test.ts). */
 export const PLANS: Record<PlanId, Plan> = {
-  free: { name: "Free", price: 0, yearly: 0, members: 1, brands: 1, channels: 3, postsPerMonth: 30, ai: false, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: false },
-  solo: { name: "Solo", price: 15, yearly: 144, members: 1, brands: 1, channels: 5, postsPerMonth: null, ai: true, aiCredits: 300, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  creator: { name: "Creator", price: 29, yearly: 276, members: 3, brands: 1, channels: 10, postsPerMonth: null, ai: true, aiCredits: 1000, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  pro: { name: "Pro", price: 49, yearly: 468, members: null, brands: 5, channels: 30, postsPerMonth: null, ai: true, aiCredits: 2500, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
-  agency: { name: "Agency", price: 99, yearly: 948, members: null, brands: null, channels: 100, postsPerMonth: null, ai: true, aiCredits: 8000, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
+  free: { name: "No plan", sold: false, price: 0, yearly: 0, members: 1, brands: 1, channels: 0, postsPerMonth: 0, ai: false, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: false },
+  // Not sold. Here so a subscription moved to it in Stripe never gets more than Creator.
+  solo: { name: "Solo", sold: false, price: 15, yearly: 144, members: 1, brands: 1, channels: 3, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
+  creator: { name: "Creator", sold: true, price: 29, yearly: 276, members: 3, brands: 1, channels: 3, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
+  pro: { name: "Pro", sold: true, price: 49, yearly: 468, members: null, brands: 5, channels: 5, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
+  agency: { name: "Agency", sold: true, price: 99, yearly: 948, members: null, brands: null, channels: 30, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
 };
+
+/** The plans from before 061_new_plans.sql. Workspaces from that time keep them, and customers who pay can still move
+ *  between them. The yes-or-no features (ai, approvals, reports...) are the same in both tables, so code that only asks
+ *  about those reads PLANS (tests/plans.test.ts holds that). */
+export const OLD_PLANS: Record<PlanId, Plan> = {
+  free: { ...PLANS.free, name: "Free", channels: 3, postsPerMonth: 30 },
+  solo: { ...PLANS.solo, sold: true, channels: 5, aiCredits: 300 },
+  creator: { ...PLANS.creator, channels: 10, aiCredits: 1000 },
+  pro: { ...PLANS.pro, channels: 30, aiCredits: 2500 },
+  agency: { ...PLANS.agency, channels: 100, aiCredits: 8000 },
+};
+
+/** The table a workspace's own limits and credits come from. */
+export const planTable = (ws: { old_plans_at: string | null }) => (ws.old_plans_at ? OLD_PLANS : PLANS);
+
+/** The table of plans a workspace can pick from: someone paying on the old plans moves between those, and everyone else
+ *  gets the ones sold now. */
+export const plansOffered = (ws: { plan: PlanId; old_plans_at: string | null }) => (ws.plan === "free" ? PLANS : planTable(ws));
+
+/** Whether a subscription that started at `created` puts its workspace on the new plans. */
+export const movesToNewPlans = (ws: { old_plans_at: string | null }, created: Date) => !!ws.old_plans_at && created.getTime() > Date.parse(ws.old_plans_at);

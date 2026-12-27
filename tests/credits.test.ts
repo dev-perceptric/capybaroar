@@ -101,12 +101,14 @@ test("refill periods count monthly from the subscription's day, short months inc
 
 test("a workspace's period: none without credits, one trial period, else monthly from its anchor", () => {
   const now = new Date("2026-11-05T12:00:00Z");
-  assert.deepEqual(periodFor({ credits: 0, trial: false, anchor: null }, now), { period: "none", total: 0, refillAt: null });
-  assert.deepEqual(periodFor({ credits: 2500, trial: true, anchor: "2026-11-01T00:00:00Z" }, now), { period: "trial", total: TRIAL_CREDITS, refillAt: null });
-  assert.deepEqual(periodFor({ credits: 2500, trial: false, anchor: "2026-09-20T10:00:00Z" }, now), { period: "2026-10-20", total: 2500, refillAt: "2026-11-20T10:00:00.000Z" });
+  assert.deepEqual(periodFor({ ai: false, credits: 0, trial: false, anchor: null }, now), { period: "none", total: 0, refillAt: null });
+  assert.deepEqual(periodFor({ ai: true, credits: 0, trial: true, anchor: "2026-11-01T00:00:00Z" }, now), { period: "trial", total: TRIAL_CREDITS, refillAt: null });
+  assert.deepEqual(periodFor({ ai: true, credits: 2500, trial: false, anchor: "2026-09-20T10:00:00Z" }, now), { period: "2026-10-20", total: 2500, refillAt: "2026-11-20T10:00:00.000Z" });
+  // Pay as you go: nothing to refill, but the month still turns over, so brand limits start fresh.
+  assert.deepEqual(periodFor({ ai: true, credits: 0, trial: false, anchor: "2026-09-20T10:00:00Z" }, now), { period: "2026-10-20", total: 0, refillAt: null });
   // No anchor (or a broken one): the calendar month.
-  assert.equal(periodFor({ credits: 1000, trial: false, anchor: null }, now).period, "2026-11-01");
-  assert.equal(periodFor({ credits: 1000, trial: false, anchor: "soon" }, now).period, "2026-11-01");
+  assert.equal(periodFor({ ai: true, credits: 1000, trial: false, anchor: null }, now).period, "2026-11-01");
+  assert.equal(periodFor({ ai: true, credits: 1000, trial: false, anchor: "soon" }, now).period, "2026-11-01");
 });
 
 test("an upgrade mid-period adds the difference; a downgrade waits for the next period", () => {
