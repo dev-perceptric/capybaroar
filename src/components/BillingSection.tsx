@@ -8,12 +8,14 @@ import { MenuButton, MenuItem } from "./Menu";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { tell } from "./Dialogs";
+import { NetworkLogo } from "./NetworkLogo";
 import { fmtDate, fmtNum } from "@/lib/format";
+import type { XPlan, XUnits } from "@/lib/xRules";
 import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
 type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
-export type PlanCard = { id: PlanId; name: string; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type PlanCard = { id: PlanId; name: string; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; x: XPlan; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
 
 export type BillingInfo = {
   plan: PlanId;
@@ -27,6 +29,8 @@ export type BillingInfo = {
   canManage: boolean;
   plans: PlanCard[];
   usage: { channels: number; posts: number; members: number; brands: number };
+  /** X posts this month against the plan's. Null when no X account is connected and nothing went out. */
+  x: { used: XUnits; plan: XPlan } | null;
   credits: { planTotal: number; planLeft: number; bought: number; left: number; refillAt: string | null } | null;
   packs: { credits: number; price: number }[];
   autoTopUp: { pack: number | null; max: number };
@@ -96,6 +100,20 @@ export function BillingSection({ info }: { info: BillingInfo }) {
         }))}
       />
 
+      {info.x ? (
+        <Rows label="X this month">
+          <Row
+            lead={
+              <RowIcon danger={info.x.used.posts >= info.x.plan.posts}>
+                <NetworkLogo id="x" size={14} />
+              </RowIcon>
+            }
+            title={<span className="tabular-nums">{fmtNum(info.x.used.posts)} of {fmtNum(info.x.plan.posts)} X posts this month</span>}
+            sub={<span className="tabular-nums">{fmtNum(info.x.used.links)} of {fmtNum(info.x.plan.links)} with a link</span>}
+          />
+        </Rows>
+      ) : null}
+
       {info.credits && cur.ai ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -132,6 +150,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
                 <Has icon={<Layers />}>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</Has>
                 <Has icon={<Plug />}>{limit(p.channels)} channels</Has>
                 <Has icon={<Send />}>{p.postsPerMonth == null ? "Unlimited posts" : `${fmtNum(p.postsPerMonth)} posts a month`}</Has>
+                {p.x.posts ? <Has icon={<NetworkLogo id="x" size={14} />}>{fmtNum(p.x.accounts)} X {p.x.accounts === 1 ? "account" : "accounts"}, {fmtNum(p.x.posts)} posts a month, {fmtNum(p.x.links)} with links</Has> : null}
                 {p.ai ? <Has icon={<Coins />}>{fmtNum(p.aiCredits)} monthly credits</Has> : null}
                 {p.approvals ? <Has icon={<BadgeCheck />}>Approvals</Has> : null}
                 {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}

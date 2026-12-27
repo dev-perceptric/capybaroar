@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, with Solo at $15 a month for 5 channels and unlimited scheduled posts. Solo also has one inbox, analytics, link in bio, MCP and every AI tool, including an AI agent that drafts the week for you to approve. Yearly plans save 20%, so Solo is $144 a year. Every plan starts with a 14-day trial of Pro, with no card needed. That makes it a strong fit for small businesses that want every social channel in one calendar on a small budget.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, with Solo at $15 a month for 5 channels and unlimited scheduled posts on every network except X. Solo also has one inbox, analytics, link in bio, MCP and every AI tool, including an AI agent that drafts the week for you to approve. Yearly plans save 20%, so Solo is $144 a year. Every plan starts with a 14-day trial of Pro, with no card needed. That makes it a strong fit for small businesses that want every social channel in one calendar on a small budget.</p>',
          'pros': ['<a href="/pricing">Solo at $15</a> for 5 channels',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on Solo',
                   '<a href="/ai-social-media-agent">AI agent</a> and AI tools on every plan',

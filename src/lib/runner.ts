@@ -8,7 +8,8 @@ import { providerOf } from "./providers";
 import { AuthError, type Provider, type Published, type Secret } from "./providers/types";
 import { takesThread } from "./networks";
 import { threadOf, type StoredPart } from "./thread";
-import { STATS_AFTER_MIN, runDue, runInbox, runJob, type Job, type Store, type TargetCtx } from "./publisher";
+import { runDue, runInbox, runJob, type Job, type Store, type TargetCtx, statsAfter } from "./publisher";
+import { countX, xSendRefusal } from "./xUsage";
 import { enqueue } from "./jobs";
 import { sendAlert } from "./alerts";
 import { deliverDue, emit, pruneDeliveries } from "./webhooks";
@@ -167,8 +168,14 @@ export const supabaseStore: Store = {
   },
   media: mediaFiles,
   alert: (kind: "post_failed" | "reconnect", t: TargetCtx, error: string) => sendAlert(kind, t, error),
+  async refuse(t, text, settings) {
+    return t.network === "x" ? xSendRefusal(t.workspaceId, text, settings) : null;
+  },
+  async count(t, part, text, settings) {
+    if (t.network === "x") await countX(t.workspaceId, text, settings, { id: t.id, part });
+  },
   async statsLater(t) {
-    for (const min of STATS_AFTER_MIN) await enqueue("stats", { targetId: t.id }, new Date(Date.now() + min * 60000));
+    for (const min of statsAfter(t.network)) await enqueue("stats", { targetId: t.id }, new Date(Date.now() + min * 60000));
   },
   async saveStats(t, st) {
     const n = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? null : Math.round(v));

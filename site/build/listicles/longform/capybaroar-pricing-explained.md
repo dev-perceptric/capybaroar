@@ -17,7 +17,7 @@ This is our own product, and you should know that while you read. We've included
 Capybaroar has four plans: Solo is $15 a month, Creator is $29, Pro is $49 and Agency is $99. Paying for a year takes 20% off, which brings them to $12, $23, $39 and $79 a month. There's a 14-day trial with no card, and no free plan after it.
 
 - Prices are flat, so a new account or teammate costs nothing extra until you reach your plan's limit.
-- Every plan has the AI agent, the Inbox, analytics and unlimited scheduled posts.
+- Every plan has the AI agent, the Inbox, analytics and unlimited scheduled posts on every network except X.
 - Approvals and client reports begin with Pro.
 ::end
 
@@ -35,6 +35,11 @@ Capybaroar has four plans at flat prices, from $15 a month for one person with 5
 | People | 1 | 3 | Unlimited | Unlimited |
 | Brands | 1 | 1 | 5 | Unlimited |
 | AI credits a month | 300 | 1,000 | 2,500 | 8,000 |
+| X accounts | 1 | 3 | 5 | 10 |
+| X posts a month | 100 | 200 | 400 | 900 |
+| X posts with a link | 10 | 25 | 50 | 100 |
+
+X is the one network with a monthly limit. It charges us for every post, and about 13 times more for one with a link, so each plan comes with a set number of both.
 
 A channel is one connected account. Your Instagram and your Facebook Page make two, and so do a LinkedIn profile and a LinkedIn Page. A brand is a separate space for one business or client, with its own channels, calendar and Inbox. People are owners, admins and editors, and an invite that hasn't been accepted yet counts as well.
 

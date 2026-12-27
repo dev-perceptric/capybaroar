@@ -68,7 +68,11 @@ export interface Store {
   secret(channelId: string, provider: Provider): Promise<Secret>;
   media(workspaceId: string, ids: string[]): Promise<MediaFile[]>;
   alert(kind: "post_failed" | "reconnect", t: TargetCtx, error: string): Promise<void>;
-  /** Queue result checks for a post that just went out (STATS_AFTER). */
+  /** The last check before one post goes out: why the plan doesn't allow it, or null. Optional (X's monthly limit). */
+  refuse?(t: TargetCtx, text: string, settings: Record<string, string>): Promise<string | null>;
+  /** Counts one post that went out: `part` 0 is the post, 1 and up a thread's later posts. Optional (X's monthly limit). */
+  count?(t: TargetCtx, part: number, text: string, settings: Record<string, string>): Promise<void>;
+  /** Queue result checks for a post that just went out (statsAfter). */
   statsLater(t: TargetCtx): Promise<void>;
   saveStats(t: TargetCtx, stats: PostStats): Promise<void>;
   inboxChannel(channelId: string): Promise<InboxChannel | null>;
@@ -105,6 +109,8 @@ export const INBOX_MARGIN_MIN = 360;
 
 /** When to read a post's results after it goes out: 1 hour, 1 day, 7 days, 30 days. */
 export const STATS_AFTER_MIN = [60, 1440, 10080, 43200];
+/** X bills every read ($0.005), so its posts are read twice: after 1 day and 7 days. */
+export const statsAfter = (network: string) => (network === "x" ? [1440, 10080] : STATS_AFTER_MIN);
 
 /** Post statuses the publisher leaves alone. */
 export const HELD = ["draft", "review"];
@@ -187,6 +193,8 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
   if (t.channelStatus === "reconnect") throw new AuthError(`Reconnect ${t.channelName}`);
   const p = providers(t.network);
   if (!p) throw new PostError(`${t.network} isn't supported yet`);
+  const no = await store.refuse?.(t, t.text, t.settings);
+  if (no) throw new PostError(no);
   await store.publishing(t);
   let out: Published;
   try {
@@ -200,6 +208,7 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
   }
   // The post is live. Saving that is the one step that must not fail, or a retry would post again: try hard.
   await saveHard(() => store.published(t, out));
+  await count(store, t, 0, t.text, t.settings);
   await store.settle(t.postId);
   await tell(store, "post.published", t, { url: out.url ?? null });
   try {
@@ -219,6 +228,8 @@ async function publishParts(store: Store, providers: (network: string) => Provid
   const settings = partSettings(t.settings);
   for (let i = done.length; i < thread.length; i++) {
     const part = thread[i];
+    const no = await store.refuse?.(t, part.text, settings);
+    if (no) throw new PostError(no);
     let out: Published;
     try {
       const secret = await store.secret(t.channelId, p);
@@ -230,6 +241,7 @@ async function publishParts(store: Store, providers: (network: string) => Provid
       throw e;
     }
     await saveHard(() => store.savePart(t, i, out));
+    await count(store, t, i + 1, part.text, settings);
     done.push(out);
   }
 }
@@ -286,6 +298,15 @@ export async function inboxRows(store: Pick<Store, "threadsOf">, channelId: stri
   return [...byId.values()]
     .filter((i) => Number.isFinite(i.createdAt.getTime()) && i.createdAt.getTime() >= since.getTime())
     .map((i) => ({ ...i, threadId: threadOf(i), status: i.mine ? ("done" as const) : ("open" as const) }));
+}
+
+/** Counts a post that's live. It never fails the post: a lost count is logged. */
+async function count(store: Store, t: TargetCtx, part: number, text: string, settings: Record<string, string>) {
+  try {
+    await saveHard(async () => store.count?.(t, part, text, settings));
+  } catch (e) {
+    console.error(`count ${t.network} ${t.id}:`, e instanceof Error ? e.message : e);
+  }
 }
 
 async function saveHard(fn: () => Promise<void>, tries = 5) {

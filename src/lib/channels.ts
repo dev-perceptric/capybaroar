@@ -35,7 +35,7 @@ export async function listChannels(workspaceId: string, scope: string[] | null =
 /** Save connected accounts into a brand. Reconnecting the same account updates it in place and keeps its brand.
  *  Returns the channels it saved. */
 export async function saveAccounts(workspaceId: string, network: NetworkId, accounts: Account[], brandId: string | null = null): Promise<{ id: string; workspace_id: string; brand_id: string | null; network: string; name: string }[]> {
-  await assertCanAddChannel(workspaceId, await newChannelCount(workspaceId, network, accounts.map((a) => a.accountId)));
+  await assertCanAddChannel(workspaceId, await newChannelCount(workspaceId, network, accounts.map((a) => a.accountId)), network);
   const db = adminClient();
   const { data: had } = accounts.length
     ? await db.from("channels").select("account_id").eq("workspace_id", workspaceId).eq("network", network).in("account_id", accounts.map((a) => a.accountId))

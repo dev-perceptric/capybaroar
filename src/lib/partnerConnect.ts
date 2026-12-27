@@ -94,7 +94,7 @@ async function check(s: ConnectSession, accounts: Account[]) {
   if (error) throw new Error(error.message);
   if ((taken ?? []).some((t) => t.brand_id !== s.brand_id)) throw new ConnectRefused("taken", "This account is already connected to another brand");
   try {
-    await assertCanAddChannel(s.workspace_id, await newChannelCount(s.workspace_id, s.network, ids));
+    await assertCanAddChannel(s.workspace_id, await newChannelCount(s.workspace_id, s.network, ids), s.network);
   } catch (e) {
     throw new ConnectRefused("plan_limit", e instanceof Error ? e.message : String(e));
   }

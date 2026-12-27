@@ -7,6 +7,7 @@ import type { ApiInfo } from "@/components/ApiSettings";
 import { canManage, getCtx, type Ctx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { PLANS, billingReady, effectivePlan, getBilling, postsThisMonth, seatsUsed, trialDaysLeft, type PlanId } from "@/lib/billing";
+import { xPlanOf, xUsed } from "@/lib/xUsage";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
 import { PACKS } from "@/lib/creditRules";
 import { modelOf } from "@/lib/genRules";
@@ -109,9 +110,18 @@ async function apiTab(ctx: Ctx): Promise<ApiInfo | null> {
   return keys ? { base: appUrl(), docs: "https://capybaroar.com/api", keys, apps, hooks } : null;
 }
 
+async function xTab(workspaceId: string): Promise<BillingInfo["x"]> {
+  const [{ plan }, used, { count }] = await Promise.all([
+    xPlanOf(workspaceId),
+    xUsed(workspaceId),
+    adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("network", "x"),
+  ]);
+  return count || used.posts ? { used, plan } : null;
+}
+
 async function billingTab(ctx: Ctx): Promise<BillingInfo> {
   const db = adminClient();
-  const [ws, posts, channels, seats, brands, credits, history, { data: topUp }] = await Promise.all([
+  const [ws, posts, channels, seats, brands, credits, history, { data: topUp }, x] = await Promise.all([
     getBilling(ctx.workspaceId),
     postsThisMonth(ctx.workspaceId),
     db.from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", ctx.workspaceId),
@@ -121,6 +131,8 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     creditsOf(ctx.workspaceId).catch(() => null),
     usageOf(ctx.workspaceId, 50).catch(() => []),
     db.from("workspaces").select("auto_topup_pack, auto_topup_max").eq("id", ctx.workspaceId).maybeSingle(),
+    // Until migration 060 is in, Billing shows without X.
+    xTab(ctx.workspaceId).catch(() => null),
   ]);
   // Who made each credit entry: only the people in the history are looked up, not every member.
   const people = [...new Set(history.map((h) => h.userId).filter((x): x is string => !!x))];
@@ -137,6 +149,7 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     canManage: true,
     plans: (Object.keys(PLANS) as PlanId[]).filter((id) => id !== "free" || ws.plan === "free").map((id) => ({ id, ...PLANS[id] })),
     usage: { channels: channels.count ?? 0, posts, members: seats, brands: brands.length },
+    x,
     credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, refillAt: credits.refillAt } : null,
     packs: PACKS.map((p) => ({ credits: p.credits, price: p.price })),
     autoTopUp: { pack: (topUp?.auto_topup_pack as number | null | undefined) ?? null, max: (topUp?.auto_topup_max as number | undefined) ?? 2 },

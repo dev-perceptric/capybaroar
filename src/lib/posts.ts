@@ -8,6 +8,8 @@ import { fieldShown, isPdfMime, limitOf, networkOf, type NetworkId, type ThreadP
 import { cleanThread, partProblem, partSettings, storedThread, threadOf, type StoredPart } from "./thread";
 import { nextQueueSlot, type Slot } from "./queue";
 import { assertCanSchedule } from "./billing";
+import { assertCanMoveX, assertCanPostX } from "./xUsage";
+import { addUnits, xUnits } from "./xRules";
 import { mayUseBrand } from "./brands";
 import { sendReviewMail } from "./alerts";
 import { sendsToReview } from "./publisher";
@@ -175,6 +177,8 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
   if (sending) {
     if (!at) throw new Error("Pick a time");
     await validate(workspaceId, input, input.mode === "now" ? new Date(Date.now() + 60000) : at, channels);
+    const onX = input.targets.filter((t) => channels.find((c) => c.id === t.channelId)?.network === "x");
+    await assertCanPostX(workspaceId, addUnits(onX.map((t) => xUnits(t.text?.trim() ? t.text : input.text, t.settings, input.thread))), at, input.id);
   }
   const row = { workspace_id: workspaceId, brand_id: brandId, text: input.text.trim(), media_ids: input.mediaIds, thread: storedThread(input.thread ?? []), campaign_id: campaignId, status, publish_at: at?.toISOString() ?? null, updated_at: new Date().toISOString(), ...(review ? { submitted_by: userId } : {}) };
   let id = input.id;
@@ -277,6 +281,8 @@ export async function reschedulePost(workspaceId: string, id: string, publishAt:
   const { data: cur } = await db.from("posts").select("status").eq("id", id).eq("workspace_id", workspaceId).single();
   if (!cur || !EDITABLE.includes(cur.status as PostStatus)) throw new Error("This post can't move");
   if (cur.status !== "draft" && publishAt.getTime() < Date.now()) throw new Error("Pick a time in the future");
+  // Another month has its own X posts to fit in.
+  if (cur.status !== "draft") await assertCanMoveX(workspaceId, id, publishAt);
   await cancelPostJobs(id);
   // Drafts and posts in review keep waiting; the rest are scheduled at the new time.
   const status = cur.status === "draft" || cur.status === "review" ? cur.status : "scheduled";

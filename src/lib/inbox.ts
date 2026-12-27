@@ -4,6 +4,8 @@ import { getBrandKit } from "./brands";
 import Anthropic from "@anthropic-ai/sdk";
 import { adminClient } from "./supabase/server";
 import { providerOf } from "./providers";
+import { assertCanPostX, countX } from "./xUsage";
+import { hasLink } from "./xRules";
 import { AuthError, type InboxKind, type InboxRef } from "./providers/types";
 import { networkOf, type NetworkId } from "./networks";
 import { supabaseStore } from "./runner";
@@ -184,11 +186,14 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
   if (!body) throw new Error("Write a reply");
   const item = await itemOf(workspaceId, itemId);
   const db = adminClient();
-  const { out, channel } = await onNetwork(item, (p, ch, ref, secret) => {
+  const { out, channel } = await onNetwork(item, async (p, ch, ref, secret) => {
     const limit = networkOf(ch.network).limit;
     if ([...body].length > limit) throw new Error(`${networkOf(ch.network).name} replies are up to ${limit.toLocaleString("en-US")} characters`);
+    // X bills a reply like any post, so it counts toward the plan's X posts.
+    if (ch.network === "x") await assertCanPostX(workspaceId, { posts: 1, links: hasLink(body) ? 1 : 0 }, new Date());
     return p.inbox!.reply(secret, ch.account_id, ref, body);
   });
+  if (channel.network === "x") await countX(workspaceId, body, {}, null).catch((e) => console.error("count x reply:", e instanceof Error ? e.message : e));
   const now = new Date().toISOString();
   let saved: Item | null = null;
   // The reply is out: from here, saving it must not report a failure (sending again would answer twice).

@@ -5,6 +5,7 @@ import { adminClient } from "./supabase/server";
 import { NO_AI } from "./creditRules";
 import { plansAhead, type PlanAhead } from "./perks";
 import { PLANS, type Plan, type PlanId } from "./plans";
+import { xAccountRefusal } from "./xRules";
 
 export type Interval = "month" | "year";
 
@@ -54,13 +55,20 @@ export const planView = cache(async (workspaceId: string): Promise<PlanView> => 
 
 export const limitsOf = async (workspaceId: string) => PLANS[effectivePlan(await getBilling(workspaceId))];
 
-/** Throws when connecting these accounts would pass the plan's channel limit. `adding` counts only new accounts. */
-export async function assertCanAddChannel(workspaceId: string, adding: number) {
+/** Throws when connecting these accounts would pass the plan's channel limit, or its X accounts. `adding` counts only new
+ *  accounts. A trial gets Solo's X accounts (xUsage.ts). */
+export async function assertCanAddChannel(workspaceId: string, adding: number, network: string) {
   if (adding <= 0) return;
-  const limits = await limitsOf(workspaceId);
+  const ws = await getBilling(workspaceId);
+  const limits = PLANS[effectivePlan(ws)];
   const { count, error } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
   if ((count ?? 0) + adding > limits.channels) throw new Error(`Your plan allows ${limits.channels} channels. Upgrade to add more.`);
+  if (network !== "x") return;
+  const { count: xs, error: e2 } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("network", "x");
+  if (e2) throw new Error(e2.message);
+  const why = xAccountRefusal(onTrial(ws) ? PLANS.solo.x : limits.x, xs ?? 0, adding, onTrial(ws));
+  if (why) throw new Error(why);
 }
 
 /** Throws when one more brand would pass the plan's brand limit. */

@@ -123,6 +123,7 @@ export const LEFT_OUT: Record<string, string> = {
   agent_messages: "Private to each person: in their own Download my data.",
   jobs: "The background queue.",
   data_exports: "The exports themselves.",
+  x_usage: "A count of posts sent to X, for the plan's monthly limit; the posts themselves are exported.",
   nurture_log: "Which getting-started emails went out, so none sends twice: internal.",
 };
 

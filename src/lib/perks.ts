@@ -21,7 +21,7 @@ const n = (v: number) => v.toLocaleString("en-US");
 /** In the order they show, the most wanted of each plan first. */
 const PERKS: Perk[] = [
   { key: "ai", short: "AI", has: (p) => p.ai, title: () => "AI that writes and draws", lead: () => "The agent writes and schedules your posts, and Capy makes the pictures and videos they need." },
-  { key: "posts", short: "unlimited posts", has: (p) => p.postsPerMonth == null, title: () => "Unlimited posts", lead: () => "Schedule as far ahead as you like, with no monthly limit to keep an eye on." },
+  { key: "posts", short: "unlimited posts", has: (p) => p.postsPerMonth == null, title: () => "Unlimited posts", lead: () => "Schedule as far ahead as you like. Only X keeps a monthly limit, because X charges for each post." },
   { key: "badge", short: "your own link page", has: (p) => p.bioBadgeOff, title: () => "A link page that's all yours", lead: () => "Turn off the Made with Capybaroar line, so visitors see only your brand." },
   { key: "team", short: "teammates", has: (p) => p.members == null || p.members > 1, title: (p) => (p.members == null ? "Your whole team" : `A team of ${n(p.members)}`), lead: () => "Invite teammates to write and schedule with you, each with their own sign-in." },
   { key: "channels", short: "more channels", has: (p) => p.channels >= 10, title: (p) => `${n(p.channels)} channels`, lead: () => "Connect more accounts and plan them all from the same calendar." },

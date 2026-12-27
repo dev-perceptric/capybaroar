@@ -220,6 +220,7 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
             rows: [
               { label: "Channels", values: cols.map((p) => String(PLANS[p].channels)) },
               { label: "Posts a month", values: cols.map((p) => unlimited(PLANS[p].postsPerMonth)) },
+              { label: "X posts a month", values: cols.map((p) => String(PLANS[p].x.posts)) },
               { label: "AI credits a month", values: cols.map((p) => (PLANS[p].aiCredits ? PLANS[p].aiCredits.toLocaleString("en-US") : "None")) },
               { label: "Team", values: cols.map((p) => (PLANS[p].members == null ? "Unlimited" : PLANS[p].members === 1 ? "Just you" : String(PLANS[p].members))) },
               { label: "Price a month", values: cols.map((p) => `$${PLANS[p].price}`) },
