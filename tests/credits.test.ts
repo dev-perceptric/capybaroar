@@ -11,7 +11,7 @@ import {
   MARKUP,
   MAX_ACTION,
   NO_AI,
-  PACKS,
+  AUTO_PACKS, PACKS,
   TRIAL_CREDITS,
   WRITE_CREDITS,
   addMonths,
@@ -58,6 +58,11 @@ test("packs keep a margin and are the only sizes sold", () => {
     // The biggest pack is a bulk discount: it still makes at least 1.5 times its cost.
     assert.ok(p.price >= costUsd * 1.5, `${p.credits} for $${p.price} costs us at most $${costUsd}`);
   }
+  // $1 up, and Stripe's fee (2.9% and 30 cents) never eats what's left.
+  assert.deepEqual(PACKS.map((p) => p.price), [1, 10, 15, 20, 25, 30, 50, 160]);
+  for (const p of PACKS) assert.ok(p.price - p.price * 0.029 - 0.3 > p.credits / MARKUP / 100, `$${p.price} still makes money after the card fee`);
+  // Top-ups buy only what the database allows (025_credits.sql).
+  assert.deepEqual(AUTO_PACKS.map((p) => p.credits), [1000, 5000, 20000]);
   assert.deepEqual(packOf(5000), { credits: 5000, price: 50 });
   assert.equal(packOf(4999), null);
   assert.equal(packOf("1000"), null);
@@ -77,7 +82,7 @@ test("Claude's tokens become credits at the same markup", () => {
   assert.equal(priceOf(3), 6);
   assert.equal(priceOf(16.8 * 5), 168);
   assert.equal(priceOf(0), 0);
-  assert.ok(AGENT_MIN >= 1 && WRITE_CREDITS > 0 && BIO_CREDITS > 0 && TRIAL_CREDITS === 200);
+  assert.ok(AGENT_MIN >= 1 && WRITE_CREDITS > 0 && BIO_CREDITS > 0 && TRIAL_CREDITS === 50);
 });
 
 test("refill periods count monthly from the subscription's day, short months included", () => {

@@ -18,7 +18,7 @@ Capybaroar's AI is an agent that plans and writes posts from a chat, a **Rewrite
 
 - Have some words already? Start with **Rewrite**, at 4 credits a go.
 - Looking at an empty calendar? Start with the agent.
-- Not sure yet? The 14-day trial comes with 200 credits and doesn't ask for a card.
+- Not sure yet? The 14-day trial comes with 50 free credits and doesn't ask for a card.
 ::end
 
 ## What AI Features Does Capybaroar Have?
@@ -82,15 +82,16 @@ If you were hoping for replies that send themselves, Capybaroar doesn't do that.
 
 ## How Much Do Capybaroar AI Credits Cost?
 
-Capybaroar AI credits start at $12 for 1,000, and you buy them when you need them, on any plan. You'll find the packs on our own [pricing page](/pricing). Each column assumes you spend every credit on that one thing, so your real use will be a mix.
+Capybaroar AI credits start at $1 for 100, and you buy them when you need them, on any plan. Amounts run from $1 to $160, and our own [creative engines page](/creative-engines) lists them all. Here are a few. Each column assumes you spend every credit on that one thing, so your real use will be a mix.
 
 | Pack | Credits | Images | Or weeks of posts planned |
 |---|---|---|---|
-| $12 | 1,000 | About 165 | About 8 |
+| $1 | 100 | About 16 | Not quite one |
+| $10 | 1,000 | About 160 | About 8 |
 | $50 | 5,000 | About 830 | About 40 |
 | $160 | 20,000 | About 3,300 | About 165 |
 
-A pack lasts 12 months, so you don't lose what you haven't used at the end of the month. The free trial comes with 200 credits to try things out. And when an AI action fails, its credits come back to you.
+A pack lasts 12 months, so you don't lose what you haven't used at the end of the month. The free trial comes with 50 credits to try things out, which is about eight simple pictures or twelve rewrites. And when an AI action fails, its credits come back to you.
 
 ## Capybaroar AI Limits
 
@@ -118,7 +119,7 @@ It's easiest to learn if you try one tool at a time, so you can tell what each i
 ## FAQ
 
 ### Is Capybaroar AI free?
-It's included in every paid plan, and the 14-day trial has 200 credits with no card needed. There's no free plan after the trial.
+It's included in every paid plan, and the 14-day trial has 50 free credits with no card needed. There's no free plan after the trial.
 
 ### Does the Capybaroar AI agent post without asking me?
 No. It saves drafts by default, and it asks before posting right away or deleting. When you do want posts scheduled, tell it so in the chat.

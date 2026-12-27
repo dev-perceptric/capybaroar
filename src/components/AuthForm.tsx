@@ -6,6 +6,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { Badge, Button, Checkbox, Field, Input, LinkButton } from "./ui";
 import { Loader } from "./Loader";
 import { CardNote, PublicCard, TOUCH, TOUCH_LINK } from "./PublicCard";
+import { keepPick } from "@/lib/planPick";
 import { requestReset, resendSignup, sendLink, setPassword, signIn, signInWithGoogle, signOut, signUp, verifyLink, type AuthState } from "@/app/login/actions";
 import { verifyMfa } from "@/app/mfa/actions";
 import { policiesPublished } from "@/lib/policyRules";
@@ -297,6 +298,10 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLast(readLast());
   }, []);
+  // The plan picked on the site's pricing cards waits in this browser for Billing.
+  useEffect(() => {
+    if (mode === "signup") keepPick(window.location.search);
+  }, [mode]);
   const lastTag = (m: Method) =>
     mode === "login" && last === m ? (
       <span className="inline-flex sm:absolute sm:right-3">

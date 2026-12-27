@@ -59,12 +59,13 @@ export async function POST(request: NextRequest) {
   try {
     if (event.type === "checkout.session.completed") {
       const cs = event.data.object;
-      const subId = typeof cs.subscription === "string" ? cs.subscription : cs.subscription?.id;
-      if (cs.mode === "subscription" && subId) await apply(await s.subscriptions.retrieve(subId), cs.client_reference_id);
       const pack = packOf(Number(cs.metadata?.credits));
-      if (cs.mode === "payment" && cs.metadata?.kind === "credits" && cs.payment_status === "paid" && pack && cs.metadata.workspace_id) {
+      // Credits come alone or with a plan's first bill. They go first, so a hiccup with the plan can't lose them.
+      if (cs.metadata?.kind === "credits" && cs.payment_status === "paid" && pack && cs.metadata.workspace_id) {
         await grant(cs.metadata.workspace_id, `topup:${cs.id}`, pack.credits, `${pack.credits.toLocaleString("en-US")} credits`);
       }
+      const subId = typeof cs.subscription === "string" ? cs.subscription : cs.subscription?.id;
+      if (cs.mode === "subscription" && subId) await apply(await s.subscriptions.retrieve(subId), cs.client_reference_id);
     } else if (event.type === "payment_intent.succeeded") {
       // Automatic top-ups (credits.ts) are charged off-session; this grants them if the charge's own answer was lost.
       const pi = event.data.object;

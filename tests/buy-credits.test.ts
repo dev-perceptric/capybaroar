@@ -67,8 +67,8 @@ test("checkout on a trial makes one Stripe customer, charges the picked pack and
     sent.map((o) => [o.customer, o.line_items[0].price_data.unit_amount, o.metadata.credits, o.metadata.workspace_id, o.payment_intent_data.setup_future_usage]),
     [
       ["cus_1", 5000, "5000", "w", undefined],
-      ["cus_1", 1200, "1000", "w", undefined],
-      ["cus_1", 1200, "1000", "w", "off_session"],
+      ["cus_1", 1000, "1000", "w", undefined],
+      ["cus_1", 1000, "1000", "w", "off_session"],
     ],
   );
 });
@@ -92,6 +92,7 @@ test("automatic top-up needs a paid plan, because a trial has no card saved for 
   set({ trial_ends_at: LATER });
   await assert.rejects(setAutoTopUp("w", 1000, 2), /paid plans/);
   set({ plan: "creator" });
+  await assert.rejects(setAutoTopUp("w", 100, 2), /Pick a pack/);
   await setAutoTopUp("w", 1000, 2);
   assert.equal(row.auto_topup_pack, 1000);
 });

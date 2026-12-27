@@ -1,11 +1,17 @@
 {
   "plans": [
-    { "id": "creator", "name": "Creator", "price": 29, "yearly": 276, "accounts": 3, "for": "For one creator or brand" },
-    { "id": "pro", "name": "Pro", "price": 49, "yearly": 468, "accounts": 5, "for": "For a growing business" },
-    { "id": "agency", "name": "Agency", "price": 99, "yearly": 948, "accounts": 30, "for": "For agencies and many brands" }
+    { "id": "creator", "name": "Creator", "price": 29, "yearly": 276, "accounts": 3, "people": 3, "brands": 1 },
+    { "id": "pro", "name": "Pro", "price": 49, "yearly": 468, "accounts": 5, "people": null, "brands": 5 },
+    { "id": "agency", "name": "Agency", "price": 99, "yearly": 948, "accounts": 30, "people": null, "brands": null }
   ],
+  "free": 50,
   "packs": [
-    { "credits": 1000, "price": 12 },
+    { "credits": 100, "price": 1 },
+    { "credits": 1000, "price": 10 },
+    { "credits": 1500, "price": 15 },
+    { "credits": 2000, "price": 20 },
+    { "credits": 2500, "price": 25 },
+    { "credits": 3000, "price": 30 },
     { "credits": 5000, "price": 50 },
     { "credits": 20000, "price": 160 }
   ],

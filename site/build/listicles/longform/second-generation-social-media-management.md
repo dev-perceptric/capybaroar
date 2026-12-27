@@ -89,7 +89,7 @@ The four problems to watch for are repeated mistakes, posts that sound generic, 
 
 **Access you've forgotten about.** An assistant connected in March can still reach your accounts in November. A short list of what's connected makes it easy to remove what you no longer use.
 
-**Costs that change.** Most schedulers cost the same every month, while AI work often runs on credits. In Capybaroar, for example, planning a week of posts uses about 120 credits, and a pack of 1,000 costs $12. That's roughly eight weeks of agent-made posts, so someone who wants every week drafted would buy a pack about every two months.
+**Costs that change.** Most schedulers cost the same every month, while AI work often runs on credits. In Capybaroar, for example, planning a week of posts uses about 120 credits, and 1,000 credits cost $10. That's roughly eight weeks of agent-made posts, so someone who wants every week drafted would spend about $5 a month.
 
 ## How to Try an AI Social Media Agent in 4 Weeks
 

@@ -61,7 +61,7 @@ When you connect an outside assistant to a scheduler, it can often publish and d
 Since December 2, 2026, Instagram [wants a label](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) on AI content that could pass for a real photo, and unlabeled posts can lose their place in recommendations. It's safer to photograph your real products, and keep AI for illustrations and backgrounds.
 
 ### AI agent costs can grow with use
-Many agents run on credits, so a chatty month costs more than a quiet one. In Capybaroar, a written week uses about 120 credits. A pack of 1,000 costs $12, which is about eight planned weeks. Pictures and videos use more, so it's worth doing this sum for any tool before you sign up.
+Many agents run on credits, so a chatty month costs more than a quiet one. In Capybaroar, a written week uses about 120 credits. 1,000 credits cost $10, which is about eight planned weeks. Pictures and videos use more, so it's worth doing this sum for any tool before you sign up.
 
 ## How AI Agents Change Roles on a Content Team
 
@@ -110,7 +110,7 @@ You can test an AI social media agent on one channel for two weeks and count how
 - The credits you used fit your budget for a normal month
 ::end
 
-If you'd like to run it with Capybaroar, the 14-day trial includes the agent and 200 credits, and there's no card to enter. Drafts are the default, and with [approvals](/post-approval) switched on, an editor's post waits until someone says yes. Approvals come with the Pro and Agency plans, and the trial has them too.
+If you'd like to run it with Capybaroar, the 14-day trial includes the agent and 50 free credits, and there's no card to enter. Drafts are the default, and with [approvals](/post-approval) switched on, an editor's post waits until someone says yes. Approvals come with the Pro and Agency plans, and the trial has them too.
 
 ::capy approvals | Let the agent draft and let a person decide | Every post can wait for a yes from you, a teammate or a client before it goes out. | /post-approval | See post approvals
 

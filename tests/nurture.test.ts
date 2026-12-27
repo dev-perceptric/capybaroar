@@ -66,11 +66,11 @@ test("queue slots read in order from now, in 12-hour time", () => {
 const foot = { unsubscribe: "https://app.capybaroar.com/api/email/tips?t=x", settings: "https://app.capybaroar.com/settings?tab=account" };
 const url = "https://app.capybaroar.com/calendar";
 const all = {
-  welcome: welcomeMail({ steps: [{ title: "Make your workspace", done: true }, { title: "Connect a channel", done: false }], trialEnds: new Date("2026-12-02T12:00:00Z"), credits: 200, url }, foot),
+  welcome: welcomeMail({ steps: [{ title: "Make your workspace", done: true }, { title: "Connect a channel", done: false }], trialEnds: new Date("2026-12-02T12:00:00Z"), credits: 50, url }, foot),
   channel: channelMail({ url }, foot),
   first: firstPostMail({ slot: "Tue 9:00 AM", ai: true, url }, foot),
   live: liveMail({ published: 1, channels: 2, scheduled: 4, next: [{ line: "Our spring menu is here", when: "Thu 9:00 AM" }], url }, foot),
-  ai: aiMail({ credits: 200, url }, foot),
+  ai: aiMail({ credits: 50, url }, foot),
   bio: bioMail({ name: "Northwind", url }, foot),
   ending: endingMail({ days: 3, ends: new Date("2026-12-02T12:00:00Z"), channels: 5, free: true, url }, foot),
   over: overMail({ cols: ["Free", "Creator", "Pro"], rows: [{ label: "Channels", values: ["3", "8", "30"] }], pick: 1, price: 29, url, stayUrl: url }, foot),
@@ -90,11 +90,11 @@ test("every getting-started email has the yellow hero, one button, a plain-text 
 
 test("the emails carry the workspace's real numbers", () => {
   assert.equal(all.welcome.subject, "Welcome to Capybaroar. Here's your first week.");
-  assert.match(all.welcome.text, /Pro is free until Dec 2, with 200 AI credits\. No card needed\./);
+  assert.match(all.welcome.text, /Pro is free until Dec 2, with 50 AI credits\. No card needed\./);
   assert.match(all.first.text, /Your next open slot is Tue 9:00 AM\./);
   assert.equal(all.live.subject, "Your first post is live");
   assert.match(all.live.text, /- Our spring menu is here, Thu 9:00 AM/);
-  assert.equal(all.ai.subject, "You have 200 AI credits waiting");
+  assert.equal(all.ai.subject, "You have 50 AI credits waiting");
   assert.match(all.ending.text, /Your Pro trial ends Dec 2\./);
   assert.match(all.ending.html, /More than 3 channels \(you have 5\)/);
   assert.match(all.over.html, /Get Creator, \$29 a month/);

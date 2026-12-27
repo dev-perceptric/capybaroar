@@ -9,7 +9,6 @@ import { adminClient } from "@/lib/supabase/server";
 import { PLANS, billingReady, effectivePlan, getBilling, trialDaysLeft, type PlanId } from "@/lib/billing";
 import { planTable, plansOffered } from "@/lib/plans";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
-import { PACKS } from "@/lib/creditRules";
 import { MODELS, modelOf } from "@/lib/genRules";
 import { emailsOf, mailReady } from "@/lib/alerts";
 import { getBrandCtx, reviewLinks } from "@/lib/brands";
@@ -110,16 +109,6 @@ async function apiTab(ctx: Ctx): Promise<ApiInfo | null> {
   return keys ? { base: appUrl(), docs: "https://capybaroar.com/api", keys, apps, hooks } : null;
 }
 
-// What a package is worth, in the models people start with: an everyday picture and a 5-second video.
-const start = { prompt: "", seconds: 5 } as const;
-/** Rounded down to two figures: 833 is about 830. */
-const about = (n: number) => {
-  const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(n, 1))) - 1);
-  return Math.floor(n / step) * step;
-};
-const PICTURE = modelOf("flux-2-pro")!.credits(start);
-const VIDEO = modelOf("kling-3-pro")!.credits(start);
-
 async function billingTab(ctx: Ctx): Promise<BillingInfo> {
   const db = adminClient();
   const [ws, credits, history, { data: topUp }] = await Promise.all([
@@ -147,7 +136,6 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     // The plan they have is always there, even when it isn't sold any more.
     plans: (Object.keys(offered) as PlanId[]).filter((p) => offered[p].sold || (p === ws.plan && p !== "free")).map((p) => ({ id: p, ...offered[p] })),
     credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, waiting: credits.waiting, refillAt: credits.refillAt } : null,
-    packs: PACKS.map((p) => ({ credits: p.credits, price: p.price, pictures: about(p.credits / PICTURE), videos: about(p.credits / VIDEO) })),
     engines: MODELS.length,
     autoTopUp: { pack: (topUp?.auto_topup_pack as number | null | undefined) ?? null, max: (topUp?.auto_topup_max as number | undefined) ?? 2 },
     history: history.map((h) => ({ key: h.key, at: h.at, what: h.what, model: h.model ? (modelOf(h.model)?.name ?? h.model) : null, person: h.userId ? (names[h.userId] ?? null) : null, credits: h.credits })),

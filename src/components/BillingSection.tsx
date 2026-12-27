@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BadgeCheck, ChevronDown, Coins, CreditCard, Download, FileText, Gauge, Image as Picture, Layers, Plug, RefreshCw, Users, Video } from "lucide-react";
+import { BadgeCheck, CalendarDays, ChartColumn, Check, ChevronDown, Coins, CreditCard, Download, FileText, Gauge, Image as Picture, Layers, Link2, MessageCircle, RefreshCw, Send, Users } from "lucide-react";
 import { Badge, Button, CardHead, LinkButton, Panel, Row, RowIcon, Segmented, Switch, late } from "./ui";
 import { Hairline } from "./Hairline";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
+import { NetworkLogo } from "./NetworkLogo";
 import { tell } from "./Dialogs";
+import { Amounts, Makes, Stepper, toStripe } from "./TopUp";
+import { AUTO_PACKS, FIRST_PACK, PACKS, TRIAL_CREDITS } from "@/lib/creditRules";
+import { readPick } from "@/lib/planPick";
+import type { NetworkId } from "@/lib/networks";
 import { fmtDate, fmtNum } from "@/lib/format";
 import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
@@ -28,8 +33,6 @@ export type BillingInfo = {
   canManage: boolean;
   plans: PlanCard[];
   credits: { planTotal: number; planLeft: number; bought: number; left: number; waiting: number; refillAt: string | null } | null;
-  /** Each package, with about how many everyday pictures or short videos it makes. */
-  packs: { credits: number; price: number; pictures: number; videos: number }[];
   /** How many AI models the credits work with. */
   engines: number;
   autoTopUp: { pack: number | null; max: number };
@@ -40,23 +43,29 @@ const FIGURE: Record<PlanId, React.ComponentProps<typeof Hairline>["name"]> = { 
 const many = (n: number | null, one: string, more: string) => (n == null ? `Unlimited ${more}` : `${fmtNum(n)} ${n === 1 ? one : more}`);
 const ORDER: PlanId[] = ["free", "solo", "creator", "pro", "agency"];
 
-async function go(path: string, body?: object) {
-  const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}) });
-  const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-  if (data.url) window.location.assign(data.url);
-  else await tell(data.error ?? "Something went wrong");
-}
-
 export function BillingSection({ info }: { info: BillingInfo }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [interval, setBillingInterval] = useState<"month" | "year">(info.interval ?? "month");
+  // Credits to add to the plan's first bill, and the plan that stands out: what they picked on the site, when they did.
+  const [extra, setExtra] = useState(0);
+  const [picked, setPicked] = useState<PlanId>("pro");
+  useEffect(() => {
+    const p = readPick();
+    if (!p) return;
+    // Read after the first draw, so the server's page and the browser's match.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setPicked(p.plan);
+    setExtra(p.credits);
+    if (!info.interval) setBillingInterval(p.interval);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [info.interval]);
   const cur = info.own;
   // The trial is over and no plan was picked.
   const ended = cur.id === "free" && !cur.channels;
   const run = async (key: string, path: string, body?: object) => {
     setBusy(key);
     try {
-      await go(path, body);
+      await toStripe(path, body);
     } finally {
       setBusy(null);
     }
@@ -87,48 +96,10 @@ export function BillingSection({ info }: { info: BillingInfo }) {
             />
           </div>
         </div>
-        <div className={`grid gap-4 ${info.plans.length > 3 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
-          {info.plans.map((p, i) => {
-            const current = p.id === info.plan && info.paying;
-            const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
-            const star = !info.paying && p.id === "pro";
-            return (
-              <div key={p.id} style={late(i)} className={`rise flex flex-col rounded-2xl p-5 ${star ? "bg-signal-pale shadow-picked" : "bg-panel shadow-card"}`}>
-                <Hairline name={FIGURE[p.id]} className="mx-auto max-w-[170px] max-sm:hidden" />
-                <div className="flex min-h-5 items-center sm:mt-2 justify-between gap-2">
-                  <span className="text-[16px] font-semibold tracking-[-0.01em]">{p.name}</span>
-                  {current ? <Badge>Current</Badge> : star ? <Badge tone="yellow">Recommended</Badge> : null}
-                </div>
-                <div className="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
-                  ${fmtNum(interval === "year" ? p.yearly : p.price)}
-                  <span className="text-[13px] font-normal tracking-normal text-muted"> / {interval === "year" ? "year" : "month"}</span>
-                </div>
-                <ul className="mt-5 mb-6 flex flex-col gap-2.5 text-[13px] text-body">
-                  <Has icon={<Plug />}>
-                    <span className="font-semibold text-ink">{many(p.channels, "channel", "channels")}</span>
-                  </Has>
-                  <Has icon={<Layers />}>{many(p.brands, "brand", "brands")}</Has>
-                  <Has icon={<Users />}>{p.members === 1 ? "Just you" : many(p.members, "person", "people")}</Has>
-                  {p.aiCredits ? <Has icon={<Coins />}>{fmtNum(p.aiCredits)} credits/month</Has> : null}
-                  {p.approvals ? <Has icon={<BadgeCheck />}>Client approvals</Has> : null}
-                  {p.reports ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
-                  {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
-                </ul>
-                {/* Already paying: Stripe's billing page changes the plan they have, so nobody ends up with two. */}
-                {info.ready && info.canManage && !current && higher ? (
-                  <Button
-                    variant={star ? "primary" : "ghost"}
-                    className="mt-auto w-full"
-                    disabled={!!busy}
-                    onClick={() => (info.paying ? run(p.id, "/api/stripe/portal") : run(p.id, "/api/stripe/checkout", { plan: p.id, interval }))}
-                  >
-                    {busy === p.id ? <Loader /> : null}
-                    {info.paying ? "Upgrade" : `Get ${p.name}`}
-                  </Button>
-                ) : null}
-              </div>
-            );
-          })}
+        <div className={`grid gap-4 ${info.plans.length > 3 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+          {info.plans.map((p, i) => (
+            <PlanBox key={p.id} info={info} p={p} below={info.plans[i - 1]} i={i} star={!info.paying && p.id === picked} interval={interval} extra={extra} setExtra={setExtra} busy={busy} run={run} />
+          ))}
         </div>
       </section>
       {paid ? null : credits}
@@ -169,12 +140,114 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
   );
 }
 
-/** One thing a plan has: its icon and a few words. */
+/** Where an AI app can post, for the logos on the first card. */
+const NETWORKS: NetworkId[] = ["instagram", "tiktok", "facebook", "linkedin", "x", "threads", "pinterest", "bluesky", "discord", "telegram", "wordpress"];
+
+/** What a plan has, as rows: the first card lists it all, and each one after it only what it adds. */
+function has(p: PlanCard) {
+  return [
+    { key: "post", icon: <Send />, text: "Your AI posts everywhere", nets: true, on: p.ai },
+    { key: "answer", icon: <MessageCircle />, text: "Answers your DMs and comments", on: p.ai },
+    { key: "plan", icon: <CalendarDays />, text: "Unlimited posts", on: p.postsPerMonth == null },
+    { key: "stats", icon: <ChartColumn />, text: "Analytics for your networks", on: true },
+    { key: "bio", icon: <Link2 />, text: "Link in bio without our badge", on: p.bioBadgeOff },
+    { key: "ok", icon: <BadgeCheck />, text: "Client approvals", on: p.approvals },
+    { key: "reports", icon: <FileText />, text: "Reports by link, PDF and email", on: p.reports },
+    { key: "logo", icon: <Picture />, text: "Your logo on reports", on: p.whiteLabel },
+    { key: "limits", icon: <Gauge />, text: "A credit limit for each brand", on: p.brandLimits },
+  ].filter((r) => r.on);
+}
+
+/** One plan: its price, the button, the accounts, the credits to add with minus and plus, and what comes with it. */
+function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run }: { info: BillingInfo; p: PlanCard; below?: PlanCard; i: number; star: boolean; interval: "month" | "year"; extra: number; setExtra: (credits: number) => void; busy: string | null; run: (key: string, path: string, body?: object) => Promise<void> }) {
+  const current = p.id === info.plan && info.paying;
+  const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
+  const get = info.ready && info.canManage && !current && higher;
+  const before = new Set(below ? has(below).map((x) => x.key) : []);
+  const at = PACKS.findIndex((x) => x.credits === extra);
+  const pack = PACKS[at];
+  const year = interval === "year";
+  // Adding credits is part of picking a plan; people who pay already add them above.
+  const adds = get && !info.paying;
+  return (
+    <div style={late(i)} className={`rise flex flex-col rounded-2xl p-5 ${star ? "bg-signal-pale shadow-picked" : "bg-panel shadow-card"}`}>
+      <div className="flex min-h-5 items-center justify-between gap-2">
+        <span className="text-[16px] font-semibold tracking-[-0.01em]">{p.name}</span>
+        {current ? <Badge>Current</Badge> : star ? <Badge tone="yellow">{p.id === "pro" ? "Recommended" : "Your pick"}</Badge> : null}
+      </div>
+      <div className="mt-3 text-[40px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
+        ${fmtNum(year ? p.yearly / 12 : p.price)}
+        <span className="text-[13px] font-normal tracking-normal text-muted"> / month</span>
+      </div>
+      <p className="mt-2 text-[12px] text-muted tabular-nums">
+        {year ? `$${fmtNum(p.yearly)} billed yearly` : "Billed monthly"}
+        {adds && pack ? <span className="font-medium text-ink"> + ${pack.price} once</span> : null}
+      </p>
+      {/* Already paying: Stripe's billing page changes the plan they have, so nobody ends up with two. */}
+      {get ? (
+        <Button
+          variant={star ? "primary" : "ghost"}
+          className="mt-4 w-full"
+          disabled={!!busy}
+          onClick={() => (info.paying ? run(p.id, "/api/stripe/portal") : run(p.id, "/api/stripe/checkout", { plan: p.id, interval, ...(pack ? { credits: pack.credits } : {}) }))}
+        >
+          {busy === p.id ? <Loader /> : null}
+          {info.paying ? "Upgrade" : `Get ${p.name}`}
+        </Button>
+      ) : null}
+      <p className="mt-5">
+        <span className="border-b-2 border-signal pb-0.5 text-[17px] font-semibold tracking-[-0.02em]">{many(p.channels, "channel", "channels")}</span>
+      </p>
+      {adds ? (
+        <div className="mt-3.5 flex items-center justify-between gap-2">
+          <span className="min-w-0 text-[13px] font-medium" aria-live="polite">
+            {pack ? `${fmtNum(pack.credits)} AI credits` : "Add AI credits"}
+            <span className="block text-[12px] font-normal text-muted">{pack ? `$${pack.price}, paid once` : "Pay as you go"}</span>
+          </span>
+          <Stepper label="credits" down={at < 0 || busy ? undefined : () => setExtra(PACKS[at - 1]?.credits ?? 0)} up={at >= PACKS.length - 1 || busy ? undefined : () => setExtra(PACKS[at + 1].credits)} />
+        </div>
+      ) : null}
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 border-y border-dashed border-line-strong py-3 text-[13px] text-body [&_svg]:size-3.5 [&_svg]:text-muted">
+        <span className="flex items-center gap-1.5">
+          <Users />
+          {p.members === 1 ? "Just you" : many(p.members, "person", "people")}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <Layers />
+          {many(p.brands, "brand", "brands")}
+        </span>
+      </p>
+      {below ? <p className="mt-4 text-[13px] font-semibold">Everything in {below.name}, plus:</p> : null}
+      <ul className="mt-4 flex flex-col gap-3 text-[13px] text-body">
+        {p.aiCredits ? (
+          <Has icon={<Coins />}>{fmtNum(p.aiCredits)} credits/month</Has>
+        ) : null}
+        {has(p)
+          .filter((x) => !before.has(x.key))
+          .map((x) => (
+            <Has key={x.key} icon={x.icon}>
+              {x.text}
+              {x.nets ? (
+                <span className="mt-1.5 flex flex-wrap gap-1.5">
+                  {NETWORKS.map((n) => (
+                    <NetworkLogo key={n} id={n} size={14} />
+                  ))}
+                </span>
+              ) : null}
+            </Has>
+          ))}
+      </ul>
+    </div>
+  );
+}
+
+/** One thing a plan has: its icon, a few words and a check. */
 function Has({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <li className="flex items-center gap-2 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted">
+    <li className="grid grid-cols-[14px_minmax(0,1fr)_14px] gap-2.5 [&>svg]:mt-[3px] [&>svg]:size-3.5 [&>svg]:text-muted">
       {icon}
       <span className="min-w-0">{children}</span>
+      <Check className="text-ink!" />
     </li>
   );
 }
@@ -197,9 +270,8 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
   };
   const trial = info.trialDays > 0;
   const buy = (paid || trial) && info.ready && info.canManage;
-  const [pick, setPick] = useState(info.packs[1]?.credits ?? info.packs[0].credits);
-  const chosen = info.packs.find((p) => p.credits === pick) ?? info.packs[0];
-  const rate = info.packs[0].price / info.packs[0].credits;
+  const [pick, setPick] = useState<number>(FIRST_PACK.credits);
+  const chosen = PACKS.find((p) => p.credits === pick) ?? FIRST_PACK;
   return (
     <section aria-labelledby="credits-title" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -218,45 +290,23 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
         ) : null}
       </div>
       <Panel className="overflow-hidden">
-        <fieldset disabled={!buy || !!busy} className="grid gap-3 p-5 sm:grid-cols-3">
-          <legend className="sr-only">Pick a package</legend>
-          {info.packs.map((p) => {
-            const on = buy && p.credits === chosen.credits;
-            const save = Math.round(100 - (100 * p.price) / (p.credits * rate));
-            return (
-              <label
-                key={p.credits}
-                className={`relative flex flex-col rounded-xl p-5 transition-[background-color,box-shadow] duration-[var(--duration-fast)] has-focus-visible:shadow-focus ${on ? "bg-signal-soft text-on-signal shadow-picked" : `bg-panel shadow-card ${buy ? "cursor-pointer hover:shadow-hover" : ""}`}`}
-              >
-                <input type="radio" name="pack" className="sr-only" checked={on} onChange={() => setPick(p.credits)} />
-                <span className="flex min-h-5 items-center justify-between gap-2 text-[13px] font-medium">
-                  {fmtNum(p.credits)} credits
-                  {save > 0 ? <Badge tone={on ? "gray" : "yellow"}>Save {save}%</Badge> : null}
-                </span>
-                <span className="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] tabular-nums">${fmtNum(p.price)}</span>
-                <span className={`mt-4 flex flex-col gap-1.5 text-[13px] [&_svg]:size-3.5 [&_svg]:shrink-0 ${on ? "" : "text-muted"}`}>
-                  <span className="flex items-center gap-2">
-                    <Picture />
-                    About {fmtNum(p.pictures)} pictures
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Video />
-                    or {fmtNum(p.videos)} short videos
-                  </span>
-                </span>
-              </label>
-            );
-          })}
-        </fieldset>
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-5">
-          <p className="text-[13px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? "Credits last 12 months. After your trial, you need a plan to use them." : "Credits last 12 months. Use them on any engine."}</p>
-          {buy ? (
-            <Button variant={trial ? "ghost" : "primary"} className="max-sm:w-full" disabled={!!busy} onClick={() => void run("pack", "/api/stripe/credits", { credits: chosen.credits })}>
-              {busy === "pack" ? <Loader /> : null}
-              Buy {fmtNum(chosen.credits)} for ${fmtNum(chosen.price)}
-            </Button>
-          ) : null}
+        <div className="grid items-center gap-x-8 gap-y-5 p-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <Amounts name="pack" value={pick} onChange={setPick} disabled={!buy || !!busy} />
+          <div className="flex flex-col gap-3">
+            <p className="text-[30px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+              {fmtNum(chosen.credits)}
+              <span className="text-[13px] font-normal tracking-normal text-muted"> credits</span>
+            </p>
+            <Makes credits={chosen.credits} />
+            {buy ? (
+              <Button variant={trial ? "ghost" : "primary"} className="w-full" disabled={!!busy} onClick={() => void run("pack", "/api/stripe/credits", { credits: chosen.credits })}>
+                {busy === "pack" ? <Loader /> : null}
+                Buy {fmtNum(chosen.credits)} for ${fmtNum(chosen.price)}
+              </Button>
+            ) : null}
+          </div>
         </div>
+        <p className="px-5 pb-5 text-[12px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? `Your trial comes with ${TRIAL_CREDITS} free. Credits you buy last 12 months, and need a plan after your trial.` : "Credits last 12 months. Use them on any engine."}</p>
         {buy && paid ? (
           <Row
             className="border-t border-line px-5 py-3"
@@ -266,17 +316,17 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
               </RowIcon>
             }
             title="Automatic top-up"
-            sub="Buys a package when you run low"
+            sub="Buys more when you run low"
           >
             {saving ? <Loader /> : null}
             <span className="ml-1 flex">
-              <Switch on={auto.pack != null} label="Automatic top-up" disabled={saving} onChange={(on) => save({ ...auto, pack: on ? (auto.pack ?? info.packs[0].credits) : null })} />
+              <Switch on={auto.pack != null} label="Automatic top-up" disabled={saving} onChange={(on) => save({ ...auto, pack: on ? (auto.pack ?? FIRST_PACK.credits) : null })} />
             </span>
           </Row>
         ) : null}
         {buy && paid && auto.pack != null ? (
           <div className="flex flex-wrap gap-2 px-5 pb-4 sm:pl-16">
-            <Select size="sm" ariaLabel="Package" className="w-44 max-sm:grow" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
+            <Select size="sm" ariaLabel="Amount" className="w-44 max-sm:grow" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={AUTO_PACKS.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
             <Select
               size="sm"
               ariaLabel="Most a month"

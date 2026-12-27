@@ -7,7 +7,7 @@ import { planTable } from "./plans";
 import { ApiError } from "./api/input";
 import { emailsOf, sendEmail } from "./alerts";
 import { appUrl } from "./channels";
-import { LOT_MONTHS, STALE_HOLD_MINUTES, TRIAL_PERIOD, alertLevel, grantKey, grantOwed, packOf, periodFor, refusalOf, refusalText, topUpDue, usageRows, type Entry, type PeriodInfo, type UsageRow } from "./creditRules";
+import { AUTO_PACKS, LOT_MONTHS, STALE_HOLD_MINUTES, TRIAL_PERIOD, alertLevel, grantKey, grantOwed, packOf, periodFor, refusalOf, refusalText, topUpDue, usageRows, type Entry, type PeriodInfo, type UsageRow } from "./creditRules";
 
 // Credits, the server side: the ledger's SQL functions (025_credits.sql) with the plan's period worked out here.
 // Every AI action holds its price before it starts and settles when it ends (charge what it used, or nothing when
@@ -145,19 +145,22 @@ export async function grantBought(workspaceId: string, key: string, credits: num
   return ledger<boolean>("credit_grant", { ws: workspaceId, p_key: key, p_bucket: "bought", p_period: null, p_amount: credits, p_expires: ends.toISOString(), p_note: note });
 }
 
+/** A pack as a line on a Checkout page, paid once. */
+export const packLine = (pack: { credits: number; price: number }) => ({ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } });
+
 /** Starts one Checkout payment for a pack and returns its address. The webhook adds the credits when it's paid. On a
- *  paid plan the card is kept for automatic top-ups; on a trial it isn't. */
-export async function packCheckout(s: Stripe, ws: Billing, who: { workspaceId: string; workspaceName: string; email: string }, pack: { credits: number; price: number }) {
-  const back = `${appUrl()}/settings?tab=billing`;
+ *  paid plan the card is kept for automatic top-ups; on a trial it isn't. `path`: the screen to come back to. */
+export async function packCheckout(s: Stripe, ws: Billing, who: { workspaceId: string; workspaceName: string; email: string }, pack: { credits: number; price: number }, path = "/settings?tab=billing") {
+  const back = `${appUrl()}${path}`;
   const meta = { workspace_id: who.workspaceId, kind: "credits", credits: String(pack.credits) };
   const session = await s.checkout.sessions.create({
     mode: "payment",
     customer: await stripeCustomer(s, ws, who),
     client_reference_id: who.workspaceId,
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } }],
+    line_items: [packLine(pack)],
     payment_intent_data: { ...(onTrial(ws) ? {} : { setup_future_usage: "off_session" as const }), metadata: meta },
     metadata: meta,
-    success_url: `${back}&credits=1`,
+    success_url: `${back}${path.includes("?") ? "&" : "?"}credits=1`,
     cancel_url: back,
   });
   return session.url;
@@ -233,7 +236,7 @@ async function autoTopUp(s: Stripe, workspaceId: string) {
       button: "Open billing",
       href: `${appUrl()}/settings?tab=billing`,
     });
-  if (!pm) return failed("There's no card on file. Add one in Manage billing, or buy credits yourself.");
+  if (!pm) return failed("There's no card on file. Add one in Card and invoices, or buy credits yourself.");
   const month = new Date().toISOString().slice(0, 7);
   try {
     const pi = await s.paymentIntents.create(
@@ -304,7 +307,7 @@ export async function setBrandLimit(workspaceId: string, brandId: string, limit:
 }
 
 export async function setAutoTopUp(workspaceId: string, pack: number | null, max: number) {
-  if (pack != null && !packOf(pack)) throw new Error("Pick a pack");
+  if (pack != null && !AUTO_PACKS.some((p) => p.credits === pack)) throw new Error("Pick a pack");
   if (!Number.isInteger(max) || max < 1 || max > 10) throw new Error("Pick 1 to 10 a month");
   if (pack != null && (await getBilling(workspaceId)).plan === "free") throw new Error("Automatic top-ups come with paid plans");
   const { error } = await adminClient().from("workspaces").update({ auto_topup_pack: pack, auto_topup_max: max }).eq("id", workspaceId);

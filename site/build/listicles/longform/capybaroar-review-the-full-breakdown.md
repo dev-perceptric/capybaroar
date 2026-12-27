@@ -69,7 +69,7 @@ Here's how we'd choose:
 - **Pro, $49:** you have 4 or 5 accounts, or you need approvals, client reports or more than one brand. It covers 5 brands and any number of teammates.
 - **Agency, $99:** you have more than 5 accounts or 5 clients, or you want your own logo on reports. It covers 30 accounts.
 
-AI credits cost from $12 for 1,000 and last 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
+AI credits cost $10 for 1,000, you can start with $1, and they last 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
 
 ## Capybaroar vs Buffer vs Metricool
 
@@ -99,7 +99,7 @@ Capybaroar is best for small teams and agencies that run several channels and wa
 
 ## How to Test Capybaroar in the Free Trial
 
-The free trial gives you 14 days of Pro with 200 AI credits and no card, so you can test Capybaroar on real posts. An hour of real work will tell you more than any review, this one included, and these four tests are a good way to spend it.
+The free trial gives you 14 days of Pro with 50 free AI credits and no card, so you can test Capybaroar on real posts. An hour of real work will tell you more than any review, this one included, and these four tests are a good way to spend it.
 
 1. **Connect your three most important channels.** If one of them gives you trouble, you'll want to know on day one.
 2. **Ask the agent for one week of posts.** A week costs around 120 credits, so you'll have some left to ask for changes. Give it real facts, such as dates and prices.

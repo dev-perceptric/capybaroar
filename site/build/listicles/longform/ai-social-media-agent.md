@@ -75,7 +75,7 @@ If you already work in Claude or ChatGPT, you can connect it to a scheduler and 
 
 ### The AI agent in Capybaroar
 
-Capybaroar includes the agent in every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120. Credits are [pay as you go](/pricing), and a $12 pack of 1,000 covers roughly eight planned weeks.
+Capybaroar includes the agent in every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120. Credits are [pay as you go](/pricing), and $10 buys 1,000, which covers roughly eight planned weeks.
 
 ::capy agent | An AI agent that plans a week of posts | Write one message about what's coming up. The agent reads your channels, writes the posts and leaves them for you to approve. | /ai-social-media-agent | See what the agent can do
 

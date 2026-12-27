@@ -91,7 +91,7 @@ That's why a short review works better than none. Try reading in this order, sin
 
 To plan a week of posts in Capybaroar, open **Agents**, start a **New chat** and send your brief. This is the job our own agent was made for. The agent reads your channels and recent posts, checks your results, and saves drafts on the calendar unless you've asked it to schedule. It follows your brand's voice notes, and it asks before it deletes anything or posts right away.
 
-A written week uses about 120 AI credits, and pictures use their own, from 6 credits each. The free trial includes 200 credits, so you can plan one full week and still have some left to make changes. If you'd like to keep working in Claude or ChatGPT, you can do the same through [MCP](/mcp), a standard connection that lets those apps use Capybaroar. ChatGPT needs a paid plan for that.
+A written week uses about 120 AI credits, and pictures use their own, from 6 credits each. The free trial includes 50 credits, enough to try a few posts. For a full week, you can add credits during the trial, from $1 for 100. If you'd like to keep working in Claude or ChatGPT, you can do the same through [MCP](/mcp), a standard connection that lets those apps use Capybaroar. ChatGPT needs a paid plan for that.
 
 ::capy week | Turn one brief into a week of drafts | Tell the agent your news. Each draft lands on its day in the calendar, where you can edit it, move it or send it for approval. | /ai-social-media-agent | Plan a week with the agent
 

@@ -7,7 +7,9 @@
 
 Every claim comes from the app. Before adding one, check networks.ts, billing.ts and api/mcp.ts. Two limits to keep in mind:
 YouTube can't be used by AI apps, and DMs work on Instagram, Facebook and Mastodon only.
-The look is in public/sell.css and the hero's tabs and the calculator in public/sell.js.
+The look is in public/sell.css. The hero's tabs, the plan cards' switch and steppers, and the calculator are in public/sell.js.
+The plan and credits picked on a card go to sign-up in the link (?plan=pro&billing=year&credits=1000), and Billing in the app
+starts from them (src/lib/planPick.ts).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import json
 import os
@@ -15,10 +17,11 @@ import home_tiles as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, 'sell.json'), encoding='utf-8'))
-PLANS, PACKS, GROUPS = DATA['plans'], DATA['packs'], DATA['groups']
+PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA['free']
+TEN = next(p for p in PACKS if p['price'] == 10)
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '2'  # bump when sell.css or sell.js change
+V = '3'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = f'<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -43,7 +46,7 @@ def fig(name):
 
 
 def usd(credits):
-    """What these credits cost in the smallest pack, in dollars, rounded up to the cent."""
+    """What these credits cost at the usual rate, in dollars, rounded up to the cent."""
     cents = -(-credits * PACKS[0]['price'] * 100 // PACKS[0]['credits'])
     return f'${cents / 100:,.2f}'
 
@@ -59,30 +62,76 @@ def head(a, b, line=''):
 # ---------------------------------------------------------------------------------------------------------------
 # Plans
 # ---------------------------------------------------------------------------------------------------------------
-FIGS = {'creator': 'capy', 'pro': 'bell', 'agency': 'doors'}
+FIGS = {'pro': 'bell', 'agency': 'doors'}
+
+
+def about(n):
+    """Rounded down to two figures, as the app does (packWorth.ts): 166 is about 160."""
+    step = 10 ** max(0, len(str(int(n))) - 2)
+    return int(n // step * step)
+
+
+def pictures(credits):
+    return about(credits / next(e['credits'] for e in ENGINES if e['id'] == 'flux-2-pro'))
+
+
+def rows():
+    """What each plan has: Creator's card lists it all, and each one after it only what it adds."""
+    logos = ''.join(f'<li title="{t}">{net(n)}<span class="sr">{t}</span></li>' for n, t in AI_NETS)
+    return {
+        'creator': [
+            ('i-send', f'Your AI posts everywhere<ul class="sp-nets">{logos}</ul>', 'Ask in ChatGPT, Claude or Capybaroar. You can post to YouTube too, from the calendar.'),
+            ('i-reply', 'Answers your DMs and comments', 'DMs on Instagram, Facebook and Mastodon. Comments on those, and on Threads, X, LinkedIn Pages and Bluesky.'),
+            ('i-image', f'<a href="/creative-engines">{COUNT} creative engines</a>', f'Pay as you go for pictures, videos and voices. A picture starts at {usd(lowest("image"))}.'),
+            ('i-calendar', 'Unlimited posts', 'Schedule as far ahead as you like.'),
+            ('i-chart', 'Analytics for your networks', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon.'),
+        ],
+        'pro': [
+            ('i-check-circle', 'Client approvals', 'Clients say yes or no to each post before it goes out.'),
+            ('i-file', 'Reports for your clients', 'Send results as a link or a PDF, or have them emailed every week or month.'),
+        ],
+        'agency': [
+            ('i-tag', 'Your logo on reports', 'Your logo and color, so reports look like they came from you.'),
+            ('i-shield', 'A credit limit for each brand', 'So one busy client can&rsquo;t use up everyone&rsquo;s credits.'),
+        ],
+    }
+
+
+def row(icon, text, tip):
+    name = text.split('<ul')[0]
+    if name.startswith('<a'):
+        name = name.split('>')[1].split('<')[0]
+    return f'<li>{ico(icon)}<span>{text}</span><button type="button" class="sp-i" aria-label="More about: {name}"><span role="tooltip">{tip}</span></button>{ico("i-check")}</li>'
+
+
+def many(n, one, more):
+    return f'Unlimited {more}' if n is None else f'{n} {one if n == 1 else more}'
 
 
 def plan_cards():
-    logos = ''.join(f'<li title="{t}">{net(n)}<span class="sr">{t}</span></li>' for n, t in AI_NETS)
-    out = ''
+    out, below, has = '', None, rows()
     for p in PLANS:
         hot = p['id'] == 'pro'
-        out += f'''<article class="sp{' sp-hot' if hot else ''}">
-<div class="sp-fig">{fig(FIGS[p['id']])}</div>
+        fg = f'<div class="sp-fig">{fig(FIGS[p["id"]])}</div>' if p['id'] in FIGS else ''
+        out += f'''<article class="sp{' sp-hot' if hot else ''}" data-plan="{p['id']}" data-month="{p['price']}" data-year="{p['yearly']}">
 <h3>{p['name']}{'<em>Recommended</em>' if hot else ''}</h3>
-<p class="sp-for">{p['for']}</p>
-<p class="sp-price">${p['price']}<small>/ month</small></p>
-<p class="sp-year">or ${p['yearly']} a year, save 20%</p>
-<a class="btn{'' if hot else ' ghost'}" href="{SIGNUP}">{CTA}</a>
-<ul class="sp-list">
-<li>{ico('i-link')}<span><b>{p['accounts']} connected accounts</b></span></li>
-<li>{ico('i-send')}<span>Your AI posts everywhere<ul class="sp-nets">{logos}</ul></span></li>
-<li>{ico('i-reply')}<span>Answers your DMs and comments</span></li>
-<li>{ico('i-image')}<span><a href="/creative-engines">{COUNT} creative engines</a>, pay as you go</span></li>
-<li>{ico('i-chart')}<span>Analytics across your networks</span></li>
-</ul>
+<p class="sp-price">$<b data-price>{p['price']}</b><small>/ month</small></p>
+<p class="sp-year"><span data-bill>Billed monthly after your trial</span></p>
+<a class="btn{'' if hot else ' ghost'}" href="{SIGNUP}?plan={p['id']}">Try 14 days free{ico('i-arrow')}</a>
+<p class="sp-big">{p['accounts']} connected accounts</p>
+<div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Add more from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
+<p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
+{f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
+<ul class="sp-list">{''.join(row(*x) for x in has[p['id']])}</ul>
+{fg}
 </article>'''
-    return f'<div class="sp-grid">{out}</div>'
+        below = p['name']
+    packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
+    return f'''<div class="sp-all" data-plans data-free="{FREE}" data-packs="{packs}">
+<div class="sp-sw" role="group" aria-label="Billing" hidden><button type="button" data-bill-by="month" aria-pressed="true">Monthly</button><button type="button" data-bill-by="year" aria-pressed="false">Yearly<em>Save 20%</em></button></div>
+<div class="sp-grid">{out}</div>
+<aside class="sp-more"><div><b>More than {PLANS[-1]['accounts']} accounts?</b><p>Tell us how many, and we&rsquo;ll work out a plan with you.</p></div><a class="btn" href="mailto:hello@capybaroar.com?subject=More%20accounts">Talk to us{ico('i-arrow')}</a></aside>
+</div>'''
 
 
 PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with nothing extra to pay us for it. Every network is included, X too.</p>'
@@ -247,12 +296,12 @@ Q_STATS = ('Which networks have analytics?', 'Instagram, Facebook, YouTube, Link
 HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_DMS, Q_PAYG, Q_FREE, Q_CANCEL]
 PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
-    ('What is a credit?', f'It&rsquo;s how you pay for anything the engines make. {PACKS[0]["credits"]:,} credits cost ${PACKS[0]["price"]}, so 10 credits are about {usd(10)}. Bigger packs cost less per credit.'),
-    ('Do credits run out?', 'Credits you buy last 12 months. Buy a pack when you need one. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
+    ('What is a credit?', f'It&rsquo;s how you pay for anything the engines make. {PACKS[0]["credits"]:,} credits cost ${PACKS[0]["price"]}, so 1 credit is 1 cent. The ${PACKS[-1]["price"]} pack is 20% off.'),
+    ('Do credits run out?', 'Credits you buy last 12 months. Add $1 or more when you need to. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
     ('What if something fails?', 'You get the credits back.'),
     ('Which engine should I pick?', 'You don&rsquo;t have to. Describe what you want, and Capybaroar picks the engine that fits. You can change it before you press the button.'),
     ('Can I use the engines from ChatGPT or Claude?', 'From ChatGPT, yes: ask for a picture or a video, and it lands in your post. Signing in from Claude covers posts, comments and results. To make pictures there too, connect Claude with a private MCP link, or make them in Capybaroar.'),
-    ('Can I try them first?', 'Yes. The 14-day trial comes with 200 credits, enough for about 30 pictures. You can buy more during the trial, and you&rsquo;ll need a plan to keep using them after it.'),
+    ('Can I try them first?', f'Yes. The 14-day trial comes with {FREE} free credits, enough for about {pictures(FREE)} pictures. You can buy more during the trial, and you&rsquo;ll need a plan to keep using them after it.'),
 ]
 
 
@@ -281,32 +330,34 @@ def pricing_main():
 # /creative-engines
 # ---------------------------------------------------------------------------------------------------------------
 def engines_main():
-    size = PACKS[0]['credits']
+    size = TEN['credits']
     credit = {e['id']: e['credits'] for e in ENGINES}
     makes = [('i-image', size // credit['flux-2-pro'], 'everyday pictures', 'FLUX.2 Pro'), ('i-chart', size // credit['capy-infographic'], 'brand graphics', 'CapyInfographic Fast'),
              ('i-play', size // credit['capy-motion'], 'animated videos', 'CapyMotion'), ('i-video', size // credit['kling-3-pro'], '5-second clips', 'Kling 3 Pro')]
     groups = ''.join(f'''<article class="eg"><header>{ico(g['icon'])}<div><h2>{g['title']}</h2><p>{g['line']}</p></div></header>
 <ul>{''.join(f'<li><span><b>{e["name"]}</b><small>{e["best"]}</small></span><span class="eg-p"><b>{usd(e["credits"])}</b><small>{e["unit"]}, <span class="nb">{e["credits"]} credits</span></small></span></li>' for e in g['engines'])}</ul></article>''' for g in GROUPS)
-    packs = ''.join(f'<li><p>{p["credits"]:,} credits</p><b>${p["price"]}</b>' + (f'<small>{100 - round(100 * p["price"] / p["credits"] / (PACKS[0]["price"] / PACKS[0]["credits"]))}% less per credit</small>' if k else '<small>A good place to start</small>') + '</li>' for k, p in enumerate(PACKS))
+    full = PACKS[0]['price'] / PACKS[0]['credits']
+    off = lambda p: round(100 - 100 * p['price'] / p['credits'] / full)  # noqa: E731
+    packs = ''.join(f'<li><b>${p["price"]}</b><p>{p["credits"]:,} credits</p><small>About {pictures(p["credits"]):,} pictures</small>' + (f'<em>{off(p)}% off</em>' if off(p) else '') + '</li>' for p in PACKS)
     return '\n\n'.join([f'''<section class="hero price-hero sh-in">
 <div class="hero-bg v-bg" aria-hidden="true"></div>
 <div class="wrap hero-text">
 <h1>{COUNT} creative engines. Pay only for what you make.</h1>
 <p class="lead">Pictures, videos, voices and music for your posts, on one bill. No subscription for each tool, and you see the price before you click.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="#engines">See every price</a></div>
-<p class="note">Your trial comes with 200 credits. No card needed.</p>
+<p class="note">Your trial comes with {FREE} free credits. No card needed.</p>
 </div>
 </section>''', f'''<section id="engines" class="eg-sec" aria-label="Every engine and its price">
 <div class="wrap"><div class="eg-grid">{groups}</div>
-<p class="sp-note">Dollar prices use the {size:,}-credit pack. Bigger packs cost less.</p></div>
-</section>''', f'''<section class="band-gray" aria-label="What {PACKS[0]['price']} dollars makes">
+<p class="sp-note">{PACKS[0]['credits']} credits cost ${PACKS[0]['price']}.</p></div>
+</section>''', f'''<section class="band-gray" aria-label="What {TEN['price']} dollars makes">
 <div class="wrap">
-<header class="head">{head(f'What ${PACKS[0]["price"]} makes.', 'Pick one, or mix them.')}</header>
+<header class="head">{head(f'What ${TEN["price"]} makes.', 'Pick one, or mix them.')}</header>
 <ul class="em">{''.join(f'<li>{ico(i)}<b>{n}</b><span>{t}</span><small>{e}</small></li>' for i, n, t, e in makes)}</ul>
 </div>
 </section>''', f'''<section id="packs" aria-label="Credit packs">
 <div class="wrap">
-<header class="head">{head('Top up when you need to.', 'Skip it when you don&rsquo;t.', 'On every plan, and during your trial. Credits you buy last 12 months.')}</header>
+<header class="head">{head(f'Add ${PACKS[0]["price"]}. Or ${PACKS[-1]["price"]}.', 'Whenever you need it.', 'On every plan, and during your trial. Credits you buy last 12 months.')}</header>
 <ul class="ep">{packs}</ul>
 </div>
 </section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for.')])

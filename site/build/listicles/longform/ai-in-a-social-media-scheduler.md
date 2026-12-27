@@ -81,7 +81,7 @@ AI in a social media scheduler is usually paid for with monthly credits that com
 | Metricool | 5 to 35 credits per brand each month |
 | Later | 5, 50 or 100 credits a month, by plan |
 | SocialPilot | From 500 credits a month up to unlimited |
-| Capybaroar | Pay as you go on every plan, from $12 for 1,000 credits |
+| Capybaroar | Pay as you go on every plan, from $1 for 100 credits |
 
 Credits only make sense next to a real task. In Capybaroar, which is ours, these are the numbers:
 
@@ -93,7 +93,7 @@ Credits only make sense next to a real task. In Capybaroar, which is ours, these
 | A branded graphic with your words on it | 14 or 24 |
 | A week of posts from the agent | About 120 |
 
-So 1,000 credits, which cost $12, cover about eight weeks of posts planned by the agent, or 250 rewrites. If you connect your own Claude or ChatGPT, the writing happens there, and you only use Capybaroar credits for pictures and videos.
+So 1,000 credits, which cost $10, cover about eight weeks of posts planned by the agent, or 250 rewrites. If you connect your own Claude or ChatGPT, the writing happens there, and you only use Capybaroar credits for pictures and videos.
 
 ## When Not to Use AI for Social Media
 

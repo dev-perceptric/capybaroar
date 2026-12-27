@@ -4,11 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { MODELS } from "../src/lib/genRules";
-import { PACKS } from "../src/lib/creditRules";
+import { PACKS, TRIAL_CREDITS } from "../src/lib/creditRules";
 import { PLANS } from "../src/lib/plans";
 
 type Engine = { id: string; name: string; credits: number; seconds?: number; chars?: number };
-const site = JSON.parse(readFileSync("site/build/sell.json", "utf8")) as { plans: { id: string; name: string; price: number; yearly: number; accounts: number }[]; packs: unknown[]; groups: { engines: Engine[] }[] };
+const site = JSON.parse(readFileSync("site/build/sell.json", "utf8")) as { plans: { id: string; name: string; price: number; yearly: number; accounts: number; people: number | null; brands: number | null }[]; free: number; packs: unknown[]; groups: { engines: Engine[] }[] };
 const engines = site.groups.flatMap((g) => g.engines);
 
 test("the site lists every creative engine in the app, once, by its real name", () => {
@@ -25,9 +25,10 @@ test("each engine costs what the site says", () => {
 
 test("the credit packs match checkout", () => {
   assert.deepEqual(site.packs, PACKS.map((p) => ({ credits: p.credits, price: p.price })));
+  assert.equal(site.free, TRIAL_CREDITS);
 });
 
 test("the plans match the ones the app sells", () => {
   const sold = Object.entries(PLANS).filter(([, p]) => p.sold);
-  assert.deepEqual(site.plans.map(({ id, name, price, yearly, accounts }) => ({ id, name, price, yearly, accounts })), sold.map(([id, p]) => ({ id, name: p.name, price: p.price, yearly: p.yearly, accounts: p.channels })));
+  assert.deepEqual(site.plans.map(({ id, name, price, yearly, accounts, people, brands }) => ({ id, name, price, yearly, accounts, people, brands })), sold.map(([id, p]) => ({ id, name: p.name, price: p.price, yearly: p.yearly, accounts: p.channels, people: p.members, brands: p.brands })));
 });

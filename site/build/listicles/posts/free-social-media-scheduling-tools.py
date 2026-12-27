@@ -89,7 +89,7 @@ POST = {
          'pros': ['Makes new Pins each week', 'Pinterest keyword research and rank tracking', 'Pinterest developer partner since 2012', 'Buy only the tools you need', 'Free start with no card'],
          'cons': ['Scheduling can cost extra apart from SEO', 'No support for networks beyond Pinterest', 'Free limits may be unclear before signup']},
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform, and it has no free plan. You start with a 14-day trial of Pro with 200 AI credits, and no card is needed. After the trial, Creator costs $29 a month for 3 channels, unlimited scheduled posts, one inbox, analytics and an MCP server, and every plan includes the AI agent. It suits people who want to test a full scheduler before they pay.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, and it has no free plan. You start with a 14-day trial of Pro with 50 free AI credits, and no card is needed. After the trial, Creator costs $29 a month for 3 channels, unlimited scheduled posts, one inbox, analytics and an MCP server, and every plan includes the AI agent. It suits people who want to test a full scheduler before they pay.</p>',
          'pros': ['<a href="/pricing">14-day trial</a> of Pro with no card',
                   '<a href="/pricing">Creator at $29</a> with unlimited scheduled posts',
                   '<a href="/social-media-calendar">One calendar</a> across 14 networks',

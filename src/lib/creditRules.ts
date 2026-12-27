@@ -8,18 +8,29 @@
 
 export const MARKUP = 2;
 
-/** Credit packs people can buy on a paid plan or a trial. They last LOT_MONTHS. */
+/** The amounts people can add, on a paid plan or a trial: $1 is 100 credits, and the biggest is 20% off. They last
+ *  LOT_MONTHS. After Stripe's fee (about 2.9% and 30 cents, check) even the $1 one makes a little. */
 export const PACKS = [
-  { credits: 1000, price: 12 },
+  { credits: 100, price: 1 },
+  { credits: 1000, price: 10 },
+  { credits: 1500, price: 15 },
+  { credits: 2000, price: 20 },
+  { credits: 2500, price: 25 },
+  { credits: 3000, price: 30 },
   { credits: 5000, price: 50 },
   { credits: 20000, price: 160 },
 ] as const;
+/** The one that's picked first: $10. */
+export const FIRST_PACK = PACKS[1];
+/** The packs automatic top-up can buy (the database holds this too, 025_credits.sql). A small one would be bought again
+ *  and again, with a card fee each time. */
+export const AUTO_PACKS = PACKS.filter((p) => [1000, 5000, 20000].includes(p.credits));
 export type PackSize = (typeof PACKS)[number]["credits"];
 export const packOf = (credits: unknown) => PACKS.find((p) => p.credits === credits) ?? null;
 export const LOT_MONTHS = 12;
 
-/** A trial is 14 days of Pro with this many credits (at most $1 of cost). */
-export const TRIAL_CREDITS = 200;
+/** A trial is 14 days of Pro with this many free credits (at most 25 cents of cost). */
+export const TRIAL_CREDITS = 50;
 /** No one action may cost more (an 8-second Veo video is 800). */
 export const MAX_ACTION = 1000;
 
@@ -33,6 +44,9 @@ export const BIO_CREDITS = 40;
 export const AGENT_HOLD = 200;
 /** The least an agent message costs. */
 export const AGENT_MIN = 2;
+
+/** What the agent says in the chat when credits run out partway. The chat shows a way to add more under it. */
+export const OUT_OF_CREDITS = "I stopped here because the credits ran out. What I saved is kept. Add credits and I'll carry on.";
 
 /** Automatic top-ups buy a pack when what's left falls under this. */
 export const AUTO_TOPUP_BELOW = 200;

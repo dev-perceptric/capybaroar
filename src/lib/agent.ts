@@ -5,7 +5,7 @@ import { adminClient } from "./supabase/server";
 import type { Ctx } from "./session";
 import { assertCanUseAi } from "./billing";
 import { hold, settle } from "./credits";
-import { AGENT_HOLD, AGENT_MIN, claudeCredits } from "./creditRules";
+import { AGENT_HOLD, AGENT_MIN, OUT_OF_CREDITS, claudeCredits } from "./creditRules";
 import { ATTACHED, agentTools, messageNote, systemPrompt, type CapyChoice } from "./agentTools";
 import { modelOf } from "./genRules";
 import { aiReady, attachToPost, waitForGeneration } from "./generations";
@@ -27,7 +27,6 @@ const MODEL = "claude-sonnet-5-6";
 // Making a week of posts with a picture each takes more rounds than writing text alone.
 const MAX_TURNS = 20;
 
-export const OUT_OF_CREDITS = "I stopped here because the credits ran out. What I saved is kept. Buy more in Settings, Billing.";
 
 async function runTool(ctx: Ctx, brandId: string | null, name: string, input: Record<string, unknown>, model: string | null = null): Promise<string> {
   // The model picked in the chat box wins for files of its kind, whatever the agent asked for.

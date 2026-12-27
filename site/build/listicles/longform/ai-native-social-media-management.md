@@ -100,7 +100,7 @@ Pictures need a second look as well. Since December 2, 2026, Instagram [asks for
 
 ## How to Choose an AI-Native Social Media Tool
 
-To choose an AI-native social media tool, give two of them the same brief on the same day, with real news from your week. Then compare how much you had to fix, because that tells you more than any feature list, including ours. Capybaroar's trial comes with 200 AI credits, which is enough to plan a week, and the [pricing page](/pricing) shows what each plan includes after that. Take your time with it, since this is a tool you'll open most mornings.
+To choose an AI-native social media tool, give two of them the same brief on the same day, with real news from your week. Then compare how much you had to fix, because that tells you more than any feature list, including ours. Capybaroar's trial comes with 50 free AI credits, enough for a few posts and pictures, and a planned week costs about $1.20 more. The [pricing page](/pricing) shows what each plan includes after that. Take your time with it, since this is a tool you'll open most mornings.
 
 ## FAQ
 

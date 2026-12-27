@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Coins, Copy, History, Image as ImageIcon, Link2, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
-import { Chip, Empty, IconButton, Page } from "./ui";
+import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Coins, Copy, History, Image as ImageIcon, Link2, Megaphone, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { Button, Chip, Empty, IconButton, Page, late } from "./ui";
+import { TopUp } from "./TopUp";
 import { Loader } from "./Loader";
 import { PlanLock } from "./Perks";
 import { Logo } from "./Logo";
@@ -17,11 +18,13 @@ import { renameChat } from "@/app/(app)/agents/actions";
 import { send } from "@/app/(app)/agents/actions";
 import { loadMedia } from "@/app/(app)/calendar/actions";
 import { CAPY, MODELS, modelOf, type GenKind } from "@/lib/genRules";
+import { AGENT_MIN, OUT_OF_CREDITS, creditBlock } from "@/lib/creditRules";
 import { creditGate } from "./creditGate";
 
 // The Agent, like ChatGPT: chats live in the sidebar (AgentChats), the first screen is a drawing, a title, the box and
 // starters, and a chat is a thread with the box docked at the bottom. The box has + (files from Media) and Make on
-// its left (what Capy makes for this message), and send on its right.
+// its left (what Capy makes for this message), and send on its right. Under it, a tray says how many credits are left.
+// When they run out, people add more right here (TopUp) and come back to this chat with what they typed still there.
 
 export type Shown = {
   key: string;
@@ -60,20 +63,33 @@ const modelsFor = (kind: GenKind) =>
     line: `${creditWord(m.credits({ prompt: "x".repeat(40), seconds: 5 }))}${m.kind === "video" ? " for 5 seconds" : ""}${m.picture === "needs" ? ", needs a picture" : ""}`,
   }));
 
-type Starter = { make: Make; icon: React.ReactNode; title: string; text: string };
+/** What's left, whether it's the trial's free ones, and whether this person can buy more. */
+export type ChatCredits = { left: number; free: boolean; canBuy: boolean };
+
+/** About what the agent uses to write a week of posts. */
+const WEEK = 120;
+/** With fewer than this, the tray stays up in a chat too. */
+const LOW = 20;
+/** What was typed, kept while someone pays on Stripe's page. */
+const DRAFT_KEY = "cb_agent_draft";
+
+type Starter = { make: Make; icon: React.ReactNode; title: string; text: string; cost?: string };
 const TEXT_STARTERS: Starter[] = [
-  { make: "auto", icon: <CalendarDays />, title: "Plan a week", text: "Plan next week's posts for our channels, one a day at 9 AM" },
+  { make: "auto", icon: <CalendarDays />, title: "Plan a week", text: "Plan next week's posts for our channels, one a day at 9 AM", cost: `About ${WEEK} credits` },
   { make: "auto", icon: <Link2 />, title: "Posts from a link", text: "Write 3 posts from this article: " },
   { make: "auto", icon: <TrendingUp />, title: "What worked", text: "Which of our posts did best in the last 30 days, and when should we post?" },
 ];
+/** In place of planning a week when there aren't credits for one. */
+const NEWS: Starter = { make: "auto", icon: <Megaphone />, title: "Share some news", text: "We open a new shop on Saturday at 9. Write one post for each of our channels" };
+const from = (kind: GenKind) => `From ${creditWord(fromCredits(kind))}`;
 const MEDIA_STARTERS: Starter[] = [
   TEXT_STARTERS[0],
-  { make: "image", icon: <ImageIcon />, title: "Make a picture", text: 'A poster that says "Grand opening Saturday" on a sunny shop window' },
-  { make: "video", icon: <Video />, title: "Make a video", text: 'Our barista says "See you Saturday" to the camera, warm morning light' },
-  { make: "audio", icon: <AudioLines />, title: "Make a voiceover", text: "Welcome! We open this Saturday at 8, and the first coffee is on us." },
+  { make: "image", icon: <ImageIcon />, title: "Make a picture", text: 'A poster that says "Grand opening Saturday" on a sunny shop window', cost: from("image") },
+  { make: "video", icon: <Video />, title: "Make a video", text: 'Our barista says "See you Saturday" to the camera, warm morning light', cost: from("video") },
+  { make: "audio", icon: <AudioLines />, title: "Make a voiceover", text: "Welcome! We open this Saturday at 8, and the first coffee is on us.", cost: from("audio") },
 ];
 
-export function AgentChat({ chatId, title, messages, ai = false, credits = null }: { chatId: string | null; title: string | null; messages: Shown[]; ai?: boolean; credits?: number | null }) {
+export function AgentChat({ chatId, title, messages, ai = false, credits = null }: { chatId: string | null; title: string | null; messages: Shown[]; ai?: boolean; credits?: ChatCredits | null }) {
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [pending, setPending] = useState<{ text: string; files: string[] } | null>(null);
@@ -87,6 +103,34 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
   const historyBtn = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const end = useRef<HTMLDivElement>(null);
+  // Adding credits: from the header's count, or in the chat when a message needs more than there is.
+  const [adding, setAdding] = useState(false);
+  const [short, setShort] = useState<string | null>(null);
+  const coinBtn = useRef<HTMLButtonElement>(null);
+  const stopped = messages[messages.length - 1]?.text === OUT_OF_CREDITS;
+  const keepDraft = () => {
+    try {
+      const t = text.trim() || (stopped ? "Carry on from where you stopped" : "");
+      if (t) sessionStorage.setItem(DRAFT_KEY, t);
+    } catch {
+      // the message has to be typed again
+    }
+  };
+  useEffect(() => {
+    // Back from Stripe: the message is still there, and the credits arrive within seconds of paying.
+    const paid = new URLSearchParams(window.location.search).get("credits") === "1";
+    try {
+      const t = sessionStorage.getItem(DRAFT_KEY);
+      sessionStorage.removeItem(DRAFT_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once after the first paint, so the server and browser render the same
+      if (t) setText(t);
+    } catch {
+      // nothing kept
+    }
+    if (!paid) return;
+    const waits = [2000, 5000, 10_000].map((ms) => setTimeout(() => router.refresh(), ms));
+    return () => waits.forEach(clearTimeout);
+  }, [router]);
 
   useEffect(() => {
     try {
@@ -148,11 +192,14 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
     setFiles([]);
     setPending({ text: t, files: sent.map((f) => f.name) });
     setError("");
+    setShort(null);
     start(async () => {
       const r = await send(chatId, t, make, sent.map((f) => f.id), make === "auto" ? undefined : models[make]);
       setPending(null);
       if (r.error) {
-        if (!(await creditGate(r.error))) setError(r.error);
+        // A brand's own limit isn't fixed by buying more, so that one keeps its message.
+        if (credits?.canBuy && creditBlock(r.error) === "buy" && !/this brand/i.test(r.error)) setShort(r.error);
+        else if (!(await creditGate(r.error, credits?.canBuy ?? true))) setError(r.error);
         setText(t);
         setFiles(sent);
       } else if (r.chatId && r.chatId !== chatId) {
@@ -164,15 +211,61 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.text;
 
   const empty = !messages.length && !pending;
-  const box = <Composer text={text} setText={setText} files={files} setFiles={setFiles} make={make} setMake={pickMake} model={make === "auto" ? null : (models[make] ?? null)} setModel={(id) => make !== "auto" && pickModel(make, id)} ai={ai} busy={busy} error={error} onSend={() => submit()} big={empty} />;
+  const composer = <Composer text={text} setText={setText} files={files} setFiles={setFiles} make={make} setMake={pickMake} model={make === "auto" ? null : (models[make] ?? null)} setModel={(id) => make !== "auto" && pickModel(make, id)} ai={ai} busy={busy} error={error} onSend={() => submit()} big={empty} />;
+  // A chat that stopped for credits is fine again once some were added.
+  const out = !!credits && (!!short || credits.left < AGENT_MIN || (stopped && credits.left < LOW));
+  const box = (
+    <div className="mx-auto w-full max-w-[760px]">
+      {/* Out of credits: the way to add more sits right where they were typing. */}
+      {out && credits?.canBuy && !busy ? (
+        <section aria-label="Add credits" className="rise mb-3 rounded-2xl bg-panel p-5 shadow-card">
+          <h3 className="text-center text-[18px] leading-tight font-semibold tracking-[-0.02em] text-balance">{credits.left < AGENT_MIN ? (credits.free ? "That was the last of your free credits." : "You're out of credits.") : "This one needs a few more credits."}</h3>
+          <p className="mt-1 mb-4 text-center text-[13px] text-muted">Add some and keep going. Your message stays here.</p>
+          <TopUp chat={chatId} trial={credits.free} onLeave={keepDraft} />
+        </section>
+      ) : null}
+      <div className="relative z-10">{composer}</div>
+      {credits && !(out && credits.canBuy) && (empty || credits.left < LOW) ? (
+        <div className={`-mt-4 flex items-center justify-between gap-3 rounded-b-2xl px-4 pt-6 pb-2 text-[12.5px] ${credits.free ? "bg-signal-soft text-on-signal" : "bg-paper-deep text-body"}`}>
+          <span className="flex min-w-0 items-center gap-2 tabular-nums">
+            <Coins size={14} className="shrink-0" />
+            <span className="truncate font-medium">{leftLine(credits)}</span>
+          </span>
+          {credits.canBuy ? (
+            <Button size="sm" variant="plain" className="shrink-0" onClick={() => setAdding(true)}>
+              Add more from $1
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
   const actions = (
     <div className="flex items-center gap-1.5">
-      {credits != null ? (
-        <span title="Credits left" className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] text-body tabular-nums shadow-chip">
+      {credits ? (
+        <button
+          ref={coinBtn}
+          type="button"
+          disabled={!credits.canBuy}
+          aria-haspopup="dialog"
+          aria-expanded={adding}
+          aria-label={`${credits.left.toLocaleString("en-US")} credits left${credits.canBuy ? ". Add credits" : ""}`}
+          onClick={() => setAdding(!adding)}
+          className="inline-flex h-7 items-center gap-1.5 rounded-full bg-panel px-2.5 text-[12px] font-medium text-ink tabular-nums shadow-chip transition-shadow duration-[var(--duration-fast)] enabled:hover:shadow-pill"
+        >
           <Coins size={14} className="text-muted" />
-          {credits.toLocaleString("en-US")}
-          <span className="sr-only">credits left</span>
-        </span>
+          {credits.left.toLocaleString("en-US")}
+          {credits.canBuy ? <Plus size={12} className="text-muted" /> : null}
+        </button>
+      ) : null}
+      {adding && credits ? (
+        <Floating anchor={coinBtn} placement="bottom-end" gap={8} onClose={() => setAdding(false)} role="dialog" aria-label="Add credits" className="w-[360px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-4 shadow-menu">
+          <p className="mb-4 flex items-baseline justify-between text-[14px] font-semibold tracking-[-0.01em]">
+            Add credits
+            <span className="text-[12px] font-normal tracking-normal text-muted tabular-nums">{leftLine(credits)}</span>
+          </p>
+          <TopUp chat={chatId} trial={credits.free} onLeave={keepDraft} />
+        </Floating>
       ) : null}
       {panel ? null : (
         <IconButton label="Show chats" align="end" onClick={() => setPanel(true)} className="hidden md:flex">
@@ -205,16 +298,16 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
           <div className="flex h-full min-h-0 flex-col bg-panel">
             {empty ? (
               <div className="min-h-0 flex-1 overflow-y-auto">
-                <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col items-center justify-center px-4 py-10">
-                  <Hairline name="keyboard" walk="once" className="max-w-[250px]" />
-                  <h2 className="rise mt-1 text-center text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-ink">What should we post this week?</h2>
-                  <p className="mt-1.5 mb-6 text-center text-[13px] text-balance text-muted">{ai ? "Your posts written, pictured and scheduled." : "Your posts written and scheduled."}</p>
+                <div className="mx-auto flex min-h-full w-full max-w-[860px] flex-col items-center justify-center px-4 py-10">
+                  <Hairline name="keyboard" walk="once" className="max-w-[210px] max-sm:max-w-[170px]" />
+                  <h2 className="rise mt-1 text-center text-[36px] leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-ink max-sm:text-[28px]">What should we post this week?</h2>
+                  <p className="mt-2.5 mb-7 text-center text-[15px] text-balance text-muted">{ai ? "Your posts written, pictured and scheduled." : "Your posts written and scheduled."}</p>
                   <div className="-mt-3 mb-5 flex justify-center empty:hidden">
                     <PlanLock perk="ai" />
                   </div>
                   {box}
-                  <div className={`mt-4 grid w-full gap-2.5 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
-                    {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((s) => (
+                  <div className={`mt-7 grid w-full gap-3 ${ai ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"}`}>
+                    {(ai ? MEDIA_STARTERS : TEXT_STARTERS).map((x) => (x.title === "Plan a week" && credits && credits.left < WEEK ? NEWS : x)).map((s, i) => (
                       <button
                         key={s.title}
                         type="button"
@@ -223,10 +316,13 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                           setText(s.text);
                           requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
                         }}
-                        className="flex h-12 min-w-0 items-center gap-2.5 rounded-lg bg-panel px-3 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
+                        style={late(i)}
+                        className="rise flex min-w-0 flex-col items-start rounded-xl bg-panel p-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
                       >
-                        <span className="flex shrink-0 text-muted [&_svg]:size-4">{s.icon}</span>
-                        <span className="min-w-0 truncate text-[13px] font-medium text-ink">{s.title}</span>
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-signal-soft text-on-signal [&_svg]:size-4">{s.icon}</span>
+                        <span className="mt-3 text-[14px] font-semibold tracking-[-0.01em] text-ink">{s.title}</span>
+                        <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-muted">{s.text}</span>
+                        {s.cost ? <span className="mt-auto pt-3 text-[11.5px] font-medium text-body tabular-nums">{s.cost}</span> : null}
                       </button>
                     ))}
                   </div>
@@ -266,6 +362,8 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
   );
 }
 
+const leftLine = (c: ChatCredits) => `${c.left.toLocaleString("en-US")} ${c.free ? "free " : ""}${c.left === 1 ? "credit" : "credits"}${c.free ? "" : " left"}`;
+
 function Avatar() {
   return (
     <span className="flex size-7 items-center justify-center overflow-hidden rounded-md">
@@ -294,7 +392,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
         e.preventDefault();
         onSend();
       }}
-      className="mx-auto w-full max-w-[760px] rounded-2xl bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus"
+      className="w-full rounded-2xl bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus"
     >
       {files.length ? (
         <div className="flex flex-wrap gap-1.5 px-3 pt-3">

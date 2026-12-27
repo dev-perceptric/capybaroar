@@ -19,7 +19,7 @@ Capybaroar has three plans: Creator is $29 a month, Pro is $49 and Agency is $99
 - Prices are flat, so a new account costs nothing extra until you reach your plan's limit.
 - Every plan has the AI agent, the Inbox, analytics and unlimited scheduled posts.
 - Approvals and client reports begin with Pro.
-- AI credits come in packs from $12, and writing from your own ChatGPT or Claude uses none.
+- AI credits start at $1 for 100, and writing from your own ChatGPT or Claude uses none.
 ::end
 
 ## Capybaroar Pricing Plans Compared
@@ -78,7 +78,7 @@ Capybaroar AI credits pay for the AI tools and nothing else. No plan comes with 
 | A link in bio page built for you | 40 |
 | A 5-second video with sound | From 168 |
 
-Here's how a month could look. Four weeks of posts planned by the agent take about 480 credits. Add 15 rewrites and ten simple pictures and you're at about 600. The smallest pack is 1,000 credits for $12, so it would last you around seven weeks. One short video uses about $2 worth of that pack, so if video is your main thing, look at the bigger packs.
+Here's how a month could look. Four weeks of posts planned by the agent take about 480 credits. Add 15 rewrites and ten simple pictures and you're at about 600. That's about $6, and $10 for 1,000 credits would last you around seven weeks. One short video costs about $1.70, so if video is your main thing, look at the bigger amounts.
 
 **Credit history** in **Settings**, **Billing** lists who used what, so a surprise is easy to trace.
 
@@ -90,11 +90,12 @@ If you already pay for Claude or ChatGPT, you can connect it to Capybaroar and h
 
 ## Extra Costs: AI Credit Packs and Automatic Top-Up
 
-The only extra cost you might have beyond your Capybaroar plan is AI credits. You pick a pack in **Settings**, **Billing**:
+The only extra cost you might have beyond your Capybaroar plan is AI credits. You pick an amount in **Settings**, **Billing**, or right in the chat with the agent. Every $1 is 100 credits, and the biggest amount is 20% off. You can also pick $15, $20, $25 or $30. Here are a few:
 
 | Pack | Price | About how many weeks the agent could plan |
 |---|---|---|
-| 1,000 credits | $12 | 8 |
+| 100 credits | $1 | Not quite one |
+| 1,000 credits | $10 | 8 |
 | 5,000 credits | $50 | 40 |
 | 20,000 credits | $160 | 160 |
 
@@ -125,7 +126,7 @@ You can move up a plan at any time in **Settings**, **Billing**, and credits you
 
 ## How to Pick a Plan with the Capybaroar Free Trial
 
-The Capybaroar free trial can show you which plan you need, because you'll see how many channels and credits you use. Start the 14 days, connect up to 5 of the accounts you'd really use, and plan one normal week. You'll have Pro's features and 200 credits to try the AI, with no card needed.
+The Capybaroar free trial can show you which plan you need, because you'll see how many channels and credits you use. Start the 14 days, connect up to 5 of the accounts you'd really use, and plan one normal week. You'll have Pro's features and 50 free credits to try the AI, with no card needed. A week written by the agent takes about 120 credits, so add $1 if you want to test that too, or write from your own ChatGPT or Claude.
 
 On the last day, look at two numbers in **Billing**: how many channels you connected and how many credits you used. Those will point to your plan better than any table can, and if the answer is a different tool, we'll be glad the two weeks helped you find out.
 

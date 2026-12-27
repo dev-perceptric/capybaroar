@@ -1,7 +1,10 @@
 import { AgentChat, type Shown } from "@/components/AgentChat";
-import { teamCtx } from "@/lib/session";
+import { canManage, teamCtx } from "@/lib/session";
+import { billingReady } from "@/lib/billing";
+import { creditsOf } from "@/lib/credits";
+import { TRIAL_PERIOD } from "@/lib/creditRules";
 import { adminClient } from "@/lib/supabase/server";
-import { aiReady, aiCreditsOf, generationsOf } from "@/lib/generations";
+import { aiReady, generationsOf } from "@/lib/generations";
 import { modelOf } from "@/lib/genRules";
 import { mediaThumbs } from "@/lib/media";
 import { actionLabel, attachedNames, isNote } from "@/lib/agentTools";
@@ -28,7 +31,7 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
   const [{ data: mine }, open, credits] = await Promise.all([
     chat ? db.from("agent_chats").select("id, title").eq("id", chat).eq("user_id", ctx.userId).eq("workspace_id", ctx.workspaceId).maybeSingle() : Promise.resolve({ data: null }),
     chat ? db.from("agent_messages").select("id, role, content").eq("chat_id", chat).order("id") : null,
-    aiCreditsOf(ctx.workspaceId).catch(() => null),
+    creditsOf(ctx.workspaceId).catch(() => null),
   ]);
   let shown: Shown[] = [];
   if (mine) {
@@ -66,5 +69,5 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
       }),
     );
   }
-  return <AgentChat chatId={mine ? (chat ?? null) : null} title={(mine?.title as string | undefined) ?? null} messages={shown} ai={ai} credits={credits?.ai ? credits.left : null} />;
+  return <AgentChat chatId={mine ? (chat ?? null) : null} title={(mine?.title as string | undefined) ?? null} messages={shown} ai={ai} credits={credits?.ai ? { left: credits.left, free: credits.period === TRIAL_PERIOD && !credits.bought, canBuy: canManage(ctx.role) && billingReady() } : null} />;
 }

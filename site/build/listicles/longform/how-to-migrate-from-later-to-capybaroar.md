@@ -68,7 +68,7 @@ To rebuild your Later posts, upload the files on Capybaroar's **Bulk** screen, w
 5. Paste each caption under its file. For any that never had one, **Write captions** drafts them for 4 AI credits each.
 6. Press **Save as drafts**. That way you can look over the calendar before anything is booked.
 
-The trial comes with 200 AI credits, which is enough for 50 captions.
+The trial comes with 50 free AI credits, which is enough for 12 captions.
 
 If you already keep captions in a spreadsheet, [uploading a CSV file](/bulk-scheduling) may suit you better. Each row holds the date, time, channel and text, with a public link to one picture or video.
 

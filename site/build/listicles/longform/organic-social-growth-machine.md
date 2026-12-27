@@ -75,7 +75,7 @@ Save them all as drafts.
 
 The agent saves posts as drafts unless you ask it to schedule them, so nothing goes out before you've read it. Do read them all. Add the detail only you know, such as the name of the plant that finally flowered, because that's what makes a post yours.
 
-A week of posts uses about 120 AI credits. Credits are pay as you go, and a $12 pack of 1,000 covers about eight planned weeks. To make it last longer, you might let the agent plan every other week and write the rest yourself.
+A week of posts uses about 120 AI credits. Credits are pay as you go, and $10 buys 1,000, which covers about eight planned weeks. To make them last longer, you might let the agent plan every other week and write the rest yourself.
 
 ::capy agent | A week of drafts from one message | Tell the agent what's coming up, and it reads your recent posts, writes the week and saves the drafts for you to check. | /ai-social-media-agent | Meet the agent
 

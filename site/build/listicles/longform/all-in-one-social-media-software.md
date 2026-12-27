@@ -78,7 +78,7 @@ The best way to test social media software is to do one real week of work in it 
 4. **Thursday: invite the person who approves.** Watch whether they manage without asking you for help.
 5. **Friday: look at the numbers.** Try to answer one question your boss would ask, such as "which post did best this month?"
 
-::capy calendar | Try this test on your own accounts | Capybaroar's trial gives you 14 days of the Pro plan with 200 AI credits, and it doesn't ask for a card. | /social-media-scheduler | See what's inside
+::capy calendar | Try this test on your own accounts | Capybaroar's trial gives you 14 days of the Pro plan with 50 free AI credits, and it doesn't ask for a card. | /social-media-scheduler | See what's inside
 
 ::checklist Questions to answer before you choose social media software
 - Does it support every network we post to, including the small ones?
