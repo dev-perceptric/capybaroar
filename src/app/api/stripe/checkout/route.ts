@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { canManage, getCtx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/channels";
-import { PLANS, getBilling, isPlan, priceFor, stripe, type Interval } from "@/lib/billing";
+import { PLANS, getBilling, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
 
 // Start a subscription, monthly or yearly: make the Stripe customer once, then send the owner to Checkout.
 export async function POST(request: NextRequest) {
@@ -23,13 +23,7 @@ export async function POST(request: NextRequest) {
     if (counting) throw new Error(counting.message);
     const { name, channels } = PLANS[plan];
     if ((count ?? 0) > channels) return NextResponse.json({ error: `${name} has ${channels} channels and you have ${count} connected. Remove ${count! - channels} or pick a bigger plan.` }, { status: 400 });
-    let customer = ws.stripe_customer_id;
-    if (!customer) {
-      const c = await s.customers.create({ email: ctx.email, name: ctx.workspaceName, metadata: { workspace_id: ctx.workspaceId } });
-      customer = c.id;
-      const { error } = await db.from("workspaces").update({ stripe_customer_id: customer }).eq("id", ctx.workspaceId);
-      if (error) throw new Error(error.message);
-    }
+    const customer = await stripeCustomer(s, ws, ctx);
     const back = `${appUrl()}/settings?tab=billing`;
     const session = await s.checkout.sessions.create({
       mode: "subscription",

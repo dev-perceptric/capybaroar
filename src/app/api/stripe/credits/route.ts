@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { canManage, getCtx } from "@/lib/session";
-import { appUrl } from "@/lib/channels";
-import { effectivePlan, getBilling, stripe } from "@/lib/billing";
+import { canBuyCredits, getBilling, stripe } from "@/lib/billing";
+import { packCheckout } from "@/lib/credits";
 import { packOf } from "@/lib/creditRules";
 
-// Buy a credit pack (paid plans only): one Checkout payment. The webhook adds the credits when it's paid, and the
-// card is kept for automatic top-ups.
+// Buy a credit pack, on a paid plan or a trial: one Checkout payment. The webhook adds the credits when it's paid. On
+// a plan the card is kept for automatic top-ups; on a trial it isn't.
 export async function POST(request: NextRequest) {
   const s = stripe();
   if (!s) return NextResponse.json({ error: "Billing isn't set up" }, { status: 503 });
@@ -16,20 +16,8 @@ export async function POST(request: NextRequest) {
   if (!pack) return NextResponse.json({ error: "Pick a pack" }, { status: 400 });
   try {
     const ws = await getBilling(ctx.workspaceId);
-    if (ws.plan === "free" || effectivePlan(ws) === "free" || !ws.stripe_customer_id) return NextResponse.json({ error: "Credit packs come with paid plans" }, { status: 400 });
-    const back = `${appUrl()}/settings?tab=billing`;
-    const meta = { workspace_id: ctx.workspaceId, kind: "credits", credits: String(pack.credits) };
-    const session = await s.checkout.sessions.create({
-      mode: "payment",
-      customer: ws.stripe_customer_id,
-      client_reference_id: ctx.workspaceId,
-      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } }],
-      payment_intent_data: { setup_future_usage: "off_session", metadata: meta },
-      metadata: meta,
-      success_url: `${back}&credits=1`,
-      cancel_url: back,
-    });
-    return NextResponse.json({ url: session.url });
+    if (!canBuyCredits(ws)) return NextResponse.json({ error: "Pick a plan to buy credits" }, { status: 400 });
+    return NextResponse.json({ url: await packCheckout(s, ws, ctx, pack) });
   } catch (e) {
     console.error("stripe credits", e);
     return NextResponse.json({ error: "Couldn't start checkout" }, { status: 502 });

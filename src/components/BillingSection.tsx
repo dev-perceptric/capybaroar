@@ -27,7 +27,7 @@ export type BillingInfo = {
   ready: boolean;
   canManage: boolean;
   plans: PlanCard[];
-  credits: { planTotal: number; planLeft: number; bought: number; left: number; refillAt: string | null } | null;
+  credits: { planTotal: number; planLeft: number; bought: number; left: number; waiting: number; refillAt: string | null } | null;
   /** Each package, with about how many everyday pictures or short videos it makes. */
   packs: { credits: number; price: number; pictures: number; videos: number }[];
   /** How many AI models the credits work with. */
@@ -62,7 +62,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     }
   };
   const paid = cur.id !== "free" && info.plan !== "free";
-  const credits = info.credits && (cur.ai || ended) ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null;
+  const credits = info.credits && (cur.ai || ended || info.credits.waiting) ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null;
   // Someone who pays comes here for credits; everyone else for a plan.
   return (
     <div className="flex flex-col gap-10">
@@ -195,7 +195,8 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
       await tell(r.error);
     } else router.refresh();
   };
-  const buy = paid && info.ready && info.canManage;
+  const trial = info.trialDays > 0;
+  const buy = (paid || trial) && info.ready && info.canManage;
   const [pick, setPick] = useState(info.packs[1]?.credits ?? info.packs[0].credits);
   const chosen = info.packs.find((p) => p.credits === pick) ?? info.packs[0];
   const rate = info.packs[0].price / info.packs[0].credits;
@@ -208,10 +209,10 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
           </h3>
           <p className="mt-1 text-[13px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines, pay as you go.</p>
         </div>
-        {paid || info.trialDays > 0 ? (
+        {paid || trial || c.waiting ? (
           <p className="text-[13px] text-muted">
-            <span className={`mr-1.5 text-[24px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.left > 0 ? "text-ink" : "text-danger"}`}>{fmtNum(c.left)}</span>
-            credits left
+            <span className={`mr-1.5 text-[24px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.left + c.waiting > 0 ? "text-ink" : "text-danger"}`}>{fmtNum(c.waiting || c.left)}</span>
+            credits {c.waiting ? "waiting for you" : "left"}
             {c.refillAt ? `, refills ${fmtDate(c.refillAt)}` : ""}
           </p>
         ) : null}
@@ -248,15 +249,15 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
           })}
         </fieldset>
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-5">
-          <p className="text-[13px] text-muted">{buy ? "Credits last 12 months. Use them on any engine." : "You can buy credits once you're on a plan."}</p>
+          <p className="text-[13px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? "Credits last 12 months. After your trial, you need a plan to use them." : "Credits last 12 months. Use them on any engine."}</p>
           {buy ? (
-            <Button className="max-sm:w-full" disabled={!!busy} onClick={() => void run("pack", "/api/stripe/credits", { credits: chosen.credits })}>
+            <Button variant={trial ? "ghost" : "primary"} className="max-sm:w-full" disabled={!!busy} onClick={() => void run("pack", "/api/stripe/credits", { credits: chosen.credits })}>
               {busy === "pack" ? <Loader /> : null}
               Buy {fmtNum(chosen.credits)} for ${fmtNum(chosen.price)}
             </Button>
           ) : null}
         </div>
-        {buy ? (
+        {buy && paid ? (
           <Row
             className="border-t border-line px-5 py-3"
             lead={
@@ -273,7 +274,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
             </span>
           </Row>
         ) : null}
-        {buy && auto.pack != null ? (
+        {buy && paid && auto.pack != null ? (
           <div className="flex flex-wrap gap-2 px-5 pb-4 sm:pl-16">
             <Select size="sm" ariaLabel="Package" className="w-44 max-sm:grow" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
             <Select

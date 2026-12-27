@@ -2,12 +2,12 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import { adminClient } from "./supabase/server";
-import { NO_AI, PLANS, effectivePlan, getBilling, monthStart, onTrial, stripe, type Billing, type PlanId } from "./billing";
+import { NO_AI, PLANS, effectivePlan, getBilling, monthStart, onTrial, stripe, stripeCustomer, type Billing, type PlanId } from "./billing";
 import { planTable } from "./plans";
 import { ApiError } from "./api/input";
 import { emailsOf, sendEmail } from "./alerts";
 import { appUrl } from "./channels";
-import { LOT_MONTHS, STALE_HOLD_MINUTES, alertLevel, grantKey, grantOwed, packOf, periodFor, refusalOf, refusalText, topUpDue, usageRows, type Entry, type PeriodInfo, type UsageRow } from "./creditRules";
+import { LOT_MONTHS, STALE_HOLD_MINUTES, TRIAL_PERIOD, alertLevel, grantKey, grantOwed, packOf, periodFor, refusalOf, refusalText, topUpDue, usageRows, type Entry, type PeriodInfo, type UsageRow } from "./creditRules";
 
 // Credits, the server side: the ledger's SQL functions (025_credits.sql) with the plan's period worked out here.
 // Every AI action holds its price before it starts and settles when it ends (charge what it used, or nothing when
@@ -19,7 +19,7 @@ export type Spender = { workspaceId: string; userId: string | null; brandId: str
 /** What an action is: tool is the kind (image, video, audio, agent, rewrite, caption, reply, bio). */
 export type Spend = { tool: string; model?: string | null; postId?: string | null; note?: string | null };
 
-export type Credits = { plan: PlanId; ai: boolean; period: string; planTotal: number; planLeft: number; bought: number; left: number; refillAt: string | null };
+export type Credits = { plan: PlanId; ai: boolean; period: string; planTotal: number; planLeft: number; bought: number; left: number; /** Bought credits that wait for a plan with AI. */ waiting: number; refillAt: string | null };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -78,8 +78,9 @@ export async function creditsOf(workspaceId: string): Promise<Credits> {
   const planLeft = Number(rows?.[0]?.plan ?? 0);
   const ai = PLANS[info.plan].ai;
   // Bought credits wait, unused, while the plan has no AI (they still end on their date).
-  const bought = ai ? Number(rows?.[0]?.bought ?? 0) : 0;
-  return { plan: info.plan, ai, period: info.period, planTotal: info.total, planLeft, bought, left: planLeft + bought, refillAt: info.refillAt };
+  const all = Number(rows?.[0]?.bought ?? 0);
+  const bought = ai ? all : 0;
+  return { plan: info.plan, ai, period: info.period, planTotal: info.total, planLeft, bought, left: planLeft + bought, waiting: all - bought, refillAt: info.refillAt };
 }
 
 /** Holds credits for an action that's starting. Without `partial` it holds all of `amount` or throws ApiError 402
@@ -144,6 +145,24 @@ export async function grantBought(workspaceId: string, key: string, credits: num
   return ledger<boolean>("credit_grant", { ws: workspaceId, p_key: key, p_bucket: "bought", p_period: null, p_amount: credits, p_expires: ends.toISOString(), p_note: note });
 }
 
+/** Starts one Checkout payment for a pack and returns its address. The webhook adds the credits when it's paid. On a
+ *  paid plan the card is kept for automatic top-ups; on a trial it isn't. */
+export async function packCheckout(s: Stripe, ws: Billing, who: { workspaceId: string; workspaceName: string; email: string }, pack: { credits: number; price: number }) {
+  const back = `${appUrl()}/settings?tab=billing`;
+  const meta = { workspace_id: who.workspaceId, kind: "credits", credits: String(pack.credits) };
+  const session = await s.checkout.sessions.create({
+    mode: "payment",
+    customer: await stripeCustomer(s, ws, who),
+    client_reference_id: who.workspaceId,
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } }],
+    payment_intent_data: { ...(onTrial(ws) ? {} : { setup_future_usage: "off_session" as const }), metadata: meta },
+    metadata: meta,
+    success_url: `${back}&credits=1`,
+    cancel_url: back,
+  });
+  return session.url;
+}
+
 // After a spend: alerts and automatic top-ups
 
 async function alertOnce(workspaceId: string, kind: "credits" | "topup_failed", ref: string, mail: { subject: string; title: string; body: string; button: string; href: string }) {
@@ -161,10 +180,11 @@ async function afterSpend(workspaceId: string) {
   const level = alertLevel(c.planTotal, c.planLeft);
   if (level) {
     const href = `${appUrl()}/settings?tab=billing`;
+    const whose = c.period === TRIAL_PERIOD ? "trial" : "plan's";
     await alertOnce(workspaceId, "credits", `${workspaceId}:${c.period}:${level}`, {
-      subject: level === 100 ? "Your plan's credits are used" : "80% of your plan's credits are used",
-      title: level === 100 ? "Your plan's credits are used" : "80% of your plan's credits are used",
-      body: level === 100 ? (c.bought ? `Bought credits are in use now: ${c.bought.toLocaleString("en-US")} left.` : "AI waits until your credits refill or you buy more.") : `${c.planLeft.toLocaleString("en-US")} of ${c.planTotal.toLocaleString("en-US")} credits are left this month.`,
+      subject: level === 100 ? `Your ${whose} credits are used` : `80% of your ${whose} credits are used`,
+      title: level === 100 ? `Your ${whose} credits are used` : `80% of your ${whose} credits are used`,
+      body: level === 100 ? (c.bought ? `Bought credits are in use now: ${c.bought.toLocaleString("en-US")} left.` : c.refillAt ? "AI waits until your credits refill or you buy more." : "AI waits until you buy more.") : `${c.planLeft.toLocaleString("en-US")} of ${c.planTotal.toLocaleString("en-US")} credits are left${c.refillAt ? " this month" : ""}.`,
       button: "Buy credits",
       href,
     });
@@ -286,7 +306,7 @@ export async function setBrandLimit(workspaceId: string, brandId: string, limit:
 export async function setAutoTopUp(workspaceId: string, pack: number | null, max: number) {
   if (pack != null && !packOf(pack)) throw new Error("Pick a pack");
   if (!Number.isInteger(max) || max < 1 || max > 10) throw new Error("Pick 1 to 10 a month");
-  if (pack != null && effectivePlan(await getBilling(workspaceId)) === "free") throw new Error("Automatic top-ups come with paid plans");
+  if (pack != null && (await getBilling(workspaceId)).plan === "free") throw new Error("Automatic top-ups come with paid plans");
   const { error } = await adminClient().from("workspaces").update({ auto_topup_pack: pack, auto_topup_max: max }).eq("id", workspaceId);
   if (error) throw new Error(error.message);
 }

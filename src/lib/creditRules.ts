@@ -8,7 +8,7 @@
 
 export const MARKUP = 2;
 
-/** Credit packs people can buy on a paid plan. They last LOT_MONTHS. */
+/** Credit packs people can buy on a paid plan or a trial. They last LOT_MONTHS. */
 export const PACKS = [
   { credits: 1000, price: 12 },
   { credits: 5000, price: 50 },

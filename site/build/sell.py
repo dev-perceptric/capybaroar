@@ -248,11 +248,11 @@ HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_DMS, Q_PAYG, Q_FREE, Q_CANCEL]
 PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
     ('What is a credit?', f'It&rsquo;s how you pay for anything the engines make. {PACKS[0]["credits"]:,} credits cost ${PACKS[0]["price"]}, so 10 credits are about {usd(10)}. Bigger packs cost less per credit.'),
-    ('Do credits run out?', 'Credits you buy last 12 months. You can turn on automatic top-ups with a monthly limit, or buy a pack when you need one.'),
+    ('Do credits run out?', 'Credits you buy last 12 months. Buy a pack when you need one. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
     ('What if something fails?', 'You get the credits back.'),
     ('Which engine should I pick?', 'You don&rsquo;t have to. Describe what you want, and Capybaroar picks the engine that fits. You can change it before you press the button.'),
     ('Can I use the engines from ChatGPT or Claude?', 'From ChatGPT, yes: ask for a picture or a video, and it lands in your post. Signing in from Claude covers posts, comments and results. To make pictures there too, connect Claude with a private MCP link, or make them in Capybaroar.'),
-    ('Can I try them first?', 'Yes. The 14-day trial comes with 200 credits, enough for about 30 pictures.'),
+    ('Can I try them first?', 'Yes. The 14-day trial comes with 200 credits, enough for about 30 pictures. You can buy more during the trial, and you&rsquo;ll need a plan to keep using them after it.'),
 ]
 
 
@@ -306,7 +306,7 @@ def engines_main():
 </div>
 </section>''', f'''<section id="packs" aria-label="Credit packs">
 <div class="wrap">
-<header class="head">{head('Top up when you need to.', 'Skip it when you don&rsquo;t.', 'For every plan. Credits you buy last 12 months.')}</header>
+<header class="head">{head('Top up when you need to.', 'Skip it when you don&rsquo;t.', 'On every plan, and during your trial. Credits you buy last 12 months.')}</header>
 <ul class="ep">{packs}</ul>
 </div>
 </section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for.')])

@@ -146,7 +146,7 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     canManage: true,
     // The plan they have is always there, even when it isn't sold any more.
     plans: (Object.keys(offered) as PlanId[]).filter((p) => offered[p].sold || (p === ws.plan && p !== "free")).map((p) => ({ id: p, ...offered[p] })),
-    credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, refillAt: credits.refillAt } : null,
+    credits: credits ? { planTotal: credits.planTotal, planLeft: credits.planLeft, bought: credits.bought, left: credits.left, waiting: credits.waiting, refillAt: credits.refillAt } : null,
     packs: PACKS.map((p) => ({ credits: p.credits, price: p.price, pictures: about(p.credits / PICTURE), videos: about(p.credits / VIDEO) })),
     engines: MODELS.length,
     autoTopUp: { pack: (topUp?.auto_topup_pack as number | null | undefined) ?? null, max: (topUp?.auto_topup_max as number | undefined) ?? 2 },

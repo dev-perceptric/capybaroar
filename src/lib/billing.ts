@@ -157,6 +157,18 @@ export function stripe(): Stripe | null {
   return client;
 }
 
+/** The workspace's Stripe customer, made the first time someone pays: for a plan, or for credits on a trial. */
+export async function stripeCustomer(s: Stripe, ws: Pick<Billing, "stripe_customer_id">, who: { workspaceId: string; workspaceName: string; email: string }): Promise<string> {
+  if (ws.stripe_customer_id) return ws.stripe_customer_id;
+  const c = await s.customers.create({ email: who.email, name: who.workspaceName, metadata: { workspace_id: who.workspaceId } });
+  const { error } = await adminClient().from("workspaces").update({ stripe_customer_id: c.id }).eq("id", who.workspaceId);
+  if (error) throw new Error(error.message);
+  return c.id;
+}
+
+/** Who can buy credits: anyone who can use them now, on a plan with AI or on a trial. */
+export const canBuyCredits = (ws: Pick<Billing, "plan" | "trial_ends_at" | "old_plans_at">) => planTable(ws)[effectivePlan(ws)].ai;
+
 export const billingReady = () => !!process.env.STRIPE_SECRET_KEY;
 
 const PRICE_ENV: Record<Exclude<PlanId, "free">, Record<Interval, string>> = {
