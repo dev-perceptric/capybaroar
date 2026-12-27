@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BadgeCheck, CalendarClock, Coins, CreditCard, Download, FileText, Gauge, Layers, Link2, Plug, Plus, RefreshCw, Send, Users } from "lucide-react";
-import { Badge, Button, CardHead, LinkButton, PaneHead, Panel, Row, RowIcon, Rows, Segmented, StatCards, Switch } from "./ui";
-import { MenuButton, MenuItem } from "./Menu";
+import { BadgeCheck, ChevronDown, Coins, CreditCard, Download, FileText, Gauge, Image as Picture, Layers, Plug, RefreshCw, Users, Video } from "lucide-react";
+import { Badge, Button, CardHead, LinkButton, Panel, Row, RowIcon, Segmented, Switch, late } from "./ui";
+import { Hairline } from "./Hairline";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { tell } from "./Dialogs";
@@ -27,14 +27,17 @@ export type BillingInfo = {
   ready: boolean;
   canManage: boolean;
   plans: PlanCard[];
-  usage: { channels: number; posts: number; members: number; brands: number };
   credits: { planTotal: number; planLeft: number; bought: number; left: number; refillAt: string | null } | null;
-  packs: { credits: number; price: number }[];
+  /** Each package, with about how many everyday pictures or short videos it makes. */
+  packs: { credits: number; price: number; pictures: number; videos: number }[];
+  /** How many AI models the credits work with. */
+  engines: number;
   autoTopUp: { pack: number | null; max: number };
   history: { key: string; at: string; what: string; model: string | null; person: string | null; credits: number }[];
 };
 
-const limit = (n: number | null) => (n == null ? "Unlimited" : fmtNum(n));
+const FIGURE: Record<PlanId, React.ComponentProps<typeof Hairline>["name"]> = { free: "loupe", solo: "phone", creator: "laptop", pro: "hub", agency: "lockers" };
+const many = (n: number | null, one: string, more: string) => (n == null ? `Unlimited ${more}` : `${fmtNum(n)} ${n === 1 ? one : more}`);
 const ORDER: PlanId[] = ["free", "solo", "creator", "pro", "agency"];
 
 async function go(path: string, body?: object) {
@@ -48,7 +51,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [interval, setBillingInterval] = useState<"month" | "year">(info.interval ?? "month");
   const cur = info.own;
-  // The trial is over and no plan was picked, so there are no limits to count against.
+  // The trial is over and no plan was picked.
   const ended = cur.id === "free" && !cur.channels;
   const run = async (key: string, path: string, body?: object) => {
     setBusy(key);
@@ -58,110 +61,111 @@ export function BillingSection({ info }: { info: BillingInfo }) {
       setBusy(null);
     }
   };
-  const usage = [
-    { label: "Brands", icon: <Layers />, used: info.usage.brands, max: cur.brands },
-    { label: "Channels", icon: <Plug />, used: info.usage.channels, max: cur.channels as number | null },
-    { label: "Posts this month", icon: <Send />, used: info.usage.posts, max: cur.postsPerMonth },
-    { label: "Members", icon: <Users />, used: info.usage.members, max: cur.members },
-  ];
-  const next = info.plans.find((p) => ORDER.indexOf(p.id) > ORDER.indexOf(info.plan))?.id;
   const paid = cur.id !== "free" && info.plan !== "free";
+  const credits = info.credits && (cur.ai || ended) ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null;
+  // Someone who pays comes here for credits; everyone else for a plan.
   return (
-    <>
-      <PaneHead title="Billing">
+    <div className="flex flex-col gap-10">
+      <Hero info={info} ended={ended} busy={busy} manage={() => run("portal", "/api/stripe/portal")} />
+      {paid ? credits : null}
+      <section aria-labelledby="plans-title" id="plans" className="flex scroll-mt-6 flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="plans-title" className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">
+            {paid ? "Plans" : "Pick your plan"}
+          </h3>
+          <div className="flex items-center gap-2.5">
+            <Badge tone="yellow">Save 20% yearly</Badge>
+            <Segmented
+              size="sm"
+              label="Billing period"
+              value={interval}
+              onChange={setBillingInterval}
+              options={[
+                { value: "month", label: "Monthly" },
+                { value: "year", label: "Yearly" },
+              ]}
+            />
+          </div>
+        </div>
+        <div className={`grid gap-4 ${info.plans.length > 3 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
+          {info.plans.map((p, i) => {
+            const current = p.id === info.plan && info.paying;
+            const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
+            const star = !info.paying && p.id === "pro";
+            return (
+              <div key={p.id} style={late(i)} className={`rise flex flex-col rounded-2xl p-5 ${star ? "bg-signal-pale shadow-picked" : "bg-panel shadow-card"}`}>
+                <Hairline name={FIGURE[p.id]} className="mx-auto max-w-[170px] max-sm:hidden" />
+                <div className="flex min-h-5 items-center sm:mt-2 justify-between gap-2">
+                  <span className="text-[16px] font-semibold tracking-[-0.01em]">{p.name}</span>
+                  {current ? <Badge>Current</Badge> : star ? <Badge tone="yellow">Recommended</Badge> : null}
+                </div>
+                <div className="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+                  ${fmtNum(interval === "year" ? p.yearly : p.price)}
+                  <span className="text-[13px] font-normal tracking-normal text-muted"> / {interval === "year" ? "year" : "month"}</span>
+                </div>
+                <ul className="mt-5 mb-6 flex flex-col gap-2.5 text-[13px] text-body">
+                  <Has icon={<Plug />}>
+                    <span className="font-semibold text-ink">{many(p.channels, "channel", "channels")}</span>
+                  </Has>
+                  <Has icon={<Layers />}>{many(p.brands, "brand", "brands")}</Has>
+                  <Has icon={<Users />}>{p.members === 1 ? "Just you" : many(p.members, "person", "people")}</Has>
+                  {p.aiCredits ? <Has icon={<Coins />}>{fmtNum(p.aiCredits)} credits/month</Has> : null}
+                  {p.approvals ? <Has icon={<BadgeCheck />}>Client approvals</Has> : null}
+                  {p.reports ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
+                  {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
+                </ul>
+                {/* Already paying: Stripe's billing page changes the plan they have, so nobody ends up with two. */}
+                {info.ready && info.canManage && !current && higher ? (
+                  <Button
+                    variant={star ? "primary" : "ghost"}
+                    className="mt-auto w-full"
+                    disabled={!!busy}
+                    onClick={() => (info.paying ? run(p.id, "/api/stripe/portal") : run(p.id, "/api/stripe/checkout", { plan: p.id, interval }))}
+                  >
+                    {busy === p.id ? <Loader /> : null}
+                    {info.paying ? "Upgrade" : `Get ${p.name}`}
+                  </Button>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      {paid ? null : credits}
+      {info.history.length ? <History rows={info.history} /> : null}
+    </div>
+  );
+}
+
+/** Where they stand, in a few words: the plan or the trial, when it renews, and the way to change the card. */
+function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean; busy: string | null; manage: () => void }) {
+  const days = `${info.trialDays} ${info.trialDays === 1 ? "day" : "days"}`;
+  const [lead, rest] = ended ? ["Your trial has ended.", "Pick a plan to keep posting."] : info.trialDays > 0 ? [`${days} left`, `on your ${info.own.name} trial.`] : ["You're on", `${info.own.name}.`];
+  return (
+    <header className="rise flex flex-col items-center gap-x-8 rounded-2xl bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-3 sm:pr-6 sm:pl-9">
+      <div className="min-w-0 flex-1 max-sm:order-2 max-sm:text-center">
+        {info.status === "past_due" ? (
+          <div className="mb-3 flex max-sm:justify-center">
+            <Badge tone="red">Payment due</Badge>
+          </div>
+        ) : null}
+        <h2 className="text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
+          {info.paying ? <span className="text-muted">{lead}</span> : lead} {info.paying ? rest : <span className="text-muted">{rest}</span>}
+        </h2>
+        {info.paying && info.periodEnd ? (
+          <p className="mt-2.5 text-[13px] text-muted">
+            {info.interval === "year" ? "Yearly" : "Monthly"}, renews {fmtDate(info.periodEnd, { year: true })}
+          </p>
+        ) : null}
         {info.ready && info.canManage && info.paying ? (
-          <Button variant="ghost" size="sm" disabled={!!busy} onClick={() => run("portal", "/api/stripe/portal")}>
+          <Button variant="ghost" className="mt-5" disabled={!!busy} onClick={manage}>
             {busy === "portal" ? <Loader /> : <CreditCard />}
-            Manage
+            Card and invoices
           </Button>
         ) : null}
-      </PaneHead>
-      {(info.paying && info.interval) || ended || info.trialDays > 0 || info.status === "past_due" || (info.paying && info.periodEnd) ? (
-        <div className="flex flex-wrap items-center gap-2 text-[13px]">
-          {info.paying && info.interval ? <Badge>{info.interval === "year" ? "Yearly" : "Monthly"}</Badge> : null}
-          {info.trialDays > 0 ? <Badge tone="yellow">{cur.name} trial, {info.trialDays} {info.trialDays === 1 ? "day" : "days"} left</Badge> : null}
-          {ended ? <Badge>Trial ended</Badge> : null}
-          {info.status === "past_due" ? <Badge tone="red">Payment due</Badge> : null}
-          {info.paying && info.periodEnd ? (
-            <span className="flex items-center gap-1.5 text-muted">
-              <CalendarClock size={14} />
-              Renews {fmtDate(info.periodEnd, { year: true })}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-      <StatCards
-        cards={usage.map((u) => ({
-          label: u.label,
-          icon: u.icon,
-          value: fmtNum(u.used),
-          note: ended ? undefined : u.max == null ? "Unlimited" : `of ${limit(u.max)}`,
-          tone: !ended && u.max != null && u.used >= u.max ? ("red" as const) : undefined,
-        }))}
-      />
-
-      {info.credits && cur.ai ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null}
-
-      <div className="flex flex-wrap items-center gap-3">
-        <h3 className="text-[15px] font-semibold tracking-[-0.01em]">Plans</h3>
-        <Segmented
-          size="sm"
-          label="Billing period"
-          value={interval}
-          onChange={setBillingInterval}
-          options={[
-            { value: "month", label: "Monthly" },
-            { value: "year", label: "Yearly" },
-          ]}
-        />
       </div>
-      <div className={`grid gap-3 ${info.plans.length > 3 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
-        {info.plans.map((p) => {
-          const current = p.id === info.plan && info.paying;
-          const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
-          const primary = !info.paying && p.id === "pro";
-          const price = interval === "year" ? p.yearly : p.price;
-          return (
-            <div key={p.id} className={`flex flex-col gap-3 rounded-lg bg-panel p-5 ${current ? "shadow-hover" : "shadow-card"}`}>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[14px] font-semibold tracking-[-0.01em]">{p.name}</span>
-                {current ? <Badge>Current</Badge> : null}
-              </div>
-              <div className="text-[26px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
-                ${fmtNum(price)}
-                <span className="text-[12px] font-normal tracking-normal text-muted"> / {interval === "year" ? "year" : "month"}</span>
-              </div>
-              <ul className="flex flex-col gap-2 text-[12.5px] text-body">
-                <Has icon={<Users />}>{p.members == null ? "Unlimited members" : `${fmtNum(p.members)} ${p.members === 1 ? "member" : "members"}`}</Has>
-                <Has icon={<Layers />}>{p.brands == null ? "Unlimited brands" : `${fmtNum(p.brands)} ${p.brands === 1 ? "brand" : "brands"}`}</Has>
-                <Has icon={<Plug />}>{limit(p.channels)} channels</Has>
-                <Has icon={<Send />}>{p.postsPerMonth == null ? "Unlimited posts" : `${fmtNum(p.postsPerMonth)} posts a month`}</Has>
-                {p.ai ? <Has icon={<Coins />}>{p.aiCredits ? `${fmtNum(p.aiCredits)} monthly credits` : "Pay-as-you-go AI"}</Has> : null}
-                {p.approvals ? <Has icon={<BadgeCheck />}>Approvals</Has> : null}
-                {p.brandLimits ? <Has icon={<Gauge />}>Brand credit limits</Has> : null}
-                {p.reports || p.whiteLabel ? <Has icon={<FileText />}>{p.whiteLabel ? "Branded reports" : "Reports"}</Has> : null}
-                <Has icon={<Link2 />}>{p.bioBadgeOff ? "Bio page, no badge" : "Bio page"}</Has>
-              </ul>
-              {info.ready && info.canManage && !current && !info.paying && higher ? (
-                <Button variant={primary ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/checkout", { plan: p.id, interval })}>
-                  {busy === p.id ? <Loader /> : null}
-                  Upgrade
-                </Button>
-              ) : null}
-              {/* Already paying: Stripe's billing page changes the plan they have, so nobody ends up with two. */}
-              {info.ready && info.canManage && info.paying && higher ? (
-                <Button variant={p.id === next ? "primary" : "ghost"} className="mt-auto w-full" disabled={!!busy} onClick={() => run(p.id, "/api/stripe/portal")}>
-                  {busy === p.id ? <Loader /> : null}
-                  Upgrade
-                </Button>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-
-      {info.history.length ? <History rows={info.history} /> : null}
-    </>
+      <Hairline name={FIGURE[info.own.id]} walk="once" className="max-w-[170px] shrink-0 sm:max-w-[220px]" />
+    </header>
   );
 }
 
@@ -192,63 +196,100 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
     } else router.refresh();
   };
   const buy = paid && info.ready && info.canManage;
+  const [pick, setPick] = useState(info.packs[1]?.credits ?? info.packs[0].credits);
+  const chosen = info.packs.find((p) => p.credits === pick) ?? info.packs[0];
+  const rate = info.packs[0].price / info.packs[0].credits;
   return (
-      <Rows label="Credits">
-        <Row
-          lead={
-            <RowIcon danger={c.left <= 0}>
-              <Coins />
-            </RowIcon>
-          }
-          title={<span className="tabular-nums">{fmtNum(c.left)} credits left</span>}
-          sub={
-            <span className="tabular-nums">
-              {c.planTotal ? `${fmtNum(c.planLeft)} of ${fmtNum(c.planTotal)} from ${info.trialDays > 0 ? "the trial" : "the plan"}${c.bought ? `, ${fmtNum(c.bought)} bought` : ""}` : "For AI made in Capybaroar"}
-              {c.refillAt ? `. Refills ${fmtDate(c.refillAt)}` : ""}
-            </span>
-          }
-        >
-          {buy ? (
-            <MenuButton label="Buy credits" text="Buy" icon={busy?.startsWith("pack") ? <Loader /> : <Plus />} disabled={!!busy}>
-              {info.packs.map((p) => (
-                <MenuItem key={p.credits} icon={<Coins />} hint={`$${fmtNum(p.price)}`} onClick={() => void run(`pack${p.credits}`, "/api/stripe/credits", { credits: p.credits })}>
+    <section aria-labelledby="credits-title" className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h3 id="credits-title" className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">
+            Credits for pictures, videos and voices
+          </h3>
+          <p className="mt-1 text-[13px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines, pay as you go.</p>
+        </div>
+        {paid || info.trialDays > 0 ? (
+          <p className="text-[13px] text-muted">
+            <span className={`mr-1.5 text-[24px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.left > 0 ? "text-ink" : "text-danger"}`}>{fmtNum(c.left)}</span>
+            credits left
+            {c.refillAt ? `, refills ${fmtDate(c.refillAt)}` : ""}
+          </p>
+        ) : null}
+      </div>
+      <Panel className="overflow-hidden">
+        <fieldset disabled={!buy || !!busy} className="grid gap-3 p-5 sm:grid-cols-3">
+          <legend className="sr-only">Pick a package</legend>
+          {info.packs.map((p) => {
+            const on = buy && p.credits === chosen.credits;
+            const save = Math.round(100 - (100 * p.price) / (p.credits * rate));
+            return (
+              <label
+                key={p.credits}
+                className={`relative flex flex-col rounded-xl p-5 transition-[background-color,box-shadow] duration-[var(--duration-fast)] has-focus-visible:shadow-focus ${on ? "bg-signal-soft text-on-signal shadow-picked" : `bg-panel shadow-card ${buy ? "cursor-pointer hover:shadow-hover" : ""}`}`}
+              >
+                <input type="radio" name="pack" className="sr-only" checked={on} onChange={() => setPick(p.credits)} />
+                <span className="flex min-h-5 items-center justify-between gap-2 text-[13px] font-medium">
                   {fmtNum(p.credits)} credits
-                </MenuItem>
-              ))}
-            </MenuButton>
+                  {save > 0 ? <Badge tone={on ? "gray" : "yellow"}>Save {save}%</Badge> : null}
+                </span>
+                <span className="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] tabular-nums">${fmtNum(p.price)}</span>
+                <span className={`mt-4 flex flex-col gap-1.5 text-[13px] [&_svg]:size-3.5 [&_svg]:shrink-0 ${on ? "" : "text-muted"}`}>
+                  <span className="flex items-center gap-2">
+                    <Picture />
+                    About {fmtNum(p.pictures)} pictures
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <Video />
+                    or {fmtNum(p.videos)} short videos
+                  </span>
+                </span>
+              </label>
+            );
+          })}
+        </fieldset>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-5">
+          <p className="text-[13px] text-muted">{buy ? "Credits last 12 months. Use them on any engine." : "You can buy credits once you're on a plan."}</p>
+          {buy ? (
+            <Button className="max-sm:w-full" disabled={!!busy} onClick={() => void run("pack", "/api/stripe/credits", { credits: chosen.credits })}>
+              {busy === "pack" ? <Loader /> : null}
+              Buy {fmtNum(chosen.credits)} for ${fmtNum(chosen.price)}
+            </Button>
           ) : null}
-        </Row>
+        </div>
         {buy ? (
           <Row
+            className="border-t border-line px-5 py-3"
             lead={
               <RowIcon>
                 <RefreshCw />
               </RowIcon>
             }
             title="Automatic top-up"
+            sub="Buys a package when you run low"
           >
             {saving ? <Loader /> : null}
-            {auto.pack != null ? (
-              <>
-                <Select size="sm" ariaLabel="Pack" className="w-44 max-w-full" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
-                <Select
-                  size="sm"
-                  ariaLabel="Most a month"
-                  lead="Most a month"
-                  className="w-40 max-w-full"
-                  disabled={saving}
-                  value={auto.max}
-                  onChange={(v) => save({ ...auto, max: v })}
-                  options={Array.from({ length: 10 }, (_, i) => ({ value: i + 1, label: String(i + 1) }))}
-                />
-              </>
-            ) : null}
-            <span className="ml-2 flex">
+            <span className="ml-1 flex">
               <Switch on={auto.pack != null} label="Automatic top-up" disabled={saving} onChange={(on) => save({ ...auto, pack: on ? (auto.pack ?? info.packs[0].credits) : null })} />
             </span>
           </Row>
         ) : null}
-      </Rows>
+        {buy && auto.pack != null ? (
+          <div className="flex flex-wrap gap-2 px-5 pb-4 sm:pl-16">
+            <Select size="sm" ariaLabel="Package" className="w-44 max-sm:grow" disabled={saving} value={auto.pack} onChange={(v) => save({ ...auto, pack: v })} options={info.packs.map((p) => ({ value: p.credits, label: `${fmtNum(p.credits)} for $${fmtNum(p.price)}` }))} />
+            <Select
+              size="sm"
+              ariaLabel="Most a month"
+              lead="Most a month"
+              className="w-40 max-sm:grow"
+              disabled={saving}
+              value={auto.max}
+              onChange={(v) => save({ ...auto, max: v })}
+              options={Array.from({ length: 10 }, (_, i) => ({ value: i + 1, label: String(i + 1) }))}
+            />
+          </div>
+        ) : null}
+      </Panel>
+    </section>
   );
 }
 
@@ -257,10 +298,18 @@ const TH = "h-10 px-4 font-medium whitespace-nowrap";
 const TD = "px-4 py-2.5";
 const FIRST = 10;
 
-/** Where credits went, newest first: the first 10, then the rest on Show more. */
+/** Where credits went, folded until someone asks: newest first, the first 10, then the rest on Show more. */
 function History({ rows }: { rows: BillingInfo["history"] }) {
   const [all, setAll] = useState(false);
+  const [open, setOpen] = useState(false);
   const shown = all ? rows : rows.slice(0, FIRST);
+  if (!open)
+    return (
+      <Button variant="plain" size="sm" className="self-center" aria-expanded={false} onClick={() => setOpen(true)}>
+        Credit history
+        <ChevronDown />
+      </Button>
+    );
   return (
     <Panel className="overflow-hidden">
       <CardHead label="Credit history" icon={<Coins />}>
