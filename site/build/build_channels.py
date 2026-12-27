@@ -243,6 +243,15 @@ def steps4(c):
     return [(ic, a, '') for ic, (a, b) in zip(['i-link', 'i-pen', 'i-clock', 'i-send'], s)]
 
 
+def channel_demo(cid, c):
+    """An AI posting to this network. AI apps can't use YouTube, so that page shows the composer instead."""
+    if cid == 'youtube':
+        return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card"><div class="ch-stage dots" aria-hidden="true" data-reveal>{composer(c)}{preview(c)}</div></div></div></div>'
+    who = 'claude' if ORDER.index(cid) % 2 else 'chatgpt'
+    thing = 'video' if c['preview'] == 'vertical' else 'photo' if c.get('img') else 'news'
+    return acts.stage(('', acts.one_post(c['name'], preview(c).replace(' rv pop', ''), who, thing)))
+
+
 FIGS = ['month', 'bubbles', 'domino', 'bricks', 'doors', 'bell', 'tokens']
 for cid in ORDER:
     c = C[cid]
@@ -256,7 +265,7 @@ for cid in ORDER:
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="#tour">See how it works</a></div>
 <p class="note">14 days of Pro free. No card needed.</p>
 </div>
-<div class="wrap"><div class="showcase f-show"><div class="sc-card"><div class="ch-stage dots" aria-hidden="true" data-reveal>{composer(c)}{preview(c)}</div></div></div></div>
+{channel_demo(cid, c)}
 </section>'''
     rows = [zrow('i-pen', 'Composer', f'Every {n} setting.', 'Right in the composer.', 'Your post is checked before it goes out.',
                  [f'{a}: {b}' for a, b in c['specs']], None),

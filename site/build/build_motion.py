@@ -2,7 +2,7 @@
 
 - Every closing section becomes the same plain card, keeping the page's own headline and buttons.
 - The 11 network pages get three chat cards in their "Schedule ... from Claude, ChatGPT or Cursor" section.
-- The cards' styles are in /motion.css. Nothing moves (style.css switches animation off for the whole site).
+- The cards' styles are in /motion.css. They stay still. Only the AI demos move (acts.py).
 
 Safe to run more than once. build_home_v2.py runs this at the end. To run it on its own: python3 site/build/build_motion.py
 """

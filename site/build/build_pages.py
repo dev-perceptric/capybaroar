@@ -278,6 +278,8 @@ def hero(key, tag, h1a, h1b, lead, visual):
 
 
 def hero_stage(k, slug=None):
+    if acts.hero_for(slug):
+        return acts.hero_for(slug)
     if slug in views.HEROES:
         return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*views.HEROES[slug])}</div></div></div>'
     st = STAGE[k]
@@ -296,7 +298,7 @@ def page(slug, key, title, desc, body, faqs):
     m = re.search(r'<section class="closing".*?</section>', body, re.S)
     end = m.group(0) if m else ''
     body = body.replace(end, '', 1) if end else body
-    lcss = LANDING_CSS + '\n' if 'id="tour"' in body or 'id="connect-sec"' in body else ''
+    lcss = (acts.CSS + '\n' if 'data-acts' in body else '') + LANDING_CSS + '\n' if 'data-acts' in body or 'id="tour"' in body or 'id="connect-sec"' in body else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -335,7 +337,7 @@ def page(slug, key, title, desc, body, faqs):
 
 {footer}
 
-<script src="/site.js?v=2" defer></script>
+{acts.JS if "data-acts" in body else ""}<script src="/site.js?v=2" defer></script>
 <script src="/nav.js?v=4" defer></script>
 <script src="/consent.js?v=2" defer></script>
 </body>
@@ -519,7 +521,7 @@ INBOX_NETS = [('facebook', 'Facebook', YES, YES, YES, YES), ('instagram', 'Insta
               ('youtube', 'YouTube', YES, NO, NO, YES), ('x', 'X', YES, NO, YES, YES), ('linkedin-page', 'LinkedIn Pages', YES, NO, YES, NO),
               ('bluesky', 'Bluesky', YES, NO, YES, NO), ('mastodon', 'Mastodon', YES, YES, YES, NO)]
 inbox_body = hero('inbox', 'Social media inbox', 'Every comment and mention', 'in one inbox',
-                  'Answer comments, mentions and messages from every channel in one list.', hero_stage('sc-inbox'))
+                  'Answer comments, mentions and messages from every channel in one list.', hero_stage('sc-inbox', '/social-media-inbox'))
 inbox_body += tour([
     zrow('i-inbox', 'One list', 'Every comment.', 'One list.', 'See what people say on every channel without opening each app.',
          ['Comments, replies and mentions together', 'Messages from Instagram, Facebook and Mastodon', 'Filter by network, channel or brand', 'Search every thread'], ZVIS['z-inbox']),
@@ -581,7 +583,7 @@ def report_mock():
 
 
 ana_body = hero('ana', 'Social media analytics', 'See what works', 'on every network',
-                'See how every channel is doing, and when to post next.', hero_stage('sc-ana'))
+                'See how every channel is doing, and when to post next.', hero_stage('sc-ana', '/social-media-analytics'))
 ana_body += tour([
     zrow('i-chart', 'Overview', 'Every channel.', 'Side by side.', 'Compare your channels on one screen.',
          ['Reach, engagement and followers', 'Views for 7, 30 and 90 days', 'Change from the period before', 'Filter by brand or channel'], overview_mock()),
@@ -696,16 +698,15 @@ mcp_body = f'''<section class="hero f-hero">
 <div class="cta"><a class="btn" href="#how" data-connect>Connect your AI</a><a class="btn ghost" href="#how">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
+{acts.everything()}
 </section>'''
 # id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
-mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity'], 'Ask in a chat. <span>See it in Capybaroar.</span>')
 mcp_body += section('how', 'Connect your AI', 'in about two minutes.', '', f'<div class="a-guide">{GUIDE}</div>')
 mcp_body += AI.everywhere()
 mcp_body += section('prompts', 'Copy a prompt.', 'Paste it into your AI.', '', prompt_cards)
-mcp_body += f'''<section id="developers" class="ht v-tour" aria-label="Developers"><div class="wrap"><article class="hh"><div class="hh-tx"><h2>Build your own</h2><p>Use the same actions from your own code, with a REST API and webhooks.</p>
+mcp_body += f'''<section id="developers" class="ht v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><h2>Build your own</h2><p>Use the same actions from your own code, with a REST API and webhooks.</p>
 <details class="a-tools"><summary>See all {sum(len(xs) for _, _, xs in TOOLS)} MCP tools</summary>{tool_list}</details>
-<a class="btn ghost" href="/api">Read the API docs</a></div><div class="hh-pic" aria-hidden="true"><div class="bt-ui">{AI.code_view()}</div></div></article></div></section>'''
+<a class="btn ghost" href="/api">Read the API docs</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI most of the actions you have in the app, on every network except YouTube.'),
@@ -941,9 +942,6 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
 # ---- Agents
 feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', 'your week of posts',
         'Tell the agent what\'s coming up, and it puts a week of drafts on your calendar.', 'sc-agent', [
-    zrow('i-spark', 'Plan', 'One message.', 'A full week.', 'Ask for a week about a launch or an event, and get the drafts back.',
-         ['Reads your channels and recent posts', 'Writes in your voice', 'Uses your queue and best times', 'Drafts wait for you to check them'], rows_mock('Agent drafts', 'i-spark', [
-             ('Mon 9 AM', ['linkedin'], 'Why we bake at 4 AM'), ('Tue 12 PM', ['instagram'], 'Rye, close up'), ('Thu 5 PM', ['tiktok', 'youtube'], 'Shaping in 30 seconds')])),
     zrow('i-image', 'Media', 'Pictures and videos', 'made for each post.', 'The agent makes them and adds them to the right post.',
          ['Top image and video models', 'Attached to the right draft', 'Saved to your library', 'Uses your AI credits'], gallery_mock(), flip=True),
     zrow('i-shield', 'Safe', 'You stay', 'in charge.', 'It follows the same approvals as you, and asks before deleting.',

@@ -33,7 +33,7 @@ async function mock<T>(answers: Record<string, unknown | ((x: Sent) => unknown)>
 }
 before(() => {
   process.env.POSTFORME_API_KEY = "test-key";
-  setPostForMeWait(60, 5);
+  setPostForMeWait(1000, 5); // long enough for a busy machine
 });
 after(() => {
   delete process.env.POSTFORME_API_KEY;

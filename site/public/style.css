@@ -171,7 +171,7 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
   .doc .cmp:not(:has(td + td)) tbody th{margin-bottom:4px}
 }
 @media (max-width:380px){.logo-mark{width:112px;height:20px}.nav-in{gap:8px}.nav-end{gap:4px}.nav-end .btn.sm{padding:0 12px}}
-/* Nothing on the site moves by itself. The scripts show their finished state too. */
+/* Only the AI demos move (acts.css, with transitions). Everything else stays still. */
 *,*::before,*::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

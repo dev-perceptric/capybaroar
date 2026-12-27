@@ -339,7 +339,7 @@ VIEWS = {
     '/brands-and-teams': [brands, team],
     '/post-approval': [approvals, review_link],
     '/ai-studio': [rewrite, gen, formats, kit],
-    '/ai-social-media-agent': [plan, gen, careful],
+    '/ai-social-media-agent': [gen, careful],
 }
 SPLIT_OUT = {'calendar', 'each', 'month'}  # too wide to sit beside their text
 
@@ -350,24 +350,30 @@ def row_parts(row):
     return g(r'<h2>(.*?)</h2>'), g(r'</h2>\s*(<p>.*?</p>)'), g(r'(<a class="more".*?</a>)')
 
 
-def split(h2, p, view, k, more='', wide=False):
-    """One feature: its text beside a view of the app, on alternating sides. wide: the view goes below, for the ones that need room."""
-    cls = 'hh hh-wide' if wide else 'hh hh-flip' if k % 2 else 'hh'
-    return (f'<article class="{cls}"><div class="hh-tx"><h2>{h2}</h2>{p}{more}</div>'
-            f'<div class="hh-pic" aria-hidden="true"><div class="bt-ui">{view() if callable(view) else view}</div></div></article>')
+def split(h2, p, view, k, more='', width=3):
+    """One feature as a card: its text and a view of the app. A full-width card puts them side by side, unless the view needs all the room."""
+    name = getattr(view, '__name__', '')
+    ui = f'<div class="bt-ui" aria-hidden="true">{view() if callable(view) else view}</div>'
+    text = f'<h2>{h2}</h2>{p}'
+    if width == 6 and name not in SPLIT_OUT:
+        return f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{text}{more}</div>{ui}</article>'
+    return f'<article class="bt-{width}">{text}{ui}{more}</article>'
 
 
-def tiles(rows_, views_, top=3):
-    """The feature tour: the first rows with a view, and the rest as short lines."""
+def tiles(rows_, views_):
+    """The feature tour: three cards with a view at most, and the rest as short text cards."""
     assert len(rows_) == len(views_), (len(rows_), len(views_))
-    out, k = [], 0
-    for r, v in list(zip(rows_, views_))[:top]:
+    top = list(zip(rows_, views_))[:3]
+    if any(getattr(v, '__name__', '') in SPLIT_OUT for _, v in top[1:]):
+        widths = [6] * len(top)  # calendars and month views need the full width
+    else:
+        widths = {1: (6,), 2: (3, 3), 3: (6, 3, 3)}[len(top)]
+    out = []
+    for k, ((r, v), w) in enumerate(zip(top, widths)):
         h2, p, more = row_parts(r)
-        wide = getattr(v, '__name__', '') in SPLIT_OUT
-        out.append(split(h2, p, v, k, more, wide))
-        k += not wide
-    rest = ''.join(f'<li><h3>{h2}</h3>{p}{more}</li>' for h2, p, more in map(row_parts, rows_[top:]))
-    return f'<section id="tour" class="ht v-tour" aria-label="Feature tour"><div class="wrap">{"".join(out)}{f"<ul class=hli>{rest}</ul>" if rest else ""}</div></section>'
+        out.append(split(h2, p, v, k, more, w))
+    rest = ''.join(f'<li><h3>{h2}</h3>{p}{more}</li>' for h2, p, more in map(row_parts, rows_[len(top):]))
+    return f'<section id="tour" class="ht v-tour" aria-label="Feature tour"><div class="wrap"><div class="bt">{"".join(out)}</div>{f"<ul class=hli>{rest}</ul>" if rest else ""}</div></section>'
 
 
 # ---------- Page heroes: two views side by side, or one wide one ----------

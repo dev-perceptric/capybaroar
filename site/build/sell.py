@@ -8,22 +8,22 @@
 Every claim comes from the app. Before adding one, check networks.ts, billing.ts and api/mcp.ts. Two limits to keep in mind:
 YouTube can't be used by AI apps, and DMs work on Instagram, Facebook and Mastodon only.
 The look is in public/sell.css. The plan cards' switch and steppers are in public/sell.js.
-The homepage stays simple on purpose: one idea in each section, and nothing moves.
+The homepage stays short on purpose: a demo of AI at work (acts.py), five cards, three steps, plans, questions.
 The plan and credits picked on a card go to sign-up in the link (?plan=pro&billing=year&credits=1000), and Billing in the app
 starts from them (src/lib/planPick.ts).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import json
 import os
-import home_tiles as T
+import acts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, 'sell.json'), encoding='utf-8'))
 PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA['free']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '6'  # bump when sell.css or sell.js change
+V = '7'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
-JS = f'<script src="/sell.js?v={V}" defer></script>\n'
+JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
 CTA = 'Start free trial'
 NOTE = '14 days free. No card needed.'
@@ -65,7 +65,7 @@ def logo_for(engine):
     return model(next(k for k in LOGOS if engine.startswith(k)))
 
 
-def head(a, b, line=''):
+def head(a, b='', line=''):
     return f'<h2>{a}{' ' + b if b else ''}</h2>' + (f'<p>{line}</p>' if line else '')
 
 
@@ -147,26 +147,17 @@ def plans_section(title=('Simple pricing', '')):
 # ---------------------------------------------------------------------------------------------------------------
 # Homepage sections
 # ---------------------------------------------------------------------------------------------------------------
-READY = [('instagram', 'Rye is back. Fresh from the oven at 9, gone by noon.', 'loaf'),
-         ('linkedin', 'We spent two months on one loaf. Here is what changed.', 'shape'),
-         ('x', 'New rye. Friday, 9 AM. The first loaf comes out at 8:58.', 'shelf')]
-
-
 def hero():
-    posts = ''.join(f'<li>{T.pic(p)}<span><b>{net(n)}{dict(AI_NETS)[n]}</b>{t}</span></li>' for n, t, p in READY)
-    return f'''<section class="hm">
-<div class="wrap hm-in">
-<div class="hm-tx">
+    chip = lambda i, t: f'<span class="sh-chip"><svg aria-hidden="true"><use href="#a-{i}"/></svg>{t}</span>'  # noqa: E731
+    return f'''<section class="hero sh">
+<div class="hero-bg v-bg" aria-hidden="true"></div>
+<div class="wrap hero-text">
 <h1>Let AI run your entire social&nbsp;media.</h1>
-<p class="lead">Tell ChatGPT or Claude what you want. Capybaroar writes the posts, schedules them and waits for your approval.</p>
+<p class="lead">Tell {chip('chatgpt', 'ChatGPT')} or {chip('claude', 'Claude')} what you want.<br>Capybaroar gets it done.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="#pricing">See pricing</a></div>
 <p class="note">{NOTE}</p>
 </div>
-<div class="hm-pic" aria-hidden="true">
-<p class="hm-me">We launch our rye bread on Friday. Post it everywhere at 9 AM.</p>
-<div class="hm-card"><p><b>Ready for your approval</b><span>Fri, 9:00 AM</span></p><ul>{posts}</ul><p><span>and {len(AI_NETS) - len(READY)} more networks</span><span class="btn sm">Approve all</span></p></div>
-</div>
-</div>
+{acts.everything()}
 </section>'''
 
 
@@ -177,50 +168,24 @@ def networks(nets):
 </section>'''
 
 
-FLOAT = ['nano-banana', 'flux', 'kling', 'veo', 'ideogram', 'seedance', 'elevenlabs']  # around the "Makes pictures and videos" tile
-
-
-def jobs():
-    items = [('/ai-social-media-agent', 'bubbles', 'Writes your posts', 'A caption for each network, from one message.'),
-             ('/social-media-calendar', 'month', 'Posts on time', 'Plan a week or a month, and it goes out by itself.'),
-             ('/social-media-inbox', 'bell', 'Answers people', 'Comments and DMs land in one list, with replies drafted for you.'),
-             ('/creative-engines', 'tokens', 'Makes pictures and videos', 'With Nano Banana, FLUX, Kling, Veo and more.')]
-    art = {'tokens': '<span class="hj-logos">' + ''.join(f'<i>{model(k)}</i>' for k in FLOAT) + '</span>'}
-    return f'''<section id="features" aria-label="What it does">
+def features():
+    return f'''<section id="features" class="band-gray" aria-label="What it does">
 <div class="wrap">
-<header class="head">{head('Your social media, handled', '')}</header>
-<ul class="hj">{''.join(f'<li><a href="{u}"><span class="hj-art">{art.get(f) or fig(f)}</span><h3>{t}</h3><p>{d}</p></a></li>' for u, f, t, d in items)}</ul>
+<header class="head">{head('Your social media, handled')}</header>
+{acts.cards()}
 </div>
 </section>'''
 
 
 def how():
-    steps = [('Connect your accounts', 'Sign in to each network once.'),
-             ('Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude. No AI app? Use the agent inside Capybaroar.'),
-             ('Say what you want', 'Approve the posts, and they go out on time.')]
-    links = ''.join(f'<li>{net(n)}<span><b>{who}</b><small>{dict(AI_NETS)[n]}</small></span><em>{ico("i-check")}Connected</em></li>' for n, who in
-                    (('instagram', 'leafandloaf'), ('facebook', 'Leaf &amp; Loaf'), ('tiktok', 'leafandloaf'), ('linkedin', 'Leaf &amp; Loaf')))
+    steps = [('tokens', 'Connect your accounts', 'Sign in to each network once.'),
+             ('bubbles', 'Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude.'),
+             ('bell', 'Say what you want', 'Approve the posts, and they go out on time.')]
     return f'''<section id="how" aria-label="How it works">
 <div class="wrap">
-<div class="hh">
-<div class="hh-tx">{head('Set up in 3 steps', '')}
-<ol>{''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in steps)}</ol>
-<a class="btn" href="{SIGNUP}">{CTA}</a></div>
-<div class="hh-pic" aria-hidden="true"><div class="ha"><p><b>Channels</b></p><ul>{links}</ul></div></div>
-</div>
-</div>
-</section>'''
-
-
-def results():
-    return f'''<section id="results" aria-label="Analytics">
-<div class="wrap">
-<div class="hh hh-flip">
-<div class="hh-tx">{head('See what works', '')}
-<p>Your best posts and your best times, for every network that shares its numbers. Then ask for more like them.</p>
-<a class="btn ghost" href="/social-media-analytics">See analytics</a></div>
-<div class="hh-pic" aria-hidden="true">{T.analytics()}</div>
-</div>
+<header class="head">{head('Set it up once, then just ask')}</header>
+<ol class="s3">{''.join(f'<li>{fig(f)}<h3><span>{k}</span>{t}</h3><p>{d}</p></li>' for k, (f, t, d) in enumerate(steps, 1))}</ol>
+<p class="s3-go"><a class="btn" href="/mcp" data-connect>Connect your AI{ico('i-arrow')}</a></p>
 </div>
 </section>'''
 
@@ -282,7 +247,7 @@ ENGINES_FAQ = [
 
 
 def home_main(nets):
-    return '\n\n'.join([hero(), networks(nets), jobs(), how(), results(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
+    return '\n\n'.join([hero(), networks(nets), features(), how(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------

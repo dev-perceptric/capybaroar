@@ -5,6 +5,7 @@
 
 A landing page is: headline, one picture, the tour, questions, one closing card. The look is in public/sell.css.
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
+import acts  # the AI demos
 import sell  # the shared stylesheet's version
 import views  # the detailed app views
 import build_recook as recook_parts  # line figures and the headline background

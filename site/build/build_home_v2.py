@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
 BASE = open(os.path.join(HERE, 'home-base.html'), encoding='utf-8').read()
 
-SHEETS = '<link rel="stylesheet" href="/style.css?v=6">\n<link rel="stylesheet" href="/home.css?v=13">\n<link rel="stylesheet" href="/home-v3.css?v=' + build_recook.VER + '">\n' + sell.CSS
+SHEETS = '<link rel="stylesheet" href="/style.css?v=6">\n<link rel="stylesheet" href="/home.css?v=13">\n<link rel="stylesheet" href="/home-v3.css?v=' + build_recook.VER + '">\n' + sell.CSS + sell.acts.CSS + '\n'
 APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Capybaroar", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
        "url": "https://capybaroar.com/", "description": "Social media run by your AI: ask ChatGPT, Claude or our own agent, and posts are written and scheduled to 14 networks for your approval.",
        "publisher": {"@type": "Organization", "name": "Perceptric", "email": "hello@capybaroar.com"},

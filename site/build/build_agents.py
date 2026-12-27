@@ -70,6 +70,9 @@ LEAD = {  # one line for each app, about the way people use that app
 
 def agent_hero(key, A):
     n = H.escape(A['name'])
+    kind = AI.KIND.get(key)
+    demo = (f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>' if kind == 'flow'
+            else acts.everything((n, AI.logo(key)), dev=kind in ('cli', 'ide')))
     return f'''<section class="hero f-hero a-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
@@ -79,7 +82,7 @@ def agent_hero(key, A):
 <div class="cta"><a class="btn" href="#connect-sec" data-connect="{key}">Connect {n}</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>
+{demo}
 </section>'''
 
 
@@ -87,7 +90,7 @@ def agent_body(key, A):
     n = H.escape(A['name'])
     b = ABODY.replace('{{V}}', AV).replace('{{NAME}}', n).replace('{{LOGO}}', ADATA['logos'][A['logo']])
     b = b.replace('{{HERO}}', agent_hero(key, A)).replace('{{SETUP}}', AI.setup(key))
-    b = b.replace('{{TOUR}}', AI.tour(key, f'Ask {n}. <span>See it in Capybaroar.</span>'))
+    b = b.replace('{{TOUR}}', AI.tour(key, f'Ask {n}. <span>See it in Capybaroar.</span>') if key == 'n8n' else '')
     b += CLOSE.format(a='Your socials,', b='run from ' + n + '.')
     b += f'\n<script src="/agents.js?v={AV}" defer></script>\n'
     assert '{{' not in b

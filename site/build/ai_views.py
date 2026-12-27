@@ -131,8 +131,8 @@ def tour(keys, title):
     """Three things people ask for. keys: one AI app for all of them, or one for each tile."""
     out = []
     for i, (w, a, b, p, view) in enumerate(TILES):
-        out.append(V.split(f'{a} <span>{b}</span>', f'<p>{p}</p>', view(keys if isinstance(keys, str) else keys[i]), i, wide=w == 6))
-    return f'<section id="tour" class="ht v-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header>{"".join(out)}</div></section>'
+        out.append(V.split(f'{a} <span>{b}</span>', f'<p>{p}</p>', view(keys if isinstance(keys, str) else keys[i]), 0, width=w))
+    return f'<section id="tour" class="ht v-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header><div class="bt">{"".join(out)}</div></div></section>'
 
 
 # ---------- Setup ----------
