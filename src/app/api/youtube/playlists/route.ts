@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getBrandCtx, mayUseBrand } from "@/lib/brands";
 import { adminClient } from "@/lib/supabase/server";
 import { AuthError } from "@/lib/providers/types";
+import { withGoogle } from "@/lib/providers/postforme";
 import { playlists, youtube } from "@/lib/providers/youtube";
 import { supabaseStore } from "@/lib/runner";
 
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest) {
   if (!ch || ch.network !== "youtube" || !mayUseBrand(ctx, (ch.brand_id as string | null) ?? null)) return NextResponse.json({ error: "Channel not found" }, { status: 404 });
   try {
     const s = await supabaseStore.secret(id, youtube);
-    return NextResponse.json({ playlists: await playlists(s.accessToken) });
+    return NextResponse.json({ playlists: await withGoogle(s, (g) => playlists(g.accessToken)) });
   } catch (e) {
     return NextResponse.json({ error: e instanceof AuthError ? "Reconnect this YouTube channel" : "Couldn't load playlists" }, { status: e instanceof AuthError ? 401 : 502 });
   }

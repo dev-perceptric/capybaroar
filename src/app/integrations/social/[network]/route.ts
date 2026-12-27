@@ -20,7 +20,8 @@ type Row = { workspace_id: string; brand_id: string | null; user_id: string; ver
 export async function GET(request: NextRequest, { params }: { params: Promise<{ network: string }> }) {
   const { network } = await params;
   const q = request.nextUrl.searchParams;
-  const codeParam = providerOf(network)?.oauth?.codeFrom?.(q) ?? q.get("code");
+  const oauth = providerOf(network)?.oauth;
+  const codeParam = oauth?.codeFrom?.(q) ?? q.get("code");
   const partner = await partnerCallback(connectStore, { network, state: q.get("state"), code: codeParam, error: q.get("error") }, partnerFinish).catch((e: unknown) => {
     console.error("[partner-connect] callback:", e instanceof Error ? e.message : e);
     return null;
@@ -36,9 +37,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     res.cookies.set(STATE_COOKIE, "", { httpOnly: true, secure: true, sameSite: "lax", path: STATE_PATH, maxAge: 0 });
     return res;
   };
-  const state = q.get("state");
   const code = codeParam;
   const cookieState = request.cookies.get(STATE_COOKIE)?.value ?? null;
+  const state = q.get("state") ?? (oauth?.stateless?.() ? cookieState : null);
+  const failed = oauth?.problem?.(q) ?? (q.get("error") ? networkError(q.get("error")) : null);
   const db = adminClient();
 
   // A connect link in this browser that started this sign-in.
@@ -49,7 +51,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const { data: started } = await db.from("oauth_states").select("created_at").eq("state", state!).eq("network", network).eq("connect_link_id", link.id).maybeSingle();
     if (started) {
       const back = backTo("/connect");
-      if (q.get("error")) return back(networkError(q.get("error")));
+      if (failed) return back(failed);
       if (!code) return back("Sign-in didn't finish");
       // Checked before the state is used up.
       const early = linkCallbackProblem({ state: state!, cookieState, createdAt: started.created_at as string });
@@ -61,7 +63,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const back = backTo("/channels");
-  if (q.get("error")) return back(networkError(q.get("error")));
+  if (failed) return back(failed);
   if (!state || !code) return back("Sign-in didn't finish");
   const { data: claims } = await (await userClient()).auth.getClaims();
   const sessionUserId = (claims?.claims?.sub as string | undefined) ?? null;

@@ -277,16 +277,16 @@ test("ledger rows must have the right sign, and only the server role may call th
   assert.equal(one(`select relrowsecurity from pg_class where relname = 'credit_entries'`), "t");
 });
 
-test("061: workspaces from before keep the old plans, new ones don't, and running it again changes nothing", { skip }, () => {
-  const before = newWs("creator");
+test("061: everyone is on the new plans, a workspace can be kept on the old ones, and running it again changes nothing", { skip }, () => {
+  const ws = newWs("creator");
   const migration = readFileSync(join(import.meta.dirname, "../supabase/migrations/061_new_plans.sql"), "utf8");
   const apply = () => execFileSync(psqlBin!, ["-h", dir, "-p", String(port), "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-q"], { input: migration, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
-  const old = (id: string) => one(`select old_plans_at is not null from public.workspaces where id = '${id}'`);
+  const old = () => one(`select old_plans_at is not null from public.workspaces where id = '${ws}'`);
   apply();
-  const after = newWs("creator");
-  assert.deepEqual([old(before), old(after)], ["t", "f"]);
+  assert.equal(old(), "f");
+  sql(`update public.workspaces set old_plans_at = now() where id = '${ws}'`);
   apply();
-  assert.deepEqual([old(before), old(after)], ["t", "f"]);
+  assert.equal(old(), "t");
 });
 
 test("pay as you go: with no plan credits, a spend comes from bought ones, and a brand's limit starts fresh each month", { skip }, () => {

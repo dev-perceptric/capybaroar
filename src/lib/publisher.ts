@@ -193,7 +193,7 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
     const secret = await store.secret(t.channelId, p);
     const media = await store.media(t.workspaceId, t.mediaIds);
     const cover = t.settings.cover ? ((await store.media(t.workspaceId, [t.settings.cover]))[0] ?? null) : null;
-    out = await p.publish(secret, t.accountId, { text: t.text, media, settings: t.settings, cover });
+    out = await p.publish(secret, t.accountId, { text: t.text, media, settings: t.settings, cover, key: t.id });
   } catch (e) {
     if (e instanceof AuthError) await store.reconnect(t.channelId);
     throw e;

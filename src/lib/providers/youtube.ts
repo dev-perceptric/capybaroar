@@ -1,4 +1,5 @@
 import { AuthError, NoAccounts, PostError, call, form, isVideo, qs, type Account, type InboxItem, type MediaFile, type PostStats, type Provider, type Publishable, type Secret } from "./types";
+import { forget, pfmId, pfmOauth, postForMeOn, profileThrough, publishThrough, statsThrough, withGoogle } from "./postforme";
 import { captionsProblem, isPlaylistId, tagList, tagsProblem } from "../youtubeRules";
 
 // YouTube: Google sign-in (offline access) + YouTube Data API v3, resumable video upload from our server.
@@ -173,7 +174,27 @@ const reconnectFor = (what: string) => (e: unknown) => {
 
 const shown = (c: Channel) => ({ name: c.snippet.title, username: c.snippet.customUrl ?? null, avatar: c.snippet.thumbnails?.medium?.url ?? c.snippet.thumbnails?.default?.url ?? null });
 
-export const youtube: Provider = {
+/** What goes on a video once it's up: each one that fails is said in the note, and the video stays. */
+async function addExtras(token: string, id: string, p: Publishable, cover: MediaFile | null | undefined): Promise<string | null> {
+  const { playlist, captions, language } = p.settings;
+  const extras: [string, (() => Promise<void>) | null][] = [
+    ["Thumbnail not set", cover ? () => setThumbnail(token, id, cover) : null],
+    ["Not added to the playlist", playlist?.trim() ? () => addToPlaylist(token, id, playlist) : null],
+    ["Captions not added", captions ? () => addCaptions(token, id, language, captions) : null],
+  ];
+  const notes: string[] = [];
+  for (const [failed, run] of extras) {
+    try {
+      await run?.();
+    } catch (e) {
+      notes.push(`${failed}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return notes.join(". ") || null;
+}
+
+/** YouTube with our own Google app. */
+const direct = {
   network: "youtube",
   oauth: {
     configured: () => Boolean(id() && secret()),
@@ -229,22 +250,7 @@ export const youtube: Provider = {
     // The video is live from here: report problems in `note`, never throw.
     // Shorts also open at /watch?v=, and the API doesn't say whether an upload became a Short.
     const out = { id: v.id, url: `https://www.youtube.com/watch?v=${v.id}`, note: null as string | null };
-    const { cover } = p;
-    const { playlist, captions, language } = p.settings;
-    const extras: [string, (() => Promise<void>) | null][] = [
-      ["Thumbnail not set", cover ? () => setThumbnail(token, v.id, cover) : null],
-      ["Not added to the playlist", playlist?.trim() ? () => addToPlaylist(token, v.id, playlist) : null],
-      ["Captions not added", captions ? () => addCaptions(token, v.id, language, captions) : null],
-    ];
-    const notes: string[] = [];
-    for (const [failed, run] of extras) {
-      try {
-        await run?.();
-      } catch (e) {
-        notes.push(`${failed}: ${e instanceof Error ? e.message : String(e)}`);
-      }
-    }
-    out.note = notes.join(". ") || null;
+    out.note = await addExtras(token, v.id, p, p.cover);
     return out;
   },
   // videos.delete takes youtube.force-ssl, asked for since the Inbox; a channel connected before that answers 403.
@@ -377,6 +383,48 @@ export const youtube: Provider = {
       if (!on) throw new PostError("YouTube can't show a removed comment again");
       await send(`${API}/comments/setModerationStatus?${qs({ id: to.networkId, moderationStatus: "rejected" })}`, { method: "POST", headers: auth(s.accessToken) }, "YouTube hide");
     },
+  },
+} satisfies Provider;
+
+/**
+ * YouTube as the app uses it: through Post for Me when it's on, and with our own Google app for channels connected that
+ * way. Each channel remembers which one it came from (extra.pfm).
+ */
+export const youtube: Provider = {
+  ...direct,
+  oauth: {
+    configured: () => postForMeOn() || direct.oauth.configured(),
+    stateless: postForMeOn,
+    codeFrom: (q) => (postForMeOn() ? pfmOauth.codeFrom!(q) : q.get("code")),
+    problem: (q) => (postForMeOn() ? pfmOauth.problem!(q) : null),
+    authUrl: (o) => (postForMeOn() ? pfmOauth.authUrl(o) : direct.oauth.authUrl(o)),
+    exchange: (o) => (o.input.pfm ? pfmOauth.exchange(o) : direct.oauth.exchange(o)),
+  },
+  refreshable: (s) => !pfmId(s) && Boolean(s.refreshToken),
+  revoke: (s) => (pfmId(s) ? forget(s) : direct.revoke(s)),
+  check: (p) => direct.check(p) ?? (postForMeOn() && p.settings.notify === "no" ? "YouTube always tells subscribers about videos posted from here. Set Notify subscribers to Yes" : null),
+  publish: async (s, channelId, p) => {
+    if (!pfmId(s)) return direct.publish(s, channelId, p);
+    const problem = direct.check(p);
+    if (problem) throw new PostError(problem);
+    const out = await publishThrough(s, p, videoResource(p), p.cover ? await thumbnail(p.cover) : null);
+    if (p.settings.playlist?.trim() || p.settings.captions) out.note = await withGoogle(s, (g) => addExtras(g.accessToken, out.id, p, null)).catch((e: unknown) => `Playlist and captions not added: ${e instanceof Error ? e.message : String(e)}`);
+    return out;
+  },
+  unpublish: (s, c, r) => withGoogle(s, (g) => direct.unpublish(g, c, r)),
+  edit: (s, c, r, p) => withGoogle(s, (g) => direct.edit(g, c, r, p)),
+  current: (s, c, r) => withGoogle(s, (g) => direct.current(g, c, r)),
+  profile: async (s, c) => {
+    if (!pfmId(s)) return direct.profile(s, c);
+    // Followers come from YouTube itself, when its token is there.
+    return (await withGoogle(s, (g) => direct.profile(g, c)).catch(() => null)) ?? profileThrough(s);
+  },
+  postStats: (s, c, id) => (pfmId(s) ? statsThrough(s, id) : direct.postStats(s, c, id)),
+  inbox: {
+    every: direct.inbox.every,
+    fetch: (s, c, q) => withGoogle(s, (g) => direct.inbox.fetch(g, c, q)),
+    reply: (s, c, to, text) => withGoogle(s, (g) => direct.inbox.reply(g, c, to, text)),
+    hide: (s, c, to, on) => withGoogle(s, (g) => direct.inbox.hide(g, c, to, on)),
   },
 };
 

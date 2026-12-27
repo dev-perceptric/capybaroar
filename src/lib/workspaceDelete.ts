@@ -2,6 +2,7 @@ import "server-only";
 import { adminClient } from "./supabase/server";
 import { readSecret } from "./channels";
 import { providerOf } from "./providers";
+import { pfmId } from "./providers/postforme";
 import { stripe } from "./billing";
 import { enqueue } from "./jobs";
 import { accountPlan, deleteWorkspaceWith, revokeBlocked, type AccountWorkspace, type ChannelRef } from "./retention";
@@ -30,6 +31,12 @@ export async function revokeChannel(id: string, leaving: Set<string> = new Set([
     const { data: ch } = await db.from("channels").select("id, workspace_id, network, account_id").eq("id", id).maybeSingle();
     const p = ch ? providerOf(ch.network as string) : null;
     if (!ch || !p?.revoke) return false;
+    const secret = await readSecret(id);
+    // Through Post for Me every channel has its own sign-in, so ending one never touches another.
+    if (pfmId(secret)) {
+      await p.revoke(secret);
+      return true;
+    }
     const c = ref(ch as Row);
     const cols = "id, workspace_id, network, account_id";
     const looks = [db.from("channels").select(cols).eq("network", c.network).eq("account_id", c.accountId).neq("id", id)];
@@ -43,7 +50,7 @@ export async function revokeChannel(id: string, leaving: Set<string> = new Set([
       for (const o of (r.data ?? []) as Row[]) if (!leaving.has(o.id)) others.push(ref(o));
     }
     if (revokeBlocked(c, others)) return false;
-    await p.revoke(await readSecret(id));
+    await p.revoke(secret);
     return true;
   } catch {
     // The token may already be gone; deleting still goes ahead.

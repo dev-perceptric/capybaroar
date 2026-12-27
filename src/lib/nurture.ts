@@ -251,13 +251,17 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
 export async function sendNurture(): Promise<number> {
   if (!mailReady() || process.env.NURTURE_OFF?.trim() === "1") return 0;
   const db = adminClient();
-  const { data: list, error } = await db.from("workspaces").select("id, name, timezone, created_at, queue, plan, plan_status, trial_ends_at, old_plans_at").gte("created_at", start()).is("deleting_at", null).order("created_at");
+  const read = (cols: string) => db.from("workspaces").select(cols).gte("created_at", start()).is("deleting_at", null).order("created_at");
+  const cols = "id, name, timezone, created_at, queue, plan, plan_status, trial_ends_at";
+  let { data: list, error } = await read(`${cols}, old_plans_at`);
+  // Without 061 nobody is kept on the old plans.
+  if (error?.code === "42703") ({ data: list, error } = await read(cols));
   if (error) {
     console.error("nurture:", error.message);
     return 0;
   }
   let sent = 0;
-  for (const w of (list ?? []) as Ws[]) {
+  for (const w of (list ?? []) as unknown as Ws[]) {
     if (sent >= PER_RUN) break;
     try {
       if (await nurtureOne(db, w)) sent++;

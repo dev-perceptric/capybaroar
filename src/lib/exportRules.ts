@@ -58,7 +58,7 @@ const me = (col: string): Scope => ({ col, by: "user" });
 
 /** "Export workspace": every row of the workspace, parents before the tables scoped by them. */
 export const WORKSPACE_TABLES: TableSpec[] = [
-  { table: "workspaces", file: "workspace", columns: ["id", "name", "timezone", "created_at", "queue", "plan", "plan_status", "trial_ends_at", "current_period_end", "billing_interval", "credit_anchor", "old_plans_at", "auto_topup_pack", "auto_topup_max", "deleting_at"], order: ["id"], scope: ws("id") },
+  { table: "workspaces", file: "workspace", columns: ["id", "name", "timezone", "created_at", "queue", "plan", "plan_status", "trial_ends_at", "current_period_end", "billing_interval", "credit_anchor", "auto_topup_pack", "auto_topup_max", "deleting_at"], order: ["id"], scope: ws("id") },
   { table: "brands", columns: ["id", "workspace_id", "name", "color", "avatar", "needs_approval", "credit_limit", "voice", "avoid", "hashtags", "external_id", "created_at"], order: ["id"], scope: ws() },
   // Names, emails and brand names are added from the sign-ins (exports.ts).
   { table: "members", columns: ["workspace_id", "user_id", "role", "brand_ids", "created_at"], order: ["user_id"], scope: ws() },

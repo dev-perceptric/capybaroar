@@ -24,7 +24,9 @@ export type MediaFile = { url: string; mime: string; size: number; name: string;
  * `settings` holds the network's own fields (see NETWORKS[].fields): first_comment, privacy, title, tags, format,
  * subreddit, board, link... always strings. `cover` is the picture chosen for a video, when the network takes one.
  */
-export type Publishable = { text: string; media: MediaFile[]; settings: Record<string, string>; cover?: MediaFile | null; reply?: ReplyTo };
+export type Publishable = { text: string; media: MediaFile[]; settings: Record<string, string>; cover?: MediaFile | null; reply?: ReplyTo;
+  /** The same for every try of one post, for a network that can look up what an earlier try already sent. */
+  key?: string };
 
 /**
  * A thread part's place: it answers `parent` (the part before), and `root` is the thread's first post. Both are ids
@@ -121,10 +123,14 @@ export type Provider = {
     /** Fields asked before sign-in (Mastodon: the server). */
     asks?: { key: string; label: string; placeholder?: string }[];
     /** The sign-in address. May return values to keep until exchange (an app registered on the fly). */
-    authUrl: (o: { state: string; redirect: string; verifier: string; input: OAuthInput }) => string | Promise<string | { url: string; keep: OAuthInput }>;
+    authUrl: (o: { state: string; redirect: string; verifier: string; input: OAuthInput; /** The workspace that asked. */ owner?: string }) => string | Promise<string | { url: string; keep: OAuthInput }>;
     exchange: (o: { code: string; redirect: string; verifier: string; input: OAuthInput }) => Promise<Account[]>;
     /** The code from the return address when the network doesn't send `code` (WordPress sends the password itself). */
     codeFrom?: (q: URLSearchParams) => string | null;
+    /** On when the return address comes back without our state (Post for Me), so it is read from the browser's cookie. */
+    stateless?: () => boolean;
+    /** What went wrong, in our words, from the return address. */
+    problem?: (q: URLSearchParams) => string | null;
   };
   /**
    * Connected with a form instead of sign-in (Bluesky app password, Telegram channel, Discord webhook). A network with

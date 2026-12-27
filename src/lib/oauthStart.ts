@@ -20,7 +20,7 @@ export async function beginSignIn(o: { oauth: OAuth; network: string; workspaceI
   const input = { ...o.input };
   const state = randomBytes(24).toString("base64url");
   const verifier = randomBytes(32).toString("base64url");
-  const r = await o.oauth.authUrl({ state, verifier, redirect: redirectFor(o.network), input });
+  const r = await o.oauth.authUrl({ state, verifier, redirect: redirectFor(o.network), input, owner: o.workspaceId });
   let url: string;
   if (typeof r === "string") url = r;
   else {
