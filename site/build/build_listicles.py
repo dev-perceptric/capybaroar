@@ -346,7 +346,7 @@ def ready(p):
 def closing_card(p):
     cta = f'<a class="btn" href="{SIGNUP_URL}">Start free</a><a class="btn ghost" href="{utm("/pricing")}">See pricing</a>'
     return MO.closing('Every social channel, <span>one calendar.</span>',
-                      'Bring Instagram, TikTok, LinkedIn, YouTube and 10 more networks into one calendar. Your AI agent drafts the week, and you approve it.',
+                      'Bring Instagram, TikTok, LinkedIn, Facebook and 10 more networks into one calendar. Your AI agent drafts the week, and you approve it.',
                       cta, post_nets(p))
 
 
