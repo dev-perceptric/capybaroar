@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14",
+  "updated": "2026-12-27",
   "notice_days": 30,
   "subprocessors": [
     {
@@ -44,6 +44,18 @@
       "transfer": "EU Standard Contractual Clauses",
       "dpa": "https://stripe.com/legal/dpa",
       "since": "",
+      "active": true
+    },
+    {
+      "id": "postforme",
+      "name": "Day Moon Development LLC (Post for Me)",
+      "purpose": "YouTube sign-in, video uploads and results",
+      "data": "Your YouTube channel's name and sign-in, and the videos, titles, descriptions and settings you post to YouTube",
+      "location": "Not published",
+      "transfer": "",
+      "dpa": "",
+      "dpa_note": "None signed yet",
+      "since": "2026-12-27",
       "active": true
     },
     {

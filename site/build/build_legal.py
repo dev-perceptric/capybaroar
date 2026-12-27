@@ -43,13 +43,13 @@ rows = []
 for s in SUBS['subprocessors']:
     if not live(s):
         continue
-    dpa = f'<a href="{e(s["dpa"])}">Terms</a>' if s['dpa'] else ''
+    dpa = f'<a href="{e(s["dpa"])}">Terms</a>' if s['dpa'] else e(s.get('dpa_note', ''))
     rows.append(f'<tr><th scope="row">{e(s["name"])}</th><td>{e(s["purpose"])}</td><td>{e(s["data"])}</td><td>{e(s["location"])}<br><span class="muted">{e(s["transfer"])}</span></td><td>{dpa}</td></tr>')
 chosen = ''.join(f'<li><strong>{e(c["name"])}.</strong> {e(c["detail"])}</li>' for c in SUBS['chosen_by_you'])
 page('subprocessors', 'Subprocessors', 'The companies that help Capybaroar run the service and the data each one handles.', f'''
 <h1>Subprocessors</h1>
 <p class="muted">Last updated {nice_date(SUBS["updated"])}</p>
-<p>These companies help us run Capybaroar and handle customer data for us. Each one is bound by a data processing agreement, and transfers out of the EU use the EU Standard Contractual Clauses.</p>
+<p>These companies help us run Capybaroar and handle customer data for us. Unless the table says otherwise, each one is bound by a data processing agreement, and transfers out of the EU use the EU Standard Contractual Clauses.</p>
 <div class="scroll"><table class="cmp">
 <thead><tr><th>Company</th><th>What it does</th><th>Data it handles</th><th>Where</th><th>Agreement</th></tr></thead>
 <tbody>
@@ -78,11 +78,11 @@ page('subprocessors', 'Subprocessors', 'The companies that help Capybaroar run t
 # ---------- /security ----------
 page('security', 'Security', 'How Capybaroar protects your data and how to report a security problem.', '''
 <h1>Security</h1>
-<p class="muted">Last updated December 26, 2026</p>
+<p class="muted">Last updated December 27, 2026</p>
 <p class="lead">How we protect your data, and how to tell us about a problem.</p>
 <h2>Data in transit and at rest</h2>
 <ul><li>Every connection uses HTTPS, and browsers are told to never use plain HTTP (HSTS).</li>
-<li>The tokens that let us post to your channels are encrypted with AES-256-GCM before they're stored, and never sent to your browser.</li>
+<li>The tokens that let us post to your channels are encrypted with AES-256-GCM before they're stored, and never sent to your browser. YouTube is the exception: our posting partner for it, Post for Me, keeps that sign-in, and we don't save the token.</li>
 <li>The database and stored files are on disks encrypted with AES-256, so everything we store from Google and the other networks is encrypted at rest, comments and results included. Backups are encrypted before they leave our server.</li>
 <li>API keys and share links are stored only as hashes. We can't read them back.</li>
 <li>Files you upload sit in private storage. They're shown through links that stop working after two hours.</li></ul>
