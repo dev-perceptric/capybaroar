@@ -219,6 +219,24 @@ test("replies join their parent's thread, from the same read or from what's save
   assert.equal(m.items.get("dup")!.text, "comment dup", "one row per network id");
 });
 
+test("an automatic answer doesn't close other people's comments in its thread; a person's does", async () => {
+  const items = [item("complaint", 30, { threadId: "t" }), item("ours", 20, { threadId: "t", mine: true })];
+  const m = new Memory();
+  const asked: string[][] = [];
+  const store = Object.assign(m, {
+    automatic: async (_: string, mine: { networkId: string }[]) => {
+      asked.push(mine.map((x) => x.networkId));
+      return new Set(["ours"]);
+    },
+  });
+  await round(store, fakeInbox(items).provider);
+  assert.equal(m.items.get("complaint")!.status, "open");
+  assert.deepEqual(asked, [["ours"]]);
+  items.push(item("typed", 10, { threadId: "t", mine: true }));
+  await round(store, fakeInbox(items).provider);
+  assert.equal(m.items.get("complaint")!.status, "done");
+});
+
 test("the channel's own answer is done and closes what came before it in the thread", async () => {
   const m = new Memory();
   await round(

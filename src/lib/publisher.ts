@@ -78,6 +78,9 @@ export interface Store {
   saveInbox(c: InboxChannel, rows: InboxRow[], cursor: string | null, at: Date): Promise<void>;
   /** Marks a thread's open items written before `before` done: the channel answered them. */
   closeThread(channelId: string, threadId: string, before: Date): Promise<void>;
+  /** Which of the channel's own answers went out on their own (autoReply.ts), by network id. Those don't close a
+   *  thread: other people's comments in it still wait for the team. */
+  automatic?(channelId: string, mine: { networkId: string; threadId: string }[]): Promise<Set<string>>;
   /** Keeps why reading stopped (a missing permission) to show on the channel. */
   inboxError(channelId: string, error: string): Promise<void>;
   /** Tells the workspace's webhooks a channel's part went out or failed for good. Optional; never stops publishing. */
@@ -262,10 +265,12 @@ async function collectInbox(store: Store, providers: (network: string) => Provid
     throw e;
   }
   const rows = await inboxRows(store, c.id, batch.items, since);
+  const mine = rows.filter((r) => r.mine);
+  const auto = mine.length && store.automatic ? await store.automatic(c.id, mine) : new Set<string>();
   await store.saveInbox(c, rows, batch.cursor, new Date(now));
   // The channel answered on the network (or from here): what came before its answer is handled.
   const answered = new Map<string, number>();
-  for (const r of rows) if (r.mine) answered.set(r.threadId, Math.max(answered.get(r.threadId) ?? 0, r.createdAt.getTime()));
+  for (const r of mine) if (!auto.has(r.networkId)) answered.set(r.threadId, Math.max(answered.get(r.threadId) ?? 0, r.createdAt.getTime()));
   for (const [thread, at] of answered) await store.closeThread(c.id, thread, new Date(at));
 }
 

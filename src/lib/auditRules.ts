@@ -29,6 +29,7 @@ export const AUDIT_ACTIONS = {
   "channel.connected": "Connected a channel",
   "channel.removed": "Removed a channel",
   "channel.moved": "Moved a channel to a brand",
+  "channel.auto_replies_changed": "Changed automatic replies",
   "post.deleted": "Deleted a post",
   "post.deleted_everywhere": "Deleted a post on the networks",
   "post.edited_live": "Edited a published post",

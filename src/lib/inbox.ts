@@ -14,7 +14,7 @@ import { WRITE_CREDITS } from "./creditRules";
 // The Inbox screen: threads to answer, one thread's messages, and answering, liking, hiding and closing them.
 // Reading from the networks happens in the runner (`inbox` jobs); here only what a person does.
 
-const MODEL = "claude-opus-5-5";
+export const MODEL = "claude-opus-5-5";
 
 export type InboxStatus = "open" | "done";
 
@@ -77,12 +77,17 @@ export async function listThreads(workspaceId: string, f: Filters): Promise<Thre
   return [...rows.values()];
 }
 
-export type Thread = { items: Item[]; post: { text: string | null; url: string | null } };
+/** `auto` holds the network ids of our answers that went out on their own (autoReply.ts). */
+export type Thread = { items: Item[]; post: { text: string | null; url: string | null }; auto: string[] };
 
 /** Every message in one thread, oldest first, with the post it's under. */
 export async function getThread(workspaceId: string, channelId: string, threadId: string): Promise<Thread> {
   const db = adminClient();
-  const { data, error } = await db.from("inbox_items").select(COLS).eq("workspace_id", workspaceId).eq("channel_id", channelId).eq("thread_id", threadId).order("created_at").limit(300);
+  const [{ data, error }, { data: sent }] = await Promise.all([
+    db.from("inbox_items").select(COLS).eq("workspace_id", workspaceId).eq("channel_id", channelId).eq("thread_id", threadId).order("created_at").limit(300),
+    // Before migration 060 runs this finds nothing, and no answer is automatic.
+    db.from("auto_reply_log").select("reply_id").eq("workspace_id", workspaceId).eq("channel_id", channelId).eq("thread_id", threadId).not("reply_id", "is", null),
+  ]);
   if (error) throw new Error(error.message);
   const items = (data ?? []) as Item[];
   const withPost = items.find((i) => i.target_id || i.post_url || i.post_text);
@@ -95,7 +100,7 @@ export async function getThread(workspaceId: string, channelId: string, threadId
       url = (t.url as string | null) ?? url;
     }
   }
-  return { items, post: { text, url } };
+  return { items, post: { text, url }, auto: (sent ?? []).map((r) => r.reply_id as string) };
 }
 
 /** The channel ids in these brands, or null for every channel. */
@@ -136,7 +141,7 @@ export async function hasItems(workspaceId: string, channelIds: string[] | null 
   return Boolean(data?.length);
 }
 
-async function itemOf(workspaceId: string, id: string): Promise<Item> {
+export async function itemOf(workspaceId: string, id: string): Promise<Item> {
   const { data, error } = await adminClient().from("inbox_items").select(COLS).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) throw new Error("This message is gone");
@@ -178,8 +183,10 @@ async function onNetwork<T>(item: Item, run: (p: NonNullable<ReturnType<typeof p
 }
 
 /** Answer an item on its network. The answer joins the thread, and the thread is done. Returns the answer as saved,
- *  or null when it went out but couldn't be saved or read back here (it is sent: never send it again). */
-export async function replyTo(workspaceId: string, userId: string, itemId: string, text: string): Promise<Item | null> {
+ *  or null when it went out but couldn't be saved or read back here (it is sent: never send it again).
+ *  Without a `userId` the answer went out on its own (autoReply.ts): it closes only what that same person wrote, so
+ *  someone else's complaint in the thread still waits for the team. `sent` gets the network's id before anything is saved. */
+export async function replyTo(workspaceId: string, userId: string | null, itemId: string, text: string, sent?: (networkId: string | null) => Promise<void>): Promise<Item | null> {
   const body = text.trim();
   if (!body) throw new Error("Write a reply");
   const item = await itemOf(workspaceId, itemId);
@@ -193,8 +200,11 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
   let saved: Item | null = null;
   // The reply is out: from here, saving it must not report a failure (sending again would answer twice).
   try {
+    await sent?.(out.id ?? null);
     await db.from("inbox_items").update({ reply_text: body, replied_at: now, replied_by: userId, status: "done" }).eq("id", item.id);
-    await db.from("inbox_items").update({ status: "done" }).eq("channel_id", item.channel_id).eq("thread_id", item.thread_id).eq("status", "open").eq("mine", false).lte("created_at", now);
+    let close = db.from("inbox_items").update({ status: "done" }).eq("channel_id", item.channel_id).eq("thread_id", item.thread_id).eq("status", "open").eq("mine", false).lte("created_at", now);
+    if (!userId) close = item.author_id ? close.eq("author_id", item.author_id) : close.eq("id", item.id);
+    await close;
     if (out.id)
       await db.from("inbox_items").upsert(
         {
@@ -263,28 +273,31 @@ const SUGGEST = `You write replies to comments and messages that people sent to 
 - Never invent facts, prices, dates, links, policies, availability or promises. If an answer needs a fact you don't have, thank them and say the team will follow up, or ask them to send a direct message.
 - Stay polite and calm, even when the message is rude. Don't argue.`;
 
-/** A draft answer for the newest message in a thread, from Claude, for the person to edit before sending. */
-export async function suggestReply(workspaceId: string, userId: string, itemId: string): Promise<string> {
-  const item = await itemOf(workspaceId, itemId);
+/** What an AI answer to an item is written from: its thread, the channel, its brand's recent posts and brand kit. */
+export async function replyContext(workspaceId: string, item: Item) {
   const db = adminClient();
-  const [{ items, post }, { data: ch }, { data: recent }] = await Promise.all([
+  const [thread, { data: ch }, { data: recent }] = await Promise.all([
     getThread(workspaceId, item.channel_id, item.thread_id),
     db.from("channels").select("name, network, brand_id").eq("id", item.channel_id).single(),
     db.from("post_targets").select("text, posts(text)").eq("channel_id", item.channel_id).eq("status", "published").order("published_at", { ascending: false }).limit(5),
   ]);
-  const network = ch ? networkOf(ch.network as NetworkId) : null;
-  const voice = (recent ?? [])
-    .map((r) => ((r.text as string | null) ?? (r.posts as unknown as { text: string } | null)?.text ?? "").trim())
-    .filter(Boolean)
-    .map((t) => `<post>${t.slice(0, 1200)}</post>`)
-    .join("\n");
+  const posts = (recent ?? []).map((r) => ((r.text as string | null) ?? (r.posts as unknown as { text: string } | null)?.text ?? "").trim()).filter(Boolean);
+  const brandId = (ch?.brand_id as string | null | undefined) ?? null;
+  const kit = brandId ? await getBrandKit(workspaceId, brandId) : null;
+  return { thread, channel: ch ? { name: ch.name as string, network: networkOf(ch.network as NetworkId) } : null, brandId, posts, kit };
+}
+
+/** A draft answer for the newest message in a thread, from Claude, for the person to edit before sending. */
+export async function suggestReply(workspaceId: string, userId: string, itemId: string): Promise<string> {
+  const item = await itemOf(workspaceId, itemId);
+  const { thread: { items, post }, channel, brandId, posts, kit } = await replyContext(workspaceId, item);
+  const voice = posts.map((t) => `<post>${t.slice(0, 1200)}</post>`).join("\n");
   const convo = items
     .slice(-20)
     .map((i) => `<message from="${i.mine ? "brand" : (i.author_name || "someone").replace(/"/g, "")}">${i.text.slice(0, 2000)}</message>`)
     .join("\n");
-  const kit = ch?.brand_id ? await getBrandKit(workspaceId, ch.brand_id as string) : null;
   // Replies keep the voice and the words to avoid; hashtags are for posts, not replies.
-  const system = [SUGGEST, ch ? `The account is ${ch.name} on ${network?.name}. Replies there are up to ${network?.limit} characters.` : "", kitPrompt(kit ? { ...kit, hashtags: [] } : null)].filter(Boolean).join("\n");
+  const system = [SUGGEST, channel ? `The account is ${channel.name} on ${channel.network.name}. Replies there are up to ${channel.network.limit} characters.` : "", kitPrompt(kit ? { ...kit, hashtags: [] } : null)].filter(Boolean).join("\n");
   const content = [
     voice ? `The brand's recent posts:\n${voice}` : "",
     post.text ? `The post they're answering:\n<post>${post.text.slice(0, 2000)}</post>` : item.kind === "dm" ? "This is a direct message." : "",
@@ -294,7 +307,7 @@ export async function suggestReply(workspaceId: string, userId: string, itemId: 
     .filter(Boolean)
     .join("\n\n");
   // The reply counts against the brand of the channel it's on.
-  return withCredits({ workspaceId, userId, brandId: (ch?.brand_id as string | null) ?? null }, { tool: "reply" }, WRITE_CREDITS, async () => {
+  return withCredits({ workspaceId, userId, brandId }, { tool: "reply" }, WRITE_CREDITS, async () => {
     const res = await new Anthropic().beta.messages.create({
       model: MODEL,
       // Thinking is always on with this model and counts toward max_tokens; low effort suits a short reply.

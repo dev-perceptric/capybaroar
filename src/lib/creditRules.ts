@@ -161,6 +161,7 @@ const TOOL_NAMES: Record<string, string> = {
   rewrite: "Rewrite",
   caption: "Caption",
   reply: "Suggested reply",
+  auto_reply: "Automatic reply",
   bio: "Link in bio",
 };
 export const toolName = (tool: string | null) => (tool ? (TOOL_NAMES[tool] ?? tool) : "AI");

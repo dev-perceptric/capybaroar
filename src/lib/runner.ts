@@ -262,6 +262,22 @@ export const supabaseStore: Store = {
     const { error } = await adminClient().from("inbox_items").update({ status: "done" }).eq("channel_id", channelId).eq("thread_id", threadId).eq("status", "open").eq("mine", false).lt("created_at", before.toISOString());
     if (error) throw new Error(error.message);
   },
+  async automatic(channelId, mine) {
+    const out = new Set<string>();
+    const threads = [...new Set(mine.map((m) => m.threadId))];
+    for (let i = 0; i < threads.length; i += 100) {
+      const { data, error } = await adminClient().from("auto_reply_log").select("thread_id, reply_id, status").eq("channel_id", channelId).in("thread_id", threads.slice(i, i + 100)).neq("status", "left");
+      // Until migration 060 is in there are no automatic answers.
+      if (error?.code === "PGRST205" || error?.code === "42P01") return out;
+      if (error) throw new Error(error.message);
+      for (const r of data ?? []) {
+        if (r.reply_id) out.add(r.reply_id as string);
+        // Sent but its id never came back: any answer in this thread may be that one.
+        else for (const m of mine) if (m.threadId === r.thread_id) out.add(m.networkId);
+      }
+    }
+    return out;
+  },
   async inboxError(channelId, error) {
     await adminClient().from("inbox_state").upsert({ channel_id: channelId, error: error.slice(0, 500) });
   },
@@ -371,6 +387,22 @@ export function startRunner() {
     }
   };
   setInterval(exportJobs, 20000);
+  // Automatic replies to comments, only on channels where someone turned them on (autoReply.ts). Each comment is
+  // claimed once in the database, so many servers never answer it twice.
+  let answering = false;
+  const answer = async () => {
+    if (answering) return;
+    answering = true;
+    try {
+      await (await import("./autoReply")).runAutoReplies();
+    } catch (e) {
+      console.error("auto replies:", e instanceof Error ? e.message : e);
+      void trackError(e, "runner: auto replies");
+    } finally {
+      answering = false;
+    }
+  };
+  setInterval(answer, 30000);
   // Automatic credit top-ups: each request is claimed by one server (credits.ts).
   let topping = false;
   const topUps = async () => {

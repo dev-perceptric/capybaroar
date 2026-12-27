@@ -361,7 +361,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
               </div>
             ) : null}
             {items.map((i) => (
-              <Message key={i.id} item={i} channel={channel} like={can.like && i.kind !== "dm" && !i.mine ? () => void toggleLike(i) : undefined} hide={can.hide && i.kind !== "dm" && !i.mine && !(can.hideOnce && i.hidden) ? () => void toggleHide(i) : undefined} />
+              <Message key={i.id} item={i} channel={channel} auto={i.mine && !!thread?.auto.includes(i.network_id)} like={can.like && i.kind !== "dm" && !i.mine ? () => void toggleLike(i) : undefined} hide={can.hide && i.kind !== "dm" && !i.mine && !(can.hideOnce && i.hidden) ? () => void toggleHide(i) : undefined} />
             ))}
             <div ref={end} />
           </div>
@@ -412,13 +412,14 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
   );
 }
 
-function Message({ item, channel, like, hide }: { item: Item; channel?: Channel; like?: () => void; hide?: () => void }) {
+function Message({ item, channel, auto, like, hide }: { item: Item; channel?: Channel; auto?: boolean; like?: () => void; hide?: () => void }) {
   if (item.mine)
     return (
       <div className="ml-auto max-w-[85%]">
         <p className="rounded-lg bg-paper px-3 py-2 text-[13px] whitespace-pre-wrap shadow-track">{item.text}</p>
         <p className="mt-1 text-right text-[11px] text-faint">
-          {channel?.name}, {timeAgo(item.created_at)}
+          {channel?.name}, {auto ? "automatic, " : ""}
+          {timeAgo(item.created_at)}
         </p>
       </div>
     );
