@@ -7,10 +7,10 @@ real Capybaroar MCP tools (src/lib/api/ops.ts); web.fetch and vision.review stan
 
 Sources in site/build/agents/:
   agents.json  each app: name, logo, setup steps; plus the app logos and network logos as inline SVG
-  body.html    the live demo and the order of the sections, filled per app here. ai_views.py has the hero, the setup steps,
+  body.html    the order of the sections, filled per app here. ai_views.py has the hero, the setup steps,
                the tour tiles and the lists of AI apps and networks
   agents.css   every class ag- prefixed and every token --ag- prefixed, so nothing clashes with style.css
-  agents.js    the demo and the copy buttons
+  agents.js    the copy buttons
   connect.js, connect.css  the "Connect your AI" pop-up, opened by any link with data-connect
 Pictures live in site/public/img/agents/ (Blazed Kitty product photos, used with the owner's permission).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
@@ -18,11 +18,11 @@ import os, re, json, html as H
 import ai_views as AI
 
 AG = os.path.join(HERE, 'agents')
-AV = '5'  # bump when agents.css or agents.js change, so browsers fetch the new files
+AV = '7'  # bump when agents.css or agents.js change, so browsers fetch the new files
 ADATA = json.load(open(os.path.join(AG, 'agents.json')))
 ABODY = open(os.path.join(AG, 'body.html')).read()
 open(P + 'agents.css', 'w').write(open(os.path.join(AG, 'agents.css')).read())
-open(P + 'agents.js', 'w').write('const DATA=' + json.dumps({k: v for k, v in ADATA.items() if k != 'plat'}, ensure_ascii=False, separators=(',', ':')) + ';\n' + open(os.path.join(AG, 'agents.js')).read())
+open(P + 'agents.js', 'w').write(open(os.path.join(AG, 'agents.js')).read())
 
 # The "Connect your AI" pop-up (connect.js and connect.css, loaded by nav.js): the same steps as the pages below. When
 # Capybaroar is in an app's directory, change that app's "go" in agents.json to ["Add to Claude", "<listing link>"].
@@ -73,7 +73,7 @@ def agent_hero(key, A):
     return f'''<section class="hero f-hero a-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
-<p class="tag solid a-with">{AI.logo(key)}{n} and Capybaroar</p>
+<span class="hero-lg" aria-hidden="true">{AI.logo(key)}</span>
 <h1>Run your socials <span class="dim">from {n}</span></h1>
 <p class="lead">{LEAD[key]}</p>
 <div class="cta"><a class="btn" href="#connect-sec" data-connect="{key}">Connect {n}</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
@@ -86,8 +86,7 @@ def agent_hero(key, A):
 def agent_body(key, A):
     n = H.escape(A['name'])
     b = ABODY.replace('{{V}}', AV).replace('{{NAME}}', n).replace('{{LOGO}}', ADATA['logos'][A['logo']])
-    b = b.replace('<div class="agp" id="agp">', f'<div class="agp" id="agp" data-agent="{key}">', 1)
-    b = b.replace('{{HERO}}', agent_hero(key, A)).replace('{{SETUP}}', AI.setup(key)).replace('{{EVERY}}', AI.everywhere(key))
+    b = b.replace('{{HERO}}', agent_hero(key, A)).replace('{{SETUP}}', AI.setup(key))
     b = b.replace('{{TOUR}}', AI.tour(key, f'Ask {n}. <span>See it in Capybaroar.</span>'))
     b += CLOSE.format(a='Your socials,', b='run from ' + n + '.')
     b += f'\n<script src="/agents.js?v={AV}" defer></script>\n'

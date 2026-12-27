@@ -56,7 +56,7 @@ def gen():
     return win(f'{ico("i-spark")}<b>Make with AI</b>{SP}{seg(["Picture", "Video"], "Picture")}',
                f'<span class="v-cols v-gen"><span class="v-form"><span class="v-area">A round sourdough loaf on a linen cloth, soft morning light, top view</span>'
                f'{field("Start from", "Nothing")}<span class="v-f"><small>Shape</small>{seg(["1:1", "9:16", "16:9"], "1:1")}</span>{field("Model", "FLUX.2 Pro")}'
-               f'{foot("<small>6 credits a picture</small>", SP, btn("Make it"))}</span><span class="v-made">{made}</span></span>')
+               f'{foot(SP, btn("Make it"))}</span><span class="v-made">{made}</span></span>')
 
 
 def careful():
@@ -341,35 +341,33 @@ VIEWS = {
     '/ai-studio': [rewrite, gen, formats, kit],
     '/ai-social-media-agent': [plan, gen, careful],
 }
-WIDTHS = {2: (6, 6), 3: (6, 3, 3), 4: (6, 3, 3, 6), 5: (6, 6, 3, 3, 6)}
-WIDTHS_FOR = {'/social-media-calendar': (6, 6, 6)}  # a page whose views need more room than WIDTHS gives
 SPLIT_OUT = {'calendar', 'each', 'month'}  # too wide to sit beside their text
 
 
-def tile(row, view, width, k):
-    """A row written with zrow() becomes a tile: its heading, one short line, one view and its link. The row's own list stays out, to keep
-    the page calm."""
+def row_parts(row):
     import re
     g = lambda pat: (re.search(pat, row, re.S) or [None, ''])[1]  # noqa: E731
-    h2, p = g(r'(<h2>.*?</h2>)'), g(r'</h2>\s*(<p>.*?</p>)')
-    more = g(r'(<a class="more".*?</a>)')
-    name = getattr(view, '__name__', '')
-    split = width == 6 and name not in SPLIT_OUT
-    head = h2 + p
-    ui = f'<div class="bt-ui" aria-hidden="true">{view() if callable(view) else view}</div>'
-    if split:
-        return f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{head}{more}</div>{ui}</article>'
-    return f'<article class="bt-{width}">{head}{ui}{more}</article>'
+    return g(r'<h2>(.*?)</h2>'), g(r'</h2>\s*(<p>.*?</p>)'), g(r'(<a class="more".*?</a>)')
 
 
-def tiles(rows_, views_, widths=None):
-    w = widths or WIDTHS[len(rows_)]
-    assert len(rows_) == len(views_) == len(w), (len(rows_), len(views_), w)
-    k, out = 0, []
-    for r, v, x in zip(rows_, views_, w):
-        out.append(tile(r, v, x, k))
-        k += x == 6
-    return f'<section id="tour" class="v-tour" aria-label="Feature tour"><div class="wrap"><div class="bt">{"".join(out)}</div></div></section>'
+def split(h2, p, view, k, more='', wide=False):
+    """One feature: its text beside a view of the app, on alternating sides. wide: the view goes below, for the ones that need room."""
+    cls = 'hh hh-wide' if wide else 'hh hh-flip' if k % 2 else 'hh'
+    return (f'<article class="{cls}"><div class="hh-tx"><h2>{h2}</h2>{p}{more}</div>'
+            f'<div class="hh-pic" aria-hidden="true"><div class="bt-ui">{view() if callable(view) else view}</div></div></article>')
+
+
+def tiles(rows_, views_, top=3):
+    """The feature tour: the first rows with a view, and the rest as short lines."""
+    assert len(rows_) == len(views_), (len(rows_), len(views_))
+    out, k = [], 0
+    for r, v in list(zip(rows_, views_))[:top]:
+        h2, p, more = row_parts(r)
+        wide = getattr(v, '__name__', '') in SPLIT_OUT
+        out.append(split(h2, p, v, k, more, wide))
+        k += not wide
+    rest = ''.join(f'<li><h3>{h2}</h3>{p}{more}</li>' for h2, p, more in map(row_parts, rows_[top:]))
+    return f'<section id="tour" class="ht v-tour" aria-label="Feature tour"><div class="wrap">{"".join(out)}{f"<ul class=hli>{rest}</ul>" if rest else ""}</div></section>'
 
 
 # ---------- Page heroes: two views side by side, or one wide one ----------
@@ -378,6 +376,7 @@ def hero_views(*views):
 
 
 HEROES = {
+    '/social-media-scheduler': (composer, plan),
     '/posting-queue': (heat_big, lambda: plan(ai='<svg class="nl"><use href="#a-claude"/></svg>', who='Claude')),
     '/bulk-scheduling': (month,),
     '/media-library': (each,),

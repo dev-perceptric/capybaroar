@@ -520,7 +520,7 @@ for p in POSTS:
     p['_words'] = wordcount(article)
     html = page(slug, 'sched', p['title'], p['desc'], body, p['faqs'])
     # The questions sit inside the article as H2 + H3, so drop the shared FAQ band; the FAQPage schema stays.
-    html, nf = re.subn(r'<section id="faq" class="band-gray".*?</section>\n', '', html, count=1, flags=re.S)
+    html, nf = re.subn(r'<section id="faq" aria-labelledby.*?</section>\n', '', html, count=1, flags=re.S)
     assert nf == 1
     html = html.replace('content="https://capybaroar.com/img/og.jpg"', f'content="https://capybaroar.com/img/blog/{p["slug"]}.jpg"')
     html = html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
@@ -538,7 +538,7 @@ for p in POSTS:
     ld = ''.join('<script type="application/ld+json">' + json.dumps(x, separators=(',', ':')) + '</script>\n' for x in ((art, crumbs) if p.get('longform') else (art, lst, crumbs)))
     html = html.replace('</head>', ld + '</head>', 1)
     html = MO.add_assets(html.replace('/home.css?v=13', '/home.css?v=13'))
-    html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + (LF_JS if p.get('longform') else QUIZ_JS) + '\n</body>', 1)
+    html = html.replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + (LF_JS if p.get('longform') else QUIZ_JS) + '\n</body>', 1)
     if p.get('longform'):
         html = html.replace('</head>', '<link rel="stylesheet" href="/guide.css?v=1">\n</head>', 1)
     os.makedirs(P + sec(p), exist_ok=True)
@@ -601,5 +601,5 @@ for pg, slug in LINKS.items():
     band = (f'<section class="lx-link" aria-label="Compare tools"><div class="wrap"><a href="/blog/{slug}">'
             f'<img src="/img/blog/{slug}.webp" width="2400" height="1260" alt="" loading="lazy">'
             f'<span><small>Compare</small><b>{esc(post["title"])}</b><span>{esc(post["desc"])}</span></span></a></div></section>\n')
-    s = s.replace('<section class="related-band"', band + '<section class="related-band"', 1)
+    s = s.replace('<section class="closing"', band + '<section class="closing"', 1)
     open(P + pg + '.html', 'w').write(s)

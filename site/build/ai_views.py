@@ -111,7 +111,7 @@ def ask_results(key):
 
 def ask_picture(key):
     return chat(key, 'Make a square picture of a warm loaf on linen for Thursday&rsquo;s post.', [('generate_media', 'FLUX.2 Pro, 1:1'), ('get_generation', 'Ready'), ('update_post', 'Added to Thursday')], 'It&rsquo;s in Thursday&rsquo;s post. Want a second version with more light?',
-                f'<span class="a-card a-made">{pic("loaf")}<span><b>Tomorrow, 7 AM</b><small>{ns("x threads")}Thu, 12:30 PM</small><small>6 credits used</small>{tag("Draft")}</span></span>')
+                f'<span class="a-card a-made">{pic("loaf")}<span><b>Tomorrow, 7 AM</b><small>{ns("x threads")}Thu, 12:30 PM</small>{tag("Draft")}</span></span>')
 
 
 # ---------- Setup ----------
@@ -131,10 +131,8 @@ def tour(keys, title):
     """Three things people ask for. keys: one AI app for all of them, or one for each tile."""
     out = []
     for i, (w, a, b, p, view) in enumerate(TILES):
-        head = f'<h2>{a} <span>{b}</span></h2><p>{p}</p>'
-        ui = f'<div class="bt-ui" aria-hidden="true">{view(keys if isinstance(keys, str) else keys[i])}</div>'
-        out.append(f'<article class="bt-6 bt-s"><div class="bt-tx">{head}</div>{ui}</article>' if w == 6 else f'<article class="bt-3">{head}{ui}</article>')
-    return f'<section id="tour" class="v-tour a-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header><div class="bt">{"".join(out)}</div></div></section>'
+        out.append(V.split(f'{a} <span>{b}</span>', f'<p>{p}</p>', view(keys if isinstance(keys, str) else keys[i]), i, wide=w == 6))
+    return f'<section id="tour" class="ht v-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header>{"".join(out)}</div></section>'
 
 
 # ---------- Setup ----------
@@ -179,7 +177,7 @@ def setup(key):
         two = [first, add]
     else:
         two = [add, ('Sign in and press Allow', A['signin'], '')]
-    return f'''<section id="connect-sec" class="band-gray a-setup" aria-labelledby="con-title"><div class="wrap">
+    return f'''<section id="connect-sec" class="a-setup" aria-labelledby="con-title"><div class="wrap">
 <header class="head"><h2 id="con-title">How do I connect Capybaroar <span>to {N}?</span></h2></header>
 <div class="bt">
 {step(1, *two[0])}

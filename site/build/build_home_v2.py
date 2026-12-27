@@ -51,7 +51,7 @@ build('pricing', f'Pricing: your whole social media from ${low} a month | Capyba
       'Three plans: ' + ', '.join(f'{p["name"]} ${p["price"]} for {p["accounts"]} accounts' for p in sell.PLANS) + '. Works with your ChatGPT or Claude. 14 days free, no card needed.',
       sell.pricing_main(), [APP, faq_ld(sell.PRICING_FAQ)])
 build('creative-engines', f'{sell.COUNT} AI creative engines, pay as you go | Capybaroar',
-      f'Make pictures, videos, voiceovers, music and brand graphics for your posts with {sell.COUNT} AI engines. Pay only for what you make, from {sell.usd(sell.lowest("image"))} a picture.',
+      f'Make pictures, videos, voiceovers, music and brand graphics for your posts with {sell.COUNT} AI engines. Pay only for what you make.',
       sell.engines_main(), [faq_ld(sell.ENGINES_FAQ)])
 print('built the homepage, pricing and creative engines')
 

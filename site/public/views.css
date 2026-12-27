@@ -500,11 +500,7 @@ ul.bt-f{list-style:none}
 .v-ns .u-stats b{font-size:18px}
 
 /* ---------- Headlines, steps and cards on every other page ---------- */
-.hero-bg.v-bg{height:720px;border:0;background:linear-gradient(var(--y-1),var(--panel))}
-.hero-bg.v-bg::after{display:none}
-.hero>.v-bg{height:100%;max-height:720px}
 .price-hero,.agp{position:relative;isolation:isolate}
-.price-hero>.v-bg,.agp>.v-bg{z-index:-1}
 @media (min-width:901px){.f-show #sc-bio .phone{width:300px;margin-left:-350px}.f-show #sc-bio .b-stat{right:auto;left:50%;top:90px;width:340px;margin-left:20px;padding:20px}}
 .v-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:28px;text-align:left}
 .v-hero.one{grid-template-columns:minmax(0,1fr)}
@@ -613,6 +609,7 @@ ul.bt-f{list-style:none}
 .a-guide .g-drafts .lg,.a-guide .g-drafts svg{width:18px;height:18px}
 .a-guide .g-drafts p{color:var(--gray)}
 .a-guide .g-drafts b{font-weight:500}
+@media(max-width:900px){.a-guide .g-drafts .ev{grid-template-columns:18px minmax(0,1fr) auto}.a-guide .g-drafts .ev p{display:none}}
 .a-guide{padding:28px;border-radius:20px;background:var(--panel);box-shadow:var(--sh-rest)}
 /* every AI app and every network */
 .a-every{padding-block:96px!important}
@@ -777,3 +774,5 @@ main p,main li,main td,main dd{overflow-wrap:anywhere}
   .related.rf li:last-child:nth-child(odd){grid-column:1/-1}
   .pr-badge{white-space:nowrap;font-size:11px}
 }
+
+.hero-bg.v-bg{display:none}

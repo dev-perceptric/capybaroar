@@ -243,16 +243,6 @@ def steps4(c):
     return [(ic, a, '') for ic, (a, b) in zip(['i-link', 'i-pen', 'i-clock', 'i-send'], s)]
 
 
-def others(cur):
-    tiles = ''.join(f'<li><a class="ont" href="{C[o]["slug"]}">{net(o)}<span>{C[o]["name"]}</span></a></li>' for o in ORDER if o != cur)
-    # these three have no page of their own
-    tiles += ''.join(f'<li><span class="ont">{net(i)}<span>{n}</span></span></li>' for i, n in (('linkedin-page', 'LinkedIn Pages'), ('telegram', 'Telegram'), ('wordpress', 'WordPress')))
-    return f'''<section class="band-gray" aria-labelledby="oth-title"><div class="wrap">
-<header class="head"><h2 id="oth-title">Schedule everywhere. <span>14 networks, one calendar.</span></h2></header>
-<ul class="onets">{tiles}</ul>
-</div></section>'''
-
-
 FIGS = ['month', 'bubbles', 'domino', 'bricks', 'doors', 'bell', 'tokens']
 for cid in ORDER:
     c = C[cid]
@@ -260,7 +250,7 @@ for cid in ORDER:
     body = f'''<section class="hero f-hero ch-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
-<p class="tag solid">{net(cid)}{n}</p>
+<span class="hero-lg" aria-hidden="true">{net(cid)}</span>
 <h1>{c["h1"]} <span class="dim">{c["dim"]}</span></h1>
 <p class="lead">{c["lead"]}</p>
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="#tour">See how it works</a></div>
@@ -299,9 +289,8 @@ for cid in ORDER:
     vs = [lambda: views.net_settings(cid, n, len(c['text']), LIMIT[cid], c['sets']), lambda: views.month(cid, n),
           (lambda: views.net_inbox(cid, n, c['inbox'])) if c['inbox'] else (lambda: views.net_cross(cid, n)), (lambda: views.net_stats(cid, n)) if c['stats'] else (lambda: views.plan(cid, n))]
     vs[1].__name__ = 'month'
-    body += tour(rows, vs, (6, 6, 3, 3))
+    body += tour(rows, vs)
     body += how_band(f'How to schedule {n} posts.', 'In four steps.', steps4(c), FIGS[ORDER.index(cid) % len(FIGS)])
-    body += others(cid)
     body += CLOSE.format(a=f'Your next month of {n} posts,', b='planned today.')
     takes = (f'What can I post to {n}?', '. '.join(f'{a}: {b}' for a, b in c['specs']) + '.')
     html = page(c['slug'], cid, c['title'], c['desc'], body, [takes, (f'How do I connect {c["account"]}?', c['connect'])] + c['faq'])
@@ -372,7 +361,6 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 
 <main id="main">
 {body}
-{related('none')}
 </main>
 
 {footer}
@@ -382,8 +370,6 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 </body>
 </html>
 '''
-    if slug in ('/blog', '/articles'):
-        html = with_promo(html, 'index')
     open(P + slug[1:] + '.html', 'w').write(html)
 
 

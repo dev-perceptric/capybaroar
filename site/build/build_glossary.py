@@ -177,7 +177,7 @@ for t in TERMS:
         {"@type": "ListItem", "position": 2, "name": "Social media terms", "item": "https://capybaroar.com" + BASE},
         {"@type": "ListItem", "position": 3, "name": t['term'], "item": "https://capybaroar.com" + slug}]}
     html = html.replace('</head>', ''.join('<script type="application/ld+json">' + json.dumps(x, separators=(',', ':')) + '</script>\n' for x in (dt, crumbs)) + '</head>', 1)
-    html = with_promo(html, 'index').replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + CHART_JS + '\n</body>', 1)
+    html = html.replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + CHART_JS + '\n</body>', 1)
     os.makedirs(P + BASE[1:], exist_ok=True)
     open(P + slug[1:] + '.html', 'w').write(html)
     written += 1
@@ -213,7 +213,7 @@ if TERMS:
 i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),any=false;
 document.querySelectorAll('.gl-group').forEach(function(g){var shown=0;g.querySelectorAll('li').forEach(function(li){var ok=!q||li.getAttribute('data-q').indexOf(q)>-1;li.hidden=!ok;if(ok)shown++});g.hidden=!shown;if(shown)any=true});
 n.hidden=any})})();</script>'''
-    html = with_promo(html, 'index').replace('</body>', js + '\n</body>', 1)
+    html = html.replace('</body>', js + '\n</body>', 1)
     open(P + BASE[1:] + '.html', 'w').write(html)
     sm = open(P + 'sitemap.xml').read()
     add = ''.join(f'  <url><loc>https://capybaroar.com{u}</loc></url>\n' for u in [BASE] + [f'{BASE}/{t["slug"]}' for t in TERMS] if f'{u}<' not in sm)

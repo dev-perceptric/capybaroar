@@ -61,6 +61,45 @@
 .hh-flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .hh-flip .hh-pic{order:-1}
 #results{padding-top:0!important}
+/* The model logos: white tiles that float at different sizes */
+.hj-logos{position:relative;display:block;width:100%;height:100%}
+.hj-logos i{position:absolute;display:grid;place-items:center;width:var(--w);height:var(--w);left:var(--x);top:var(--t);rotate:var(--r);border-radius:26%;background:var(--panel);box-shadow:var(--sh-lift)}
+.hj-logos img{width:56%;height:56%}
+.hj-logos i:nth-child(1){--w:34%;--x:33%;--t:35%;--r:-4deg}
+.hj-logos i:nth-child(2){--w:25%;--x:5%;--t:12%;--r:-9deg}
+.hj-logos i:nth-child(3){--w:27%;--x:66%;--t:9%;--r:8deg}
+.hj-logos i:nth-child(4){--w:23%;--x:73%;--t:44%;--r:-6deg}
+.hj-logos i:nth-child(5){--w:20%;--x:39%;--t:6%;--r:5deg}
+.hj-logos i:nth-child(6){--w:24%;--x:8%;--t:67%;--r:7deg}
+.hj-logos i:nth-child(7){--w:22%;--x:56%;--t:74%;--r:4deg}
+
+/* ---------- Feature, network and AI app pages ---------- */
+.hero-lg{display:block;margin-bottom:20px}
+.hero-lg .a-lg{display:block;width:48px;height:48px}
+.hero-lg svg{display:block;width:48px;height:48px}
+.f-show{padding:0;border-radius:28px;background:var(--y-3);box-shadow:none}
+.f-show .sc-card{border-radius:28px;background:none;box-shadow:none}
+.f-show .dots{background:none}
+.ht .wrap{display:grid;gap:20px}
+.ht .head{margin-bottom:28px}
+.hh h2 span{color:inherit}
+.hh .bt-ui{min-width:0;margin:0}
+.a-card .u-bars{flex:0 0 120px}
+.ht .more{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.ht .more .ico{width:16px;height:16px}
+.hh .more{margin-top:20px}
+.lx-link{padding-bottom:88px}
+.hh-wide{grid-template-columns:minmax(0,1fr)}
+.hh-wide .hh-tx{align-items:center;padding:48px 32px 32px;text-align:center}
+.hli{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;list-style:none}
+.hli li{padding:28px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.hli h3{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.hli p{margin-top:6px;font-size:16px;line-height:1.5;color:var(--gray)}
+.hli .more{margin-top:12px}
+.h4{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none}
+.h4 li{counter-increment:s}
+.h4 li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin-bottom:14px;border-radius:50%;background:var(--y);color:var(--y-ink);font-size:16px;font-weight:600}
+.h4 h3{font-size:19px;line-height:1.35;letter-spacing:-.02em}
 
 /* ---------- Plan cards ---------- */
 .sp-all{max-width:1120px;margin:0 auto;text-align:left}
@@ -116,11 +155,9 @@
 .price-hero .sp-all{margin-top:36px}
 
 /* ---------- Creative engines, in short ---------- */
-.se-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none}
-.se-list li{padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
-.se-list .ico{width:22px;height:22px}
-.se-list h3{margin-top:16px;font-size:18px;letter-spacing:-.015em}
-.se-list b{display:block;margin-top:4px;font-size:16px;font-weight:400;color:var(--gray)}
+.se-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 32px;list-style:none}
+.se-logos li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
+.se-logos img{width:24px;height:24px}
 .se-go{margin-top:28px;text-align:center}
 
 /* ---------- /creative-engines ---------- */
@@ -153,7 +190,7 @@
   .hm-in{gap:36px}
   .hm-pic{min-height:0}
   .hh-flip .hh-pic{order:0}
-  .hj,.se-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hj,.h4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sp-grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
   .sp-more{max-width:520px;margin-inline:auto}
   .em,.ep{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -179,3 +216,23 @@
   .ep em{top:12px;right:12px}
 }
 .nb{white-space:nowrap}
+
+.eg li{justify-content:flex-start!important;align-items:center;gap:14px}
+.eg li>img{flex:none;width:26px;height:26px}
+
+/* AI Studio: formats and brand kit cards */
+.fx-slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 14px 6px}
+.fx-slide{display:flex;flex-direction:column;gap:4px;aspect-ratio:4/5;padding:10px;border-radius:8px;background:var(--y);color:var(--y-ink);min-width:0}
+.fx-slide:nth-child(even){background:var(--y-3);box-shadow:0 0 0 1px var(--y-6)}
+.fx-slide small{font-size:10px;opacity:.7}
+.fx-slide b{font-size:13px;line-height:1.2;margin-top:auto}
+.fx-slide span{font-size:11px;line-height:1.3}
+.mk-foot .pill+.pill{margin-left:8px}
+.kit-f small{display:block;margin-bottom:4px;font-size:11px;font-weight:500;color:var(--gray)}
+.kit-f p{font-size:13px;color:var(--ink)}
+.kit-w{display:flex;flex-wrap:wrap;gap:6px}
+.kit-chk{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--canvas);box-shadow:0 0 0 1px var(--line)}
+.kit-chk p{flex:1;min-width:0}
+.kit-chk .badge .ico{width:12px;height:12px;margin-right:4px}
+.kit-chk mark{padding:0 2px;border-radius:3px;background:var(--y-3);color:var(--y-ink);box-shadow:inset 0 -2px 0 var(--y-h)}
+.hs-n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--y-ink);font-size:16px;font-weight:600}

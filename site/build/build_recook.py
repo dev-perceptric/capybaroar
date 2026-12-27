@@ -8,7 +8,7 @@
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '7'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
+VER = '8'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
 FIGURES = f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n'
 
@@ -34,13 +34,14 @@ NETS = [('instagram', 'Instagram', '/instagram-post-scheduler'), ('tiktok', 'Tik
 BACKDROP = '<div class="hero-bg v-bg" aria-hidden="true"></div>'  # the soft yellow behind every headline
 
 
-SITE = {'style.css': '7', 'home.css': '14', 'landing.css': '8', 'nav.js': '5', 'site.js': '3', 'landing.js': '7', 'agents.js': '6'}  # bump one when that file changes
+SITE = {'style.css': '7', 'home.css': '14', 'nav.js': '5', 'site.js': '3'}  # bump one when that file changes
 
 
 def shared(doc):
     """Every page asks for the same version of the shared files, and has no motion switch: nothing moves."""
     for f, v in SITE.items():
         doc = re.sub(r'/' + re.escape(f) + r'\?v=\d+', f'/{f}?v={v}', doc)
+    doc = re.sub(r'<aside class="promo".*?</aside>\n?|<script src="/promo\.js[^>]*></script>\n?', '', doc, flags=re.S)
     return re.sub(r'<button class="h-mo[^>]*>.*?</button>', '', doc, flags=re.S)
 
 

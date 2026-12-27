@@ -119,33 +119,6 @@ def nav_sprite(src):
 NAV_SPRITE = nav_sprite(open(HOME_BASE).read())
 
 
-# Floating Capybaroar card on the free tools and the blog: one line that fits what the visitor just did.
-PROMO_COPY = {
-    'text': ('Styled your text? Schedule the post.', 'Write it once and Capybaroar posts it to Instagram, TikTok, LinkedIn and 11 more networks on time.'),
-    'write': ('Post ready? Let it go out on time.', 'Capybaroar posts to 14 networks from one calendar and checks every limit before it goes out.'),
-    'image': ('Picture ready? Schedule the post.', 'Capybaroar crops it for each network and posts it to 14 networks from one calendar.'),
-    'plan': ('Plan a week of posts in minutes.', 'Capybaroar\'s agent drafts your posts and puts them on one calendar for 14 networks.'),
-    'index': ('Plan a week of posts in minutes.', 'Capybaroar\'s agent drafts your posts and puts them on one calendar for 14 networks.'),
-}
-
-
-def promo(group):
-    title, line = PROMO_COPY[group]
-    nets = ''.join(f'<svg class="nl" aria-hidden="true"><use href="#n-{n}"/></svg>' for n in ['instagram', 'tiktok', 'linkedin', 'youtube', 'x', 'facebook'])
-    return (f'<aside class="promo" data-promo hidden aria-label="Capybaroar">'
-            f'<img class="promo-mark" src="/icon.svg" alt="" width="40" height="40">'
-            f'<div class="promo-tx"><b>{title}</b><p>{line}</p><span class="promo-nets">{nets}<small>14 days free, no card</small></span></div>'
-            f'<a class="btn sm promo-go" href="https://app.capybaroar.com/signup">Start free</a>'
-            f'<button class="promo-x" type="button" aria-label="Close" data-promo-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></aside>')
-
-
-def with_promo(html, group):
-    if 'data-promo' in html:
-        return html
-    html = html.replace('</main>', '</main>\n' + promo(group), 1)
-    return html.replace('</body>', '<script src="/promo.js?v=1" defer></script>\n</body>', 1)
-
-
 def renav(s):
     s, a = re.subn(r'<nav class="nav-links" aria-label="Main">.*?</nav>', lambda m: f'<nav class="nav-links" aria-label="Main">{NAV}</nav>', s, flags=re.S)
     s, b = re.subn(r'<nav class="nav-sheet" aria-label="Menu">.*?</nav>', lambda m: f'<nav class="nav-sheet" aria-label="Menu">{SHEET}</nav>', s, flags=re.S)
@@ -261,12 +234,12 @@ def mock(inner, cls='', anim=''):
 
 def faq_html(qs):
     out = []
-    for k, (q, a) in enumerate(qs):
-        out.append(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>')
-    return f'''<section id="faq" class="band-gray" aria-labelledby="faq-title">
+    for q, a in qs:
+        out.append(f'<details><summary>{q}</summary><p>{a}</p></details>')
+    return f'''<section id="faq" aria-labelledby="faq-title">
 <div class="wrap faq-wrap">
 <header class="head">
-<h2 id="faq-title">Questions. <span>Answers.</span></h2>
+<h2 id="faq-title">Frequently asked questions</h2>
 <p>Something else? Write to <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>.</p>
 </header>
 <div class="faq">
@@ -276,32 +249,14 @@ def faq_html(qs):
 </section>'''
 
 
-RELATED = {
-    'sched': ('/social-media-scheduler', 'Scheduler'),
-    'inbox': ('/social-media-inbox', 'Inbox'),
-    'ana': ('/social-media-analytics', 'Analytics'),
-    'bio': ('/link-in-bio', 'Link in bio'),
-    'mcp': ('/mcp', 'MCP'),
-}
-
-
-def related(skip):
-    cards = ''.join(f'<li><a href="{u}"><div class="pz-fig">{recook_parts.fig(HOW_FIG[k])}</div><h3>{t}</h3></a></li>'
-                    for k, (u, t) in RELATED.items() if k != skip)
-    return f'''<section class="related-band" aria-labelledby="rel-title">
-<div class="wrap">
-<header class="head"><h2 id="rel-title">More in Capybaroar</h2></header>
-<ul class="related rf">{cards}</ul>
-</div>
-</section>'''
-
+MORE = '<section class="related-band"></section>\n'  # build_tools.py puts the other free tools here
 
 CLOSE = '''<section class="closing" aria-labelledby="closing-title">
 <div class="wrap">
 <div class="closing-card">
 <div>
 <h2 id="closing-title">{a} <span>{b}</span></h2>
-<p>14 days of Pro free. No card needed.</p>
+<p>From $29 a month. Try it free for 14 days, no card needed.</p>
 </div>
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 </div>
@@ -313,7 +268,6 @@ def hero(key, tag, h1a, h1b, lead, visual):
     return f'''<section class="hero f-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
-<p class="tag solid">{ico(ICON[key])}{tag}</p>
 <h1>{h1a} <span class="dim">{h1b}</span></h1>
 <p class="lead">{lead}</p>
 <div class="cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="#tour">See how it works</a></div>
@@ -338,8 +292,11 @@ def page(slug, key, title, desc, body, faqs):
     url = 'https://capybaroar.com' + slug
     t = H.escape(title)
     d = H.escape(desc)
-    body = landing_parts(slug, key, body)
-    lcss, ljs = (LANDING_CSS + '\n', LANDING_JS + '\n') if 'class="pr-sec' in body else ('', '')
+    # the closing card is the last thing on the page, after the questions
+    m = re.search(r'<section class="closing".*?</section>', body, re.S)
+    end = m.group(0) if m else ''
+    body = body.replace(end, '', 1) if end else body
+    lcss = LANDING_CSS + '\n' if 'id="tour"' in body or 'id="connect-sec"' in body else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -373,7 +330,7 @@ def page(slug, key, title, desc, body, faqs):
 <main id="main">
 {body}
 {faq_html(faqs)}
-{related(key)}
+{MORE if slug.startswith('/tools') else ''}{end}
 </main>
 
 {footer}
@@ -381,7 +338,7 @@ def page(slug, key, title, desc, body, faqs):
 <script src="/site.js?v=2" defer></script>
 <script src="/nav.js?v=4" defer></script>
 <script src="/consent.js?v=2" defer></script>
-{ljs}</body>
+</body>
 </html>
 '''
 
@@ -491,7 +448,7 @@ SCHED_NETS = [
 ]
 
 sched_body = hero('sched', 'Social media scheduler', 'Schedule posts to 14 networks', 'from one calendar',
-                  'Write a post once and pick a time. Capybaroar posts it everywhere for you.', hero_stage('sc-sched'))
+                  'Write a post once and pick a time. Capybaroar posts it everywhere for you.', hero_stage('sc-sched', '/social-media-scheduler'))
 sched_body += tour([
     zrow('i-calendar', 'Calendar', 'See every post.', 'Move any of them.', 'Drag a post to a new day, or click an open hour to add one.',
          ['Week, month and list views', 'Drag and drop to change the day', 'Filter by channel or by brand', 'Drafts, scheduled and published posts together'], month_mock()),
@@ -581,7 +538,7 @@ inbox_faq = [
     ('Which networks does the inbox cover?', 'Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon. LinkedIn profiles, TikTok, Pinterest and Discord are for posting only.'),
     ('Does it include direct messages?', 'Yes, for Instagram, Facebook and Mastodon. The other networks bring comments, replies and mentions.'),
     ('Can I reply from Capybaroar?', 'Yes. Your reply goes out on the network as your account, in the same thread.'),
-    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. It works on every plan and uses 4 credits a draft.'),
+    ('What are suggested replies?', 'A draft reply that reads the thread. You edit it and press Send. It works on every plan, with pay-as-you-go credits.'),
     ('Can my team share the inbox?', 'Yes. Everyone in the workspace sees the same threads, and each brand sees its own channels.'),
     ('Is the inbox on every plan?', 'Yes. Every plan includes the inbox for all your channels.'),
 ]
@@ -734,7 +691,6 @@ tool_list = '<dl>' + ''.join(f'<div><dt>{t}</dt><dd>{"".join(f"<code>{x}</code>"
 mcp_body = f'''<section class="hero f-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
-<p class="tag solid">{ico("i-bot")}MCP and API</p>
 <h1>Run your social media <span class="dim">from Claude, ChatGPT or Cursor</span></h1>
 <p class="lead">Connect the AI you already use, then ask in plain words.</p>
 <div class="cta"><a class="btn" href="#how" data-connect>Connect your AI</a><a class="btn ghost" href="#how">See the setup</a></div>
@@ -744,12 +700,12 @@ mcp_body = f'''<section class="hero f-hero">
 </section>'''
 # id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
 mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity'], 'Ask in a chat. <span>See it in Capybaroar.</span>')
-mcp_body += section('how', 'Connect your AI', 'in about two minutes.', '', f'<div class="a-guide">{GUIDE}</div>', gray=True)
+mcp_body += section('how', 'Connect your AI', 'in about two minutes.', '', f'<div class="a-guide">{GUIDE}</div>')
 mcp_body += AI.everywhere()
-mcp_body += section('prompts', 'Copy a prompt.', 'Paste it into your AI.', '', prompt_cards, gray=True)
-mcp_body += f'''<section id="developers" class="v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><h2>Build your own. <span>REST API and webhooks.</span></h2><p>Use the same actions from your own code.</p>
+mcp_body += section('prompts', 'Copy a prompt.', 'Paste it into your AI.', '', prompt_cards)
+mcp_body += f'''<section id="developers" class="ht v-tour" aria-label="Developers"><div class="wrap"><article class="hh"><div class="hh-tx"><h2>Build your own</h2><p>Use the same actions from your own code, with a REST API and webhooks.</p>
 <details class="a-tools"><summary>See all {sum(len(xs) for _, _, xs in TOOLS)} MCP tools</summary>{tool_list}</details>
-<a class="btn" href="/api">Read the API docs{ico("i-arrow")}</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
+<a class="btn ghost" href="/api">Read the API docs</a></div><div class="hh-pic" aria-hidden="true"><div class="bt-ui">{AI.code_view()}</div></div></article></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI most of the actions you have in the app, on every network except YouTube.'),
@@ -975,7 +931,7 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
 ], '', ('Better posts,', 'in less time.'), [
     ('Which AI writes the rewrites?', 'Claude, from Anthropic.'),
     ('Which models make pictures and videos?', f'Pictures: {", ".join(MODELS_IMG)}. Videos: {", ".join(MODELS_VID)}.'),
-    ('How much does AI cost?', 'AI made in Capybaroar uses pay-as-you-go credits. A picture starts at 6 credits, about 8 cents. Writing with your own ChatGPT or Claude costs nothing extra. <a href="/creative-engines">See every price</a>.'),
+    ('How much does AI cost?', 'AI made in Capybaroar uses pay-as-you-go credits. You see how many it takes before you press the button. Writing with your own ChatGPT or Claude costs nothing extra. <a href="/creative-engines">See the engines</a>.'),
     ('Are failed generations charged?', 'No. Credits are only used for what you get.'),
     ('Can AI make a LinkedIn carousel or a TikTok slideshow?', 'Yes. Write what it\'s about, pick the format in the AI menu, and Capybaroar writes the slides and draws them: a PDF for LinkedIn, or pictures for a TikTok photo post. Each uses 10 credits.'),
     ('What is a brand kit?', 'How a brand writes: a short description of its voice, words it never uses and hashtags it always adds. Set it in Settings, Brands. Every AI that writes for the brand follows it.'),
