@@ -79,7 +79,7 @@ def agent_hero(key, A):
 <div class="cta"><a class="btn" href="#connect-sec" data-connect="{key}">Connect {n}</a><a class="btn ghost" href="#connect-sec">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>
+<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>
 </section>'''
 
 

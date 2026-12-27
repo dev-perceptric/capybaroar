@@ -19,7 +19,7 @@ async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copyText(b.dataset.copy,b)}});
 
 /* ===== DEMO ENGINE: one live flow ===== */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=true; // the site doesn't animate: each step shows its finished state
 const log=document.getElementById('log'), field=document.getElementById('field'), view=document.getElementById('view'), sub=document.getElementById('sub');
 let run=0, paused=false, current=0, fastRun=-1;
 const isFast=()=>fastRun===run;
@@ -130,22 +130,17 @@ const STAGES=[
  }}
 ];
 const rail=document.getElementById('rail');
-STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="ag-n">${i+1}</span><span>${s.label}</span>`;b.addEventListener('click',()=>{paused=false;document.getElementById('playBtn').textContent='Pause';play(i)});rail.appendChild(b)});
+STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="ag-n">${i+1}</span><span>${s.label}</span>`;b.addEventListener('click',()=>play(i));rail.appendChild(b)});
 function markRail(i){[...rail.children].forEach((b,j)=>{b.className=j<i?'ag-done':j===i?'ag-on':''})}
 async function play(from){
   const id=++run;current=from;clearAll();setBrandBK();
   try{
     if(from>0){fastRun=id;markRail(from);await typeField('Grab model photos from blazedkitty.com, keep the best Y2K ones, match how we post, check for problems, then schedule 3 to 5 posts a day for the next month.');for(let i=0;i<from;i++)await STAGES[i].run(false);fastRun=-1}
-    for(let i=from;i<STAGES.length;i++){if(id!==run)return;current=i;markRail(i);await STAGES[i].run(i===0);await sleep(900)}
-    markRail(STAGES.length);await sleep(5000);if(id===run)play(0)
+    markRail(from);await STAGES[from].run(from===0);
   }catch(e){}
 }
-document.getElementById('playBtn').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'});
-/* the page's own motion switch pauses the demo too */
-window.addEventListener('capy:motion',e=>{paused=!!e.detail;document.getElementById('playBtn').textContent=paused?'Play':'Pause'});
-document.getElementById('replayBtn').addEventListener('click',()=>{paused=false;document.getElementById('playBtn').textContent='Pause';play(0)});
 
 applyAgent(agentKey);
-/* start the demo when it scrolls near the screen, so it plays from the first step */
-(()=>{const d=document.getElementById('demo');if(!('IntersectionObserver' in window)){play(0);return}
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play(0)}},{rootMargin:'200px'});io.observe(d)})();
+/* draw the last step, a full calendar, when the demo gets near the screen. The steps above it show the others. */
+(()=>{const d=document.getElementById('demo'),last=STAGES.length-1;if(!('IntersectionObserver' in window)){play(last);return}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play(last)}},{rootMargin:'200px'});io.observe(d)})();

@@ -72,43 +72,34 @@ for _logo, _svg in AGENT_JSON['logos'].items():
     if 'xmlns=' not in _svg[:200]:
         _svg = _svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
     open(P + f'img/agents/logos/{_logo}.svg', 'w').write(_svg)
-AGENTS_NAV = [('/' + k, a['logo'], a['name'], AGENT_ROLE.get(k, 'AI app')) for k, a in AGENT_JSON['agents'].items() if not a.get('href')]
+AGENTS_NAV = [('/' + k, a['name']) for k, a in AGENT_JSON['agents'].items() if not a.get('href')]
 CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
+# The menu is plain text links under short headings: no icons, pictures or previews.
+_name = {u: t for u, _, t, _ in PLATFORM}
+_pick = lambda *slugs: [('/' + x, _name['/' + x]) for x in slugs]  # noqa: E731
+_plain = lambda items: [(u, t) for u, _, t, _ in items]  # noqa: E731
+MENU = [
+    ('product', 'Product', [
+        ('Plan and post', _pick('social-media-scheduler', 'social-media-calendar', 'posting-queue', 'bulk-scheduling', 'media-library', 'social-media-automation')),
+        ('Reply and report', _pick('social-media-inbox', 'social-media-analytics', 'client-reports', 'link-in-bio', 'post-approval', 'brands-and-teams')),
+        ('AI', _pick('ai-social-media-agent', 'mcp', 'ai-studio', 'creative-engines'))]),
+    ('works', 'Works with', [('Networks', _plain(CHANNELS_NAV)), ('AI apps', AGENTS_NAV)]),
+    ('resources', 'Resources', [('Learn', _plain(RESOURCES)), ('Free tools', _plain(UTILITIES))]),
+]
+assert {u for u, *_ in PLATFORM} == {u for u, _ in sum((c[1] for c in MENU[0][2]), [])}, 'a product page is missing from the menu'
 
-def dd_item(u, ic, t, d, logo=False, img=False):
-    if img:
-        mark = f'<img class="nl" src="/img/agents/logos/{ic}.svg" alt="" width="20" height="20">'
-    else:
-        mark = f'<svg class="nl" aria-hidden="true"><use href="#n-{ic}"/></svg>' if logo else f'<svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg>'
-    return f'<a class="dd-item" href="{u}"><span class="dd-ic{" logo" if logo or img else ""}">{mark}</span><span class="dd-tx"><b>{t}</b><small>{d}</small></span></a>'
 
-
-def dd(key, label, items, logo=False, cols=1, foot='', img=False):
-    body = ''.join(dd_item(*x, logo=logo, img=img) for x in items)
+def dd(key, label, cols):
+    body = ''.join(f'<div{" class=two" if len(links) > 8 else ""}><p>{t}</p><ul>' + ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in links) + '</ul></div>' for t, links in cols)
     return (f'<div class="dd" data-dd="{key}"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{key}">{label}{CHEV}</button>'
-            f'<div class="dd-panel" id="dd-{key}"><div class="dd-box cols{cols}">{body}{foot}</div></div></div>')
+            f'<div class="dd-panel" id="dd-{key}"><div class="dd-box">{body}</div></div></div>')
 
 
-ALLAG = '<a class="dd-all" href="/mcp">Using another AI app? Read the MCP guide<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>'
-ALLCH = '<a class="dd-all" href="/social-media-scheduler#networks">See what you can post on each network<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>'
-NAV = (dd('platform', 'Features', PLATFORM, cols=2) + dd('channels', 'Platforms', CHANNELS_NAV, logo=True, cols=3, foot=ALLCH)
-       + dd('agents', 'AI agents', AGENTS_NAV, img=True, cols=3, foot=ALLAG)
-       + '<a class="nav-a" href="/pricing">Pricing</a>' + dd('resources', 'Resources', RESOURCES) + dd('utilities', 'Utilities', UTILITIES, cols=2))
-
-
-def sheet_group(title, items, logo=False, cols=1, img=False):
-    def mark(ic):
-        if img:
-            return f'<img class="nl" src="/img/agents/logos/{ic}.svg" alt="" width="16" height="16">'
-        return f'<svg class="nl" aria-hidden="true"><use href="#n-{ic}"/></svg>' if logo else f'<svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg>'
-    links = ''.join(f'<a href="{u}">' + mark(ic) + f'{t}</a>' for u, ic, t, _ in items)
-    return f'<div class="sh-g"><p class="sh-t">{title}</p><div class="sh-l cols{cols}">{links}</div></div>'
-
-
-SHEET = ('<div class="sh-g sh-top"><a href="/pricing">Pricing</a><a href="https://app.capybaroar.com/login">Log in</a></div>'
-         + sheet_group('Features', PLATFORM, cols=2) + sheet_group('Platforms', CHANNELS_NAV, logo=True, cols=2) + sheet_group('AI agents', AGENTS_NAV, img=True, cols=2)
-         + sheet_group('Resources', RESOURCES) + sheet_group('Utilities', UTILITIES, cols=2))
+PRICING = '<a class="nav-a" href="/pricing">Pricing</a>'
+NAV = dd(*MENU[0]) + dd(*MENU[1]) + PRICING + dd(*MENU[2])
+SHEET = ('<a href="/pricing">Pricing</a>' + ''.join(f'<details><summary>{t}{CHEV}</summary><div>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in links) + '</div></details>' for _, _, cols in MENU for t, links in cols)
+         + '<a href="https://app.capybaroar.com/login">Log in</a>')
 FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM)
 FOOT_RES = '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
 FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
@@ -334,11 +325,11 @@ def hero(key, tag, h1a, h1b, lead, visual):
 
 def hero_stage(k, slug=None):
     if slug in views.HEROES:
-        return f'<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*views.HEROES[slug])}</div></div></div>'
+        return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*views.HEROES[slug])}</div></div></div>'
     st = STAGE[k]
     st = st.replace(f'<div class="stage dots" id="{k}" aria-hidden="true">', f'<div class="stage dots" id="{k}" aria-hidden="true" data-scene="{k[3:]}">', 1)
     assert 'data-scene' in st
-    return f'<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{st}</div></div></div>'
+    return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{st}</div></div></div>'
 
 
 def page(slug, key, title, desc, body, faqs):
@@ -749,7 +740,7 @@ mcp_body = f'''<section class="hero f-hero">
 <div class="cta"><a class="btn" href="#how" data-connect>Connect your AI</a><a class="btn ghost" href="#how">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-<div class="wrap"><div class="showcase f-show">{recook_parts.SWITCH}<div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
+<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for("claude"))}</div></div></div>
 </section>'''
 # id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
 mcp_body += AI.tour(['claude', 'chatgpt', 'perplexity'], 'Ask in a chat. <span>See it in Capybaroar.</span>')

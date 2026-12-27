@@ -1,17 +1,15 @@
-"""Adds the motion layer to the marketing site, after the other build scripts have run.
+"""Finishes the landing pages, after the other build scripts have run.
 
-- Every landing page loads /motion.css and /motion.js (scroll reveal, hover effects, chat playback).
-- Every landing page's closing card becomes the animated calendar card, keeping the page's own headline and buttons.
+- Every closing section becomes the same plain card, keeping the page's own headline and buttons.
 - The 11 network pages get three chat cards in their "Schedule ... from Claude, ChatGPT or Cursor" section.
-- /mcp, the agent page and the AI app pages have their own tiles (ai_views.py), and the homepage has its own sections (sell.py).
+- The cards' styles are in /motion.css. Nothing moves (style.css switches animation off for the whole site).
 
-Safe to run more than once: a page that already has the motion layer only gets its version number updated.
-build_home_v2.py runs this at the end. To run it on its own: python3 site/build/build_motion.py
+Safe to run more than once. build_home_v2.py runs this at the end. To run it on its own: python3 site/build/build_motion.py
 """
-import os, re, datetime
+import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
-VER = '4'  # bump when motion.css or motion.js change, so browsers fetch the new files
+VER = '5'  # bump when motion.css or motion.js change, so browsers fetch the new files
 MARK = '<link rel="stylesheet" href="/motion.css?v=' + VER + '">'
 LANDING = """ai-social-media-agent ai-studio bluesky-scheduler brands-and-teams bulk-scheduling chatgpt claude-code
 claude-cowork claude client-reports codex creative-engines cursor discord-message-scheduler facebook-post-scheduler gemini-cli
@@ -33,29 +31,17 @@ PLATFORMS = {
  'mastodon-scheduler': ('Mastodon', 'mastodon', 'text'),
  'discord-message-scheduler': ('Discord', 'discord', 'text'),
 }
-MIXED = ['instagram', 'linkedin', 'tiktok', 'x', 'facebook', 'threads', 'youtube', 'pinterest', 'bluesky']
+
+MIXED = ['instagram', 'linkedin', 'tiktok', 'x', 'facebook', 'threads', 'youtube', 'pinterest', 'bluesky']  # views.py
 
 # ---------- pieces ----------
-def closing(h2, p, cta, nets):
-    posted = {1,2,3,5,7,8,9,10,12,14,15,16,17,19,21,22,23,26,28,29,30,31}
-    start = datetime.date(2026, 11, 30); cells = []; k = 0
-    for i in range(35):
-        d = start + datetime.timedelta(days=i); mute = d.month != 12
-        inner = f'<small>{d.day}</small>'
-        if not mute and d.day in posted:
-            inner += f'<span class="cx-p"><svg><use href="#n-{nets[k % len(nets)]}"/></svg></span><span class="cx-ring"></span>'; k += 1
-        cells.append(f'<div class="cx-c{" mute" if mute else ""}">{inner}</div>')
-    fl = ['instagram', 'tiktok', 'linkedin', 'youtube'] if len(nets) > 1 else nets * 4  # floating logos
-    cta = re.sub(r'(<a class="btn" [^>]*>[^<]*)(</a>)', r'\1<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>\2', cta, count=1)
-    return ('<section class="closing" aria-labelledby="closing-title">\n<div class="wrap">\n<div class="closing-card cx">\n'
-     '<div class="cx-fx" aria-hidden="true">'
-     + ''.join(f'<span class="cx-fl f{i+1}"><svg><use href="#n-{n}"/></svg></span>' for i, n in enumerate(fl)) + '</div>\n'
-     f'<div class="cx-text"><div><div class="fg yl cx-fg" data-fig="capy" aria-hidden="true"></div><h2 id="closing-title">{h2}</h2><p>{p}</p></div><div class="cta">{cta}</div></div>\n'
-     f'<div class="cx-cal" aria-hidden="true"><div class="cx-cal-h"><b>December 2026</b><span class="cx-agent"><svg class="ico"><use href="#i-spark"/></svg><span class="cx-cnt">{k}</span>&nbsp;posts planned</span></div>'
-     '<div class="cx-days">' + ''.join(f'<span>{d}</span>' for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']) + '</div>'
-     '<div class="cx-grid">' + ''.join(cells) + '</div></div>\n</div>\n</div>\n</section>')
+def closing(h2, p, cta):
+    h2 = re.sub(r'</?span[^>]*>', '', h2)
+    cta = re.sub(r'<svg.*?</svg>', '', cta, flags=re.S)
+    return (f'<section class="closing" aria-labelledby="closing-title">\n<div class="wrap"><div class="end"><div class="fg" data-fig="capy" aria-hidden="true"></div>'
+            f'<h2 id="closing-title">{h2}</h2><p>{p}</p><div class="cta">{cta}</div></div></div>\n</section>')
 
-def swap_closing(body, nets):
+def swap_closing(body):
     i = body.find('<section class="closing"')
     if i < 0: return body
     j = body.index('</section>', i) + len('</section>')
@@ -63,7 +49,7 @@ def swap_closing(body, nets):
     h2 = re.search(r'<h2[^>]*>(.*?)</h2>', old, re.S).group(1)
     pm = re.search(r'<p>(.*?)</p>', old, re.S); p = pm.group(1) if pm else ''
     cta = re.search(r'<div class="cta">(.*?)</div>', old, re.S).group(1)
-    return body[:i] + closing(h2, p, cta, nets) + body[j:]
+    return body[:i] + closing(h2, p, cta) + body[j:]
 
 USED = '<p class="ai-used" data-s><span class="ai-dot"></span><span class="ai-w">Working in Capybaroar</span><span class="ai-k">Used Capybaroar</span><svg class="ai-ok" aria-hidden="true"><use href="#i-check"/></svg></p>'
 def win(app, inner):
@@ -102,27 +88,18 @@ def platform_cards(name, nid, kind):
     return f'<div class="ai-grid three">{c1}{c2}{c3}</div>'
 
 def add_assets(doc):
-    doc = doc.replace('</head>', MARK + '\n</head>', 1)
-    return doc.replace('</body>', '<script src="/motion.js?v=' + VER + '" defer></script>\n</body>', 1)
-
-def bump(doc):
-    return re.sub(r'/motion\.(css|js)\?v=\d+', lambda m: '/motion.' + m.group(1) + '?v=' + VER, doc)
+    doc = re.sub(r'<script src="/motion\.js[^>]*></script>\n?', '', doc)
+    doc = re.sub(r'<link rel="stylesheet" href="/motion\.css[^>]*>\n?', '', doc)
+    return doc.replace('</head>', MARK + '\n</head>', 1)
 
 def page(slug, doc):
-    if '/motion.css' in doc:
-        return bump(doc)
-    nets = MIXED
     if slug in PLATFORMS:
         name, nid, kind = PLATFORMS[slug]
         i = doc.find('<section id="ai"')
         if i >= 0 and '<div class="ask-ex"' in doc[i:]:
             a = doc.index('<div class="ask-ex"', i); b = doc.index('<div class="nets-foot">', a)
             doc = doc[:a] + platform_cards(name, nid, kind) + '\n' + doc[b:]
-        nets = [nid, 'linkedin-page'] if nid == 'linkedin' else [nid]
-    return add_assets(swap_closing(doc, nets))
-
-def home(doc):
-    return bump(doc) if '/motion.css' in doc else add_assets(swap_closing(doc, MIXED))
+    return add_assets(swap_closing(doc))
 
 def run():
     done = 0
@@ -134,10 +111,10 @@ def run():
         if t != s:
             open(f, 'w', encoding='utf-8').write(t); done += 1
     f = P + 'index.html'
-    s = open(f, encoding='utf-8').read(); t = home(s)
+    s = open(f, encoding='utf-8').read(); t = page('', s)
     if t != s:
         open(f, 'w', encoding='utf-8').write(t); done += 1
-    print('motion layer added to', done, 'pages')
+    print('chat cards and closing card on', done, 'pages')
 
 if __name__ == '__main__':
     run()

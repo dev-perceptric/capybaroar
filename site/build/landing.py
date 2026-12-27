@@ -11,7 +11,7 @@ Behavior lives in site/public/landing.js and the look in site/public/landing.css
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
 import sell  # the plans, shared with the homepage and /pricing
 import views  # the detailed app views
-import build_recook as recook_parts  # line figures, the drifting calendar and the motion switch
+import build_recook as recook_parts  # line figures and the headline background
 import json as _json, os as _os, html as _H
 
 LV = '6'  # bump when landing.css or landing.js change

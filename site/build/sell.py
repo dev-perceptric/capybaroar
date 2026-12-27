@@ -7,7 +7,8 @@
 
 Every claim comes from the app. Before adding one, check networks.ts, billing.ts and api/mcp.ts. Two limits to keep in mind:
 YouTube can't be used by AI apps, and DMs work on Instagram, Facebook and Mastodon only.
-The look is in public/sell.css. The hero's tabs, the plan cards' switch and steppers, and the calculator are in public/sell.js.
+The look is in public/sell.css. The plan cards' switch and steppers are in public/sell.js.
+The homepage stays simple on purpose: one idea in each section, and nothing moves.
 The plan and credits picked on a card go to sign-up in the link (?plan=pro&billing=year&credits=1000), and Billing in the app
 starts from them (src/lib/planPick.ts).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
@@ -21,7 +22,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 TEN = next(p for p in PACKS if p['price'] == 10)
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '4'  # bump when sell.css or sell.js change
+V = '5'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = f'<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -56,13 +57,12 @@ def lowest(kind):
 
 
 def head(a, b, line=''):
-    return f'<h2>{a} <span>{b}</span></h2>' + (f'<p>{line}</p>' if line else '')
+    return f'<h2>{a}{' ' + b if b else ''}</h2>' + (f'<p>{line}</p>' if line else '')
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # Plans
 # ---------------------------------------------------------------------------------------------------------------
-FIGS = {'pro': 'bell', 'agency': 'doors'}
 
 
 def about(n):
@@ -112,7 +112,6 @@ def plan_cards():
     out, below, has = '', None, rows()
     for p in PLANS:
         hot = p['id'] == 'pro'
-        fg = f'<div class="sp-fig">{fig(FIGS[p["id"]])}</div>' if p['id'] in FIGS else ''
         out += f'''<article class="sp{' sp-hot' if hot else ''}" data-plan="{p['id']}" data-month="{p['price']}" data-year="{p['yearly']}">
 <h3>{p['name']}{'<em>Recommended</em>' if hot else ''}</h3>
 <p class="sp-price">$<b data-price>{p['price']}</b><small>/ month</small></p>
@@ -123,7 +122,6 @@ def plan_cards():
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
 <ul class="sp-list">{''.join(row(*x) for x in has[p['id']])}</ul>
-{fg}
 </article>'''
         below = p['name']
     packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
@@ -137,7 +135,7 @@ def plan_cards():
 PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with nothing extra to pay us for it. AI credits are pay as you go, and what you don&rsquo;t use rolls over to next month.</p>'
 
 
-def plans_section(title=('Less than $1 a day', 'to get started.')):
+def plans_section(title=('Simple pricing', '')):
     return f'''<section id="pricing" class="band-gray" aria-label="Pricing">
 <div class="wrap">
 <header class="head">{head(*title)}</header>
@@ -148,124 +146,99 @@ def plans_section(title=('Less than $1 a day', 'to get started.')):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The hero's demo: a chat, and the posts it makes
+# Homepage sections
 # ---------------------------------------------------------------------------------------------------------------
 READY = [('instagram', 'Rye is back. Fresh from the oven at 9, gone by noon.', 'loaf'),
          ('linkedin', 'We spent two months on one loaf. Here is what changed.', 'shape'),
-         ('x', 'New rye. Friday, 9 AM. The first loaf comes out at 8:58.', 'shelf'),
-         ('facebook', 'Friday, 9 AM: the first rye of the season. See you at the counter?', 'rack')]
+         ('x', 'New rye. Friday, 9 AM. The first loaf comes out at 8:58.', 'shelf')]
 
 
-def demo():
-    def step(i, text):
-        return f'<li style="--d:{i}s">{ico("i-check")}{text}</li>'
-    rows = ''.join(f'<li style="--d:{2.6 + k * .18:.2f}s">{T.pic(p)}<span><b>{net(n)}{dict(AI_NETS)[n]}</b>{t}</span></li>' for k, (n, t, p) in enumerate(READY))
-    more = ''.join(net(n) for n, _ in AI_NETS if n not in [r[0] for r in READY])
-    return f'''<div class="wrap">
-<div class="sd dots" id="demo" data-app="chatgpt">
-<div class="sd-tabs" role="group" aria-label="Pick your AI">
-<button type="button" data-pick="chatgpt" aria-pressed="true"><svg aria-hidden="true"><use href="#a-chatgpt"/></svg>ChatGPT</button>
-<button type="button" data-pick="claude" aria-pressed="false"><svg aria-hidden="true"><use href="#a-claude"/></svg>Claude</button>
-</div>
-<div class="sd-cols">
-<div class="sd-win sd-chat">
-<p class="sd-bar"><svg class="g" aria-hidden="true"><use href="#a-chatgpt"/></svg><svg class="c" aria-hidden="true"><use href="#a-claude"/></svg><b class="g">ChatGPT</b><b class="c">Claude</b></p>
-<p class="sd-me" style="--d:.2s">We launch our rye bread on Friday. Post it everywhere at 9 AM.</p>
-<p class="sd-used" style="--d:.8s"><img src="/icon.svg" alt="" width="18" height="18">Using Capybaroar</p>
-<ul class="sd-steps">{step(1.1, 'Wrote a caption for each network')}{step(1.5, 'Set every post for Friday, 9:00 AM')}{step(1.9, 'Saved them for your approval')}</ul>
-<p class="sd-say" style="--d:2.3s">Your launch is ready on {len(AI_NETS)} networks. Nothing goes out until you say yes.</p>
-</div>
-<div class="sd-win sd-ready">
-<p class="sd-bar"><img src="/icon.svg" alt="" width="18" height="18"><b>Ready for your approval</b><span>Fri, 9:00 AM</span></p>
-<ul class="sd-posts">{rows}</ul>
-<p class="sd-foot"><span class="sd-more">{more}</span><span class="btn sm" aria-hidden="true">Approve all</span></p>
-</div>
-</div>
-</div>
-</div>'''
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# Homepage sections
-# ---------------------------------------------------------------------------------------------------------------
-def hero(sides):
-    chip = lambda i, t: f'<span class="sh-chip"><svg aria-hidden="true"><use href="#a-{i}"/></svg>{t}</span>'  # noqa: E731
-    return f'''<section class="hero sh">
-<div class="hero-bg v-bg" aria-hidden="true"></div>
-{sides}
-<div class="wrap hero-text">
+def hero():
+    posts = ''.join(f'<li>{T.pic(p)}<span><b>{net(n)}{dict(AI_NETS)[n]}</b>{t}</span></li>' for n, t, p in READY)
+    return f'''<section class="hm">
+<div class="wrap hm-in">
+<div class="hm-tx">
 <h1>Let AI run your entire social&nbsp;media.</h1>
-<p class="lead">Works with your {chip('chatgpt', 'ChatGPT')} or {chip('claude', 'Claude')}<br>Say what you want, and your posts are written, scheduled and ready for your approval.</p>
+<p class="lead">Tell ChatGPT or Claude what you want. Capybaroar writes the posts, schedules them and waits for your approval.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="#pricing">See pricing</a></div>
 <p class="note">{NOTE}</p>
 </div>
-{demo()}
+<div class="hm-pic" aria-hidden="true">
+<p class="hm-me">We launch our rye bread on Friday. Post it everywhere at 9 AM.</p>
+<div class="hm-card"><p><b>Ready for your approval</b><span>Fri, 9:00 AM</span></p><ul>{posts}</ul><p><span>and {len(AI_NETS) - len(READY)} more networks</span><span class="btn sm">Approve all</span></p></div>
+</div>
+</div>
 </section>'''
 
 
-def benefits(week):
-    tiles = [
-        (6, '/mcp', 'A week of posts from one message', 'Tell your AI what&rsquo;s coming up. It writes the week, and all you do is say yes.', week),
-        (3, '/social-media-scheduler', 'Look at home on every network', 'Each caption is written for where it&rsquo;s going, so nothing reads like a copy and paste.', T.composer()),
-        (3, '/social-media-inbox', 'Answer while they&rsquo;re ready to buy', 'Comments and DMs land in one list, and your AI can answer them for you.', T.inbox()),
-        (4, '/social-media-analytics', 'Do more of what sells', 'See which posts bring reach, clicks and followers. Then ask for more like them.', T.analytics()),
-        (2, '/link-in-bio', 'Turn your bio into a shop window', 'One page for every link, with clicks counted.', T.bio()),
-    ]
-    return f'''<section id="features" class="band-gray" aria-label="What you get">
+def networks(nets):
+    """Every network, standing still. `nets` is build_recook.NETS."""
+    return f'''<section id="networks" class="hn" aria-label="Networks">
+<div class="wrap"><ul>{''.join(f'<li><a href="{h}">{net(n)}{t}</a></li>' for n, t, h in nets)}</ul></div>
+</section>'''
+
+
+def jobs():
+    items = [('/ai-social-media-agent', 'bubbles', 'Writes your posts', 'A caption for each network, from one message.'),
+             ('/social-media-calendar', 'month', 'Posts on time', 'Plan a week or a month, and it goes out by itself.'),
+             ('/social-media-inbox', 'bell', 'Answers people', 'Comments and DMs land in one list, with replies drafted for you.'),
+             ('/creative-engines', 'tokens', 'Makes pictures and videos', f'{COUNT} creative engines. Pay only for what you make, from {usd(lowest("image"))}.')]
+    return f'''<section id="features" aria-label="What it does">
 <div class="wrap">
-<header class="head">{head('Show up every day.', 'Get your week back.')}</header>
-<div class="bt">{''.join(f'<a class="bt-{w}" href="{u}"><h3>{t}</h3><p>{d}</p><span class="bt-ui" aria-hidden="true">{ui}</span></a>' for w, u, t, d, ui in tiles)}</div>
+<header class="head">{head('Your social media, handled', '')}</header>
+<ul class="hj">{''.join(f'<li><a href="{u}"><span class="hj-art">{fig(f)}</span><h3>{t}</h3><p>{d}</p></a></li>' for u, f, t, d in items)}</ul>
 </div>
 </section>'''
 
 
 def how():
-    steps = [('tokens', 'Connect your accounts', 'Sign in to each network once.'),
-             ('bubbles', 'Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude. It takes about a minute.'),
-             ('bell', 'Say what you want', 'Approve the posts, and they go out on time.')]
+    steps = [('Connect your accounts', 'Sign in to each network once.'),
+             ('Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude. No AI app? Use the agent inside Capybaroar.'),
+             ('Say what you want', 'Approve the posts, and they go out on time.')]
+    links = ''.join(f'<li>{net(n)}<span><b>{who}</b><small>{dict(AI_NETS)[n]}</small></span><em>{ico("i-check")}Connected</em></li>' for n, who in
+                    (('instagram', 'leafandloaf'), ('facebook', 'Leaf &amp; Loaf'), ('tiktok', 'leafandloaf'), ('linkedin', 'Leaf &amp; Loaf')))
     return f'''<section id="how" aria-label="How it works">
 <div class="wrap">
-<header class="head">{head('Set it up once.', 'Then just ask.')}</header>
-<ol class="s3">{''.join(f'<li>{fig(f)}<h3><span>{k}</span>{t}</h3><p>{d}</p></li>' for k, (f, t, d) in enumerate(steps, 1))}</ol>
-<p class="s3-go"><a class="btn" href="/mcp" data-connect>Connect your AI{ico('i-arrow')}</a></p>
+<div class="hh">
+<div class="hh-tx">{head('Set up in 3 steps', '')}
+<ol>{''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in steps)}</ol>
+<a class="btn" href="{SIGNUP}">{CTA}</a></div>
+<div class="hh-pic" aria-hidden="true"><div class="ha"><p><b>Channels</b></p><ul>{links}</ul></div></div>
+</div>
 </div>
 </section>'''
 
 
-def calculator():
-    """The visitor's own numbers: what posting by hand costs them now. sell.js keeps it in step with the sliders."""
-    pro = PLANS[1]
-    return f'''<section id="cost" aria-label="What your time costs">
-<div class="wrap sc">
-<div class="sc-tx">{head('Posting by hand', 'costs more than you think.', 'Move the sliders to your own week.')}</div>
-<div class="sc-card2" data-cost data-price="{pro['price']}">
-<label><span>Hours a week on social media<output data-h>5</output></span><input type="range" min="1" max="20" value="5" name="hours"></label>
-<label><span>What an hour of your time is worth<output data-r>$40</output></span><input type="range" min="15" max="150" step="5" value="40" name="rate"></label>
-<div class="sc-out"><p><small>Your time now</small><b data-now>$867</b><span>a month</span></p><p class="y"><small>Capybaroar {pro['name']}</small><b>${pro['price']}</b><span>a month</span></p></div>
-<p class="sc-say">Save <b data-min>74 minutes</b> a month, and it has paid for itself.</p>
+def results():
+    return f'''<section id="results" aria-label="Analytics">
+<div class="wrap">
+<div class="hh hh-flip">
+<div class="hh-tx">{head('See what works', '')}
+<p>Your best posts and your best times, for every network that shares its numbers. Then ask for more like them.</p>
+<a class="btn ghost" href="/social-media-analytics">See analytics</a></div>
+<div class="hh-pic" aria-hidden="true">{T.analytics()}</div>
 </div>
 </div>
 </section>'''
 
 
 def engines_band():
-    cards = ''.join(f'<li>{ico(g["icon"])}<h3>{g["title"]}</h3><p>{", ".join(e["name"] for e in g["engines"])}</p><b>from {usd(lowest(g["kind"]))}</b></li>' for g in GROUPS)
+    cards = ''.join(f'<li>{ico(g["icon"])}<h3>{g["title"]}</h3><b>from {usd(lowest(g["kind"]))}</b></li>' for g in GROUPS)
     return f'''<section id="engines" aria-label="Creative engines">
 <div class="wrap">
-<div class="se">
-<div class="se-tx">{head(f'{COUNT} creative engines.', 'Pay only for what you make.', 'Pictures, videos, voices and music for your posts. Pay as you go, and unused credits roll over to next month.')}<a class="btn se-btn" href="/creative-engines">See every engine{ico('i-arrow')}</a></div>
+<header class="head">{head(f'{COUNT} creative engines', '', 'Pay as you go, only for what you make. Unused credits roll over to next month.')}</header>
 <ul class="se-list">{cards}</ul>
-</div>
+<p class="se-go"><a class="btn ghost" href="/creative-engines">See every price</a></p>
 </div>
 </section>'''
 
 
 def faq(items):
-    rows = ''.join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>\n' for k, (q, a) in enumerate(items))
+    rows = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in items)
     return f'''<section id="faq" aria-labelledby="faq-title">
 <div class="wrap faq-wrap">
 <header class="head">
-<h2 id="faq-title">Questions. <span>Answers.</span></h2>
+<h2 id="faq-title">Frequently asked questions</h2>
 <p>Something else? Write to <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>.</p>
 </header>
 <div class="faq">
@@ -275,9 +248,9 @@ def faq(items):
 
 
 def closing(a, b):
-    """build_motion.py turns this into the calendar card."""
+    """build_motion.py turns this into the card every page ends with."""
     return f'''<section class="closing" aria-labelledby="closing-title">
-<div class="wrap"><div class="closing-card"><div><h2 id="closing-title">{a} <span>{b}</span></h2><p>{NOTE}</p></div>
+<div class="wrap"><div class="closing-card"><div><h2 id="closing-title">{a} {b}</h2><p>{NOTE}</p></div>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="https://app.capybaroar.com/login">Log in</a></div></div></div>
 </section>'''
 
@@ -293,7 +266,7 @@ Q_ACCOUNT = ('What counts as a connected account?', 'One profile or page you pos
 Q_MORE = ('What else is different between plans?', 'People, brands and approvals. Creator has 1 brand and 3 people. Pro has 5 brands, unlimited people, client approvals and reports. Agency has unlimited brands, and reports with your own logo.')
 Q_STATS = ('Which networks have analytics?', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon. TikTok, Discord, Telegram and WordPress don&rsquo;t send us post numbers.')
 
-HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_DMS, Q_PAYG, Q_FREE, Q_CANCEL]
+HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_PAYG, Q_CANCEL]
 PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
     ('What is a credit?', f'It&rsquo;s how you pay for anything the engines make. {PACKS[0]["credits"]:,} credits cost ${PACKS[0]["price"]}, so 1 credit is 1 cent. The ${PACKS[-1]["price"]} pack is 20% off.'),
@@ -305,8 +278,8 @@ ENGINES_FAQ = [
 ]
 
 
-def home_main(sides, networks, week):
-    return '\n\n'.join([hero(sides), networks, benefits(week), how(), engines_band(), calculator(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today.')])
+def home_main(nets):
+    return '\n\n'.join([hero(), networks(nets), jobs(), how(), results(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -323,7 +296,7 @@ def pricing_main():
 {plan_cards()}
 {PLAN_NOTE}
 </div>
-</section>''', engines_band(), calculator(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today.')])
+</section>''', engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -360,4 +333,4 @@ def engines_main():
 <header class="head">{head(f'Add ${PACKS[0]["price"]}. Or ${PACKS[-1]["price"]}.', 'It rolls over.', 'Pay as you go, on every plan. What you don&rsquo;t use this month is there next month, for up to 12 months.')}</header>
 <ul class="ep">{packs}</ul>
 </div>
-</section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for.')])
+</section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for')])

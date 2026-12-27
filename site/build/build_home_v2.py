@@ -1,6 +1,6 @@
 """Builds the pages that sell: site/public/index.html, pricing.html and creative-engines.html. Each is the shell of
 site/build/home-base.html (icons, header, footer) around a <main> from sell.py. The other builders read and refresh
-home-base.html, so run this one last. It then adds the motion layer (build_motion.py) and finishes every page (build_recook.py)."""
+home-base.html, so run this one last. It then finishes the landing pages (build_motion.py) and finishes every page (build_recook.py)."""
 import html as H
 import json
 import os
@@ -8,7 +8,6 @@ import re
 import build_motion
 import build_recook
 import sell
-import views
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
@@ -44,11 +43,10 @@ def build(name, title, desc, main, ld):
     open(P + name + '.html', 'w', encoding='utf-8').write(s)
 
 
-claude = '<svg class="nl"><use href="#a-claude"/></svg>'
 low = sell.PLANS[0]['price']
 build('index', 'Capybaroar: let AI run your entire social media',
       f'Works with your ChatGPT or Claude. Say what you want, and your posts are written, scheduled to 14 networks and ready for your approval. 14 days free, then from ${low} a month.',
-      sell.home_main(build_recook.SIDES, build_recook.NETROW, views.plan(ai=claude, who='Claude')), [APP, faq_ld(sell.HOME_FAQ)])
+      sell.home_main(build_recook.NETS), [APP, faq_ld(sell.HOME_FAQ)])
 build('pricing', f'Pricing: your whole social media from ${low} a month | Capybaroar',
       'Three plans: ' + ', '.join(f'{p["name"]} ${p["price"]} for {p["accounts"]} accounts' for p in sell.PLANS) + '. Works with your ChatGPT or Claude. 14 days free, no card needed.',
       sell.pricing_main(), [APP, faq_ld(sell.PRICING_FAQ)])

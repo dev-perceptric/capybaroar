@@ -1307,9 +1307,8 @@ a.lx-g2{color:var(--ink-2)}
 @keyframes lx-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
 .lx-ready h2{margin:0 0 4px!important;font-size:22px!important;color:var(--y-ink)!important}
 .lx-ready p{margin:0!important;font-size:15px;line-height:1.5;color:rgba(38,34,9,.82)}
-.lx-r-tick{overflow:hidden;padding:8px 0 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.lx-r-track{display:flex;gap:8px;width:max-content;animation:lx-marquee 30s linear infinite}
-.lx-ready:hover .lx-r-track{animation-play-state:paused}
+.lx-r-tick{padding:8px 24px 20px}
+.lx-r-track{display:flex;flex-wrap:wrap;gap:8px}
 .lx-r-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 8px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:var(--sh-chip);font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
 .lx-r-chip svg{width:16px;height:16px}
 @keyframes lx-marquee{to{transform:translateX(calc(-50% - 4px))}}

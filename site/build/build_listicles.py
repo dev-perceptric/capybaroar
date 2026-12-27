@@ -297,7 +297,7 @@ def faq(p):
     return f'<h2 id="faq">Frequently Asked Questions</h2>\n{qa}'
 
 
-# The site's motion layer (build_motion.py): the animated calendar closing card and the AI chat cards.
+# The landing pages' parts (build_motion.py): the closing card and the AI chat cards.
 import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location('build_motion', os.path.join(HERE, 'build_motion.py'))
 MO = _ilu.module_from_spec(_spec)
@@ -315,7 +315,7 @@ def post_nets(p):
 
 
 def agent_card(p):
-    """Animated card in Capybaroar's entry: Claude drafts a week of posts in Capybaroar (plays when it scrolls into view)."""
+    """The card in Capybaroar's entry: Claude drafts a week of posts in Capybaroar."""
     nets = post_nets(p)
     names = [NET_NAMES[n] for n in dict.fromkeys(nets)][:3]
     where = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
@@ -339,15 +339,15 @@ def ready(p):
 <div class="lx-r-text"><h2 id="ready-h">Ready to use Capybaroar?</h2><p>{VALUE}. Plan, write and schedule posts to 14 networks. Try it free for 14 days, no card needed.</p></div>
 <a class="btn lx-shine" href="{SIGNUP_URL}">Start free<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
-<div class="lx-r-tick" aria-hidden="true"><div class="lx-r-track">{chips}{chips}</div></div>
+<div class="lx-r-tick" aria-hidden="true"><div class="lx-r-track">{chips}</div></div>
 </aside>'''
 
 
 def closing_card(p):
     cta = f'<a class="btn" href="{SIGNUP_URL}">Start free</a><a class="btn ghost" href="{utm("/pricing")}">See pricing</a>'
-    return MO.closing('Every social channel, <span>one calendar.</span>',
+    return MO.closing('Every social channel, <span>one calendar</span>',
                       'Bring Instagram, TikTok, LinkedIn, Facebook and 10 more networks into one calendar. Your AI agent drafts the week, and you approve it.',
-                      cta, post_nets(p))
+                      cta)
 
 
 def related_posts(p):

@@ -1,5 +1,4 @@
-/* The recooked homepage: feature tiles, line figures and the drifting calendar. Built by site/build/build_recook.py. Tokens come
-   from style.css. */
+/* The hero every sales page shares, and the code sample. Built by site/build/build_recook.py. Tokens come from style.css. */
 
 /* ---------- Photos ---------- */
 .ph{display:block;object-fit:cover;background:var(--shell)}
@@ -14,50 +13,6 @@
 /* The changing word keeps its place, so the page never moves when a long name comes round */
 .hero h1 .l2{flex-wrap:nowrap;white-space:nowrap}
 .hero h1 .l2>*{flex:none}
-/* A post waiting to go out */
-.pt{width:150px;padding:6px 6px 0;border-radius:16px;background:var(--panel);box-shadow:var(--sh-lift);rotate:-5deg;animation:pt 7s ease-in-out infinite alternate}
-.pt .ph{width:100%;height:auto;aspect-ratio:1;border-radius:11px}
-.pt p{display:flex;align-items:center;gap:6px;height:32px;padding-inline:4px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--ink-2)}
-.pt svg{width:16px;height:16px;flex:none}
-.pt+.pt{rotate:4deg;animation-duration:9s;animation-direction:alternate-reverse}
-.h-pr .pt{rotate:5deg}
-.h-pr .pt+.pt{rotate:-4deg}
-@keyframes pt{from{translate:0 -4px}to{translate:0 5px}}
-@media (min-width:1181px){
-  .hero h1{max-width:11.5em}
-  .h-side{display:contents}
-  .h-ps{position:absolute;top:92px;width:clamp(200px,17.5vw,268px);aspect-ratio:1.05}
-  .h-ps .pt{position:absolute;left:0;top:0;width:58%}
-  .h-ps .pt+.pt{left:44%;top:68%;width:54%}
-  .h-pr .pt{left:42%}
-  .h-pr .pt+.pt{left:0}
-  .h-pl{left:max(24px,calc(50% - 720px))}
-  .h-pr{right:max(24px,calc(50% - 720px))}
-  .h-mo{right:auto;left:4px}
-}
-@media (max-width:1180px){
-  .hero{padding-top:28px!important}
-  .h-side,.h-ps{display:flex;align-items:center;justify-content:center}
-  .h-side{margin-bottom:14px}
-  .pt{width:148px}
-  .pt+.pt,.h-pr{margin-left:-10px}
-  .h-ps .pt+.pt{margin-top:26px}
-  .h-pr{flex-direction:row-reverse}
-  .h-pr .pt+.pt{margin:26px -10px 0 0}
-}
-
-/* ---------- Networks: one moving row ---------- */
-.nr{padding-block:72px 48px!important;text-align:center}
-.nr>p{text-wrap:balance;padding-inline:var(--gutter);font-size:16px;color:var(--gray)}
-.nr-w{margin-top:20px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.nr-mv{display:flex;width:max-content;animation:nr 46s linear infinite}
-.nr-w:hover .nr-mv,.nr-w:focus-within .nr-mv{animation-play-state:paused}
-@keyframes nr{to{transform:translateX(-50%)}}
-.nr ul{display:flex;list-style:none}
-.nr a{display:flex;align-items:center;gap:12px;height:56px;margin-inline:8px;padding-inline:20px;border-radius:999px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2);text-decoration:none;white-space:nowrap}
-.nr a:hover{background:var(--shell);color:var(--ink)}
-.nr svg{width:28px;height:28px}
-
 /* ---------- Works with your AI: three chats, lined up ---------- */
 @media (min-width:1061px){#ai .ai-grid.three{grid-template-rows:auto 1fr;row-gap:20px}#ai .ai-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px}#ai .ai-stage{margin:0;height:100%;align-self:stretch}#ai .ai-stage{align-items:stretch}#ai .ai-win{margin-top:0}}
 
@@ -91,15 +46,6 @@
   .hero{padding-top:12px!important}
   .hero h1{font-size:38px}
   .hero h1 .l2{flex-direction:column;gap:.12em}
-  .h-side{margin-bottom:12px}
-  .pt{width:97px;padding:4px 4px 0;border-radius:14px}
-  .pt .ph{border-radius:10px}
-  .pt p{gap:5px;height:26px;padding-inline:3px;font-size:12px;letter-spacing:-.02em}
-  .pt svg{width:14px;height:14px}
-  .h-mo{top:-42px;right:4px}
-  .nr{padding-block:48px 28px!important}
-  .nr a{height:48px;padding-inline:12px;font-size:17px}
-  .nr svg{width:24px;height:24px}
   .bd2-tx h2{font-size:32px}
   .bd2 dl>div{grid-template-columns:104px 1fr}
   .bd2-code pre{padding:16px;font-size:12.5px}

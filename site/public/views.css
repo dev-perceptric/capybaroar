@@ -1,23 +1,14 @@
-/* Detailed app views, line figures and the motion switch: shared by the homepage and every page build_views.py touches.
+/* Detailed app views, and line figures: shared by the homepage and every page build_views.py touches.
    Views come from site/build/home_tiles.py and site/build/views.py. Tokens come from style.css. */
 
 /* ---------- Line figures (figures/figure.js). yl: on yellow ---------- */
-.fg{width:100%;aspect-ratio:5/4;--hairline-stroke:1.7;--hairline-plate:var(--panel);--hairline-hi:var(--ink);--hairline-edge:color-mix(in srgb,var(--ink) 82%,white);--hairline-mid:color-mix(in srgb,var(--ink) 58%,white);--hairline-lo:color-mix(in srgb,var(--ink) 34%,white)}
+.fg{pointer-events:none;width:100%;aspect-ratio:5/4;--hairline-stroke:1.7;--hairline-plate:var(--panel);--hairline-hi:var(--ink);--hairline-edge:color-mix(in srgb,var(--ink) 82%,white);--hairline-mid:color-mix(in srgb,var(--ink) 58%,white);--hairline-lo:color-mix(in srgb,var(--ink) 34%,white)}
 .fg .sil.hi{fill:var(--y)}
 .fg .ink{fill:var(--ink);stroke:var(--ink)}
 .fg .wave{stroke-width:3.4}
 .fg.yl{--hairline-hi:var(--y-ink);--hairline-edge:var(--y-ink);--hairline-mid:color-mix(in srgb,var(--y-ink) 78%,var(--y));--hairline-lo:color-mix(in srgb,var(--y-ink) 45%,var(--y))}
 
-/* ---------- Motion switch: everything that moves by itself rests ---------- */
-.still *,.still *::before,.still *::after{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.nr-mv,.pt,.bt-ui *{animation:none!important}}
 .showcase{position:relative}
-.h-mo{position:absolute;right:0;top:-48px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--panel);box-shadow:var(--sh-pill);cursor:pointer}
-.h-mo::after{content:"";position:absolute;inset:-5px;border-radius:50%}
-.h-mo:hover{background:var(--shell)}
-.h-mo svg{width:20px;height:20px;fill:var(--ink)}
-.h-mo .off,.still .h-mo .on{display:none}
-.still .h-mo .off{display:block}
 
 /* ---------- Every feature: a tile each, with a small live view. The resting look is the finished one, so the page
    reads the same with motion off ---------- */
@@ -585,7 +576,6 @@ ul.bt-f{list-style:none}
 .a-term .a-cur{margin-top:auto}
 .a-term .a-cur s{display:inline-block;width:8px;height:16px;background:var(--y);vertical-align:-3px;animation:a-blink 1.1s steps(1) infinite}
 @keyframes a-blink{50%{opacity:0}}
-.still .a-term s{animation:none}
 .a-ide{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}
 .a-code{display:flex;flex-direction:column;padding:14px 0;background:var(--canvas);font:12px/2 var(--mono);color:var(--ink-2)}
 .a-code>span{overflow:hidden;padding-right:10px;text-overflow:ellipsis;white-space:nowrap}

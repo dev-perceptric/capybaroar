@@ -1,5 +1,5 @@
 (function(){
-var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RM = true; // the site doesn't animate: everything shows its finished state
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
 var on = function(el, c){ el && el.classList.add(c); };

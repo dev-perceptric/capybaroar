@@ -1,7 +1,7 @@
 /* Landing pages: the pricing switch and the live MCP demo.
    Markup comes from site/build/landing.py. Pages work without this file; it only arms and plays. */
 (function(){
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RM = true; // the site doesn't animate: everything shows its finished state
   var IO = 'IntersectionObserver' in window;
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
