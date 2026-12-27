@@ -57,7 +57,7 @@ These five tools can bulk schedule Facebook and Instagram posts from a spreadshe
 
 | Tool | Posts in one file | Good to know | Starts at |
 |---|---|---|---|
-| [Capybaroar](/bulk-scheduling) (ours) | Up to 500 rows | One file can cover all your channels | $15 a month, 14-day trial |
+| [Capybaroar](/bulk-scheduling) (ours) | Up to 500 rows | One file can cover all your channels | $29 a month, 14-day trial |
 | [Buffer](https://buffer.com) | 100 on paid plans, 10 on Free | One file per channel; text and single images | $5 a month per channel, billed yearly; free plan |
 | [Hootsuite](https://www.hootsuite.com) | Up to 350 | Not available during the free trial | $99 per user a month, billed yearly |
 | [Publer](https://publer.com) | Up to 500 on Professional, 5 on Free | Built for a small budget | From $5 a month; free plan |

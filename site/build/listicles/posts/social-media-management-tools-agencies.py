@@ -39,8 +39,8 @@ POST = {
             ('Pulling numbers for clients', ['agorapulse', 'sendible', 'vistasocial', 'capybaroar'])]},
         {'q': 'How many clients will you run a year from now?', 'options': [
             ('Fewer than 10', ['capybaroar', 'pallyy', 'planable', 'loomly']),
-            ('10 to 30', ['capybaroar', 'sendible', 'pallyy', 'vistasocial']),
-            ('More than 30', ['capybaroar', 'contentstudio', 'sendible', 'vistasocial'])]},
+            ('10 to 30', ['sendible', 'pallyy', 'vistasocial', 'capybaroar']),
+            ('More than 30', ['contentstudio', 'sendible', 'vistasocial'])]},
         {'q': 'Who needs access besides you?', 'options': [
             ('A few account managers', ['capybaroar', 'socialpilot', 'vistasocial', 'pallyy']),
             ('A big team with freelancers', ['sendible', 'planable', 'loomly', 'capybaroar']),
@@ -54,7 +54,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a growing agency, each client is a brand with its own channels, calendar, inbox, reports and review link, and you switch between brands in one click. The inbox can be filtered by brand, handled threads are marked done, and on Agency, editors can be limited to the brands they work on. Agency costs $99 a month for unlimited client brands, unlimited seats and 100 channels, with an AI credit cap for each client and reports in your logo. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a growing agency, each client is a brand with its own channels, calendar, inbox, reports and review link, and you switch between brands in one click. The inbox can be filtered by brand, handled threads are marked done, and on Agency, editors can be limited to the brands they work on. Agency costs $99 a month for unlimited client brands, unlimited seats and 30 channels, with an AI credit cap for each client and reports in your logo. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
          'pros': ['<a href="/brands-and-teams">A brand per client</a> with its own calendar and inbox',
                   '<a href="/social-media-inbox">One inbox</a> you can filter by client',
                   '<a href="/social-media-analytics">Analytics</a> by brand and channel',

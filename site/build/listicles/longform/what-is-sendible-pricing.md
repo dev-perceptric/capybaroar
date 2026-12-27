@@ -75,15 +75,16 @@ You get 14 days without entering a card. If you add a card during the trial, tho
 
 ## Sendible vs Capybaroar Pricing
 
-Capybaroar costs about half as much as Sendible in the three examples below, though Sendible includes some things we don't have. [Capybaroar's larger plans](/pricing) don't charge per person either, so the two are easy to compare. These are the month-to-month prices:
+Sendible costs less than Capybaroar for one person with five accounts, and the two cost the same for a few clients with five accounts each. [Capybaroar's larger plans](/pricing) don't charge per person either, so the two are easy to compare. These are the month-to-month prices:
 
 | Your work | Sendible | Capybaroar |
 |---|---|---|
-| 1 brand, 5 accounts, just you | Core, $35 | Solo, $15 |
-| 3 clients, 5 accounts each | Plus, $99 | Pro, $49 |
-| 7 clients, 6 accounts each | Premium, $199 | Agency, $99 |
+| 1 brand, 3 accounts, just you | Core, $35 | Creator, $29 |
+| 1 brand, 5 accounts, just you | Core, $35 | Pro, $49 |
+| 3 clients, 5 accounts each | Plus, $99 | Agency, $99 |
+| 7 clients, 4 accounts each | Premium, $199 | Agency, $99 |
 
-For the extra money, Sendible posts to Google Business Profile, lets you answer comments on Facebook ads, and can put your own brand on the whole platform. If clients expect those, the higher price makes sense. If you mostly need separate calendars, client approval and a monthly report, the cheaper plan may be enough.
+Sendible also posts to Google Business Profile, lets you answer comments on Facebook ads, and can put your own brand on the whole platform. If clients expect those, it's the better buy. If you mostly need separate calendars, client approval and a monthly report for up to 30 accounts, ours may be enough.
 
 ::capy calendar | A separate calendar for each client | Give each client a brand with its own channels, calendar and results, and switch between them from one menu. | /brands-and-teams | See how brands work
 

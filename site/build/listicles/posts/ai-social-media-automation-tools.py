@@ -43,7 +43,7 @@ POST = {
             ('An agency', ['sendible', 'vistasocial', 'capybaroar']),
             ('A large brand team', ['hootsuite', 'vistasocial'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'metricool', 'contentstudio', 'later']),
+            ('Free or under $20', ['buffer', 'publer', 'metricool', 'contentstudio', 'later']),
             ('$20 to $60', ['capybaroar', 'socialbee', 'predis', 'sendible']),
             ('More than $60', ['hootsuite', 'vistasocial'])]},
         {'q': 'Should Claude or ChatGPT work in the tool?', 'options': [
@@ -58,7 +58,7 @@ POST = {
                   '<a href="/posting-queue">Posting queue</a> fills your set times',
                   '<a href="/social-media-automation">Evergreen reposts and RSS feeds</a>',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Solo at $15</a> with the queue and <a href="/social-media-inbox">inbox</a>'],
+                  '<a href="/pricing">Creator at $29</a> with the queue and <a href="/social-media-inbox">inbox</a>'],
          'cons': ['No free plan after the 14-day trial', 'Newer, with fewer integrations so far']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'AI posts from trends',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. It suits automation because Wisdom helps create content and turn analytics into smarter decisions on every plan. Hootsuite also shows hot topics by industry, and its AI can draft posts from those trends right away. Professional adds inbox automation and trend forecasts up to 90 days ahead. MCP connectors let teams run Hootsuite from ChatGPT, Claude, Copilot and Gemini.</p>',

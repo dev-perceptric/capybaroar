@@ -39,7 +39,7 @@ POST = {
             ('A small team', ['capybaroar', 'later', 'napoleoncat', 'inro']),
             ('A large brand team', ['sprout', 'hootsuite', 'dashsocial'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'canva', 'linktree', 'metricool', 'inro', 'later']),
+            ('Free or under $20', ['canva', 'linktree', 'metricool', 'inro', 'later']),
             ('$20 to $100', ['capybaroar', 'napoleoncat', 'hootsuite', 'sprout']),
             ('More, for a full suite or creator program', ['dashsocial', 'grin', 'sprout', 'hootsuite'])]},
         {'q': 'How will you prove results?', 'options': [
@@ -55,7 +55,7 @@ POST = {
                   '<a href="/social-media-inbox">Instagram comments and messages</a> with suggested replies',
                   '<a href="/link-in-bio">Link in bio</a> and <a href="/social-media-analytics">analytics</a> on every plan',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts for review',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/mcp">MCP</a> and a 14-day Pro trial'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/mcp">MCP</a> and a 14-day Pro trial'],
          'cons': ['No auto DMs or keyword replies', 'No creator search or influencer campaigns']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Comment-to-DM and Hootbio',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. For Instagram marketing, it covers the whole loop: you schedule posts, carousels included, answer DMs and comments from one inbox and track results next to your other networks. When someone comments a keyword on your post, Hootsuite can send them a DM with your copy, and Hootbio builds a link in bio page with link tracking. Reports show the best time to post for every network, and monitoring keeps an eye on your brand and competitors. Standard costs $99 per user a month billed yearly for up to 10 social accounts.</p>',
@@ -106,6 +106,6 @@ POST = {
         ('How do Instagram marketing tools post and reply for you?', 'Schedulers and suites connect to your Instagram professional account and publish your posts, Reels and Stories at the time you pick. Many also pull comments and messages into one inbox, so your team can reply from one screen. DM tools like inro send an automatic message when someone comments a keyword.'),
         ('Why does a brand need more than one Instagram tool?', 'Instagram marketing covers many jobs, and few tools do all of them well. A scheduler with an inbox handles the daily work, while a design tool like Canva makes the posts look good. A DM tool can turn comments into leads, and a creator platform like GRIN runs partnerships. Picking one main tool keeps the stack small.'),
         ('What features should an Instagram marketing toolkit include?', 'A good toolkit covers every format on one calendar, including feed posts, carousels, Reels and Stories. It should have one inbox for comments and DMs, a link in bio page and reports on reach, engagement and best times to post. Templates for design and a way to work with creators help as the brand grows.'),
-        ('Which Instagram marketing tool do we recommend?', 'For most brands, we recommend Capybaroar as the main tool. It schedules feed posts, carousels, Reels and Stories, and every plan includes the inbox, analytics, link in bio and an AI agent, from $15 a month. Brands that need design templates may add Canva, and brands that run creator programs may prefer GRIN.'),
+        ('Which Instagram marketing tool do we recommend?', 'For most brands, we recommend Capybaroar as the main tool. It schedules feed posts, carousels, Reels and Stories, and every plan includes the inbox, analytics, link in bio and an AI agent, from $29 a month. Brands that need design templates may add Canva, and brands that run creator programs may prefer GRIN.'),
     ],
 }

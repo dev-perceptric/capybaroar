@@ -50,7 +50,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant AI social media post generators for teams that want one idea to become a scheduled week. Instead of only handing back text to copy and paste, it writes a week of posts from one message and saves them on the calendar as drafts. Every plan adds AI images and video from monthly credits, so each post can go out with its visual. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant AI social media post generators for teams that want one idea to become a scheduled week. Instead of only handing back text to copy and paste, it writes a week of posts from one message and saves them on the calendar as drafts. Every plan adds AI images and video from pay-as-you-go credits, so each post can go out with its visual. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> writes a week of posts',
                   '<a href="/ai-studio">AI images and video</a> on every plan',
                   '<a href="/social-media-calendar">Drafts land on one calendar</a> for review',

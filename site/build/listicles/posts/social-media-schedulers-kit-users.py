@@ -39,7 +39,7 @@ POST = {
             ('LinkedIn', ['taplio', 'typefully', 'capybaroar']),
             ('Everywhere at once', ['capybaroar', 'publer', 'contentstudio', 'postiz'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or up to $15', ['capybaroar', 'linktree', 'publer', 'metricool', 'typefully', 'zapier', 'hypefury']),
+            ('Free or up to $15', ['linktree', 'publer', 'metricool', 'typefully', 'zapier', 'hypefury']),
             ('$15 to $40', ['capybaroar', 'contentstudio', 'n8n', 'postiz', 'taplio', 'hypefury']),
             ('$40 and up', ['capybaroar', 'contentstudio', 'postiz', 'zapier'])]},
         {'q': 'How hands-on do you want to be?', 'options': [
@@ -54,7 +54,7 @@ POST = {
                   '<a href="/link-in-bio">Link in bio</a> with links that start and stop on set dates',
                   '<a href="/n8n">Works with n8n</a> through its <a href="/mcp">MCP link</a>',
                   '<a href="/social-media-scheduler">Scheduling for 14 networks</a> from one calendar',
-                  '<a href="/pricing">Solo plan</a> at $15 with the <a href="/api">REST API</a> included'],
+                  '<a href="/pricing">Creator plan</a> at $29 with the <a href="/api">REST API</a> included'],
          'cons': ['No direct Kit connection, so Kit links go in by hand', 'No free plan after the 14-day trial']},
         {'id': 'linktree', 'shot': 'pricing', 'best': 'Bio sign-ups synced to Kit',
          'overview': '<p>Linktree is a link in bio tool that puts everything you create, curate and sell in one link, with a Social Planner for scheduling posts. It is the only scheduler here whose own page names Kit as a place to send sign-ups. You add a signup form to your Linktree, pick Mailchimp, Kit, Klaviyo, Beehiiv or Google Sheets, and new contacts sync with no manual exports. Mailing list integrations are listed on Pro at $14 a month billed yearly, and social media scheduling is listed on Premium at $30 a month billed yearly. It suits creators on Instagram and TikTok who want each bio visit to count toward their list.</p>',
@@ -99,12 +99,12 @@ POST = {
     ],
     'conclusion': '''<p>A social media scheduler gives Kit users a steady stream of posts that point to their list. It keeps your accounts active between issues, so new readers keep finding your forms.</p>
 <p>Pick by how you want to connect. Linktree syncs bio sign-ups to Kit, and Hypefury collects emails from comments. Publer, Metricool, ContentStudio and Postiz turn feed items into posts, while Zapier and n8n tie Kit to the rest of your tools. Typefully and Taplio suit writers who mostly post text on X or LinkedIn.</p>
-<p>If you want one calendar for every network, <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, turns your newsletter feed into drafts and adds a link in bio page from $15 a month. It has no direct Kit connection, so you paste your Kit links yourself or link the two apps in n8n.</p>''',
+<p>If you want one calendar for every network, <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, turns your newsletter feed into drafts and adds a link in bio page from $29 a month. It has no direct Kit connection, so you paste your Kit links yourself or link the two apps in n8n.</p>''',
     'faqs': [
         ('Does Kit connect to social media schedulers?', 'Only a few schedulers name Kit on their own pages. Linktree syncs sign-ups from its forms to Kit, and Zapier lists Kit pairings with Publer, Metricool and ContentStudio. Most others connect through an RSS feed, a link in your bio, or an automation tool like Zapier or n8n.'),
         ('How do I turn my newsletter into social posts?', 'Use a scheduler with RSS import. Capybaroar checks your blog or newsletter feed every 30 minutes and makes a post for each new article, and Publer, Metricool, ContentStudio and Postiz also post from RSS feeds. Taplio can turn a newsletter into a LinkedIn post when you ask.'),
         ('How can social posts grow my Kit list?', 'Point each post to a Kit landing page or form, or to a link in bio page that holds it. Linktree can sync sign-ups to Kit directly, and Hypefury can ask for an email before it sends your link by DM. Ready-made Zaps also add leads from Facebook Lead Ads to Kit.'),
         ('Should I use Zapier or n8n with Kit?', 'Zapier is the simpler choice, with Kit triggers like New Subscriber and New Purchase and a free plan for two-step Zaps. n8n suits technical users, with a ConvertKit node for forms, sequences and tags and unlimited workflows from $20 a month billed yearly.'),
-        ('Which social media scheduler is recommended for Kit users?', 'We recommend Capybaroar if you want one calendar for 14 networks, with RSS feeds that turn new articles into drafts and a link in bio page, from $15 a month. It has no direct Kit connection. Creators who want sign-ups synced straight to Kit may prefer Linktree, and those who want a low-cost RSS scheduler may prefer Publer.'),
+        ('Which social media scheduler is recommended for Kit users?', 'We recommend Capybaroar if you want one calendar for 14 networks, with RSS feeds that turn new articles into drafts and a link in bio page, from $29 a month. It has no direct Kit connection. Creators who want sign-ups synced straight to Kit may prefer Linktree, and those who want a low-cost RSS scheduler may prefer Publer.'),
     ],
 }

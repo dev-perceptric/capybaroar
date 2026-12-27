@@ -112,7 +112,7 @@ Start with the most surprising detail. End with a question my readers could answ
 After the post, list any names, numbers or customer details I should check before I publish.
 ::end
 
-Step 4 is where a scheduler helps. LinkedIn has a free one, and it's fine for one network. If you're also on X, Threads or Bluesky, Capybaroar (our own tool, from $15 a month) lets you write the post once, adjust it for each, and put it in a [queue](/posting-queue).
+Step 4 is where a scheduler helps. LinkedIn has a free one, and it's fine for one network. If you're also on X, Threads or Bluesky, Capybaroar (our own tool, from $29 a month) lets you write the post once, adjust it for each, and put it in a [queue](/posting-queue).
 
 You can also send your rough notes straight to the AI agent in Capybaroar and get a week of drafts back. They stay drafts until you approve them, which matters when it's your name on top.
 

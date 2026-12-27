@@ -22,17 +22,17 @@ To migrate from Buffer, connect your channels in Capybaroar and set your queue t
 
 ## Should You Migrate from Buffer to Capybaroar?
 
-Whether you should migrate mostly depends on how many accounts you have, because Buffer charges for each channel and Capybaroar has flat plans. Here's the monthly cost when you pay for a year, from [Buffer's pricing page](https://buffer.com/pricing) and [our own pricing page](/pricing).
+Whether you should migrate mostly depends on how many accounts you have and who works on them, because Buffer charges for each channel and Capybaroar has flat plans. Here's the monthly cost when you pay for a year, from [Buffer's pricing page](https://buffer.com/pricing) and [our own pricing page](/pricing).
 
 | Channels | Buffer Essentials | Buffer Team | Capybaroar |
 |---|---|---|---|
-| 2 | $10 | $20 | $12 (Solo) |
-| 5 | $25 | $50 | $12 (Solo) |
-| 10 | $50 | $100 | $23 (Creator) |
+| 3 | $15 | $30 | $23 (Creator) |
+| 5 | $25 | $50 | $39 (Pro) |
+| 10 | $50 | $100 | $79 (Agency) |
 
-With three channels or fewer, Buffer's free plan may be all you need, and we don't have a free plan to match it. It's also the one to keep if you post to Google Business Profile or Substack, because Capybaroar can't post to either right now.
+If you only need to schedule posts, Essentials costs less than we do at all of these sizes. And with three channels or fewer, Buffer's free plan may be all you need, and we don't have a free plan to match it. It's also the one to keep if you post to Google Business Profile or Substack, because Capybaroar can't post to either right now.
 
-A move makes more sense when your list of channels keeps growing, or when you'd like an AI agent, approvals and client reports without paying per account. Approvals and reports start on our Pro plan, which is $39 a month when you pay yearly. If you're still weighing it up, our [Buffer review](/blog/buffer-review-features-pricing-pros-and-cons) goes through both sides.
+A move makes more sense when you'd otherwise need Buffer's Team plan for five or more channels, or when you'd like an AI agent, approvals and client reports in one place. Approvals and reports start on our Pro plan, which is $39 a month when you pay yearly. If you're still weighing it up, our [Buffer review](/blog/buffer-review-features-pricing-pros-and-cons) goes through both sides.
 
 ## What You Can Import from Buffer to Capybaroar
 

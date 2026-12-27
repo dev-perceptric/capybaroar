@@ -96,7 +96,7 @@ Edits exports in 4K with no watermark. For spoken videos, have a look at our [De
 
 To post a CapCut video in several places, export one clean file at 1080 x 1920 pixels and upload that file everywhere. The same vertical clip can be a TikTok, a Reel and a Short. Try to avoid downloading a video from one app and posting it to another. [Instagram has said](https://creators.instagram.com/blog/tips-for-improving-your-reach) that Reels with noticeable watermarks are less likely to be recommended.
 
-Posting it three times by hand takes a while, and this is where Capybaroar can help. You upload the file once, up to 250 MB, write a caption for each network, and choose a time. It has the settings each place asks for, such as who can watch on TikTok and the title on YouTube. You can also trim the clip there if you spot something late. Capybaroar plans start at $15 a month, and [TikTok scheduling](/tiktok-scheduler) is on all of them.
+Posting it three times by hand takes a while, and this is where Capybaroar can help. You upload the file once, up to 250 MB, write a caption for each network, and choose a time. It has the settings each place asks for, such as who can watch on TikTok and the title on YouTube. You can also trim the clip there if you spot something late. Capybaroar plans start at $29 a month, and [TikTok scheduling](/tiktok-scheduler) is on all of them.
 
 ::capy week | Schedule one video to TikTok, Instagram and YouTube | Book the same clip as a TikTok, a Reel and a YouTube video, each with its own caption, and see them all on one calendar. | /tiktok-scheduler | See TikTok scheduling
 

@@ -85,21 +85,21 @@ Two more things to plan for. VAT is added where it applies. There are also daily
 
 ## Publer vs Capybaroar Pricing
 
-Publer costs less than Capybaroar for one account, and from three accounts up our flat price is equal or lower. Capybaroar's Solo plan is $15 a month for 5 accounts, or $12 on yearly billing. Creator is $29 for 10 accounts and 3 people, or $23. Analytics, AI and the MCP connection are in both, so the fairest match is Publer Business. On yearly billing, a month:
+Publer Professional costs less than Capybaroar at every size in this table, and Publer Business costs about the same from three accounts up. Capybaroar's Creator plan is $29 a month for 3 accounts and 3 people, or $23 on yearly billing. Pro is $49 for 5 accounts and unlimited people, or $39, and Agency is $99 for 30 accounts, or $79. Analytics and the MCP connection are in all of ours, so the fairest match is Publer Business. On yearly billing, a month:
 
 | Accounts | Publer Professional | Publer Business | Capybaroar |
 |---|---|---|---|
-| 1 | $4 | $8 | $12 |
-| 2 | $8 | $16 | $12 |
-| 3 | $12 | $24 | $12 |
-| 5 | $20 | $40 | $12 |
-| 10 | $36 | $72 | $23 |
+| 1 | $4 | $8 | $23 |
+| 2 | $8 | $16 | $23 |
+| 3 | $12 | $24 | $23 |
+| 5 | $20 | $40 | $39 |
+| 10 | $36 | $72 | $79 |
 
-At two accounts, it depends on whether you need analytics. Our plans come with a set amount of AI each month, though, and Publer Business doesn't put a limit on it.
+Those Publer prices are for one person, and ours cover your teammates too. Our AI is pay as you go, though, and Publer Business doesn't put a limit on it.
 
 There are good reasons to choose Publer at any size. It has a free plan and a phone app, and it posts to Google Business Profile. We don't have those today. If you'd like to see what our plans include, it's all on one [pricing page](/pricing).
 
-::capy composer | Five accounts for one flat price | Write once, adjust the text for each network, and schedule to five accounts on Solo with analytics and AI included. | /social-media-scheduler | See how scheduling works
+::capy composer | Five accounts and the whole team for one price | Write once, adjust the text for each network, and schedule to five accounts on Pro with analytics and approvals included. | /social-media-scheduler | See how scheduling works
 
 ::product arrowsterr | A tool this affordable leaves some room in the budget, and getting your pages found on Google and in AI answers is a good way to use it.
 

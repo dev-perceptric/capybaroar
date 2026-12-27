@@ -84,7 +84,7 @@ You can schedule Bluesky posts for free with Buffer or Fedica, and Capybaroar is
 
 If you post on two or three networks and want to pay nothing, Buffer's free plan is a lovely place to begin. It covers 3 channels with 10 scheduled posts each. Fedica's free plan includes one account per network and 10 scheduled posts, with threads.
 
-Capybaroar costs from $15 a month after a 14-day trial, so it makes more sense when you have several channels, want to plan a month ahead, or would like to answer Bluesky replies in the same place. If Bluesky video is most of what you post, check that a tool supports it before you pay for a year. There are more picks in our list of [Bluesky scheduling tools](/blog/bluesky-scheduling-tools).
+Capybaroar costs from $29 a month after a 14-day trial, so it makes more sense when you have several channels, want to plan a month ahead, or would like to answer Bluesky replies in the same place. If Bluesky video is most of what you post, check that a tool supports it before you pay for a year. There are more picks in our list of [Bluesky scheduling tools](/blog/bluesky-scheduling-tools).
 
 ::capy composer | Write for Bluesky and your other networks together | Start with one post, give Bluesky its own shorter version, and schedule them all from the same screen. | /bluesky-scheduler | See the Bluesky scheduler
 

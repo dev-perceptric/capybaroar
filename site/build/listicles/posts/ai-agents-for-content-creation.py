@@ -53,12 +53,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Tell the agent what is coming up, and it reads your channels and recent posts, writes each post, makes a picture or short video and saves the drafts to your calendar. It asks before deleting anything, and posts that need approval still wait for a yes. You can also run the same work from Claude or ChatGPT through MCP. Solo costs $15 a month with 300 AI credits, and every plan starts with a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Tell the agent what is coming up, and it reads your channels and recent posts, writes each post, makes a picture or short video and saves the drafts to your calendar. It asks before deleting anything, and posts that need approval still wait for a yes. You can also run the same work from Claude or ChatGPT through MCP. Creator costs $29 a month with pay-as-you-go AI, and every plan starts with a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> plans a week of posts as drafts',
                   '<a href="/ai-studio">AI pictures, videos and voiceovers</a> for each post',
                   '<a href="/social-media-scheduler">One calendar for 14 networks</a>',
                   '<a href="/mcp">MCP</a> for Claude, ChatGPT and Cursor',
-                  '<a href="/pricing">Every AI tool on every plan</a>, from $15 a month'],
+                  '<a href="/pricing">Every AI tool on every plan</a>, from $29 a month'],
          'cons': ['AI work uses credits, which can run low in busy months', 'No free plan after the 14-day trial']},
         {'id': 'chatgpt', 'shot': 'home', 'best': 'Drafts and research by chat',
          'overview': '<p>ChatGPT is OpenAI\'s AI assistant for writing, research, images and voice. For content, it drafts posts, makes images and runs deep research in the same chat. Plus adds projects, scheduled tasks and custom GPTs, and Pro adds Dot, which OpenAI calls your always-on agent. ChatGPT does not post to your social channels by itself, so it needs a connected tool, such as a scheduler with MCP, to put drafts on a calendar. The free plan includes unlimited text chats, so you can try it at no cost.</p>',
@@ -109,6 +109,6 @@ POST = {
         ('How is an AI agent different from an AI writing tool?', 'An AI writing tool answers one prompt at a time, and you move the result to the next app yourself. An agent handles a chain of steps in one run, such as reading your recent posts, writing new ones, making media and putting the drafts on a calendar.'),
         ('Can AI agents post to social media for you?', 'Some can. Agents inside social media tools can save drafts to a calendar or publish them, usually after you approve. General assistants like ChatGPT and Claude do not post on their own, but they can work inside a scheduler through connectors and MCP.'),
         ('What should a good AI agent for content creation include?', 'A good agent should take a plain goal, write posts that fit each network, make or attach media and save everything as drafts for review. It should follow your approval steps and ask before it deletes anything. Clear pricing for AI use matters too, so you know what each request costs.'),
-        ('Which AI agent is recommended for content creation?', 'For social media content, we recommend Capybaroar. Its agent plans and writes a week of posts with pictures from one message, saves them as drafts and lets you schedule them to 14 networks from one calendar, from $15 a month. Creators who start from long videos may prefer OpusClip, and people who want a general assistant for research and writing may prefer Claude.'),
+        ('Which AI agent is recommended for content creation?', 'For social media content, we recommend Capybaroar. Its agent plans and writes a week of posts with pictures from one message, saves them as drafts and lets you schedule them to 14 networks from one calendar, from $29 a month. Creators who start from long videos may prefer OpusClip, and people who want a general assistant for research and writing may prefer Claude.'),
     ],
 }

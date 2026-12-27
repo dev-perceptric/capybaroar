@@ -33,7 +33,7 @@ POST = {
         {'q': 'How many clients do you manage?', 'options': [
             ('1 to 3', ['capybaroar', 'contentstudio', 'sendible', 'socialpilot']),
             ('4 to 15', ['capybaroar', 'vistasocial', 'sendible', 'socialpilot']),
-            ('More than 15', ['capybaroar', 'vistasocial', 'hootsuite', 'agorapulse'])]},
+            ('More than 15', ['vistasocial', 'hootsuite', 'agorapulse', 'capybaroar'])]},
         {'q': 'Where do you lose the most hours?', 'options': [
             ('Writing posts', ['capybaroar', 'contentstudio', 'chatgpt', 'claude']),
             ('Replying to comments', ['agorapulse', 'hootsuite', 'capybaroar', 'vistasocial']),
@@ -51,7 +51,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, built so an agency can run many client brands with AI. Its AI agent reads each client's channels and recent posts, then writes a week of posts with pictures as drafts that wait for approval. Agency costs $99 a month for unlimited client brands, unlimited team seats and 8,000 AI credits, with an AI budget for each client and AI use by client for your invoices. Through its MCP server, your team can also plan every client's week from Claude or ChatGPT. That makes it a strong fit for agencies that want every social channel in one calendar.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, built so an agency can run many client brands with AI. Its AI agent reads each client's channels and recent posts, then writes a week of posts with pictures as drafts that wait for approval. Agency costs $99 a month for unlimited client brands, unlimited team seats and 30 channels, with an AI budget for each client and AI use by client for your invoices. Through its MCP server, your team can also plan every client's week from Claude or ChatGPT. That makes it a strong fit for agencies that want every social channel in one calendar.</p>",
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> drafts a week per client',
                   '<a href="/brands-and-teams">Unlimited client brands</a> on Agency',
                   '<a href="/post-approval">Client approval</a> from a link, no seat',

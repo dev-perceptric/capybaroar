@@ -108,7 +108,7 @@ Names matter once you have more than a handful. Start each with its topic, for e
 
 A saved reply is best when the facts must be exact, such as a price or a refund rule. An AI suggested reply is handy when every comment is a bit different. You can also mix them, by pasting your exact price sentence into the suggested draft.
 
-Our own tool, Capybaroar, has the second kind and doesn't have a saved replies list. Its [social media inbox](/social-media-inbox) has **Suggest reply**, which reads the thread and writes a draft in your brand's voice for you to change and send. Each suggestion uses 4 of your plan's AI credits.
+Our own tool, Capybaroar, has the second kind and doesn't have a saved replies list. Its [social media inbox](/social-media-inbox) has **Suggest reply**, which reads the thread and writes a draft in your brand's voice for you to change and send. Each suggestion uses 4 AI credits.
 
 ::capy inbox | Suggested replies for social media comments | Press Suggest reply in Capybaroar, check it against your own facts, and send it in the thread. It covers comments on seven networks. | /social-media-inbox | See the inbox
 

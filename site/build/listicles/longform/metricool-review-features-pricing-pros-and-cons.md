@@ -85,7 +85,7 @@ Metricool is stronger for measuring results, and Capybaroar is stronger for gett
 
 Metricool measures more: ads, competitors and your website are all things Capybaroar doesn't track. It also covers Google Business Profile and Twitch, and it answers direct messages on more networks than we do.
 
-In Capybaroar you describe your week in one message, and an AI agent plans and writes it as drafts for you to check. LinkedIn and X are included from the $15 plan, and [approvals](/post-approval) start on Pro at $49 a month, with unlimited members and up to 30 connected accounts.
+In Capybaroar you describe your week in one message, and an AI agent plans and writes it as drafts for you to check. LinkedIn and X are included from the $29 plan, and [approvals](/post-approval) start on Pro at $49 a month, with unlimited members and up to 5 connected accounts.
 
 ::capy agent | For the week you haven't written yet | Tell the agent what's coming up, and it drafts posts for each network and puts them on your calendar. Nothing goes out until you say so. | /ai-social-media-agent | Meet the agent
 

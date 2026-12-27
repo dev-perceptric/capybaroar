@@ -70,7 +70,7 @@ A network's own API suits one network and deep features, a unified API suits peo
 | Approvals | You apply on each network | The provider usually handles them | The scheduler usually handles them |
 | What you maintain | A separate setup for each network | One | One |
 | Example | LinkedIn Posts API | Ayrshare, Zernio | Capybaroar |
-| Price | X charges per use, and others set daily limits | Ayrshare starts at $149 a month. Zernio's first 2 accounts are free, then from $6 per account a month | Capybaroar starts at $15 a month |
+| Price | X charges per use, and others set daily limits | Ayrshare starts at $149 a month. Zernio's first 2 accounts are free, then from $6 per account a month | Capybaroar starts at $29 a month |
 
 [Ayrshare](https://www.ayrshare.com) and [Zernio](https://zernio.com) are strong picks if your customers will be the ones connecting accounts, because that's what they're made for. The scheduler route makes more sense when the accounts are your own and someone on the team still wants to see the week and fix a typo.
 

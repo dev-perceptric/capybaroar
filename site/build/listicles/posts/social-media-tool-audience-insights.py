@@ -42,7 +42,7 @@ POST = {
             ('My channels and my competitors', ['metricool', 'iconosquare', 'hootsuite', 'agorapulse']),
             ('The whole web', ['brand24', 'brandwatch', 'youscan', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Under $20', ['capybaroar', 'iconosquare', 'metricool']),
+            ('Under $20', ['iconosquare', 'metricool']),
             ('$20 to $100', ['capybaroar', 'iconosquare', 'metricool', 'later', 'vistasocial', 'sprout', 'hootsuite', 'agorapulse']),
             ('$100 to $600', ['brand24', 'sprout', 'hootsuite', 'agorapulse', 'youscan']),
             ('Pricing by demo is fine', ['brandwatch', 'youscan'])]},
@@ -53,9 +53,9 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'analytics', 'best': 'Best times from your own posts',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For audience insights, it looks at your own results from the last 90 days and shows a heatmap of the days and hours that work best, along with your top posts by reach and engagement and how short video, pictures and text compare. Reach, engagement, followers and link clicks sit side by side for every channel, and the link-in-bio page shows which sites and apps send people to it. It does not do social listening or show audience demographics, so it cannot tell you who your followers are or what people say about you away from your own channels. Analytics come on every plan, from Solo at $15 a month.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For audience insights, it looks at your own results from the last 90 days and shows a heatmap of the days and hours that work best, along with your top posts by reach and engagement and how short video, pictures and text compare. Reach, engagement, followers and link clicks sit side by side for every channel, and the link-in-bio page shows which sites and apps send people to it. It does not do social listening or show audience demographics, so it cannot tell you who your followers are or what people say about you away from your own channels. Analytics come on every plan, from Creator at $29 a month.</p>",
          'pros': ['<a href="/social-media-analytics">Best-time heatmap</a> from your last 90 days',
-                  'Top posts and formats on <a href="/pricing">every plan</a>, from $15',
+                  'Top posts and formats on <a href="/pricing">every plan</a>, from $29',
                   '<a href="/link-in-bio">Link-in-bio</a> visitor sources and clicks',
                   '<a href="/client-reports">Reports by link, PDF or email</a> on Pro',
                   '<a href="/mcp">MCP</a> to ask Claude or ChatGPT how your channels did'],
@@ -103,12 +103,12 @@ POST = {
     ],
     'conclusion': '''<p>A social media tool for audience insights shows you who your posts reach and what makes people stop and react. It swaps guesswork for your own numbers and, in some tools, for what people say across the web.</p>
 <p>Start with the question you need answered. If it is when to post and which posts work, an analytics tool that reads your own channels is enough. If you need sentiment or demographics, add a listening platform like Brand24 or YouScan, and expect a bigger bill.</p>
-<p>That is why <a href="https://capybaroar.com/social-media-analytics">Capybaroar</a>, the tool we make, stands out for the first job. It shows your best times from your own last 90 days, your top posts and formats and where your link-in-bio visitors come from, on every plan from $15 a month. It does not do listening or demographics, so pair it with a listening tool when you need those. For teams that want to turn what they learn into next week's posts, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/social-media-analytics">Capybaroar</a>, the tool we make, stands out for the first job. It shows your best times from your own last 90 days, your top posts and formats and where your link-in-bio visitors come from, on every plan from $29 a month. It does not do listening or demographics, so pair it with a listening tool when you need those. For teams that want to turn what they learn into next week's posts, it is the strongest option.</p>''',
     'faqs': [
         ('What is a social media tool for audience insights?', 'A social media tool for audience insights is an app that shows when your audience is online and what they respond to, and in some tools how they feel and who they are. Analytics tools like Capybaroar and Iconosquare read your own channels, and listening tools like Brand24, YouScan and Brandwatch read conversations across social networks, news and forums.'),
         ('How do these tools find the best time to post?', "They look at when your own past posts earned the most engagement. Capybaroar uses your results from the last 90 days and shows a heatmap of days and hours, Iconosquare recommends times based on your audience's activity, and Later's app learns when your Instagram followers are most engaged."),
         ('Which tools show audience demographics?', "Among the tools here, Brand24 shows charts on the age, gender, location and interests behind your reach, and YouScan's Audience Insights covers the demographics, interests and occupations of people discussing brands on its Unlimited plans. Capybaroar does not show demographics; its analytics cover reach, engagement, followers, top posts and best times on your own channels."),
         ('What is sentiment analysis on social media?', 'Sentiment analysis sorts comments and mentions into positive, negative or neutral, so you can see how people feel without reading every one. Brand24 includes AI sentiment on every plan, Agorapulse tags the sentiment of comments and mentions, and Sprout Social offers sentiment in its Listening add-on and in the inbox on Advanced.'),
-        ('Which social media tool is recommended for audience insights?', 'For acting on audience insights, we recommend Capybaroar. It shows your best times, top posts and formats on every plan from $15 a month, and its AI agent reads your recent posts and plans the next ones on your calendar. It does not do listening or demographics, so brands that want demographics and sentiment may prefer Brand24, and teams that want deep benchmarks may prefer Iconosquare.'),
+        ('Which social media tool is recommended for audience insights?', 'For acting on audience insights, we recommend Capybaroar. It shows your best times, top posts and formats on every plan from $29 a month, and its AI agent reads your recent posts and plans the next ones on your calendar. It does not do listening or demographics, so brands that want demographics and sentiment may prefer Brand24, and teams that want deep benchmarks may prefer Iconosquare.'),
     ],
 }

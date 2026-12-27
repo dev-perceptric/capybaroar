@@ -39,7 +39,7 @@ If your day runs on listening or customer care, please stay with Sprout, or look
 
 ### Sprout Social and Capybaroar pricing compared
 
-Here's the cost side, at the time of writing. [Sprout charges per seat](https://sproutsocial.com/pricing/): $79 a month on Essentials with yearly billing, $199 on Standard and $299 on Professional. Capybaroar's Pro plan is $39 a month when you pay yearly ($49 otherwise) and has unlimited members, 30 channels and 5 brands. A team of four on Sprout's Standard plan pays that $199 four times over.
+Here's the cost side, at the time of writing. [Sprout charges per seat](https://sproutsocial.com/pricing/): $79 a month on Essentials with yearly billing, $199 on Standard and $299 on Professional. Capybaroar's Pro plan is $39 a month when you pay yearly ($49 otherwise) and has unlimited members, 5 channels and 5 brands. For up to 30 channels, Agency is $79 a month paid yearly. A team of four on Sprout's Standard plan pays that $199 four times over.
 
 The gap is large partly because the two products cover different ground, so let the table decide before the price does.
 

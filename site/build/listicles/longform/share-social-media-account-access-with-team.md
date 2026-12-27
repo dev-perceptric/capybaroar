@@ -109,7 +109,7 @@ An editor can write, schedule and answer comments for the brands you chose, whil
 
 ::capy approvals | Everyone gets their own login | Connect your channels once, invite your team, and choose which brands each person can see. In Capybaroar nobody needs the password to your Instagram. | /brands-and-teams | See teams and brands
 
-The number of people depends on the plan. Capybaroar's Solo plan has 1 seat and Creator has 3, while Pro and Agency have no limit. You'll find them on the [pricing page](/pricing).
+The number of people depends on the plan. Capybaroar's Creator plan has 3 seats, while Pro and Agency have no limit. You'll find them on the [pricing page](/pricing).
 
 Some jobs still happen in the network's own app, such as changing a profile photo or going live, so one or two people will need Way 1 as well.
 

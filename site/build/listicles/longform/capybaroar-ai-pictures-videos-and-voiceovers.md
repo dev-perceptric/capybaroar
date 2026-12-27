@@ -31,7 +31,7 @@ AI pictures in Capybaroar cost 6 to 30 credits, filmed-looking videos cost 168 t
 | CapyVideo | Filmed-looking clips with sound, 5 or 10 seconds | 168 to 640 |
 | CapyAudio | Voiceovers, music and sound effects | From 1 |
 
-Video is the one to think about before you press the button. Solo comes with 300 credits a month, so a single 5-second clip takes more than half of them. If you mainly want something that moves in the feed, CapyMotion does that for 20 credits, and it's usually the better place to begin. You can see each plan's credits on the [pricing page](/pricing).
+Video is the one to think about before you press the button. Credits are pay as you go, and a 5-second clip starts at 168 of them, which is about $2 at the price of the smallest pack. If you mainly want something that moves in the feed, CapyMotion does that for 20 credits, and it's usually the better place to begin. You can see the credit packs on the [pricing page](/pricing).
 
 ## How to Make an AI Picture in Capybaroar
 
@@ -128,4 +128,4 @@ Yes. Choose CapyImage, pick your photo under **Edit a picture**, and describe th
 Yes, if you connect with an MCP link from **Settings**, then **API and MCP**. (MCP is the standard that lets AI apps use other tools.) The version in Claude's own directory leaves pictures and videos out.
 
 ### Do unused Capybaroar AI credits roll over to next month?
-Plan credits don't. They refill on your billing date each month. Credits you buy in a pack last 12 months, and they're used after your plan credits.
+Yes. Credits come in packs, and each pack lasts 12 months. The ones that end soonest are used first.

@@ -34,7 +34,7 @@ POST = {
             ('An agency', ['capybaroar', 'sendible', 'socialpilot', 'vistasocial']),
             ('A large brand team', ['hootsuite', 'sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'zoho', 'later', 'contentstudio']),
+            ('Free or under $20', ['buffer', 'zoho', 'later', 'contentstudio']),
             ('$20 to $60', ['capybaroar', 'metricool', 'socialpilot', 'sendible', 'loomly']),
             ('$60 to $150', ['capybaroar', 'agorapulse', 'vistasocial']),
             ('A per-seat budget for a big team', ['hootsuite', 'sprout', 'agorapulse'])]},
@@ -51,7 +51,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media management tools for teams that want to plan, publish and reply without switching apps. Instead of only putting posts on a calendar, it brings comments into one inbox, tracks results and lets an AI agent draft the week. The inbox and analytics come with every plan, Solo included, across 14 networks. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media management tools for teams that want to plan, publish and reply without switching apps. Instead of only putting posts on a calendar, it brings comments into one inbox, tracks results and lets an AI agent draft the week. The inbox and analytics come with every plan, Creator included, across 14 networks. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-calendar">One calendar</a> for 14 networks',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',

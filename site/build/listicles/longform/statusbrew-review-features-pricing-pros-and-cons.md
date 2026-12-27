@@ -101,7 +101,7 @@ Statusbrew is the better choice for comments under your ads, and Capybaroar make
 
 Our [social media inbox](/social-media-inbox) covers comments and mentions on seven networks and can suggest replies, but it doesn't read ad comments, it has no automatic rules, and direct messages only work on Mastodon so far.
 
-In Capybaroar, [approvals](/post-approval), client review links and reports come with Pro at $49 a month, for up to 30 channels and as many people as you like. An AI agent can also draft the week, and every plan works with Claude and ChatGPT.
+In Capybaroar, [approvals](/post-approval), client review links and reports come with Pro at $49 a month, for up to 5 channels and as many people as you like. Agency has 30 channels for $99. An AI agent can also draft the week, and every plan works with Claude and ChatGPT.
 
 ::capy inbox | Comments from seven networks, one list | See who wrote, get a suggested reply in your brand's voice, change what you like and send it. | /social-media-inbox | See how the inbox works
 

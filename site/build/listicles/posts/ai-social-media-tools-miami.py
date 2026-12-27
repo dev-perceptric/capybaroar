@@ -43,7 +43,7 @@ POST = {
             ('Google Business Profile', ['buffer', 'metricool', 'publer']),
             ('Reviews and replies', ['vistasocial', 'socialpilot', 'hootsuite', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'canva', 'later', 'metricool', 'capcut']),
+            ('Free or under $20', ['buffer', 'publer', 'canva', 'later', 'metricool', 'capcut']),
             ('$20 to $60', ['capybaroar', 'socialpilot', 'metricool', 'predis', 'later']),
             ('$80 or more', ['hootsuite', 'vistasocial'])]},
         {'q': 'How many locations do you have?', 'options': [
@@ -53,12 +53,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which suits local brands that post every day. Tell its AI agent what is coming up, like a weekend special, an open house or an event night, and it writes the posts with pictures and saves them as drafts for you to approve. Comments and mentions land in one inbox, and link in bio gives your profile one page for every link, like a menu or a booking page. Solo costs $15 a month for 5 channels, the agent and every AI tool. That makes it a strong fit for local teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which suits local brands that post every day. Tell its AI agent what is coming up, like a weekend special, an open house or an event night, and it writes the posts with pictures and saves them as drafts for you to approve. Comments and mentions land in one inbox, and link in bio gives your profile one page for every link, like a menu or a booking page. Creator costs $29 a month for 3 channels, with the agent and every AI tool on a pay-as-you-go basis. That makes it a strong fit for local teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> drafts a week of local posts',
                   '<a href="/social-media-scheduler">Schedules to 14 networks</a> from one calendar',
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
                   '<a href="/link-in-bio">Link in bio</a> for menus and bookings',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a>'],
          'cons': ['No Google Business Profile posting', 'No free plan after the 14-day trial']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Local hashtags and monitoring',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. For a local brand, its search by topic, company and hashtag lets you follow a local hashtag or topic, and AI can draft posts from trending topics. One inbox handles messages and comments on every plan, and brand and competitor monitoring keeps an eye on other businesses in your field. Standard costs $99 per user a month billed yearly for up to 10 social accounts. It suits bigger local brands, like a group of restaurants or a busy brokerage, that want monitoring too.</p>',
@@ -109,6 +109,6 @@ POST = {
         ('How can a local business use AI for social media?', 'A local business can use AI to draft a week of posts, write captions, turn phone photos into graphics and edit short videos. A scheduler then posts each one on the right day, and an inbox helps you answer questions about hours, prices and bookings.'),
         ('How often should a local business post on social media?', 'There is no single right number. Pick a pace your team can keep, such as a few posts a week, and post when you have something real to share, like a special, a new listing or an event. A calendar and an AI agent make a steady pace easier to keep.'),
         ('What features should an AI social media tool for local brands include?', 'An AI social media tool for local brands should include a calendar for every network, AI help with captions and visuals and one inbox for comments and messages. A link in bio page helps people book or order. Google Business Profile posting and review tools also help businesses with a storefront.'),
-        ('Which tool is recommended for Miami businesses on social media?', 'For Miami businesses, we recommend Capybaroar. Its AI agent drafts the posts, and you schedule them to 14 networks from one calendar with one inbox and link in bio, starting at $15 a month. Businesses that want Google Business Profile posting may prefer Buffer, and teams that make lots of short videos may add CapCut.'),
+        ('Which tool is recommended for Miami businesses on social media?', 'For Miami businesses, we recommend Capybaroar. Its AI agent drafts the posts, and you schedule them to 14 networks from one calendar with one inbox and link in bio, starting at $29 a month. Businesses that want Google Business Profile posting may prefer Buffer, and teams that make lots of short videos may add CapCut.'),
     ],
 }

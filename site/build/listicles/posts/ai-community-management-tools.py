@@ -47,19 +47,19 @@ POST = {
             ('Flag spikes and trouble early', ['brand24', 'zoho', 'sprout', 'mention']),
             ('Send set replies on its own', ['metricool', 'vistasocial', 'hootsuite', 'socialpilot'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'metricool', 'zoho', 'iconosquare']),
+            ('Free or under $20', ['buffer', 'metricool', 'zoho', 'iconosquare']),
             ('$20 to $100', ['capybaroar', 'socialpilot', 'loomly', 'sendible', 'vistasocial', 'awario', 'iconosquare']),
             ('A price per user for a team', ['hootsuite', 'sprout', 'agorapulse']),
             ('$199 or more, or a custom quote', ['brand24', 'mention'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For community work, its inbox gathers comments, replies, mentions and messages from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon into one list the whole team shares. You can like good comments and hide spam where the network allows it, and a suggested reply reads the whole thread before it drafts an answer for you to edit. Done threads leave the open list, and each brand sees only its own threads. The inbox and suggested replies come on every plan, from $15 a month.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For community work, its inbox gathers comments, replies, mentions and messages from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon into one list the whole team shares. You can like good comments and hide spam where the network allows it, and a suggested reply reads the whole thread before it drafts an answer for you to edit. Done threads leave the open list, and each brand sees only its own threads. The inbox and suggested replies come on every plan, from $29 a month.</p>',
          'pros': ['<a href="/social-media-inbox">One shared inbox</a> for comments, mentions and messages',
                   'Suggested replies that read the whole thread',
                   'Like and hide comments where the network allows',
                   '<a href="/brands-and-teams">Each brand sees its own threads</a>',
-                  '<a href="/social-media-analytics">Analytics</a> and <a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$15</a>'],
+                  '<a href="/social-media-analytics">Analytics</a> and <a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$29</a>'],
          'cons': ['No listening for mentions outside your channels', 'Direct messages only from Instagram, Facebook and Mastodon']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Routing for big care teams',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. It fits community teams that split the work: the inbox lets you assign messages and leave internal notes, and Advanced routes each message to the right person on its own. Advanced also lines up content with customer care and measures team performance and efficiency. Sentiment analysis shows what people think of your brand next to your competitors. Standard costs $99 per user a month billed yearly.</p>',
@@ -120,12 +120,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI community management tool keeps the conversations around your brand in one place. It sorts messages and drafts answers, so fewer people wait and fewer problems grow.</p>
 <p>The best tool also fits the way your team works. It should cover the networks where your community talks, and it should let a person check every AI reply before it goes out.</p>
-<p>That is why <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, stands out. Its shared inbox, suggested replies and like and hide tools come on every plan from $15 a month, next to every social channel in one calendar. For teams that want to post and look after their community in one place, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, stands out. Its shared inbox, suggested replies and like and hide tools come on every plan from $29 a month, next to every social channel in one calendar. For teams that want to post and look after their community in one place, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI community management tool?', 'An AI community management tool is an app that helps you run the conversations around your brand on social media. It gathers comments, messages and mentions in one inbox, and its AI tags their mood, flags trouble and drafts replies for a person to check.'),
         ('How is community management different from social listening?', 'Community management is the daily work of answering and moderating the people who talk to you on your own channels. Social listening finds posts about your brand anywhere online, even when no one tags you. Many teams use both: an inbox tool for replies and a listening tool such as Brand24 or Awario to spot talk elsewhere.'),
         ('Can AI moderate comments on its own?', 'Some tools can. Agorapulse sets rules that sort, assign or hide messages by keyword, and Metricool Flows can moderate video comments for you. Most tools still keep a person in charge of replies, so an AI draft waits until someone edits and sends it.'),
         ('What features should an AI community management tool include?', 'Look for one inbox that covers the networks your community uses, AI reply drafts you can edit and a way to hide spam. Teams also need assignments and notes, so two people do not answer the same comment. Sentiment tags and spike alerts help you see when the mood changes.'),
-        ('Which AI community management tool is recommended?', 'For most brands and small teams, we recommend Capybaroar. Its shared inbox brings comments, mentions and messages into one list, suggests replies that read the whole thread and lets you like or hide comments, on every plan from $15 a month. Care teams that need moderation rules may prefer Agorapulse, and brands that want to hear talk across the web may prefer Brand24.'),
+        ('Which AI community management tool is recommended?', 'For most brands and small teams, we recommend Capybaroar. Its shared inbox brings comments, mentions and messages into one list, suggests replies that read the whole thread and lets you like or hide comments, on every plan from $29 a month. Care teams that need moderation rules may prefer Agorapulse, and brands that want to hear talk across the web may prefer Brand24.'),
     ],
 }

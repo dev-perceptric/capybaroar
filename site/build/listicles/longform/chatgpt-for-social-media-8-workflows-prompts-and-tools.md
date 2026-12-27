@@ -158,7 +158,7 @@ Buffer, Metricool, Canva and Capybaroar all connect to ChatGPT, and between them
 | [Buffer](https://buffer.com/mcp) | Save ideas, write posts, add them to your queue | Works on every Buffer plan, including Free |
 | [Metricool](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/) | Check results and best times, create scheduled posts | Works on the free plan, which allows 20 scheduled posts a month |
 | [Canva](https://www.canva.dev/docs/mcp/) | Make a design from a description, then export it | Resizing a design needs Canva Pro or above |
-| Capybaroar | Plan weeks of drafts, read results, answer comments | On every plan, from $15 a month, with a 14-day trial |
+| Capybaroar | Plan weeks of drafts, read results, answer comments | On every plan, from $29 a month, with a 14-day trial |
 
 Buffer and Metricool both have free plans, so they're a gentle place to learn if you only run a channel or two. For a longer list, see [ChatGPT social media integrations](/blog/chatgpt-social-media-integrations).
 

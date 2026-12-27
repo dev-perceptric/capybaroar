@@ -90,7 +90,7 @@ The best social selling tool for you depends on the part you find hardest: findi
 | AuthoredUp | Formats, previews and schedules posts inside LinkedIn, with detailed post analytics | $16.63 a month for one profile, billed yearly |
 | Taplio | LinkedIn writing and scheduling, with a large library of posts to learn from | From $39 a month, billed monthly |
 | Typefully | A calm place to write for X, LinkedIn, Threads, Bluesky and Mastodon | Free for 10 posts a month; paid plans available |
-| Capybaroar (ours) | Plans and publishes posts on every channel, with an AI agent and one inbox for comments | From $15 a month, with a 14-day trial |
+| Capybaroar (ours) | Plans and publishes posts on every channel, with an AI agent and one inbox for comments | From $29 a month, with a 14-day trial |
 
 **If you can't find the right people,** look at Sales Navigator first. Its filters cover things like seniority and years at a company, and LinkedIn says it raises [the monthly limit](https://www.linkedin.com/help/linkedin/answer/a564226) on profile searches.
 

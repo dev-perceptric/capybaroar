@@ -47,7 +47,7 @@ POST = {
             ('Yes, and I answer ad comments', ['agorapulse', 'sendible']),
             ('No, only regular Page posts', ['capybaroar', 'buffer', 'zoho', 'publer', 'loomly'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'zoho', 'metricool']),
+            ('Free or under $20', ['buffer', 'publer', 'zoho', 'metricool']),
             ('$20 to $60', ['capybaroar', 'socialpilot', 'loomly', 'sendible', 'zoho']),
             ('$60 to $200', ['capybaroar', 'vistasocial', 'agorapulse', 'hootsuite', 'sendible']),
             ('A price per seat for a bigger team', ['hootsuite', 'sprout', 'agorapulse'])]},

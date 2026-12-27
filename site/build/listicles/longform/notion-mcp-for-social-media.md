@@ -138,7 +138,7 @@ Notion's plan table also mentions "advanced MCP tools", so some tools may depend
 
 The main alternatives are a scheduler with its own MCP, or a planning tool such as Airtable, Trello or Asana. Notion is a lovely home for a plan when your briefs and notes are there anyway. If they aren't, one of these may be easier.
 
-- **A scheduler with its own calendar and MCP.** You plan and publish in one place, so there's nothing to hand over. Capybaroar does this on every plan from $15 a month, and [Buffer](https://buffer.com/mcp) does it on its free plan too. Capybaroar is our own tool, so do compare.
+- **A scheduler with its own calendar and MCP.** You plan and publish in one place, so there's nothing to hand over. Capybaroar does this on every plan from $29 a month, and [Buffer](https://buffer.com/mcp) does it on its free plan too. Capybaroar is our own tool, so do compare.
 - **[Airtable](https://www.airtable.com/pricing).** A good fit if you think in tables and views more than pages. Its free plan covers up to 5 editors and 1,000 records in each base, which is its word for a database.
 - **[Trello](https://trello.com/pricing).** Cards on a board are quick to learn. Note that its calendar view starts on the Premium plan.
 - **[Asana](https://asana.com/pricing).** A good fit when posts are part of larger projects with owners and due dates. It has a calendar view on its free plan for two people.

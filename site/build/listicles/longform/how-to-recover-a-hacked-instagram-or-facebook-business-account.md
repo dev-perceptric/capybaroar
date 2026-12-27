@@ -103,7 +103,7 @@ Two-factor authentication for everyone and separate access for each person make 
 - **Remove people when they leave.** It helps to put this on the same list as handing back the keys.
 - **Keep a copy of your account.** You can [download your Instagram data](/blog/download-your-instagram-data) a couple of times a year.
 
-A posting tool can help with the shared password problem as well. With Capybaroar (from the Creator plan up, which has 3 seats), one person connects the Instagram and Facebook channels, and everyone else signs in as themselves to write, schedule and answer comments. An owner can require two-factor login for the whole team and see who did what in an audit log. You can read how we handle [security](/security) before you decide.
+A posting tool can help with the shared password problem as well. With Capybaroar (every plan has room for at least 3 people), one person connects the Instagram and Facebook channels, and everyone else signs in as themselves to write, schedule and answer comments. An owner can require two-factor login for the whole team and see who did what in an audit log. You can read how we handle [security](/security) before you decide.
 
 ::capy approvals | Share the work without sharing the password | Each teammate gets their own Capybaroar login and role, and on the Pro and Agency plans posts can wait for your approval before they go out. | /brands-and-teams | See brands and teams
 

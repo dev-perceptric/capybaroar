@@ -91,7 +91,7 @@ Planable is better when the discussion around a post is the hard part of your we
 
 Suggested edits and multi-level approval are things Capybaroar doesn't have. Ours has one step: an editor's post waits, someone approves it or says what should change, and clients can do that from a link.
 
-Capybaroar also makes sense if you have several brands and a fixed budget. The AI agent drafts a full week, and [Pro](/pricing) covers 5 brands and unlimited members for $49 a month. Comments and analytics are included too, though our inbox doesn't show Instagram or Facebook messages yet.
+Capybaroar also makes sense if you have several brands and a fixed budget. The AI agent drafts a full week, and [Pro](/pricing) covers 5 brands, 5 channels and unlimited members for $49 a month. Agency has 30 channels and no limit on brands for $99. Comments and analytics are included too, though our inbox doesn't show Instagram or Facebook messages yet.
 
 ::capy approvals | One clear yes before anything goes out | Switch approvals on for a brand, and every post from an editor waits for an owner, an admin or the client to approve it. | /post-approval | See post approval
 

@@ -48,17 +48,17 @@ POST = {
             ('Answers to common client questions', ['chatgpt', 'capybaroar', 'loomly'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Nothing yet', ['buffer', 'canva', 'publer', 'zoho', 'metricool', 'chatgpt']),
-            ('Under $25', ['capybaroar', 'publer', 'later', 'contentstudio', 'socialbee', 'zoho']),
+            ('Under $25', ['publer', 'later', 'contentstudio', 'socialbee', 'zoho']),
             ('$25 to $50', ['capybaroar', 'loomly', 'socialbee', 'zoho'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo bookkeeper, the posting queue does most of the work: you pick your posting times once, and each new tip takes the next free time. Evergreen posts send a good reminder out again every 1 to 26 weeks, and the agent can write a week of tips as drafts for you to check. A link in bio page with click counts gives local owners one place to find your site or book a call. Solo costs $15 a month for 5 channels, after a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo bookkeeper, the posting queue does most of the work: you pick your posting times once, and each new tip takes the next free time. Evergreen posts send a good reminder out again every 1 to 26 weeks, and the agent can write a week of tips as drafts for you to check. A link in bio page with click counts gives local owners one place to find your site or book a call. Creator costs $29 a month for 3 channels, after a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/posting-queue">Posting queue</a> fills your week on its own',
                   '<a href="/social-media-automation">Evergreen posts</a> bring tips back every 1 to 26 weeks',
                   '<a href="/link-in-bio">Link in bio</a> page with click counts',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts a week of tips',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Google Business Profile is not one of its networks', 'No free plan after the 14-day trial']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Free plan with Google posts',
          'overview': '<p>Buffer is a social media scheduler that charges per channel, with a free plan for up to 3 channels. That free plan can be enough for a bookkeeper who posts to a Facebook Page, LinkedIn and a Google Business Profile, where local owners often look first. You can reply to comments on your Google Business Profile posts from the same community inbox as your other networks. Every plan also includes a Start Page, a simple landing page with links to your content, though it counts as one of your channels. Essentials costs $5 per channel a month billed yearly, so you pay only for what you use.</p>',
@@ -103,12 +103,12 @@ POST = {
     ],
     'conclusion': '''<p>A social media tool for bookkeepers turns a few spare hours into weeks of steady posts. It keeps your practice in front of local business owners while you focus on client work.</p>
 <p>But the best tool does more than hold a schedule. It should fill a queue for you and bring your best tips back on their own, so the feed keeps going in your busiest weeks.</p>
-<p>That is why <a href="https://capybaroar.com/posting-queue">Capybaroar</a>, the tool we make, stands out. Solo costs $15 a month and comes with a posting queue, evergreen posts, an AI agent and a link in bio page. For bookkeepers who want every social channel in one calendar, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/posting-queue">Capybaroar</a>, the tool we make, stands out. Creator costs $29 a month and comes with a posting queue, evergreen posts, an AI agent and a link in bio page. For bookkeepers who want every social channel in one calendar, it is the strongest option.</p>''',
     'faqs': [
         ('What is a social media tool for bookkeepers?', 'A social media tool for bookkeepers is an app that helps a solo bookkeeper or a small practice plan and schedule posts ahead of time. It posts to networks like Facebook, LinkedIn and Instagram, and some tools add Google Business Profile, a link page or AI writing help. The tool handles the posting, and you stay responsible for what each post says.'),
         ('What should a bookkeeper post on social media?', 'Most bookkeepers share short, general tips on keeping records tidy and reminders to get paperwork ready before a busy time of year. A post about who you are and how you work helps local owners trust you. Keep each post general, invite readers to contact you about their own books and check every date before it goes out.'),
         ('How can a solo bookkeeper post without spending hours?', 'Batch the work. Set aside an hour a month to write a set of tips, add them to a posting queue and let the tool send them out at set times. Evergreen or recycling options in Capybaroar, Publer and SocialBee bring good tips back later. Tools with AI, like Capybaroar and ContentStudio, can draft the first version for you to edit.'),
         ('Which of these tools post to Google Business Profile?', 'In this list, Buffer, Publer, Metricool, Zoho Social and Loomly name Google Business Profile among their channels, and SocialBee lists it in its app listing. Capybaroar, Later and ContentStudio do not list it. If local search matters most to you, pick a tool that covers it or post there by hand.'),
-        ('Which social media tool is recommended for bookkeepers?', 'For most solo bookkeepers and small practices, we recommend Capybaroar. Its posting queue, evergreen posts and AI agent keep a feed going in minutes a week, and Solo costs $15 a month with a link in bio page and analytics. Bookkeepers who want to start free may prefer Buffer, and those who want polished graphics may prefer Canva.'),
+        ('Which social media tool is recommended for bookkeepers?', 'For most solo bookkeepers and small practices, we recommend Capybaroar. Its posting queue, evergreen posts and AI agent keep a feed going in minutes a week, and Creator costs $29 a month with a link in bio page and analytics. Bookkeepers who want to start free may prefer Buffer, and those who want polished graphics may prefer Canva.'),
     ],
 }

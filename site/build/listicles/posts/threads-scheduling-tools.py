@@ -54,7 +54,7 @@ POST = {
                   '<a href="/posting-queue">Posting queue</a> for daily Threads posts',
                   '<a href="/ai-social-media-agent">AI agent</a> that writes the week for review',
                   '<a href="/social-media-inbox">One inbox</a> for replies on every plan',
-                  '<a href="/mcp">MCP server and REST API</a>, Solo included'],
+                  '<a href="/mcp">MCP server and REST API</a>, Creator included'],
          'cons': ['Not a Threads-only writing app']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Threads replies in one inbox',
          'overview': '<p>Buffer is one of the most established Threads scheduling tools for creators and small brands that post across text networks. It can publish full threads to X, Bluesky, Threads and Mastodon, and its inbox handles replies to comments on Threads posts. Pricing is $5 a month per channel on Essentials, billed yearly. Its simple per-channel model makes it a popular pick for solo creators trying Threads for the first time.</p>',

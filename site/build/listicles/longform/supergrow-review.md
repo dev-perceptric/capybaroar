@@ -84,7 +84,7 @@ Taplio and AuthoredUp are the closest Supergrow alternatives for LinkedIn alone,
 | Supergrow | $31 a month, billed yearly | Built for LinkedIn | You'd like to be interviewed |
 | [Taplio](/blog/taplio-review-features-pricing-pros-and-cons) | $39 a month | LinkedIn | A big library of posts for ideas, with AI writing from $69 |
 | AuthoredUp | $16.63 a month, billed yearly | LinkedIn | You write yourself and study your results |
-| Capybaroar | $15 a month | 14 networks | LinkedIn is one of several channels |
+| Capybaroar | $29 a month | 14 networks | LinkedIn is one of several channels |
 
 With Capybaroar, you'd tell the [AI agent](/ai-social-media-agent) what happened this week and ask for drafts, which it saves for you to read before anything is booked. It handles LinkedIn profiles, company Pages and PDF carousels, plus a first comment. What it doesn't have is a guided interview or a leaderboard, and for personal profiles LinkedIn only gives us likes and comments, so our numbers there are thin.
 

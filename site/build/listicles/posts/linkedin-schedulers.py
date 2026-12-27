@@ -57,7 +57,7 @@ POST = {
                   'PDF carousels up to 300 pages, plus video or up to 20 pictures',
                   '<a href="/social-media-inbox">One inbox</a> for comments on Page posts',
                   '<a href="/social-media-analytics">Best times to post</a> and results for every post',
-                  '<a href="/ai-social-media-agent">AI agent</a> and <a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$15</a>'],
+                  '<a href="/ai-social-media-agent">AI agent</a> and <a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$29</a>'],
          'cons': ['The inbox covers comments on Page posts only', 'No free plan after the 14-day trial']},
         {'id': 'taplio', 'shot': 'home', 'best': 'Best-time queue for LinkedIn',
          'overview': '<p>Taplio is an AI tool for growing your brand on LinkedIn, and LinkedIn is the only network it covers. You batch a week of posts in its visual queue, and it publishes each one at a best time tuned to your followers. It can drip whole carousels and series on a schedule, and every plan adds an automatic first comment, polls and tagging for people and companies. Starter costs $39 a month for scheduling and analytics, while AI writing starts on Growth at $69. It suits founders and creators who want LinkedIn growth tools around the scheduler.</p>',
@@ -108,6 +108,6 @@ POST = {
         ('Should I use a LinkedIn-only tool or an all-network tool?', 'Pick a LinkedIn-only tool if LinkedIn is the one network you care about. Taplio and TypeGrow add libraries of viral posts, and AuthoredUp adds deep post stats such as saves and sends. Pick an all-network tool such as Capybaroar, Buffer or Publer if you also post to Instagram, Facebook or TikTok, so one plan covers every channel.'),
         ('Can a LinkedIn scheduler post PDF carousels and video?', 'Many can. Capybaroar sends a PDF as a document post people swipe through, up to 100 MB and 300 pages, or one video per post. Publer supports LinkedIn PDF carousels, SocialPilot lists LinkedIn document publishing, and AuthoredUp handles images, GIFs, video, documents, polls and events.'),
         ('Can I schedule a first comment on LinkedIn?', 'Yes, with several tools. Capybaroar posts your first comment right after the post goes live, and Taplio adds an automatic first comment on every plan. Buffer offers first comment scheduling on paid plans, and SocialPilot, Vista Social and Planable list first comments too.'),
-        ('Which LinkedIn scheduler is recommended?', 'For people who post to LinkedIn and other networks, we recommend Capybaroar. It schedules to your profile and company Pages with PDF carousels, video and a first comment, from $15 a month. Taplio suits people who want LinkedIn-only growth tools, and AuthoredUp suits people who want deep post stats and free company Pages.'),
+        ('Which LinkedIn scheduler is recommended?', 'For people who post to LinkedIn and other networks, we recommend Capybaroar. It schedules to your profile and company Pages with PDF carousels, video and a first comment, from $29 a month. Taplio suits people who want LinkedIn-only growth tools, and AuthoredUp suits people who want deep post stats and free company Pages.'),
     ],
 }

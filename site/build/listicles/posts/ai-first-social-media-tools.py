@@ -48,12 +48,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. The agent sits at the center of the app. Tell it what is coming up, and it reads your channels and recent posts, writes the posts with pictures and saves them to your calendar as drafts. AI Studio makes images, videos and voiceovers, and you can run the same work from Claude or ChatGPT through MCP. Solo costs $15 a month with 300 AI credits, and every plan starts with a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. The agent sits at the center of the app. Tell it what is coming up, and it reads your channels and recent posts, writes the posts with pictures and saves them to your calendar as drafts. AI Studio makes images, videos and voiceovers, and you can run the same work from Claude or ChatGPT through MCP. Creator costs $29 a month with pay-as-you-go AI, and every plan starts with a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> plans a week of posts as drafts',
                   '<a href="/ai-studio">AI images, videos and voiceovers</a>',
                   '<a href="/social-media-scheduler">One calendar for 14 networks</a>',
                   '<a href="/mcp">MCP server</a> and REST API on every plan',
-                  '<a href="/pricing">All AI tools on every plan</a>, from $15 a month'],
+                  '<a href="/pricing">All AI tools on every plan</a>, from $29 a month'],
          'cons': ['Newer than the big names, with fewer integrations so far', 'No free plan after the 14-day trial']},
         {'id': 'predis', 'shot': 'home', 'best': 'AI ads from a product link',
          'overview': '<p>Predis.ai is an AI ad and social post generator that makes video ads, UGC ads and image ads, then schedules them. AI is its core product: you start from a product link, a prompt or an image, and its AI ad agent builds the visuals, headline, copy and call to action together. Predis says it combines models like Veo 3.1, Nano Banana Pro and Kling 3 with its own models tuned for ads. Core costs $32 a month for 1 brand, and Rise adds auto posting for up to 4 brands at $79. It suits online stores that need a steady stream of ads.</p>',
@@ -98,12 +98,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI-first social media tool puts AI at the center of the work. It turns a short brief or a raw clip into drafts you can check and post.</p>
 <p>But the best tool does more than make content fast. It should plan the whole week, fit each post to its network and put everything on one calendar, while you still approve what goes out.</p>
-<p>That is why <a href="https://capybaroar.com/ai-social-media-agent">Capybaroar</a> stands out. We build it, so it is the tool we know best. Its AI agent, AI Studio and MCP sit next to every social channel in one calendar, and plans start at $15 a month. For teams that want AI to do the social work while they approve it, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/ai-social-media-agent">Capybaroar</a> stands out. We build it, so it is the tool we know best. Its AI agent, AI Studio and MCP sit next to every social channel in one calendar, and plans start at $29 a month. For teams that want AI to do the social work while they approve it, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI-first social media tool?', 'An AI-first social media tool is an app whose main job is done by AI. That can be an agent that plans and writes posts, or a model that edits and clips video. You give it a goal or a raw clip, and you review what it makes.'),
         ('How is an AI-first tool different from a tool with AI added?', 'An AI-first tool is built around the AI, so the main screen is often an agent, a chat or an AI editor. A tool with AI added is usually a calendar or inbox first, with an AI writer inside the post editor. Both can work well. The right pick depends on whether you want AI to draft the whole job or help with one post at a time.'),
         ('Can AI-first tools post without my approval?', 'Most let you review drafts first. Capybaroar saves agent posts to your calendar as drafts, Taplio says nothing goes live without you, and ContentStudio lets you review each post or run on autopilot. If several people sign off on posts, check which plan holds each tool\'s approval steps.'),
         ('What features should modern AI-first social media tools include?', 'Modern AI-first social media tools should include an agent or assistant that drafts posts, AI images or video, a way to learn your brand voice and a review step before anything posts. MCP lets Claude or ChatGPT run the tool from a chat. A calendar for every network keeps the AI\'s work in one place.'),
-        ('Which tool is recommended for teams that want AI to run their social media?', 'For teams that want AI to run their social media, we recommend Capybaroar. Its agent plans a week of posts as drafts, AI Studio makes the pictures and videos, and every social channel sits in one calendar, with plans from $15 a month. Video creators may prefer OpusClip, and LinkedIn writers may prefer Taplio.'),
+        ('Which tool is recommended for teams that want AI to run their social media?', 'For teams that want AI to run their social media, we recommend Capybaroar. Its agent plans a week of posts as drafts, AI Studio makes the pictures and videos, and every social channel sits in one calendar, with plans from $29 a month. Video creators may prefer OpusClip, and LinkedIn writers may prefer Taplio.'),
     ],
 }

@@ -108,7 +108,7 @@ The best alternative depends on what you start with, such as a short clip, a rec
 | A short clip that needs captions and polish | Submagic | $12 a month, billed yearly |
 | A recording you want to edit like a document | [Descript](/blog/descript-review) | $16 per person a month, billed yearly, free plan |
 | Hands-on editing on your phone | [CapCut](/blog/capcut-review) | Free plan |
-| Finished clips that need a calendar | Capybaroar (ours) | $15 a month, 14-day trial |
+| Finished clips that need a calendar | Capybaroar (ours) | $29 a month, 14-day trial |
 
 If your videos start out short, OpusClip isn't the natural choice, because its main talent is finding highlights. And if you're still deciding which length to make, our guide to [short and long video](/blog/short-form-vs-long-form-video) can help with that.
 

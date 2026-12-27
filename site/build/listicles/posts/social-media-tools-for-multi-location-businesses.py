@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every location, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a business with many locations, each location can be its own brand with its own channels, calendar, inbox and reports, and you switch between them in one click. Owners and admins run the workspace and editors write posts, and on Agency an editor can be limited to the brands they work on. Pro covers 5 brands, 30 channels and unlimited seats for $49 a month, with approval before anything goes live. Agency removes the brand limit for $99 a month, with 100 channels and reports that carry your logo.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a business with many locations, each location can be its own brand with its own channels, calendar, inbox and reports, and you switch between them in one click. Owners and admins run the workspace and editors write posts, and on Agency an editor can be limited to the brands they work on. Pro covers 5 brands, 5 channels and unlimited seats for $49 a month, with approval before anything goes live. Agency removes the brand limit for $99 a month, with 30 channels and reports that carry your logo.</p>',
          'pros': ['<a href="/brands-and-teams">A brand per location</a> with its own channels, calendar and reports',
                   '<a href="/social-media-scheduler">One calendar</a> for 14 networks',
                   '<a href="/post-approval">Approvals</a> before posts go live on Pro',

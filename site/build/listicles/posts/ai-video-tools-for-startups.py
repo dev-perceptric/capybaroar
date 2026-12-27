@@ -41,7 +41,7 @@ POST = {
             ('A social team with many accounts', ['hootsuite', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['opusclip', 'capcut', 'kapwing', 'descript', 'canva', 'zubtitle', 'veed']),
-            ('Under $20', ['capybaroar', 'submagic', 'veed', 'kapwing', 'descript', 'opusclip', 'canva', 'zubtitle', 'capcut']),
+            ('Under $20', ['submagic', 'veed', 'kapwing', 'descript', 'opusclip', 'canva', 'zubtitle', 'capcut']),
             ('$20 to $50', ['capybaroar', 'captions', 'predis', 'submagic', 'descript']),
             ('$50 or more', ['hootsuite', 'captions', 'kapwing'])]},
         {'q': 'What should happen after the edit?', 'options': [
@@ -52,12 +52,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For video, it does two things: AI Studio makes short videos from a prompt or a picture with models like Kling 3 Pro, Seedance 2.0 Fast and Veo 3.1, using AI credits, and the calendar schedules your finished clips. It does not edit your own footage, cut long videos into clips or add subtitles, so a startup will still want an editor from this list for demos. Every plan has all AI tools, and Solo costs $15 a month with 300 AI credits, while Creator adds 3 seats and 1,000 credits for $29. That makes it a strong fit for startups that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For video, it does two things: AI Studio makes short videos from a prompt or a picture with models like Kling 3 Pro, Seedance 2.0 Fast and Veo 3.1, using AI credits, and the calendar schedules your finished clips. It does not edit your own footage, cut long videos into clips or add subtitles, so a startup will still want an editor from this list for demos. Every plan has all AI tools, pay as you go, and Creator costs $29 a month for 3 channels and 3 people. That makes it a strong fit for startups that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-studio">AI Studio</a> makes videos from a prompt or a picture',
                   '<a href="/social-media-scheduler">Schedules finished clips</a> to 14 networks',
                   '<a href="/ai-social-media-agent">AI agent</a> writes the post for each video',
                   '<a href="/media-library">Media library</a> with crop and trim',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Does not edit your footage or add subtitles', 'No free plan after the 14-day trial']},
         {'id': 'opusclip', 'shot': 'home', 'best': 'Clips from webinars and demos',
          'overview': '<p>OpusClip is an AI video clipping tool that turns long videos into short clips. For a startup, that means one webinar, founder interview or long demo can become a week of Shorts, Reels and TikToks. Its ClipAnything model works on many kinds of video, including interviews and explainer videos, and each clip gets AI captions and a Virality Score. Starter costs $15 a month and auto posts clips to YouTube Shorts, TikTok and Instagram Reels, and Pro adds a social media scheduler at $14.50 a month billed yearly. The free plan gives you 60 credits a month to test it.</p>',
@@ -112,6 +112,6 @@ POST = {
         ('How can a startup make a product demo with AI?', 'Record your screen and voice with a tool like Descript, Kapwing or VEED, then let the AI clean up the cut. Descript lets you edit the video by editing the transcript, and Kapwing and VEED add subtitles. Then cut a few short clips with OpusClip and schedule them to your networks.'),
         ('Which AI video tools are free for startups?', 'Several tools have a free plan. CapCut and Canva cover basic editing, Descript gives 60 media minutes a month, Kapwing gives 10 credits with watermarked exports, OpusClip gives 60 credits a month and Zubtitle covers 2 videos a month with a watermark. Free plans often add a watermark or cap your exports.'),
         ('What features should modern AI video tools for startups include?', 'Modern AI video tools for startups should include screen recording or easy uploads, AI editing that removes mistakes, automatic captions and export sizes for each network. Brand kits keep your colors and logo on every video. The newest tools also make video from a prompt and post the finished clip for you.'),
-        ('Which tool is recommended for startups that need more than video editing?', 'For startups that want to make AI videos and post every clip on time, we recommend Capybaroar. AI Studio makes short videos from credits, the agent writes each post, and Solo schedules to 14 networks for $15 a month. Startups that edit demos may prefer Descript, and teams that turn webinars into shorts may prefer OpusClip.'),
+        ('Which tool is recommended for startups that need more than video editing?', 'For startups that want to make AI videos and post every clip on time, we recommend Capybaroar. AI Studio makes short videos from credits, the agent writes each post, and Creator schedules to 14 networks for $29 a month. Startups that edit demos may prefer Descript, and teams that turn webinars into shorts may prefer OpusClip.'),
     ],
 }

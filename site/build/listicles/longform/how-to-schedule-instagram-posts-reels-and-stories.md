@@ -30,7 +30,7 @@ You can schedule Instagram posts and Reels for free in the Instagram app, while 
 | Stories | No | Yes | Yes, one picture or video each |
 | Where you do it | On your phone | Computer or phone | In your browser |
 | Other networks | No | Facebook | 13 more |
-| Price | Free | Meta's pages we read don't mention one | From $15 a month |
+| Price | Free | Meta's pages we read don't mention one | From $29 a month |
 
 Capybaroar is our own tool, so please read the last column with that in mind. The middle column comes from guides by other companies, because we couldn't confirm every detail on Meta's own pages. If you post twice a week and only on Instagram, the app will do you fine.
 

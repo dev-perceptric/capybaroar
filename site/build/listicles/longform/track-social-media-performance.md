@@ -140,7 +140,7 @@ Once a month is enough for decisions. A quick look once a week is handy for catc
 It depends on what you want from social. If you're not sure yet, start with engagement rate, since it tells you whether the people who see your posts care about them.
 
 ### Do I need a paid tool to track social media performance?
-No. The networks' own analytics are free, and the sheet above does the rest. A tool starts to pay off when copying the numbers takes longer than thinking about them. Ours starts at [$15 a month](/pricing), and many scheduling tools include some analytics.
+No. The networks' own analytics are free, and the sheet above does the rest. A tool starts to pay off when copying the numbers takes longer than thinking about them. Ours starts at [$29 a month](/pricing), and many scheduling tools include some analytics.
 
 ### Should I compare my social media performance with competitors?
 A little, for ideas. You can only see their public likes and comments, though, and never their reach or their sales, so your own past is the fairer comparison.

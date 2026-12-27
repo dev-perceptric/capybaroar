@@ -75,7 +75,7 @@ AuthoredUp is one of the best tools for writing and studying LinkedIn posts, and
 | AuthoredUp | $16.63 a month, billed yearly | LinkedIn | Formatting and deep post analytics |
 | Taplio | $39 a month | LinkedIn | AI help with growing a personal brand |
 | Supergrow | $31 a month, billed yearly | Built for LinkedIn | AI interviews that turn into posts |
-| Capybaroar | $15 a month | 14 networks | One calendar and an AI agent for every channel |
+| Capybaroar | $29 a month | 14 networks | One calendar and an AI agent for every channel |
 
 If you write your own posts and want to get better at it, AuthoredUp is the one to try first. If you'd like AI to do more of the writing, read our reviews of [Taplio](/blog/taplio-review-features-pricing-pros-and-cons) and [Supergrow](/blog/supergrow-review) as well.
 

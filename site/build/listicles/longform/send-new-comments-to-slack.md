@@ -28,7 +28,7 @@ There are three ways to send new comments to Slack: one by one with an automatio
 | How | Make, with Instagram and Slack | n8n reading Capybaroar's Inbox | [Statusbrew](https://statusbrew.com), for example |
 | Good for | A few comments a day, or a launch | Busy accounts on several networks | Larger teams with rules and roles |
 | Setup | About an hour | About an hour | Sign up, connect, add a rule |
-| Starting price | Make is [free for 1,000 credits a month](https://www.make.com/en/pricing) | [n8n](https://n8n.io/pricing/) from $20 a month billed yearly, plus Capybaroar from $15 | $129 a month billed yearly for the plan with rules |
+| Starting price | Make is [free for 1,000 credits a month](https://www.make.com/en/pricing) | [n8n](https://n8n.io/pricing/) from $20 a month billed yearly, plus Capybaroar from $29 | $129 a month billed yearly for the plan with rules |
 
 If you get fewer than ten comments a week, you may not need any of this. Phone notifications for one person will do the job for free.
 

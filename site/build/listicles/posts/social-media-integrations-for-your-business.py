@@ -54,7 +54,7 @@ POST = {
                   '<a href="/api">REST API</a> for posts, media and analytics',
                   'Webhooks for published, failed and approved posts',
                   '<a href="/n8n">Works with n8n</a> through its MCP link',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/link-in-bio">link in bio</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/link-in-bio">link in bio</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Fewer ready-made app integrations so far', 'No free plan after the 14-day trial']},
         {'id': 'zapier', 'shot': 'home', 'best': 'Glue for 10,000+ apps',
          'overview': '<p>Zapier is an AI orchestration platform: your AI agent builds automations across 10,000+ apps and Zapier runs them. For social work, it links apps that have no direct connection, such as a form, a CRM and the tool that posts for you. Zaps run on a trigger or on a set schedule, even after you close your laptop. Add Zapier to Claude or ChatGPT, and your agent can build those workflows for you. The free plan includes two-step Zaps, and Professional starts at $19.99 a month.</p>',
@@ -103,12 +103,12 @@ POST = {
     ],
     'conclusion': '''<p>Social media integrations let your apps hand work to each other. Files, designs, links and leads reach the right place without someone copying them by hand.</p>
 <p>Pick the ones that match where your work already lives. Google Drive, Dropbox and Canva hold the media, Slack and Notion keep the team on the same page, and Shopify, HubSpot, Bitly and Linktree turn posts into sales, leads and clicks. Zapier and n8n tie the rest together.</p>
-<p>At the center you need a tool that posts. <a href="https://capybaroar.com/api">Capybaroar</a>, the tool we make, schedules to 14 networks from one calendar and connects to your other apps through MCP, a REST API and webhooks, from $15 a month.</p>''',
+<p>At the center you need a tool that posts. <a href="https://capybaroar.com/api">Capybaroar</a>, the tool we make, schedules to 14 networks from one calendar and connects to your other apps through MCP, a REST API and webhooks, from $29 a month.</p>''',
     'faqs': [
         ('What is a social media integration?', 'A social media integration connects your social media tool to another app, such as cloud storage, a design tool, a store, a CRM or a team chat. It lets files, links and data move between them, so your team does less copying and pasting.'),
         ('How do social media integrations work?', 'Some are built into the social tool, like a button that pulls files from Google Drive. Others run through an automation platform such as Zapier or n8n, which waits for an event in one app and acts in another. Tools with an API, webhooks or MCP can also connect to your own code and AI assistants.'),
         ('Which integrations matter most for a small business?', 'Start with where your media lives and where your team talks. Google Drive or Dropbox for files, Canva for designs and Slack for alerts cover most daily work. Add Bitly or Linktree to track the links in your posts, and Zapier when two apps have no direct connection.'),
         ('Do I need Zapier or n8n?', 'Only when two apps have no built-in connection. Zapier is the simpler choice, with a free plan for two-step Zaps and 10,000+ apps. n8n suits technical teams, with 500+ native integrations, any API over HTTP and unlimited workflows from $20 a month billed yearly.'),
-        ('Which social media tool is recommended for connecting your business apps?', 'We recommend Capybaroar if you want one calendar for 14 networks with an MCP server, a REST API and webhooks on every plan, from $15 a month. It works with n8n through its MCP link. Teams that want social tied to a full CRM may prefer HubSpot, and those that mostly design their posts may prefer Canva.'),
+        ('Which social media tool is recommended for connecting your business apps?', 'We recommend Capybaroar if you want one calendar for 14 networks with an MCP server, a REST API and webhooks on every plan, from $29 a month. It works with n8n through its MCP link. Teams that want social tied to a full CRM may prefer HubSpot, and those that mostly design their posts may prefer Canva.'),
     ],
 }

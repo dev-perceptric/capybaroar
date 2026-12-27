@@ -36,7 +36,7 @@ POST = {
             ('Edited Reels with music and effects', ['capcut', 'canva', 'veed'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['kapwing', 'descript', 'zubtitle', 'opusclip', 'capcut', 'canva', 'veed']),
-            ('Under $20', ['submagic', 'veed', 'kapwing', 'descript', 'zubtitle', 'opusclip', 'canva', 'capcut', 'capybaroar']),
+            ('Under $20', ['submagic', 'veed', 'kapwing', 'descript', 'zubtitle', 'opusclip', 'canva', 'capcut']),
             ('$20 to $80', ['captions', 'submagic', 'kapwing', 'agorapulse', 'capybaroar'])]},
         {'q': 'What matters most after the captions?', 'options': [
             ('Translating into other languages', ['captions', 'veed', 'kapwing', 'opusclip']),
@@ -91,12 +91,12 @@ POST = {
          'pros': ['Archie turns long videos into captioned clips', 'Video subtitles upload', 'One inbox for messages and comments', 'MCP for Claude, ChatGPT and Copilot Studio', '30-day free trial, no card'],
          'cons': ['Per-user pricing can grow with the team', 'Caption styles may be fewer than in video editors', 'X may cost extra as an add-on']},
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not add subtitles or captions to videos, so it sits last here. It fits after the tools above: once your clip has its subtitles, Capybaroar schedules the finished Reels, Shorts and TikToks, and crop and trim fits each video to each network. On every plan, AI Studio makes videos, voiceovers and music from credits, and the agent writes the post that goes with each clip. Solo costs $15 a month after a 14-day free trial, which makes it a good partner for any subtitle tool when you want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not add subtitles or captions to videos, so it sits last here. It fits after the tools above: once your clip has its subtitles, Capybaroar schedules the finished Reels, Shorts and TikToks, and crop and trim fits each video to each network. On every plan, AI Studio makes videos, voiceovers and music from credits, and the agent writes the post that goes with each clip. Creator costs $29 a month after a 14-day free trial, which makes it a good partner for any subtitle tool when you want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">Schedules Reels, Shorts and TikToks</a> to 14 networks',
                   '<a href="/ai-studio">AI Studio</a> makes videos, voiceovers and music',
                   '<a href="/ai-social-media-agent">AI agent</a> writes the post for each clip',
                   '<a href="/media-library">Media library</a> with crop and trim for video',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Does not add subtitles or captions to videos', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>An AI subtitle generator puts the words of your clip on screen in minutes. It makes short videos easy to follow with the sound off and saves the time you would spend typing and timing each line.</p>
@@ -107,6 +107,6 @@ POST = {
         ('How do AI subtitle generators work?', 'AI subtitle generators first turn the audio into a transcript. Then they split the words into short lines and time each line to the voice. You fix any mistakes in an editor, choose a font and style, and export. Some tools, such as Zubtitle, also let you download a .srt file.'),
         ('Which AI subtitle generators have a free plan?', 'Several tools let you start free. Kapwing includes up to 10 minutes of auto-subtitling with watermarked exports, Descript gives 60 media minutes a month and Zubtitle covers 2 videos a month with a watermark. OpusClip has 60 free credits a month, and CapCut and Canva both have free plans.'),
         ('What features should modern AI subtitle generators include?', 'Modern AI subtitle generators should include accurate automatic captions, easy word fixes, a choice of caption styles and export sizes for Reels, Shorts and TikTok. Translation helps if your audience speaks more than one language. Brand kits keep your fonts and colors the same on every clip.'),
-        ('Which tool is recommended for creators who need more than subtitles?', 'For creators who need more than subtitles, we recommend Capybaroar. It leaves the captions to a subtitle tool and schedules your finished Reels, Shorts and TikToks to 14 networks from one calendar, with an AI agent that writes each post, from $15 a month. Creators who want captions added automatically may prefer Submagic, and creators who subtitle in many languages may prefer Captions.'),
+        ('Which tool is recommended for creators who need more than subtitles?', 'For creators who need more than subtitles, we recommend Capybaroar. It leaves the captions to a subtitle tool and schedules your finished Reels, Shorts and TikToks to 14 networks from one calendar, with an AI agent that writes each post, from $29 a month. Creators who want captions added automatically may prefer Submagic, and creators who subtitle in many languages may prefer Captions.'),
     ],
 }

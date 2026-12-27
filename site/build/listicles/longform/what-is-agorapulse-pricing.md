@@ -85,15 +85,15 @@ Agorapulse can be worth the price when several people share the replies. The inb
 
 For a small team whose main job is getting posts out, the sum looks different. Here's how three people with 10 accounts would compare:
 
-| | Agorapulse Standard | Capybaroar Creator |
+| | Agorapulse Standard | Capybaroar Agency |
 |---|---|---|
-| US dollars a month for 3 people | 237 (3 x 79) | 29 |
-| Accounts included | 10 | 10 |
+| US dollars a month for 3 people | 237 (3 x 79) | 99 |
+| Accounts included | 10 | 30 |
 | Direct messages in the inbox | Yes | Mastodon only for now |
 | Reddit and Google Business Profile | Yes | No |
 | Moderation rules and saved replies | On Advanced | No |
 
-Capybaroar has a flat price for each plan, and approvals and client reports start on Pro at $49 a month with unlimited members. Agorapulse does much more with incoming messages, and we cost less when planning and posting is most of the job. Everything we include is on our [pricing page](/pricing).
+Capybaroar has a flat price for each plan, and approvals and client reports start on Pro at $49 a month with 5 channels and unlimited members. Agorapulse does much more with incoming messages, and we cost less when planning and posting is most of the job. Everything we include is on our [pricing page](/pricing).
 
 ::capy inbox | Comments from several networks in one inbox | Answer comments and mentions from Instagram, Facebook, LinkedIn Pages, YouTube and more, with a suggested reply when you're short on words. | /social-media-inbox | See the inbox
 

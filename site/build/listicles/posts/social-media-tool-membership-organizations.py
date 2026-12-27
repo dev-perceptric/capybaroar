@@ -43,7 +43,7 @@ POST = {
             ('A few', ['capybaroar', 'metricool', 'sendible', 'planable']),
             ('Many chapters', ['capybaroar', 'sendible', 'metricool'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $25', ['capybaroar', 'buffer', 'metricool', 'canva', 'planable']),
+            ('Free or under $25', ['buffer', 'metricool', 'canva', 'planable']),
             ('$25 to $100', ['capybaroar', 'loomly', 'sendible', 'socialbee', 'agorapulse', 'sprout', 'hootsuite']),
             ('A custom quote is fine', ['everyonesocial'])]},
     ],

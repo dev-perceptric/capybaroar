@@ -84,7 +84,7 @@ You can do everything above with only your phone, and these four tools help when
 
 ### 9. Capybaroar for posting regularly
 
-This one is ours. Capybaroar holds your posts for every network on one calendar and sends them out at [times you choose once](/posting-queue), so you can keep up strategy 2 even in a busy week. After ten posts have results, it also suggests the hours that work for you. It starts at $15 a month with a 14-day trial, and if you only have three accounts or fewer, [Buffer](https://buffer.com) has a free plan that may be all you need.
+This one is ours. Capybaroar holds your posts for every network on one calendar and sends them out at [times you choose once](/posting-queue), so you can keep up strategy 2 even in a busy week. After ten posts have results, it also suggests the hours that work for you. It starts at $29 a month with a 14-day trial, and if you only have three accounts or fewer, [Buffer](https://buffer.com) has a free plan that may be all you need.
 
 ::capy week | See your week before it happens | Capybaroar shows every network side by side, so you'll notice when Thursday is empty or when two posts say the same thing. | /instagram-post-scheduler | See Instagram scheduling
 

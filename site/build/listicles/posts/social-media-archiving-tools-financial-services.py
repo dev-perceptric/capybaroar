@@ -101,7 +101,7 @@ POST = {
                   '<a href="/brands-and-teams">Roles</a> for who writes and who approves',
                   '<a href="/linkedin-post-scheduler">LinkedIn profile and Page</a> next to 13 other networks',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts for your review',
-                  '<a href="/pricing">Solo plan</a> at $15 with the <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with the <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not an archive, so you need one of the tools above alongside it', 'Approvals need Pro at $49 a month']},
     ],
     'conclusion': '''<p>A social media archiving tool keeps a record of what your firm posts and receives, so you can answer an exam or a legal request without digging through screenshots. The best ones capture comments and messages too, keep edits and deletions, and let compliance search it all in one place.</p>

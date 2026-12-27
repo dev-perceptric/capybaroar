@@ -40,7 +40,7 @@ POST = {
         {'q': 'What can you spend each month?', 'options': [
             ('Nothing for now', ['carlbot', 'dyno', 'arcane', 'apollo', 'tickettool', 'statbot']),
             ('Under $10', ['wick', 'sesh', 'tickettool', 'arcane', 'apollo', 'dyno']),
-            ('$10 to $25', ['mee6', 'capybaroar', 'zapier', 'n8n', 'sesh'])]},
+            ('$10 to $25', ['mee6', 'zapier', 'n8n', 'sesh'])]},
         {'q': 'What else should the tool do?', 'options': [
             ('Levels and XP', ['arcane', 'mee6', 'statbot']),
             ('YouTube or Twitch alerts', ['mee6', 'dyno', 'carlbot', 'zapier']),
@@ -98,17 +98,17 @@ POST = {
                   '<a href="/social-media-scheduler">One calendar</a> for Discord and your other networks',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts the week for review',
                   '<a href="/mcp">MCP</a> lets Claude or ChatGPT save Discord drafts',
-                  '<a href="/pricing">Solo plan</a> at $15 after a 14-day free trial'],
+                  '<a href="/pricing">Creator plan</a> at $29 after a 14-day free trial'],
          'cons': ['No moderation, roles, tickets or member stats', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>Discord community management tools take care of the work that keeps a server healthy. MEE6, Carl-bot and Dyno cover most jobs in one bot, while Wick focuses on security and Ticket Tool on support.</p>
 <p>Events and numbers need their own tools. Sesh and Apollo handle RSVPs and reminders, Arcane and Statbot reward and measure activity, and Zapier and n8n connect Discord to the rest of your apps.</p>
-<p>Announcements are where <a href="https://capybaroar.com/discord-message-scheduler">Capybaroar</a>, our own product, can help. It schedules posts to any Discord channel through a webhook and sends the same update to your other networks from one calendar, with an AI agent that drafts each post for review. It does no moderation, roles, tickets or stats, so pair it with a bot above. Solo costs $15 a month after a 14-day free trial with no card.</p>''',
+<p>Announcements are where <a href="https://capybaroar.com/discord-message-scheduler">Capybaroar</a>, our own product, can help. It schedules posts to any Discord channel through a webhook and sends the same update to your other networks from one calendar, with an AI agent that drafts each post for review. It does no moderation, roles, tickets or stats, so pair it with a bot above. Creator costs $29 a month after a 14-day free trial with no card.</p>''',
     'faqs': [
         ('What is a Discord community management tool?', 'A Discord community management tool is a bot or app that helps you run a server. Bots like MEE6, Carl-bot and Dyno moderate chat, welcome members and hand out roles, while others focus on one job, like Ticket Tool for support, Sesh and Apollo for events or Statbot for stats. Apps like Zapier and n8n connect Discord to your other tools.'),
         ('Which Discord bot is best for moderation?', 'Carl-bot and Dyno are strong all-round picks. Carl-bot blocks bad links, spam, mass mentions and slurs, with per-rule punishments, and Dyno lists automod on its free plan. Wick focuses on security, with advanced anti raid and anti nuke on Premium at $5 a month.'),
         ('Are Discord community bots free?', 'Most have a free version. Dyno, Carl-bot, Arcane, Apollo, Ticket Tool, Sesh and MEE6 show a free plan or tier, and paid plans on this list run from $5 a month for Wick Premium to $24.99 a month for sesh Pro. Carl-bot and Statbot did not show premium prices on the pages we checked.'),
         ('Can I schedule announcements to a Discord channel?', 'Yes. Capybaroar posts scheduled announcements to any Discord channel through a webhook, with no bot to install. Zapier can send daily messages or new RSS items to Discord channels, and Apollo can queue a month of event posts ahead of time.'),
-        ('Which tool is recommended for posting Discord announcements with your other social media?', 'For posting Discord announcements next to your other social media, we recommend Capybaroar, our own product. It schedules posts to Discord and your other networks from one calendar, with an AI agent that drafts them for review, from $15 a month after a 14-day trial with no card. For moderation, Carl-bot is a strong free pick, and servers that run many events may prefer Apollo.'),
+        ('Which tool is recommended for posting Discord announcements with your other social media?', 'For posting Discord announcements next to your other social media, we recommend Capybaroar, our own product. It schedules posts to Discord and your other networks from one calendar, with an AI agent that drafts them for review, from $29 a month after a 14-day trial with no card. For moderation, Carl-bot is a strong free pick, and servers that run many events may prefer Apollo.'),
     ],
 }

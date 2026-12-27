@@ -51,7 +51,7 @@ Within the second group, tools differ quite a bit in what they collect. These de
 | [Metricool](https://metricool.com) | Messages and comments, with X as a paid extra | From $20 a month, billed yearly |
 | [Iconosquare](https://www.iconosquare.com) | Comments, DMs and mentions, from its Launch plan | From $39 a month for Launch, billed yearly |
 | [Pallyy](https://pallyy.com) | DMs, comments and reviews on paid plans | From $25 a month |
-| [Capybaroar](/social-media-inbox) | Comments and replies from seven networks. Direct messages from Mastodon only for now | From $15 a month |
+| [Capybaroar](/social-media-inbox) | Comments and replies from seven networks. Direct messages from Mastodon only for now | From $29 a month |
 
 Capybaroar is our own tool, so weigh that as you read. If you need Instagram DMs and Messenger inside the same list today, one of the other four will suit you better. Ours is a good choice when comments are the bigger pile and you'd like your posts, replies and results in one place.
 

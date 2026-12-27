@@ -85,7 +85,7 @@ Four of these five AI infographic makers have a free plan: Canva, Visme, PostNit
 
 | Tool | What it does with your data | Price |
 |---|---|---|
-| Capybaroar | CapyInfographic designs a graphic in your brand look and draws the words as text, so they're spelled right | From $15 a month; 14 or 24 credits each |
+| Capybaroar | CapyInfographic designs a graphic in your brand look and draws the words as text, so they're spelled right | From $29 a month; 14 or 24 credits each |
 | Canva | More than 1.6 million templates to edit yourself, plus AI helpers | Free plan; Pro US$18 a month |
 | Visme | You paste your content and it designs the layout around it | Free plan; from $12.25 per person a month, billed yearly |
 | PostNitro | Splits your points into a designed carousel | Free plan; from $15 a month |

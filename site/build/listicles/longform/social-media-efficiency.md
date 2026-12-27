@@ -95,7 +95,7 @@ A scheduling tool helps most with doing similar jobs together, deciding your pos
 
 It won't measure your hours, so keep that note going by hand. For the other half of the formula, Capybaroar's [Analytics screen](/social-media-analytics) shows engagements by channel, and how video, pictures and text compare, for the last 7, 30 or 90 days.
 
-If you have one or two channels and post twice a week, the networks' own free schedulers may be plenty. Capybaroar starts at $15 a month, and it makes more sense when the same small chores repeat across several channels.
+If you have one or two channels and post twice a week, the networks' own free schedulers may be plenty. Capybaroar starts at $29 a month, and it makes more sense when the same small chores repeat across several channels.
 
 ::capy composer | Write once, adjust for each network | Keep one draft, change the text where a network needs it, and send it to the next free slot in your queue. | /social-media-automation | See what you can automate
 

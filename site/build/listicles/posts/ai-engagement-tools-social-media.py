@@ -47,13 +47,13 @@ POST = {
             ('A small team', ['capybaroar', 'loomly', 'socialpilot', 'sendible']),
             ('A care team that routes messages', ['hootsuite', 'sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Under $20', ['capybaroar', 'hypefury', 'metricool', 'zoho']),
+            ('Under $20', ['hypefury', 'metricool', 'zoho']),
             ('$20 to $80', ['capybaroar', 'socialpilot', 'loomly', 'sendible', 'vistasocial', 'taplio', 'zoho']),
             ('A price per user for a team', ['hootsuite', 'sprout', 'agorapulse'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Its inbox brings comments, replies, mentions and messages from your channels into one list, and a suggested reply drafts an answer that reads the whole thread. You edit it, send it and mark the thread done, while a count in the sidebar shows anything new. You can also like good comments and hide spam where the network allows it. The inbox, suggested replies and analytics come on every plan, from $15 a month.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Its inbox brings comments, replies, mentions and messages from your channels into one list, and a suggested reply drafts an answer that reads the whole thread. You edit it, send it and mark the thread done, while a count in the sidebar shows anything new. You can also like good comments and hide spam where the network allows it. The inbox, suggested replies and analytics come on every plan, from $29 a month.</p>',
          'pros': ['<a href="/social-media-inbox">One inbox</a> for comments, mentions and messages',
                   '<a href="/pricing">Suggested replies</a> on every plan',
                   'Like and hide comments from the inbox',
@@ -107,12 +107,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI engagement tool for social media keeps every comment and DM in view. It drafts replies and sends set DMs, so fewer people wait for an answer.</p>
 <p>The best tool also fits the way you already work. It should cover the networks where your audience talks and let you edit every AI reply before it goes out.</p>
-<p>That is why <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, stands out. Its inbox and suggested replies come on every plan from $15 a month, next to every social channel in one calendar. For teams that want to post and reply in one place, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, stands out. Its inbox and suggested replies come on every plan from $29 a month, next to every social channel in one calendar. For teams that want to post and reply in one place, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI engagement tool for social media?', 'An AI engagement tool for social media is an app that helps you answer comments, messages and mentions. It gathers them into one inbox, and its AI suggests replies, tags the mood of messages or sends a DM when someone comments a keyword you choose.'),
         ('How do AI engagement tools suggest replies?', 'The tool reads the comment or message, and often the whole thread, then drafts an answer. You edit the draft and send it yourself. Most tools keep a person in charge, so nothing goes out until you press send.'),
         ('What is the difference between suggested replies and auto DMs?', 'A suggested reply is a draft that waits for you to check and send it. An auto DM goes out on its own when a rule is met, such as someone commenting a keyword on your post. Suggested replies suit real questions, and auto DMs suit sending a link or a freebie to many people.'),
         ('What features should an AI engagement tool include?', 'Look for one inbox that covers the networks your audience uses, suggested replies you can edit, saved replies for common questions and a way to mark threads done. Teams also need assignments. Auto DMs and keyword listening help creators who run promotions or want to join new conversations.'),
-        ('Which AI engagement tool is recommended for social media?', 'For most brands and small teams, we recommend Capybaroar. Its inbox gathers comments, mentions and messages in one list, suggests replies that read the thread and comes on every plan from $15 a month, next to every social channel in one calendar. Creators who want keyword auto DMs may prefer Hypefury, and large care teams may prefer Agorapulse.'),
+        ('Which AI engagement tool is recommended for social media?', 'For most brands and small teams, we recommend Capybaroar. Its inbox gathers comments, mentions and messages in one list, suggests replies that read the thread and comes on every plan from $29 a month, next to every social channel in one calendar. Creators who want keyword auto DMs may prefer Hypefury, and large care teams may prefer Agorapulse.'),
     ],
 }

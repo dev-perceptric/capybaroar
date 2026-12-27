@@ -55,7 +55,7 @@ POST = {
                   '<a href="/brands-and-teams">5 brands</a> for the bank and its recruiting accounts',
                   '<a href="/linkedin-post-scheduler">LinkedIn Page posts</a> with a first comment',
                   '<a href="/social-media-inbox">One inbox</a> for comments on your posts',
-                  'Unpost from every network in one step, from <a href="/pricing">$15</a>'],
+                  'Unpost from every network in one step, from <a href="/pricing">$29</a>'],
          'cons': ['Not an archive for banker messages', 'Approvals need Pro at $49 a month']},
         {'id': 'sprinklr', 'shot': 'home', 'best': 'Global teams on one platform',
          'overview': '<p>Sprinklr is an AI-native unified customer experience (Unified-CXM) platform, with suites for insights, marketing, social and service. It fits a global bank with comms, marketing and service teams in many countries, since Sprinklr Social reaches, engages and listens across 30+ digital and social channels. Sprinklr Insights pulls real-time consumer and market insight from millions of online conversations, which helps the comms team see how a headline lands. Workflows help teams route, assign and govern work across the platform, and its site lists financial services among its industries. Prices are not shown, so you contact sales or book a demo.</p>',

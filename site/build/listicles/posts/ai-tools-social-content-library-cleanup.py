@@ -40,7 +40,7 @@ POST = {
             ('Rewritten by AI first', ['capybaroar', 'chatgpt', 'claude', 'planable']),
             ('Only when I pick them', ['later', 'hootsuite', 'canva', 'sprout'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'canva', 'contentstudio', 'later', 'metricool', 'chatgpt', 'claude']),
+            ('Free or under $20', ['canva', 'contentstudio', 'later', 'metricool', 'chatgpt', 'claude']),
             ('$20 to $60', ['capybaroar', 'planable', 'loomly', 'contentstudio', 'metricool']),
             ('$80 or more', ['sprout', 'hootsuite'])]},
         {'q': 'Who keeps the library tidy?', 'options': [
@@ -50,12 +50,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, and its media library keeps every picture and video ready to reuse. You upload a file once, crop it, trim it and add alt text, and the pictures and videos you make with AI land in the same library. Evergreen posts send your best posts out again every 1 to 26 weeks as a fresh copy in your queue, and AI Studio rewrites an old post with Claude in one click. Solo costs $15 a month with the agent, AI Studio and MCP, so Claude or ChatGPT can find a top post and schedule it again. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, and its media library keeps every picture and video ready to reuse. You upload a file once, crop it, trim it and add alt text, and the pictures and videos you make with AI land in the same library. Evergreen posts send your best posts out again every 1 to 26 weeks as a fresh copy in your queue, and AI Studio rewrites an old post with Claude in one click. Creator costs $29 a month with the agent, AI Studio and MCP, so Claude or ChatGPT can find a top post and schedule it again. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/media-library">Media library</a> with crop, trim and alt text',
                   '<a href="/social-media-automation">Evergreen posts</a> every 1 to 26 weeks',
                   '<a href="/ai-studio">AI Studio</a> rewrites old posts with Claude',
                   '<a href="/mcp">MCP server</a> to find and reuse top posts from Claude',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Media library may feel basic next to tools with labels', 'No free plan after the 14-day trial']},
         {'id': 'canva', 'shot': 'home', 'best': 'Reusing old designs',
          'overview': '<p>Canva is an online design tool for social posts, videos and presentations, with AI built in. It fits library cleanup when most of your old content is graphics, since you can save designs as templates and use them again. Pro adds AI tools to resize, translate and remove backgrounds, so an old design can fit a new network, and Magic Eraser cleans up photos. Storage grows from 5GB on the free plan to 100GB on Pro, which costs US$18 a month for one person. Brand Kits keep every reused design on brand.</p>',
@@ -106,6 +106,6 @@ POST = {
         ('How do AI tools help you reuse old social media posts?', 'AI tools help you reuse old posts in a few ways. Analytics show which posts did best, evergreen tools send those posts out again on a schedule, and AI rewrites the caption so it fits a new network or season. Some tools also connect through MCP, so an assistant can find a top post and queue a fresh copy.'),
         ('How often should I repost evergreen content?', 'Evergreen posts are posts that stay useful, like a how-to or a product guide. Most tools let you pick how often they come back; Capybaroar, for example, repeats a post every 1 to 26 weeks. Space repeats far enough apart that followers see new posts in between, and refresh the caption each time.'),
         ('What features should a content library tool include?', 'A content library tool should include one place for pictures and videos, labels or tags for posts and a way to find your best posts by results. Evergreen reposting and AI rewrites put old work back to use. Alt text and simple crop or trim tools make each file ready for every network.'),
-        ('Which tool is recommended for cleaning up a social media content library?', 'For cleaning up a social media content library, we recommend Capybaroar. Its media library keeps every picture and video ready to reuse, evergreen posts send your best work out again, and AI Studio rewrites old posts with Claude, starting at $15 a month. Teams with lots of designs may prefer Canva, and teams that want labels with approvals may prefer Planable.'),
+        ('Which tool is recommended for cleaning up a social media content library?', 'For cleaning up a social media content library, we recommend Capybaroar. Its media library keeps every picture and video ready to reuse, evergreen posts send your best work out again, and AI Studio rewrites old posts with Claude, starting at $29 a month. Teams with lots of designs may prefer Canva, and teams that want labels with approvals may prefer Planable.'),
     ],
 }

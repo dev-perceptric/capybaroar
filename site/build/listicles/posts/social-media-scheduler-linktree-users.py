@@ -38,7 +38,7 @@ POST = {
             ('Many networks at once', ['capybaroar', 'buffer', 'metricool', 'vistasocial']),
             ('Instagram with paid ads', ['sked', 'hootsuite', 'metricool'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['linktree', 'buffer', 'publer', 'metricool', 'capybaroar']),
+            ('Free or under $20', ['linktree', 'buffer', 'publer', 'metricool']),
             ('$20 to $60', ['capybaroar', 'later', 'pallyy', 'socialchamp', 'sked']),
             ('$60 and up', ['hootsuite', 'vistasocial', 'capybaroar'])]},
         {'q': 'What matters most on the page?', 'options': [
@@ -49,12 +49,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Link in bio with every plan',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It fits Linktree users who want the posts and the link in bio page in one tool. The page is built from blocks, such as links, text, social icons, videos, your latest posts and an email button. You can give a link a start and end time, and you see views and clicks for each link and where your visitors come from. The page comes with every plan, from $15 a month on Solo after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It fits Linktree users who want the posts and the link in bio page in one tool. The page is built from blocks, such as links, text, social icons, videos, your latest posts and an email button. You can give a link a start and end time, and you see views and clicks for each link and where your visitors come from. The page comes with every plan, from $29 a month on Creator after a 14-day free trial.</p>',
          'pros': ['<a href="/link-in-bio">Link in bio page</a> with views and clicks per link',
                   'Links that start and stop on their own dates',
                   '<a href="/social-media-scheduler">Scheduling for 14 networks</a> from one calendar',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts that point to your page',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">the inbox</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-inbox">the inbox</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No shop or product sales built into the page', 'No free plan after the 14-day trial']},
         {'id': 'linktree', 'shot': 'pricing', 'best': 'Keep your Linktree, add a planner',
          'overview': '<p>Linktree is a link in bio tool that puts everything you create, curate and sell in one link, and its site says 70M+ people use it. If you want to keep your page, you may not need a second app. Its Social Planner auto-posts to Instagram, Facebook, TikTok, LinkedIn, Pinterest and YouTube Shorts, and it lets you preview your Instagram grid before you post. The pricing page lists social media scheduling and unlimited Instagram auto-replies on Premium at $30 a month billed yearly, while the Social Planner page says the free plan includes essential scheduling tools. It suits creators who want to keep their page and add a simple planner.</p>',
@@ -105,6 +105,6 @@ POST = {
         ('Can Linktree schedule social media posts?', 'Yes. Linktree has a Social Planner that auto-posts to Instagram, Facebook, TikTok, LinkedIn, Pinterest and YouTube Shorts. Its pricing page lists social media scheduling on Premium at $30 a month billed yearly, and its Social Planner page says the free plan includes essential scheduling tools.'),
         ('Should I keep Linktree or switch to a scheduler with a link in bio page?', 'Keep Linktree if you use its shop, email sign-ups or paid products. Switch if you mostly share links to your posts, videos and site, because many schedulers include a link in bio page in the same plan. Later, Metricool, Pallyy and Sked Social all list a link in bio page with their scheduler.'),
         ('Which schedulers have their own link in bio page?', 'Capybaroar, Later, Metricool, Publer, Pallyy, Vista Social, Sked Social and Social Champ list a link in bio page on their plans. Buffer has a Start Page, and Hootsuite has Hootbio on paid plans. Each page can hold your links, and most show how many people click them.'),
-        ('Which scheduler is recommended for Linktree users?', 'For Linktree users who want posts and links in one tool, we recommend Capybaroar. It includes a link in bio page with click counts and timed links, an AI agent and one calendar for 14 networks, from $15 a month. Creators who want to keep their page may prefer Linktree\'s own Social Planner, and Instagram-first brands may prefer Later.'),
+        ('Which scheduler is recommended for Linktree users?', 'For Linktree users who want posts and links in one tool, we recommend Capybaroar. It includes a link in bio page with click counts and timed links, an AI agent and one calendar for 14 networks, from $29 a month. Creators who want to keep their page may prefer Linktree\'s own Social Planner, and Instagram-first brands may prefer Later.'),
     ],
 }

@@ -111,7 +111,7 @@ If a term on the screen puzzles you along the way, [how to read your analytics d
 ## FAQ
 
 ### Which Capybaroar plan do I need for AI analytics?
-Any of them. Analytics and the agent come with every Capybaroar plan, from Solo at $15 a month. The plans differ in how many AI credits you get each month.
+Any of them. Analytics and the agent come with every Capybaroar plan, from Creator at $29 a month. Looking at your analytics costs nothing extra, and the agent's work is pay as you go.
 
 ### Can the AI agent analyze my competitors?
 No. It reads the channels you've connected, and Capybaroar doesn't track other companies' accounts.

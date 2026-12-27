@@ -86,11 +86,11 @@ Zoho Social's strengths are its low price and long list of networks, and its mai
 
 ## Zoho Social vs Capybaroar
 
-Zoho Social and Capybaroar are close in price for one brand: Zoho Standard is $10 a month and our Solo plan is $12, both on yearly billing.
+Zoho Social costs less than Capybaroar for one brand: Zoho Standard is $10 a month and our Creator plan is $23, both on yearly billing.
 
 Zoho gives you a phone app, WhatsApp, Google Business Profile and that link to your customer list. We don't have those. If you'd use even two of them, go with Zoho.
 
-What you'd get from Capybaroar is more help with the writing and more room to grow. An AI agent plans a week of posts from one message, every plan has an [inbox for comments](/social-media-inbox), and your posts can start in Claude or ChatGPT. If you keep several brands in one account, it's also cheaper: Pro is $49 a month, or $39 on yearly billing, for 5 brands and unlimited people. Three brands on Zoho Premium would be $79 a month, billed yearly.
+What you'd get from Capybaroar is more help with the writing and more room to grow. An AI agent plans a week of posts from one message, every plan has an [inbox for comments](/social-media-inbox), and your posts can start in Claude or ChatGPT. If you keep several small brands in one account, it can also be cheaper: Pro is $49 a month, or $39 on yearly billing, for 5 brands, 5 channels and unlimited people. Three brands on Zoho Premium would be $79 a month, billed yearly.
 
 ::capy analytics | Social media analytics on every plan | See the reach and engagement of your posts and your best times to post, for every brand you run. | /social-media-analytics | See the numbers you'd get
 

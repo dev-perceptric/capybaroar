@@ -123,7 +123,7 @@ Try to change one of them at a time and give it a full month. That's slower than
 
 You can track social media performance for most of your channels on one screen in Capybaroar, which is our own tool. Its [Analytics screen](/social-media-analytics) shows posts out, reach, engagements and engagement rate for the last 7, 30 or 90 days. Below that you'll find your top posts, how video, pictures and text compare, and your best hours once 10 posts have results.
 
-You can also ask Capybaroar's AI agent in plain words, for example "Which posts did best on Instagram this month, and what do they have in common?". It reads your results and can draft the next posts for you to check. The agent uses AI credits, which come with every plan.
+You can also ask Capybaroar's AI agent in plain words, for example "Which posts did best on Instagram this month, and what do they have in common?". It reads your results and can draft the next posts for you to check. The agent is on every plan and uses AI credits, which are pay as you go.
 
 A few numbers are missing. TikTok posts have no results in Capybaroar yet, and bookings live in your own system. Personal LinkedIn profiles only send likes and comments.
 

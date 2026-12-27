@@ -92,11 +92,11 @@ For one brand with eight accounts, each on a different network, Later Starter co
 |---|---|---|
 | Later Starter | $18.75, billed yearly | 30 posts per profile, 1 person, no inbox |
 | Buffer Essentials | $40, billed yearly | $5 for each of 8 channels |
-| Capybaroar Creator | $29 | Up to 10 channels, unlimited posts, 3 people, comment inbox |
+| Capybaroar Agency | $79, billed yearly | Up to 30 channels, unlimited posts and people, comment inbox |
 
 For a brand that posts about once a day, that's a fair deal. Later is also the one to pick if Snapchat is on your list, since neither Buffer nor Capybaroar lists it.
 
-The answer changes when you post more or add a teammate. Someone who posts three times a day, or shares the work with a partner, would need Later Growth at $37.50. At that point Capybaroar's $29 covers more people and more posts, plus networks such as X and Bluesky. You can compare each plan on our [pricing page](/pricing).
+The answer changes when you post more or add a teammate. Someone who posts three times a day, or shares the work with a partner, would need Later Growth at $37.50. If you only need three of those accounts, Capybaroar's Creator plan at $29 covers three people and unlimited posts, plus networks such as X and Bluesky. For all eight, Later still costs less. You can compare each plan on our [pricing page](/pricing).
 
 ::capy calendar | Unlimited posts on every plan | Fill the month as much as you like. The number of posts never changes your price, and everyone on your plan sees the same calendar. | /social-media-calendar | See the calendar
 

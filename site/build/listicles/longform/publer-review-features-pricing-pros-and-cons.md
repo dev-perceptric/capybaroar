@@ -76,7 +76,7 @@ Publer's biggest pro is its low price for a few accounts, and its biggest con is
 
 **Pros**
 
-- **It's cheap when you're small.** One account on Professional is $5 a month, which is a third of the price of our own smallest plan.
+- **It's cheap when you're small.** One account on Professional is $5 a month, which is about a sixth of the price of our own smallest plan.
 - **Small chores are taken care of.** It can put your logo on photos, add the same sign-off to every post, or delete a post after a set time. There's a browser extension, and Canva is built in.
 - **People like the phone app.** In December 2026 it had 4.7 out of 5 on both the App Store and Google Play. The app also has free tools such as a video downloader, so some of those ratings may come from people who don't schedule posts with it.
 
@@ -90,23 +90,23 @@ Publer's biggest pro is its low price for a few accounts, and its biggest con is
 
 ## Publer vs Capybaroar
 
-Publer is cheaper for one or two accounts on Professional, and Capybaroar is cheaper from four accounts up.
+Publer Professional is cheaper if you only need to post, and Capybaroar costs about the same as Publer Business, with everyone on your team included.
 
 | | Publer Professional | Publer Business | Capybaroar |
 |---|---|---|---|
-| 5 accounts, one person | $25 a month | $50 a month | $15 a month |
-| 10 accounts, one person | $45 a month | $90 a month | $29 a month, up to 3 people |
+| 5 accounts, one person | $25 a month | $50 a month | $49 a month, unlimited people |
+| 10 accounts, one person | $45 a month | $90 a month | $99 a month, unlimited people |
 | Free plan | Yes | Yes | No, a 14-day trial |
 | Analytics | No | Yes | Yes |
 | Works from Claude or ChatGPT | No | Yes | Yes |
 | Google Business Profile | Yes | Yes | No |
 | Phone app | Yes | Yes | No |
 
-Those are the month-to-month prices. With three accounts, Publer Professional costs the same $15 as our Solo plan. After that a [flat price](/pricing) comes out ahead, and the gap is widest when you need analytics too, because Publer keeps those on Business.
+Those are the month-to-month prices. Our [flat price](/pricing) makes most sense when a few people work together or you need analytics, because Publer charges for each teammate and keeps analytics on Business. If you work alone and only post, Professional is the better deal.
 
 Publer is still the better choice for a local shop that depends on its Google profile, or for anyone who plans posts from a phone. Capybaroar doesn't do either of those today.
 
-::capy week | Ten channels without counting | The Creator plan has room for 10 channels and 3 people, so you can add an account without doing the sums again. | /social-media-calendar | See the calendar
+::capy week | One price for everyone on your team | The Pro plan has room for 5 channels and as many people as you like, so a new teammate doesn't change the bill. | /social-media-calendar | See the calendar
 
 ::product arrowsterr | Publer can post articles to WordPress for you, and this helps you choose articles that people are already searching for.
 

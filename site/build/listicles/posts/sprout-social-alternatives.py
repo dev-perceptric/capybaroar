@@ -39,7 +39,7 @@ POST = {
             ('Approvals', ['capybaroar', 'loomly', 'socialpilot']),
             ('Publishing', ['capybaroar', 'buffer', 'publer'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'zoho', 'iconosquare']),
+            ('Free or under $20', ['buffer', 'publer', 'zoho', 'iconosquare']),
             ('$20 to $60', ['capybaroar', 'metricool', 'socialpilot', 'loomly', 'sendible']),
             ('$60 to $200', ['agorapulse', 'vistasocial', 'hootsuite', 'capybaroar'])]},
         {'q': 'How many brands do you run?', 'options': [
@@ -54,7 +54,7 @@ POST = {
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
                   '<a href="/client-reports">Reports by link, PDF or email</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts posts for review',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Not a full customer care suite']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Inbox plus brand monitoring',
          'overview': '<p>Hootsuite is one of the most popular Sprout Social alternatives for brand teams that want monitoring and an inbox on every plan. Standard costs $99 per user a month billed yearly for up to 10 social accounts, where Sprout\'s lower plans stop at 5 profiles. Wisdom AI drafts posts and images, and MCP connectors link it to ChatGPT, Claude, Copilot and Gemini. This makes it a common choice for social media pros who want the inbox on the first plan.</p>',

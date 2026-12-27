@@ -73,15 +73,15 @@ If a subscription runs out, your data stays for up to 90 days and is then delete
 
 ## ContentStudio vs Capybaroar Pricing
 
-Capybaroar costs less than ContentStudio at the start: $15 a month for one person with 5 accounts, compared with $29 month to month. The inbox is already included in ours.
+ContentStudio and Capybaroar both start at $29 month to month. Theirs covers one person with 5 accounts, and ours covers three people with 3 accounts. The inbox is already included in ours.
 
 ::facts contentstudio, capybaroar
 
-The gap grows with your team. Three people with 10 accounts pay $29 a month with us, while on ContentStudio they'd need Advanced plus one extra person, which is $79 month to month. Client approvals and reports are on our [Pro plan](/pricing) at $49, with 30 accounts and unlimited people.
+The number of accounts decides the rest. Three people who need approvals would take ContentStudio Advanced plus one extra person, which is $79 month to month for 10 accounts. With 5 accounts or fewer, our [Pro plan](/pricing) does that for $49, with unlimited people. With 6 to 10 accounts, ContentStudio costs less, because you'd need our Agency plan at $99.
 
-ContentStudio earns its higher price if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
+ContentStudio is also the one to pick if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
 
-::capy analytics | Post results on every Capybaroar plan | See reach, engagement, followers and your best times to post on every plan, from Solo at $15 a month. | /social-media-analytics | See what you can measure
+::capy analytics | Post results on every Capybaroar plan | See reach, engagement, followers and your best times to post on every plan, from Creator at $29 a month. | /social-media-analytics | See what you can measure
 
 ::product arrowsterr | ContentStudio helps you share articles, and if you'd like help deciding which ones to write so people find them on Google, start here.
 

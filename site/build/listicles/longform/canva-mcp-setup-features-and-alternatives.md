@@ -112,7 +112,7 @@ Four alternatives to the Canva MCP are Capybaroar, PostNitro, Predis.ai and Figm
 
 | Tool | Best for | Price to start |
 |---|---|---|
-| Capybaroar | Pictures and branded graphics made in the same place you schedule | $15 a month, 300 AI credits included |
+| Capybaroar | Pictures and branded graphics made in the same place you schedule | $29 a month, with AI pictures as pay as you go |
 | PostNitro | Carousels, with an MCP server and Claude and ChatGPT connectors | Free plan |
 | Predis.ai | Ads and posts from a product link | $32 a month |
 | Figma | Teams who already design in Figma | Free Starter plan, with MCP features listed on Professional |

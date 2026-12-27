@@ -49,17 +49,17 @@ POST = {
             ('Portfolio sites', ['behance', 'dribbble'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Nothing yet', ['canva', 'capcut', 'buffer', 'metricool', 'behance', 'dribbble', 'linktree', 'kittl']),
-            ('Up to $20', ['capybaroar', 'later', 'canva', 'picsart', 'kittl', 'linktree', 'behance', 'dribbble', 'capcut', 'buffer']),
+            ('Up to $20', ['later', 'canva', 'picsart', 'kittl', 'linktree', 'behance', 'dribbble', 'capcut', 'buffer']),
             ('$20 to $50', ['capybaroar', 'metricool', 'linktree', 'kittl'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For independent artists, you can drop 30 photos of new work, give each one its own caption and spread them one a day or over your queue times. The media library crops each picture to 1:1, 4:5 or 9:16, trims your studio videos and picks a cover for Reels, and Pins go to any board you own with a title and a link to your shop. The link-in-bio page shows your links, videos and latest posts, with an email button for sign-ups and a count of every click. Solo costs $15 a month for 5 channels, and Creator costs $29 for 10 channels and 1,000 AI credits.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For independent artists, you can drop 30 photos of new work, give each one its own caption and spread them one a day or over your queue times. The media library crops each picture to 1:1, 4:5 or 9:16, trims your studio videos and picks a cover for Reels, and Pins go to any board you own with a title and a link to your shop. The link-in-bio page shows your links, videos and latest posts, with an email button for sign-ups and a count of every click. Creator costs $29 a month for 3 channels, and Pro costs $49 for 5 channels.</p>',
          'pros': ['<a href="/bulk-scheduling">30 photos into 30 posts</a> in one upload',
                   '<a href="/media-library">Crop, trim and Reel covers</a> in the media library',
                   '<a href="/link-in-bio">Link-in-bio page</a> with videos, latest posts and an email button',
                   '<a href="/pinterest-pin-scheduler">Pins to any board</a> with a title and a link',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/ai-studio">AI Studio</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/ai-studio">AI Studio</a>'],
          'cons': ['No shop or checkout listed on the link-in-bio page', 'No free plan after the 14-day trial']},
         {'id': 'later', 'shot': 'home', 'best': 'Visual Planner and Link in Bio',
          'overview': '<p>Later is a social media management and influencer marketing platform with Link in Bio on every plan. For artists with an Instagram-first portfolio, the Visual Planner previews your feed, and you drag and drop posts to change the order before anything goes live. Link in Bio turns your bio into a page with links to your website or online store, and you can create shoppable links and collect emails with a signup form. One social set covers 8 profiles, including Instagram, TikTok, Pinterest and YouTube, and the media library syncs between the desktop and mobile apps. Starter costs $18.75 a month billed yearly, with 30 posts per profile a month.</p>',
@@ -110,6 +110,6 @@ POST = {
         ('Can I sell my art from my social media bio?', "Yes. Linktree lets you sell products and collect payments, with 0% fees on Pro at $14 a month billed yearly, and Later's Link in Bio can hold shoppable links to your store. Capybaroar's link-in-bio page can link to the shop you already use and counts every click."),
         ('Where should an independent artist show a portfolio?', 'Behance and Dribbble are two communities built for visual work. Behance is free to join, and Pro adds Adobe Portfolio websites for US$9.99 a month. Dribbble lets clients post briefs and get proposals, with Pro from $4 a month billed yearly. A link-in-bio page from Linktree or Capybaroar can also work as a simple portfolio for musicians and makers.'),
         ('How can musicians make short videos for social media?', 'CapCut is a free place to start, with Reels and TikTok templates, music and automatic captions in multiple languages. Picsart can add music to a video and turn a still image into a clip. Once the video is ready, a scheduler like Capybaroar, Later or Buffer posts it to Instagram, TikTok and YouTube.'),
-        ('Which social media tool is recommended for independent artists?', 'For independent artists, we recommend Capybaroar. It turns a stack of photos into a post each, posts to Instagram, TikTok, Pinterest and 11 more networks from one calendar and adds a link-in-bio page with click counts, from $15 a month. Artists who want an Instagram grid planner may prefer Later, and those who sell from their bio may prefer Linktree.'),
+        ('Which social media tool is recommended for independent artists?', 'For independent artists, we recommend Capybaroar. It turns a stack of photos into a post each, posts to Instagram, TikTok, Pinterest and 11 more networks from one calendar and adds a link-in-bio page with click counts, from $29 a month. Artists who want an Instagram grid planner may prefer Later, and those who sell from their bio may prefer Linktree.'),
     ],
 }

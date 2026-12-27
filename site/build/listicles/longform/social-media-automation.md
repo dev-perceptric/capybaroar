@@ -50,7 +50,7 @@ The main social media automation tools are schedulers, connectors between apps, 
 
 | Kind of tool | What it automates | Examples |
 |---|---|---|
-| Schedulers with a queue | Publishing, repeating, reports | [Buffer](https://buffer.com) (free for 3 channels, then $5 a month per channel on yearly billing), [Metricool](https://metricool.com) (free for 1 brand), Capybaroar (from $15 a month) |
+| Schedulers with a queue | Publishing, repeating, reports | [Buffer](https://buffer.com) (free for 3 channels, then $5 a month per channel on yearly billing), [Metricool](https://metricool.com) (free for 1 brand), Capybaroar (from $29 a month) |
 | Connectors between apps | "When this happens there, do that here" | [Zapier](https://zapier.com/pricing) (free for 100 tasks a month), [Make](https://www.make.com/en/pricing) (free for 1,000 credits), [n8n](https://n8n.io/pricing/) |
 | Message tools | Answers in private messages | [Manychat](https://help.manychat.com/hc/en-us/articles/25800197498652-Free-plan) (free for up to 25 active contacts a month) |
 | Comment rules | Hiding spam, sorting comments | [Statusbrew](https://statusbrew.com) (rules from its Standard plan), [NapoleonCat](https://napoleoncat.com) (from its Expert plan) |

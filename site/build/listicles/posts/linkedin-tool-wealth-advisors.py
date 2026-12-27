@@ -57,7 +57,7 @@ POST = {
                   '<a href="/brands-and-teams">Roles</a> for who writes and who approves',
                   '<a href="/linkedin-post-scheduler">LinkedIn profile and Page</a> in one calendar',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts a week of posts to review',
-                  '<a href="/social-media-analytics">Analytics</a> and best times, from <a href="/pricing">$15</a>'],
+                  '<a href="/social-media-analytics">Analytics</a> and best times, from <a href="/pricing">$29</a>'],
          'cons': ['Not a compliance archive for regulators', 'Approvals need Pro at $49 a month']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Compliance options for large firms',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. It is the one tool here that lists a compliance feature on its plans: Enterprise includes custom compliance solutions and single sign-on, which suits larger advisory firms. Advanced, at $399 per user a month billed yearly, lets your team review and approve content before it goes out. Standard costs $99 per user a month billed yearly for up to 10 social accounts, with one inbox and brand monitoring. Its free tools include a LinkedIn post generator, and MCP connectors link it to ChatGPT, Claude, Copilot and Gemini.</p>',

@@ -47,13 +47,13 @@ POST = {
             ('A small team', ['capybaroar', 'loomly', 'contentstudio', 'socialpilot']),
             ('An agency with clients', ['sendible', 'capybaroar', 'metricool', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['publer', 'typefully', 'metricool', 'tailwind', 'capybaroar']),
+            ('Free or under $20', ['publer', 'typefully', 'metricool', 'tailwind']),
             ('$20 to $50', ['capybaroar', 'socialbee', 'socialpilot', 'postiz', 'loomly', 'sendible']),
             ('More than $50', ['agorapulse', 'contentstudio', 'sendible', 'capybaroar'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For evergreen content, you pick a published post and choose how often it goes out again: every 1, 2, 4, 8, 12 or 26 weeks. Each time, a fresh copy takes your next posting queue time, and approvals and plan limits still apply. RSS feeds fill the same queue and are checked every 30 minutes, so new articles and old favorites share one schedule. Post again and the queue come with every plan, from Solo at $15 a month.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For evergreen content, you pick a published post and choose how often it goes out again: every 1, 2, 4, 8, 12 or 26 weeks. Each time, a fresh copy takes your next posting queue time, and approvals and plan limits still apply. RSS feeds fill the same queue and are checked every 30 minutes, so new articles and old favorites share one schedule. Post again and the queue come with every plan, from Creator at $29 a month.</p>",
          'pros': ['<a href="/social-media-automation">Evergreen reposts</a> every 1 to 26 weeks',
                   '<a href="/posting-queue">A posting queue</a> with times for each day',
                   '<a href="/bulk-scheduling">Bulk uploads</a> that fill your queue in order',
@@ -107,12 +107,12 @@ POST = {
     ],
     'conclusion': '''<p>An evergreen social media queue turns your best old posts into a steady stream of new ones. It keeps the feed active in busy weeks and puts good work in front of people who missed it.</p>
 <p>But the best queue gives you control. You should decide how often a post comes back, see each repeat on the calendar and stop it any time. If you think in content categories, look at SocialBee and ContentStudio, and if you want the wording to change with each repeat, look at Publer.</p>
-<p>That is why <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, stands out. Any published post can go out again every 1 to 26 weeks as a fresh copy in your next queue time, and RSS feeds fill the same queue, on every plan from $15 a month. For teams that want every social channel in one calendar, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, stands out. Any published post can go out again every 1 to 26 weeks as a fresh copy in your next queue time, and RSS feeds fill the same queue, on every plan from $29 a month. For teams that want every social channel in one calendar, it is the strongest option.</p>''',
     'faqs': [
         ('What is an evergreen social media queue?', 'An evergreen social media queue is a posting schedule that sends long-lasting posts out again on their own. You set posting times once, and evergreen posts come back on a rhythm you choose or by rotating through categories. Many tools also fill the queue from an RSS feed, so new articles and old favorites share one schedule.'),
         ('How often should you repost evergreen content?', 'There is no single right gap, and it depends on how often you post and how big the pool of evergreen posts is. A small pool needs longer gaps so followers do not see the same post too soon. Capybaroar lets you pick every 1 to 26 weeks for each post, and Publer can repeat a post every few days or every few months.'),
         ('What is the difference between recycling and recurring posts?', 'Recurring posts repeat one post on a fixed rhythm, which suits weekly events or reminders. Recycling usually means a pool of evergreen posts, often sorted into categories, that the tool rotates through to fill open times. SocialBee and ContentStudio lean on categories, while Capybaroar, Loomly and Metricool repeat chosen posts on a schedule.'),
         ('Should a repeated post change each time it goes out?', 'Small changes help a repeat feel fresh. Publer uses Spintax on Business to share a different version of the post each time. In other tools, you can edit the copy or swap the picture before the next repeat, and Capybaroar sends each repeat as a fresh copy that still goes through approvals.'),
-        ('Which tool is recommended for evergreen social media queues?', 'For evergreen queues across many networks, we recommend Capybaroar. Any published post can repeat every 1 to 26 weeks in your posting queue, RSS feeds fill the same queue, and it comes with every plan from $15 a month. Teams that plan by content category may prefer SocialBee, and creators who want new wording on each repeat may prefer Publer.'),
+        ('Which tool is recommended for evergreen social media queues?', 'For evergreen queues across many networks, we recommend Capybaroar. Any published post can repeat every 1 to 26 weeks in your posting queue, RSS feeds fill the same queue, and it comes with every plan from $29 a month. Teams that plan by content category may prefer SocialBee, and creators who want new wording on each repeat may prefer Publer.'),
     ],
 }

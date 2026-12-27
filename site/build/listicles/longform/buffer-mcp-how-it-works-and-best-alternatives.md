@@ -92,7 +92,7 @@ Metricool, SocialPilot, Postiz and Capybaroar are four alternatives to Buffer MC
 | Metricool | Every plan, including Free | Deeper results, including connected ad accounts | Free, then from $20 a month billed yearly |
 | SocialPilot | All four paid plans | Client groups and drafts that wait for approval | $25.50 a month billed yearly |
 | Postiz | Every plan | Makes images and video, and can run on your own server | $29 a month |
-| Capybaroar | Every plan | Reads and answers comments, and saves drafts by default | $15 a month |
+| Capybaroar | Every plan | Reads and answers comments, and saves drafts by default | $29 a month |
 
 **[Metricool](/blog/metricool-mcp-setup-features-and-alternatives)** is the closest match if you want to stay on a free plan. It allows 20 scheduled posts a month there and doesn't include LinkedIn or X on Free.
 
@@ -100,7 +100,7 @@ Metricool, SocialPilot, Postiz and Capybaroar are four alternatives to Buffer MC
 
 **[Postiz](/blog/postiz-mcp)** is a good home for technical people who like open source.
 
-**Capybaroar** is ours. We'd suggest it if you want your AI app to help with comments too, or if you have several channels, because [the price is flat](/pricing): $15 a month covers 5 channels. There's no free plan after the 14-day trial, so for a very small account Buffer costs less.
+**Capybaroar** is ours. We'd suggest it if you want your AI app to help with comments too, or if a few people work on the posts together, because [the price is flat](/pricing): $29 a month covers 3 channels and 3 people. There's no free plan after the 14-day trial, and if you only need to schedule posts, Buffer costs less.
 
 ::capy inbox | Let your AI app help with comments too | Capybaroar's MCP server can list new comments, suggest an answer and send it once you've said yes. | /mcp | See what it can do
 

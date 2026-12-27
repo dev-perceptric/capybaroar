@@ -81,7 +81,7 @@ The best audience research tool depends on your question, and the table below ma
 | [YouScan](https://youscan.io/pricing/) | Conversations and pictures, for larger brands | $499 a month, billed yearly |
 | [Socialinsider](https://www.socialinsider.io/pricing) | What works for your competitors' audience | $83 a month, billed yearly |
 | [Metricool](https://metricool.com/pricing/) | Your own audience, plus competitor analysis | Free plan; paid from $20 a month, billed yearly |
-| [Capybaroar](/social-media-analytics) | How your own followers respond to each post | $15 a month |
+| [Capybaroar](/social-media-analytics) | How your own followers respond to each post | $29 a month |
 
 **SparkToro** is the one to try first if you want to know where your audience spends time. You describe a group in one sentence, and it lists the networks, accounts, podcasts, YouTube channels and subreddits that group uses. The free previews are enough to see whether it knows your audience.
 

@@ -71,7 +71,7 @@ Pinterest's own scheduler is enough for a few Pins a week, and Tailwind suits an
 
 | | Pinterest's scheduler | Tailwind | Capybaroar |
 |---|---|---|---|
-| Price | Free | From $17.99 a month for scheduling, billed yearly | From $15 a month |
+| Price | Free | From $17.99 a month for scheduling, billed yearly | From $29 a month |
 | Pins you can have waiting | [10 at once, up to 30 days ahead](https://help.pinterest.com/en/business/article/schedule-pins) | See its FAQ | No limit |
 | Keyword research for Pinterest | Not part of it | Yes, from $11.99 a month, billed yearly | No |
 | Makes Pins for you | No | Yes, every week | Pictures and drafts on request, using AI credits |

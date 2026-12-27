@@ -97,7 +97,7 @@ You can also ask for changes in the same chat afterward, for example "make Wedne
 
 ## How Much Does It Cost to Enrich a Post Draft?
 
-A typical round costs 30 AI credits: improve the text (4 credits), try a stronger first line (4), fit it to two networks (8) and make an infographic (14). Solo includes 300 a month, so you could give about ten posts the full treatment, and many more if you use your own photos. The [pricing page](/pricing) shows what each plan includes.
+A typical round costs 30 AI credits: improve the text (4 credits), try a stronger first line (4), fit it to two networks (8) and make an infographic (14). Credits are pay as you go, so a round comes to about 36 cents, and a $12 pack of 1,000 gives about 33 posts the full treatment. It goes much further if you use your own photos. The [pricing page](/pricing) shows the packs.
 
 ::product arrowsterr | When an enriched post brings in lots of questions, that topic probably deserves a full article too, so people searching Google or asking ChatGPT can find your answer.
 
@@ -117,4 +117,4 @@ On some networks. Facebook posts, LinkedIn posts and a few others let you change
 Yes, the agent can plan and write posts from a topic. Posts usually come out better when you give it a few facts and one or two of your past posts to learn from.
 
 ### Which Capybaroar plans include AI rewriting?
-All of them, from Solo at $15 a month. The 14-day trial has 200 AI credits, so you can try it on real drafts first.
+All of them, from Creator at $29 a month, and it's pay as you go. The 14-day trial has 200 AI credits, so you can try it on real drafts first.

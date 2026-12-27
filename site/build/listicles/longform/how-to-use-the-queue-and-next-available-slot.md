@@ -126,4 +126,4 @@ Its slot opens up, and the next post you add can take it. The other posts stay w
 Not today. The queue belongs to the whole workspace. For different times per channel, make separate posts and pick each time yourself.
 
 ### Which Capybaroar plans have the queue?
-All of them, starting with [Solo at $15 a month](/pricing), and it's in the 14-day trial too.
+All of them, starting with [Creator at $29 a month](/pricing), and it's in the 14-day trial too.

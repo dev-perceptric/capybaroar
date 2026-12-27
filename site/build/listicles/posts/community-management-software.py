@@ -40,7 +40,7 @@ POST = {
             ('Fans and gamers', ['discord', 'mee6']),
             ('Followers on social media', ['napoleoncat', 'agorapulse', 'statusbrew', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['discourse', 'mee6', 'skool', 'capybaroar']),
+            ('Free or under $20', ['discourse', 'mee6', 'skool']),
             ('$50 to $250', ['circle', 'mightynetworks', 'statusbrew', 'napoleoncat', 'agorapulse', 'bettermode', 'capybaroar']),
             ('An enterprise budget', ['khoros', 'bettermode', 'discourse', 'circle'])]},
         {'q': 'What matters most to you?', 'options': [
@@ -95,12 +95,12 @@ POST = {
          'pros': ['Unified inbox for organic and paid comments', 'Auto-moderates trolls, bots and imposters', 'One-click comment hiding on Lite', 'Rule Engine on Standard', 'Routes complaints to the right team'],
          'cons': ['Lite includes only 1 user', 'Assignment and AI sentiment may need Premium at $229', 'Extra users and profiles can add up']},
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Social inbox and scheduling',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It has no forum, member space or member community features, so it does not replace Circle, Discourse or Discord. What it does is look after the social side of a community: comments, replies, mentions and messages from your channels land in one inbox with suggested replies, and you can hide spam where the network allows it. It also schedules your announcements to Discord, Instagram, Facebook and other networks from one calendar. Plans start at $15 a month, with a 14-day Pro trial and no card.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It has no forum, member space or member community features, so it does not replace Circle, Discourse or Discord. What it does is look after the social side of a community: comments, replies, mentions and messages from your channels land in one inbox with suggested replies, and you can hide spam where the network allows it. It also schedules your announcements to Discord, Instagram, Facebook and other networks from one calendar. Plans start at $29 a month, with a 14-day Pro trial and no card.</p>',
          'pros': ['<a href="/social-media-inbox">One inbox</a> for comments, mentions and messages',
                   '<a href="/social-media-scheduler">Announcements scheduled</a> to 14 networks, Discord included',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts posts for review',
                   '<a href="/social-media-analytics">Analytics</a> on every plan',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/mcp">MCP</a>'],
          'cons': ['No forum, member space or member profiles', 'Discord is for posting only, with no Discord inbox']},
     ],
     'conclusion': '''<p>Community management software gives your members a home and keeps the conversation friendly. Some brands need a forum or member space, others need a social inbox, and many use both.</p>
@@ -111,6 +111,6 @@ POST = {
         ('How do community platforms differ from social inbox tools?', 'A community platform is a space you run, with discussions, chat, events and member profiles, often on your own domain. A social inbox tool connects to your social accounts through each network\'s official API and pulls in the comments and messages on posts you already publish. A platform builds a home for members, while an inbox looks after the people who talk to you on social networks.'),
         ('What are the best strategies for community management?', 'Start with a clear purpose and a short set of rules, and pin them where new members see them first. Welcome each new member and give them an easy first step, like an introduction post. Answer questions quickly, and turn common answers into posts people can find later. Thank your most helpful members in public, use moderation tools to catch spam early, and check each month which topics bring people back.'),
         ('What features should community management software include?', 'Look for discussions or chat, member profiles and moderation tools that hold spam and flag posts for review. Events, badges or levels give members a reason to come back. For social channels, look for one inbox for comments and messages, rules that hide spam and suggested replies. Clear analytics and a price that grows fairly with your community matter too.'),
-        ('Which community management software do we recommend?', 'It depends on where your community lives. For a branded home with discussions, courses and events, Circle is a strong pick, and Discourse suits brands that want an open source forum for support. For the social side, we recommend Capybaroar: it has no forum features, but it puts comments and messages from your channels in one inbox and schedules your updates to 14 networks, Discord included, from $15 a month.'),
+        ('Which community management software do we recommend?', 'It depends on where your community lives. For a branded home with discussions, courses and events, Circle is a strong pick, and Discourse suits brands that want an open source forum for support. For the social side, we recommend Capybaroar: it has no forum features, but it puts comments and messages from your channels in one inbox and schedules your updates to 14 networks, Discord included, from $29 a month.'),
     ],
 }

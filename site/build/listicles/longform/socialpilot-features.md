@@ -109,8 +109,8 @@ SocialPilot has private messages, Google Business and a mobile app, while Capyba
 
 | | SocialPilot | Capybaroar |
 |---|---|---|
-| Lowest plan | $30 a month, or $25.50 billed yearly | $15 a month, or $12 billed yearly |
-| Accounts on the lowest plan | 7 | 5 |
+| Lowest plan | $30 a month, or $25.50 billed yearly | $29 a month, or $23 billed yearly |
+| Accounts on the lowest plan | 7 | 3 |
 | Inbox and analytics | From Standard, $50 a month | On every plan |
 | Bulk upload | From Premium, $100 a month | On every plan |
 | Client approval | From Premium, $100 a month | From Pro, $49 a month |

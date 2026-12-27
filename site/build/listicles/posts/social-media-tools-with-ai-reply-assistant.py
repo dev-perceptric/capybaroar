@@ -39,7 +39,7 @@ POST = {
             ('Answer on its own by my rules', ['statusbrew', 'inro', 'respondio']),
             ('Guide a full care team', ['sprinklr', 'emplifi', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['inro', 'capybaroar']),
+            ('Free or under $20', ['inro']),
             ('$20 to $100', ['capybaroar', 'vistasocial', 'napoleoncat', 'statusbrew', 'respondio']),
             ('$100 to $500', ['sprout', 'hootsuite', 'agorapulse', 'statusbrew']),
             ('An enterprise budget', ['emplifi', 'sprinklr'])]},
@@ -50,12 +50,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Suggested replies on every plan',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Its inbox brings comments, replies and mentions from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon into one list, plus messages from Instagram, Facebook and Mastodon. Press Suggest reply and the AI writes a draft that reads the whole thread and follows the voice in your brand kit. You change a word or two and press Send, and nothing goes out before you do. Suggested replies come with every plan, from $15 a month, with a 14-day Pro trial and no card.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Its inbox brings comments, replies and mentions from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon into one list, plus messages from Instagram, Facebook and Mastodon. Press Suggest reply and the AI writes a draft that reads the whole thread and follows the voice in your brand kit. You change a word or two and press Send, and nothing goes out before you do. Suggested replies come with every plan, from $29 a month, with a 14-day Pro trial and no card.</p>',
          'pros': ['<a href="/social-media-inbox">Suggested replies</a> on every plan',
                   'Drafts that read the whole thread',
                   '<a href="/ai-studio">Brand kit</a> voice in every inbox reply',
                   'Like and hide comments from the same screen',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No auto-replies; you send each reply yourself', 'Messages only for Instagram, Facebook and Mastodon']},
         {'id': 'sprout', 'shot': 'home', 'best': 'Trellis drafts on every plan',
          'overview': '<p>Sprout Social is a social media management suite for small teams up to large enterprises, priced per seat, with the Trellis AI agent. Trellis comes with every plan and gives each seat 100 credits a month for inbox briefings, report summaries and drafted replies. The Advanced plan adds Enhance Reply by AI Assist, sentiment in the Smart Inbox and team care reports. Sprout says it uses AI to reply with speed and empathy at scale. Essentials costs $79 per seat a month billed yearly, with a 30-day free trial and no credit card.</p>',
@@ -100,12 +100,12 @@ POST = {
     ],
     'conclusion': '''<p>A social media tool with an AI reply assistant turns a long list of comments and messages into drafts that are ready to check. Your team answers faster, and every reply sounds like the same brand.</p>
 <p>But the best tool should match how much you want the AI to do. Some teams want a draft they can edit before it goes out, while others want AI to answer simple DMs on its own by clear rules.</p>
-<p>For most brands and small teams, <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a> is the one we know best. It puts comments and messages from 8 networks in one inbox, suggests a reply that reads the whole thread and follows your brand voice, and lets you edit before anything goes out. It also plans and schedules your posts to 14 networks, from $15 a month.</p>''',
+<p>For most brands and small teams, <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a> is the one we know best. It puts comments and messages from 8 networks in one inbox, suggests a reply that reads the whole thread and follows your brand voice, and lets you edit before anything goes out. It also plans and schedules your posts to 14 networks, from $29 a month.</p>''',
     'faqs': [
         ('What is an AI reply assistant for social media?', 'An AI reply assistant is a feature in a social media inbox that writes a reply to a comment, mention or message for you. You read the draft, change what you need and send it. Some tools also let AI send replies on its own when a rule you set matches.'),
         ('How do AI reply assistants write their replies?', 'The tool pulls comments and messages from your accounts through each network\'s official API. When you ask for a reply, the AI reads the thread and writes an answer in the voice you set. Some tools, like Vista Social and inro, also use a knowledge base or your website so replies include the right facts.'),
         ('Why use an AI reply assistant instead of saved replies?', 'Saved replies only fit the questions you planned for. An AI reply assistant reads each message and writes an answer that fits it, which saves time on the many small questions that are almost the same but not quite. You still check the draft, so the reply stays accurate.'),
         ('What features should a social media tool with an AI reply assistant include?', 'It should bring comments and DMs from your networks into one inbox, write drafts that read the whole thread and follow your brand voice. It should also let you edit before sending, or set clear rules for auto-replies. For teams, look for assignments, roles and reports on how fast you answer.'),
-        ('Which social media tool with an AI reply assistant do we recommend?', 'For most brands and small teams, we recommend Capybaroar. It suggests replies in your brand voice on every plan, covers comments on 8 networks and messages on Instagram, Facebook and Mastodon, and starts at $15 a month. Teams that want AI to answer by rule may prefer Statusbrew, and large care teams may prefer Sprinklr.'),
+        ('Which social media tool with an AI reply assistant do we recommend?', 'For most brands and small teams, we recommend Capybaroar. It suggests replies in your brand voice on every plan, covers comments on 8 networks and messages on Instagram, Facebook and Mastodon, and starts at $29 a month. Teams that want AI to answer by rule may prefer Statusbrew, and large care teams may prefer Sprinklr.'),
     ],
 }

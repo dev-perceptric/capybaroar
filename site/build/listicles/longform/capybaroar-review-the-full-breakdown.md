@@ -14,7 +14,7 @@ We make Capybaroar, so this can't be a neutral review. It can still help you dec
 You'll see what it does well next to what it can't do yet, what each plan costs, and the cases where another tool is the better pick.
 
 ::answer
-Capybaroar is a social media scheduler with an AI agent built in. The agent plans and writes posts as drafts, and you schedule them to 14 networks from one calendar. Plans run from $15 to $99 a month, with a 14-day free trial and no free plan.
+Capybaroar is a social media scheduler with an AI agent built in. The agent plans and writes posts as drafts, and you schedule them to 14 networks from one calendar. Plans run from $29 to $99 a month, with a 14-day free trial and no free plan.
 
 - **A good fit if** you post to several channels and want AI help, or you need clients to approve posts.
 - **Look elsewhere if** you need a free plan, a phone app from an app store, or Instagram and Facebook messages in your inbox.
@@ -57,20 +57,19 @@ What Capybaroar can do after a post goes out depends on the network. This is eas
 
 ## How Much Does Capybaroar Cost?
 
-Capybaroar costs $15 to $99 a month, depending on how many channels, people and brands you need.
+Capybaroar costs $29 to $99 a month, depending on how many channels, people and brands you need.
 
 ::pricing capybaroar
 
-Prices are flat, so adding a channel doesn't change the bill until you reach the plan's limit. Paying for a year takes 20% off. Every plan includes the agent, the Inbox, analytics, bulk upload and a link in bio page, and what grows is the number of channels, people, brands and AI credits.
+Prices are flat, so adding a channel doesn't change the bill until you reach the plan's limit. Paying for a year takes 20% off. Every plan includes the agent, the Inbox, analytics, bulk upload and a link in bio page, and what grows is the number of channels, people and brands. AI made in the app is pay as you go.
 
 Here's how we'd choose:
 
-- **Solo, $15:** one person with up to 5 accounts. The 300 credits cover about two weeks of posts planned by the agent.
-- **Creator, $29:** up to 10 accounts and 3 people. Go for this one if you lean on AI most weeks.
-- **Pro, $49:** you need approvals, client reports or more than one brand. It covers 5 brands and any number of teammates.
-- **Agency, $99:** you have more than 5 clients, or you want your own logo on reports.
+- **Creator, $29:** up to 3 accounts and 3 people, for one brand.
+- **Pro, $49:** you have 4 or 5 accounts, or you need approvals, client reports or more than one brand. It covers 5 brands and any number of teammates.
+- **Agency, $99:** you have more than 5 accounts or 5 clients, or you want your own logo on reports. It covers 30 accounts.
 
-If the AI credits run out, you can wait for the monthly refill or buy more, from $12 for 1,000. Posting and the Inbox carry on either way. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
+AI credits cost from $12 for 1,000 and last 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
 
 ## Capybaroar vs Buffer vs Metricool
 
@@ -78,7 +77,7 @@ Buffer and Metricool are both good tools, and both cost less than Capybaroar in 
 
 ::facts capybaroar, buffer, metricool
 
-Buffer is cheaper than us if you have one or two channels, and its free plan might be all you need. Metricool goes further on analytics and includes competitor analysis. We tend to come out cheaper once you have five or more channels and need approvals, because those are part of our Pro plan at $49 a month for the whole team.
+Buffer is cheaper than us if you mostly schedule posts by yourself, and its free plan might be all you need. Metricool goes further on analytics and includes competitor analysis. We can come out cheaper when several people work on the posts and someone has to approve them, because that's part of our Pro plan at $49 a month for the whole team, with 5 channels.
 
 ## Who Should Choose a Capybaroar Alternative?
 
@@ -112,7 +111,7 @@ If two of those four annoy you, trust that feeling and keep looking. If they fee
 ## FAQ
 
 ### Is Capybaroar free?
-No. There's a 14-day trial without a card, and then plans start at $15 a month. Your posts and channels stay in place when the trial ends, and you pick a plan to keep posting.
+No. There's a 14-day trial without a card, and then plans start at $29 a month. Your posts and channels stay in place when the trial ends, and you pick a plan to keep posting.
 
 ### Is Capybaroar's AI agent safe to use with my accounts?
 The agent saves drafts unless you ask it to schedule, and it asks first before it deletes a post or publishes one right away. It works with your own permissions, so it can't reach a brand you can't.

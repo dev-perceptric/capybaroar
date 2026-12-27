@@ -109,7 +109,7 @@ All five strategies fit into a four-week month, and you don't have to start them
 | 3 | Write and design next month's posts | Schedule your own two posts a week |
 | 4 | Send posts for approval, tidy the answer sheets | Reply to everyone who wrote to you |
 
-Comments run through all four weeks. In Capybaroar each client is a separate brand, so their channels, posts and comments don't mix, and [the Agency plan](/pricing) covers as many brands as you need, with up to 100 channels, for $99 a month.
+Comments run through all four weeks. In Capybaroar each client is a separate brand, so their channels, posts and comments don't mix, and [the Agency plan](/pricing) covers as many brands as you need, with up to 30 channels, for $99 a month.
 
 ::product libertino | Visit days, answer sheets and monthly lessons all produce small tasks, and a shared board per client helps you keep track of them.
 

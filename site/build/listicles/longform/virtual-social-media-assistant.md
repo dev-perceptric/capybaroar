@@ -60,7 +60,7 @@ Software prices are public, so they're easier to pin down. Here are five tools w
 | Claude | Longer writing and working inside other apps | Free, or $20 a month for Pro | Through a connected tool |
 | Buffer | A few channels, with an AI Assistant on every plan | Free for 3 channels, then from $5 a month per channel, billed yearly | Yes |
 | Metricool | People who love numbers | Free for 1 brand, then from $25 a month | Yes |
-| Capybaroar | An AI agent that plans a week and saves the drafts | From $15 a month, no free plan | Yes |
+| Capybaroar | An AI agent that plans a week and saves the drafts | From $29 a month, no free plan | Yes |
 
 Capybaroar is our own tool, so weigh that row with care. If you'd like to try the idea without paying, Buffer's free plan or a free chat app is a good place to begin.
 

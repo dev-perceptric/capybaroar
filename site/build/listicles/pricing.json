@@ -1,12 +1,12 @@
 {
   "capybaroar": {
     "lines": [
-      "Solo: $15/month, or $144 billed yearly (5 channels, 1 seat)",
-      "Creator: $29/month, or $276 billed yearly (10 channels, 3 seats)",
-      "Pro: $49/month, or $468 billed yearly (30 channels, unlimited seats, 5 brands)",
-      "Agency: $99/month, or $948 billed yearly (100 channels, unlimited client brands)"
+      "Creator: $29/month, or $276 billed yearly (3 channels, 3 seats)",
+      "Pro: $49/month, or $468 billed yearly (5 channels, unlimited seats, 5 brands)",
+      "Agency: $99/month, or $948 billed yearly (30 channels, unlimited seats and client brands)",
+      "AI made in the app is pay as you go: 1,000 credits for $12, 5,000 for $50 or 20,000 for $160"
     ],
-    "start": "$15/month",
+    "start": "$29/month",
     "free": false,
     "note": "From site/public/pricing.html (December 2026 plans). Every plan starts with a 14-day trial of Pro with 200 AI credits, no card. No free plan is sold."
   },

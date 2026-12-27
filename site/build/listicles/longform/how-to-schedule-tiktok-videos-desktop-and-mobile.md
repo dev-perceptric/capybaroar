@@ -74,7 +74,7 @@ If TikTok is your only channel and you post a couple of times a week, TikTok Stu
 
 | | TikTok Studio | Capybaroar |
 |---|---|---|
-| Price | Free | From $15 a month, after a 14-day trial with no card |
+| Price | Free | From $29 a month, after a 14-day trial with no card |
 | How far ahead | 30 days | Not tied to TikTok's 30 days |
 | Change a booked post | Delete it and upload again | Edit it on the calendar until it goes out |
 | Other networks on the same calendar | No | Yes, 14 networks |

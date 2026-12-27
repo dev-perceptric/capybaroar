@@ -47,7 +47,7 @@ POST = {
             ('A few offices', ['capybaroar', 'sendible', 'planable', 'socialpilot']),
             ('Many offices and practice groups', ['hootsuite', 'sprout', 'agorapulse', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Under $20', ['capybaroar', 'buffer', 'canva', 'contentstudio']),
+            ('Under $20', ['buffer', 'canva', 'contentstudio']),
             ('$20 to $60', ['capybaroar', 'loomly', 'sendible', 'socialpilot', 'planable']),
             ('$79 or more per seat', ['hootsuite', 'sprout', 'agorapulse'])]},
     ],

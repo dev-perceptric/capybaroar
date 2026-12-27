@@ -88,13 +88,13 @@ Several tools cost less than Taplio, and the right one depends on which part of 
 | LinkedIn stats inside your browser | Taplio's own free Chrome extension, Taplio Boost | Free |
 | A better editor and deep statistics | [AuthoredUp](/blog/authoredup-review) | $16.63 a month, billed yearly |
 | AI that turns your answers into posts | [Supergrow](/blog/supergrow-review) | $31 a month, billed yearly |
-| LinkedIn plus your other networks | Capybaroar | From $15 a month |
+| LinkedIn plus your other networks | Capybaroar | From $29 a month |
 
 Taplio Boost deserves a mention because it's free on its own. It shows your followers, impressions and best posts on LinkedIn, and it doesn't need a Taplio plan.
 
 On our side, every Capybaroar plan has AI writing, an [AI agent](/ai-social-media-agent) that drafts posts, and a [LinkedIn scheduler](/linkedin-post-scheduler) for profiles and Pages. We don't have a library of popular posts, and for personal profiles we can only show likes and comments. For LinkedIn growth on its own, Taplio gives you more to work with.
 
-::capy agent | AI writing on the $15 plan too | Ask for a week of posts, and the agent saves drafts for LinkedIn and your other channels, ready for you to edit. | /pricing | Compare the plans
+::capy agent | AI writing on the $29 plan too | Ask for a week of posts, and the agent saves drafts for LinkedIn and your other channels, ready for you to edit. | /pricing | Compare the plans
 
 ::product arrowsterr | A LinkedIn post has a short life, so it can be smart to turn the ones that do well into articles people will still find on Google next year.
 

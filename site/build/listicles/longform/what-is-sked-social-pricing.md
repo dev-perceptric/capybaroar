@@ -75,7 +75,7 @@ If you're a single business and nobody needs to approve anything, $690 a year is
 
 ## Sked Social vs Capybaroar Pricing
 
-Capybaroar costs less if approvals are what you need: they start on Pro, which is $49 a month or $468 for a year. It includes 30 channels, 5 brands and as many teammates as you want, and [clients approve from a link](/post-approval) too. For the six-person agency in the table, that's a difference of roughly 2,000 dollars a year.
+Capybaroar costs less if approvals are what you need: they start on Pro, which is $49 a month or $468 for a year. It includes 5 channels, 5 brands and as many teammates as you want, and [clients approve from a link](/post-approval) too. The six-person agency in the table has 10 profiles, so it would need our Agency plan at $948 for a year, a difference of roughly 1,500 dollars.
 
 You'd give some things up for it. Sked brings direct messages into its inbox, watches your competitors, follows what people say about your brand, and posts to Google Business Profile. Capybaroar doesn't do any of those, apart from direct messages on Mastodon. If two or more of them matter to you, Sked is the fairer match.
 

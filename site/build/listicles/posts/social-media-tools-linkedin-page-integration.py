@@ -47,7 +47,7 @@ POST = {
             ('One manager or client', ['capybaroar', 'socialpilot', 'loomly', 'contentstudio']),
             ('Several reviewers in a row', ['planable', 'agorapulse', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Under $25', ['capybaroar', 'buffer', 'publer', 'metricool', 'contentstudio']),
+            ('Under $25', ['buffer', 'publer', 'metricool', 'contentstudio']),
             ('$25 to $60', ['capybaroar', 'socialpilot', 'sendible', 'planable', 'loomly', 'contentstudio']),
             ('$60 to $200', ['capybaroar', 'vistasocial', 'agorapulse', 'hootsuite', 'sendible']),
             ('A price per seat for a bigger team', ['hootsuite', 'sprout', 'agorapulse'])]},

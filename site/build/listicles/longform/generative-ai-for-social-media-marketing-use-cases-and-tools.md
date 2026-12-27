@@ -28,11 +28,11 @@ Generative AI can help with eight social media jobs, from finding ideas to expla
 |---|---|---|
 | Finding ideas | ChatGPT | Free plan |
 | First drafts of posts | Claude | Free plan; Pro is $20 a month, or $17 a month billed yearly |
-| Turning one piece into many | Claude or Capybaroar | Capybaroar starts at $15 a month |
+| Turning one piece into many | Claude or Capybaroar | Capybaroar starts at $29 a month |
 | Graphics and carousels | Canva | Free plan; Pro is $18 a month for one person |
 | Clips from long videos | OpusClip or Descript | Both have free plans; OpusClip Starter is $15 a month, and Descript Hobbyist is $16 per person a month, billed yearly |
 | Alt text | Any AI that reads images; Metricool lists it as a feature too | Metricool has a free plan for one brand, so check which plan includes it |
-| Suggested replies | Capybaroar | On every plan, from $15 a month |
+| Suggested replies | Capybaroar | On every plan, from $29 a month |
 | Explaining your results | Claude with your exported numbers, or Capybaroar's agent | As above |
 
 You won't need all of them. A good way to start is with one writing tool and one for pictures, and you can add video later if it suits your audience.

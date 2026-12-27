@@ -101,7 +101,7 @@ Capybaroar checks the post against Facebook's rules before it's booked, so a Ree
 
 ::capy composer | Schedule Facebook posts, Reels and Stories in one place | Write it, choose the format, add a first comment and pick a time. Capybaroar tells you what's missing before you press Schedule. | /facebook-post-scheduler | See Facebook scheduling
 
-Plans start at $15 a month after a 14-day trial with no card, and there's no free plan. If you want to compare first, we list others in [the best Facebook post schedulers](/blog/facebook-post-schedulers).
+Plans start at $29 a month after a 14-day trial with no card, and there's no free plan. If you want to compare first, we list others in [the best Facebook post schedulers](/blog/facebook-post-schedulers).
 
 ## What Is the Best Time to Schedule Facebook Posts?
 

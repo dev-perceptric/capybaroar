@@ -53,7 +53,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Page and partner posts on one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a consulting agency, it posts to the company Pages you admin and to the personal profiles you connect, so you pick the Page, a partner or both for each post and add a first comment. Turn on approval for the firm's brand, and posts wait in review until an owner, an admin or the client approves them, with a note when one is sent back. Comments on Page posts land in the inbox, and reports go out by link, PDF or email. Pro costs $49 a month for 30 channels, 5 brands and unlimited seats.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a consulting agency, it posts to the company Pages you admin and to the personal profiles you connect, so you pick the Page, a partner or both for each post and add a first comment. Turn on approval for the firm's brand, and posts wait in review until an owner, an admin or the client approves them, with a note when one is sent back. Comments on Page posts land in the inbox, and reports go out by link, PDF or email. Pro costs $49 a month for 5 channels, 5 brands and unlimited seats.</p>",
          'pros': ['<a href="/linkedin-post-scheduler">Company Pages and profiles</a> in one composer',
                   '<a href="/post-approval">Approvals</a> with a note on every rejection',
                   '<a href="/social-media-inbox">Page comments</a> in one inbox',

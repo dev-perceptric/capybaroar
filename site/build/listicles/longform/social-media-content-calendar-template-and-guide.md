@@ -123,7 +123,7 @@ The best place for a content calendar is the one you'll open on a busy day, whet
 
 We've written separate guides for a [Google Sheets planner](/blog/google-sheets-social-media-planner), [Notion](/blog/notion-as-a-content-calendar) and [Trello](/blog/trello-as-a-social-media-planner), with the setup for each.
 
-Our own tool, Capybaroar, belongs in the last row. You can write straight onto the calendar, or [upload your CSV in bulk](/bulk-scheduling) and see each row checked before it's saved. It starts at $15 a month after a 14-day trial, so if a sheet does the job for you, stay with the sheet.
+Our own tool, Capybaroar, belongs in the last row. You can write straight onto the calendar, or [upload your CSV in bulk](/bulk-scheduling) and see each row checked before it's saved. It starts at $29 a month after a 14-day trial, so if a sheet does the job for you, stay with the sheet.
 
 ::capy calendar | A content calendar that publishes your posts too | Drafts, scheduled posts and published ones share one calendar. Drag a post to a new day, filter by channel or campaign, and see the gaps before your readers do. | /social-media-calendar | See the calendar
 

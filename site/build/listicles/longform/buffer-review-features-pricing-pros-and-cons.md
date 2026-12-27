@@ -74,11 +74,11 @@ The biggest difference between Buffer and Capybaroar is how you pay: Buffer char
 
 ::facts buffer, capybaroar
 
-With us, $15 a month covers 5 channels, and $29 covers 10. With one or two channels, Buffer is cheaper, and with three or fewer you may not need to pay at all.
+With us, $29 a month covers 3 channels and 3 people, and $49 covers 5 channels and as many people as you like. If you only need to schedule posts, Buffer is cheaper, and with three channels or fewer you may not need to pay at all.
 
 Capybaroar doesn't have a free plan. It does have a 14-day trial with no card, and approvals and client reports start on the Pro plan at $49 a month.
 
-::capy calendar | One flat price for all your channels | Plan every channel on a single calendar, answer comments in one inbox, and let the AI agent draft the week with you. | /pricing | See the plans
+::capy calendar | One flat price for the whole team | Plan every channel on a single calendar, answer comments in one inbox, and let the AI agent draft the week with you. | /pricing | See the plans
 
 If you try both and prefer ours, you won't have to retype anything. The bulk screen reads Buffer's upload file as it is, and we explain the steps in [moving from Buffer to Capybaroar](/blog/how-to-migrate-from-buffer-to-capybaroar).
 
@@ -92,7 +92,7 @@ You may be happier with something else if you look after many channels, or if se
 
 ## Conclusion
 
-Buffer is a good choice if you have a few channels, and its free plan is the best place to start if you have three or fewer. Within two weeks you'll know whether scheduling fits the way you work. When your list of channels grows, compare the monthly total with a flat plan, such as [Capybaroar's pricing](/pricing), before you upgrade. Whichever you choose, a steady rhythm will help you more than any single feature.
+Buffer is a good choice if you have a few channels, and its free plan is the best place to start if you have three or fewer. Within two weeks you'll know whether scheduling fits the way you work. When more people get involved, compare the monthly total with a flat plan, such as [Capybaroar's pricing](/pricing), before you upgrade. Whichever you choose, a steady rhythm will help you more than any single feature.
 
 ## FAQ
 

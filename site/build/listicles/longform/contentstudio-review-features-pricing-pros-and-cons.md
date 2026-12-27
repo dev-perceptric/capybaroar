@@ -81,12 +81,12 @@ About that last one: 26 ratings is a small group, and the Android app sits highe
 
 ## ContentStudio vs Capybaroar
 
-Capybaroar gives you room for more accounts and people at a lower price, and ContentStudio has a fuller inbox and competitor analytics.
+Capybaroar gives you unlimited people at a lower price, and ContentStudio has room for more accounts, a fuller inbox and competitor analytics.
 
 | | ContentStudio Advanced | Capybaroar Pro |
 |---|---|---|
 | Price | $49 a month billed yearly, $69 monthly | $39 a month billed yearly, $49 monthly |
-| Accounts | 10 | 30 |
+| Accounts | 10 | 5, or 30 on Agency at $99 |
 | People | 2 | Unlimited |
 | Brands | 2 workspaces | 5 brands |
 | Client approvals | Yes | Yes |
@@ -94,7 +94,7 @@ Capybaroar gives you room for more accounts and people at a lower price, and Con
 | Competitor analytics | Yes | No |
 | Phone app | Yes | No |
 
-With several clients and a small team, our [Pro plan](/pricing) gives you more room for a little less money. If you live in the inbox, or your clients ask how they compare with rivals, ContentStudio is the better choice. At 25 accounts with a big team, its Agency plan is good value too, so do compare both.
+If several people work on five accounts or fewer, our [Pro plan](/pricing) does the job for a little less money. If you live in the inbox, or your clients ask how they compare with rivals, ContentStudio is the better choice. At 25 accounts with a big team, its Agency plan is good value too, so do compare both.
 
 ::capy approvals | Client approval by link | Send a link, and your client can approve a post or ask for a change without creating an account. | /post-approval | See client approvals
 

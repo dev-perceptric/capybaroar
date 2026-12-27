@@ -46,7 +46,7 @@ POST = {
             ('Getting the video posted on time', ['capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['edits', 'capcut', 'kapwing', 'descript', 'zubtitle', 'happyscribe', 'rev', 'powerdirector']),
-            ('Under $20', ['happyscribe', 'veed', 'kapwing', 'descript', 'zubtitle', 'capcut', 'capybaroar']),
+            ('Under $20', ['happyscribe', 'veed', 'kapwing', 'descript', 'zubtitle', 'capcut']),
             ('$20 and up', ['rev', 'veed', 'descript', 'zubtitle', 'capybaroar'])]},
     ],
     'items': [
@@ -91,12 +91,12 @@ POST = {
          'pros': ['AI captions from $0.25 a minute', 'Human captions from $1.99 a minute', 'Global subtitles in 17+ languages', 'AI captions in 37+ languages on Pro', 'Free plan with 45 AI minutes a month'],
          'cons': ['Its site is built around legal and investigative work', 'Human captions come only in English and Spanish', 'Seat plans can add up, from $25.49 a month billed yearly']},
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Schedules the captioned video',
-         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not add captions or subtitles to videos, so it sits last here. Its AI captions are the text of the post, the words that go under your video. Once a tool above has captioned your clip, Capybaroar schedules the finished video to Instagram, TikTok, YouTube and the rest, and crop and trim in the media library fit it to each network. Solo costs $15 a month after a 14-day free trial, so it pairs well with any captioning tool when you want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not add captions or subtitles to videos, so it sits last here. Its AI captions are the text of the post, the words that go under your video. Once a tool above has captioned your clip, Capybaroar schedules the finished video to Instagram, TikTok, YouTube and the rest, and crop and trim in the media library fit it to each network. Creator costs $29 a month after a 14-day free trial, so it pairs well with any captioning tool when you want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">Schedules finished videos</a> to 14 networks',
                   '<a href="/media-library">Media library</a> with crop and trim for video',
                   '<a href="/ai-studio">AI Studio</a> writes post captions and makes videos',
                   '<a href="/ai-social-media-agent">AI agent</a> plans and writes each post',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Does not add captions or subtitles to videos', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>Video captioning software puts the words of your video on screen in minutes. It makes social videos easy to follow with the sound off, and the best tools let you pick between burned-in captions and an SRT file.</p>
@@ -107,6 +107,6 @@ POST = {
         ('What is the difference between burned-in captions and an SRT file?', 'Burned-in captions are part of the video picture, so they always show and keep the style you chose. An SRT file is a separate text file with the words and their timings, which you upload next to the video. Happy Scribe, Zubtitle and Kapwing can give you both.'),
         ('Which video captioning tools have a free plan?', 'Several tools let you start free. Happy Scribe gives 10 minutes for uploaded files, Kapwing includes up to 10 minutes of auto-subtitling, Descript gives 60 media minutes a month and Zubtitle covers 2 videos a month with a watermark. Rev has a free plan with 45 AI minutes a month, and Edits is a free app.'),
         ('What features should modern video captioning software include?', 'Modern video captioning software should include accurate automatic captions, an easy way to fix words and timing, caption styles you can brand and both burned-in and SRT exports. Translation helps if your audience speaks more than one language. For important videos, human-made captions, like those from Rev or Happy Scribe, add a check by a person.'),
-        ('Which tool is recommended for teams that need more than captions?', 'For teams that need more than captions, we recommend Capybaroar. It leaves the captions to a captioning tool and schedules your finished videos to 14 networks from one calendar, with an AI agent that writes each post, from $15 a month. Teams that need SRT files in many languages may prefer Happy Scribe, and creators who caption on their phone may prefer InShot.'),
+        ('Which tool is recommended for teams that need more than captions?', 'For teams that need more than captions, we recommend Capybaroar. It leaves the captions to a captioning tool and schedules your finished videos to 14 networks from one calendar, with an AI agent that writes each post, from $29 a month. Teams that need SRT files in many languages may prefer Happy Scribe, and creators who caption on their phone may prefer InShot.'),
     ],
 }

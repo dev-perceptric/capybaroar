@@ -91,7 +91,7 @@ AI tools start at a few dollars a month, while a social media manager in the US 
 
 A fairer way to see it is that a tool gives a busy owner some hours back, and it lets a hired manager spend more time on the parts that need a human.
 
-To give you one real price, Capybaroar, our own tool, [starts at $15 a month](/pricing). That plan has 300 AI credits, and a planned and written week uses about 120, so that's roughly two AI-planned weeks a month before you'd need more. You can write as many posts as you like by hand.
+To give you one real price, Capybaroar, our own tool, [starts at $29 a month](/pricing) for 3 channels, and AI is pay as you go on top. A planned and written week uses about 120 credits, and 1,000 credits cost $12, so that's roughly $1.50 a week. You can write as many posts as you like by hand.
 
 ## What Capybaroar's AI Agent Can and Can't Do
 

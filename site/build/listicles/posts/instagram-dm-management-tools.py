@@ -39,7 +39,7 @@ POST = {
             ('AI help with replies', ['chatfuel', 'inro', 'agorapulse']),
             ('Every channel in one list', ['capybaroar', 'metricool', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $25', ['inro', 'metricool', 'chatfuel', 'capybaroar']),
+            ('Free or under $25', ['inro', 'metricool', 'chatfuel']),
             ('$25 to $100', ['statusbrew', 'napoleoncat', 'respondio', 'agorapulse', 'hootsuite', 'capybaroar']),
             ('Over $100 or a quote', ['sprout', 'emplifi', 'agorapulse', 'hootsuite'])]},
         {'q': 'Where else do your messages come from?', 'options': [
@@ -90,12 +90,12 @@ POST = {
          'pros': ['Smart inbox with tagged, searchable contacts', 'AI answers DMs with your team as backup', 'Folders kept off limits for the agent', 'Story replies and mentions handled', 'Free plan with no card'],
          'cons': ['Covers Instagram only', 'Team tools are light next to care suites', 'Pro price rises with the contacts you message']},
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. Its inbox brings Instagram comments, mentions and messages into one list next to your other channels, along with messages from Facebook and Mastodon. The whole team shares that list, each brand sees its own threads, and done threads leave the open view. It has no DM automation, no thread assignment and no labels, and its site shows no saved replies or response time reports, so it sits last here. A suggested reply reads the whole thread and drafts an answer you edit and send yourself, on every plan from $15 a month.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. Its inbox brings Instagram comments, mentions and messages into one list next to your other channels, along with messages from Facebook and Mastodon. The whole team shares that list, each brand sees its own threads, and done threads leave the open view. It has no DM automation, no thread assignment and no labels, and its site shows no saved replies or response time reports, so it sits last here. A suggested reply reads the whole thread and drafts an answer you edit and send yourself, on every plan from $29 a month.</p>',
          'pros': ['<a href="/social-media-inbox">Instagram messages and comments</a> in one list',
                   'Shared by the team, with <a href="/brands-and-teams">a view per brand</a>',
                   'Open and Done views keep the list short',
                   '<a href="/social-media-inbox">Suggested replies</a> you edit before sending',
-                  '<a href="/pricing">Inbox on every plan</a> from $15, with <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Inbox on every plan</a> from $29, with <a href="/social-media-analytics">analytics</a>'],
          'cons': ['No DM automation, assigning or labels', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>An Instagram DM management tool turns one crowded phone into a shared inbox. Each DM gets one owner, the team can see what was said before, and nobody answers the same question twice.</p>
@@ -106,6 +106,6 @@ POST = {
         ('Can more than one person answer Instagram DMs at once?', 'Yes, with a shared inbox. Sprout Social and Statusbrew list Collision Detection, and Agorapulse lists reply collision detection, so you see when a teammate is already replying. respond.io gives each chat one owner, and Hootsuite, Agorapulse and NapoleonCat let you assign messages to a person.'),
         ('How do teams track Instagram DM response times?', 'Look for team or response time reports. Statusbrew shows response times, peak hours and performance for Instagram, with team and SLA reports on Premium. NapoleonCat has a response rate and time report, respond.io tracks response times and agent performance, and Emplifi includes SLA tracking.'),
         ('Do I need DM automation to manage Instagram DMs?', 'Not always. Saved replies and a clear owner for each thread handle most of the daily work for a team. Automation helps when one post brings hundreds of the same question: Hootsuite has automated Instagram DMs, Metricool sells a Flows add-on, and Chatfuel and inro use AI agents with your team as backup.'),
-        ('Which tool is recommended for teams that need more than DM management?', 'For small teams that want Instagram DMs next to every other channel and a calendar, we recommend Capybaroar. Its inbox reads Instagram messages and comments with suggested replies, and it schedules posts to 14 networks, from $15 a month. It has no assigning or labels, so teams that split DMs between people may prefer Agorapulse, and teams that report on response times may prefer Statusbrew.'),
+        ('Which tool is recommended for teams that need more than DM management?', 'For small teams that want Instagram DMs next to every other channel and a calendar, we recommend Capybaroar. Its inbox reads Instagram messages and comments with suggested replies, and it schedules posts to 14 networks, from $29 a month. It has no assigning or labels, so teams that split DMs between people may prefer Agorapulse, and teams that report on response times may prefer Statusbrew.'),
     ],
 }

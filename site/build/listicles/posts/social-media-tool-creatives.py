@@ -49,17 +49,17 @@ POST = {
             ('Getting sign-off from clients or brands', ['planable', 'pallyy', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Nothing yet', ['canva', 'capcut', 'figma', 'publer', 'pallyy', 'descript', 'kittl']),
-            ('Up to $20', ['capybaroar', 'publer', 'picsart', 'tailwind', 'kittl', 'canva', 'later']),
+            ('Up to $20', ['publer', 'picsart', 'tailwind', 'kittl', 'canva', 'later']),
             ('$20 to $50', ['capybaroar', 'later', 'pallyy', 'planable', 'descript'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For creatives, you can drop 30 photos of new work, give each one its own caption and spread them one a day or over your queue times. Pins go to any Pinterest board you own with a title and a link, Instagram gets posts, carousels, Reels and Stories, and TikTok gets videos and photo posts from the same calendar. The media library crops each picture to 1:1, 4:5 or 9:16, trims videos and picks a Reel cover, and the link-in-bio page can show your latest posts and count every click. Solo costs $15 a month for 5 channels, and Creator adds 10 channels and 1,000 AI credits for $29.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For creatives, you can drop 30 photos of new work, give each one its own caption and spread them one a day or over your queue times. Pins go to any Pinterest board you own with a title and a link, Instagram gets posts, carousels, Reels and Stories, and TikTok gets videos and photo posts from the same calendar. The media library crops each picture to 1:1, 4:5 or 9:16, trims videos and picks a Reel cover, and the link-in-bio page can show your latest posts and count every click. Creator costs $29 a month for 3 channels, and Pro costs $49 for 5 channels.</p>",
          'pros': ['<a href="/bulk-scheduling">30 photos into 30 posts</a> in one upload',
                   '<a href="/pinterest-pin-scheduler">Pinterest Pins</a> to any board, with a title and link',
                   '<a href="/media-library">Crop, trim and Reel covers</a> in the media library',
                   '<a href="/link-in-bio">Link-in-bio page</a> with your latest posts and click counts',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/ai-studio">AI Studio</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/ai-studio">AI Studio</a>'],
          'cons': ['No grid planner for your Instagram profile listed', 'No free plan after the 14-day trial']},
         {'id': 'later', 'shot': 'home', 'best': 'Visual Planner for Instagram',
          'overview': '<p>Later is a social media management and influencer marketing platform with Link in Bio on every plan. For creatives with an Instagram-first portfolio, its Visual Planner previews your feed, and you drag and drop posts to change the order before anything goes live. One social set covers 8 profiles, including Instagram, TikTok, Pinterest, YouTube and Snapchat, and the media library syncs between the desktop and mobile apps, so photos from your phone are ready to post. Later also has a creator side where you can earn from brand campaigns and make shoppable links. Starter costs $18.75 a month billed yearly, with 30 posts per profile a month.</p>',
@@ -114,6 +114,6 @@ POST = {
         ('How often should an artist post on social media?', 'Post on a rhythm you can keep for months. Many creatives batch a few weeks of posts in one sitting and let a queue send them out on set days. A scheduler like Capybaroar or Publer fills the times you choose, so your feed stays active during busy weeks in the studio.'),
         ('Which social media tool is best for Pinterest?', 'Tailwind is built only for Pinterest, with keyword research, Pins made for you each week and scheduling from $17.99 per account a month billed yearly. If Pinterest is one of several networks, Capybaroar, Later and Publer post Pins from the same calendar as Instagram and TikTok.'),
         ('Can I see how my Instagram grid will look before I post?', "Yes. Later's Visual Planner previews your Instagram feed and lets you drag posts into a new order, Pallyy has Instagram grid preview on every plan, Publer previews Instagram and TikTok feeds, and Planable has a Grid view. Capybaroar shows a preview of each post as it will look on each network."),
-        ('Which social media tool is recommended for creatives?', 'For creatives, we recommend Capybaroar. It turns a stack of photos into a post each, posts to Instagram, TikTok, Pinterest and 11 more networks from one calendar and shows your top posts and best times on every plan, from $15 a month. Creatives who want an Instagram grid planner may prefer Later, and artists who sell through Pinterest may prefer Tailwind.'),
+        ('Which social media tool is recommended for creatives?', 'For creatives, we recommend Capybaroar. It turns a stack of photos into a post each, posts to Instagram, TikTok, Pinterest and 11 more networks from one calendar and shows your top posts and best times on every plan, from $29 a month. Creatives who want an Instagram grid planner may prefer Later, and artists who sell through Pinterest may prefer Tailwind.'),
     ],
 }

@@ -41,7 +41,7 @@ POST = {
             ('A small talent team', ['capybaroar', 'authoredup', 'postnitro', 'canva']),
             ('A large company with many staff', ['everyonesocial', 'sprout', 'hootsuite'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'canva', 'aicarousels', 'authoredup', 'postnitro', 'opusclip', 'kaspr']),
+            ('Free or under $20', ['canva', 'aicarousels', 'authoredup', 'postnitro', 'opusclip', 'kaspr']),
             ('$20 to $100', ['capybaroar', 'taplio', 'postnitro', 'sprout', 'hootsuite', 'kaspr']),
             ('More than $100, or a custom quote', ['everyonesocial', 'sprout', 'hootsuite'])]},
         {'q': 'What will you post most?', 'options': [
@@ -57,7 +57,7 @@ POST = {
                   '<a href="/ai-social-media-agent">AI agent</a> drafts job posts for review',
                   '<a href="/social-media-automation">Evergreen posts</a> repeat a role every 1 to 26 weeks',
                   '<a href="/social-media-analytics">Reach and engagement</a> for every LinkedIn post',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
          'cons': ['No staff sharing feature or contact data', 'Comments on personal profiles stay on LinkedIn']},
         {'id': 'everyonesocial', 'shot': 'home', 'best': 'Employee sharing at scale',
          'overview': "<p>EveryoneSocial is an AI-powered advocacy platform for activating executives and staff on social. It fits recruitment marketing because employees share job posts and team stories with their own networks, and its homepage lists applications and employer brand reach among the recruiting goals it tracks. EveryoneSocial says a team's combined networks reach 7 times more people than its company pages, which is a big reason to get staff sharing roles. AI drafts posts and personal share copy in each person's voice, and content can be reviewed and approved before anyone shares it. Pricing is a custom quote by number of users on an annual term, for programs from 500-person pilots to 50,000+ users.</p>",

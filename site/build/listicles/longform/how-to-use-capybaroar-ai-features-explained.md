@@ -14,7 +14,7 @@ Capybaroar AI comes as four tools, and each one suits a different moment in your
 We make Capybaroar, so this is a review of our own work. To keep it useful, we've written down where each tool stops as well as what it does, and there's a section on when you don't need our AI at all.
 
 ::answer
-Capybaroar's AI is an agent that plans and writes posts from a chat, a **Rewrite** menu in the post editor, **Generate** for pictures, video and sound, and **Suggest reply** in the Inbox. All four are on every plan and share one pool of AI credits.
+Capybaroar's AI is an agent that plans and writes posts from a chat, a **Rewrite** menu in the post editor, **Generate** for pictures, video and sound, and **Suggest reply** in the Inbox. All four are on every plan and share one pool of AI credits, which you buy as you go.
 
 - Have some words already? Start with **Rewrite**, at 4 credits a go.
 - Looking at an empty calendar? Start with the agent.
@@ -80,18 +80,17 @@ Open a comment in the Inbox, press **Suggest reply**, and you get a draft in you
 
 If you were hoping for replies that send themselves, Capybaroar doesn't do that. The Inbox also covers some networks and leaves out others, TikTok among them, so it's good to check [what the Inbox reads](/social-media-inbox) before you count on it.
 
-## How Many AI Credits Does Each Capybaroar Plan Include?
+## How Much Do Capybaroar AI Credits Cost?
 
-Capybaroar plans include from 300 to 8,000 AI credits a month. These are the estimates on our own [pricing page](/pricing). Each column assumes you spend every credit on that one thing, so your real month will be a mix.
+Capybaroar AI credits start at $12 for 1,000, and you buy them when you need them, on any plan. You'll find the packs on our own [pricing page](/pricing). Each column assumes you spend every credit on that one thing, so your real use will be a mix.
 
-| Plan | Credits a month | Images | Or weeks of posts planned |
+| Pack | Credits | Images | Or weeks of posts planned |
 |---|---|---|---|
-| Solo, $15 | 300 | About 50 | About 2 |
-| Creator, $29 | 1,000 | About 165 | About 8 |
-| Pro, $49 | 2,500 | About 415 | About 20 |
-| Agency, $99 | 8,000 | About 1,300 | About 65 |
+| $12 | 1,000 | About 165 | About 8 |
+| $50 | 5,000 | About 830 | About 40 |
+| $160 | 20,000 | About 3,300 | About 165 |
 
-Plan credits refill every month and don't carry over. If you run short, a pack of 1,000 costs $12 and lasts 12 months. And when an AI action fails, its credits come back to you.
+A pack lasts 12 months, so you don't lose what you haven't used at the end of the month. The free trial comes with 200 credits to try things out. And when an AI action fails, its credits come back to you.
 
 ## Capybaroar AI Limits
 
@@ -99,7 +98,7 @@ The main limits of Capybaroar AI are that it can't predict how a post will do, a
 
 - **No scores or predictions.** It won't rate a draft or tell you how a post will do. You can still build [your own scoring check](/blog/post-scoring-capybaroar-ai) with the agent.
 - **It only knows what you tell it.** The agent is told never to make up facts, so a thin request gets a thin post. Prices, dates and stories have to come from you.
-- **Video uses credits quickly.** On Solo, one short clip takes more than half the month.
+- **Video uses credits quickly.** One short clip starts at 168 credits, about $2 at the price of the smallest pack.
 - **It can sound like AI.** The brand kit helps, and so do two or three of your own past posts. Reading a draft out loud before you schedule it is still the best test.
 
 ## How to Use Claude or ChatGPT with Capybaroar
@@ -128,7 +127,7 @@ No. It saves drafts by default, and it asks before posting right away or deletin
 No. Each person's chats are private, even from teammates. People with the Client role can't use the AI tools at all.
 
 ### What happens if I run out of Capybaroar AI credits?
-AI tools wait until your credits refill or you add a pack. Writing, scheduling and publishing by hand keep working as usual.
+AI tools wait until you add a pack. Writing, scheduling and publishing by hand keep working as usual.
 
 ### Can I limit the AI credits one client's brand uses?
 Yes, on the Agency plan. You can set a monthly credit limit for each brand in **Settings**, then **Brands**.

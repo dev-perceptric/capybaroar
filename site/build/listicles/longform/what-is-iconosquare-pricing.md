@@ -88,9 +88,9 @@ Iconosquare is good value if you mainly need reporting. Starter gives you custom
 
 Iconosquare gets expensive when what you mainly need is a calendar for many accounts. Here's 10 profiles, with approvals:
 
-| | Iconosquare Scale | Capybaroar Pro |
+| | Iconosquare Scale | Capybaroar Agency |
 |---|---|---|
-| Price a month | $139, billed yearly | $49 |
+| Price a month | $139, billed yearly | $99, or $79 billed yearly |
 | Profiles or channels | 10 | 30 |
 | People who can log in | 3 | Unlimited |
 | History you can look back on | 2 years | 7, 30 or 90 days at a time |

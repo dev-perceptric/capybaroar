@@ -59,7 +59,7 @@ These six tools use AI to help with comments, from suggested replies to agents t
 | [Brandwise](https://brandwise.ai) | An AI agent for online shops. Moderates and replies on Facebook, Instagram and TikTok | From $49 a month for about 2,000 comments |
 | [Hootsuite](https://www.hootsuite.com) | One inbox with AI smart replies. Inbox automation from the Professional plan | $199 per user a month for Professional, billed yearly |
 | [Agorapulse](https://www.agorapulse.com) | Inbox with AI reply suggestions. From Claude or ChatGPT, it asks before sending | From $79 per user a month |
-| [Capybaroar](/social-media-inbox) | Suggested replies in your brand's voice. Claude can list, answer and close comments through MCP | From $15 a month |
+| [Capybaroar](/social-media-inbox) | Suggested replies in your brand's voice. Claude can list, answer and close comments through MCP | From $29 a month |
 
 If you get hundreds of comments a day and want spam gone while you sleep, NapoleonCat, Statusbrew or Brandwise are better picks than ours, because they act on their own around the clock. Capybaroar doesn't send automatic replies. It suits people who get a manageable number of comments and want a good draft waiting, with a person pressing **Send**.
 

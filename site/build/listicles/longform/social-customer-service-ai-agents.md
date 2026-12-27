@@ -76,7 +76,7 @@ Some of these six tools answer customers on their own and others only draft a re
 | NapoleonCat | Suggests replies, and can hide spam and answer common questions by rule | $89 a month for suggestions, $119 with rules, billed yearly |
 | Sprout Social | Its Trellis agent drafts replies for your team to send | $79 per seat a month, billed yearly |
 | MagpieReply | Answers from your own help content on chat, email, WhatsApp, Instagram and Messenger, then hands over | $49 a month |
-| Capybaroar | Suggests a reply to comments; you edit and send it | $15 a month |
+| Capybaroar | Suggests a reply to comments; you edit and send it | $29 a month |
 
 Respond.io says plainly that a basic shared inbox is enough below 500 chats a month, so it's made for busier teams. Brandwise suits online shops with a lot of comments under their ads.
 

@@ -16,7 +16,7 @@ Capybaroar is our own tool, so weigh that as you read. We've based this on the p
 A REST API, if the term is new, is a set of web addresses your software can call to read or change things. Here those things are your posts, channels, files and results.
 
 ::answer
-The Capybaroar REST API is a good fit if you want to schedule posts, upload media and read results for your own channels from code. It's on every plan, from $15 a month, and allows 120 requests a minute per key. It isn't made for apps where your customers connect their own accounts.
+The Capybaroar REST API is a good fit if you want to schedule posts, upload media and read results for your own channels from code. It's on every plan, from $29 a month, and allows 120 requests a minute per key. It isn't made for apps where your customers connect their own accounts.
 
 - Best part: posts from code get the same checks as posts made by hand.
 - Biggest gap: channels and campaigns have to be set up in the app.
@@ -102,7 +102,7 @@ For a team's own calendar, these are roomy. Go over the request limit and you'll
 
 ## How Much Does the Capybaroar API Cost?
 
-The Capybaroar API has no separate fee, and it comes with every plan from $15 a month. Your plan decides how many channels and team seats you get, and AI features use the same credits as in the app. Making, scheduling and reading posts through the API doesn't use credits.
+The Capybaroar API has no separate fee, and it comes with every plan from $29 a month. Your plan decides how many channels and team seats you get, and AI features use the same credits as in the app. Making, scheduling and reading posts through the API doesn't use credits.
 
 ::pricing capybaroar
 

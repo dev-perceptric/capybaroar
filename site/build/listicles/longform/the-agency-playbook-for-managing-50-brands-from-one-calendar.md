@@ -13,7 +13,7 @@ Managing multiple brands on social media gets calmer when the calendar and a few
 ::answer
 To manage 50 or more brands from one calendar, give each brand its own space, sort brands by how much attention they need, and split them among small groups of people. Fill the calendar in batches once a month, give approvals a closing date, and each morning look only at what failed or is stuck.
 
-Before anything else, count your channels. Fifty brands with two channels each is 100 channels, and that's exactly where Capybaroar's Agency plan tops out.
+Before anything else, count your channels. Fifty brands with two channels each is 100 channels, and many agency plans stop well before that. Ours, Capybaroar's Agency plan, stops at 30.
 ::end
 
 ## What It Takes to Manage 50 Brands: Time, Channels and Cost
@@ -26,11 +26,11 @@ To manage 50 brands, you need enough working hours for the posts and a tool that
 
 | Tool and plan | What you get | Price, billed monthly |
 |---|---|---|
-| Capybaroar Agency | Unlimited brands, up to 100 channels | $99 a month |
+| Capybaroar Agency | Unlimited brands, up to 30 channels | $99 a month, enough for about 15 brands with two channels each |
 | [Metricool](https://metricool.com/pricing/) Advanced | 50 brands, with approvals | $210 a month |
 | [Sendible](https://www.sendible.com/pricing) Enterprise | 50 workspaces, up to 300 profiles | $750 a month |
 
-Capybaroar is ours, and it's the least expensive here as long as your brands average two channels each. If most of yours have four or five, you'd need 200 channels or more, and one of the other two will suit you better. It's much nicer to find that out now than halfway through moving.
+Capybaroar is ours, and it can carry you part of the way to 50 brands, up to 30 channels in all. With all 50 on board you'd go past that, and one of the other two will suit you better. It's much nicer to find that out now than halfway through moving, and everything else in this guide works in whichever tool you pick.
 
 ## How to Prioritize Multiple Brands with Service Levels
 
@@ -128,9 +128,9 @@ One thing to plan for is comments. Capybaroar's inbox covers Instagram, Facebook
 
 ## How Much Does AI Cost for Multiple Brands?
 
-Planning a full month for all 50 brands with Capybaroar's AI agent would take around 24,000 credits, three times what the Agency plan includes. The plan comes with 8,000 credits a month, and a week of posts for one brand uses about 120. AI can draft a lot of posts, and at this size the price adds up, so it's good to do the math.
+Planning a full month for all 50 brands with Capybaroar's AI agent would take around 24,000 credits, because a week of posts for one brand uses about 120. Credits are pay as you go, and that many would cost around $200. AI can draft a lot of posts, and at this size the price adds up, so it's good to do the math.
 
-You can buy more (20,000 credits cost $160 and last 12 months), or choose where it counts. For example, you could use the agent for the 20 light-care brands, where a good draft and a quick edit are enough, and write the close-care ones by hand. You can also set a credit limit for each brand, so one enthusiastic week doesn't use up everyone's share.
+The biggest pack is 20,000 credits for $160, and it lasts 12 months, so it helps to choose where it counts. For example, you could use the agent for the 20 light-care brands, where a good draft and a quick edit are enough, and write the close-care ones by hand. You can also set a credit limit for each brand, so one enthusiastic week doesn't use up everyone's share.
 
 ## How to Onboard and Offboard Social Media Clients
 

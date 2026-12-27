@@ -74,7 +74,7 @@ It's usually better to wait if your Page gets only a few visitors a week, becaus
 
 It also makes sense to wait if most of your customers come through one person's profile. Many founders find that's where their readers are, and Premium for the Page won't change that.
 
-Capybaroar, our own tool, can help with the posting part. You write the posts, it publishes them to your LinkedIn Page at the times you choose, and it shows impressions, clicks and follower counts afterward, whether or not you pay for Premium. Plans with [LinkedIn scheduling](/linkedin-post-scheduler) start at $15 a month. Capybaroar can't show you visitor names, so the two do different jobs.
+Capybaroar, our own tool, can help with the posting part. You write the posts, it publishes them to your LinkedIn Page at the times you choose, and it shows impressions, clicks and follower counts afterward, whether or not you pay for Premium. Plans with [LinkedIn scheduling](/linkedin-post-scheduler) start at $29 a month. Capybaroar can't show you visitor names, so the two do different jobs.
 
 ::capy composer | Write and schedule your LinkedIn Page posts | Write a post in Capybaroar, see how it'll look on LinkedIn, add the first comment, and book it for the day your buyers are around. | /linkedin-post-scheduler | See LinkedIn scheduling
 

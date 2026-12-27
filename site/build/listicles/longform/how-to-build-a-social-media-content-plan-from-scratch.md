@@ -114,7 +114,7 @@ For each question, suggest one social post: the first line, what the picture or 
 
 A spreadsheet or a paper calendar works well as a content planner for the first month. When the plan starts to stick, moving it into a scheduler saves you from posting by hand.
 
-In Capybaroar, you can add each idea as a draft on its day. Drafts never go out by accident, so it's safe to fill the whole month with half-finished posts and complete them week by week. Capybaroar is our own tool, and it starts at $15 a month after a 14-day trial with no card. You can also ask its AI agent to draft a week from your topics and your notes, then change whatever doesn't sound like you.
+In Capybaroar, you can add each idea as a draft on its day. Drafts never go out by accident, so it's safe to fill the whole month with half-finished posts and complete them week by week. Capybaroar is our own tool, and it starts at $29 a month after a 14-day trial with no card. You can also ask its AI agent to draft a week from your topics and your notes, then change whatever doesn't sound like you.
 
 ::capy calendar | See four weeks of posts on one calendar | Put each idea on its day in Capybaroar as a draft, see where two similar posts landed side by side, and drag one of them somewhere better. | /social-media-calendar | See the calendar
 

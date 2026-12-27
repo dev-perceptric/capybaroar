@@ -64,7 +64,7 @@ Social media management tools add AI in two ways: some have a helper built in, a
 | SocialPilot | AI writing help | [On all four plans](https://www.socialpilot.co/plans) | It can save drafts for approval |
 | Agorapulse | AI help in the inbox and editor | [Since October 2026](https://www.agorapulse.com/blog/agorapulse-news/agorapulse-mcp-announcement/), for all subscribers | It asks you before it sends a reply |
 | Sprout Social | Trellis agent, on all plans | Yes; its help pages describe ChatGPT as the supported app | Made for larger teams |
-| Capybaroar (ours) | An agent, on every plan | [On every plan](/mcp) | No free plan, and the AI uses monthly credits |
+| Capybaroar (ours) | An agent, on every plan | [On every plan](/mcp) | No free plan, and AI is pay as you go on top |
 
 So you may not have to switch at all. If your tool is on this list, try connecting it to the assistant you already use before you look anywhere else.
 
@@ -89,7 +89,7 @@ The four problems to watch for are repeated mistakes, posts that sound generic, 
 
 **Access you've forgotten about.** An assistant connected in March can still reach your accounts in November. A short list of what's connected makes it easy to remove what you no longer use.
 
-**Costs that change.** Most schedulers cost the same every month, while AI work often runs on credits. In Capybaroar, for example, planning a week of posts uses about 120 credits, and the $15 Solo plan includes 300 a month. That's roughly two weeks of agent-made posts, so someone who wants every week drafted would look at the Creator plan with 1,000.
+**Costs that change.** Most schedulers cost the same every month, while AI work often runs on credits. In Capybaroar, for example, planning a week of posts uses about 120 credits, and a pack of 1,000 costs $12. That's roughly eight weeks of agent-made posts, so someone who wants every week drafted would buy a pack about every two months.
 
 ## How to Try an AI Social Media Agent in 4 Weeks
 

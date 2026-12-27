@@ -145,7 +145,7 @@ No single tool here covers every part of content distribution, so it helps to ch
 
 | Job | Tool | Starting price |
 |---|---|---|
-| Social posts on a calendar | Capybaroar | $15 a month for 5 channels |
+| Social posts on a calendar | Capybaroar | $29 a month for 3 channels |
 | Social posts, on a tiny budget | Buffer | Free for 3 channels, then $5 a month per channel, billed yearly |
 | Newsletters | Mailchimp | Free under 250 contacts, then from $13 a month |
 | Newsletters that are the product | beehiiv | Free up to 2,500 subscribers |

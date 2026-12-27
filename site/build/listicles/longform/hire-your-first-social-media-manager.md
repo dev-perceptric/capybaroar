@@ -32,7 +32,7 @@ It's time to hire a social media manager when posting keeps getting dropped, you
 
 The two hours a week are easy to overlook. A first hire in any new role has a lot of questions, and without someone to answer them, even a good person has to guess.
 
-If you ticked only one or two, a smaller step may suit you better for now. A freelancer for a few hours a week, or a scheduling tool with an [AI agent](/ai-social-media-agent) that drafts posts for you to check, can carry you through the next six months. Capybaroar, our own tool, does that from $15 a month. We compare those paths in [outsourcing social media management](/blog/outsourcing-social-media-management).
+If you ticked only one or two, a smaller step may suit you better for now. A freelancer for a few hours a week, or a scheduling tool with an [AI agent](/ai-social-media-agent) that drafts posts for you to check, can carry you through the next six months. Capybaroar, our own tool, does that from $29 a month. We compare those paths in [outsourcing social media management](/blog/outsourcing-social-media-management).
 
 ## What Does a Social Media Manager Do?
 

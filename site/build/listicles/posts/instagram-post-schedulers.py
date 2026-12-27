@@ -56,7 +56,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> into <a href="/posting-queue">posting queues</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/link-in-bio">link in bio</a> on every plan',
-                  '<a href="/pricing">Plans from $15</a> with the <a href="/mcp">MCP server and REST API</a>'],
+                  '<a href="/pricing">Plans from $29</a> with the <a href="/mcp">MCP server and REST API</a>'],
          'cons': ['Not a standalone Instagram grid planner']},
         {'id': 'later', 'shot': 'home', 'best': 'Visual Instagram planner',
          'overview': '<p>Later is one of the most popular Instagram post schedulers for creators and brands that lead with Instagram. Every plan includes Link in Bio, Instagram Reels Audio and suggested times to post for Instagram, Facebook and TikTok. Each social set covers 8 profiles, one on each network, and the iOS and Android app comes with every plan. This makes it a common choice for Instagram-first social media managers who want a visual planner.</p>',

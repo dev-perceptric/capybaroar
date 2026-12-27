@@ -53,7 +53,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'analytics', 'best': 'Every seat on one flat plan',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Side by side with the suites, it stands out for putting the inbox and analytics on every plan, Solo included. Pro adds unlimited seats, 5 brands, approvals and client reports for $49 a month, so a team of 5 pays the same as a team of 50. The MCP server and REST API also come on every plan, so you can plan and post from Claude, ChatGPT or Cursor. Pick this if you want the whole team on one flat price.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Side by side with the suites, it stands out for putting the inbox and analytics on every plan, Creator included. Pro adds unlimited seats, 5 brands, approvals and client reports for $49 a month, so a team of 5 pays the same as a team of 50. The MCP server and REST API also come on every plan, so you can plan and post from Claude, ChatGPT or Cursor. Pick this if you want the whole team on one flat price.</p>',
          'pros': ['<a href="/social-media-scheduler">Publishing to 14 networks</a> from one calendar',
                   '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
                   '<a href="/pricing">Unlimited seats on Pro</a> at $49 a month',

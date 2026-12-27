@@ -97,7 +97,7 @@ To schedule LinkedIn Page posts with Capybaroar, connect the Page as a channel, 
 
 | | LinkedIn's scheduler | Capybaroar |
 |---|---|---|
-| Price | Free | From $15 a month, with a 14-day trial |
+| Price | Free | From $29 a month, with a 14-day trial |
 | Several photos on a Page post | No | Yes, up to 20 |
 | Approval before a post goes out | Not in its help pages | Yes, on the Pro and Agency plans |
 | First comment written ahead of time | Not in its help pages | Yes |

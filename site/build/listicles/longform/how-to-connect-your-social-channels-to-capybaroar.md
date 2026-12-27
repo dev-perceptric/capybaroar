@@ -92,7 +92,7 @@ If a channel lands in the wrong brand, an owner or admin can change it in the **
 
 ### How many social channels can you connect to Capybaroar?
 
-Your plan sets how many channels you can have: 5 on Solo, 10 on Creator, 30 on Pro and 100 on Agency. The 14-day trial gives you Pro's 30, so there's room to connect everything and then choose [the plan that fits](/pricing).
+Your plan sets how many channels you can have: 3 on Creator, 5 on Pro and 30 on Agency. The 14-day trial gives you Pro's 5, so connect the ones you use most and then choose [the plan that fits](/pricing).
 
 ::capy calendar | See all your social channels on one calendar | Once your channels are in, write a post once, pick where it goes, and see every network side by side. | /social-media-calendar | See the calendar
 

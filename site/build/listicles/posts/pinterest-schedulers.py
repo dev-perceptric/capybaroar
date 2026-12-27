@@ -54,7 +54,7 @@ POST = {
                   '<a href="/posting-queue">Posting queues</a> and <a href="/bulk-scheduling">bulk upload</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Plans from $15</a> with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Plans from $29</a> with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a Pinterest-only keyword tool']},
         {'id': 'tailwind', 'shot': 'home', 'best': 'Pinterest keyword research',
          'overview': '<p>Tailwind is one of the most established Pinterest schedulers for creators and businesses that want more Pinterest traffic. It has been a Pinterest developer partner since 2012, and its SmartPin feature makes new Pins with titles and descriptions every week. Pin Scheduling and Creation costs $17.99 a month per Pinterest account, billed yearly. Tailwind focuses heavily on keyword research, so it suits brands where Pinterest drives most of their visits.</p>',

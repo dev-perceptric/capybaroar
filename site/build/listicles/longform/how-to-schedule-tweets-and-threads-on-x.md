@@ -131,7 +131,7 @@ You can schedule tweets one at a time with X's own calendar icon, and a tool tha
 ## FAQ
 
 ### Is it free to schedule tweets on X?
-X's help page describes scheduling as a normal part of writing a post and doesn't mention a charge. Third-party tools usually cost money. Capybaroar starts at $15 a month after a 14-day free trial with no card.
+X's help page describes scheduling as a normal part of writing a post and doesn't mention a charge. Third-party tools usually cost money. Capybaroar starts at $29 a month after a 14-day free trial with no card.
 
 ### Can I edit a scheduled tweet after it's posted?
 Only with a paid X plan, which gives you one hour to make a limited number of edits. It's kinder to your nerves to read a post twice before it's booked.

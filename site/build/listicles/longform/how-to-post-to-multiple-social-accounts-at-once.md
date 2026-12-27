@@ -53,7 +53,7 @@ A social media scheduler connects to all your accounts and sends each post for y
 | [Buffer](https://buffer.com/pricing) | 3 channels, 10 scheduled posts each | From $5 a month for each channel, billed yearly | Very easy to begin with |
 | [Metricool](https://metricool.com/pricing/) | 1 brand and 20 posts a month, without LinkedIn or X | From $25 a month, or $20 billed yearly | Priced by brand |
 | [Publer](https://publer.com/plans) | 3 accounts, without X | From $5 a month for each account | Also covers Telegram and WordPress |
-| Capybaroar | None, but a 14-day trial with no card | From $15 a month for 5 channels | Flat price, with an AI agent and an inbox for comments |
+| Capybaroar | None, but a 14-day trial with no card | From $29 a month for 3 channels | Flat price, with an AI agent and an inbox for comments |
 
 With one to three accounts, try beginning with a free plan, because you'll learn what you need and it costs nothing. A flat price starts to make sense around five accounts.
 

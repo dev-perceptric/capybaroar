@@ -80,7 +80,7 @@ Taplio is the better choice when LinkedIn is your main network, and Capybaroar f
 
 Choose Taplio if LinkedIn is where your customers are and you want to get better at it. It has the post library, reach guesses, deep statistics for your personal profile and a feed of people to talk to. We don't have any of those.
 
-Choose Capybaroar if LinkedIn is one of several places you show up. You'd plan LinkedIn, Instagram, X and up to 11 other networks on one [calendar](/social-media-calendar), with AI writing on every plan from $15 a month. Company Pages get comments in the inbox, full numbers and an [approval step](/post-approval) on Pro. Personal LinkedIn profiles only get likes and comments in our statistics, since that's what LinkedIn shares with us.
+Choose Capybaroar if LinkedIn is one of several places you show up. You'd plan LinkedIn, Instagram, X and up to 11 other networks on one [calendar](/social-media-calendar), with AI writing on every plan from $29 a month. Company Pages get comments in the inbox, full numbers and an [approval step](/post-approval) on Pro. Personal LinkedIn profiles only get likes and comments in our statistics, since that's what LinkedIn shares with us.
 
 ::capy week | Schedule LinkedIn with your other networks | Give each network its own wording, see the whole week at once, and drag a post when plans change. | /linkedin-post-scheduler | See LinkedIn scheduling
 

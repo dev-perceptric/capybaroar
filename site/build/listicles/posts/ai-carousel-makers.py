@@ -46,18 +46,18 @@ POST = {
             ('Chat to change the slides', ['postnitro', 'claude', 'aicarousels'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['canva', 'claude', 'typegrow', 'publer', 'postnitro']),
-            ('Under $20', ['capybaroar', 'aicarousels', 'postnitro', 'publer', 'hypefury', 'contentstudio', 'canva', 'claude']),
+            ('Under $20', ['aicarousels', 'postnitro', 'publer', 'hypefury', 'contentstudio', 'canva', 'claude']),
             ('$20 to $50', ['capybaroar', 'typegrow', 'predis', 'taplio', 'postnitro']),
             ('$50 or more for a team', ['postnitro', 'aicarousels', 'taplio', 'capybaroar'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For carousels, AI Studio turns your text into a LinkedIn carousel of 4 to 12 slides as a PDF, or a TikTok photo slideshow of 3 to 10 pictures, with the slides drawn in your brand color. Paste the main points of your blog post or write what it is about, pick the format in the AI menu, and the slides land in the post for 10 credits. Instagram carousels of up to 10 pictures or videos go out from the same calendar, and blog feeds turn each new article into a post. Solo costs $15 a month with 300 AI credits, which makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For carousels, AI Studio turns your text into a LinkedIn carousel of 4 to 12 slides as a PDF, or a TikTok photo slideshow of 3 to 10 pictures, with the slides drawn in your brand color. Paste the main points of your blog post or write what it is about, pick the format in the AI menu, and the slides land in the post for 10 credits. Instagram carousels of up to 10 pictures or videos go out from the same calendar, and blog feeds turn each new article into a post. Creator costs $29 a month and AI is pay as you go, which makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-studio">AI carousels</a> of 4 to 12 slides as a LinkedIn PDF',
                   'TikTok photo slideshows of 3 to 10 pictures',
                   '<a href="/instagram-post-scheduler">Instagram carousels</a> of up to 10 pictures or videos',
                   '<a href="/linkedin-post-scheduler">LinkedIn profiles and Pages</a> on one calendar',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['AI carousels are LinkedIn PDFs, so Instagram slides may take extra steps', 'Not a full design editor for slides']},
         {'id': 'aicarousels', 'shot': 'home', 'best': 'Carousels from a link or PDF',
          'overview': '<p>aiCarousels is an AI carousel maker and generator for LinkedIn, Instagram and TikTok, with an AI ghostwriter that writes every slide. It is built for this exact job: give it a link to your blog post, a PDF, a YouTube video or a rough idea, and it turns it into a written, designed carousel in seconds. You can pick one of 19 ghostwriters, add an AI picture to each slide and ask the AI to change anything. Finished carousels post or schedule straight to LinkedIn, or download as PDF, PNG or MP4 for Instagram, TikTok, Threads and X. Pro costs $10 a month billed yearly for 60 AI carousels and 100 AI pictures a month.</p>',
@@ -102,12 +102,12 @@ POST = {
     ],
     'conclusion': '''<p>An AI carousel maker turns a blog post into slides people swipe through on LinkedIn and Instagram. It saves the hour you would spend copying points into a design file, and it gives each article a second life.</p>
 <p>But the best tool does more than make the slides. It should read your article, keep your brand look and post the carousel at a good time on every network where your readers are.</p>
-<p>That is why <a href="https://capybaroar.com/ai-studio">Capybaroar</a>, the tool we make, stands out. Its AI turns your text into a LinkedIn carousel PDF or a TikTok slideshow, it schedules Instagram carousels, and it puts every social channel in one calendar from $15 a month. For teams that want each blog post turned into slides and posted in one place, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/ai-studio">Capybaroar</a>, the tool we make, stands out. Its AI turns your text into a LinkedIn carousel PDF or a TikTok slideshow, it schedules Instagram carousels, and it puts every social channel in one calendar from $29 a month. For teams that want each blog post turned into slides and posted in one place, it is the strongest option.</p>''',
     'faqs': [
         ('What is an AI carousel maker?', 'An AI carousel maker is a tool that turns an idea, a link or a piece of writing into a set of slides people swipe through. The AI writes a short line for each slide and lays them out in your colors. You then export the slides as a PDF or pictures, or schedule them from the same tool.'),
         ('How do you turn a blog post into a carousel?', 'Pick the main idea of the post and a handful of key points. Paste the link or the text into a tool like aiCarousels or PostNitro, choose how many slides you want, then edit the headline on each slide and apply your brand kit. Post it to LinkedIn as a PDF and to Instagram as a set of pictures.'),
         ('How many slides can a LinkedIn or Instagram carousel have?', 'Instagram takes up to 10 pictures or videos in one carousel, and a LinkedIn PDF can run up to 300 pages. Most AI tools make fewer: Capybaroar makes 4 to 12 slides, and aiCarousels Pro goes up to 20. For a blog post, one key point per slide keeps each slide easy to read.'),
         ('What features should an AI carousel maker include?', 'Look for a tool that can read a link, a PDF or pasted text, write the slide text in your voice and apply your brand kit. You should be able to edit any slide by hand or by asking the AI. PDF and picture exports cover LinkedIn and Instagram, and built-in scheduling saves a trip to another app.'),
-        ('Which AI carousel maker is recommended?', 'For teams that want carousels and every other post in one place, we recommend Capybaroar. Its AI turns your text into a LinkedIn carousel PDF or a TikTok slideshow, and Solo schedules to 14 networks for $15 a month. Creators who want the most slide layouts may prefer aiCarousels, and teams that start from an article URL may prefer PostNitro.'),
+        ('Which AI carousel maker is recommended?', 'For teams that want carousels and every other post in one place, we recommend Capybaroar. Its AI turns your text into a LinkedIn carousel PDF or a TikTok slideshow, and Creator schedules to 14 networks for $29 a month. Creators who want the most slide layouts may prefer aiCarousels, and teams that start from an article URL may prefer PostNitro.'),
     ],
 }

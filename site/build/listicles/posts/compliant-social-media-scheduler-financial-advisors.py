@@ -97,7 +97,7 @@ POST = {
                   '<a href="/brands-and-teams">Roles</a> for who writes and who approves',
                   '<a href="/linkedin-post-scheduler">LinkedIn profile and Page</a> next to 13 other networks',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts for your review',
-                  'Unpost from every network in one step, from <a href="/pricing">$15</a>'],
+                  'Unpost from every network in one step, from <a href="/pricing">$29</a>'],
          'cons': ['Not a compliance archive, so you need one alongside it', 'Approvals need Pro at $49 a month']},
     ],
     'conclusion': '''<p>A compliant social media scheduler gives advisors a steady way to post with a review step before anything goes live. Paired with an archive, it lets your firm show what went out and who approved it.</p>

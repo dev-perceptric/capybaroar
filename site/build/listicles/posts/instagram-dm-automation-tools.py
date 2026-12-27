@@ -43,7 +43,7 @@ POST = {
             ('An agency with clients', ['vistasocial', 'socialpilot', 'creatorflow', 'chatfuel'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['creatorflow', 'inro', 'metricool', 'buffer']),
-            ('Under $25', ['creatorflow', 'inro', 'chatfuel', 'hypefury', 'capybaroar']),
+            ('Under $25', ['creatorflow', 'inro', 'chatfuel', 'hypefury']),
             ('$25 to $100', ['metricool', 'socialpilot', 'loomly', 'vistasocial', 'capybaroar']),
             ('A price per user for a team', ['hootsuite', 'agorapulse'])]},
         {'q': 'What else do you need?', 'options': [
@@ -98,12 +98,12 @@ POST = {
          'pros': ['Social inbox automation from Standard', 'Reply to messages and Stories', '15 accounts and 3 users on Standard', 'MCP Server Integration', '14-day free trial, no card'],
          'cons': ['Its pages do not say what inbox automation does', 'The lowest plan may lack the inbox', 'No keyword auto DMs or AI replies shown']},
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not automate DMs: it sends no auto DMs or keyword replies, so it sits last here. Its inbox shows Instagram comments, replies and messages next to your other channels, and you can hide Instagram comments from the same list. A suggested reply reads the whole thread and drafts an answer that you edit and send yourself, on every plan. Solo costs $15 a month after a 14-day free trial, which makes it a good partner for a DM tool when you want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. It does not automate DMs: it sends no auto DMs or keyword replies, so it sits last here. Its inbox shows Instagram comments, replies and messages next to your other channels, and you can hide Instagram comments from the same list. A suggested reply reads the whole thread and drafts an answer that you edit and send yourself, on every plan. Creator costs $29 a month after a 14-day free trial, which makes it a good partner for a DM tool when you want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-inbox">Instagram comments and messages</a> in one inbox',
                   '<a href="/social-media-inbox">Suggested replies</a> you edit before sending',
                   'Hide Instagram comments from the inbox',
                   '<a href="/instagram-post-scheduler">Schedules Instagram posts, Reels and Stories</a>',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No auto DMs or keyword replies', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>An Instagram DM automation tool answers the comments and messages that pile up on a busy post. It sends your link or answer in seconds, so fewer people wait and more of them click.</p>
@@ -114,6 +114,6 @@ POST = {
         ('How do Instagram DM automation tools stay within Instagram\'s rules?', 'Look for a tool that connects through Meta\'s official API. CreatorFlow says it is built on Meta\'s official API and works with Business and Creator accounts, and inro calls itself a Meta-approved vendor. Each automation starts when someone comments, replies to a Story or sends a DM, so your messages go to people who reached out first.'),
         ('Which Instagram DM automation tools have a free plan?', 'CreatorFlow has a free-forever plan with 1 Instagram account and 500 DMs a month, with comment-to-DM, Story replies and keyword DMs. inro has a free plan with no card for 100 active contacts a month, 3 active automations and 50 AI Agent credits. Metricool and Buffer also have free plans, but Metricool\'s Flows is a paid add-on from Starter, and Buffer limits AI replies to 5 a week.'),
         ('What features should an Instagram DM automation tool include?', 'Look for comment-to-DM with keywords, automatic answers to Story replies and keyword replies to DMs. An email step helps you build a list you own, and link tracking shows what people click. If you get many questions, an AI agent trained on your prices can answer them and pass the chat to you when it matters.'),
-        ('Which tool is recommended for creators who need more than DM automation?', 'For creators and small brands who need more than DM automation, we recommend Capybaroar. It leaves auto DMs to the tools above. It schedules your Instagram posts, Reels and Stories next to 13 other networks on one calendar, and its inbox shows Instagram comments and messages with suggested replies, from $15 a month. Creators who want a free comment-to-DM tool may prefer CreatorFlow, and brands that want an AI agent to answer DMs may prefer inro.'),
+        ('Which tool is recommended for creators who need more than DM automation?', 'For creators and small brands who need more than DM automation, we recommend Capybaroar. It leaves auto DMs to the tools above. It schedules your Instagram posts, Reels and Stories next to 13 other networks on one calendar, and its inbox shows Instagram comments and messages with suggested replies, from $29 a month. Creators who want a free comment-to-DM tool may prefer CreatorFlow, and brands that want an AI agent to answer DMs may prefer inro.'),
     ],
 }

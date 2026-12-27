@@ -81,7 +81,7 @@ The best social commerce tools for a small shop are usually a store platform, a 
 | Tool | What it does for a shop | Price |
 |---|---|---|
 | [Shopify](https://www.shopify.com) | Your store and product list, with free-to-install apps that connect it to Facebook, Instagram, TikTok and Pinterest | From $29 a month billed yearly |
-| Capybaroar (ours) | Plans and schedules posts to 14 networks, with a comment inbox and a link in bio page | From $15 a month |
+| Capybaroar (ours) | Plans and schedules posts to 14 networks, with a comment inbox and a link in bio page | From $29 a month |
 | [Nuelink](https://nuelink.com) | Turns each new Shopify or Etsy product into social posts by itself | $24 a month |
 | [Tailwind](https://www.tailwindapp.com) | Makes and schedules Pins for Pinterest | $17.99 a month per Pinterest account, billed yearly |
 | [CreatorFlow](https://creatorflow.so) | Sends your product link by DM to people who comment on Instagram | Free for 500 DMs a month |

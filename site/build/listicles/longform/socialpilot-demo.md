@@ -105,7 +105,7 @@ SocialPilot and Capybaroar, our own tool, both have a 14-day trial with no card,
 
 ::facts socialpilot, capybaroar
 
-SocialPilot is the better pick if you post to Google Business Profile, want a mobile app, or rely on its Slack and Zapier connections, because Capybaroar doesn't have those today. Capybaroar may suit you more if you'd like client approvals and reports at $49 a month (the Pro plan, with 30 channels), or if you want an AI agent to draft the week and leave it on your calendar. You can see [every plan here](/pricing).
+SocialPilot is the better pick if you post to Google Business Profile, want a mobile app, or rely on its Slack and Zapier connections, because Capybaroar doesn't have those today. Capybaroar may suit you more if you'd like client approvals and reports at $49 a month (the Pro plan, with 5 channels), or if you want an AI agent to draft the week and leave it on your calendar. You can see [every plan here](/pricing).
 
 ::capy approvals | Send a client one link to approve posts | On Capybaroar's Pro and Agency plans, a client can open a review link and approve or send back posts without making an account. | /post-approval | See how approval works
 

@@ -39,7 +39,7 @@ POST = {
             ('A sales CRM I want to keep', ['waalaxy', 'meetalfred', 'sprout']),
             ('A social media tool', ['agorapulse', 'hootsuite', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $25', ['inro', 'zoho', 'chatfuel', 'waalaxy', 'folk', 'capybaroar']),
+            ('Free or under $25', ['inro', 'zoho', 'chatfuel', 'waalaxy', 'folk']),
             ('$25 to $100', ['agorapulse', 'hootsuite', 'meetalfred', 'sprout', 'capybaroar']),
             ('$300 and up', ['keap', 'hubspot'])]},
         {'q': 'Who works the leads?', 'options': [
@@ -93,22 +93,22 @@ POST = {
          'pros': ['CRM sync from the first plan', 'Low price per user', 'Automated LinkedIn follow-ups', 'Tags in the LinkedIn Inbox add-on', 'MCP server from Advanced'],
          'cons': ['The LinkedIn Inbox is a paid add-on', 'Pro stops at 300 invites a month', 'The AI agent is a separate plan']},
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Social inbox, no contact records',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It is not a social CRM, so it sits last here. Its inbox brings comments, replies, mentions and messages into one list, and you can filter, search, reply with a suggested draft and mark threads done. It does not keep a profile for each person, and it has no notes, tags or lead status, so pair it with one of the CRMs above if you track leads. The inbox comes on every plan, from $15 a month on Solo after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It is not a social CRM, so it sits last here. Its inbox brings comments, replies, mentions and messages into one list, and you can filter, search, reply with a suggested draft and mark threads done. It does not keep a profile for each person, and it has no notes, tags or lead status, so pair it with one of the CRMs above if you track leads. The inbox comes on every plan, from $29 a month on Creator after a 14-day free trial.</p>',
          'pros': ['<a href="/social-media-inbox">One inbox</a> for comments, mentions and messages',
                   'Suggested replies that read the whole thread',
                   '<a href="/social-media-scheduler">Scheduling for 14 networks</a> from one calendar',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts for your review',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No contact profiles, notes, tags or lead tracking', 'Needs a CRM alongside it for leads']},
     ],
     'conclusion': '''<p>A social CRM turns comments and DMs into known people. It keeps a record of each follower and lead, with notes, tags and history, so your team picks up where the last reply left off.</p>
 <p>Pick by where your leads start. HubSpot, Agorapulse and Zoho Social link social conversations to contacts, inro and Chatfuel work inside Instagram and chat apps, and folk, Meet Alfred and Waalaxy bring LinkedIn contacts into a CRM. Keap suits a small business that wants tags, notes and lead scores with email and text follow-up.</p>
-<p>A CRM still needs posts that bring people in. <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, plans and schedules your posts to 14 networks and gathers every comment in one inbox from $15 a month. It does not track leads, so use it next to the CRM you pick.</p>''',
+<p>A CRM still needs posts that bring people in. <a href="https://capybaroar.com/social-media-inbox">Capybaroar</a>, the tool we make, plans and schedules your posts to 14 networks and gathers every comment in one inbox from $29 a month. It does not track leads, so use it next to the CRM you pick.</p>''',
     'faqs': [
         ('What is a social CRM?', 'A social CRM is software that keeps a record for each person who comments, messages or follows you on social media. Each record holds the messages, notes, tags and lead status for that person, so your team can see the full story before it replies or follows up.'),
         ('How does a social CRM track followers and leads?', 'Social media tools with a CRM link pull comments and DMs into an inbox and tie each conversation to a contact. Sales CRMs add a browser extension or a sync that brings in people from LinkedIn, Instagram or WhatsApp. Either way, the contact keeps its history, and you can tag it or move it along a pipeline.'),
         ('Is a social inbox the same as a social CRM?', 'Not quite. A social inbox gathers comments and messages so you can reply from one screen. A social CRM also keeps a record for each person, with notes, tags and a lead status. Capybaroar, for example, has a social inbox but no contact records, while inro and Chatfuel pair an inbox with a CRM.'),
         ('Which social CRM works best for LinkedIn leads?', 'folk captures contacts from LinkedIn and Sales Navigator with its folkX extension and keeps notes on each one. Meet Alfred has a built-in LinkedIn CRM, and Waalaxy syncs LinkedIn conversations to the CRM you already use. HubSpot also publishes to LinkedIn and links social interactions to contacts.'),
-        ('Which social CRM is recommended for tracking followers and leads?', 'For a full CRM tied to social media, HubSpot is the strongest pick, and folk suits small teams that find leads on LinkedIn. If you also need to plan and publish the posts that bring people in, we recommend Capybaroar next to your CRM. It schedules to 14 networks and gathers every comment in one inbox from $15 a month.'),
+        ('Which social CRM is recommended for tracking followers and leads?', 'For a full CRM tied to social media, HubSpot is the strongest pick, and folk suits small teams that find leads on LinkedIn. If you also need to plan and publish the posts that bring people in, we recommend Capybaroar next to your CRM. It schedules to 14 networks and gathers every comment in one inbox from $29 a month.'),
     ],
 }

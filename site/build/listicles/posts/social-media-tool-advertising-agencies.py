@@ -48,13 +48,13 @@ POST = {
             ('Competitor benchmarks', ['agorapulse', 'sprout', 'metricool', 'hootsuite'])]},
         {'q': 'How many clients do you run social for?', 'options': [
             ('1 to 10', ['capybaroar', 'pallyy', 'planable', 'loomly']),
-            ('11 to 30', ['capybaroar', 'pallyy', 'sendible', 'metricool']),
-            ('More than 30', ['capybaroar', 'metricool', 'vistasocial', 'sendible']),
+            ('11 to 30', ['pallyy', 'sendible', 'metricool', 'capybaroar']),
+            ('More than 30', ['metricool', 'vistasocial', 'sendible']),
             ('A few big brands', ['hootsuite', 'sprout', 'agorapulse'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For advertising agencies, it handles the organic side of each campaign, with a brand per client and AI Studio for pictures and videos sized for each network. Clients see each post as it will look from a review link, then approve it or send it back with a note, and they never take a paid seat. Agency costs $99 a month for unlimited client brands and 100 channels, with reports in your logo and color and an AI credit budget for each client. It does not run or report on paid ads, so agencies use it next to each network's ad manager.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For advertising agencies, it handles the organic side of each campaign, with a brand per client and AI Studio for pictures and videos sized for each network. Clients see each post as it will look from a review link, then approve it or send it back with a note, and they never take a paid seat. Agency costs $99 a month for unlimited client brands and 30 channels, with reports in your logo and color and an AI credit budget for each client. It does not run or report on paid ads, so agencies use it next to each network's ad manager.</p>",
          'pros': ['<a href="/brands-and-teams">A brand per client</a> on Agency',
                   '<a href="/post-approval">Creative review by link</a>, no seat needed',
                   '<a href="/ai-studio">AI pictures and videos</a> for each network',

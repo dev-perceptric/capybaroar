@@ -84,7 +84,7 @@ Buffer, Metricool, Publer and Capybaroar (our own tool) all cover Facebook and I
 | Buffer | 3 channels, 10 scheduled posts on each | $5 a month per channel, billed yearly | You have a few accounts and want something simple |
 | Metricool | 1 brand, 20 posts a month, no LinkedIn or X | $20 a month, billed yearly | You care most about analytics |
 | Publer | 3 accounts, no X | $5 a month per account, or $4 billed yearly | Your budget is small and you want many networks |
-| Capybaroar (ours) | None, 14-day trial with no card | $15 a month for 5 channels | You want AI to draft the week with you |
+| Capybaroar (ours) | None, 14-day trial with no card | $29 a month for 3 channels | You want AI to draft the week with you |
 
 Buffer's free plan is a gentle first step out of Business Suite, because you can add LinkedIn or TikTok without paying. We cover it in our [Buffer review](/blog/buffer-review-features-pricing-pros-and-cons).
 

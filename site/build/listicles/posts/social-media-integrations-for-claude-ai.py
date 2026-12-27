@@ -55,7 +55,7 @@ POST = {
                   '<a href="/claude-code">Claude Code</a> set up with one command',
                   'Drafts by default, with <a href="/post-approval">approvals</a> kept',
                   'Up to 25 posts per call for a full month',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and the <a href="/api">REST API</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and the <a href="/api">REST API</a>'],
          'cons': ['Added as a custom connector with a private link you must keep safe', 'No free plan after the 14-day trial']},
         {'id': 'claude', 'shot': 'home', 'best': 'The hub for every connector',
          'overview': '<p>Claude is Anthropic\'s AI assistant for writing, research and longer tasks, and it connects to your apps through connectors and MCP. Its marketplace lists more than 1,300 connectors, with Canva, Notion, Slack, Figma, Asana and HubSpot among the top ones. Each connector you add brings that tool into every Claude conversation, and you can add custom connectors with an MCP link. The free plan includes connectors, and Pro costs $17 a month billed yearly or $20 billed monthly. Claude is the starting point for every other tool on this list, since it writes the posts that the connected tools then save, design or schedule.</p>',

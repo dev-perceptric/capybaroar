@@ -16,7 +16,7 @@ We'll go through it step by step with Capybaroar, our own scheduler. Its AI agen
 To turn a video transcript into social posts, get the transcript as text, open **Agents** in Capybaroar, click **New chat**, paste the transcript and ask for a set number of posts for the channels you name. The agent saves them as drafts on your calendar, and nothing goes out until you schedule it.
 
 - Capybaroar doesn't make the transcript itself, so you'll bring that part. Several tools do it for free.
-- A week of posts uses about 120 AI credits. Solo comes with 300 a month, and the trial has 200.
+- A week of posts uses about 120 AI credits. That's about $1.50 at our pay-as-you-go price, and the trial has 200.
 ::end
 
 ## Step 1: Get a Free Transcript of Your Video
@@ -122,7 +122,7 @@ A week of posts from the agent uses about 120 AI credits, and each rewrite uses 
 | One message to the agent | About 8 to 32, depending on the work |
 | A week of posts from the agent | About 120 |
 
-You can see how many credits come with each plan on the [pricing page](/pricing).
+You can see the credit packs on the [pricing page](/pricing).
 
 ## Step 5: Schedule Your Social Posts in Capybaroar
 

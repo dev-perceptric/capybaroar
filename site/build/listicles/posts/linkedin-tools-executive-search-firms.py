@@ -42,7 +42,7 @@ POST = {
             ('A firm with many researchers', ['heyreach', 'lemlist', 'linkedhelper', 'capybaroar']),
             ('A large firm with hundreds of staff', ['everyonesocial'])]},
         {'q': 'What can you spend per person each month?', 'options': [
-            ('Free or under $20', ['kaspr', 'canva', 'linkedhelper', 'authoredup', 'waalaxy', 'capybaroar']),
+            ('Free or under $20', ['kaspr', 'canva', 'linkedhelper', 'authoredup', 'waalaxy']),
             ('$20 to $60', ['meetalfred', 'taplio', 'waalaxy', 'capybaroar']),
             ('More than $60, or a custom quote', ['heyreach', 'lemlist', 'everyonesocial'])]},
         {'q': 'What do you post on LinkedIn?', 'options': [
@@ -58,7 +58,7 @@ POST = {
                   '<a href="/ai-social-media-agent">AI agent</a> drafts market updates for review',
                   '<a href="/post-approval">Approvals</a> and roles on Pro',
                   '<a href="/social-media-analytics">Reach and engagement</a> for every LinkedIn post',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
          'cons': ['Does not send outreach messages or find contact data', 'Comments on personal profiles stay on LinkedIn']},
         {'id': 'taplio', 'shot': 'home', 'best': 'Partner posts in your own voice',
          'overview': "<p>Taplio is an AI tool for growing your brand on LinkedIn. It fits a search partner who posts as themselves, since its AI, trained on 3 million+ posts, turns a rough idea into a post in your voice, ready to schedule. You can search 5M+ viral posts by topic for ideas, and a queue publishes a full week at your best times. Every plan adds an automatic first comment, replies to comments and advanced analytics on your posts. Starter costs $39 a month billed monthly, and AI writing starts on Growth at $69.</p>",

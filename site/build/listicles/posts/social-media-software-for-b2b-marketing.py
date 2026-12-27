@@ -59,7 +59,7 @@ POST = {
                   'First comment and <a href="/ai-studio">PDF carousels</a>',
                   '<a href="/post-approval">Approvals</a> before anything goes live',
                   'Trackable links that count every click',
-                  '<a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$15 a month</a>'],
+                  '<a href="/mcp">MCP</a> on every plan, from <a href="/pricing">$29 a month</a>'],
          'cons': ['No employee advocacy or CRM link', 'No free plan after the 14-day trial']},
         {'id': 'hubspot', 'shot': 'home', 'best': 'Social leads in the CRM',
          'overview': '<p>HubSpot is a customer platform whose Marketing Hub includes social media management software that publishes posts, monitors keywords and connects every social interaction to your CRM. For B2B teams, that link is the main draw: social interactions connect to real people in your database, and reports show the visits, leads and customers social media brings in. Keyword monitoring streams can send email alerts when prospects mention key terms, and posts go to LinkedIn, Facebook, Instagram, TikTok, Reddit and X. Social tools start on Marketing Hub Professional at $800 a month with an annual commitment for 3 core seats, plus a one-time $3,000 onboarding fee. The CRM itself is free for up to 2 users.</p>',

@@ -61,7 +61,7 @@ When you connect an outside assistant to a scheduler, it can often publish and d
 Since December 2, 2026, Instagram [wants a label](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) on AI content that could pass for a real photo, and unlabeled posts can lose their place in recommendations. It's safer to photograph your real products, and keep AI for illustrations and backgrounds.
 
 ### AI agent costs can grow with use
-Many agents run on credits, so a chatty month costs more than a quiet one. In Capybaroar, a written week uses about 120 credits. The Solo plan at $15 a month includes 300, which is around two planned weeks, while Creator at $29 includes 1,000, or about eight. Pictures and videos use more, so it's worth doing this sum for any tool before you sign up.
+Many agents run on credits, so a chatty month costs more than a quiet one. In Capybaroar, a written week uses about 120 credits. A pack of 1,000 costs $12, which is about eight planned weeks. Pictures and videos use more, so it's worth doing this sum for any tool before you sign up.
 
 ## How AI Agents Change Roles on a Content Team
 
@@ -126,7 +126,7 @@ AI social media agents save the most time on planning and first drafts, and they
 They can be, if you connect through the tool's official sign-in, give access only to the channels you need and know how to remove it. Try a less important channel first.
 
 ### Can small teams afford an AI social media agent?
-Often, yes. Capybaroar's agent is in the $15 plan, and Postiz starts at $29 a month with agents included. The bigger cost is the reading time, so plan for that as well.
+Often, yes. Capybaroar's agent is on every plan from $29 a month, plus about $1.50 for each week it plans. Postiz also starts at $29 a month, with agents included. The bigger cost is the reading time, so plan for that as well.
 
 ### Do posts written by AI agents perform worse?
 Nobody can tell you that in advance, since it depends on your brief and your edits. Tag the agent's posts with a campaign name during the trial, and compare them with your usual ones after a month.

@@ -100,7 +100,7 @@ Postiz is better for rare networks and self-hosting, and Capybaroar is better fo
 
 ::facts postiz, capybaroar
 
-The two cost the same at 30 and 100 channels, and we cost less below that, starting at $15 a month for 5. Both have an AI agent that can plan and schedule for you, and both can make pictures and videos.
+Postiz costs less per channel: 30 channels are $49 a month there and $99 with us. Both start at $29, for 5 channels and one person at Postiz, and for 3 channels and three people with us. Both have an AI agent that can plan and schedule for you, and both can make pictures and videos.
 
 Go with Postiz if Reddit, Slack or Google Business is on your list, if you want to host the tool, or if you're building something on top of it. Capybaroar will feel easier if you work with clients every day. They approve posts from a link on Pro, and you can answer comments in [one inbox](/social-media-inbox), or ask your AI app to help you with them.
 

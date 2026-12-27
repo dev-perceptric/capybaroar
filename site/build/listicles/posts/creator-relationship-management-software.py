@@ -102,7 +102,7 @@ POST = {
                   '<a href="/post-approval">Approval before posts go live</a> on Pro and Agency',
                   '<a href="/social-media-automation">Evergreen posts</a> that go out again',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts for your review',
-                  '<a href="/pricing">Solo plan</a> at $15 with the <a href="/social-media-inbox">inbox</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with the <a href="/social-media-inbox">inbox</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No creator CRM, contracts or payments, so you need a tool above', 'Approvals need Pro at $49 a month']},
     ],
     'conclusion': '''<p>Creator relationship management software gives every creator deal one home. The best tools help you find the right people, agree terms, send products, approve drafts and pay on time, then show which posts brought in sales.</p>

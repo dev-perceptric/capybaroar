@@ -56,7 +56,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> and <a href="/posting-queue">posting queues</a>',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-inbox">inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a full social listening suite']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Inbox plus brand monitoring',
          'overview': '<p>Hootsuite is one of the most popular social media scheduling tools for brand teams with a lot of messages to answer. The platform combines scheduling with one inbox and brand and competitor monitoring. Its Wisdom AI drafts posts and images on every plan, and MCP connectors let teams work from ChatGPT, Claude or Gemini. This makes it a common choice for social media pros who manage busy brand accounts.</p>',

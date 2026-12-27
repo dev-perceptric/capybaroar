@@ -39,7 +39,7 @@ POST = {
             ('A CRM I already use', ['waalaxy', 'lemlist', 'agorapulse']),
             ('A new CRM', ['hubspot', 'zoho', 'folk', 'keap'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $25', ['linktree', 'inro', 'chatfuel', 'metricool', 'waalaxy', 'folk', 'capybaroar']),
+            ('Free or under $25', ['linktree', 'inro', 'chatfuel', 'metricool', 'waalaxy', 'folk']),
             ('$25 to $150', ['zoho', 'agorapulse', 'lemlist', 'capybaroar']),
             ('$300 and up', ['keap', 'hubspot'])]},
         {'q': 'Who follows up on leads?', 'options': [
@@ -93,22 +93,22 @@ POST = {
          'pros': ['650M+ leads database', 'Email and phone number finder', 'LinkedIn steps on Multichannel', 'HubSpot and Salesforce integrations', 'lemlist MCP on every plan'],
          'cons': ['LinkedIn steps may need Multichannel at $87 per user', 'Buying signals are a paid add-on', 'Built more for cold outreach than for followers']},
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Link clicks and inbox, no lead forms',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It is not a lead capture tool, so it sits last here. It has no lead forms, no email list and no CRM sync, and the email button on its link in bio page lets visitors write to you without saving their address. What it does well is bring people in: the link in bio page counts views and clicks for each link and shows where visitors come from, and the inbox gathers comments, replies, mentions and messages in one list. Use it next to one of the tools above, from $15 a month on Solo after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It is not a lead capture tool, so it sits last here. It has no lead forms, no email list and no CRM sync, and the email button on its link in bio page lets visitors write to you without saving their address. What it does well is bring people in: the link in bio page counts views and clicks for each link and shows where visitors come from, and the inbox gathers comments, replies, mentions and messages in one list. Use it next to one of the tools above, from $29 a month on Creator after a 14-day free trial.</p>',
          'pros': ['<a href="/link-in-bio">Link in bio page</a> with clicks per link',
                   'Shows where your visitors come from',
                   '<a href="/social-media-inbox">One inbox</a> for comments and messages',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts that point to your page',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-scheduler">scheduling</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-scheduler">scheduling</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No lead forms, email capture or CRM sync', 'Needs a lead capture tool alongside it']},
     ],
     'conclusion': '''<p>A social media tool for lead capture turns comments, DMs and bio clicks into people you can reach again. It saves an email, a phone number or a contact record before the moment passes.</p>
 <p>Pick by where your leads start. inro, Chatfuel and Metricool Flows work in comments and DMs, Linktree collects sign-ups from your bio, and HubSpot, Zoho Social and Keap catch leads in a CRM. folk, Waalaxy and lemlist suit B2B teams whose leads start on LinkedIn, and Agorapulse tracks the leads your posts drive.</p>
-<p>Lead capture still needs posts that bring people in. <a href="https://capybaroar.com/link-in-bio">Capybaroar</a>, the tool we make, plans and schedules your posts to 14 networks, counts the clicks on your link in bio page and gathers every comment in one inbox from $15 a month. It does not capture leads, so use it next to the lead tool you pick.</p>''',
+<p>Lead capture still needs posts that bring people in. <a href="https://capybaroar.com/link-in-bio">Capybaroar</a>, the tool we make, plans and schedules your posts to 14 networks, counts the clicks on your link in bio page and gathers every comment in one inbox from $29 a month. It does not capture leads, so use it next to the lead tool you pick.</p>''',
     'faqs': [
         ('What is a social media tool for lead capture?', 'It is software that turns people who comment, message or click on your social posts into leads. It saves an email, a phone number or a contact record, often by replying in DMs, adding a sign-up box to your bio link or syncing contacts to a CRM.'),
         ('How do you capture leads from Instagram comments?', 'Use a comment-to-DM tool. When someone comments a keyword, the tool sends them a DM with your link or a question. inro\'s AI agent can ask for an email or phone number and save it to the contact, and Chatfuel, Metricool Flows and Linktree Premium also reply to comments with a DM or link.'),
         ('Can a link in bio page collect emails?', 'Yes, some can. Linktree\'s free plan includes email and phone sign-ups, and Pro adds mailing list integrations. Capybaroar\'s link in bio page counts views and clicks for each link, but it does not collect email addresses.'),
         ('Which tools capture leads from LinkedIn?', 'folk captures contacts from LinkedIn and Sales Navigator with its folkX extension. Waalaxy syncs LinkedIn conversations to your CRM and can create HubSpot deals, and lemlist adds a 650M+ leads database with LinkedIn steps on its Multichannel plan.'),
-        ('Which social media tool is recommended for lead capture?', 'For a full CRM with forms and social, HubSpot is the strongest pick, and inro suits creators who get leads in Instagram comments and DMs. If you also need to plan and publish the posts that bring people in, we recommend Capybaroar next to your lead tool. It schedules to 14 networks and counts the clicks on your link in bio page from $15 a month.'),
+        ('Which social media tool is recommended for lead capture?', 'For a full CRM with forms and social, HubSpot is the strongest pick, and inro suits creators who get leads in Instagram comments and DMs. If you also need to plan and publish the posts that bring people in, we recommend Capybaroar next to your lead tool. It schedules to 14 networks and counts the clicks on your link in bio page from $29 a month.'),
     ],
 }

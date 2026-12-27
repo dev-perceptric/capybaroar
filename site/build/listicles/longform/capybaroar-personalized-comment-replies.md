@@ -107,7 +107,7 @@ Claude writes these itself, so they don't use your Capybaroar AI credits. You'll
 
 ## How Many AI Credits Do Comment Replies Use?
 
-Each suggested comment reply uses 4 AI credits. Solo's 300 monthly credits would cover 75 suggestions if you used them for nothing else. Creator's 1,000 would cover 250. You'll probably want some credits for posts and pictures too, so it makes sense to type the easy replies yourself and save suggestions for the ones that make you pause. You can see [what each plan includes](/pricing) on our pricing page.
+Each suggested comment reply uses 4 AI credits, and credits are pay as you go. A $12 pack of 1,000 would cover 250 suggestions if you used it for nothing else, so each one comes to about 5 cents. You'll probably want some credits for posts and pictures too, so it makes sense to type the easy replies yourself and save suggestions for the ones that make you pause. You can see [what each plan includes](/pricing) on our pricing page.
 
 ::product magpiereply | If the same questions keep coming in by comment, email and chat, one helpdesk with your answers in it saves you from writing them again on each channel.
 

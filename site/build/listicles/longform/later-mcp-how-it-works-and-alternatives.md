@@ -79,7 +79,7 @@ Buffer, Metricool, SocialPilot and Capybaroar all have an official MCP server th
 | Buffer | Simple, and MCP is on every plan | 3 channels, 10 scheduled posts each | $5 a month per channel, billed yearly |
 | Metricool | Strong on results | 1 brand, 20 posts a month | $20 a month, billed yearly |
 | SocialPilot | Many accounts for the price | No, 14-day trial | $25.50 a month, billed yearly |
-| Capybaroar | Drafts by default, and it can answer comments | No, 14-day trial | $15 a month |
+| Capybaroar | Drafts by default, and it can answer comments | No, 14-day trial | $29 a month |
 
 For comparison, Later starts at $18.75 a month, billed yearly.
 

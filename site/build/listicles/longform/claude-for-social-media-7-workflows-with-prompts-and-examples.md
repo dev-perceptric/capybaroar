@@ -229,4 +229,4 @@ Both write good posts when they get good material. The best way to choose is to 
 Only through a tool you connect, and only what that tool shows it. You can switch a connector off for a chat, or remove it in Claude's settings.
 
 ### Can Claude make pictures for my posts?
-Through Capybaroar's MCP link it can make pictures and short videos with the AI credits in your plan. If a picture looks like a real photo, check whether the network wants an AI label on it.
+Through Capybaroar's MCP link it can make pictures and short videos with AI credits, which are pay as you go. If a picture looks like a real photo, check whether the network wants an AI label on it.

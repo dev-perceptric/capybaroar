@@ -35,8 +35,8 @@ POST = {
         {'q': 'How many client brands do you run?', 'options': [
             ('1 to 5', ['capybaroar', 'planable', 'pallyy', 'socialpilot']),
             ('6 to 15', ['capybaroar', 'sendible', 'metricool', 'pallyy']),
-            ('16 to 50', ['capybaroar', 'contentstudio', 'vistasocial', 'metricool']),
-            ('More than 50', ['capybaroar', 'contentstudio', 'sendible'])]},
+            ('16 to 50', ['contentstudio', 'vistasocial', 'metricool']),
+            ('More than 50', ['contentstudio', 'sendible'])]},
         {'q': 'How do your clients sign off on posts?', 'options': [
             ('From a link, with no account', ['capybaroar', 'pallyy', 'contentstudio']),
             ('With comments on each post', ['planable', 'pallyy', 'capybaroar']),
@@ -55,7 +55,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For agencies, each client is a brand with its own channels, calendar, inbox, review link and link-in-bio page. Clients approve posts from a link with no account, and clients who only approve never take a paid seat. Agency costs $99 a month for unlimited client brands and 100 channels, and you can cap the AI credits each client uses and see what each one used for your invoices. That makes it a strong fit for agencies that want every client in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For agencies, each client is a brand with its own channels, calendar, inbox, review link and link-in-bio page. Clients approve posts from a link with no account, and clients who only approve never take a paid seat. Agency costs $99 a month for unlimited client brands and 30 channels, and you can cap the AI credits each client uses and see what each one used for your invoices. That makes it a strong fit for agencies that want every client in one calendar.</p>',
          'pros': ['<a href="/brands-and-teams">A brand per client</a> with its own calendar and inbox',
                   '<a href="/post-approval">Client approvals by link</a>, no seat needed',
                   '<a href="/client-reports">Reports with your logo</a> on Agency',

@@ -79,16 +79,17 @@ If you run your own profile and your company's, two Business sets come to $36 a 
 
 ## Typefully vs Capybaroar Pricing
 
-Typefully costs less for one or two people who write for X and LinkedIn, and Capybaroar costs less once you look after several brands. Here are four made-up examples, all on yearly rates:
+Typefully costs less for one or two people who write for X and LinkedIn, and Capybaroar costs less once you look after several brands. Here are five made-up examples, all on yearly rates:
 
 | Who | Typefully | Capybaroar |
 |---|---|---|
-| A solo writer on X and LinkedIn | $99 a year | $144 a year |
-| A solo shop owner on LinkedIn, Instagram and TikTok | Doesn't cover Instagram or TikTok | $144 a year |
+| A solo writer on X and LinkedIn | $99 a year | $276 a year |
+| A solo shop owner on LinkedIn, Instagram and TikTok | Doesn't cover Instagram or TikTok | $276 a year |
 | Two founders sharing one brand on X and LinkedIn | $18 a month | $23 a month |
-| A freelancer with 5 client brands | $90 a month | $39 a month |
+| A freelancer with 5 client brands, one account each | $90 a month | $39 a month |
+| A freelancer with 5 client brands, 3 accounts each | $90 a month | $79 a month |
 
-For the solo writer and the two founders, Typefully also has an editor built for their kind of work. The picture changes with more brands or more visual networks. Capybaroar's Pro plan holds [5 brands](/brands-and-teams) and 30 channels for one price, and even our smallest plan posts to Instagram, TikTok, YouTube, Facebook and Pinterest as well as the text networks.
+For the solo writer and the two founders, Typefully also has an editor built for their kind of work. The picture changes with more brands or more visual networks. Capybaroar's Pro plan holds [5 brands](/brands-and-teams) and 5 channels for one price, Agency holds 30 channels, and even our smallest plan posts to Instagram, TikTok, YouTube, Facebook and Pinterest as well as the text networks.
 
 We don't have a free plan, though, only a 14-day trial. If ten posts a month is enough, Typefully's free plan is the better deal. [Buffer's free plan](/blog/what-is-buffer-pricing) is another one to look at if you need Instagram too.
 

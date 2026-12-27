@@ -15,7 +15,7 @@ This tutorial is for someone who has run a Python script before, even if it was 
 ::answer
 To build a social media agent with the Capybaroar API, make an API key, read your channels and past results, send them to an AI model with your topic and facts, and save its answer with `POST /posts` in draft mode. The script below does this with Python and Claude.
 
-- Every Capybaroar plan includes the API, from $15 a month.
+- Every Capybaroar plan includes the API, from $29 a month.
 - You'll also need an Anthropic API key for Claude, which is billed separately.
 - Begin with drafts only, and add scheduling once you trust the results.
 ::end

@@ -97,7 +97,7 @@ POST = {
                   '<a href="/social-media-automation">Evergreen posts</a> that go out again',
                   '<a href="/post-approval">Approval before posts go live</a> on Pro and Agency',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts posts for your review',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-analytics">analytics</a> and <a href="/link-in-bio">link in bio</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-analytics">analytics</a> and <a href="/link-in-bio">link in bio</a>'],
          'cons': ['No ambassador portal, codes or rewards, so you need a tool above', 'Approvals need Pro at $49 a month']},
     ],
     'conclusion': '''<p>Ambassador program software turns the people who already like your brand into a steady source of posts, referrals and sales. The best tools make it easy to join, give people clear tasks, hand out codes that track each sale and pay rewards on time.</p>

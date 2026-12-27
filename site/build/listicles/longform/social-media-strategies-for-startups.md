@@ -131,7 +131,7 @@ A startup can keep up its social media in about three hours a week, with the wri
 | Tuesday to Friday | Reply on your posts and other people's | 25 minutes a day |
 | Friday | Note sign-ups by source, and save ideas for Monday | 20 minutes |
 
-Once the posts are written, booking them ahead keeps the week calm. Capybaroar starts at [$15 a month for five channels](/pricing), and it has a 14-day trial with no card. If you only post on one network, its own free scheduler is enough for now.
+Once the posts are written, booking them ahead keeps the week calm. Capybaroar starts at [$29 a month for three channels](/pricing), and it has a 14-day trial with no card. If you only post on one network, its own free scheduler is enough for now.
 
 ## Which Social Media Strategies Can Startups Skip at First?
 

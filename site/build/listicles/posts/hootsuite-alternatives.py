@@ -34,7 +34,7 @@ POST = {
             ('An agency', ['sendible', 'socialpilot', 'vistasocial', 'capybaroar']),
             ('A large brand team', ['sprout', 'agorapulse'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'zoho']),
+            ('Free or under $20', ['buffer', 'publer', 'zoho']),
             ('$20 to $60', ['capybaroar', 'socialpilot', 'metricool', 'later', 'loomly']),
             ('$60 to $200', ['agorapulse', 'sendible', 'vistasocial', 'capybaroar']),
             ('More than $200', ['sprout'])]},
@@ -56,7 +56,7 @@ POST = {
                   '<a href="/post-approval">Approvals</a> and <a href="/client-reports">client reports</a> on Pro',
                   '<a href="/brands-and-teams">Unlimited seats and 5 brands</a> on Pro',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',
-                  '<a href="/pricing">Plans from $15</a> with <a href="/social-media-inbox">inbox</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Plans from $29</a> with <a href="/social-media-inbox">inbox</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Not a full brand monitoring suite']},
         {'id': 'sprout', 'shot': 'home', 'best': 'Deep reports and care tools',
          'overview': '<p>Sprout Social is one of the most established Hootsuite alternatives for large marketing and customer care teams. It pairs publishing with profile and post reports, and its Trellis AI agent drafts replies and post variations on every plan. The consolidated inbox starts on Standard, and unlimited profiles start on Professional. Sprout focuses heavily on reporting depth, so it suits teams that report to leaders and have the budget for it.</p>',

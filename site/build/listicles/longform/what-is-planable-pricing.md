@@ -92,14 +92,14 @@ They're best spent on a real approval, with the people who'd normally be involve
 
 ## Planable vs Capybaroar Pricing
 
-Planable costs less for one brand with optional approval, and Capybaroar costs less once approval is required or you have several brands. Our price depends on connected accounts, and approvals start on Pro at $49 a month, or $39 on yearly billing. That covers up to 5 brands, 30 accounts and unlimited people. Here's what that means on yearly billing:
+Planable costs less for one brand with optional approval, and Capybaroar costs less once you have several brands. Our price depends on connected accounts, and approvals start on Pro at $49 a month, or $39 on yearly billing. That covers up to 5 brands, 5 accounts and unlimited people. For up to 30 accounts and any number of brands, Agency is $99, or $79 on yearly billing. Here's what that means on yearly billing:
 
-| Your situation | Planable | Capybaroar |
-|---|---|---|
-| 1 brand with optional approval | 33 | 39 |
-| 1 brand, approval required | 49 | 39 |
-| 3 brands, approval required | 147 | 39 |
-| 5 brands, plus inbox and analytics | 342.50 | 39 |
+| Your situation | Planable | Capybaroar, up to 5 accounts | Capybaroar, up to 30 accounts |
+|---|---|---|---|
+| 1 brand with optional approval | 33 | 39 | 79 |
+| 1 brand, approval required | 49 | 39 | 79 |
+| 3 brands, approval required | 147 | 39 | 79 |
+| 5 brands, plus inbox and analytics | 342.50 | 39 | 79 |
 
 *US dollars a month.*
 

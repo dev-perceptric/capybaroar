@@ -115,7 +115,7 @@ The upkeep takes longer. You'll be renewing tokens, retrying failed posts, waiti
 | Your own code, several networks | A scheduler with an API |
 | Posting is a feature you sell | LinkedIn's API directly |
 
-Capybaroar is our tool for the third row. Your code sends one request to our [REST API](/api) with the text, the channels and a time, and we take care of LinkedIn's sign-in, files, versions and retries. It works for profiles and Pages, it's part of every plan from $15 a month, and a key can make 120 requests a minute.
+Capybaroar is our tool for the third row. Your code sends one request to our [REST API](/api) with the text, the channels and a time, and we take care of LinkedIn's sign-in, files, versions and retries. It works for profiles and Pages, it's part of every plan from $29 a month, and a key can make 120 requests a minute.
 
 If you'd rather not write code at all, the same actions are available to AI apps through [MCP](/mcp), a standard way for apps such as Claude to use other tools. You ask for three posts next week, they appear as drafts, and you check them before anything goes out. We explain that route in our guide to [connecting LinkedIn to Claude and ChatGPT with MCP](/blog/linkedin-mcp).
 

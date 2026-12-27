@@ -92,7 +92,7 @@ To scale a social media workflow, you can keep the steps much the same and write
 
 **When you add brands,** keep each one's channels, files and calendar apart. The mistake everybody dreads is a post landing on the wrong client's account, and [separate brands in Capybaroar](/brands-and-teams) make that much less likely. Use the same workflow for all of them, though, so a colleague can step in for any client on a bad day.
 
-If you're choosing a plan with growth in mind, seats are the thing to look at. Capybaroar's Solo plan is for one person at $15 a month and Creator has room for three at $29. Pro is $49 with unlimited members, five brands and approvals.
+If you're choosing a plan with growth in mind, seats are the thing to look at. Capybaroar's Creator plan has room for three people at $29 a month. Pro is $49 with unlimited members, five brands and approvals.
 
 ## How to Write Your Content Workflow with AI
 

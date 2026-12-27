@@ -113,7 +113,7 @@ Approvals usually start above a tool's cheapest plan, and in some tools the inbo
 | SocialPilot | Essentials, $25.50 | Standard | Standard |
 | Sendible | Core, $35 billed monthly | Plus | Every plan, without Instagram messages |
 | Hootsuite | Standard, $99 per user | Advanced | Every plan |
-| Capybaroar | Solo, $15 billed monthly | Pro | Every plan |
+| Capybaroar | Creator, $29 billed monthly | Pro | Every plan |
 
 Prices are a month, on yearly billing unless the table says otherwise. Buffer is the kindest on a small budget, because its free plan includes the inbox. If you need approvals, add up the plan where they begin, for your number of channels and people. The order of the list may change completely.
 

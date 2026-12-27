@@ -108,7 +108,7 @@ Agorapulse, SocialPilot, Buffer and Capybaroar also have official MCP servers, a
 | Agorapulse | The inbox is your main job and you want replies confirmed first | $79 per user a month |
 | SocialPilot | You're an agency with many accounts and a modest budget | $25.50 a month billed yearly |
 | Buffer | You have a few channels and want to start free | Free, then $5 a month per channel billed yearly |
-| Capybaroar | You want posts, comments and results from one connection | $15 a month |
+| Capybaroar | You want posts, comments and results from one connection | $29 a month |
 
 Sprout Social has an official server too. At the time of writing, its help pages describe the connection for ChatGPT only, so check first if you use Claude. We go through it in [Sprout Social MCP](/blog/sprout-social-mcp-features-setup-and-alternatives).
 

@@ -64,7 +64,7 @@ Four AI social media agents to look at are Capybaroar, Postiz, Vista Social and 
 
 | Tool | Good for | Starting price |
 |---|---|---|
-| Capybaroar | Small teams that want a week of drafts from one message | $15 a month |
+| Capybaroar | Small teams that want a week of drafts from one message | $29 a month |
 | Postiz | Technical people who like open source and a command line | $29 a month |
 | Vista Social | Teams with many brands, starting at 15 profiles | $80 a month, billed yearly |
 | Sprout Social | Larger teams with a bigger budget | $79 per seat a month, billed yearly |
@@ -75,7 +75,7 @@ If you already work in Claude or ChatGPT, you can connect it to a scheduler and 
 
 ### The AI agent in Capybaroar
 
-Capybaroar includes the agent in every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120, so the [Solo plan's](/pricing) 300 credits cover roughly two planned weeks a month.
+Capybaroar includes the agent in every plan. It saves drafts unless you ask it to schedule, follows the same approval rules as you do, and asks before it deletes a post or publishes one right away. It runs on AI credits. A message usually takes 8 to 32, and a written week comes to about 120. Credits are [pay as you go](/pricing), and a $12 pack of 1,000 covers roughly eight planned weeks.
 
 ::capy agent | An AI agent that plans a week of posts | Write one message about what's coming up. The agent reads your channels, writes the posts and leaves them for you to approve. | /ai-social-media-agent | See what the agent can do
 

@@ -107,7 +107,7 @@ Most of the time you can fix an infographic by changing the prompt, so give your
 
 ## How Much Do Brand-Styled Infographics Cost?
 
-A brand-styled infographic costs 14 AI credits in Capybaroar, or 24 for the detailed version. CapyInfographic comes with every plan, and each plan has its own number of credits. Solo ($15 a month) has 300 credits, which is about 21 infographics if you spent them on nothing else. Creator has 1,000. If a graphic fails to come out, the credits go back to you. The free trial includes 200 credits and doesn't need a card, so you can see your own colors on a few real graphics before you [choose a plan](/pricing).
+A brand-styled infographic costs 14 AI credits in Capybaroar, or 24 for the detailed version. CapyInfographic comes with every plan, and you pay for credits as you go. A pack of 1,000 costs $12, which is about 70 infographics if you spent it on nothing else. If a graphic fails to come out, the credits go back to you. The free trial includes 200 credits and doesn't need a card, so you can see your own colors on a few real graphics before you [choose a plan](/pricing).
 
 ::product arrowsterr | If the pages on your site are thin and there's not much to turn into graphics yet, it helps to know which questions people are asking Google and ChatGPT, so you can answer them on your site first and draw them second.
 

@@ -56,7 +56,7 @@ POST = {
                   '<a href="/post-approval">Approval before posts go live</a> on Pro',
                   '<a href="/x-post-scheduler">X threads and polls</a> next to <a href="/linkedin-post-scheduler">LinkedIn</a>',
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
-                  '<a href="/api">REST API</a> and <a href="/mcp">MCP</a> from <a href="/pricing">$15</a>'],
+                  '<a href="/api">REST API</a> and <a href="/mcp">MCP</a> from <a href="/pricing">$29</a>'],
          'cons': ['Does not track mentions outside your own channels', 'Approvals need Pro at $49 a month']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Compliance options and listening for large teams',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. It fits a fintech scale-up that wants publishing, an inbox and monitoring in one tool: Standard, at $99 per user a month billed yearly, covers up to 10 social accounts and lets you monitor your brand and competitors. Professional adds automated inbox replies and trend forecasts up to 90 days ahead, and Advanced, at $399 per user, adds team approvals and routes messages to the right person. Enterprise adds advanced listening, single sign-on and custom compliance solutions. MCP connectors link it to ChatGPT, Claude, Copilot and Gemini.</p>',

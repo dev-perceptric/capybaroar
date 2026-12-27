@@ -78,19 +78,20 @@ The pricing page has a second tab for agencies, with its own plans. We could onl
 
 ## SocialBee vs Capybaroar Pricing
 
-Capybaroar costs about half as much as SocialBee for similar needs, or less, and SocialBee includes a few things we don't. These are the month-to-month prices:
+SocialBee costs less for one person with four or five accounts, and Capybaroar costs less for a team on a few accounts. These are the month-to-month prices:
 
 | What you need | SocialBee | Capybaroar |
 |---|---|---|
-| 5 accounts, one person | Bootstrap, $29 | Solo, $15 |
-| 10 accounts, 3 people | Accelerate plus 2 users, $69 | Creator, $29 |
-| 25 accounts, 5 brands, approvals | Pro, $99 | [Pro](/pricing), $49 |
+| 5 accounts, one person | Bootstrap, $29 | Pro, $49 |
+| 3 accounts, 3 people | Bootstrap plus 2 users, $49 | Creator, $29 |
+| 5 accounts, 3 people, approvals | Accelerate plus 2 users, $69 | [Pro](/pricing), $49 |
+| 25 accounts, 5 brands, approvals | Pro, $99 | Agency, $99 |
 
-It's only fair to say what SocialBee gives you for the higher price. Its categories are a more complete way to recycle posts than anything we have. It answers direct messages, posts to Google Business Profile, and doesn't limit AI writing, while Capybaroar runs on monthly AI credits.
+It's only fair to say what else SocialBee gives you. Its categories are a more complete way to recycle posts than anything we have. It answers direct messages, posts to Google Business Profile, and doesn't limit AI writing, while AI in Capybaroar is pay as you go.
 
-If you want several channels on one calendar, spreadsheet uploads on every plan and a price that stays put when a colleague joins, ours is the better deal. We offer [bulk scheduling](/bulk-scheduling) from the smallest plan up, for example.
+If you want spreadsheet uploads on every plan and a price that stays put when a colleague joins, ours is the better deal. We offer [bulk scheduling](/bulk-scheduling) from the smallest plan up, for example.
 
-::capy week | 10 channels and 3 people for $29 a month | Everyone works on the same calendar, and you can turn a good post into a repeating one with the Evergreen button. | /posting-queue | See how the queue works
+::capy week | 3 channels and 3 people for $29 a month | Everyone works on the same calendar, and you can turn a good post into a repeating one with the Evergreen button. | /posting-queue | See how the queue works
 
 ::product arrowsterr | A category full of helpful tips is also a list of article ideas, and this shows you which of them people search for.
 

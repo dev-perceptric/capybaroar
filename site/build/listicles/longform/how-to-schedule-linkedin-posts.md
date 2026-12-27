@@ -76,7 +76,7 @@ LinkedIn's free scheduler is a good fit when you post once or twice a week and o
 | Add the first comment ahead of time | Not mentioned in its help pages | Yes |
 | Book many posts from a spreadsheet | No | Yes, up to 500 rows |
 | See LinkedIn next to your other channels | No | Yes |
-| Price | Free | From $15 a month |
+| Price | Free | From $29 a month |
 
 Capybaroar is our own tool, so take the table with that in mind. You can check every row in the 14-day free trial, which doesn't ask for a card.
 

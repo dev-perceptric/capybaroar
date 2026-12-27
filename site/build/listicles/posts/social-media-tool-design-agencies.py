@@ -46,7 +46,7 @@ POST = {
             ('Client work only for now', ['planable', 'loomly', 'sendible', 'pallyy'])]},
         {'q': 'How many clients do you post for?', 'options': [
             ('1 to 10', ['capybaroar', 'pallyy', 'planable', 'later']),
-            ('11 to 30', ['capybaroar', 'pallyy', 'sendible', 'vistasocial']),
+            ('11 to 30', ['pallyy', 'sendible', 'vistasocial', 'capybaroar']),
             ('A few big brands', ['frontify', 'air', 'loomly', 'canva'])]},
     ],
     'items': [

@@ -108,7 +108,7 @@ POST = {
                   '<a href="/social-media-analytics">Best times to post</a> from your own results',
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
                   '<a href="/client-reports">Reports by link, PDF or email</a> on Pro',
-                  '<a href="/pricing">Solo at $15</a> with the <a href="/ai-social-media-agent">AI agent</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with the <a href="/ai-social-media-agent">AI agent</a> and <a href="/mcp">MCP</a>'],
          'cons': ['No social listening or competitor tracking', 'No free plan after the 14-day trial']},
     ],
     'conclusion': '''<p>An AI social media intelligence platform turns a flood of posts and stats into answers. It spots trends early, reads the mood of your audience and shows where you stand next to your rivals.</p>
@@ -119,6 +119,6 @@ POST = {
         ('How is social media intelligence different from social listening?', 'Social listening collects the posts and mentions about your brand and topics. Social media intelligence goes a step further: AI reads that data, often together with your own channel stats, and explains what it means. Tools like Brandwatch Iris, YouScan Insights Copilot and Iconosquare Uma answer questions about the data in plain words.'),
         ('How much do AI social media intelligence platforms cost?', 'Prices vary a lot. Iconosquare starts from $10 a month and Metricool from $20, Awario from $29 and Brand24 from $199, all billed yearly. YouScan starts at $499 a month billed yearly. Brandwatch, Talkwalker and Meltwater sell by custom quote, and Sprinklr shows no prices on its site.'),
         ('What features should modern AI social media intelligence platforms include?', 'Modern AI social media intelligence platforms should include an AI assistant that answers questions about your data, trend and spike detection, sentiment analysis and competitor benchmarks. Reports you can share by link or PDF help leaders act on the findings. Image analysis and audience insights add depth for research teams.'),
-        ('Which tool is recommended for teams that need to act on social insight?', 'For teams that need to act on social insight, we recommend Capybaroar. It does not do social listening, so pair it with a listening platform, and use it for analytics on your own channels, one inbox and an AI agent that drafts the next posts, from $15 a month. Research teams that need a deep archive may prefer Brandwatch, and teams that want image analysis may prefer YouScan.'),
+        ('Which tool is recommended for teams that need to act on social insight?', 'For teams that need to act on social insight, we recommend Capybaroar. It does not do social listening, so pair it with a listening platform, and use it for analytics on your own channels, one inbox and an AI agent that drafts the next posts, from $29 a month. Research teams that need a deep archive may prefer Brandwatch, and teams that want image analysis may prefer YouScan.'),
     ],
 }

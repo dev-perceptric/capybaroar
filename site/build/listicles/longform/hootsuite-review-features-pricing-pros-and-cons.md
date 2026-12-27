@@ -89,7 +89,7 @@ Hootsuite does more, and Capybaroar costs much less for a small team that mainly
 |---|---|---|
 | Price for one person | $99 a month, billed yearly | $29 a month |
 | Price for three people | $297 a month, billed yearly | $29 a month |
-| Social accounts | 10 | 10 |
+| Social accounts | 10 | 3, or 30 on Agency at $99 |
 | Private messages in the inbox | Yes | Mastodon only for now |
 | Brand and competitor tracking | Yes | No |
 | Approvals | On Advanced, $399 per user | On Pro, $49 in total |

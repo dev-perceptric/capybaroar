@@ -87,7 +87,7 @@ One chart per slide is plenty in a client report deck. People in a meeting read 
 | One number that matters most | The number itself, very large |
 | Why a post worked | A picture of the post |
 
-You can make these in PowerPoint, Google Slides, Canva or whatever you already know. If you'd like something in the client's colors, CapyInfographic in Capybaroar (our own tool) draws a chart from the figures you type, from 14 AI credits. A Pro plan includes 2,500 credits a month, so a chart or two uses only a small part of them.
+You can make these in PowerPoint, Google Slides, Canva or whatever you already know. If you'd like something in the client's colors, CapyInfographic in Capybaroar (our own tool) draws a chart from the figures you type, from 14 AI credits. Credits are pay as you go, so a chart comes to about 17 cents.
 
 ::capy analytics | A live report link for clients who don't need slides | A Capybaroar report shows the same month as a live page, with your notes on top. Send the link, or download it as a PDF. | /client-reports | See client reports
 

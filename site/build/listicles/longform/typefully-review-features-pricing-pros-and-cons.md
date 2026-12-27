@@ -89,7 +89,7 @@ Typefully is the better choice for posts made mostly of words, and Capybaroar su
 |---|---|---|
 | Networks | X, LinkedIn, Threads, Bluesky, Mastodon, Substack | 14, including Instagram, Facebook, TikTok, YouTube and Pinterest |
 | Free plan | 10 posts a month | None, 14-day trial |
-| First paid plan | $99 a year | $15 a month, or $144 a year |
+| First paid plan | $99 a year | $29 a month, or $276 a year |
 | Threads on X | Yes, with numbering and a finisher | Yes, up to 25 posts |
 | Sharing a good post again | Auto-plug and retweets | Evergreen repeats, every 1 to 26 weeks |
 | Statistics | X | 9 networks |

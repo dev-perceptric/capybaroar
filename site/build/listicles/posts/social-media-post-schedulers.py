@@ -55,7 +55,7 @@ POST = {
                   '<a href="/bulk-scheduling">Bulk upload</a> for weeks of posts',
                   '<a href="/ai-social-media-agent">AI agent</a> that fills the week from one message',
                   '<a href="/mcp">MCP server and REST API</a> on every plan',
-                  '<a href="/pricing">Unlimited scheduled posts</a> from $15 a month'],
+                  '<a href="/pricing">Unlimited scheduled posts</a> from $29 a month'],
          'cons': ['Not a social listening suite']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Unlimited posts on every plan',
          'overview': '<p>Hootsuite is one of the most popular social media post schedulers for brand teams that post at high volume. Every plan includes unlimited scheduled posts, and bulk scheduling and best times to post help fill the calendar fast. Its Wisdom AI generates posts and images, and Professional adds automated inbox replies. This makes it a common choice for social media pros who run busy brand calendars.</p>',

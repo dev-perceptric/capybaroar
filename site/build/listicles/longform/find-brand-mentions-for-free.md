@@ -114,7 +114,7 @@ If a mention is very angry or touches on something legal, show it to somebody el
 
 Comments under your own posts are brand mentions too, and they're easy to miss when you're on five networks. An inbox that collects them saves you from opening each app.
 
-Capybaroar, our own tool, brings them together in [one inbox](/social-media-inbox): comments and replies from Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon, plus mentions of you on the last two. It doesn't search the web for your name, so you'd still need your alerts. Capybaroar is a paid tool, from $15 a month after a 14-day trial that doesn't ask for a card.
+Capybaroar, our own tool, brings them together in [one inbox](/social-media-inbox): comments and replies from Instagram, Facebook, LinkedIn Pages, YouTube, Threads, Bluesky and Mastodon, plus mentions of you on the last two. It doesn't search the web for your name, so you'd still need your alerts. Capybaroar is a paid tool, from $29 a month after a 14-day trial that doesn't ask for a card.
 
 ::capy inbox | Comments from seven networks in one list | Open Capybaroar and the comments on your recent posts are together, where you can answer each one and mark it done. | /social-media-inbox | See the inbox
 

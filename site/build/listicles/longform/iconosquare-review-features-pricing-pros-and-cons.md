@@ -85,7 +85,7 @@ Iconosquare is stronger for measuring results, and Capybaroar is built more for 
 | | Iconosquare | Capybaroar |
 |---|---|---|
 | Built mainly for | Measuring | Planning and posting |
-| Lowest paid price | $10 a month, billed yearly | $15 a month |
+| Lowest paid price | $10 a month, billed yearly | $29 a month |
 | Free plan | 2 profiles | No, a 14-day trial |
 | Scheduled posts on the lowest paid plan | 30 a month | Unlimited |
 | Longest look back | 2 years on Scale | 90 days on one screen |

@@ -44,7 +44,7 @@ POST = {
             ('Clients, with my logo', ['capybaroar', 'socialpilot', 'vistasocial', 'contentstudio']),
             ('A big team with many dashboards', ['sprout', 'iconosquare', 'vistasocial'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'metricool', 'iconosquare', 'zoho', 'buffer']),
+            ('Free or under $20', ['metricool', 'iconosquare', 'zoho', 'buffer']),
             ('$20 to $100', ['capybaroar', 'metricool', 'iconosquare', 'contentstudio', 'socialpilot', 'later', 'vistasocial']),
             ('$100 to $200', ['agorapulse', 'hootsuite', 'vistasocial']),
             ('More than $200', ['sprout', 'hootsuite'])]},

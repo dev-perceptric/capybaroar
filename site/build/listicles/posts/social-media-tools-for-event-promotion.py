@@ -41,7 +41,7 @@ POST = {
             ('Making short videos', ['capcut', 'opusclip']),
             ('Tracking the event hashtag', ['metricool', 'hootsuite', 'sprout'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'canva', 'later', 'opusclip', 'capcut']),
+            ('Free or under $20', ['buffer', 'publer', 'canva', 'later', 'opusclip', 'capcut']),
             ('$20 to $60', ['capybaroar', 'socialpilot', 'metricool', 'later']),
             ('$80 or more', ['hootsuite', 'sprout', 'vistasocial'])]},
         {'q': 'Who runs the event promotion?', 'options': [
@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which makes it one of the most relevant tools for event promotion. Tell its AI agent what is coming up, like a launch or an event, and it writes the posts with pictures and saves them as drafts for you to approve. The posting queue and bulk upload help you fill a long countdown, and trackable links show which links people tapped. Solo costs $15 a month for 5 channels, the agent and every AI tool. That makes it a strong fit for event teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which makes it one of the most relevant tools for event promotion. Tell its AI agent what is coming up, like a launch or an event, and it writes the posts with pictures and saves them as drafts for you to approve. The posting queue and bulk upload help you fill a long countdown, and trackable links show which links people tapped. Creator costs $29 a month for 3 channels, with the agent and every AI tool on a pay-as-you-go basis. That makes it a strong fit for event teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> plans a week of event posts',
                   '<a href="/social-media-scheduler">Schedules to 14 networks</a> from one calendar',
                   '<a href="/posting-queue">Posting queue</a> and <a href="/bulk-scheduling">bulk upload</a> for countdowns',
@@ -112,6 +112,6 @@ POST = {
         ('How do social media tools help promote an event?', 'Social media tools help promote an event by putting the whole countdown on one calendar. You write the posts in one sitting, pick the times and let the tool publish them on every network. Many also track links and hashtags, so you can see which posts brought people in.'),
         ('When should I start posting about an event?', 'Most teams start with a save-the-date a few weeks before the event, then post reminders that get closer together as the day nears. During the event, live updates and photos keep people engaged. After it, recap posts and short clips thank guests and build interest in the next one.'),
         ('What features should a social media tool for event promotion include?', 'A social media tool for event promotion should include a calendar for the countdown, scheduling on every network your guests use and a way to make or add graphics and video. Trackable links, hashtag tracking and recurring posts help too. The newest tools add an AI agent that drafts the whole run of posts.'),
-        ('Which tool is recommended for promoting events on social media?', 'For promoting events on social media, we recommend Capybaroar. Its AI agent drafts the event posts, and you schedule them to 14 networks from one calendar with analytics and trackable links, starting at $15 a month. Teams that need lots of event graphics may add Canva, and conference teams that want clips from talks may add OpusClip.'),
+        ('Which tool is recommended for promoting events on social media?', 'For promoting events on social media, we recommend Capybaroar. Its AI agent drafts the event posts, and you schedule them to 14 networks from one calendar with analytics and trackable links, starting at $29 a month. Teams that need lots of event graphics may add Canva, and conference teams that want clips from talks may add OpusClip.'),
     ],
 }

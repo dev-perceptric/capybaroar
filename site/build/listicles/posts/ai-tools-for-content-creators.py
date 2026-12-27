@@ -43,7 +43,7 @@ POST = {
             ('Posting on time', ['capybaroar', 'typefully', 'opusclip'])]},
         {'q': 'What can you spend each month?', 'options': [
             ('Free to start', ['chatgpt', 'claude', 'canva', 'capcut', 'opusclip', 'descript', 'kapwing', 'typefully']),
-            ('Under $20', ['capybaroar', 'opusclip', 'submagic', 'descript', 'kapwing', 'claude', 'canva', 'capcut']),
+            ('Under $20', ['opusclip', 'submagic', 'descript', 'kapwing', 'claude', 'canva', 'capcut']),
             ('$20 to $40', ['capybaroar', 'captions', 'submagic', 'descript'])]},
         {'q': 'Where do you post most?', 'options': [
             ('X and LinkedIn', ['typefully', 'claude', 'chatgpt']),
@@ -53,12 +53,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For a solo creator, it covers the step after the making: AI Studio turns one idea into a thread of 3 to 10 posts, a LinkedIn carousel PDF or a TikTok photo slideshow, and it makes pictures, videos and voiceovers from credits. A brand kit keeps every rewrite and agent post in your voice. Solo costs $15 a month with 5 channels and 300 AI credits, and Creator adds 10 channels and 1,000 credits for $29. That makes it a strong fit for creators who want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform, where an AI agent plans and writes your posts and you schedule them to 14 networks from one calendar. For a solo creator, it covers the step after the making: AI Studio turns one idea into a thread of 3 to 10 posts, a LinkedIn carousel PDF or a TikTok photo slideshow, and it makes pictures, videos and voiceovers from credits. A brand kit keeps every rewrite and agent post in your voice. Creator costs $29 a month for 3 channels, and AI made in Capybaroar is pay as you go. That makes it a strong fit for creators who want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-studio">AI Studio</a> makes threads, carousels and slideshows',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts your week for review',
                   '<a href="/social-media-scheduler">Schedules to 14 networks</a> from one calendar',
                   '<a href="/link-in-bio">Link in bio</a> with 17 themes and no badge',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/social-media-analytics">analytics</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Does not edit long videos into clips', 'No free plan after the 14-day trial']},
         {'id': 'chatgpt', 'shot': 'home', 'best': 'Free ideas and first drafts',
          'overview': "<p>ChatGPT is OpenAI's AI assistant for writing, research, images and voice. Creators can use it to brainstorm video ideas, outline a script and draft captions or threads from rough notes. The free plan includes unlimited text chats, with limited uploads and image creation, so you can test it before you pay. Plus adds projects, scheduled tasks and custom GPTs, which help with repeat formats like a weekly thread. It writes posts but does not schedule them, so most creators pair it with a scheduler.</p>",
@@ -109,6 +109,6 @@ POST = {
         ('Which AI tools help creators make short videos?', 'For short videos, OpusClip and Submagic turn long videos into captioned clips, Captions edits raw footage in a style you pick and CapCut gives you a free editor with AI tools. Descript lets you edit by editing the transcript, and Kapwing can make a video from a text prompt.'),
         ('Can AI write posts and threads in my own voice?', 'Yes, with some setup. Typefully says its AI learns how you actually write, and Capybaroar uses a brand kit where you describe your voice, the words you never use and the hashtags you always add. You should still read and edit every draft before it goes live.'),
         ('What features should modern AI tools for content creators include?', 'Modern AI tools for content creators should help you write in your voice, turn one idea into several formats and add captions to video. A free plan or trial lets you test them first. The newest tools also add an AI agent that plans your week and a scheduler that posts to every network from one calendar.'),
-        ('Which tool is recommended for creators who want fewer AI apps?', 'For creators who want writing, AI media and posting in one place, we recommend Capybaroar. Its AI agent drafts your posts, AI Studio makes threads, carousels, pictures and videos, and Solo schedules to 14 networks for $15 a month. Creators who mainly turn long videos into shorts may prefer OpusClip, and creators who write threads on X may prefer Typefully.'),
+        ('Which tool is recommended for creators who want fewer AI apps?', 'For creators who want writing, AI media and posting in one place, we recommend Capybaroar. Its AI agent drafts your posts, AI Studio makes threads, carousels, pictures and videos, and Creator schedules to 14 networks for $29 a month. Creators who mainly turn long videos into shorts may prefer OpusClip, and creators who write threads on X may prefer Typefully.'),
     ],
 }

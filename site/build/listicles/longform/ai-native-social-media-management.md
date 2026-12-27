@@ -46,7 +46,7 @@ Among the seven tools below, the ones with an agent or AI teammate built in are 
 
 | Tool | What its AI does | Starting price |
 |---|---|---|
-| Capybaroar | An agent plans and writes posts as drafts, makes pictures and videos, and reads your results | $15 a month |
+| Capybaroar | An agent plans and writes posts as drafts, makes pictures and videos, and reads your results | $29 a month |
 | Postiz | Agents plan, write and schedule posts; also makes images and clips videos | $29 a month |
 | Vista Social | Ask Vista agents handle repeating social work and learn from what you teach them | $80 a month, billed yearly |
 | Sprout Social | The Trellis agent drafts replies and post variations | $79 per seat a month, billed yearly |
@@ -55,7 +55,7 @@ Among the seven tools below, the ones with an agent or AI teammate built in are 
 | Buffer | An AI Assistant writes and reworks posts and suggests replies | Free plan; paid from $5 a month per channel, billed yearly |
 
 ### Capybaroar
-Ours is built around the agent, and it's on every plan, along with an MCP server for people who'd like to work from Claude, ChatGPT or Cursor. It's newer than the big names and has fewer integrations so far. There's no free plan after the 14-day trial, and the AI runs on monthly credits.
+Ours is built around the agent, and it's on every plan, along with an MCP server for people who'd like to work from Claude, ChatGPT or Cursor. It's newer than the big names and has fewer integrations so far. There's no free plan after the 14-day trial, and AI made in the app is pay as you go.
 
 ### Postiz
 Postiz is a good fit if you're technical or like open source, because you can host it yourself. Every plan includes its MCP server, a command line tool and an API. The Standard plan has no team support, so check that first if you work with others.

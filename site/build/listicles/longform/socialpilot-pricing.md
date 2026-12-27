@@ -77,18 +77,19 @@ Ask support what happens to a yearly plan if you move down or cancel partway. Th
 
 ## SocialPilot vs Capybaroar Pricing
 
-Capybaroar costs less than SocialPilot in the four setups below, though SocialPilot includes a few things we don't have. These are the month-to-month prices for both:
+SocialPilot costs less than Capybaroar for a team of up to three with many accounts, and Capybaroar costs less if you have only a few accounts. Once clients approve posts for 25 accounts, they're nearly the same. These are the month-to-month prices for both:
 
 | What you need | SocialPilot | Capybaroar |
 |---|---|---|
-| 7 accounts, with analytics | Standard, $50 | Creator, $29 |
-| 15 accounts, 3 people | Standard, $50 | Pro, $49 |
-| 25 accounts, clients approve | Premium, $100 | Pro, $49 |
-| 50 accounts, big team | Ultimate, $200 | Agency, $99 |
+| 3 accounts, with analytics | Standard, $50 | Creator, $29 |
+| 5 accounts, clients approve | Premium, $100 | Pro, $49 |
+| 15 accounts, 3 people | Standard, $50 | Agency, $99 |
+| 25 accounts, clients approve | Premium, $100 | Agency, $99 |
+| 50 accounts, big team | Ultimate, $200 | More than our 30-channel limit |
 
-At 15 accounts the two are a dollar apart, so the choice comes down to what's included. Ours has [client approvals](/post-approval), [bulk uploads](/bulk-scheduling) and unlimited people at that price. SocialPilot answers direct messages, posts to Google Business Profile, compares you with competitors and has phone apps, none of which Capybaroar does fully today. Our inbox only handles direct messages on Mastodon.
+At 25 accounts the two are a dollar apart, so the choice comes down to what's included. Ours has unlimited people and brands at that price, along with [client approvals](/post-approval) and [bulk uploads](/bulk-scheduling). SocialPilot answers direct messages, posts to Google Business Profile, compares you with competitors and has phone apps, none of which Capybaroar does fully today. Our inbox only handles direct messages on Mastodon.
 
-::capy analytics | Analytics on every Capybaroar plan | See reach, engagement and your best posting times from Solo upward, so you don't have to change plans to learn what works. | /social-media-analytics | See the analytics
+::capy analytics | Analytics on every Capybaroar plan | See reach, engagement and your best posting times from Creator upward, so you don't have to change plans to learn what works. | /social-media-analytics | See the analytics
 
 ::product arrowsterr | Agencies often get asked about Google and ChatGPT in the same meeting as social, and this gives you something to show for both.
 

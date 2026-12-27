@@ -92,7 +92,7 @@ Buffer says this is a pattern and can't promise the same for any one account. Pe
 
 What usually breaks the rhythm is a busy Tuesday. Writing the week's posts in one sitting solves it, because they go out even when a customer has an emergency. LinkedIn's free scheduler works well for this if it's your only channel.
 
-Capybaroar, our own tool, helps when you have more than one. You see LinkedIn, Instagram and the rest on one [calendar](/social-media-calendar), and you can change the text for each network before it goes out. Capybaroar starts at $15 a month, and the 14-day trial doesn't ask for a card.
+Capybaroar, our own tool, helps when you have more than one. You see LinkedIn, Instagram and the rest on one [calendar](/social-media-calendar), and you can change the text for each network before it goes out. Capybaroar starts at $29 a month, and the 14-day trial doesn't ask for a card.
 
 ::capy calendar | See a month of LinkedIn posts at once | Capybaroar shows your profile, your company Page and your other channels on one calendar, so an empty week is easy to spot while there's still time to fill it. | /social-media-calendar | See the calendar
 

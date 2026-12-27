@@ -104,7 +104,7 @@ SocialPilot has competitor and spreadsheet reports, and Capybaroar has analytics
 
 | | SocialPilot | Capybaroar |
 |---|---|---|
-| Analytics on the smallest plan | No, from Standard | Yes, from $15 a month |
+| Analytics on the smallest plan | No, from Standard | Yes, from $29 a month |
 | Emailed reports start at | $50 month to month (Standard) | $49 month to month (Pro) |
 | Your own branding on reports | Premium, $100 month to month | Agency, $99 month to month |
 | Accounts on that branded plan | 25 | 100 |

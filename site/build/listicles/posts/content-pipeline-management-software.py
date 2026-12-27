@@ -59,7 +59,7 @@ POST = {
                   '<a href="/post-approval">Approvals</a> on Pro and Agency, with review links for clients',
                   '<a href="/posting-queue">Posting queue</a> that gives each post the next free time',
                   '<a href="/ai-social-media-agent">AI agent</a> that saves its posts as drafts for review',
-                  '<a href="/pricing">Solo at $15</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
+                  '<a href="/pricing">Creator at $29</a> with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
          'cons': ['Approvals need Pro at $49 a month', 'No free plan after the 14-day trial']},
         {'id': 'planable', 'shot': 'home', 'best': 'Kanban approvals tab',
          'overview': '<p>Planable is a collaboration-first social media management tool where teams review and approve posts together. It fits a content pipeline because feedback and approvals sit right next to each post, and a kanban approvals tab shows which posts still need a yes. Basic includes 2 types of approval, Pro adds a third, and Enterprise has multi-level approvals, while bulk approval and team-only draft posts help busy teams. Labels sort posts by campaign or content pillar, and views range from Feed and Calendar on Basic to Grid and List on higher plans. A customer quote on its site says it makes it easy "to go from draft to published with client’s approval," and your first 50 posts are free with no time limit.</p>',

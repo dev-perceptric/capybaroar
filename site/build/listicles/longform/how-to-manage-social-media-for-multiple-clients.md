@@ -135,7 +135,7 @@ If this happens every week, the cause is often one client who needs more hours t
 
 The cost of a tool for multiple clients often depends on how many channels you connect. Prices per channel add up quickly, so it's worth doing the sum before you choose. As an example, five clients with four channels each make 20 channels.
 
-Capybaroar has flat plans. Pro is $49 a month for 30 channels and 5 brands, with approvals and client reports, so those five clients would come to just under $10 each. Agency is $99 for 100 channels and as many brands as you need, with your logo on the reports. If you have one or two clients with a few channels, a free plan elsewhere may be all you need for now. We compare more options in [social media management tools for agencies](/blog/social-media-management-tools-agencies).
+Capybaroar has flat plans. Agency is $99 a month for 30 channels and as many brands as you need, with approvals and your logo on the reports, so those five clients would come to just under $20 each. Pro is $49 for 5 channels and 5 brands, which fits a few clients with one account each. If you have one or two clients with a few channels, a free plan elsewhere may be all you need for now. We compare more options in [social media management tools for agencies](/blog/social-media-management-tools-agencies).
 
 ::product libertino | Posts are one part of client work, and the files, tasks and questions around them need a home too, ideally one that each client can look into without asking you.
 

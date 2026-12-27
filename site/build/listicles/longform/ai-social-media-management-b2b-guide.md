@@ -107,7 +107,7 @@ AI social media management for a small B2B team costs from about $69 a month, if
 | Capybaroar Pro, with approvals, reports and unlimited teammates | $49 a month |
 | Together | $69 a month |
 
-Capybaroar is our own tool, so compare it with a few others. If you're a team of one with no approval step, our Solo plan at $15 is enough, and all the AI features are in it too. We list more choices in [B2B social media management software](/blog/b2b-social-media-management-software), and our [pricing page](/pricing) has every limit.
+Capybaroar is our own tool, so compare it with a few others. If you're a small team with up to 3 channels and no approval step, our Creator plan at $29 is enough. The AI features are in it too, and they're pay as you go. We list more choices in [B2B social media management software](/blog/b2b-social-media-management-software), and our [pricing page](/pricing) has every limit.
 
 The bigger cost is people's time, so count that as well. Note how long a post takes today, from idea to published, and measure it again after a month.
 

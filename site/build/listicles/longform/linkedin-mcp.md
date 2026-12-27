@@ -74,7 +74,7 @@ Buffer, Hootsuite, SocialPilot, Zapier and Capybaroar all have an official MCP s
 | [Hootsuite](https://www.hootsuite.com/integrations/mcp) | Separate servers for publishing, inbox, listening and employee posts. Suits bigger teams already on Hootsuite |
 | [SocialPilot](https://www.socialpilot.co/product-update/mcp-server) | On all four plans, and drafts can go to approval |
 | [Zapier](https://zapier.com/apps/linkedin/integrations) | Can create a post on your profile or company Page, and connects to a lot of other apps |
-| Capybaroar | On every plan, from $15 a month, with an AI agent in the app as well |
+| Capybaroar | On every plan, from $29 a month, with an AI agent in the app as well |
 
 If you only want to post to one LinkedIn profile now and then, Buffer's free plan is a very good place to begin. Ours makes more sense when LinkedIn is one of several channels and you'd like flat pricing.
 

@@ -93,7 +93,7 @@ The US Bureau of Labor Statistics doesn't list social media managers as a job of
 
 Most social media managers can work with four kinds of tools: a place to keep ideas, a design app, a calendar that publishes, and a way to see results. A spreadsheet is fine for the first and the last.
 
-Capybaroar is our own calendar tool. It publishes to 14 networks and brings the comments and results from many of them into one place, from $15 a month. If someone has to see posts first, like the owner of Nadia's garden center, [approvals](/post-approval) come with Capybaroar's Pro plan.
+Capybaroar is our own calendar tool. It publishes to 14 networks and brings the comments and results from many of them into one place, from $29 a month. If someone has to see posts first, like the owner of Nadia's garden center, [approvals](/post-approval) come with Capybaroar's Pro plan.
 
 ::capy calendar | A week of social media posts on one screen | Capybaroar shows every channel's posts side by side, so you can drag one to another day when the weather changes and spot the empty Thursday before it arrives. | /social-media-calendar | See the calendar
 

@@ -82,7 +82,7 @@ We make Capybaroar, and it has both kinds, so here's how the split looks there:
 - An RSS feed is checked every 30 minutes, and each new article becomes a draft or joins your queue. That's a rule too.
 - The [AI agent](/ai-social-media-agent) takes a request in plain words, reads your channels and results, and saves its posts as drafts unless you ask it to schedule. It also asks before it deletes anything.
 
-The rules don't need any AI. A message to Capybaroar's agent usually uses 8 to 32 of your plan's credits, so it makes sense to save it for work that needs a bit of thinking.
+The rules don't need any AI. A message to Capybaroar's agent usually uses 8 to 32 AI credits, which you pay for as you go, so it makes sense to save it for work that needs a bit of thinking.
 
 ::capy calendar | Automate routine posts and ask an AI agent for the rest | Bring back your best posts on a schedule, let your blog feed fill a slot, and ask the agent for the days that are still empty. | /social-media-automation | See how automation works
 

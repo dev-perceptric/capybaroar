@@ -27,7 +27,7 @@ The main changes when you move from Later are how your accounts are counted, how
 | | Later | Capybaroar |
 |---|---|---|
 | How accounts are counted | By social set, with one profile on each of 8 networks | By channel, on any network you like |
-| Entry plan, paid yearly | $18.75 a month for 1 set, with 30 posts per profile a month | $12 a month for 5 channels, with unlimited posts |
+| Entry plan, paid yearly | $18.75 a month for 1 set, with 30 posts per profile a month | $23 a month for 3 channels, with unlimited posts |
 | Weekly posting times | Quick Schedule | The queue |
 | Page for your bio link | Link in Bio | Link in bio |
 | Snapchat | Yes | No |
@@ -35,7 +35,7 @@ The main changes when you move from Later are how your accounts are counted, how
 
 Prices are correct at the time of writing. Later's come from [its pricing page](https://later.com/pricing/), read in November 2026.
 
-Later suits you well if you plan from your phone, post to Snapchat, or fill all eight profiles in a set. That last case is cheaper there too, because eight channels in Capybaroar means the Creator plan at $23 a month, paid yearly. Our [Later review](/blog/later-review-features-pricing-pros-and-cons) has more on what it does well.
+Later suits you well if you plan from your phone, post to Snapchat, or fill all eight profiles in a set. That last case is cheaper there too, because eight channels in Capybaroar means the Agency plan at $79 a month, paid yearly. Our [Later review](/blog/later-review-features-pricing-pros-and-cons) has more on what it does well.
 
 You might like the move if you post more than 30 times a month to a network, or if X, Bluesky, Mastodon or Discord are part of your plan. An [AI agent](/ai-social-media-agent) that drafts the week with you comes on every Capybaroar plan as well.
 

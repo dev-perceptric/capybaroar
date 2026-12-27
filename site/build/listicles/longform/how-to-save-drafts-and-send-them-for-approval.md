@@ -103,7 +103,7 @@ If your client is likely to worry, a review link suits them better. It shows onl
 
 ## How to Check Drafts Without an Approval Step
 
-Without an approval step, you can save everything as a draft and let one person do all the scheduling. That's how plenty of small teams manage on Solo and Creator, the two plans that don't have In review. Creator has 3 seats, so a writer and a scheduler both fit.
+Without an approval step, you can save everything as a draft and let one person do all the scheduling. That's how plenty of small teams manage on Creator, the plan that doesn't have In review. Creator has 3 seats, so a writer and a scheduler both fit.
 
 When a wrong post could cost you a client, though, it's safer to have the tool hold it for you. You can try that in the 14-day trial, which includes the approvals from [Pro](/pricing).
 

@@ -56,7 +56,7 @@ POST = {
                   '<a href="/social-media-inbox">Suggested replies</a> on every plan',
                   '<a href="/social-media-scheduler">Response posts on one calendar</a> for 14 networks',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts the week for review',
-                  '<a href="/pricing">Solo plan</a> at $15 with inbox and analytics'],
+                  '<a href="/pricing">Creator plan</a> at $29 with inbox and analytics'],
          'cons': ['Not a full social listening suite']},
         {'id': 'brandwatch', 'shot': 'home', 'best': 'History back to 2010',
          'overview': '<p>Brandwatch is one of the most established social listening tools for large brands doing deep consumer research. It holds 1.7 trillion conversations going back to 2010 and adds 501 million new ones every day. Its AI assistant, Iris, turns that data into readable insights, and image analysis finds logos and scenes in pictures. A key strength is this archive, which suits research teams that study long trends.</p>',

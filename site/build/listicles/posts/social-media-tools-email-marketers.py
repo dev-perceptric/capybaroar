@@ -40,7 +40,7 @@ POST = {
             ('Posts from my newsletter feed', ['capybaroar', 'metricool', 'publer']),
             ('Help making posts', ['canva', 'chatgpt', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or up to $15', ['capybaroar', 'mailchimp', 'buffer', 'publer', 'linktree', 'zoho', 'chatgpt', 'canva']),
+            ('Free or up to $15', ['mailchimp', 'buffer', 'publer', 'linktree', 'zoho', 'chatgpt', 'canva']),
             ('$15 to $50', ['capybaroar', 'later', 'metricool', 'zoho', 'canva']),
             ('$800 and up', ['hubspot'])]},
         {'q': 'Who runs your social?', 'options': [
@@ -50,12 +50,12 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Newsletter feeds and one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For email marketers, it turns your blog or newsletter feed into posts, checking it every 30 minutes and saving each new article as a draft or putting it straight in your queue. Feed links are shortened so clicks are counted, and analytics show reach, engagement and the best times to post on every plan. Its link in bio page can hold a link to your sign-up form, but it does not collect email addresses or sync to an email platform. Plans start at $15 a month on Solo, after a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For email marketers, it turns your blog or newsletter feed into posts, checking it every 30 minutes and saving each new article as a draft or putting it straight in your queue. Feed links are shortened so clicks are counted, and analytics show reach, engagement and the best times to post on every plan. Its link in bio page can hold a link to your sign-up form, but it does not collect email addresses or sync to an email platform. Plans start at $29 a month on Creator, after a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/social-media-automation">RSS feeds</a> turned into drafts or queued posts',
                   '<a href="/link-in-bio">Link in bio</a> page that counts clicks per link',
                   '<a href="/social-media-analytics">Analytics</a> with best times to post',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/mcp">MCP</a> and the <a href="/api">REST API</a>'],
          'cons': ['No email sign-up forms or email platform sync', 'No free plan after the 14-day trial']},
         {'id': 'mailchimp', 'shot': 'home', 'best': 'Leads from Meta and LinkedIn forms',
          'overview': '<p>Mailchimp is an email and SMS marketing platform with automations, templates, AI tools and 300+ app integrations. Its social features come through integrations: Meta Lead Ads syncs leads from Facebook, Messenger and Instagram, and LinkedIn lead gen forms can feed Mailchimp too. People who fill in a form on a social ad land in your audience, so you can send them personalized email campaigns right away. Its pages show no social post scheduling, so you still need a scheduler for everyday posts. Essentials starts at $13 a month, Standard at $20, and a free plan covers under 250 contacts.</p>',
@@ -100,12 +100,12 @@ POST = {
     ],
     'conclusion': '''<p>Social media tools for email marketers turn followers into subscribers. They connect your posts, ads and bio link to the list you already send to.</p>
 <p>Pick by where your contacts live. Mailchimp and HubSpot pull leads from social forms and ads, and Zoho Social turns comments into CRM leads. Linktree and Later add sign-up forms to your bio. Buffer, Metricool and Publer keep posts on schedule, and Canva and ChatGPT help you make them.</p>
-<p>If you want one calendar that turns each new newsletter into posts for 14 networks, <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, does it from $15 a month with analytics on every plan. It does not collect emails itself, so pair it with your email platform and a sign-up page.</p>''',
+<p>If you want one calendar that turns each new newsletter into posts for 14 networks, <a href="https://capybaroar.com/social-media-automation">Capybaroar</a>, the tool we make, does it from $29 a month with analytics on every plan. It does not collect emails itself, so pair it with your email platform and a sign-up page.</p>''',
     'faqs': [
         ('Can Mailchimp post to social media?', 'Mailchimp\'s pages do not show social post scheduling. Its social features are integrations: Meta Lead Ads syncs leads from Facebook, Messenger and Instagram, and LinkedIn lead gen forms connect to Mailchimp. For everyday posts, pair it with a scheduler such as Capybaroar, Buffer or Later.'),
         ('How do I grow my email list from social media?', 'Give followers an easy path to sign up. Linktree and Later add signup forms to a link in bio page, and lead ads on Facebook, Instagram or LinkedIn can sync straight to Mailchimp. Posting each new newsletter with a link, which Capybaroar, Metricool and Publer can do from an RSS feed, also brings readers to your sign-up page.'),
         ('Which email platform has the best social media tools?', 'HubSpot goes furthest, with email, ads and social management in Marketing Hub, but its social tools start at $800 a month on Professional. Mailchimp costs less and syncs leads from social forms, and Zoho Social links comments to Zoho CRM.'),
-        ('Do email marketers need a separate social media scheduler?', 'Often, yes. Mailchimp shows no social scheduling, and HubSpot puts its social tools on its higher plans. A scheduler such as Capybaroar, Buffer, Later or Publer keeps posts going out on time, and each starts under $20 a month.'),
-        ('Which social media tool is recommended for email marketers?', 'We recommend Capybaroar for email marketers who want one calendar for 14 networks, with newsletter feeds turned into posts and analytics on every plan, from $15 a month. Teams that want email, ads and social in one CRM may prefer HubSpot, and Mailchimp users who want bio sign-ups may prefer Later.'),
+        ('Do email marketers need a separate social media scheduler?', 'Often, yes. Mailchimp shows no social scheduling, and HubSpot puts its social tools on its higher plans. A scheduler such as Capybaroar, Buffer, Later or Publer keeps posts going out on time. Buffer and Publer start at $5 a month, and Capybaroar starts at $29.'),
+        ('Which social media tool is recommended for email marketers?', 'We recommend Capybaroar for email marketers who want one calendar for 14 networks, with newsletter feeds turned into posts and analytics on every plan, from $29 a month. Teams that want email, ads and social in one CRM may prefer HubSpot, and Mailchimp users who want bio sign-ups may prefer Later.'),
     ],
 }

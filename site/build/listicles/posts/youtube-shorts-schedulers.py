@@ -54,7 +54,7 @@ POST = {
                   '<a href="/social-media-calendar">One calendar</a> for 14 networks',
                   '<a href="/ai-social-media-agent">AI agent</a> that plans the week as drafts',
                   '<a href="/ai-studio">AI video</a> from credits on every plan',
-                  '<a href="/pricing">Solo plan</a> at $15 with <a href="/social-media-inbox">one inbox</a> and <a href="/social-media-analytics">analytics</a>'],
+                  '<a href="/pricing">Creator plan</a> at $29 with <a href="/social-media-inbox">one inbox</a> and <a href="/social-media-analytics">analytics</a>'],
          'cons': ['Not a long-video clipping tool']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Names Shorts by name',
          'overview': '<p>Buffer is one of the most widely used YouTube Shorts schedulers for creators and small brands that post short video to a few channels. Its homepage names YouTube Shorts next to TikTok, Instagram, Threads and eight more platforms. Pricing is per channel, at $5 a month on Essentials billed yearly. Its simple setup makes it a popular pick for solo creators who are just starting with Shorts.</p>',

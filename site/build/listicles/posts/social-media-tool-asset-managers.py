@@ -55,7 +55,7 @@ POST = {
                   '<a href="/linkedin-post-scheduler">LinkedIn Page posts and PDF carousels</a>',
                   '<a href="/brands-and-teams">Roles</a> for who writes and who approves',
                   '<a href="/social-media-automation">Blog and newsletter feeds</a> turned into drafts',
-                  'Unpost from every network in one step, from <a href="/pricing">$15</a>'],
+                  'Unpost from every network in one step, from <a href="/pricing">$29</a>'],
          'cons': ['Not a compliance archive or review tool', 'Approvals need Pro at $49 a month']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Approvals plus compliance options',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. For an asset manager with a central social team, Advanced lets the team review and approve content before it goes out, and Enterprise adds single sign-on and custom compliance solutions. Its homepage says DaVita saved the equivalent of $1.5 million in ad value with Hootsuite Parliament and a team of employee ambassadors, so it can support staff sharing as well. Standard costs $99 per user a month billed yearly for up to 10 social accounts, with one inbox and brand and competitor monitoring. It lists more than 100 integrations, which helps it fit next to the other tools your firm runs.</p>',

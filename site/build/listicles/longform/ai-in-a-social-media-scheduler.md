@@ -73,15 +73,15 @@ A suggested reply saves typing on the twentieth "are you open on Sunday?" It's s
 
 ## How Much Does AI Cost in a Social Media Scheduler?
 
-AI in a social media scheduler is usually paid for with monthly credits that come with your plan. The numbers are hard to compare, because a "credit" means something different in each tool. Here's what a few popular ones offer:
+AI in a social media scheduler is usually paid for with monthly credits that come with your plan, or with credits you buy when you need them. The numbers are hard to compare, because a "credit" means something different in each tool. Here's what a few popular ones offer:
 
-| Scheduler | AI that comes with it |
+| Scheduler | How AI works on its plans |
 |---|---|
 | Buffer | AI Assistant on every plan, Free included |
 | Metricool | 5 to 35 credits per brand each month |
 | Later | 5, 50 or 100 credits a month, by plan |
 | SocialPilot | From 500 credits a month up to unlimited |
-| Capybaroar | 300 to 8,000 credits a month, on every plan |
+| Capybaroar | Pay as you go on every plan, from $12 for 1,000 credits |
 
 Credits only make sense next to a real task. In Capybaroar, which is ours, these are the numbers:
 
@@ -93,7 +93,7 @@ Credits only make sense next to a real task. In Capybaroar, which is ours, these
 | A branded graphic with your words on it | 14 or 24 |
 | A week of posts from the agent | About 120 |
 
-So the 300 credits on the Solo plan cover about two weeks of posts planned by the agent, or 75 rewrites. If you connect your own Claude or ChatGPT, the writing happens there, and you only use Capybaroar credits for pictures and videos.
+So 1,000 credits, which cost $12, cover about eight weeks of posts planned by the agent, or 250 rewrites. If you connect your own Claude or ChatGPT, the writing happens there, and you only use Capybaroar credits for pictures and videos.
 
 ## When Not to Use AI for Social Media
 

@@ -86,14 +86,14 @@ Linktree's biggest pro is a generous free plan, and its biggest con is that taki
 
 Linktree is better for selling and collecting emails on the page, and Capybaroar can save you a second tool if you also schedule posts.
 
-| | Linktree Pro | Capybaroar Solo |
+| | Linktree Pro | Capybaroar Creator |
 |---|---|---|
-| Price a month | $14 billed yearly, or $17 | $15, or $12 billed yearly |
+| Price a month | $14 billed yearly, or $17 | $29, or $23 billed yearly |
 | Link page without the maker's logo | Yes | Yes |
 | Links that start and stop on set dates | Link rules are on Premium | Yes |
 | Selling products on the page | Yes | No |
 | Email sign-up form | Yes | No, only an email button |
-| Post scheduling | On Premium | Yes, for 5 channels |
+| Post scheduling | On Premium | Yes, for 3 channels |
 
 So if sales or email sign-ups happen on your page, keep Linktree. If your page is mostly links and you're also paying for a scheduler, our [link in bio page](/link-in-bio) comes with every plan, so you could pay for one tool where you had two. Our list of [social media schedulers for Linktree users](/blog/social-media-scheduler-linktree-users) covers ways to keep both.
 

@@ -56,7 +56,7 @@ POST = {
                   '500 character limit checked before it posts',
                   '<a href="/social-media-inbox">One inbox</a> for Mastodon comments and messages',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts a week of posts',
-                  '<a href="/mcp">MCP</a> and <a href="/social-media-analytics">analytics</a> on every plan, from <a href="/pricing">$15</a>'],
+                  '<a href="/mcp">MCP</a> and <a href="/social-media-analytics">analytics</a> on every plan, from <a href="/pricing">$29</a>'],
          'cons': ['Its Mastodon page does not list threads', 'No free plan after the 14-day trial']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Threads to four networks',
          'overview': '<p>Buffer is a social media scheduler that charges per channel, with a free plan for up to 3 channels. For Mastodon, it publishes threads to X, Bluesky, Threads and Mastodon, so one long idea can reach all four. Its Community inbox pulls in replies to your Mastodon posts, so you can answer from Buffer without checking your instance. Each channel costs $5 a month on Essentials, billed yearly. Its low entry price makes it a common first pick for people adding Mastodon to a few other networks.</p>',
@@ -107,6 +107,6 @@ POST = {
         ('Do Mastodon scheduling tools work with any server?', 'Many do. Capybaroar asks for your server name, Postiz connects mastodon.social or any custom instance, and Publer works with Mastodon accounts from any server. SocialBu notes that publishing rules can differ between servers, so check your server\'s limits before you post.'),
         ('Can I add content warnings to scheduled Mastodon posts?', 'Yes, with some tools. Capybaroar, Fedica, SocialBu and Nuelink let you add a content warning to a scheduled post, and SocialBu and Nuelink also let you set who can see it. Several other tools in this list do not name content warnings on their pages.'),
         ('Can I cross-post from Mastodon to Bluesky and Threads?', 'Yes. Buffer publishes threads to Mastodon, Bluesky, Threads and X, Publer sends threads to X, Threads and Bluesky at once, and Postiz cross-posts to Bluesky and Threads in one click. Typefully cross-posts one draft to five text networks.'),
-        ('Which Mastodon scheduling tool is recommended?', 'For people who run Mastodon next to other channels, we recommend Capybaroar. It checks the 500 character limit, visibility and content warnings in the composer, and plans Mastodon with 13 other networks, one inbox and an AI agent from $15 a month. Fedica suits people who want free threads and polls, and Buffer suits people who want low per-channel prices.'),
+        ('Which Mastodon scheduling tool is recommended?', 'For people who run Mastodon next to other channels, we recommend Capybaroar. It checks the 500 character limit, visibility and content warnings in the composer, and plans Mastodon with 13 other networks, one inbox and an AI agent from $29 a month. Fedica suits people who want free threads and polls, and Buffer suits people who want low per-channel prices.'),
     ],
 }

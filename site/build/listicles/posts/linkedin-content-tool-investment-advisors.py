@@ -57,7 +57,7 @@ POST = {
                   '<a href="/social-media-automation">Newsletter and blog feeds</a> become drafts',
                   '<a href="/post-approval">Approval before posts go live</a> on Pro',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts a week of posts to edit',
-                  '<a href="/social-media-analytics">Analytics</a> and best times, from <a href="/pricing">$15</a>'],
+                  '<a href="/social-media-analytics">Analytics</a> and best times, from <a href="/pricing">$29</a>'],
          'cons': ['Not a compliance archive', 'Approvals need Pro at $49 a month']},
         {'id': 'taplio', 'shot': 'home', 'best': 'Newsletter into a post',
          'overview': '<p>Taplio is an AI tool for growing your brand on LinkedIn. For an advisor who writes their own posts, its AI is trained on 3 million+ posts and turns a rough idea, or your latest newsletter, into a post in your voice. Its AI also includes a carousel generator, and every plan has drafts in a Kanban view, snippets and post preview sharing, so a partner can see a post before it goes out. Ask Taplio drafts the work, and nothing goes live without you. Starter costs $39 a month for scheduling and analytics, and AI writing starts on Growth at $69.</p>',

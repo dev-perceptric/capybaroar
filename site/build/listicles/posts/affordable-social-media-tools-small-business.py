@@ -5,7 +5,7 @@ POST = {
     'keyword': 'affordable social media tool for small business',
     'kwVariants': ['affordable social media tools for small business', 'cheap social media tools'],
     'title': '12 Best Affordable Social Media Tools for Small Business in 2027',
-    'desc': 'Compare 12 affordable social media tools for small business in 2027 by price, free plans and trials, and see why Capybaroar leads for owners on a budget.',
+    'desc': 'Compare 12 affordable social media tools for small business in 2027 by price, free plans and trials, and see which one fits your shop and your budget.',
     'cover': {'type': 'list', 'bg': 'yolk', 'tools': ['buffer.com', 'publer.com', 'metricool.com', 'zoho.com']},
     'leaders': ['buffer', 'metricool'],
     'intro': '''<p>Small businesses watch every dollar. Many social media suites charge per user, and a few seats can cost more than the ads you wanted to run. So a lot of owners end up posting by hand, when they have time.</p>
@@ -32,7 +32,7 @@ POST = {
     'quiz': [
         {'q': 'What is your monthly budget?', 'options': [
             ('Free only', ['buffer', 'publer', 'zoho', 'metricool', 'pallyy']),
-            ('Under $20', ['buffer', 'publer', 'zoho', 'contentstudio', 'metricool', 'capybaroar']),
+            ('Under $20', ['buffer', 'publer', 'zoho', 'contentstudio', 'metricool']),
             ('$20 to $50', ['capybaroar', 'socialbee', 'pallyy', 'socialpilot', 'postiz', 'loomly']),
             ('$50 to $100', ['vistasocial', 'capybaroar', 'socialpilot'])]},
         {'q': 'How many networks do you post to?', 'options': [
@@ -52,13 +52,13 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, with Solo at $15 a month for 5 channels and unlimited scheduled posts. Solo also has one inbox, analytics, link in bio, MCP and every AI tool, including an AI agent that drafts the week for you to approve. Yearly plans save 20%, so Solo is $144 a year. Every plan starts with a 14-day trial of Pro, with no card needed. That makes it a strong fit for small businesses that want every social channel in one calendar on a small budget.</p>',
-         'pros': ['<a href="/pricing">Solo at $15</a> for 5 channels',
-                  '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on Solo',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, with Creator at $29 a month for 3 channels and unlimited scheduled posts. Creator also has one inbox, analytics, link in bio, MCP and an AI agent that drafts the week for you to approve, with AI writing, pictures and video as pay as you go. Yearly plans save 20%, so Creator is $276 a year. Every plan starts with a 14-day trial of Pro, with no card needed. That makes it a strong fit for small businesses that want every social channel in one calendar. If you only need to schedule posts to 2 or 3 networks, Buffer and Publer cost less.</p>',
+         'pros': ['<a href="/pricing">Creator at $29</a> for 3 channels',
+                  '<a href="/social-media-inbox">One inbox</a> and <a href="/social-media-analytics">analytics</a> on Creator',
                   '<a href="/ai-social-media-agent">AI agent</a> and AI tools on every plan',
                   '<a href="/social-media-automation">Recycles top posts</a> and blog feeds',
                   '<a href="/link-in-bio">Link in bio</a> and <a href="/mcp">MCP</a> on every plan'],
-         'cons': ['No free plan after the 14-day trial', 'Solo caps AI at 300 credits a month']},
+         'cons': ['No free plan after the 14-day trial', 'AI made in Capybaroar costs extra, pay as you go']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Pay per channel',
          'overview': '<p>Buffer is a social media scheduler that charges per channel, with a free plan for up to 3 channels. That keeps the bill small for a business on two or three networks: Essentials is $5 a month per channel billed yearly, so 3 channels cost $15 a month. The AI Assistant and a community inbox come on every plan. Paid plans add a hashtag manager and first comment scheduling. It suits owners who want a low, predictable bill.</p>',
          'pros': ['$5 a month per channel, billed yearly', 'AI Assistant on every plan', 'Community inbox on every plan', 'iOS and Android apps', 'Free plan for 3 channels'],
@@ -106,12 +106,12 @@ POST = {
     ],
     'conclusion': '''<p>An affordable social media tool keeps a small business visible without a big monthly bill. It lets one person plan, post and reply for a few dollars a month, or for free.</p>
 <p>But the best low-cost tool does more than post on a schedule. It should keep one inbox, analytics and AI help on its cheapest plan, so a small shop gets the whole tool at a low price.</p>
-<p>That is why <a href="https://capybaroar.com/pricing">Capybaroar</a> stands out. Solo costs $15 a month with the inbox, analytics, link in bio and an AI agent, with every social channel in one calendar. For small businesses that want to try it free for 14 days and grow at a fair price, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/pricing">Capybaroar</a> stands out. Creator costs $29 a month with the inbox, analytics, link in bio and an AI agent, with every social channel in one calendar. For small businesses that want to try it free for 14 days and grow at a fair price, it is the strongest option.</p>''',
     'faqs': [
         ('What is an affordable social media tool for small business?', 'An affordable social media tool for small business is an app that lets a small team plan, publish and track posts on its networks for a low monthly price. Many have a free plan for a few channels, and paid plans often start between $5 and $30 a month.'),
         ('Are free social media tools good enough for a small business?', 'Free social media tools can be enough for a small business that posts a few times a week on two or three networks. Most free plans cap channels or posts each month, and some leave out analytics or the inbox. Check those limits before you build your routine around a free plan.'),
         ('How do affordable social media tools price their plans?', 'Affordable social media tools price their plans in different ways. Buffer charges per channel, Metricool per brand, Publer per social account and member, and others per user. The cheapest tool for you depends on how many networks, brands and people you have.'),
         ('What features should an affordable social media tool include?', 'An affordable social media tool should include a simple calendar, scheduling for the networks your customers use and basic analytics. One inbox for comments helps you answer customers fast. The newest low-cost tools also add AI that writes captions or an AI agent that drafts the week.'),
-        ('Which affordable tool is recommended for small businesses?', 'For small businesses on a budget, we recommend Capybaroar. Solo costs $15 a month for 5 channels with the inbox, analytics, link in bio and every AI tool, and the 14-day trial needs no card. Owners on 2 or 3 networks who want the lowest bill may prefer Buffer, and Zoho users may prefer Zoho Social.'),
+        ('Which affordable tool is recommended for small businesses?', 'For small businesses that want scheduling, an inbox and an AI agent in one tool, we recommend Capybaroar. Creator costs $29 a month for 3 channels with the inbox, analytics, link in bio and pay-as-you-go AI, and the 14-day trial needs no card. Owners on 2 or 3 networks who want the lowest bill may prefer Buffer, and Zoho users may prefer Zoho Social.'),
     ],
 }

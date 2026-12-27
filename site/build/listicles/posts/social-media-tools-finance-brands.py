@@ -57,7 +57,7 @@ POST = {
                   '<a href="/brands-and-teams">Roles and 5 brands</a> with unlimited seats',
                   '<a href="/ai-social-media-agent">AI agent</a> drafts that still wait for review',
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
-                  'Unpost from every network in one step, from <a href="/pricing">$15</a>'],
+                  'Unpost from every network in one step, from <a href="/pricing">$29</a>'],
          'cons': ['Not a compliance archive or a listening tool', 'Approvals need Pro at $49 a month']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Approvals, listening and compliance options',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. For a bank or asset manager with a large social team, Enterprise brings advanced listening across social, digital and AI, single sign-on and custom compliance solutions. Advanced, at $399 per user a month billed yearly, lets your team review and approve content and auto-route messages to the right person. Standard costs $99 per user a month billed yearly for up to 10 social accounts, with one inbox and brand and competitor monitoring. Its listening product is called Lumen, the same name Talkwalker now uses as the two companies come closer together.</p>',

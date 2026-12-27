@@ -100,7 +100,7 @@ Hootsuite, Metricool, Buffer and Capybaroar are four alternatives to Agorapulse 
 | Hootsuite | You want separate connections for planning, inbox and listening | $99 per user a month, billed yearly |
 | Metricool | Results matter most and you'd like a free plan | Free, then from $20 a month billed yearly |
 | Buffer | You want to draft and schedule from a chat for very little | Free, then $5 a month per channel billed yearly |
-| Capybaroar | You want planning and comment replies from a chat at a flat price | $15 a month |
+| Capybaroar | You want planning and comment replies from a chat at a flat price | $29 a month |
 
 We also have guides to [Hootsuite MCP](/blog/hootsuite-mcp-setup-features-and-alternatives) and [Buffer MCP](/blog/buffer-mcp-how-it-works-and-best-alternatives) if you'd like to compare them in detail.
 

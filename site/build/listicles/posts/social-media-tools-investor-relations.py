@@ -56,7 +56,7 @@ POST = {
                   'Review links so legal can approve without an account',
                   '<a href="/linkedin-post-scheduler">LinkedIn Page</a> and <a href="/x-post-scheduler">X posts</a> from one calendar',
                   '<a href="/social-media-inbox">One inbox</a> for comments on your posts',
-                  'Unpost from every network in one step, from <a href="/pricing">$15</a>'],
+                  'Unpost from every network in one step, from <a href="/pricing">$29</a>'],
          'cons': ['Not a press monitoring or archiving tool', 'Approvals need Pro at $49 a month']},
         {'id': 'hootsuite', 'shot': 'home', 'best': 'Approvals and compliance for a big team',
          'overview': '<p>Hootsuite is a social media management platform for teams, priced per user, with an AI teammate called Wisdom. For a corporate comms and IR team, Advanced, at $399 per user a month billed yearly, adds content review and approval and routes messages to the right team members. Enterprise adds advanced listening across social, digital and AI, single sign-on and custom compliance solutions. Every plan has one inbox and lets you monitor your brand and competitors. Standard costs $99 per user a month billed yearly for up to 10 social accounts, after a 14-day free trial.</p>',

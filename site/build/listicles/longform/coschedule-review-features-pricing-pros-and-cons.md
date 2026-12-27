@@ -78,15 +78,15 @@ CoSchedule's main strength is its shared calendar, and its main limit is how few
 
 CoSchedule suits you better if you plan blogs and emails beside your social posts, and we don't try to do that.
 
-If you mainly need to fill a week of social posts, Capybaroar may save you more time. You tell the [AI agent](/ai-social-media-agent) what's going on this week, it writes drafts for each network, and nothing goes out until you say so. Creator covers 10 channels and 3 people for $29 a month. The same three people with 10 profiles on CoSchedule Professional would be $103 a month at the yearly rate: $49 for the plan, $29 for the third person and five extra profiles at $5 each.
+If you mainly need to fill a week of social posts, Capybaroar may save you more time. You tell the [AI agent](/ai-social-media-agent) what's going on this week, it writes drafts for each network, and nothing goes out until you say so. Pro covers 5 channels and as many people as you like for $49 a month. Three people with 5 profiles on CoSchedule Professional would be $78 a month at the yearly rate: $49 for the plan and $29 for the third person.
 
-| | CoSchedule Professional | Capybaroar Creator |
+| | CoSchedule Professional | Capybaroar Pro |
 |---|---|---|
-| Starting price | $49 a month, billed yearly | $29 a month |
-| People | 2, up to 3 | 3 |
-| Social profiles | 5, then $5 each | 10 |
+| Starting price | $49 a month, billed yearly | $49 a month, or $39 billed yearly |
+| People | 2, up to 3 | Unlimited |
+| Social profiles | 5, then $5 each | 5, or 30 on Agency at $99 |
 | Blog and email planning | Yes | No |
-| Approvals | Yes | On Pro, $49 a month |
+| Approvals | Yes | Yes |
 | Google Business Profile | Yes | No |
 
 You'd still need somewhere to plan your emails and articles if you choose us, so count that in.

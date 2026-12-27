@@ -77,18 +77,19 @@ Loomly gives nonprofit organizations 50% off for life, and asks for a copy of yo
 
 ## Loomly vs Capybaroar Pricing
 
-Loomly and Capybaroar cost the same for three people with 12 accounts, and Capybaroar costs less for the other teams here.
+Loomly costs less for up to three people with many accounts, and Capybaroar costs less once a fourth person joins, as long as you have 30 accounts or fewer.
 
 | Your team | Loomly, billed yearly | Capybaroar, billed monthly |
 |---|---|---|
-| 2 people, 8 accounts | $49 | Creator, $29 |
-| 3 people, 12 accounts | $49 | Pro, $49 |
-| 5 people, 12 accounts | $249 | Pro, $49 |
-| 10 people, 60 accounts | $249 | Agency, $99 |
+| 2 people, 3 accounts | $49 | Creator, $29 |
+| 3 people, 12 accounts | $49 | Agency, $99 |
+| 5 people, 5 accounts | $249 | Pro, $49 |
+| 5 people, 12 accounts | $249 | Agency, $99 |
+| 10 people, 60 accounts | $249 | More than our 30-channel limit |
 
-Where the price is a tie, Loomly has things we don't, such as Google Business Profile, answers to direct messages, social listening and phone apps. We'd understand if you chose it.
+Loomly also has things we don't, such as Google Business Profile, answers to direct messages, social listening and phone apps. If you need those, we'd understand if you chose it.
 
-For bigger teams, the gap gets wide. Capybaroar's [Pro plan](/pricing) has unlimited people and 30 channels, with approvals included. It also posts to X, Bluesky and Mastodon, which aren't on Loomly's list of networks.
+For bigger teams, the gap gets wide. Capybaroar's [Pro plan](/pricing) has unlimited people and 5 channels, and Agency has 30, with approvals included in both. It also posts to X, Bluesky and Mastodon, which aren't on Loomly's list of networks.
 
 ::capy approvals | Approvals and unlimited people for $49 | Approvals and unlimited members are both in the $49 plan, and a client can say yes from a link without an account. | /post-approval | See how approvals work
 

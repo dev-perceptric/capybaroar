@@ -21,7 +21,7 @@ POST = {
     'why': {
         'lead': '<p>Many creators, small shops and solo marketers only need their posts to go out on time. Paying for a full suite, and learning it, can cost more than the posts are worth.</p>\n<p>A lightweight social media scheduler solves this.</p>',
         'bullets': [
-            ('A small first bill', 'Publer starts at $5 a month, Buffer at $5 per channel a month billed yearly and Capybaroar at $15, and several tools here have a free plan.'),
+            ('A small first bill', 'Publer starts at $5 a month, Buffer at $5 per channel a month billed yearly and Capybaroar at $29, and several tools here have a free plan.'),
             ('A queue that fills your week', 'Capybaroar, Publer, Nuelink and Sked Social let you set posting times once, so each new post takes the next open slot.'),
             ('Write once, post everywhere', 'Typefully cross-posts one draft to X, LinkedIn, Bluesky, Threads and Mastodon, and Postiz publishes one post to every channel you pick.'),
             ('A quick start', 'Postiz says you can schedule your first post in minutes, and Nuelink includes free account setup on every plan.'),
@@ -50,11 +50,11 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Set your times once',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a light routine, the parts that matter are the drag-and-drop calendar and the posting queue. You pick your posting times once, and each new post takes the next free time, up to 8 weeks ahead. Solo costs $15 a month for 5 channels with unlimited scheduled posts, and every plan starts with a 14-day Pro trial with no card. The inbox, analytics and AI tools come on every plan too, and you can leave them alone until you want them.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a light routine, the parts that matter are the drag-and-drop calendar and the posting queue. You pick your posting times once, and each new post takes the next free time, up to 8 weeks ahead. Creator costs $29 a month for 3 channels with unlimited scheduled posts, and every plan starts with a 14-day Pro trial with no card. The inbox, analytics and AI tools come on every plan too, and you can leave them alone until you want them.</p>',
          'pros': ['<a href="/posting-queue">Posting queue</a> that fills your week',
                   '<a href="/social-media-calendar">Drag-and-drop calendar</a> for every channel',
                   'One post for every network with <a href="/social-media-scheduler">live previews</a>',
-                  '<a href="/pricing">Solo plan</a> at $15 with unlimited scheduled posts',
+                  '<a href="/pricing">Creator plan</a> at $29 with unlimited scheduled posts',
                   '<a href="/mcp">MCP</a> and an <a href="/ai-social-media-agent">AI agent</a> on every plan'],
          'cons': ['No free plan after the 14-day trial', 'The agent and AI tools may be more than a simple scheduler needs']},
         {'id': 'buffer', 'shot': 'home', 'best': 'Pay per channel',
@@ -104,12 +104,12 @@ POST = {
     ],
     'conclusion': '''<p>A lightweight social media scheduler does one job well: it gets your posts out on time without a big tool to learn. A calendar, a queue and a small first plan cover what most people need.</p>
 <p>The right pick depends on what you post. Typefully suits text posts and threads, Buffer and Publer keep the first bill small, and Pallyy and Sked Social lean on visual planning. Several tools in this list have a free plan, so you can try the calendar before you pay.</p>
-<p>If you want a light daily routine with room to grow, <a href="https://capybaroar.com/posting-queue">Capybaroar</a>, the one we know best because we make it, lets you set your posting times once and fills your week from one calendar. Solo costs $15 a month for 5 channels, and every plan starts with a 14-day Pro trial with no card.</p>''',
+<p>If you want a light daily routine with room to grow, <a href="https://capybaroar.com/posting-queue">Capybaroar</a>, the one we know best because we make it, lets you set your posting times once and fills your week from one calendar. Creator costs $29 a month for 3 channels, and every plan starts with a 14-day Pro trial with no card.</p>''',
     'faqs': [
         ('What is a lightweight social media scheduler?', 'A lightweight social media scheduler is a tool that plans and publishes your posts from a calendar without the extras of a big suite. You connect your accounts, write a post once and pick a time or add it to a queue. Many start with a free plan or a low monthly price.'),
         ('Which lightweight schedulers have a free plan?', 'Buffer has a free plan for 3 channels, and Publer, Social Champ and SocialBu cover 3 social accounts on theirs. Metricool covers 1 brand and 20 posts a month, Pallyy covers 1 social set with 15 posts a month, and Typefully covers 10 posts a month. Free plans have limits, such as no X on Publer and 10 lifetime posts on SocialBu.'),
         ('What is a posting queue?', 'A posting queue is a set of time slots you pick once, such as 9 AM and 5 PM each weekday. Each new post takes the next open slot, so you do not pick a date every time. Capybaroar, Publer, Nuelink and Sked Social all offer a queue.'),
-        ('How much does a lightweight social media scheduler cost?', 'Publer starts at $5 a month, or $4 billed yearly, and its price grows with each account. Buffer costs $5 per channel a month billed yearly, Capybaroar Solo costs $15 a month, SocialBu Starter costs $22 a month billed yearly and Pallyy Pro costs $25 a month. Many tools also offer a free plan or a free trial.'),
-        ('Which lightweight social media scheduler is recommended?', 'For most people, we recommend Capybaroar. It lets you set your posting times once, fills your week from one drag-and-drop calendar and covers 14 networks, from $15 a month after a 14-day Pro trial with no card. Writers who mostly post text may prefer Typefully, and people who want a free plan to start may prefer Buffer.'),
+        ('How much does a lightweight social media scheduler cost?', 'Publer starts at $5 a month, or $4 billed yearly, and its price grows with each account. Buffer costs $5 per channel a month billed yearly, Capybaroar Creator costs $29 a month, SocialBu Starter costs $22 a month billed yearly and Pallyy Pro costs $25 a month. Many tools also offer a free plan or a free trial.'),
+        ('Which lightweight social media scheduler is recommended?', 'For most people, we recommend Capybaroar. It lets you set your posting times once, fills your week from one drag-and-drop calendar and covers 14 networks, from $29 a month after a 14-day Pro trial with no card. Writers who mostly post text may prefer Typefully, and people who want a free plan to start may prefer Buffer.'),
     ],
 }

@@ -97,7 +97,7 @@ Pinterest's own upload is a great fit when Pinterest is all you do. A scheduler 
 | Video from the file | Yes | No | Yes, from a public link |
 | Times | UTC | The YYYY-MM-DD HH:mm format | Your workspace's time zone |
 | Empty date | Publishes now | Next queue slot | Next queue slot |
-| Price | Free | Free plan, or from $5 a month per channel, billed yearly | From $15 a month |
+| Price | Free | Free plan, or from $5 a month per channel, billed yearly | From $29 a month |
 
 [Buffer's upload](https://support.buffer.com/articles/how-to-upload-posts-in-bulk-to-buffer-cTIhl4mv6H) is a good choice for picture Pins if you already use Buffer. Tailwind is another one to look at if Pinterest is your main channel, since Pinterest is all it does. Our list of [Pinterest schedulers](/blog/pinterest-schedulers) compares more of them.
 

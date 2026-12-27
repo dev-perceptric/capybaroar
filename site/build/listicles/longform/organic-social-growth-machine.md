@@ -75,7 +75,7 @@ Save them all as drafts.
 
 The agent saves posts as drafts unless you ask it to schedule them, so nothing goes out before you've read it. Do read them all. Add the detail only you know, such as the name of the plant that finally flowered, because that's what makes a post yours.
 
-A week of posts uses about 120 AI credits. The Solo plan has 300 a month and Creator has 1,000, so on Solo you might let the agent plan every other week and write the rest yourself.
+A week of posts uses about 120 AI credits. Credits are pay as you go, and a $12 pack of 1,000 covers about eight planned weeks. To make it last longer, you might let the agent plan every other week and write the rest yourself.
 
 ::capy agent | A week of drafts from one message | Tell the agent what's coming up, and it reads your recent posts, writes the week and saves the drafts for you to check. | /ai-social-media-agent | Meet the agent
 
@@ -123,8 +123,8 @@ Organic social growth is easier to keep up when it's a weekly loop of planning, 
 
 ## FAQ
 
-### Can I run this organic growth system on Capybaroar's Solo plan?
-Yes. The agent, queue, Inbox, Analytics and Evergreen are on every plan. Solo has 5 channels, 1 person and 300 AI credits for $15 a month.
+### Can I run this organic growth system on Capybaroar's Creator plan?
+Yes. The agent, queue, Inbox, Analytics and Evergreen are on every plan. Creator has 3 channels and 3 people for $29 a month, and the agent's work is pay as you go.
 
 ### Can I grow organically without posting video?
 You can. Text and picture posts still do well on networks such as LinkedIn and Threads. The **What works** view will tell you if video would be worth the extra effort for your audience.

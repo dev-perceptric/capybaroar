@@ -115,7 +115,7 @@ Capybaroar, Publer, SocialPilot, ContentStudio and SocialBee all let you start f
 
 | Tool | How it handles versions | Starting price |
 |---|---|---|
-| Capybaroar | One post, with its own text and settings per channel | $15 a month |
+| Capybaroar | One post, with its own text and settings per channel | $29 a month |
 | Publer | "Post curation" changes the post for each place you publish | Free plan, then $5 a month per account, billed monthly |
 | SocialPilot | Customizes the post for each platform, and lists audience targeting on every plan | $25.50 a month, billed yearly |
 | ContentStudio | Post customization per network | $19 a month, billed yearly |

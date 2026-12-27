@@ -102,11 +102,11 @@ The best Postiz alternative depends on what you'd like the AI to do, such as han
 | A free plan to practice on | Buffer or Metricool | Free |
 | Client groups and approval drafts | SocialPilot | $25.50 a month, billed yearly |
 | A big team inbox as well | Agorapulse | $79 per user a month |
-| Comment replies and planning in one chat | Capybaroar | $15 a month |
+| Comment replies and planning in one chat | Capybaroar | $29 a month |
 
 Prices are from each company's site in November 2026. For a closer look at two of these, see [Buffer MCP](/blog/buffer-mcp-how-it-works-and-best-alternatives) and [SocialPilot MCP](/blog/socialpilot-mcp).
 
-Compared with our own tool, the price is similar at the higher tiers. Postiz Pro and Capybaroar Pro both cost $49 a month for 30 channels, so the choice comes down to what you need. Postiz posts to more networks and lets you host it yourself, and both can make pictures and video.
+Compared with our own tool, Postiz gives you more channels for the money. Both have a $49 plan with unlimited people, and it covers 30 channels at Postiz and 5 with us. Postiz also posts to more networks and lets you host it yourself, and both can make pictures and video.
 
 Capybaroar's server adds comments: it lists new ones, suggests an answer and sends it when you agree. It also saves drafts unless you ask it to schedule, and it can remove a live post on the networks that allow it.
 

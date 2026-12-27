@@ -48,13 +48,13 @@ POST = {
             ('A report on reach and mentions', ['brand24', 'metricool', 'sprout', 'capybaroar']),
             ('Thank-you posts on every network', ['capybaroar', 'buffer', 'publer'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['capybaroar', 'buffer', 'publer', 'canva', 'later', 'opusclip', 'capcut', 'metricool']),
+            ('Free or under $20', ['buffer', 'publer', 'canva', 'later', 'opusclip', 'capcut', 'metricool']),
             ('$20 to $80', ['capybaroar', 'metricool', 'later', 'vistasocial', 'sprout']),
             ('$99 or more', ['hootsuite', 'brand24'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Before a show, tell the agent your booth number, demo times and talks, and it saves a run of posts with pictures as drafts for you to approve. A brand kit holds the hashtags a brand always adds, so the show hashtag lands in every AI draft. During the show, comments and mentions from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon arrive in one inbox with suggested replies. Its site names no phone app, so it fits teams that plan at a desk and reply from a laptop, with plans from $15 a month after a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is our own agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. Before a show, tell the agent your booth number, demo times and talks, and it saves a run of posts with pictures as drafts for you to approve. A brand kit holds the hashtags a brand always adds, so the show hashtag lands in every AI draft. During the show, comments and mentions from Facebook, Instagram, Threads, YouTube, X, LinkedIn Pages, Bluesky and Mastodon arrive in one inbox with suggested replies. Its site names no phone app, so it fits teams that plan at a desk and reply from a laptop, with plans from $29 a month after a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> drafts booth and session posts',
                   '<a href="/bulk-scheduling">Bulk upload</a> for a full show agenda',
                   '<a href="/social-media-inbox">One inbox</a> for comments and mentions',
@@ -114,6 +114,6 @@ POST = {
         ('What should exhibitors post before, during and after a trade show?', 'Before the show, post your booth number, demo times and any talks, and invite people to book a meeting. During the show, share short photos and clips from the booth and reply to people who tag you. After it, post a thank-you, a recap video and the best questions you heard.'),
         ('How do you track a conference hashtag?', 'A listening tool like Brand24 tracks a hashtag across social media and the web and shows its reach and volume. Metricool sells a Hashtag Tracker for Instagram and X by the day, and Hootsuite lets you search by hashtag. Capybaroar shows comments and mentions of your own accounts in its inbox, but it does not track a hashtag.'),
         ('Can I post to social media from a phone at a trade show?', "Yes. Sprout Social and Later include iOS and Android apps on every plan, and Buffer, Publer, Metricool and Vista Social also have phone apps. Hootsuite's Android app lets you post, watch mentions and answer messages from one feed. Write and schedule the main posts before the show, and save the phone for quick live updates."),
-        ('Which social media tool is recommended for conferences and trade shows?', 'For most exhibitors and organizers, we recommend Capybaroar. Its AI agent drafts the show posts, and you schedule them to 14 networks from one calendar with one inbox for comments and mentions, starting at $15 a month. Teams that need to track the show hashtag may add Brand24, and organizers who want clips from recorded talks may add OpusClip.'),
+        ('Which social media tool is recommended for conferences and trade shows?', 'For most exhibitors and organizers, we recommend Capybaroar. Its AI agent drafts the show posts, and you schedule them to 14 networks from one calendar with one inbox for comments and mentions, starting at $29 a month. Teams that need to track the show hashtag may add Brand24, and organizers who want clips from recorded talks may add OpusClip.'),
     ],
 }

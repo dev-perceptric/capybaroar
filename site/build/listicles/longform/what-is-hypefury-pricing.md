@@ -80,14 +80,14 @@ The other thing to check in that week is the AI writer. Hypefury's homepage desc
 
 ## Hypefury vs Buffer and Capybaroar Pricing
 
-At $19 a month, Hypefury Creator costs a little more than Capybaroar's smallest plan, and whether it beats Buffer depends on how many channels you connect.
+At $19 a month, Hypefury Creator costs less than Capybaroar's smallest plan, and whether it beats Buffer depends on how many channels you connect.
 
 | Tool | Price a month | What that covers |
 |---|---|---|
 | Hypefury Creator | $19 | 6 platforms, 1 person, auto DMs |
 | Buffer Essentials | $5 per channel, billed yearly | You pay for the channels you connect |
-| Capybaroar Solo | $15 | 5 channels, 1 person |
-| Capybaroar Creator | $29 | 10 channels, 3 people |
+| Capybaroar Creator | $29 | 3 channels, 3 people |
+| Capybaroar Pro | $49 | 5 channels, unlimited people |
 
 These tools are built for slightly different jobs. Hypefury is about selling to your audience, so it puts automatic DMs in every plan. Capybaroar doesn't send automatic DMs at all. It covers more places, including X, YouTube and Pinterest, and one [flat price](/pricing) includes an inbox for comments and a link in bio page.
 

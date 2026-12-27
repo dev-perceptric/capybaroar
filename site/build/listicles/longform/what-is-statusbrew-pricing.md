@@ -83,7 +83,7 @@ Statusbrew is worth paying more for if comments are a big part of your work. Bra
 
 ### Statusbrew vs Capybaroar pricing
 
-If you mostly plan and publish, you can pay much less with Capybaroar. For five accounts and one person, [Capybaroar's Solo plan](/pricing) is $12 a month on yearly billing, and Lite is $69. For three people and ten accounts it's $23 against $129, and Capybaroar includes [analytics](/social-media-analytics) on every plan.
+If you mostly plan and publish, you can pay less with Capybaroar. For five accounts and one person, [Capybaroar's Pro plan](/pricing) is $39 a month on yearly billing, and Lite is $69. For three people and ten accounts it's $79 against $129, and Capybaroar includes [analytics](/social-media-analytics) on every plan.
 
 You'd miss some things, though. Our inbox has no automatic rules, we don't cover ad comments, and direct messages only work on Mastodon for now. For a busy inbox, Statusbrew is the better buy.
 

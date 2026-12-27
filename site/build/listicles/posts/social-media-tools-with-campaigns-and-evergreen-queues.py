@@ -46,13 +46,13 @@ POST = {
             ('A small marketing team', ['capybaroar', 'coschedule', 'contentstudio', 'loomly']),
             ('An agency with clients', ['recurpost', 'sendible', 'vistasocial', 'socialpilot', 'capybaroar'])]},
         {'q': 'What can you spend each month?', 'options': [
-            ('Free or under $20', ['publer', 'recurpost', 'metricool', 'capybaroar']),
+            ('Free or under $20', ['publer', 'recurpost', 'metricool']),
             ('$20 to $50', ['capybaroar', 'socialbee', 'meetedgar', 'coschedule', 'socialpilot', 'contentstudio', 'loomly']),
             ('More than $50', ['sendible', 'vistasocial', 'recurpost', 'contentstudio', 'capybaroar'])]},
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'calendar', 'best': 'Campaigns plus reposts every 1 to 26 weeks',
-         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For campaigns, you pick or make one in the composer, or add a campaign column to a bulk CSV, and the calendar shows each campaign in its own color with scheduled, published and failed counts. For evergreen posts, any published post can go out again every 1, 2, 4, 8, 12 or 26 weeks, and each copy takes your next posting queue time. RSS feeds use the same queue and are checked every 30 minutes. Post again comes with every plan, from Solo at $15 a month.</p>",
+         'overview': "<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For campaigns, you pick or make one in the composer, or add a campaign column to a bulk CSV, and the calendar shows each campaign in its own color with scheduled, published and failed counts. For evergreen posts, any published post can go out again every 1, 2, 4, 8, 12 or 26 weeks, and each copy takes your next posting queue time. RSS feeds use the same queue and are checked every 30 minutes. Post again comes with every plan, from Creator at $29 a month.</p>",
          'pros': ['<a href="/social-media-calendar">Campaigns</a> with their own color and post counts',
                   '<a href="/social-media-automation">Post again</a> every 1 to 26 weeks',
                   '<a href="/posting-queue">A posting queue</a> that repeats and RSS posts fill',
@@ -106,12 +106,12 @@ POST = {
     ],
     'conclusion': '''<p>A social media tool with campaigns and evergreen queues keeps each push organized and the feed busy between pushes. Campaigns show what belongs together, and the queue brings back the posts that still work.</p>
 <p>But the best tool lets you choose how each repeat behaves. If you plan by content category, look at SocialBee and MeetEdgar, and if you want evergreen campaigns with their own reports, look at ContentStudio. Vista Social gives the most rules for each repeat.</p>
-<p>That is why <a href="https://capybaroar.com/social-media-calendar">Capybaroar</a>, the tool we make, stands out. Campaigns get their own color and counts on the calendar, and any published post can go out again every 1 to 26 weeks in your next queue time, on every plan from $15 a month. For teams that want every social channel in one calendar, it is the strongest option.</p>''',
+<p>That is why <a href="https://capybaroar.com/social-media-calendar">Capybaroar</a>, the tool we make, stands out. Campaigns get their own color and counts on the calendar, and any published post can go out again every 1 to 26 weeks in your next queue time, on every plan from $29 a month. For teams that want every social channel in one calendar, it is the strongest option.</p>''',
     'faqs': [
         ('What is a social media tool with campaigns and evergreen queues?', 'It is a social media scheduler that lets you group posts by campaign, category or tag and also sends long-lasting posts out again on a schedule. You plan each push as a group and let the queue fill quiet times with posts that still work.'),
         ('What is the difference between a campaign and a content category?', 'A campaign usually has a start and an end, like a launch or a sale, and you track its results as a group. A content category is a type of post, such as tips or quotes, that you keep using all year. SocialBee and MeetEdgar build around categories, while Capybaroar, Sendible and Metricool use campaigns.'),
         ('Can evergreen posts be part of a campaign?', 'Yes. ContentStudio calls this an evergreen campaign, and RecurPost keeps seasonal libraries that can come back each year. In Capybaroar, you can repost a campaign post every few weeks, and each copy takes your next queue time.'),
         ('How do you stop evergreen posts from repeating too often?', 'Set a gap and a limit. Vista Social lets you set a gap of 3 to 100 days, up to 25 reuses and an end date, and Capybaroar lets you choose every 1 to 26 weeks for each post. A bigger pool of evergreen posts also helps, since each one comes back less often.'),
-        ('Which tool is recommended for campaigns and evergreen queues?', 'For campaigns and evergreen queues across many networks, we recommend Capybaroar. Campaigns show on the calendar with their own color, any published post can come back every 1 to 26 weeks, and it comes with every plan from $15 a month. Teams that plan by content category may prefer SocialBee, and teams that want evergreen campaigns with their own reports may prefer ContentStudio.'),
+        ('Which tool is recommended for campaigns and evergreen queues?', 'For campaigns and evergreen queues across many networks, we recommend Capybaroar. Campaigns show on the calendar with their own color, any published post can come back every 1 to 26 weeks, and it comes with every plan from $29 a month. Teams that plan by content category may prefer SocialBee, and teams that want evergreen campaigns with their own reports may prefer ContentStudio.'),
     ],
 }
