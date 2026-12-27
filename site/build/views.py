@@ -40,7 +40,7 @@ def post_row(p, title, nets, when, end):
 # ---------- AI ----------
 def plan(net=None, name=None, ai=CAPY, who='Agent'):
     ask = f'Plan next week&rsquo;s {name} posts about our rye launch.' if name else 'We launch a new rye on Friday. Plan the week around it.'
-    k = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM'), ('shape', 'How we shape a loaf', 'tiktok youtube', 'Tue, 12:30 PM'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM'),
+    k = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM'), ('shape', 'How we shape a loaf', 'tiktok instagram', 'Tue, 12:30 PM'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM'),
          ('loaf', 'Tomorrow, 7 AM', 'x threads', 'Thu, 12:30 PM'), ('croissant', 'Rye is here', 'instagram pinterest', 'Fri, 8:30 AM')]
     if net:
         k = [(p, t, net, w) for p, t, _, w in k]

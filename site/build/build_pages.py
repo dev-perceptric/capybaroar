@@ -23,6 +23,7 @@ PAGES = [
     ('/brands-and-teams', 'Brands and teams'),
     ('/post-approval', 'Approvals'),
     ('/ai-studio', 'AI Studio'),
+    ('/creative-engines', 'Creative engines'),
     ('/ai-social-media-agent', 'Agents'),
 ]
 PLATFORM = [
@@ -32,13 +33,14 @@ PLATFORM = [
     ('/bulk-scheduling', 'i-upload', 'Bulk scheduling', 'A CSV or a stack of files at once'),
     ('/media-library', 'i-image', 'Media library', 'Crop, trim, alt text, reuse'),
     ('/social-media-automation', 'i-repeat', 'Automation', 'Evergreen posts and RSS feeds'),
-    ('/social-media-inbox', 'i-inbox', 'Inbox', 'Every comment in one list'),
+    ('/social-media-inbox', 'i-inbox', 'Inbox', 'Every comment and DM in one list'),
     ('/social-media-analytics', 'i-chart', 'Analytics', 'See what works and when'),
     ('/client-reports', 'i-file', 'Client reports', 'A link, a PDF or a monthly email'),
     ('/brands-and-teams', 'i-users', 'Brands and teams', 'A brand per client, a role per person'),
     ('/post-approval', 'i-check-circle', 'Approvals', 'Clients approve from a link'),
     ('/link-in-bio', 'i-link', 'Link in bio', 'One page for every link'),
     ('/ai-studio', 'i-pen', 'AI Studio', 'Rewrite posts, make pictures and videos'),
+    ('/creative-engines', 'i-video', 'Creative engines', 'Pictures, videos, voices, music'),
     ('/ai-social-media-agent', 'i-spark', 'Agents', 'A week of posts in one message'),
     ('/mcp', 'i-bot', 'MCP', 'Work from Claude, ChatGPT or Cursor'),
 ]
@@ -111,7 +113,7 @@ FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM)
 FOOT_RES = '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
 FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
             f'<nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>{FOOT_RES}</ul></nav>')
-NAV_IDS = ['i-calendar', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
+NAV_IDS = ['i-calendar', 'i-video', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
 
 
 def nav_sprite(src):
@@ -703,7 +705,7 @@ bio_body += tour([
 ], '/link-in-bio')
 bio_body += CLOSE.format(a='One link for everything', b='you share.')
 bio_faq = [
-    ('Is link in bio in every plan?', 'Yes. Every plan includes link in bio pages with no "Made with Capybaroar" badge, from Solo at $15 a month. You can try it free for 14 days, with no card.'),
+    ('Is link in bio in every plan?', 'Yes. Every plan includes link in bio pages with no "Made with Capybaroar" badge, from Creator at $29 a month. You can try it free for 14 days, with no card.'),
     ('What can I put on my page?', 'Links, text, social icons, videos, your latest posts and an email button. Drag blocks into any order.'),
     ('Does it work with Instagram and TikTok?', 'Yes. Put your page link in your Instagram, TikTok or any other bio. You can see how many visitors each one sends.'),
     ('Can I schedule a link?', 'Yes. Give any link a start and end time, and it shows only between them.'),
@@ -762,7 +764,7 @@ mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI most of the actions you have in the app, on every network except YouTube.'),
     ('Can AI apps or the API use my YouTube channel?', "No. YouTube stays inside Capybaroar: AI apps such as Claude and ChatGPT, our own agent, the MCP server and the REST API can't see your YouTube channel, videos, comments or results, and they can't upload, reply or delete there. A person on your team reviews every YouTube upload and every reply in Capybaroar before it goes out."),
     ('Which AI apps work with Capybaroar?', 'Claude, ChatGPT, Cursor, Claude Code and any other app that supports remote MCP servers. Most of them ask you to sign in to Capybaroar. Apps that can\'t sign in use a private MCP link with a key inside it.'),
-    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Making pictures and videos uses AI credits, which come with every plan.'),
+    ('Is MCP on every plan?', 'Yes. The MCP server and the REST API come with every plan. Pictures and videos are pay as you go, with credits.'),
     ('Will my AI post without asking me?', 'It saves drafts unless you ask it to schedule. If a brand needs approval, posts wait for a yes from an owner, an admin or the client.'),
     ('Is my MCP link safe?', 'If your app signs in, there is no secret to keep: the address is the same for everyone. A private link with a key in it is like a password, because it acts as you. If it leaks, delete the key in Settings, then API and MCP, and make a new one.'),
     ('Does ChatGPT need a paid plan?', 'Usually, yes. OpenAI lists custom MCP servers for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. Claude works on every plan, Free included.'),
@@ -942,7 +944,7 @@ feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'eve
            table(['Role', 'Write and schedule', 'Approve posts', 'Connect channels and invite'], ROLES, 'What each role can do'), gray=True),
    ('Every client,', 'one workspace.'), [
     ('What is a brand?', 'A client or business in your workspace, with its own channels, calendar, inbox and reports.'),
-    ('How many brands and seats do I get?', 'Solo has 1 brand and 1 seat. Creator has 1 brand and 3 seats. Pro has 5 brands and unlimited seats. Agency has no brand limit and unlimited seats.'),
+    ('How many brands and seats do I get?', 'Creator has 1 brand and 3 seats. Pro has 5 brands and unlimited seats. Agency has no brand limit and unlimited seats.'),
     ('Do clients take a seat?', 'Clients who only approve posts don\'t need a seat. They can also approve from a review link without an account.'),
     ('Can I limit an editor to some brands?', 'Yes, on Agency.'),
 ], 'Social media management for teams and agencies | Capybaroar',
@@ -982,7 +984,7 @@ feature('/ai-studio', 'ai', 'AI Studio', 'Write, rewrite and make media', 'right
 ], '', ('Better posts,', 'in less time.'), [
     ('Which AI writes the rewrites?', 'Claude, from Anthropic.'),
     ('Which models make pictures and videos?', f'Pictures: {", ".join(MODELS_IMG)}. Videos: {", ".join(MODELS_VID)}.'),
-    ('How much does AI cost?', 'AI uses credits. Solo has 300 a month, Creator 1,000, Pro 2,500 and Agency 8,000, and you can buy more.'),
+    ('How much does AI cost?', 'AI made in Capybaroar uses pay-as-you-go credits. A picture starts at 6 credits, about 8 cents. Writing with your own ChatGPT or Claude costs nothing extra. <a href="/creative-engines">See every price</a>.'),
     ('Are failed generations charged?', 'No. Credits are only used for what you get.'),
     ('Can AI make a LinkedIn carousel or a TikTok slideshow?', 'Yes. Write what it\'s about, pick the format in the AI menu, and Capybaroar writes the slides and draws them: a PDF for LinkedIn, or pictures for a TikTok photo post. Each uses 10 credits.'),
     ('What is a brand kit?', 'How a brand writes: a short description of its voice, words it never uses and hashtags it always adds. Set it in Settings, Brands. Every AI that writes for the brand follows it.'),
@@ -1003,7 +1005,7 @@ feature('/ai-social-media-agent', 'agent', 'Agents', 'An AI agent that plans', '
     ('What can the agent do?', 'It reads your channels and results, writes, schedules and changes posts, and makes pictures and videos. It works with every network except YouTube.'),
     ('Can the agent use my YouTube channel?', "No. The agent can't see your YouTube channel, videos, comments or results, and it can't post or reply there. A person on your team reviews every YouTube upload and every reply in Capybaroar before it goes out."),
     ('Will it post without asking?', 'No. It writes drafts unless you ask it to schedule, and asks before deleting.'),
-    ('Which plans have the agent?', 'Every plan, Solo included. It uses your AI credits.'),
+    ('Which plans have the agent?', 'Every plan. It runs on pay-as-you-go AI credits.'),
     ('Can I use my own AI instead?', 'Yes. Connect Claude, ChatGPT or Cursor with MCP on any plan.'),
 ], 'AI social media agent that plans your posts | Capybaroar',
    'An AI agent that reads your channels, writes a week of posts with pictures and puts them on your calendar as drafts. Works with your queue, approvals and plan limits.')

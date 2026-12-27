@@ -54,7 +54,7 @@ def cap_block(key):
     else:
         title, line, url, go = CAP.get(key or 'sched', CAP['sched'])
     return (f'<aside class="lx-signup gl-cap" id="capybaroar" aria-label="Capybaroar"><img src="/icon.svg" alt="" width="48" height="48">'
-            f'<div><h2>{esc(title)}</h2><p>{esc(line)}</p><p class="lx-note">14 days of Pro free. No card needed. Plans from $15 a month.</p></div>'
+            f'<div><h2>{esc(title)}</h2><p>{esc(line)}</p><p class="lx-note">14 days of Pro free. No card needed. Plans from $29 a month.</p></div>'
             f'<div class="lx-cta"><a class="btn" href="https://app.capybaroar.com/signup">Start free</a><a class="btn ghost" href="{url}"{' data-connect' if url == "/mcp" else ""}>{esc(go)}</a></div></aside>')
 
 

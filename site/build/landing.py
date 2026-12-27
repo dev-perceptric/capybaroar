@@ -2,19 +2,20 @@
 
 - tour(rows): the feature tour as a scrollable zigzag. Rows alternate sides on their own, so every page is symmetric.
 - how_band(...): the four steps on a network page, as titles beside a line figure.
-- pricing_band(): the four plans at a glance, with a monthly and yearly switch. Prices and limits match src/lib/billing.ts.
+- pricing_band(): the plan cards from sell.py.
 - mcp_live(spec): a live demo of an AI app working in Capybaroar, on the agent page. Only real MCP tools are shown
   (src/lib/api/mcp.ts), and every result is something those tools can do.
 - landing_parts(slug, key, body): puts the parts into a page body. page() calls it.
 
 Behavior lives in site/public/landing.js and the look in site/public/landing.css (both written by hand).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
+import sell  # the plans, shared with the homepage and /pricing
 import views  # the detailed app views
 import build_recook as recook_parts  # line figures, the drifting calendar and the motion switch
 import json as _json, os as _os, html as _H
 
 LV = '6'  # bump when landing.css or landing.js change
-LANDING_CSS = f'<link rel="stylesheet" href="/landing.css?v={LV}">'
+LANDING_CSS = f'<link rel="stylesheet" href="/landing.css?v={LV}">\n' + sell.CSS.strip()
 LANDING_JS = f'<script src="/landing.js?v={LV}" defer></script>'
 _ALOGOS = _json.load(open(_os.path.join(_os.path.dirname(HOME_BASE), 'agents', 'agents.json')))['logos']
 
@@ -56,34 +57,13 @@ def how_band(a, b, steps, figure):
 # ---------------------------------------------------------------------------------------------------------------
 # 3. Pricing
 # ---------------------------------------------------------------------------------------------------------------
-PLANS = [  # src/lib/billing.ts
-    ('solo', 'Solo', 15, 144, '5 channels', 'Start free'),
-    ('creator', 'Creator', 29, 276, '10 channels', 'Start free'),
-    ('pro', 'Pro', 49, 468, '30 channels', 'Start free'),
-    ('agency', 'Agency', 99, 948, '100 channels', 'Start free'),
-]
-
-
 def pricing_band():
-    """The four plans at a glance. The full lists are on /pricing."""
-    cards = ''
-    for (pid, name, m, y, channels, cta), figure in zip(PLANS, recook_parts.PLAN_FIGS):
-        hot = pid == 'pro'
-        price = (f'<p class="pr-price"><span class="pr-m">${m}<small>/ month</small></span>'
-                 f'<span class="pr-y">${y // 12}<small>/ month</small></span></p>'
-                 f'<p class="pr-save"><span class="pr-m">Billed monthly</span><span class="pr-y">${y:,} billed yearly</span></p>')
-        cards += (f'<article class="pr-card{" pr-hot" if hot else ""}"><div class="pz-fig">{recook_parts.fig(figure)}</div>{"<span class=pr-badge>Most popular</span>" if hot else ""}<h3>{name}</h3><p class="pr-line">{channels}</p>{price}'
-                  f'<a class="btn{"" if hot else " ghost"}" href="https://app.capybaroar.com/signup">{cta}</a></article>')
-    seg = ('<div class="pr-seg" role="group" aria-label="Billing period"><button type="button" data-per="m" aria-pressed="false">Monthly</button>'
-           '<button type="button" class="on" data-per="y" aria-pressed="true">Yearly<em>Save 20%</em></button></div>')
-    return f'''<section id="pricing" class="pr-sec band-gray" aria-labelledby="pricing-title">
+    """The plans, the same cards as on the homepage and /pricing (sell.py)."""
+    return f'''<section id="pricing" class="pr-sec band-gray" aria-label="Pricing">
 <div class="wrap">
-<header class="head">
-<h2 id="pricing-title">Try any plan free <span>for 14&nbsp;days.</span></h2>
-</header>
-{seg}
-<div class="pr-grid" data-per="y">{cards}</div>
-<p class="pr-more"><a href="/pricing">Compare every feature{ico("i-arrow")}</a></p>
+<header class="head">{sell.head('Less than $1 a day', 'to get started.')}</header>
+{sell.plan_cards()}
+{sell.PLAN_NOTE}
 </div>
 </section>'''
 

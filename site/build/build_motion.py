@@ -3,9 +3,7 @@
 - Every landing page loads /motion.css and /motion.js (scroll reveal, hover effects, chat playback).
 - Every landing page's closing card becomes the animated calendar card, keeping the page's own headline and buttons.
 - The 11 network pages get three chat cards in their "Schedule ... from Claude, ChatGPT or Cursor" section.
-- The homepage gets the AI section (build/ai-section.html) after the hero. /mcp, the agent page and the AI app pages have
-  their own tiles (ai_views.py).
-  On the homepage it replaces the "One tool. However you post." and "Plan, post, reply." sections.
+- /mcp, the agent page and the AI app pages have their own tiles (ai_views.py), and the homepage has its own sections (sell.py).
 
 Safe to run more than once: a page that already has the motion layer only gets its version number updated.
 build_home_v2.py runs this at the end. To run it on its own: python3 site/build/build_motion.py
@@ -16,7 +14,7 @@ P = os.path.join(HERE, '..', 'public') + os.sep
 VER = '4'  # bump when motion.css or motion.js change, so browsers fetch the new files
 MARK = '<link rel="stylesheet" href="/motion.css?v=' + VER + '">'
 LANDING = """ai-social-media-agent ai-studio bluesky-scheduler brands-and-teams bulk-scheduling chatgpt claude-code
-claude-cowork claude client-reports codex cursor discord-message-scheduler facebook-post-scheduler gemini-cli
+claude-cowork claude client-reports codex creative-engines cursor discord-message-scheduler facebook-post-scheduler gemini-cli
 github-copilot grok instagram-post-scheduler link-in-bio linkedin-post-scheduler manus mastodon-scheduler mcp
 media-library n8n perplexity pinterest-pin-scheduler post-approval posting-queue pricing social-media-analytics
 social-media-automation social-media-calendar social-media-inbox social-media-scheduler threads-scheduler
@@ -103,16 +101,9 @@ def platform_cards(name, nid, kind):
             '<div class="ai-post new" data-s><small>Sat, 10:30 AM · Queue</small><span>Fresh loaves every morning from 7.</span></div></div>')
     return f'<div class="ai-grid three">{c1}{c2}{c3}</div>'
 
-AI_SECTION = open(os.path.join(HERE, 'ai-section.html'), encoding='utf-8').read()
-
 def add_assets(doc):
     doc = doc.replace('</head>', MARK + '\n</head>', 1)
     return doc.replace('</body>', '<script src="/motion.js?v=' + VER + '" defer></script>\n</body>', 1)
-
-def after_hero(doc):
-    h = doc.index('<section class="hero')
-    n = doc.index('<section', h + 10)
-    return doc[:n] + AI_SECTION + '\n' + doc[n:]
 
 def bump(doc):
     return re.sub(r'/motion\.(css|js)\?v=\d+', lambda m: '/motion.' + m.group(1) + '?v=' + VER, doc)
@@ -131,14 +122,7 @@ def page(slug, doc):
     return add_assets(swap_closing(doc, nets))
 
 def home(doc):
-    if '/motion.css' in doc:
-        return bump(doc)
-    a, b = '<!-- Zigzag tour -->', '<!-- Networks -->'
-    if a in doc and b in doc:
-        doc = doc[:doc.index(a)] + AI_SECTION + '\n' + doc[doc.index(b):]
-    else:
-        doc = after_hero(doc)
-    return add_assets(swap_closing(doc, MIXED))
+    return bump(doc) if '/motion.css' in doc else add_assets(swap_closing(doc, MIXED))
 
 def run():
     done = 0

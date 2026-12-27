@@ -1,17 +1,12 @@
-"""The homepage's features, line figures and layout. Runs last, from build_home_v2.py, on the finished index.html.
+"""Shared parts of the marketing site, and the last pass over every page. Run from build_home_v2.py.
 
-- Hero: two scheduled posts on each side and one switch for all motion.
-- Networks become one moving row. Seven features get a tile with a live view of the app (home_tiles.py), the rest are links.
-- The AI section keeps three chat cards, with a heading each. "For builders" follows. The MCP setup guide lives on /mcp.
-- Pricing keeps the slider and the plans, with a line figure on each plan and each plan's list folded.
+- SIDES and NETROW: the scheduled posts beside the homepage's headline, and the moving row of networks.
+- fig(), BACKDROP and SWITCH: the line figures (public/figures), the soft headline background and the motion switch.
+- finish(): gives every other page the background, a figure where it fits, the shared files and one motion switch.
 
-Every claim here comes from the app: networks.ts, billing.ts (approvals are on Pro and Agency), bulk.ts, api/events.ts and
-/api. Check the code before adding one. The four hero photos are in public/img/photos (Burst, credited in the footer).
-Figures are in public/figures (figure.js loads them, home-v3.css colors them).
-Change this file and run python3 site/build/build_home_v2.py; index.html is written over on every build.
+The four hero photos are in public/img/photos (Burst, credited in the footer).
 """
 import os, re
-import home_tiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
 VER = '6'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
@@ -67,102 +62,22 @@ def row(hidden=False):
 
 NETROW = f'''<!-- Networks -->
 <section id="networks" class="nr" aria-label="Networks">
-<p>Write once, and post to the places your people already are</p>
+<p>One message reaches everywhere your customers are</p>
 <div class="nr-w"><div class="nr-mv">{row()}{row(True)}</div></div>
 </section>'''
 
-# ---------- Every feature, with a small live view of it (home_tiles.py) ----------
-MORE = [('i-layers', 'Every kind of post', '/social-media-scheduler'), ('i-image', 'Media library', '/media-library'), ('i-upload', 'Bulk scheduling', '/bulk-scheduling'),
-        ('i-repeat', 'Automation', '/social-media-automation'), ('i-spark', 'AI Studio', '/ai-studio'), ('i-file', 'Client reports', '/client-reports'), ('i-users', 'Brands and teams', '/brands-and-teams')]
-tiles = f"""<!-- Every feature -->
-<section id="everything" class="band-gray" aria-labelledby="feat-title">
-<div class="wrap">
-<header class="head">
-<h2 id="feat-title">One workspace <span>for all 14 networks.</span></h2>
-</header>
-<div class="bt">{home_tiles.html()}
-</div>
-<ul class="onets h-more">{"".join(f'<li><a class="ont" href="{u}">{ico(i)}<span>{t}</span></a></li>' for i, t, u in MORE)}</ul>
-</div>
-</section>"""
-
-# ---------- For builders ----------
-CURL = """curl https://app.capybaroar.com/api/v1/posts \\
-  -H "Authorization: Bearer cbr_..." \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "channel_ids": ["CHANNEL_ID"],
-    "text": "We just shipped the new calendar.",
-    "publish_at": "2027-01-12T09:00:00-05:00",
-    "mode": "schedule"
-  }'"""
-build = f"""<!-- For builders -->
-<section id="builders" aria-labelledby="build-title">
-<div class="wrap bd2">
-<div class="bd2-tx">
-<h2 id="build-title">Build on the same calendar. <span>API, MCP and webhooks.</span></h2>
-<p>Your code and your AI use the same calendar as your team.</p>
-<p class="bd2-go"><a class="btn" href="/api">Read the API docs</a><a class="btn ghost" href="/mcp" data-connect>Set up MCP</a></p>
-</div>
-<div class="bd2-code"><p><b>Schedule a post</b><span>cURL</span></p><pre tabindex="0" aria-label="Example request"><code>{CURL.replace('"', "&quot;")}</code></pre><p class="bd2-ok">{ico("i-check-circle")}Goes on your calendar for Jan 12 at 9:00 AM</p></div>
-</div>
-</section>"""
-
-PLAN_FIGS = ['month', 'capy', 'bell', 'doors']  # Solo's calendar, Creator's AI helper, Pro's approvals, Agency's clients
+CREDIT = '<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>.</p>\n'
 
 
-# ---------- Assemble ----------
-def one(doc, old, new):
-    assert doc.count(old) == 1, f'expected once, found {doc.count(old)}: {old[:70]}'
-    return doc.replace(old, new)
-
-
-def section(doc, start):
-    """Where the section that opens with this text starts and ends."""
-    a = doc.index(start)
-    return a, doc.index('</section>', a) + len('</section>')
-
-
-def recook(doc):
-    if '/home-v3.css' in doc:
+def home(doc):
+    """The homepage: the photo credit in the footer, and the shared views and figures."""
+    if 'foot-ph' in doc:
         return doc
-    # hero
-    doc = one(doc, "Write and schedule posts for 14 networks from one calendar. Let our agent do the busy work, or bring the AI you already use.", "Plan and post to 14 networks from one calendar, with our agent or your own AI.")
-    doc = one(doc, '<div class="hero-bg dots" aria-hidden="true"></div>', '<div class="hero-bg" aria-hidden="true"></div>\n' + SIDES)
-    doc = one(doc, '<div class="showcase" id="features">', '<div class="showcase" id="features">\n' + SWITCH)
-    # the AI section keeps three cards: plan a week, make pictures, see what's working
-    a, b = section(doc, '<section id="ai"')
-    ai = doc[a:b]
-    cards = re.findall(r'<!-- \d [^>]*-->\n<article class="ai-card">.*?</article>', ai, re.S)
-    assert len(cards) == 6, f'expected six AI cards, found {len(cards)}'
-    g0, g1 = ai.index(cards[0]), ai.index(cards[5]) + len(cards[5])
-    ai = ai[:g0] + '\n\n'.join(cards[i] for i in (0, 3, 2)) + ai[g1:]
-    ai = one(ai, '<div class="ai-grid">', '<div class="ai-grid three">')
-    ai = re.sub(r'(<div class="ai-copy">).*?(<h3>.*?</h3>)\s*<p>.*?</p>', r'\1\2', ai, flags=re.S)
-    ai = re.sub(r'<p class="tag">.*?</p>\s*', '', ai, count=1, flags=re.S)
-    ai = re.sub(r'(</h2>)\s*<p>.*?</p>', r'\1', ai, count=1, flags=re.S)
-    # networks and the setup guide make room for the row and the features
-    a2, _ = section(doc, '<!-- Networks -->')
-    _, b2 = section(doc, '<section id="mcp"')
-    doc = doc[:a] + NETROW + '\n\n' + tiles + '\n\n' + ai + '\n\n' + build + '\n\n' + doc[a2:a2] + doc[b2:].lstrip('\n')
-    # pricing
-    a, b = section(doc, '<section id="pricing"')
-    pr = doc[a:b].replace('<section id="pricing" class="band-gray"', '<section id="pricing"')
-    pr, n = re.subn(r'<p class="plus">(.*?)</p>\n(<ul class="checks pfeats">.*?)\n</article>', r'<details class="pz-more"><summary>\1</summary>\2</details>\n</article>', pr, flags=re.S)
-    assert n == 4, f'expected four plans, found {n}'
-    figs = iter(PLAN_FIGS)
-    pr, n = re.subn(r'<div class="pz-scene">.*?</div>(?=\n<p class="price">)', lambda m: '<div class="pz-fig">' + fig(next(figs)) + '</div>', pr, flags=re.S)
-    assert n == 4, f'expected four plan scenes, found {n}'
-    doc = doc[:a] + pr + doc[b:]
-    # closing
     a = doc.index('<footer class="foot">')
     z = doc.rindex('</div>', a, doc.index('</footer>', a))
-    doc = doc[:z] + ('<p class="foot-ph">Some photos are from <a href="https://burst.shopify.com" rel="nofollow noopener" target="_blank">Burst</a>.</p>\n') + doc[z:]
-    # files
-    doc = doc.replace('</head>', ASSETS + f'<link rel="stylesheet" href="/home-v3.css?v={VER}">\n</head>', 1)
-    doc = re.sub(r'/(motion|home)\.css\?v=(\d+)', r'/\1.css?v=\2h', doc)
-    doc = re.sub(r'/(site|motion)\.js\?v=(\d+)', r'/\1.js?v=\2h', doc)  # both answer the motion switch
-    return one(doc, '</body>', FIGURES + '</body>')
+    doc = doc[:z] + CREDIT + doc[z:]
+    doc = doc.replace('</head>', ASSETS + '</head>', 1)
+    return doc.replace('</body>', FIGURES + '</body>', 1)
 
 
 PLAIN = '<div class="hero-bg dots" aria-hidden="true"></div>'
@@ -198,9 +113,9 @@ def finish(slug, doc):
 
 def run():
     s = open(PAGE, encoding='utf-8').read()
-    t = recook(s)
+    t = home(s)
     open(PAGE, 'w', encoding='utf-8').write(t)
-    print('homepage recooked:', len(t), 'bytes')
+    print('homepage finished:', len(t), 'bytes')
     import glob
     root, k = os.path.dirname(PAGE), 0
     SYMBOLS.update((re.search(r' id="([^"]+)"', x).group(1), x) for x in re.findall(r'<symbol.*?</symbol>', t, re.S))

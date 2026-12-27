@@ -1,0 +1,39 @@
+{
+  "plans": [
+    { "id": "creator", "name": "Creator", "price": 29, "yearly": 276, "accounts": 3, "for": "For one creator or brand" },
+    { "id": "pro", "name": "Pro", "price": 49, "yearly": 468, "accounts": 5, "for": "For a growing business" },
+    { "id": "agency", "name": "Agency", "price": 99, "yearly": 948, "accounts": 30, "for": "For agencies and many brands" }
+  ],
+  "packs": [
+    { "credits": 1000, "price": 12 },
+    { "credits": 5000, "price": 50 },
+    { "credits": 20000, "price": 160 }
+  ],
+  "groups": [
+    { "kind": "image", "icon": "i-image", "title": "Pictures", "line": "Product shots, quotes and covers, ready in your post.", "engines": [
+      { "id": "flux-2-pro", "name": "FLUX.2 Pro", "best": "Everyday pictures, fast and sharp", "credits": 6, "unit": "a picture" },
+      { "id": "ideogram-v3", "name": "Ideogram V3", "best": "Pictures with words in them", "credits": 6, "unit": "a picture" },
+      { "id": "nano-banana-2", "name": "Nano Banana 2", "best": "Detailed scenes", "credits": 16, "unit": "a picture" },
+      { "id": "nano-banana-2-edit", "name": "Nano Banana 2 Edit", "best": "Changing a picture you already have", "credits": 16, "unit": "an edit" },
+      { "id": "nano-banana-pro", "name": "Nano Banana Pro", "best": "Top quality, for ads and covers", "credits": 30, "unit": "a picture" }
+    ] },
+    { "kind": "audio", "icon": "i-mic", "title": "Voices, music and sound", "line": "A voiceover, a song or a whoosh, without a studio.", "engines": [
+      { "id": "elevenlabs-turbo", "name": "ElevenLabs Turbo v2.5", "best": "Natural voiceovers", "credits": 10, "unit": "for 1,000 characters", "chars": 1000 },
+      { "id": "elevenlabs-v3", "name": "ElevenLabs v3", "best": "Voiceovers with more feeling", "credits": 20, "unit": "for 1,000 characters", "chars": 1000 },
+      { "id": "minimax-music-v2", "name": "MiniMax Music v2", "best": "Songs with your lyrics", "credits": 6, "unit": "a song" },
+      { "id": "lyria-2", "name": "Lyria 2", "best": "Background music", "credits": 20, "unit": "for 30 seconds" },
+      { "id": "stable-audio-2.5", "name": "Stable Audio 2.5", "best": "Beats and longer sounds", "credits": 40, "unit": "for 30 seconds" },
+      { "id": "elevenlabs-sfx", "name": "ElevenLabs Sound Effects", "best": "Clicks, dings and whooshes", "credits": 2, "unit": "for 5 seconds", "seconds": 5 }
+    ] },
+    { "kind": "video", "icon": "i-video", "title": "Videos", "line": "Short clips with sound, from words or one of your pictures.", "engines": [
+      { "id": "kling-3-pro", "name": "Kling 3 Pro", "best": "Good motion at a fair price", "credits": 168, "unit": "for 5 seconds", "seconds": 5 },
+      { "id": "seedance-2-fast", "name": "Seedance 2.0 Fast", "best": "People talking", "credits": 242, "unit": "for 5 seconds", "seconds": 5 },
+      { "id": "veo-3.1", "name": "Veo 3.1", "best": "A cinematic look", "credits": 480, "unit": "for 6 seconds", "seconds": 5 }
+    ] },
+    { "kind": "brand", "icon": "i-chart", "title": "Graphics in your brand", "line": "Your words, your numbers and your colors, spelled right.", "engines": [
+      { "id": "capy-infographic", "name": "CapyInfographic Fast", "best": "Charts, lists and banners", "credits": 14, "unit": "a graphic" },
+      { "id": "capy-infographic-best", "name": "CapyInfographic Best", "best": "Detailed designs with more data", "credits": 24, "unit": "a graphic" },
+      { "id": "capy-motion", "name": "CapyMotion", "best": "Animated videos from words and numbers", "credits": 20, "unit": "a video" }
+    ] }
+  ]
+}
