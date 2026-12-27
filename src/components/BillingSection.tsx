@@ -202,7 +202,7 @@ function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run
         <div className="mt-3.5 flex items-center justify-between gap-2">
           <span className="min-w-0 text-[13px] font-medium" aria-live="polite">
             {pack ? `${fmtNum(pack.credits)} AI credits` : "Add AI credits"}
-            <span className="block text-[12px] font-normal text-muted">{pack ? `$${pack.price}, paid once` : "Pay as you go"}</span>
+            <span className="block text-[12px] font-normal text-muted">{pack ? `$${pack.price} once, rolls over` : "Pay as you go"}</span>
           </span>
           <Stepper label="credits" down={at < 0 || busy ? undefined : () => setExtra(PACKS[at - 1]?.credits ?? 0)} up={at >= PACKS.length - 1 || busy ? undefined : () => setExtra(PACKS[at + 1].credits)} />
         </div>
@@ -279,7 +279,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
           <h3 id="credits-title" className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">
             Credits for pictures, videos and voices
           </h3>
-          <p className="mt-1 text-[13px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines, pay as you go.</p>
+          <p className="mt-1 text-[13px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines. Pay as you go, and unused credits roll over.</p>
         </div>
         {paid || trial || c.waiting ? (
           <p className="text-[13px] text-muted">
@@ -306,7 +306,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
             ) : null}
           </div>
         </div>
-        <p className="px-5 pb-5 text-[12px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? `Your trial comes with ${TRIAL_CREDITS} free. Credits you buy last 12 months, and need a plan after your trial.` : "Credits last 12 months. Use them on any engine."}</p>
+        <p className="px-5 pb-5 text-[12px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? `Your trial comes with ${TRIAL_CREDITS} free. Credits you buy roll over each month, for up to 12 months, and need a plan after your trial.` : "Unused credits roll over to next month, for up to 12 months."}</p>
         {buy && paid ? (
           <Row
             className="border-t border-line px-5 py-3"

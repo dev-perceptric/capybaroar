@@ -91,7 +91,7 @@ Capybaroar AI credits start at $1 for 100, and you buy them when you need them, 
 | $50 | 5,000 | About 830 | About 40 |
 | $160 | 20,000 | About 3,300 | About 165 |
 
-A pack lasts 12 months, so you don't lose what you haven't used at the end of the month. The free trial comes with 50 credits to try things out, which is about eight simple pictures or twelve rewrites. And when an AI action fails, its credits come back to you.
+Unused credits roll over to the next month, for up to 12 months, so you don't lose them when the month ends. The free trial comes with 50 credits to try things out, which is about eight simple pictures or twelve rewrites. And when an AI action fails, its credits come back to you.
 
 ## Capybaroar AI Limits
 

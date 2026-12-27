@@ -111,7 +111,7 @@ export function TopUp({ chat, onLeave, trial = false }: { chat?: string | null; 
         {busy ? <Loader /> : null}
         Buy {fmtNum(pack.credits)} credits for ${fmtNum(pack.price)}
       </Button>
-      <p className="text-center text-[12px] text-balance text-muted">Paid once. Credits last 12 months{trial ? ", and need a plan after your trial" : ""}.</p>
+      <p className="text-center text-[12px] text-balance text-muted">Pay as you go. Unused credits roll over to next month, for up to 12 months{trial ? ". You need a plan after your trial" : ""}.</p>
     </div>
   );
 }

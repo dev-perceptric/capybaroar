@@ -128,4 +128,4 @@ Yes. Choose CapyImage, pick your photo under **Edit a picture**, and describe th
 Yes, if you connect with an MCP link from **Settings**, then **API and MCP**. (MCP is the standard that lets AI apps use other tools.) The version in Claude's own directory leaves pictures and videos out.
 
 ### Do unused Capybaroar AI credits roll over to next month?
-Yes. Credits come in packs, and each pack lasts 12 months. The ones that end soonest are used first.
+Yes. Credits are pay as you go, and what you don't use rolls over to the next month, for up to 12 months. The ones that end soonest are used first.

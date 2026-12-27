@@ -69,7 +69,7 @@ Here's how we'd choose:
 - **Pro, $49:** you have 4 or 5 accounts, or you need approvals, client reports or more than one brand. It covers 5 brands and any number of teammates.
 - **Agency, $99:** you have more than 5 accounts or 5 clients, or you want your own logo on reports. It covers 30 accounts.
 
-AI credits cost $10 for 1,000, you can start with $1, and they last 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
+AI credits cost $10 for 1,000, you can start with $1, and unused ones roll over each month for up to 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
 
 ## Capybaroar vs Buffer vs Metricool
 

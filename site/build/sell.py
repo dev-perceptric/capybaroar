@@ -21,7 +21,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 TEN = next(p for p in PACKS if p['price'] == 10)
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '3'  # bump when sell.css or sell.js change
+V = '4'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = f'<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -119,7 +119,7 @@ def plan_cards():
 <p class="sp-year"><span data-bill>Billed monthly after your trial</span></p>
 <a class="btn{'' if hot else ' ghost'}" href="{SIGNUP}?plan={p['id']}">Try 14 days free{ico('i-arrow')}</a>
 <p class="sp-big">{p['accounts']} connected accounts</p>
-<div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Add more from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
+<div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Pay as you go from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
 <ul class="sp-list">{''.join(row(*x) for x in has[p['id']])}</ul>
@@ -134,7 +134,7 @@ def plan_cards():
 </div>'''
 
 
-PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with nothing extra to pay us for it. Every network is included, X too.</p>'
+PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with nothing extra to pay us for it. AI credits are pay as you go, and what you don&rsquo;t use rolls over to next month.</p>'
 
 
 def plans_section(title=('Less than $1 a day', 'to get started.')):
@@ -253,7 +253,7 @@ def engines_band():
     return f'''<section id="engines" aria-label="Creative engines">
 <div class="wrap">
 <div class="se">
-<div class="se-tx">{head(f'{COUNT} creative engines.', 'Pay only for what you make.', 'Pictures, videos, voices and music for your posts, without a subscription for each one.')}<a class="btn se-btn" href="/creative-engines">See every engine{ico('i-arrow')}</a></div>
+<div class="se-tx">{head(f'{COUNT} creative engines.', 'Pay only for what you make.', 'Pictures, videos, voices and music for your posts. Pay as you go, and unused credits roll over to next month.')}<a class="btn se-btn" href="/creative-engines">See every engine{ico('i-arrow')}</a></div>
 <ul class="se-list">{cards}</ul>
 </div>
 </div>
@@ -286,7 +286,7 @@ Q_ASK = ('Will AI post without asking me?', 'No. Posts are saved as drafts for y
 Q_PLAN = ('Which ChatGPT or Claude plan do I need?', 'Claude works on every plan, Free included. OpenAI lists custom connections for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. If you don&rsquo;t use either, Capybaroar has its own agent, which runs on pay-as-you-go credits.')
 Q_NETS = ('Where can it post?', 'Instagram, TikTok, Facebook, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram and WordPress. You can post to YouTube too, from the calendar. AI apps can&rsquo;t use your YouTube channel, so a person on your team sends those.')
 Q_DMS = ('Which DMs and comments can it answer?', 'DMs on Instagram, Facebook and Mastodon. Comments and replies on Instagram, Facebook, Threads, X, LinkedIn Pages, Bluesky and Mastodon.')
-Q_PAYG = ('What does pay as you go mean?', f'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits: a picture starts at {usd(lowest("image"))}. You see the price first, and you get credits back if something fails. <a href="/creative-engines">See every price</a>.')
+Q_PAYG = ('What does pay as you go mean?', f'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits: a picture starts at {usd(lowest("image"))}. You see the price first, and you get credits back if something fails. Credits you don&rsquo;t use roll over to next month, for up to 12 months. <a href="/creative-engines">See every price</a>.')
 Q_FREE = ('Is there a free plan?', f'No. You get 14 days free without a card. After that, plans start at ${PLANS[0]["price"]} a month.')
 Q_CANCEL = ('Can I cancel anytime?', 'Yes, from Settings, Billing. Your plan stays active to the end of the period you paid for.')
 Q_ACCOUNT = ('What counts as a connected account?', 'One profile or page you post to: an Instagram account, a Facebook Page, a LinkedIn profile and so on.')
@@ -297,7 +297,7 @@ HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_DMS, Q_PAYG, Q_FREE, Q_CANCEL]
 PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
     ('What is a credit?', f'It&rsquo;s how you pay for anything the engines make. {PACKS[0]["credits"]:,} credits cost ${PACKS[0]["price"]}, so 1 credit is 1 cent. The ${PACKS[-1]["price"]} pack is 20% off.'),
-    ('Do credits run out?', 'Credits you buy last 12 months. Add $1 or more when you need to. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
+    ('Do unused credits roll over?', 'Yes. Credits you buy roll over from month to month, for up to 12 months. Add $1 or more when you need to. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
     ('What if something fails?', 'You get the credits back.'),
     ('Which engine should I pick?', 'You don&rsquo;t have to. Describe what you want, and Capybaroar picks the engine that fits. You can change it before you press the button.'),
     ('Can I use the engines from ChatGPT or Claude?', 'From ChatGPT, yes: ask for a picture or a video, and it lands in your post. Signing in from Claude covers posts, comments and results. To make pictures there too, connect Claude with a private MCP link, or make them in Capybaroar.'),
@@ -357,7 +357,7 @@ def engines_main():
 </div>
 </section>''', f'''<section id="packs" aria-label="Credit packs">
 <div class="wrap">
-<header class="head">{head(f'Add ${PACKS[0]["price"]}. Or ${PACKS[-1]["price"]}.', 'Whenever you need it.', 'On every plan, and during your trial. Credits you buy last 12 months.')}</header>
+<header class="head">{head(f'Add ${PACKS[0]["price"]}. Or ${PACKS[-1]["price"]}.', 'It rolls over.', 'Pay as you go, on every plan. What you don&rsquo;t use this month is there next month, for up to 12 months.')}</header>
 <ul class="ep">{packs}</ul>
 </div>
 </section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for.')])

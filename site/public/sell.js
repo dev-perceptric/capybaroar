@@ -23,7 +23,7 @@
         q('[data-price]').textContent=by==='year'?c.dataset.year/12:c.dataset.month;
         q('[data-bill]').textContent=by==='year'?'$'+c.dataset.year+' billed yearly after your trial':'Billed monthly after your trial';
         q('[data-cr]').textContent=p?n(p[0])+' + '+free+' free credits':free+' free AI credits';
-        q('[data-cr-sub]').textContent=p?'$'+p[1]+', paid once':'Add more from $'+packs[0][1];
+        q('[data-cr-sub]').textContent=p?'$'+p[1]+' once, rolls over':'Pay as you go from $'+packs[0][1];
         q('[data-step="-1"]').disabled=at<0;q('[data-step="1"]').disabled=at>=packs.length-1;
         var a=q('a.btn'),u=a.href.split('?')[0]+'?plan='+c.dataset.plan;
         a.href=u+(by==='year'?'&billing=year':'')+(p?'&credits='+p[0]:'');

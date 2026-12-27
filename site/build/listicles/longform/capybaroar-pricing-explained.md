@@ -66,7 +66,7 @@ Direct messages from Instagram and Facebook aren't in the Inbox yet, and there's
 
 ## How Do Capybaroar AI Credits Work?
 
-Capybaroar AI credits pay for the AI tools and nothing else. No plan comes with monthly credits: you buy a pack when you want one, on any plan or during the trial, and it lasts 12 months. Scheduling a post, answering a comment yourself or reading your analytics never uses any. You see the price before you make a picture or video, and if something fails, its credits come back.
+Capybaroar AI credits pay for the AI tools and nothing else. No plan comes with monthly credits: you add credits when you want them, on any plan or during the trial, and unused ones roll over to the next month, for up to 12 months. Scheduling a post, answering a comment yourself or reading your analytics never uses any. You see the price before you make a picture or video, and if something fails, its credits come back.
 
 | What you ask for | Credits |
 |---|---|
