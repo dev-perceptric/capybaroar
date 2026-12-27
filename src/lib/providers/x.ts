@@ -3,8 +3,9 @@ import { AuthError, PostError, call, form, isVideo, qs, sleep, type Account, typ
 
 // X: OAuth 2.0 with PKCE (confidential client) and the v2 API for posts and media.
 const API = "https://api.x.com/2";
+// media replaced media.write, which X keeps working only for channels connected before.
 // like.write and tweet.moderate.write are for the Inbox (like, hide replies); older channels need a reconnect for them.
-const SCOPES = "tweet.read tweet.write users.read media.write offline.access like.write tweet.moderate.write";
+const SCOPES = "tweet.read tweet.write users.read media offline.access like.write tweet.moderate.write";
 const clientId = () => process.env.X_CLIENT_ID ?? "";
 const clientSecret = () => process.env.X_CLIENT_SECRET ?? "";
 const basic = () => `Basic ${Buffer.from(`${encodeURIComponent(clientId())}:${encodeURIComponent(clientSecret())}`).toString("base64")}`;
