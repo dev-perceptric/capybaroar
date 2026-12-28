@@ -187,6 +187,7 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
 .dd-btn{position:relative}
 .dd-panel{left:-12px;padding-top:12px;transform:none}
 .dd:hover .dd-panel,.dd:focus-within .dd-panel,.dd.open .dd-panel{transform:none}
+@media (max-width:1180px){.dd[data-dd=works] .dd-panel{left:-90px}.dd[data-dd=resources] .dd-panel{left:auto;right:-12px}} /* small laptops: keep the wide menus on the screen */
 .dd-box{display:flex;gap:28px;padding:22px 20px;border-radius:20px}
 .dd-box p{margin:0 0 8px 10px;font-size:13px;color:var(--gray);white-space:nowrap}
 .dd-box ul{list-style:none}
