@@ -144,6 +144,7 @@ export const farcaster: Provider = {
       const channel = channelId(p.settings.channel);
       if (channel) body.channel_id = channel;
     }
+    await p.sending?.();
     const r = await neynar<{ success?: boolean; cast?: { hash: string } }>(`${API}/cast/`, { method: "POST", body: JSON.stringify(body) }, "Farcaster cast");
     if (!r.cast?.hash) throw new Error("Farcaster cast: no hash came back");
     const username = typeof s.extra.username === "string" ? s.extra.username : null;
@@ -151,6 +152,8 @@ export const farcaster: Provider = {
     return { id: r.cast.hash, url: username ? `https://farcaster.xyz/${username}/${r.cast.hash.slice(0, SHORT_HASH)}` : null };
   },
   unpublishable: (_s, r) => (castHash(r.id) ? null : "Capybaroar didn't keep this cast's id"),
+  // The idem key above drops a repeat. Verify: how long Neynar remembers it; half an hour is taken as safe.
+  outcome: async (_s, _fid, _p, asked) => (Date.now() - asked.at.getTime() < 30 * 60000 ? "none" : null),
   unpublish: async (s, _fid, r) => {
     await neynar(`${API}/cast/`, { method: "DELETE", body: JSON.stringify({ signer_uuid: s.accessToken, target_hash: castHash(r.id) }) }, "Farcaster delete");
   },

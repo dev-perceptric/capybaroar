@@ -5,6 +5,7 @@ import { getBrandCtx } from "@/lib/brands";
 import { agentTurn } from "@/lib/agent";
 import { capyChoice, pickedModel } from "@/lib/agentTools";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 
 export async function send(chatId: string | null, text: string, capy?: unknown, mediaIds?: string[], model?: unknown): Promise<{ chatId?: string; error?: string }> {
   const ctx = await getCtx();
@@ -37,13 +38,13 @@ const CHAT_LIMIT = 300;
 export async function recentChats(): Promise<ChatRow[]> {
   const ctx = await getCtx();
   if (ctx.role === "client") return [];
-  const { data } = await adminClient()
+  const { data } = must(await adminClient()
     .from("agent_chats")
     .select("id, title, starred, updated_at")
     .eq("user_id", ctx.userId)
     .eq("workspace_id", ctx.workspaceId)
     .order("updated_at", { ascending: false })
-    .limit(CHAT_LIMIT);
+    .limit(CHAT_LIMIT));
   return (data ?? []) as ChatRow[];
 }
 

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { AuthError, PostError, call, form, isVideo, qs, sleep, type Account, type InboxItem, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { findSent, AuthError, PostError, call, form, isVideo, qs, sleep, type Account, type InboxItem, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // X: OAuth 2.0 with PKCE (confidential client) and the v2 API for posts and media.
 const API = "https://api.x.com/2";
@@ -218,10 +218,21 @@ export const x: Provider = {
       if (m.alt?.trim()) await setAlt(tok, id, m.alt.trim());
       ids.push(id);
     }
+    await p.sending?.();
     const r = await call<{ data: { id: string } }>(`${API}/tweets`, { method: "POST", headers: { ...bearer(tok), "Content-Type": "application/json" }, body: JSON.stringify(xBody(p, ids)) }, { what: "X post" });
     return { id: r.data.id, url: `https://x.com/i/web/status/${r.data.id}` };
   },
   // DELETE /2/tweets/:id answers 200 { data: { deleted } }; a post that's gone answers 404 (NotFound: deleted).
+  // One read of the account's newest posts, only when X's answer was lost.
+  outcome: async (s, accountId, p, asked) => {
+    const r = await call<{ data?: { id: string; text: string; created_at: string }[] }>(
+      `${API}/users/${encodeURIComponent(accountId)}/tweets?${new URLSearchParams({ max_results: "10", start_time: new Date(asked.at.getTime() - 5000).toISOString().replace(/\.\d+Z$/, "Z"), "tweet.fields": "created_at" })}`,
+      { headers: bearer(s.accessToken) },
+      { what: "X posts" },
+    );
+    const plain = (t: string) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    return findSent((r.data ?? []).map((t) => ({ id: t.id, url: `https://x.com/i/web/status/${t.id}`, text: plain(t.text), at: new Date(t.created_at) })), p.text, asked.at);
+  },
   unpublish: async (s, _accountId, r) => {
     await call(`${API}/tweets/${encodeURIComponent(r.id)}`, { method: "DELETE", headers: bearer(s.accessToken) }, { what: "X delete" });
   },

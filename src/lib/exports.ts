@@ -3,6 +3,7 @@ import { createReadStream } from "node:fs";
 import { statfs } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
 import { appUrl } from "./channels";
 import { emailsOf, sendEmail } from "./alerts";
 import { audit } from "./audit";
@@ -256,7 +257,7 @@ export async function startExport(userId: string, kind: ExportKind, workspaceId:
     await withRetry(() => enqueue("data_export", { exportId: id }));
   } catch (e) {
     // Shown as failed, so asking again starts it without waiting a day.
-    await db().from("data_exports").update({ status: "failed", error: "Couldn't queue the export" }).eq("id", id).neq("status", "ready");
+    soft("export failed", await db().from("data_exports").update({ status: "failed", error: "Couldn't queue the export" }).eq("id", id).neq("status", "ready"));
     throw e;
   }
 }
@@ -267,7 +268,7 @@ export async function downloadUrl(id: string, userId: string): Promise<{ url: st
   const row = await loadExport(id);
   let owner = true;
   if (row?.kind === "workspace") {
-    const { data } = await db().from("members").select("role").eq("workspace_id", row.workspace_id ?? "").eq("user_id", userId).maybeSingle();
+    const { data } = must(await db().from("members").select("role").eq("workspace_id", row.workspace_id ?? "").eq("user_id", userId).maybeSingle());
     owner = data?.role === "owner";
   }
   const may = mayDownload(row, userId, new Date(), owner);

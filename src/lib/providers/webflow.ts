@@ -133,6 +133,7 @@ export const webflow: Provider = {
     const path = `/collections/${e.collection}/items${draft(p) ? "" : "/live"}`;
     const slug = (p.settings.slug ?? "").trim() || slugOf(p.settings.title ?? "");
     const create = (sl: string) => wf<Item>(s.accessToken, path, { method: "POST", json: { isArchived: false, isDraft: draft(p), fieldData: { ...data, slug: sl } } }, "Webflow post");
+    await p.sending?.();
     let item: Item;
     try {
       item = await create(slug);

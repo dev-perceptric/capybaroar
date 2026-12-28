@@ -197,6 +197,7 @@ export const lens: Provider = {
     const contentUri = await grove(JSON.stringify(metadata(p.text, files)), "application/json", "Lens upload");
     const request: Record<string, unknown> = { contentUri };
     if (p.reply) request.commentOn = { post: await postId(p.reply.parent) };
+    await p.sending?.();
     const r = await gql<{ post: Result }>(`mutation ($r: CreatePostRequest!) { post(request: $r) { ${RESULT} } }`, { r: request }, "Lens post", token);
     const hash = sent(r.post, "Lens post");
     // It's out from here on: a slow index only means the link comes later.

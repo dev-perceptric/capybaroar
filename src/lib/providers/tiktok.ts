@@ -1,4 +1,4 @@
-import { AuthError, PostError, call, isVideo, qs, sleep, type Account, type MediaFile, type Provider, type Publishable } from "./types";
+import { failure, AuthError, PostError, call, isVideo, qs, sleep, type Account, type MediaFile, type Provider, type Published, type Publishable } from "./types";
 
 // TikTok: Login Kit + Content Posting API (Direct Post), video upload from our server. Scopes stay at what the
 // composer and publisher use (user.info.basic, user.info.profile for the username and post links, video.publish)
@@ -148,7 +148,7 @@ export const tiktok: Provider = {
         { method: "POST", headers: json(token), body: JSON.stringify({ source_info: { source: "FILE_UPLOAD", video_size: bytes.length, chunk_size: chunk, total_chunk_count: count } }) },
         "TikTok upload",
       );
-      await putChunks(init.upload_url, video.mime, bytes, chunk, count);
+      await putChunks(init.upload_url, video.mime, bytes, chunk, count, () => p.sending?.(init.publish_id));
       return waitPublished(token, init.publish_id, true);
     }
     const creator = await creatorInfo(token);
@@ -180,8 +180,17 @@ export const tiktok: Provider = {
       },
       "TikTok upload",
     );
-    await putChunks(init.upload_url, video.mime, bytes, chunk, count);
+    await putChunks(init.upload_url, video.mime, bytes, chunk, count, () => p.sending?.(init.publish_id));
     return waitPublished(token, init.publish_id);
+  },
+  outcome: async (s, _openId, p, asked) => {
+    if (!asked.ref) return null;
+    const st = await publishState(s.accessToken, asked.ref, toInbox(p)).catch((e) => {
+      if (e instanceof PostError) return e;
+      throw e;
+    });
+    if (st === null) throw new Error("TikTok is still working on this post");
+    return st;
   },
 };
 
@@ -191,41 +200,52 @@ const chunking = (size: number): [number, number] => {
   return [chunk, Math.floor(size / chunk)];
 };
 
-async function putChunks(url: string, mime: string, bytes: Buffer, chunk: number, count: number) {
+async function putChunks(url: string, mime: string, bytes: Buffer, chunk: number, count: number, last?: () => Promise<void> | undefined) {
   const size = bytes.length;
   for (let i = 0; i < count; i++) {
     const start = i * chunk;
     const end = i === count - 1 ? size : start + chunk;
+    // TikTok posts it once the last piece is in.
+    if (i === count - 1) await last?.();
     const put = await fetch(url, {
       method: "PUT",
       headers: { "Content-Type": mime, "Content-Length": String(end - start), "Content-Range": `bytes ${start}-${end - 1}/${size}` },
       body: new Uint8Array(bytes.subarray(start, end)),
       signal: AbortSignal.timeout(300000),
     });
-    if (!put.ok) throw new Error(`TikTok upload: ${put.status}`);
+    if (!put.ok) throw failure(put.status, `TikTok upload: ${put.status}`);
   }
 }
 
 /** What the person sees after a draft reaches their TikTok inbox. */
 export const INBOX_NOTE = "Sent to TikTok. Open the notification in the TikTok app to finish the post.";
 
+/** Where a post is: out, refused (a throw), or still being worked on (null). A status we can't read is never a refusal. */
+async function publishState(token: string, publishId: string, inbox: boolean): Promise<Published | "none" | null> {
+  let st: { status: string; fail_reason?: string; publicaly_available_post_id?: (string | number)[] };
+  try {
+    st = await tt(`${API}/post/publish/status/fetch/`, { method: "POST", headers: json(token), body: JSON.stringify({ publish_id: publishId }) }, "TikTok status");
+  } catch (e) {
+    throw new Error(e instanceof Error ? e.message : String(e));
+  }
+  if (st.status === "PUBLISH_COMPLETE") {
+    const postId = st.publicaly_available_post_id?.[0];
+    return { id: postId ? String(postId) : publishId, url: await postLink(token, postId ? String(postId) : null) };
+  }
+  if (inbox && st.status === "SEND_TO_USER_INBOX") return { id: publishId, url: await postLink(token, null), note: INBOX_NOTE };
+  if (st.status === "FAILED") throw new PostError(`TikTok: ${PLAIN_FAIL[st.fail_reason ?? ""] ?? st.fail_reason ?? "publish failed"}`);
+  // The file never fully arrived.
+  return st.status === "PROCESSING_UPLOAD" ? "none" : null;
+}
+
 /**
  * Polls the publish status. Once TikTok has the post it finishes on its side, so a slow one is never sent again. A
  * draft is done once it is in the person's inbox (SEND_TO_USER_INBOX): TikTok gives a post id only if they post it.
  */
-async function waitPublished(token: string, publishId: string, inbox = false) {
+async function waitPublished(token: string, publishId: string, inbox = false): Promise<Published> {
   for (let i = 0; i < STATUS_TRIES; i++) {
-    const st = await tt<{ status: string; fail_reason?: string; publicaly_available_post_id?: (string | number)[] }>(
-      `${API}/post/publish/status/fetch/`,
-      { method: "POST", headers: json(token), body: JSON.stringify({ publish_id: publishId }) },
-      "TikTok status",
-    );
-    if (st.status === "PUBLISH_COMPLETE") {
-      const postId = st.publicaly_available_post_id?.[0];
-      return { id: postId ? String(postId) : publishId, url: await postLink(token, postId ? String(postId) : null) };
-    }
-    if (inbox && st.status === "SEND_TO_USER_INBOX") return { id: publishId, url: await postLink(token, null), note: INBOX_NOTE };
-    if (st.status === "FAILED") throw new PostError(`TikTok: ${PLAIN_FAIL[st.fail_reason ?? ""] ?? st.fail_reason ?? "publish failed"}`);
+    const st = await publishState(token, publishId, inbox);
+    if (st && st !== "none") return st;
     await sleep(STATUS_WAIT_MS);
   }
   return { id: publishId, url: await postLink(token, null), ...(inbox ? { note: INBOX_NOTE } : {}) };
@@ -291,6 +311,8 @@ export function photoBody(p: Pick<Publishable, "text" | "settings">, media: Pick
 }
 
 async function publishPhotos(token: string, p: Publishable, privacy: string | null, creator: CreatorInfo | null) {
+  await p.sending?.();
   const init = await tt<{ publish_id: string }>(`${API}/post/publish/content/init/`, { method: "POST", headers: json(token), body: JSON.stringify(photoBody(p, p.media, privacy, creator)) }, "TikTok photo post");
+  await p.sending?.(init.publish_id);
   return waitPublished(token, init.publish_id, !privacy);
 }

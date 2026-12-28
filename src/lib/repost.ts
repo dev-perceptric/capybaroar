@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
 import { appOnlyIds } from "./appOnly";
 import { listChannels } from "./channels";
 import { duplicatePost, memberActor } from "./posts";
@@ -22,7 +23,7 @@ async function repeatable(workspaceId: string, postId: string) {
 }
 
 export async function getEvergreen(workspaceId: string, postId: string): Promise<Evergreen | null> {
-  const { data } = await adminClient().from("evergreen").select("every_weeks, next_at, last_at, error").eq("post_id", postId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("evergreen").select("every_weeks, next_at, last_at, error").eq("post_id", postId).eq("workspace_id", workspaceId).maybeSingle());
   return data ? { everyWeeks: data.every_weeks as number, nextAt: data.next_at as string, lastAt: (data.last_at as string | null) ?? null, error: (data.error as string | null) ?? null } : null;
 }
 
@@ -35,7 +36,7 @@ export async function setEvergreen(workspaceId: string, userId: string, postId: 
     return null;
   }
   if (!(EVERGREEN_WEEKS as readonly number[]).includes(weeks)) throw new Error("Pick how often");
-  const { data: p } = await db.from("posts").select("status").eq("id", postId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: p } = must(await db.from("posts").select("status").eq("id", postId).eq("workspace_id", workspaceId).maybeSingle());
   if (!p) throw new Error("Post not found");
   if (!REPOSTABLE.includes(p.status as string)) throw new Error("Only published posts can be evergreen");
   if (!(await repeatable(workspaceId, postId)).elsewhere) throw new Error("YouTube videos can't be evergreen");
@@ -52,20 +53,20 @@ export const evergreenStore: EvergreenStore = {
     return (data ?? []).map((r) => ({ postId: r.post_id as string, workspaceId: r.workspace_id as string, everyWeeks: r.every_weeks as number, nextAt: r.next_at as string, createdBy: (r.created_by as string | null) ?? null }));
   },
   async claim(postId, from, to) {
-    const { data } = await adminClient().from("evergreen").update({ next_at: to }).eq("post_id", postId).eq("next_at", from).select("post_id").maybeSingle();
+    const { data } = must(await adminClient().from("evergreen").update({ next_at: to }).eq("post_id", postId).eq("next_at", from).select("post_id").maybeSingle());
     return !!data;
   },
   async repost(row: EvergreenRow) {
     const db = adminClient();
-    const { data: p } = await db.from("posts").select("brand_id, status").eq("id", row.postId).maybeSingle();
+    const { data: p } = must(await db.from("posts").select("brand_id, status").eq("id", row.postId).maybeSingle());
     // A post deleted on the networks stops repeating.
     if (!p || p.status === "deleted") {
-      await db.from("evergreen").delete().eq("post_id", row.postId);
+      must(await db.from("evergreen").delete().eq("post_id", row.postId));
       throw new Error("The post was deleted, so it no longer repeats");
     }
     const { skip, elsewhere } = await repeatable(row.workspaceId, row.postId);
     if (!elsewhere) {
-      await db.from("evergreen").delete().eq("post_id", row.postId);
+      must(await db.from("evergreen").delete().eq("post_id", row.postId));
       throw new Error("YouTube videos can't be evergreen");
     }
     const actor = await memberActor(row.workspaceId, row.createdBy, (p?.brand_id as string | null) ?? null);
@@ -79,10 +80,10 @@ export const evergreenStore: EvergreenStore = {
     }
   },
   async done(postId, copyId, error, at) {
-    await adminClient()
+    soft("evergreen kept", await adminClient()
       .from("evergreen")
       .update({ last_at: at.toISOString(), error, ...(copyId ? { last_post_id: copyId } : {}) })
-      .eq("post_id", postId);
+      .eq("post_id", postId));
   },
 };
 

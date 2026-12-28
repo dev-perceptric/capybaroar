@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { me, firstWorkspaceId } from "@/lib/mfa";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { audit } from "@/lib/audit";
 import { trustedIp } from "@/lib/clientIp";
 import { cleanDevice } from "@/lib/deviceRules";
@@ -31,7 +32,7 @@ export async function signOutOthers(): Promise<{ error?: string }> {
   if (error) return { error: "Couldn't sign out other devices. Try again." };
   const here = cleanDevice((await cookies()).get(DEVICE_COOKIE)?.value);
   // The other devices alert again if they sign back in.
-  if (here) await adminClient().from("login_devices").delete().eq("user_id", m.userId).neq("device", here);
+  if (here) must(await adminClient().from("login_devices").delete().eq("user_id", m.userId).neq("device", here));
   await audit({ workspaceId: await firstWorkspaceId(m.userId), actorId: m.userId, actorLabel: m.email, action: "auth.sign_out_others", ip: trustedIp(await headers()) });
   return {};
 }
@@ -42,6 +43,6 @@ export async function forgetDevice(id: string): Promise<{ error?: string }> {
   if (!m) return { error: "Sign in again" };
   const device = cleanDevice(id);
   if (!device) return { error: "Device not found" };
-  await adminClient().from("login_devices").delete().eq("user_id", m.userId).eq("device", device);
+  must(await adminClient().from("login_devices").delete().eq("user_id", m.userId).eq("device", device));
   return {};
 }

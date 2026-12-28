@@ -1,5 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must } from "./must";
 import { isAppOnly } from "./appOnly";
 import { pickBest, pickPopular } from "./queue";
 
@@ -120,7 +122,7 @@ export async function popularTimes(timeZone: string): Promise<Record<string, { d
     .from("post_targets")
     .select("published_at, channels(network), post_metrics(engagement)")
     .eq("status", "published")
-    .gte("published_at", new Date(Date.now() - 90 * DAY).toISOString())
+    .gte("published_at", new Date(Date.now() - 90 * DAY).toISOString()).setHeader(ANY_WORKSPACE, "1")
     .order("published_at", { ascending: false })
     .limit(20000);
   if (error) throw new Error(error.message);
@@ -161,7 +163,7 @@ export async function analytics(workspaceId: string, timeZone: string, days: num
   const best = best90 ?? bestCells(cur, timeZone);
 
   const mediaIds = [...new Set(cur.flatMap((r) => r.posts.media_ids ?? []))];
-  const { data: media } = mediaIds.length ? await db.from("media").select("id, mime").in("id", mediaIds) : { data: [] };
+  const { data: media } = mediaIds.length ? must(await db.from("media").select("id, mime").in("id", mediaIds)) : { data: [] };
   const mime = new Map((media ?? []).map((m) => [m.id as string, m.mime as string]));
   const formatOf = (r: Row): Format => {
     const ms = (r.posts.media_ids ?? []).map((id) => mime.get(id) ?? "");

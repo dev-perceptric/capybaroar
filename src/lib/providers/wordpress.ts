@@ -1,5 +1,5 @@
 import { safeRequest } from "../api/fetchSafe";
-import { AuthError, NotFound, PostError, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { failure, AuthError, NotFound, PostError, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // WordPress sites through the REST API (wp-json/wp/v2) with an application password, WordPress's own way for apps
 // to sign in (Users, Profile, Application Passwords; HTTPS only). The site address is the person's, so every call
@@ -58,7 +58,7 @@ export async function wp<T>(site: string, auth: string, path: string, init: { me
   if (res.status === 401) throw new AuthError(`${what}: ${msg}`);
   if (res.status === 404) throw new NotFound(`${what}: ${msg}`);
   if (res.status === 400 || res.status === 403 || res.status === 413 || res.status === 415) throw new PostError(`${what}: ${msg}`);
-  throw new Error(`${what}: ${msg}`);
+  throw failure(res.status, `${what}: ${msg}`);
 }
 
 const creds = (s: Secret) => ({ site: String(s.extra.site ?? ""), auth: basic(String(s.extra.user ?? ""), s.accessToken) });
@@ -204,6 +204,7 @@ export const wordpress: Provider = {
     const { site, auth } = creds(s);
     const featured = p.media[0] ? await upload(site, auth, p.media[0]) : undefined;
     const [categories, tags] = [await termIds(site, auth, "categories", listOf(p.settings.categories)), await termIds(site, auth, "tags", listOf(p.settings.tags))];
+    await p.sending?.();
     const r = await wp<{ id: number; link?: string }>(site, auth, "/wp/v2/posts", { method: "POST", json: postBody(p, { featured, categories, tags }) }, "WordPress post");
     return { id: String(r.id), url: r.link ?? null };
   },

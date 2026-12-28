@@ -1,4 +1,4 @@
-import { AuthError, PostError, call, form, isVideo, type Account, type MediaFile, type Provider, type Secret } from "./types";
+import { Refused, AuthError, PostError, call, form, isVideo, type Account, type MediaFile, type Provider, type Secret } from "./types";
 
 // VK community walls through the VK API, posting as the community (from_group=1). Connected with a form: the
 // community and an access key from one of its admins. VK hands out keys with the wall right to apps only "in
@@ -32,6 +32,7 @@ export async function vkApi<T>(method: string, token: string, params: Record<str
   if (r.error) {
     const msg = `${what}: ${r.error.error_msg}`;
     if (AUTH.has(r.error.error_code)) throw new AuthError(msg);
+    if (r.error.error_code === ERR.tooMany || r.error.error_code === ERR.flood) throw new Refused(msg);
     if (RETRY.has(r.error.error_code)) throw new Error(msg);
     if (r.error.error_code === ERR.groupKey) throw new PostError(`${what}: ${NEEDS_USER_KEY}`);
     throw new PostError(msg);
@@ -106,6 +107,7 @@ export const vk: Provider = {
     // One at a time, in order: VK shows the pictures in the order they're attached.
     const attachments: string[] = [];
     for (const m of p.media) attachments.push(await uploadPhoto(s.accessToken, groupId, m));
+    await p.sending?.();
     const r = await vkApi<{ post_id: number }>("wall.post", s.accessToken, { owner_id: owner(groupId), from_group: 1, message: p.text, ...(attachments.length ? { attachments: attachments.join(",") } : {}) }, "VK post");
     return { id: String(r.post_id), url: postUrl(groupId, String(r.post_id)) };
   },

@@ -12,7 +12,7 @@
 //   and a save carries what the form opened with, so only what the person changed is sent.
 // - One run per post at a time on this server.
 import { AuthError, type MediaFile, type Provider, type Secret } from "./providers/types";
-import { networkOf, type NetworkId } from "./networks";
+import { networkOf, type NetworkId, textLength } from "./networks";
 
 export type EditTarget = {
   id: string;
@@ -93,7 +93,7 @@ export function merged(t: EditTarget, c: EditChange, rules: { text: boolean; set
 export function editProblem(t: EditTarget, next: { text: string; settings: Record<string, string> }): string | null {
   const n = networkOf(t.network as NetworkId);
   if (!n) return null;
-  if ([...next.text].length > n.limit) return `Over ${n.name}'s ${n.limit.toLocaleString("en-US")} characters`;
+  if (textLength(n.id, next.text) > n.limit) return `Over ${n.name}'s ${n.limit.toLocaleString("en-US")} characters`;
   for (const f of n.fields ?? []) if (f.required && !(next.settings[f.key] ?? "").trim()) return `${n.name} needs ${f.label.toLowerCase()}`;
   return null;
 }

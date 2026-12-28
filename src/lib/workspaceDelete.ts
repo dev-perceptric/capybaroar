@@ -1,5 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must } from "./must";
 import { readSecret } from "./channels";
 import { providerOf } from "./providers";
 import { pfmId } from "./providers/postforme";
@@ -28,7 +30,7 @@ const ref = (r: Row): ChannelRef => ({ id: r.id, workspaceId: r.workspace_id, ne
 export async function revokeChannel(id: string, leaving: Set<string> = new Set([id])): Promise<boolean> {
   try {
     const db = adminClient();
-    const { data: ch } = await db.from("channels").select("id, workspace_id, network, account_id").eq("id", id).maybeSingle();
+    const { data: ch } = must(await db.from("channels").select("id, workspace_id, network, account_id").eq("id", id).maybeSingle());
     const p = ch ? providerOf(ch.network as string) : null;
     if (!ch || !p?.revoke) return false;
     const secret = await readSecret(id);
@@ -39,10 +41,10 @@ export async function revokeChannel(id: string, leaving: Set<string> = new Set([
     }
     const c = ref(ch as Row);
     const cols = "id, workspace_id, network, account_id";
-    const looks = [db.from("channels").select(cols).eq("network", c.network).eq("account_id", c.accountId).neq("id", id)];
+    const looks = [db.from("channels").select(cols).eq("network", c.network).eq("account_id", c.accountId).neq("id", id).setHeader(ANY_WORKSPACE, "1")];
     if (GOOGLE.includes(c.network)) looks.push(db.from("channels").select(cols).eq("workspace_id", c.workspaceId).in("network", GOOGLE).neq("id", id));
     const acct = c.network === "gbp" ? /^accounts\/[^/]+\//.exec(c.accountId)?.[0] : null;
-    if (acct) looks.push(db.from("channels").select(cols).eq("network", "gbp").like("account_id", `${acct}%`).neq("id", id));
+    if (acct) looks.push(db.from("channels").select(cols).eq("network", "gbp").like("account_id", `${acct}%`).neq("id", id).setHeader(ANY_WORKSPACE, "1"));
     const others: ChannelRef[] = [];
     for (const r of await Promise.all(looks)) {
       // Not sure who else uses this sign-in: leave it alone.

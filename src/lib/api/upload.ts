@@ -4,6 +4,7 @@ import { mkdtemp, open, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
 import { ALLOWED, MAX_BYTES, MAX_PDF, UPLOADS, makeThumb } from "../media";
 import { thumbable } from "../thumbRules";
 import { ApiError } from "./input";
@@ -91,7 +92,7 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
     const path = fixed ? `${workspaceId}/${fixed.path}` : `${workspaceId}/${crypto.randomUUID()}-${name}`;
     const db = adminClient();
     if (fixed) {
-      const { data: had } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
+      const { data: had } = must(await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle());
       if (had) return had.id as string;
     }
     const up = await db.storage.from("media").upload(path, createReadStream(file), { contentType: mime, duplex: "half", upsert: !!fixed });
@@ -100,7 +101,7 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
     if (error) {
       // Another try saved it first: that copy is the one.
       if (fixed && error.code === "23505") {
-        const { data: first } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
+        const { data: first } = must(await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle());
         if (first) return first.id as string;
       }
       await db.storage.from("media").remove([path]);

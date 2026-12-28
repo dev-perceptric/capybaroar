@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { AuthError, PostError, call, isVideo, type Account, type MediaFile, type Provider, type Publishable } from "./types";
+import { failure, AuthError, PostError, call, isVideo, type Account, type MediaFile, type Provider, type Publishable } from "./types";
 
 // LINE: a LINE Official Account's Messaging API channel. The owner pastes its long-lived channel access token (LINE
 // Developers Console, the channel's Messaging API tab); there's no Capybaroar app and no sign-in.
@@ -141,6 +141,7 @@ export const line: Provider = {
     const wrong = lineProblem(p);
     if (wrong) throw new PostError(wrong);
     const body = { messages: lineMessages(p), notificationDisabled: p.settings.notify === "off" };
+    await p.sending?.();
     const res = await fetch(`${API}/message/broadcast`, {
       method: "POST",
       headers: { ...bearer(s.accessToken), "Content-Type": "application/json", "X-Line-Retry-Key": retryKey(accountId, p) },
@@ -158,8 +159,10 @@ export const line: Provider = {
     // LINE's quota answer: "You have reached your monthly limit."
     if (res.status === 429 && /monthly limit/i.test(msg)) throw new PostError("This LINE account has used its messages for the month. Raise the limit in LINE Official Account Manager.");
     if (res.status === 400 || res.status === 403) throw new PostError(`LINE broadcast: ${msg}`);
-    throw new Error(`LINE broadcast: ${res.status} ${msg}`);
+    throw failure(res.status, `LINE broadcast: ${res.status} ${msg}`);
   },
+  // LINE keeps the retry key for a day and answers 409 to a repeat.
+  outcome: async (_s, _accountId, _p, asked) => (Date.now() - asked.at.getTime() < 20 * 3600000 ? "none" : null),
   // Friends who can get a broadcast: everyone who added the account, less those who blocked it, as of yesterday.
   // Verify: LINE may not offer the insight endpoints to accounts outside Japan, Taiwan and Thailand; those get null.
   followers: async (s) => {

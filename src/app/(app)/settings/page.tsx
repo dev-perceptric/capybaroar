@@ -5,6 +5,7 @@ import type { BrandsInfo, MembersInfo } from "@/components/TeamSettings";
 import type { ApiInfo } from "@/components/ApiSettings";
 import { canManage, getCtx, type Ctx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { PLANS, billingReady, effectivePlan, getBilling, trialDaysLeft, type PlanId } from "@/lib/billing";
 import { planTable, plansOffered } from "@/lib/plans";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
@@ -44,7 +45,7 @@ async function load(ctx: Ctx, tab: SettingsTab): Promise<SettingsData> {
     case "account":
       return { tab, exports: await lastExports(ctx.userId, ctx.workspaceId, false).catch(() => noExports) };
     case "queue": {
-      const { data } = await adminClient().from("workspaces").select("queue").eq("id", ctx.workspaceId).single();
+      const { data } = must(await adminClient().from("workspaces").select("queue").eq("id", ctx.workspaceId).single());
       return { tab, queue: (data?.queue ?? []) as { day: number; time: string }[] };
     }
     case "brands":

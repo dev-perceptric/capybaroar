@@ -1,4 +1,4 @@
-import { AuthError, NotFound, PostError, call, form, qs, sleep, type Account, type MediaFile, type Provider, type Secret } from "./types";
+import { Refused, AuthError, NotFound, PostError, call, form, qs, sleep, type Account, type MediaFile, type Provider, type Secret } from "./types";
 
 // Slack: one Capybaroar Slack app (SLACK_CLIENT_ID, SLACK_CLIENT_SECRET), installed into a workspace with OAuth v2.
 //
@@ -48,6 +48,7 @@ function failure(code: string, what: string, channel?: string): Error {
   const where = channel ? `#${channel}` : "the channel";
   if (AUTH.has(code)) return new AuthError(`${what}: ${code}`);
   if (GONE.has(code)) return new NotFound(`${what}: ${code}`);
+  if (code === "ratelimited" || code === "service_unavailable") return new Refused(`${what}: ${code}`);
   if (LATER.has(code)) return new Error(`${what}: ${code}`);
   if (code === "not_in_channel") return new PostError(`Invite the Capybaroar app to ${where} in Slack (/invite @Capybaroar)`);
   if (code === "channel_not_found") return new PostError(`Slack can't find ${where}. Invite the app to it, or connect it again.`);
@@ -180,6 +181,7 @@ export const slack: Provider = {
     const where = nameOf(s);
     const text = escapeText(p.text);
     if (!p.media.length) {
+      await p.sending?.();
       const m = await api<{ ts: string }>(s.accessToken, "chat.postMessage", { channel, text, unfurl_links: "true", unfurl_media: "true" }, "Slack post", where);
       return { id: m.ts, url: await permalink(s.accessToken, channel, m.ts) };
     }
@@ -189,6 +191,7 @@ export const slack: Provider = {
     // Verify: initial_comment takes Slack's markup like chat.postMessage text does.
     const params: Record<string, string> = { files: JSON.stringify(ids.map((id) => ({ id }))), channel_id: channel };
     if (p.text.trim()) params.initial_comment = text;
+    await p.sending?.();
     await api(s.accessToken, "files.completeUploadExternal", params, "Slack post", where);
     // The files are out: nothing below may throw.
     try {

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { providerOf } from "@/lib/providers";
 import { appUrl, redirectFor, saveAccounts } from "@/lib/channels";
 import { userClient } from "@/lib/supabase/server";
@@ -48,7 +49,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const session = linkCookie && state ? await linkSession(linkCookie) : null;
   if (session && "link" in session) {
     const link = session.link;
-    const { data: started } = await db.from("oauth_states").select("created_at").eq("state", state!).eq("network", network).eq("connect_link_id", link.id).maybeSingle();
+    const { data: started } = must(await db.from("oauth_states").select("created_at").eq("state", state!).eq("network", network).eq("connect_link_id", link.id).maybeSingle());
     if (started) {
       const back = backTo("/connect");
       if (failed) return back(failed);
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       // Checked before the state is used up.
       const early = linkCallbackProblem({ state: state!, cookieState, createdAt: started.created_at as string });
       if (early) return back(early);
-      const { data: row } = await db.from("oauth_states").delete().eq("state", state!).eq("connect_link_id", link.id).select(ROW).maybeSingle();
+      const { data: row } = must(await db.from("oauth_states").delete().eq("state", state!).eq("connect_link_id", link.id).select(ROW).maybeSingle());
       if (!row) return back("Sign-in expired, try again");
       return finish(row as Row, state!, code, link.brand_id, back, true);
     }
@@ -69,7 +70,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const sessionUserId = (claims?.claims?.sub as string | undefined) ?? null;
   // Only the person who started it, in the browser that started it, can finish it. Checked before the state is used up.
   if (!sessionUserId || cookieState !== state) return back(callbackProblem({ state, cookieState, rowUserId: null, sessionUserId, createdAt: new Date() }) ?? "Sign-in didn't finish");
-  const { data: row } = await db.from("oauth_states").delete().eq("state", state).eq("network", network).eq("user_id", sessionUserId).is("connect_link_id", null).select(ROW).maybeSingle();
+  const { data: row } = must(await db.from("oauth_states").delete().eq("state", state).eq("network", network).eq("user_id", sessionUserId).is("connect_link_id", null).select(ROW).maybeSingle());
   if (!row) return back("Sign-in expired, try again");
   const problem = callbackProblem({ state, cookieState, rowUserId: row.user_id as string | null, sessionUserId, createdAt: row.created_at as string });
   if (problem) return back(problem);
@@ -85,7 +86,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       const accounts = await p.oauth.exchange({ code: c, verifier: row.verifier ?? "", redirect: redirectFor(network), input });
       if (fromLink && accounts.length) {
         // A connect link only adds to its own brand: an account already in another brand of the workspace stays there.
-        const { data: taken } = await db.from("channels").select("brand_id").eq("workspace_id", row.workspace_id).eq("network", network).in("account_id", accounts.map((a) => a.accountId));
+        const { data: taken } = must(await db.from("channels").select("brand_id").eq("workspace_id", row.workspace_id).eq("network", network).in("account_id", accounts.map((a) => a.accountId)));
         if ((taken ?? []).some((t) => t.brand_id !== brandId)) return done("This account is already connected somewhere else");
       }
       await saveAccounts(row.workspace_id, network as NetworkId, accounts, brandId);

@@ -1,4 +1,4 @@
-import { AuthError, PostError, call, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { failure, Refused, certain, AuthError, PostError, call, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // Vimeo: OAuth 2 + API 3.4. The video goes up with tus (our file links last an hour; a pull upload needs a link
 // that works for 24). Tokens from sign-in don't expire, so there is no refresh. Uploading needs the app to have
@@ -63,7 +63,7 @@ async function tus(link: string, bytes: Buffer, from = 0): Promise<void> {
     body: new Uint8Array(piece),
     signal: AbortSignal.timeout(CHUNK_TIMEOUT),
   });
-  if (res.status !== NO_CONTENT && !res.ok) throw new Error(`Vimeo upload: ${res.status} ${(await res.text()).slice(0, ERROR_TEXT)}`);
+  if (res.status !== NO_CONTENT && !res.ok) throw failure(res.status, `Vimeo upload: ${res.status} ${(await res.text()).slice(0, ERROR_TEXT)}`);
   const at = Number(res.headers.get("Upload-Offset"));
   if (!Number.isFinite(at) || at <= from) throw new Error("Vimeo upload: the upload didn't move forward; will retry");
   return tus(link, bytes, at);
@@ -80,11 +80,13 @@ async function upload(s: Secret, m: MediaFile, p: Publishable): Promise<Video> {
   );
   if (!v.upload?.upload_link) throw new Error("Vimeo upload: no upload link came back");
   try {
+    await p.sending?.();
     await tus(v.upload.upload_link, bytes);
   } catch (e) {
     // The empty video would stay on the account and a retry would add another: take it away first.
-    await remove(s, idOf(v.uri)).catch(() => undefined);
-    throw e;
+    const removed = await remove(s, idOf(v.uri)).then(() => true, () => false);
+    if (!removed || certain(e)) throw e;
+    throw new Refused(e instanceof Error ? e.message : String(e));
   }
   return v;
 }

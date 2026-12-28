@@ -1,5 +1,5 @@
 import { toHtml } from "./wordpress";
-import { AuthError, PostError, call, form, type Account, type Provider, type Publishable, type Secret } from "./types";
+import { Refused, AuthError, PostError, call, form, type Account, type Provider, type Publishable, type Secret } from "./types";
 
 // Shopify blog articles through the Admin GraphQL API. Two ways in, both made by the store's owner:
 // - an app from the Dev Dashboard (Shopify's way since 2026): its client ID and secret buy a token that lasts a day
@@ -35,7 +35,7 @@ export async function gql<T>(shop: string, token: string, query: string, variabl
   if (r.errors?.length) {
     const errs = typeof r.errors === "string" ? [{ message: r.errors }] : r.errors;
     const msg = errs.map((e) => e.message).join("; ");
-    if (errs.some((e) => e.extensions?.code === "THROTTLED")) throw new Error(`${what}: ${msg}`);
+    if (errs.some((e) => e.extensions?.code === "THROTTLED")) throw new Refused(`${what}: ${msg}`);
     if (errs.some((e) => e.extensions?.code === "ACCESS_DENIED")) throw new PostError(`${what}: give the app the write_content scope`);
     throw new PostError(`${what}: ${msg}`);
   }
@@ -135,6 +135,7 @@ export const shopify: Provider = {
   publish: async (s, _accountId, p) => {
     const m = p.media[0];
     const article = { ...articleInput(p, String(s.extra.store ?? "Admin")), blogId: String(s.extra.blog), ...(m ? { image: { url: m.url, altText: m.alt?.trim() || null } } : {}) };
+    await p.sending?.();
     const r = await gql<{ articleCreate: { article: Article | null; userErrors: UserError[] } }>(shopIn(s), s.accessToken, CREATE, { article }, "Shopify article");
     userErrors("Shopify article", r.articleCreate.userErrors);
     const a = r.articleCreate.article;

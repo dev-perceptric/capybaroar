@@ -1,4 +1,4 @@
-import { AuthError, PostError, call, form, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { Refused, AuthError, PostError, call, form, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // Reddit: OAuth (permanent) + the oauth.reddit.com API. Reddit blocks requests without a descriptive User-Agent.
 const API = "https://oauth.reddit.com";
@@ -28,7 +28,7 @@ type Errors = [string, string, string?][];
 function refused(errors: Errors | undefined, what: string) {
   if (!errors?.length) return;
   const msg = errors.map((e) => e[1] || e[0]).join("; ");
-  if (errors.some((e) => e[0] === "RATELIMIT")) throw new Error(`${what}: ${msg}`);
+  if (errors.some((e) => e[0] === "RATELIMIT")) throw new Refused(`${what}: ${msg}`);
   throw new PostError(`${what}: ${msg}`);
 }
 
@@ -219,6 +219,7 @@ export const reddit: Provider = {
     if (p.media.length > 1) {
       const items = [];
       for (const m of p.media) items.push({ caption: (m.alt ?? "").trim().slice(0, 180), outbound_url: "", media_id: (await upload(tok, m)).assetId });
+      await p.sending?.();
       const r = await call<{ json: { errors?: Errors; data?: { id?: string; url?: string } } }>(
         `${API}/api/submit_gallery_post.json`,
         { method: "POST", headers: { ...auth(tok), "Content-Type": "application/json" }, body: JSON.stringify({ ...base, api_type: "json", show_error_list: true, items }) },
@@ -239,6 +240,7 @@ export const reddit: Provider = {
         body.video_poster_url = (await upload(tok, p.cover!)).url;
       } else body.kind = "image";
       if (p.text.trim()) body.text = p.text;
+      await p.sending?.();
       const r = await call<{ json: { errors?: Errors; data?: { websocket_url?: string | null } } }>(`${API}/api/submit`, { method: "POST", headers: auth(tok), body: form(body) }, { what: "Reddit post" });
       refused(r.json?.errors, "Reddit post");
       // Reddit makes the post once the file is processed and says so on a websocket. Nothing may throw after a
@@ -257,6 +259,7 @@ export const reddit: Provider = {
     const link = (p.settings.link ?? "").trim();
     const body: Record<string, string> = { ...base, api_type: "json", resubmit: "true", ...(link ? { kind: "link", url: link } : { kind: "self", text: p.text }) };
     if (link && p.text.trim()) body.text = p.text;
+    await p.sending?.();
     const r = await call<{ json: { errors?: Errors; data?: { id?: string; name?: string; url?: string } } }>(
       `${API}/api/submit`,
       { method: "POST", headers: auth(tok), body: form(body) },

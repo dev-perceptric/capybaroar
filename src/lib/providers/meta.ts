@@ -1,4 +1,4 @@
-import { AuthError, NoAccounts, PostError, call, form, isVideo, qs, sleep, type Account, type InboxBatch, type InboxItem, type InboxQuery, type InboxRef, type MediaFile, type PostStats, type Provider, type Publishable, type Published, type Secret } from "./types";
+import { findSent, AuthError, NoAccounts, PostError, call, form, isVideo, qs, sleep, type Account, type Asked, type InboxBatch, type InboxItem, type InboxQuery, type InboxRef, type MediaFile, type PostStats, type Provider, type Publishable, type Published, type Secret } from "./types";
 
 /** Inbox permissions are asked for only once they are added to the Meta app (META_INBOX=1), so sign-in never breaks. */
 const inboxScopes = () => process.env.META_INBOX === "1";
@@ -49,14 +49,16 @@ async function pages(token: string, fields: string) {
  * { success, post_id }. The id is kept as "story:{post_id}" so stats and delete know it's a Story.
  */
 export const FB_STORY = "story:";
-async function facebookStory(token: string, pageId: string, m: MediaFile): Promise<Published> {
+async function facebookStory(token: string, pageId: string, m: MediaFile, sending?: Publishable["sending"]): Promise<Published> {
   let r: { success?: boolean; post_id?: string | number };
   if (isVideo(m)) {
     const start = await call<{ video_id: string; upload_url: string }>(G(`${pageId}/video_stories`), { method: "POST", body: form({ upload_phase: "start", access_token: token }) }, { what: "Facebook Story" });
     await call(start.upload_url, { method: "POST", headers: { Authorization: `OAuth ${token}`, file_url: m.url } }, { what: "Facebook Story upload" });
+    await sending?.();
     r = await call(G(`${pageId}/video_stories`), { method: "POST", body: form({ upload_phase: "finish", video_id: start.video_id, access_token: token }) }, { what: "Facebook Story" });
   } else {
     const photo = await call<{ id: string }>(G(`${pageId}/photos`), { method: "POST", body: form({ url: m.url, published: "false", access_token: token }) }, { what: "Facebook Story photo" });
+    await sending?.();
     r = await call(G(`${pageId}/photo_stories`), { method: "POST", body: form({ photo_id: photo.id, access_token: token }) }, { what: "Facebook Story" });
   }
   if (!r.success || r.post_id === undefined || r.post_id === null) throw new PostError("Facebook didn't publish the Story");
@@ -64,20 +66,23 @@ async function facebookStory(token: string, pageId: string, m: MediaFile): Promi
 }
 
 async function facebookPost(token: string, pageId: string, p: Publishable): Promise<Published> {
-  if (p.settings.format === "story") return facebookStory(token, pageId, p.media[0]);
+  if (p.settings.format === "story") return facebookStory(token, pageId, p.media[0], p.sending);
   const videos = p.media.filter(isVideo);
   if (p.settings.format === "reel") {
     // Reels: start, upload by URL to rupload, then finish to publish.
     const start = await call<{ video_id: string; upload_url: string }>(G(`${pageId}/video_reels`), { method: "POST", body: form({ upload_phase: "start", access_token: token }) }, { what: "Facebook Reel" });
     await call(start.upload_url, { method: "POST", headers: { Authorization: `OAuth ${token}`, file_url: videos[0].url } }, { what: "Facebook Reel upload" });
+    await p.sending?.(`reel:${start.video_id}`);
     await call(G(`${pageId}/video_reels`), { method: "POST", body: form({ upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description: p.text, access_token: token }) }, { what: "Facebook Reel" });
     return { id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}` };
   }
   if (videos.length) {
+    await p.sending?.();
     const r = await call<{ id: string }>(G(`${pageId}/videos`), { method: "POST", body: form({ file_url: videos[0].url, description: p.text, access_token: token }) }, { what: "Facebook video" });
     return { id: r.id, url: `https://www.facebook.com/${pageId}/videos/${r.id}` };
   }
   if (p.media.length === 1) {
+    await p.sending?.();
     const r = await call<{ id: string; post_id?: string }>(G(`${pageId}/photos`), { method: "POST", body: form({ url: p.media[0].url, caption: p.text, access_token: token }) }, { what: "Facebook photo" });
     const id = r.post_id ?? r.id;
     return { id, url: `https://www.facebook.com/${id}` };
@@ -87,9 +92,40 @@ async function facebookPost(token: string, pageId: string, p: Publishable): Prom
     const r = await call<{ id: string }>(G(`${pageId}/photos`), { method: "POST", body: form({ url: m.url, published: "false", access_token: token }) }, { what: "Facebook photo" });
     attached[`attached_media[${i}]`] = JSON.stringify({ media_fbid: r.id });
   }
+  await p.sending?.();
   const r = await call<{ id: string }>(G(`${pageId}/feed`), { method: "POST", body: form({ message: p.text, access_token: token, ...attached }) }, { what: "Facebook post" });
   return { id: r.id, url: `https://www.facebook.com/${r.id}` };
 }
+
+/** A Facebook post whose answer was lost: a Reel says where it is, anything else is looked for on the Page. Stories can't be. */
+async function facebookOutcome(s: Secret, pageId: string, p: Publishable, asked: Asked): Promise<Published | "none" | null> {
+  if (p.settings.format === "story") return null;
+  const reel = asked.ref?.startsWith("reel:") ? asked.ref.slice(5) : null;
+  if (reel) {
+    const r = await call<{ status?: { publishing_phase?: { status?: string } } }>(G(`${reel}?${qs({ fields: "status", access_token: s.accessToken })}`), {}, { what: "Facebook Reel" });
+    const phase = r.status?.publishing_phase?.status;
+    if (phase === "not_started") return "none";
+    if (phase === "in_progress") throw new Error("Facebook is still working on this Reel");
+    return phase === "complete" ? { id: reel, url: `https://www.facebook.com/reel/${reel}` } : null;
+  }
+  const since = String(Math.floor(asked.at.getTime() / 1000) - 5);
+  const r = await call<{ data?: { id: string; message?: string; created_time: string; permalink_url?: string }[] }>(G(`${pageId}/published_posts?${qs({ fields: "id,message,created_time,permalink_url", since, limit: "10", access_token: s.accessToken })}`), {}, { what: "Facebook posts" });
+  return findSent((r.data ?? []).map((x) => ({ id: x.id, url: x.permalink_url ?? null, text: x.message ?? "", at: new Date(x.created_time) })), p.text, asked.at);
+}
+
+/** What became of a container whose publish answer was lost: null when it's out. */
+async function containerState(url: string, field: "status_code" | "status"): Promise<"none" | null> {
+  const st = (await call<Record<string, string>>(url, {}, { what: "Media processing" }))[field];
+  if (st === "PUBLISHED") return null;
+  if (st === "IN_PROGRESS") throw new Error("Meta is still working on this post");
+  return "none";
+}
+
+/** The published container's post among the newest. Out for sure; without its id when none matches. */
+const among = (list: Parameters<typeof findSent>[0], text: string, since: Date): Published => {
+  const hit = findSent(list, text, since);
+  return hit && hit !== "none" ? hit : { id: "", url: null };
+};
 
 /** A post that was deleted (Meta answers 400 "does not exist") or a stats call this media can't take: no numbers, never a throw. */
 const gone = (e: unknown) => !(e instanceof AuthError) && (e instanceof PostError || (e instanceof Error && /not found|404|does not exist|unsupported get request/i.test(e.message)));
@@ -332,6 +368,7 @@ export const facebook: Provider = {
     }
     return out;
   },
+  outcome: facebookOutcome,
   // DELETE /{post-id} with the Page token (pages_manage_posts). Feed and photo posts are "{page}_{post}", videos and
   // Reels a video id; both delete the same way. Verify: a post that's gone answers 400 "does not exist", not 404, so it
   // shows as failed with Meta's message. Verify: a Story deletes by its post_id the same way (the Stories API
@@ -421,6 +458,14 @@ export const instagram: Provider = {
     if (p.settings.format === "reel") return p.media.length === 1 && isVideo(p.media[0]) ? null : "An Instagram Reel is one video";
     return p.media.length > 10 ? "Instagram takes up to 10 files" : null;
   },
+  outcome: async (s, igId, p, asked) => {
+    if (!asked.ref) return null;
+    const token = s.accessToken;
+    if ((await containerState(G(`${asked.ref}?${qs({ fields: "status_code", access_token: token })}`), "status_code")) === "none") return "none";
+    if (p.settings.format === "story") return { id: "", url: null };
+    const r = await call<{ data?: { id: string; caption?: string; permalink?: string; timestamp: string }[] }>(G(`${igId}/media?${qs({ fields: "id,caption,permalink,timestamp", limit: "10", access_token: token })}`), {}, { what: "Instagram posts" });
+    return among((r.data ?? []).map((x) => ({ id: x.id, url: x.permalink ?? null, text: x.caption ?? "", at: new Date(x.timestamp) })), p.text, asked.at);
+  },
   publish: async (s, igId, p) => {
     const token = s.accessToken;
     const status = (id: string) => G(`${id}?${qs({ fields: "status_code", access_token: token })}`);
@@ -445,6 +490,7 @@ export const instagram: Provider = {
       await ready(status, r.id, "status_code");
       creation = r.id;
     }
+    await p.sending?.(creation);
     const pub = await call<{ id: string }>(G(`${igId}/media_publish`), { method: "POST", body: form({ creation_id: creation, access_token: token }) }, { what: "Instagram publish" });
     // The post is live: from here on, problems go in the note, never a throw (a retry would post twice).
     const out: Published = { id: pub.id, url: null };
@@ -527,6 +573,13 @@ export const threads: Provider = {
     return { accessToken: r.access_token, refreshToken: null, expiresAt: new Date(Date.now() + r.expires_in * 1000) };
   },
   check: (p) => (p.text.length > 500 ? "Threads posts are up to 500 characters" : p.media.length > 20 ? "Threads takes up to 20 files" : null),
+  outcome: async (s, userId, p, asked) => {
+    if (!asked.ref) return null;
+    const token = s.accessToken;
+    if ((await containerState(T(`${asked.ref}?${qs({ fields: "status,error_message", access_token: token })}`), "status")) === "none") return "none";
+    const r = await call<{ data?: { id: string; text?: string; permalink?: string; timestamp: string }[] }>(T(`${userId}/${p.reply ? "replies" : "threads"}?${qs({ fields: "id,text,permalink,timestamp", limit: "10", access_token: token })}`), {}, { what: "Threads posts" });
+    return among((r.data ?? []).map((x) => ({ id: x.id, url: x.permalink ?? null, text: x.text ?? "", at: new Date(x.timestamp) })), p.text, asked.at);
+  },
   publish: async (s, userId, p) => {
     const token = s.accessToken;
     // A thread part answers the part before it.
@@ -552,6 +605,7 @@ export const threads: Provider = {
       await ready(status, r.id, "status");
       creation = r.id;
     }
+    await p.sending?.(creation);
     const pub = await call<{ id: string }>(T(`${userId}/threads_publish`), { method: "POST", body: form({ creation_id: creation, access_token: token }) }, { what: "Threads publish" });
     const link = await call<{ permalink?: string }>(T(`${pub.id}?${qs({ fields: "permalink", access_token: token })}`), {}, { what: "Threads link" }).catch(() => ({ permalink: undefined }));
     return { id: pub.id, url: link.permalink ?? null };

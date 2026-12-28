@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import SUBS from "../../compliance/subprocessors.json";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { open } from "./crypto";
 import { mailReady, sendEmail } from "./alerts";
 import { appUrl } from "./channels";
@@ -14,12 +15,12 @@ const SITE = () => process.env.SITE_URL || "https://capybaroar.com";
 async function recipients(): Promise<{ email: string; unsubscribe: string | null }[]> {
   const db = adminClient();
   const out = new Map<string, string | null>();
-  const { data: owners } = await db.from("members").select("user_id").eq("role", "owner");
+  const { data: owners } = must(await db.from("members").select("user_id").eq("role", "owner"));
   for (const id of [...new Set((owners ?? []).map((o) => o.user_id as string))]) {
     const { data } = await db.auth.admin.getUserById(id);
     if (data.user?.email) out.set(data.user.email.toLowerCase(), null);
   }
-  const { data: subs } = await db.from("subprocessor_subscribers").select("email, unsub_sealed").not("confirmed_at", "is", null).is("unsubscribed_at", null);
+  const { data: subs } = must(await db.from("subprocessor_subscribers").select("email, unsub_sealed").not("confirmed_at", "is", null).is("unsubscribed_at", null));
   for (const s of subs ?? []) {
     try {
       const token = open(s.unsub_sealed as string, `unsub:${s.email}`);
@@ -33,8 +34,8 @@ async function recipients(): Promise<{ email: string; unsubscribe: string | null
 
 async function announce(v: Vendor) {
   const db = adminClient();
-  await db.from("subprocessor_notices").upsert({ vendor_id: v.id, starts: v.starts }, { onConflict: "vendor_id,starts", ignoreDuplicates: true });
-  const { data: sent } = await db.from("subprocessor_notice_sends").select("email_hash").eq("vendor_id", v.id).eq("starts", v.starts!);
+  must(await db.from("subprocessor_notices").upsert({ vendor_id: v.id, starts: v.starts }, { onConflict: "vendor_id,starts", ignoreDuplicates: true }));
+  const { data: sent } = must(await db.from("subprocessor_notice_sends").select("email_hash").eq("vendor_id", v.id).eq("starts", v.starts!));
   const already = new Set((sent ?? []).map((r) => r.email_hash as string));
   const when = new Date(`${v.starts}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   for (const r of await recipients()) {
@@ -48,9 +49,9 @@ async function announce(v: Vendor) {
       href: `${SITE()}/subprocessors`,
     });
     if (!ok) throw new Error(`notice to one address failed for ${v.id}; the next run continues`);
-    await db.from("subprocessor_notice_sends").insert({ vendor_id: v.id, starts: v.starts, email_hash: h });
+    must(await db.from("subprocessor_notice_sends").insert({ vendor_id: v.id, starts: v.starts, email_hash: h }));
   }
-  await db.from("subprocessor_notices").update({ done_at: new Date().toISOString() }).eq("vendor_id", v.id).eq("starts", v.starts!);
+  must(await db.from("subprocessor_notices").update({ done_at: new Date().toISOString() }).eq("vendor_id", v.id).eq("starts", v.starts!));
 }
 
 /** Hourly: sends any notice still due. Stops at the first failed email; the next run picks up from there. */

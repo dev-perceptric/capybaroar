@@ -1,6 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
-import type { MediaFile } from "./providers/types";
+import { must } from "./must";
+import { PostError, type MediaFile } from "./providers/types";
 import { HEAD_BYTES, checkClaim, isUploadPath, isUuid, judgeUpload, mediaFilter, type MediaScope } from "./uploadRules";
 import { THUMB_MIME, keepThumb, renderThumb, storedPaths, thumbPathOf, thumbable, tilePath } from "./thumbRules";
 export type { MediaScope } from "./uploadRules";
@@ -39,7 +40,7 @@ export async function mayUseMedia(workspaceId: string, id: string, scope?: Media
   let q = adminClient().from("media").select("id").eq("workspace_id", workspaceId).eq("id", id);
   const f = mediaFilter(scope);
   if (f) q = q.or(f);
-  const { data } = await q.maybeSingle();
+  const { data } = must(await q.maybeSingle());
   return !!data;
 }
 
@@ -127,7 +128,7 @@ export async function finishUpload(workspaceId: string, userId: string, file: { 
   const { data: found } = await db.storage.from(BUCKET).list(dir, { search: base, limit: 5 });
   const obj = found?.find((f) => f.name === base);
   if (!obj) throw new Error("Upload didn't finish");
-  const { data: had } = await db.from("media").select("id").eq("workspace_id", workspaceId).eq("path", file.path).maybeSingle();
+  const { data: had } = must(await db.from("media").select("id").eq("workspace_id", workspaceId).eq("path", file.path).maybeSingle());
   if (had) return had.id as string;
   const stored = Number((obj.metadata as { size?: unknown } | null)?.size);
   if (!Number.isFinite(stored)) throw new Error("Upload didn't finish");
@@ -179,7 +180,7 @@ export async function makeThumb(workspaceId: string, id: string, path: string, m
 export async function deleteMedia(workspaceId: string, id: string, scope?: MediaScope | null) {
   if (!(await mayUseMedia(workspaceId, id, scope))) throw new Error("File not found");
   const db = adminClient();
-  const { data } = await db.from("media").delete().eq("id", id).eq("workspace_id", workspaceId).select(await withThumb("path")).maybeSingle();
+  const { data } = must(await db.from("media").delete().eq("id", id).eq("workspace_id", workspaceId).select(await withThumb("path")).maybeSingle());
   if (data) await db.storage.from(BUCKET).remove(storedPaths([stored(data)]));
 }
 
@@ -193,9 +194,10 @@ export async function mediaFiles(workspaceId: string, ids: string[]): Promise<Me
   const out: MediaFile[] = [];
   for (const id of ids) {
     const r = byId.get(id);
-    if (!r) throw new Error("A file in this post was deleted");
+    // Trying again won't bring it back.
+    if (!r) throw new PostError("A file in this post was deleted");
     const { data: s, error: e } = await db.storage.from(BUCKET).createSignedUrl(r.path, 3600);
-    if (e || !s) throw new Error(e?.message ?? "Couldn't link a file");
+    if (e || !s) throw /not.?found/i.test(e?.message ?? "") ? new PostError("A file in this post was deleted") : new Error(e?.message ?? "Couldn't link a file");
     out.push({
       url: s.signedUrl,
       mime: r.mime,
@@ -215,7 +217,7 @@ export async function mediaFiles(workspaceId: string, ids: string[]): Promise<Me
 /** Size and type only, for checks before scheduling (no download). */
 export async function mediaInfo(workspaceId: string, ids: string[]): Promise<(MediaFile & { id: string })[]> {
   if (!ids.length) return [];
-  const { data } = await adminClient().from("media").select("id, name, mime, size, alt").eq("workspace_id", workspaceId).in("id", ids);
+  const { data } = must(await adminClient().from("media").select("id, name, mime, size, alt").eq("workspace_id", workspaceId).in("id", ids));
   return (data ?? []).map((r) => ({ id: r.id as string, url: "", mime: r.mime as string, size: Number(r.size), name: r.name as string, alt: r.alt as string | null, bytes: async () => Buffer.alloc(0) }));
 }
 

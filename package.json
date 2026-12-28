@@ -10,6 +10,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "test:db": "tests/db/up.sh up && tsx --test tests/db/*.test.ts; r=$?; tests/db/up.sh down; exit $r",
     "access-review": "node scripts/access-review.mjs",
     "email-templates": "node scripts/email-templates.mjs",
     "chatgpt-plugin": "python3 scripts/chatgpt-plugin.py",

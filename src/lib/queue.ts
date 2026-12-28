@@ -20,11 +20,18 @@ function offsetMinutes(at: Date, timeZone: string): number {
   return Math.round((asUtc - at.getTime()) / 60000);
 }
 
-/** The instant a wall-clock time happens in a zone (handles daylight saving changes). */
+/**
+ * The instant a wall-clock time happens in a zone. When the clocks go back it happens twice: the first one. When they
+ * go forward it never happens: the same distance after the jump (2:30 becomes 3:30).
+ */
 export function zonedInstant(y: number, m: number, d: number, hh: number, mm: number, timeZone: string): Date {
-  const guess = Date.UTC(y, m, d, hh, mm);
-  const first = guess - offsetMinutes(new Date(guess), timeZone) * 60000;
-  return new Date(guess - offsetMinutes(new Date(first), timeZone) * 60000);
+  const wall = Date.UTC(y, m, d, hh, mm);
+  const before = offsetMinutes(new Date(wall - 86400000), timeZone);
+  const after = offsetMinutes(new Date(wall + 86400000), timeZone);
+  const first = new Date(wall - before * 60000);
+  if (before === after || offsetMinutes(first, timeZone) === before) return first;
+  const second = new Date(wall - after * 60000);
+  return offsetMinutes(second, timeZone) === after ? second : first;
 }
 
 /** Today's date in a zone, as year, month (0-based) and day. */

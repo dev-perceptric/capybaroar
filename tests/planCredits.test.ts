@@ -26,7 +26,8 @@ globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
     grants.push(await r.json());
     return json(true);
   }
-  // Everything else (reading the subscription and the plan) is down: the credits still have to arrive.
+  // Everything else (reading the subscription and the plan) is down: the credits still have to arrive, and the answer is
+  // 500 so Stripe sends the event again for the plan.
   return json({ error: { message: "down" } }, 400);
 }) as typeof fetch;
 
@@ -41,13 +42,13 @@ const send = async (session: object) => {
 const credits = { workspace_id: "w1", kind: "credits", credits: "1000" };
 
 test("credits on a plan's first bill are added when it's paid, even if reading the plan fails", async () => {
-  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: credits }), [200, [["w1", "topup:cs_1", 1000, "bought"]]]);
+  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: credits }), [500, [["w1", "topup:cs_1", 1000, "bought"]]]);
 });
 
 test("nothing is added for an unpaid bill, an amount we don't sell or a plan alone", async () => {
-  assert.deepEqual(await send({ mode: "subscription", payment_status: "unpaid", metadata: credits }), [200, []]);
-  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: { ...credits, credits: "1001" } }), [200, []]);
-  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: {} }), [200, []]);
+  assert.deepEqual(await send({ mode: "subscription", payment_status: "unpaid", metadata: credits }), [500, []]);
+  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: { ...credits, credits: "1001" } }), [500, []]);
+  assert.deepEqual(await send({ mode: "subscription", payment_status: "paid", metadata: {} }), [500, []]);
 });
 
 test("a $1 top-up still works on its own", async () => {

@@ -1,4 +1,4 @@
-import { AuthError, NotFound, PostError, type Account, type Provider, type Publishable, type Secret } from "./types";
+import { failure, AuthError, NotFound, PostError, type Account, type Provider, type Publishable, type Secret } from "./types";
 
 // Hashnode through its GraphQL API (gql.hashnode.com) with the person's Personal Access Token (Account settings,
 // Developer, Generate new token), sent as the Authorization header with no prefix. The text goes out as Markdown.
@@ -46,7 +46,7 @@ export async function gql<T>(token: string, query: string, variables: Record<str
     throw new Error(msg);
   }
   if (res.status === UNAUTHORIZED) throw new AuthError(`${what}: ${res.status}`);
-  if (!res.ok || !body?.data) throw new Error(`${what}: ${res.status} ${res.statusText}`.trim());
+  if (!res.ok || !body?.data) throw failure(res.ok ? 500 : res.status, `${what}: ${res.status} ${res.statusText}`.trim());
   return body.data;
 }
 
@@ -147,6 +147,7 @@ export const hashnode: Provider = {
     const why = problem(p);
     if (why) throw new PostError(why);
     const input = { ...postInput(p), publicationId: publicationOf(s) };
+    await p.sending?.();
     const r = await gql<{ publishPost: { post: { id: string; url?: string } } }>(s.accessToken, "mutation($input: PublishPostInput!) { publishPost(input: $input) { post { id url } } }", { input }, "Hashnode post");
     return { id: r.publishPost.post.id, url: r.publishPost.post.url ?? null };
   },

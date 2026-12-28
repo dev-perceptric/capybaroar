@@ -1,14 +1,18 @@
 import "server-only";
 import { hostname } from "node:os";
 import { adminClient } from "./supabase/server";
-import { readSecret, writeSecret } from "./channels";
+import { freshSecret } from "./channels";
+import { must, soft } from "./must";
 import { mediaFiles } from "./media";
 import { settlePost } from "./posts";
 import { providerOf } from "./providers";
-import { AuthError, type Provider, type Published, type Secret } from "./providers/types";
+import { AuthError, type Published } from "./providers/types";
 import { takesThread } from "./networks";
 import { threadOf, type StoredPart } from "./thread";
-import { STATS_AFTER_MIN, runDue, runInbox, runJob, type Job, type Store, type TargetCtx } from "./publisher";
+import { STATS_AFTER_MIN, runInbox, runJob, type Sending, type Job, type Store, type TargetCtx } from "./publisher";
+import { fillPool, newPool } from "./api/hookPool";
+import { rescuePosts } from "./rescue";
+import { reconcilePlans } from "./reconcile";
 import { enqueue } from "./jobs";
 import { sendAlert } from "./alerts";
 import { deliverDue, emit, pruneDeliveries } from "./webhooks";
@@ -25,7 +29,7 @@ import { pruneOld } from "./prune";
 import { sendSubprocessorNotices } from "./subprocessorNotices";
 import { runDataExport } from "./exports";
 
-// Runs inside the web server: every 15 seconds it publishes due posts and runs Inbox reads, every 10 minutes it
+// Runs inside the web server: every 15 seconds it publishes due posts (several at once) and runs Inbox reads, every 10 minutes it
 // queues an Inbox read for each channel that has one, and once an hour it refreshes tokens that expire soon and
 // records follower counts. Every server runs this: jobs are claimed under a lock (and kept locked while they run),
 // and the 10-minute and hourly work goes to whichever server takes that period's turn (ops.ts).
@@ -35,8 +39,6 @@ const held = new HeldJobs();
 const heldInbox = new HeldJobs();
 // Data exports run on their own claim and loop (037_exports.sql), one at a time.
 const heldExports = new HeldJobs();
-
-const canRefresh = (p: Provider, s: Secret) => (p.refreshable ? p.refreshable(s) : Boolean(s.refreshToken));
 
 type Row = {
   id: string;
@@ -49,6 +51,7 @@ type Row = {
   text: string | null;
   settings: Record<string, string> | null;
   parts: Published[] | null;
+  sending: Sending | null;
   posts: { text: string; media_ids: string[]; status: string; thread: StoredPart[] | null };
   channels: { network: string; account_id: string; name: string; status: string };
 };
@@ -69,21 +72,22 @@ export const supabaseStore: Store = {
     return (data ?? []) as Job[];
   },
   async jobDone(id, error) {
+    must(await adminClient().from("jobs").update({ done_at: new Date().toISOString(), locked_at: null, last_error: error }).eq("id", id));
     held.release(id);
     heldInbox.release(id);
-    await adminClient().from("jobs").update({ done_at: new Date().toISOString(), locked_at: null, last_error: error }).eq("id", id);
   },
   async jobRetry(id, runAfter, error) {
+    must(await adminClient().from("jobs").update({ run_after: runAfter.toISOString(), locked_at: null, last_error: error }).eq("id", id));
     held.release(id);
     heldInbox.release(id);
-    await adminClient().from("jobs").update({ run_after: runAfter.toISOString(), locked_at: null, last_error: error }).eq("id", id);
   },
   async target(id) {
-    const { data } = await adminClient()
+    // A failed read throws: taken for "deleted", the job would end and the post never go out.
+    const { data } = must(await adminClient()
       .from("post_targets")
-      .select("id, status, remote_id, deleted_at, post_id, workspace_id, channel_id, text, settings, parts, posts(text, media_ids, status, thread), channels(network, account_id, name, status)")
+      .select("id, status, remote_id, deleted_at, post_id, workspace_id, channel_id, text, settings, parts, sending, posts(text, media_ids, status, thread), channels(network, account_id, name, status)")
       .eq("id", id)
-      .maybeSingle();
+      .maybeSingle());
     if (!data) return null;
     const r = data as unknown as Row;
     return {
@@ -104,17 +108,20 @@ export const supabaseStore: Store = {
       deletedAt: r.deleted_at,
       thread: takesThread(r.channels.network) ? threadOf(r.posts.thread) : [],
       parts: r.parts ?? [],
+      sending: r.sending,
     };
   },
-  async publishing(t) {
-    const db = adminClient();
-    await db.from("posts").update({ status: "publishing" }).eq("id", t.postId).eq("status", "scheduled");
-    await db.from("post_targets").update({ status: "publishing", error: null }).eq("id", t.id);
+  async publishing(t, jobId) {
+    const { data } = must(await adminClient().rpc("begin_send", { tid: t.id, job: jobId ?? null }));
+    return Boolean(data);
+  },
+  async sending(t, mark) {
+    must(await adminClient().from("post_targets").update({ sending: mark }).eq("id", t.id));
   },
   async published(t, out) {
     const { error } = await adminClient()
       .from("post_targets")
-      .update({ status: "published", remote_id: out.id, url: out.url ?? null, note: out.note ?? null, error: null, published_at: new Date().toISOString() })
+      .update({ status: "published", sending: null, unsure: false, remote_id: out.id || null, url: out.url ?? null, note: out.note ?? null, error: null, published_at: new Date().toISOString() })
       .eq("id", t.id);
     if (error) throw new Error(error.message);
   },
@@ -125,27 +132,28 @@ export const supabaseStore: Store = {
     const parts = ((data?.parts as Published[] | null) ?? []).slice(0, index);
     // Only the part after the last saved one: a repeat of a saved part changes nothing.
     if (parts.length !== index) throw new Error(`Thread part ${index + 2} is out of order`);
-    const { error } = await db.from("post_targets").update({ parts: [...parts, { id: out.id, url: out.url ?? null }] }).eq("id", t.id);
+    const { error } = await db.from("post_targets").update({ parts: [...parts, { id: out.id, url: out.url ?? null }], sending: null }).eq("id", t.id);
     if (error) throw new Error(error.message);
   },
   async threadStopped(t, error) {
-    await adminClient().from("post_targets").update({ note: error }).eq("id", t.id);
+    must(await adminClient().from("post_targets").update({ note: error, sending: null }).eq("id", t.id));
   },
   async retrying(targetId, error) {
-    await adminClient().from("post_targets").update({ status: "pending", error }).eq("id", targetId).neq("status", "published");
+    must(await adminClient().from("post_targets").update({ status: "pending", error }).eq("id", targetId).in("status", ["pending", "publishing"]));
   },
-  async failed(targetId, error) {
-    const { data } = await adminClient().from("post_targets").update({ status: "failed", error }).eq("id", targetId).neq("status", "published").select("id").maybeSingle();
+  async failed(targetId, error, unsure = false) {
+    // An unsure one keeps when it was asked, for its time if it turns out to be there.
+    const { data } = must(await adminClient().from("post_targets").update({ status: "failed", error, unsure, ...(unsure ? {} : { sending: null }) }).eq("id", targetId).in("status", ["pending", "publishing"]).select("id").maybeSingle());
     return data ? supabaseStore.target(targetId) : null;
   },
   async reconnect(channelId) {
     // Webhooks hear about it once, when the channel changes, not on every try that finds it signed out.
-    const { data } = await adminClient().from("channels").update({ status: "reconnect" }).eq("id", channelId).neq("status", "reconnect").select("id, workspace_id, name, network, brand_id");
+    const { data } = soft("channel reconnect", await adminClient().from("channels").update({ status: "reconnect" }).eq("id", channelId).neq("status", "reconnect").select("id, workspace_id, name, network, brand_id"));
     for (const c of data ?? []) await emit(c.workspace_id as string, "channel.reconnect", { channel_id: c.id, channel_name: c.name, network: c.network, brand_id: c.brand_id });
     await partnerChannelEvent("channel.lost", (data ?? []) as { id: string; workspace_id: string; brand_id: string | null; network: string; name: string }[]);
   },
   async event(type, t, extra) {
-    const { data: p } = await adminClient().from("posts").select("brand_id").eq("id", t.postId).maybeSingle();
+    const { data: p } = must(await adminClient().from("posts").select("brand_id").eq("id", t.postId).maybeSingle());
     await emit(t.workspaceId, type, {
       post_id: t.postId,
       brand_id: (p?.brand_id as string | null | undefined) ?? null,
@@ -156,15 +164,7 @@ export const supabaseStore: Store = {
     });
   },
   settle: settlePost,
-  async secret(channelId, p) {
-    const s = await readSecret(channelId);
-    if (p.refresh && canRefresh(p, s) && s.expiresAt && s.expiresAt.getTime() < Date.now() + 5 * 60000) {
-      const next = await p.refresh(s);
-      await writeSecret(channelId, next);
-      return { ...s, accessToken: next.accessToken, refreshToken: next.refreshToken ?? null, expiresAt: next.expiresAt ?? null };
-    }
-    return s;
-  },
+  secret: (channelId, p) => freshSecret(channelId, p),
   media: mediaFiles,
   alert: (kind: "post_failed" | "reconnect", t: TargetCtx, error: string) => sendAlert(kind, t, error),
   async statsLater(t) {
@@ -191,7 +191,7 @@ export const supabaseStore: Store = {
     if (error) throw new Error(error.message);
   },
   async inboxChannel(id) {
-    const { data } = await adminClient().from("channels").select("id, workspace_id, network, account_id, name, status, inbox_state(cursor, fetched_at)").eq("id", id).maybeSingle();
+    const { data } = must(await adminClient().from("channels").select("id, workspace_id, network, account_id, name, status, inbox_state(cursor, fetched_at)").eq("id", id).maybeSingle());
     if (!data) return null;
     const st = one(data.inbox_state as { cursor: string | null; fetched_at: string | null } | { cursor: string | null; fetched_at: string | null }[] | null);
     return {
@@ -263,40 +263,71 @@ export const supabaseStore: Store = {
     if (error) throw new Error(error.message);
   },
   async inboxError(channelId, error) {
-    await adminClient().from("inbox_state").upsert({ channel_id: channelId, error: error.slice(0, 500) });
+    must(await adminClient().from("inbox_state").upsert({ channel_id: channelId, error: error.slice(0, 500) }));
   },
   report: runReport,
   deleteWorkspace: runWorkspaceDelete,
   dataExport: runDataExport,
 };
 
-const BATCH = 5;
+/** Posts going out side by side, and videos in a line of their own: a long upload takes one of its own places, never
+ *  everyone's. Few, since each holds its files in memory. */
+const LINES = [
+  { big: false, slots: 8 },
+  { big: true, slots: 2 },
+];
+let stopping = false;
 let started = false;
 export function startRunner() {
   if (started) return;
   started = true;
-  let busy = false;
-  const tick = async () => {
-    if (busy) return;
-    busy = true;
-    try {
-      // A full batch means more are due (posts at a popular time): keep going for up to a minute instead of waiting
-      // 15 seconds per batch of 5.
-      const until = Date.now() + 60000;
-      while ((await runDue(supabaseStore, providerOf, WORKER, BATCH)) === BATCH && Date.now() < until);
-    } catch (e) {
-      console.error("runner:", e);
-      void trackError(e, "runner: publish");
-    } finally {
-      held.clear();
-      busy = false;
-    }
-  };
-  setInterval(tick, 15000);
-  void tick();
+  // A deploy stops the server: finish what's running, take nothing new. The next server takes what's left.
+  process.once("SIGTERM", () => (stopping = true));
+  for (const { big, slots } of LINES) {
+    const pool = newPool();
+    let busy = false;
+    const tick = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        await fillPool(pool, {
+          slots,
+          budgetMs: 60000,
+          claim: async (n) => {
+            if (stopping) return [];
+            const { data } = must(await adminClient().rpc("claim_publish_jobs", { worker: WORKER, n, big }));
+            const jobs = (data ?? []) as Job[];
+            held.hold(jobs.map((j) => j.id));
+            return jobs;
+          },
+          // Let go of the lock however it ends: a job that couldn't even be put back is taken up again in 10 minutes.
+          work: (job) => runJob(supabaseStore, providerOf, job).finally(() => held.release(job.id)),
+          failed: (job, e) => {
+            console.error(`job ${job.id}:`, e instanceof Error ? e.message : e);
+            void trackError(e, "runner: job");
+          },
+        });
+      } catch (e) {
+        console.error("runner:", e);
+        void trackError(e, "runner: publish");
+      } finally {
+        busy = false;
+      }
+    };
+    setInterval(tick, 15000);
+    void tick();
+  }
+  // Late and stuck posts, and what customers paid for against what they have (rescue.ts, reconcile.ts).
+  const rescue = () =>
+    onePerPeriod(opsStore, "rescue", 270, 600, WORKER, () => rescuePosts(supabaseStore)).catch((e) => {
+      console.error("rescue:", e instanceof Error ? e.message : e);
+      void trackError(e, "runner: rescue");
+    });
+  setInterval(rescue, 300000);
+  setTimeout(rescue, 90000);
   let reading = false;
   const read = async () => {
-    if (reading) return;
+    if (reading || stopping) return;
     reading = true;
     try {
       await runInbox(supabaseStore, providerOf, WORKER);
@@ -396,6 +427,10 @@ export function startRunner() {
         console.error("credits sweep:", e instanceof Error ? e.message : e);
         void trackError(e, "runner: credits sweep");
       });
+      await reconcilePlans().catch((e) => {
+        console.error("plans:", e instanceof Error ? e.message : e);
+        void trackError(e, "runner: plans");
+      });
       // What's past its keep time (retention.ts).
       await pruneOld().catch((e) => {
         console.error("prune:", e instanceof Error ? e.message : e);
@@ -468,7 +503,7 @@ export async function queueInbox() {
   const slow = want.filter((c) => (providerOf(c.network)!.inbox!.every ?? 10) > 10);
   const lastRead = new Map<string, number>();
   for (let i = 0; i < slow.length; i += 200) {
-    const { data } = await db.from("inbox_state").select("channel_id, fetched_at").in("channel_id", slow.slice(i, i + 200).map((c) => c.id));
+    const { data } = must(await db.from("inbox_state").select("channel_id, fetched_at").in("channel_id", slow.slice(i, i + 200).map((c) => c.id)));
     for (const r of data ?? []) if (r.fetched_at) lastRead.set(r.channel_id as string, new Date(r.fetched_at as string).getTime());
   }
   const due = (c: { id: string; network: string }) => Date.now() - (lastRead.get(c.id) ?? 0) >= ((providerOf(c.network)!.inbox!.every ?? 10) - 1) * 60000;
@@ -478,32 +513,30 @@ export async function queueInbox() {
     if (e) throw new Error(e.message);
   }
   // Finished reads are only history: keep an hour of them.
-  await db.from("jobs").delete().eq("kind", "inbox").lt("done_at", new Date(Date.now() - 3600000).toISOString());
+  must(await db.from("jobs").delete().eq("kind", "inbox").lt("done_at", new Date(Date.now() - 3600000).toISOString()));
 }
 
 /** Hourly: refresh tokens that expire within a week, and record today's follower counts. */
 export async function upkeep() {
   const db = adminClient();
-  const { data: chans } = await db.from("channels").select("id, workspace_id, network, account_id, name, status, brand_id").eq("status", "active");
+  const { data: chans } = must(await db.from("channels").select("id, workspace_id, network, account_id, name, status, brand_id").eq("status", "active"));
   const today = new Date().toISOString().slice(0, 10);
-  const { data: done } = await db.from("metrics").select("channel_id").eq("day", today);
+  const { data: done } = must(await db.from("metrics").select("channel_id").eq("day", today));
   const counted = new Set((done ?? []).map((r) => r.channel_id));
   for (const c of chans ?? []) {
     const p = providerOf(c.network);
     if (!p) continue;
     try {
-      const s = await readSecret(c.id);
-      if (p.refresh && canRefresh(p, s) && s.expiresAt && s.expiresAt.getTime() < Date.now() + 7 * 86400000) await writeSecret(c.id, await p.refresh(s));
+      const secret = await freshSecret(c.id, p, 7 * 86400000);
       if ((p.profile || p.followers) && !counted.has(c.id)) {
-        const secret = await readSecret(c.id);
         const now = p.profile ? await p.profile(secret, c.account_id) : null;
-        if (now) await db.from("channels").update({ name: now.name, username: now.username, avatar: now.avatar }).eq("id", c.id);
+        if (now) must(await db.from("channels").update({ name: now.name, username: now.username, avatar: now.avatar }).eq("id", c.id));
         const followers = p.profile ? (now?.followers ?? null) : await p.followers!(secret, c.account_id);
-        if (followers != null) await db.from("metrics").upsert({ channel_id: c.id, workspace_id: c.workspace_id, day: today, followers });
+        if (followers != null) must(await db.from("metrics").upsert({ channel_id: c.id, workspace_id: c.workspace_id, day: today, followers }));
       }
     } catch (e) {
       if (e instanceof AuthError) {
-        await db.from("channels").update({ status: "reconnect" }).eq("id", c.id);
+        soft("channel reconnect", await db.from("channels").update({ status: "reconnect" }).eq("id", c.id));
         await partnerChannelEvent("channel.lost", [{ id: c.id, workspace_id: c.workspace_id, brand_id: c.brand_id, network: c.network, name: c.name }]);
         await sendAlert("reconnect", { channelId: c.id, workspaceId: c.workspace_id, channelName: c.name, network: c.network } as TargetCtx, e.message);
       }

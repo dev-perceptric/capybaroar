@@ -82,6 +82,7 @@ export const telegram: Provider = {
   },
   publish: async (s: Secret, chatId, p) => {
     const url = (id: number) => link(chatId, s.extra?.username, id);
+    await p.sending?.();
     if (!p.media.length) {
       const m = await tg<Message>("sendMessage", { chat_id: chatId, text: p.text, link_preview_options: { is_disabled: false } }, "Telegram post");
       return { id: String(m.message_id), url: url(m.message_id) };

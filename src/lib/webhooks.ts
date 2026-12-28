@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { hostname } from "node:os";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { open as unseal, seal } from "./crypto";
 import { HOOK_TIMEOUT_MS, HOOK_TRIES, MAX_HOOKS, afterDelivery, afterTry, partnerBody, sign, standardHeaders, standardKey, type HookEvent, type PartnerEvent } from "./api/hookRules";
 import { BlockedAddress, safeRequest } from "./api/fetchSafe";
@@ -37,7 +38,7 @@ export async function listWebhooks(workspaceId: string): Promise<WebhookRow[]> {
 /** Add a webhook. Its signing secret comes back once. */
 export async function createWebhook(workspaceId: string, userId: string, url: URL, events: string[]): Promise<{ webhook: WebhookRow; secret: string }> {
   const db = adminClient();
-  const { count } = await db.from("webhooks").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("kind", "workspace");
+  const { count } = must(await db.from("webhooks").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("kind", "workspace"));
   if ((count ?? 0) >= MAX_HOOKS) throw new Error(`A workspace can have up to ${MAX_HOOKS} webhooks. Delete one first.`);
   const secret = `whsec_${randomBytes(24).toString("base64url")}`;
   const { data, error } = await db.from("webhooks").insert({ workspace_id: workspaceId, created_by: userId, url: url.toString(), events, secret: seal(secret) }).select(COLS).single();
@@ -68,7 +69,7 @@ const body = (type: string, workspaceId: string, data: Record<string, unknown>) 
 
 /** Send a ping to one webhook now, whatever events it has, to check the URL works. */
 export async function testWebhook(workspaceId: string, id: string) {
-  const { data: h } = await adminClient().from("webhooks").select("id").eq("id", id).eq("workspace_id", workspaceId).eq("kind", "workspace").maybeSingle();
+  const { data: h } = must(await adminClient().from("webhooks").select("id").eq("id", id).eq("workspace_id", workspaceId).eq("kind", "workspace").maybeSingle());
   if (!h) throw new Error("Webhook not found");
   const b = body("ping", workspaceId, { message: "A test from Capybaroar" });
   const { error } = await adminClient().from("webhook_deliveries").insert({ webhook_id: id, workspace_id: workspaceId, event: "ping", event_id: b.id, body: b.text, max_attempts: 1 });
@@ -108,7 +109,7 @@ export async function setPartnerHook(workspaceId: string, userId: string, url: U
   standardKey(secret);
   const db = adminClient();
   const row = { url: url.toString(), events: ["channel.connected", "channel.lost"], secret: seal(secret), enabled: true, failures: 0, last_status: null, last_error: null };
-  const { data: had } = await db.from("webhooks").select("id").eq("workspace_id", workspaceId).eq("kind", "partner").maybeSingle();
+  const { data: had } = must(await db.from("webhooks").select("id").eq("workspace_id", workspaceId).eq("kind", "partner").maybeSingle());
   const { data, error } = had
     ? await db.from("webhooks").update(row).eq("id", had.id).select(`id, ${PARTNER_COLS}`).single()
     : await db.from("webhooks").insert({ ...row, workspace_id: workspaceId, created_by: userId, kind: "partner" }).select(`id, ${PARTNER_COLS}`).single();
@@ -144,9 +145,9 @@ type Delivery = { id: number; webhook_id: string; event: string; event_id: strin
 
 async function deliverOne(d: Delivery) {
   const db = adminClient();
-  const { data: h } = await db.from("webhooks").select("url, secret, enabled, failures, kind").eq("id", d.webhook_id).maybeSingle();
+  const { data: h } = must(await db.from("webhooks").select("url, secret, enabled, failures, kind").eq("id", d.webhook_id).maybeSingle());
   if (!h || (!h.enabled && d.event !== "ping")) {
-    await db.from("webhook_deliveries").update({ done_at: new Date().toISOString(), locked_at: null, error: "The webhook is off or was deleted" }).eq("id", d.id);
+    must(await db.from("webhook_deliveries").update({ done_at: new Date().toISOString(), locked_at: null, error: "The webhook is off or was deleted" }).eq("id", d.id));
     return;
   }
   let status: number | null = null;
@@ -171,22 +172,22 @@ async function deliverOne(d: Delivery) {
   const tries = Math.min(d.max_attempts, HOOK_TRIES);
   const now = new Date().toISOString();
   if (!next.done && d.attempts < tries) {
-    await db.from("webhook_deliveries").update({ run_after: new Date(Date.now() + next.waitMs).toISOString(), locked_at: null, status, error }).eq("id", d.id);
-    await db.from("webhooks").update({ last_status: status, last_error: error }).eq("id", d.webhook_id);
+    must(await db.from("webhook_deliveries").update({ run_after: new Date(Date.now() + next.waitMs).toISOString(), locked_at: null, status, error }).eq("id", d.id));
+    must(await db.from("webhooks").update({ last_status: status, last_error: error }).eq("id", d.webhook_id));
     return;
   }
   const ok = next.done && next.ok;
-  await db.from("webhook_deliveries").update({ done_at: now, locked_at: null, status, error }).eq("id", d.id);
+  must(await db.from("webhook_deliveries").update({ done_at: now, locked_at: null, status, error }).eq("id", d.id));
   // A test ping says how the URL answered, without counting toward turning the webhook off.
   if (d.event === "ping") {
-    await db.from("webhooks").update({ last_status: status, last_error: error, ...(ok ? { last_delivered_at: now } : {}) }).eq("id", d.webhook_id);
+    must(await db.from("webhooks").update({ last_status: status, last_error: error, ...(ok ? { last_delivered_at: now } : {}) }).eq("id", d.webhook_id));
     return;
   }
   const f = afterDelivery(h.failures as number, ok);
-  await db
+  must(await db
     .from("webhooks")
     .update({ failures: f.failures, last_status: status, last_error: error, ...(ok ? { last_delivered_at: now } : {}), ...(f.off ? { enabled: false } : {}) })
-    .eq("id", d.webhook_id);
+    .eq("id", d.webhook_id));
 }
 
 const pool = newPool();
@@ -213,5 +214,5 @@ export async function deliverDue(n = 10): Promise<number> {
 
 /** Finished deliveries are history: keep a week. */
 export async function pruneDeliveries() {
-  await adminClient().from("webhook_deliveries").delete().lt("done_at", new Date(Date.now() - 7 * 86400000).toISOString());
+  must(await adminClient().from("webhook_deliveries").delete().lt("done_at", new Date(Date.now() - 7 * 86400000).toISOString()));
 }

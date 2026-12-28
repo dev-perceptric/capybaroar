@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { hashToken, newToken, seal } from "./crypto";
 import { sendEmail } from "./alerts";
 import { appUrl } from "./channels";
@@ -16,7 +17,7 @@ export async function subscribe(email: string, ip: string): Promise<"sent" | "li
   ]);
   if (wait) return "limited";
   const db = adminClient();
-  const { data: had } = await db.from("subprocessor_subscribers").select("id, confirmed_at, unsubscribed_at").eq("email", email).maybeSingle();
+  const { data: had } = must(await db.from("subprocessor_subscribers").select("id, confirmed_at, unsubscribed_at").eq("email", email).maybeSingle());
   if (had?.confirmed_at && !had.unsubscribed_at) return "sent";
   const confirm = newToken();
   if (had) {

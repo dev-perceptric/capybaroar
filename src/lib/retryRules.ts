@@ -2,7 +2,7 @@
 // posts.ts, so a retry passes the same plan, settings, brand and approval checks as saving the post in the calendar.
 
 /** A post's state as far as a retry cares. */
-export type RetrySource = { status: string; post_targets: { channel_id: string; status: string }[] };
+export type RetrySource = { status: string; post_targets: { channel_id: string; status: string; unsure?: boolean }[] };
 
 /** "conflict": nothing to retry now. "invalid_request": a channel that isn't in the post. */
 export class RetryError extends Error {
@@ -14,13 +14,18 @@ export class RetryError extends Error {
   }
 }
 
+export const UNSURE = "This post may already be out: the network never answered. Look there first, then open the post in Capybaroar and say whether it's there.";
+
 /** Posts with channels that failed: all of them failed, or some went out and some failed. */
 export const RETRYABLE = ["failed", "partial"];
 
 /** The channels to send again: every failed one, or the picked ones, which must be in the post and have failed. */
 export function retryChannels(p: RetrySource, picked: string[] | null): string[] {
   if (!RETRYABLE.includes(p.status)) throw new RetryError("conflict", `Only a post that failed can be retried. This one is ${p.status}.`);
-  const failed = p.post_targets.filter((t) => t.status === "failed").map((t) => t.channel_id);
+  // One that may already be out is never sent again until a person has looked (answerUnsure in posts.ts).
+  const unsure = p.post_targets.filter((t) => t.unsure).map((t) => t.channel_id);
+  const failed = p.post_targets.filter((t) => t.status === "failed" && !t.unsure).map((t) => t.channel_id);
+  if (picked ? picked.some((c) => unsure.includes(c)) : !failed.length && unsure.length) throw new RetryError("conflict", UNSURE);
   if (!failed.length) throw new RetryError("conflict", "This post has no failed channels");
   if (!picked) return failed;
   const inPost = new Set(p.post_targets.map((t) => t.channel_id));

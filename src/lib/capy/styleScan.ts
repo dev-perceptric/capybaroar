@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { safeGet } from "../api/fetchSafe";
 import { sniffMime } from "../api/net";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
 import { FONTS, FONT_IDS, MAX_LOGO, cleanStyle, cssColors, cssFonts, cssTokens, pageAssets, themeColor, type BrandStyle } from "./styleRules";
 
 // Reads a brand's look from its website: the home page, up to 3 more pages and up to 10 stylesheets, all through
@@ -155,10 +156,10 @@ export async function scanStyle(website: string): Promise<{ style: BrandStyle; t
 /** A brand's saved style and website, or nulls. */
 export async function brandStyleOf(workspaceId: string, brandId: string | null): Promise<{ name: string; website: string | null; style: BrandStyle | null }> {
   if (!brandId) {
-    const { data } = await adminClient().from("workspaces").select("name").eq("id", workspaceId).maybeSingle();
+    const { data } = must(await adminClient().from("workspaces").select("name").eq("id", workspaceId).maybeSingle());
     return { name: (data?.name as string) ?? "", website: null, style: null };
   }
-  const { data } = await adminClient().from("brands").select("name, website, style").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("brands").select("name, website, style").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle());
   return { name: (data?.name as string) ?? "", website: (data?.website as string | null) ?? null, style: data?.style ? cleanStyle(data.style) : null };
 }
 

@@ -1,4 +1,4 @@
-import { AuthError, NoAccounts, PostError, call, form, isVideo, qs, type Account, type InboxItem, type MediaFile, type PostStats, type Provider, type Publishable, type Secret } from "./types";
+import { failure, AuthError, NoAccounts, PostError, call, form, isVideo, qs, type Account, type InboxItem, type MediaFile, type PostStats, type Provider, type Publishable, type Secret } from "./types";
 import { forget, pfmId, pfmOauth, postForMeOn, profileThrough, publishThrough, statsThrough, withGoogle } from "./postforme";
 import { captionsProblem, isPlaylistId, tagList, tagsProblem } from "../youtubeRules";
 
@@ -32,7 +32,7 @@ async function send(url: string, init: RequestInit, what: string, timeout = 6000
   const msg = `${what}: ${res.status} ${(await res.text()).slice(0, 300)}`;
   if (res.status === 401) throw new AuthError(msg);
   if (res.status === 400 || res.status === 403 || res.status === 422) throw new PostError(msg);
-  throw new Error(msg);
+  throw failure(res.status, msg);
 }
 
 type YtComment = { id: string; snippet: { authorDisplayName?: string; authorProfileImageUrl?: string; authorChannelUrl?: string; authorChannelId?: { value?: string }; textOriginal?: string; publishedAt: string; parentId?: string } };
@@ -244,7 +244,8 @@ const direct = {
     );
     const location = init.headers.get("location");
     if (!location) throw new Error("YouTube upload: no upload address");
-    // One PUT of the whole file; a failed upload restarts on retry (nothing is live until this returns).
+    // One PUT of the whole file. If its answer is lost, the upload address says whether it all arrived (outcome).
+    await p.sending?.(location);
     const put = await send(location, { method: "PUT", headers: { "Content-Type": video.mime, "Content-Length": String(bytes.length) }, body: new Uint8Array(bytes) }, "YouTube upload", 30 * 60000);
     const v = (await put.json()) as { id: string };
     // The video is live from here: report problems in `note`, never throw.
@@ -254,6 +255,17 @@ const direct = {
     return out;
   },
   // videos.delete takes youtube.force-ssl, asked for since the Inbox; a channel connected before that answers 403.
+  outcome: async (s, _channelId, p, asked) => {
+    if (!asked.ref) return null;
+    const res = await fetch(asked.ref, { method: "PUT", headers: { "Content-Length": "0", "Content-Range": "bytes */*" }, redirect: "manual", signal: AbortSignal.timeout(60000) });
+    // 308: the file never fully arrived, so there is no video.
+    if (res.status === 308) return "none";
+    if (res.status === 404 || res.status === 410) return null;
+    if (!res.ok) throw new Error(`YouTube upload: ${res.status}`);
+    const v = (await res.json().catch(() => null)) as { id?: string } | null;
+    if (!v?.id) return null;
+    return { id: v.id, url: `https://www.youtube.com/watch?v=${v.id}`, note: await addExtras(s.accessToken, v.id, p, p.cover) };
+  },
   unpublish: async (s, _channelId, r) => {
     await call(`${API}/videos?${qs({ id: r.id })}`, { method: "DELETE", headers: auth(s.accessToken) }, { what: "YouTube delete" }).catch(reconnectFor("delete"));
   },
@@ -411,6 +423,8 @@ export const youtube: Provider = {
     if (p.settings.playlist?.trim() || p.settings.captions) out.note = await withGoogle(s, (g) => addExtras(g.accessToken, out.id, p, null)).catch((e: unknown) => `Playlist and captions not added: ${e instanceof Error ? e.message : String(e)}`);
     return out;
   },
+  // Post for Me looks up an earlier try by itself (publishThrough), so it never marks one.
+  outcome: async (s, c, p, asked) => (pfmId(s) ? null : direct.outcome(s, c, p, asked)),
   unpublish: (s, c, r) => withGoogle(s, (g) => direct.unpublish(g, c, r)),
   edit: (s, c, r, p) => withGoogle(s, (g) => direct.edit(g, c, r, p)),
   current: (s, c, r) => withGoogle(s, (g) => direct.current(g, c, r)),

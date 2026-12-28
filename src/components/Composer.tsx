@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransiti
 import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, Rocket, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
 import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Photo, Segmented, bareArea, boxClass, inputLook, Meter } from "./ui";
 import { MultiSelect, Select } from "./Select";
+import { UnsureNotice } from "./UnsureNotice";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
 import { askConfirm, askText, tell } from "./Dialogs";
@@ -19,7 +20,7 @@ import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
 import { creditGate } from "./creditGate";
 import { isAppOnly } from "@/lib/appOnly";
-import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart } from "@/lib/networks";
+import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart, textLength } from "@/lib/networks";
 import { threadOf } from "@/lib/thread";
 import { toUploadable } from "@/lib/imageConvert";
 import { avoidedIn, type BrandKit } from "@/lib/brandKit";
@@ -367,10 +368,10 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         const n = networkOf(c.network);
         const limit = limitOf(c);
         const out: string[] = [];
-        if (count(textOf(c)) > limit) out.push(`${c.name}: over ${limit.toLocaleString("en-US")} characters`);
+        if (textLength(c.network, textOf(c)) > limit) out.push(`${c.name}: over ${limit.toLocaleString("en-US")} characters`);
         for (const f of n.fields ?? []) if (f.required && fieldShown(f, targets[c.id]?.settings ?? {}, n.fields) && !targets[c.id]?.settings[f.key]?.trim()) out.push(`${c.name}: ${f.label} is required`);
         for (const f of n.fields ?? []) if (f.max && fieldLength(f, targets[c.id]?.settings[f.key] ?? "") > f.max) out.push(`${c.name}: ${f.label} is over ${f.max} characters`);
-        if (n.thread) thread.forEach((p, i) => count(p.text) > limit && out.push(`${c.name}: post ${i + 2} is over ${limit.toLocaleString("en-US")} characters`));
+        if (n.thread) thread.forEach((p, i) => textLength(c.network, p.text) > limit && out.push(`${c.name}: post ${i + 2} is over ${limit.toLocaleString("en-US")} characters`));
         return out;
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -727,6 +728,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
           </IconButton>
         </header>
 
+        {post && !wentOut
+          ? post.post_targets.map((t) => (t.unsure ? <UnsureNotice key={t.id} postId={post.id} channelId={t.channel_id} channel={channels.find((c) => c.id === t.channel_id) ?? null} canWrite={access.write} onDone={onSaved} /> : null))
+          : null}
         {restorable ? (
           <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-line bg-signal-pale px-5 py-2 text-[14px]">
             <History size={14} />
@@ -1039,6 +1043,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     parts={thread}
                     onChange={setThread}
                     limit={threadLimit}
+                    length={(t) => Math.max(...(threaded.length ? threaded : picked).map((c) => textLength(c.network, t)), 0)}
                     library={library}
                     locked={locked}
                     onUpload={(list, i) => void upload(list, undefined, (id) => setThread((t) => t.map((p, j) => (j === i ? { ...p, mediaIds: [...p.mediaIds, id] } : p))))}
@@ -1258,7 +1263,7 @@ function SignaturePick({ text, now, options, channels, onPick }: { text: string;
 
 /** Characters used, for the channel closest to its limit; the others are in the tooltip. */
 function Counters({ items }: { items: { c: Channel; text: string }[] }) {
-  const rows = [...new Set(items.map((x) => x.c.network))].map((net) => items.filter((x) => x.c.network === net).map((x) => ({ net, len: count(x.text), limit: limitOf(x.c) })).reduce((a, b) => (b.len - b.limit > a.len - a.limit ? b : a)));
+  const rows = [...new Set(items.map((x) => x.c.network))].map((net) => items.filter((x) => x.c.network === net).map((x) => ({ net, len: textLength(x.c.network, x.text), limit: limitOf(x.c) })).reduce((a, b) => (b.len - b.limit > a.len - a.limit ? b : a)));
   const tight = rows.reduce((a, b) => (b.limit - b.len < a.limit - a.len ? b : a));
   return (
     <span className={`inline-flex items-center gap-2 px-1.5 font-mono text-[12px] ${tight.len > tight.limit ? "text-danger" : "text-muted"}`}>
@@ -1373,7 +1378,7 @@ function WhenPick({ value, onChange, times, why }: { value: string; onChange: (v
 }
 
 /** A thread's posts after the first: each with its own text and files, added one by one. */
-function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { parts: ThreadPart[]; onChange: (p: ThreadPart[]) => void; limit: number | null; library: Media[] | null; locked: boolean; onUpload: (files: FileList, index: number) => void }) {
+function ThreadEditor({ parts, onChange, limit, length, library, locked, onUpload }: { parts: ThreadPart[]; onChange: (p: ThreadPart[]) => void; limit: number | null; length: (text: string) => number; library: Media[] | null; locked: boolean; onUpload: (files: FileList, index: number) => void }) {
   const [picking, setPicking] = useState<number | null>(null);
   const upInput = useRef<HTMLInputElement>(null);
   const upFor = useRef(0);
@@ -1383,7 +1388,7 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
     <div className="flex flex-col gap-2">
       {parts.map((p, i) => {
         const files = p.mediaIds.map((id) => (library ?? []).find((m) => m.id === id)).filter((m): m is Media => Boolean(m));
-        const len = count(p.text);
+        const len = length(p.text);
         return (
           <div key={i} className="flex flex-col gap-1.5">
             <div className={boxClass}>

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import Stripe from "stripe";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { NO_AI } from "./creditRules";
 import { plansAhead, type PlanAhead } from "./perks";
 import { PLANS, movesToNewPlans, planTable, plansOffered, type Plan, type PlanId } from "./plans";
@@ -161,9 +162,11 @@ export function stripe(): Stripe | null {
 export async function stripeCustomer(s: Stripe, ws: Pick<Billing, "stripe_customer_id">, who: { workspaceId: string; workspaceName: string; email: string }): Promise<string> {
   if (ws.stripe_customer_id) return ws.stripe_customer_id;
   const c = await s.customers.create({ email: who.email, name: who.workspaceName, metadata: { workspace_id: who.workspaceId } });
-  const { error } = await adminClient().from("workspaces").update({ stripe_customer_id: c.id }).eq("id", who.workspaceId);
-  if (error) throw new Error(error.message);
-  return c.id;
+  // Two people paying at once: the first customer saved is the workspace's, the other stays unused.
+  const db = adminClient();
+  must(await db.from("workspaces").update({ stripe_customer_id: c.id }).eq("id", who.workspaceId).is("stripe_customer_id", null));
+  const { data } = must(await db.from("workspaces").select("stripe_customer_id").eq("id", who.workspaceId).maybeSingle());
+  return (data?.stripe_customer_id as string | null) ?? c.id;
 }
 
 /** Who can buy credits: anyone who can use them now, on a plan with AI or on a trial. */
@@ -199,54 +202,65 @@ export function planForPrice(priceId: string | null | undefined): PlanId | null 
 }
 
 const LIVE = ["active", "trialing", "past_due"];
+export const isLive = (status: string | null | undefined) => !!status && LIVE.includes(status);
 
-/** Write a subscription's current state onto its workspace. Safe to run any number of times. */
-export async function applySubscription(sub: Stripe.Subscription, workspaceHint?: string | null) {
+type SubLike = Pick<Stripe.Subscription, "id" | "status" | "created"> & { items: { data: { price: { id: string } }[] } };
+
+/**
+ * The subscription a workspace is on, out of all its customer has: a running one beats an ended one, then the bigger
+ * plan, then the newer. So an old one renewing or ending never takes the place of the one they're on. Throws when the
+ * only running one has a price we don't know: they pay, so they're never dropped to no plan.
+ */
+export function pickSubscription<T extends SubLike>(subs: T[]): { sub: T | null; plan: PlanId | null } {
+  const newest = (a: T, b: T) => b.created - a.created;
+  const live = subs.filter((x) => isLive(x.status)).map((sub) => ({ sub, plan: planForPrice(sub.items.data[0]?.price.id) }));
+  const known = live.filter((x): x is { sub: T; plan: PlanId } => !!x.plan).sort((a, b) => PAID.indexOf(b.plan) - PAID.indexOf(a.plan) || newest(a.sub, b.sub));
+  if (known.length) return known[0];
+  if (live.length) throw new Error(`stripe: subscription ${live[0].sub.id} has price ${live[0].sub.items.data[0]?.price.id}, which isn't any plan's (STRIPE_LEGACY_PRICES)`);
+  return { sub: [...subs].sort(newest)[0] ?? null, plan: null };
+}
+
+/** The workspace of a Stripe customer: by the subscription's own note, or by the customer. */
+export async function workspaceOfSubscription(sub: Stripe.Subscription, hint?: string | null): Promise<string | null> {
+  const id = hint || (sub.metadata?.workspace_id as string | undefined) || null;
+  if (id) return id;
+  const { data } = must(await adminClient().from("workspaces").select("id").eq("stripe_customer_id", customerOf(sub)).maybeSingle());
+  return (data?.id as string | undefined) ?? null;
+}
+const customerOf = (sub: Stripe.Subscription) => (typeof sub.customer === "string" ? sub.customer : sub.customer.id);
+
+/** Writes what a customer pays for onto their workspace, from all their subscriptions as Stripe has them now. Safe to
+ *  run any number of times. Throws when anything fails, so Stripe sends the event again. */
+export async function syncPlan(s: Stripe, workspaceId: string, customer: string) {
   const db = adminClient();
-  const customer = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-  let workspaceId = workspaceHint || (sub.metadata?.workspace_id as string | undefined) || null;
-  if (!workspaceId) {
-    const { data } = await db.from("workspaces").select("id").eq("stripe_customer_id", customer).maybeSingle();
-    workspaceId = (data?.id as string | undefined) ?? null;
-  }
-  if (!workspaceId) {
-    console.error("stripe: no workspace for subscription", sub.id);
-    return;
-  }
+  const all: Stripe.Subscription[] = [];
+  for await (const x of s.subscriptions.list({ customer, status: "all", limit: 100 })) all.push(x);
+  const { sub, plan } = pickSubscription(all.filter((x) => !x.metadata?.workspace_id || x.metadata.workspace_id === workspaceId));
+  if (!sub) return;
   const item = sub.items.data[0];
-  const plan = planForPrice(item?.price.id);
-  const live = LIVE.includes(sub.status) && plan;
   const end = item?.current_period_end;
   const interval: Interval = item?.price.recurring?.interval === "year" ? "year" : "month";
   // Credits refill monthly from the day the subscription's billing started (creditRules.ts periodOf).
   const anchor = sub.billing_cycle_anchor ? new Date(sub.billing_cycle_anchor * 1000).toISOString() : null;
-  // A different, newer subscription on the workspace wins over an old one ending.
-  const { data: cur } = await db.from("workspaces").select("stripe_subscription_id").eq("id", workspaceId).single();
-  if (!live && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) return;
-  const { error } = await db
-    .from("workspaces")
-    .update({
-      plan: live ? plan : "free",
-      plan_status: sub.status,
-      stripe_customer_id: customer,
-      stripe_subscription_id: live ? sub.id : null,
-      current_period_end: live && end ? new Date(end * 1000).toISOString() : null,
-      billing_interval: live ? interval : null,
-      credit_anchor: live ? anchor : null,
-    })
-    .eq("id", workspaceId);
-  if (error) {
-    console.error("stripe: workspace update failed", workspaceId, error.message);
-    return;
-  }
-  // A subscription from after the plans changed gets the new ones. One from before keeps the old ones, however often it
-  // changes, lapses or renews.
-  if (!live) return;
-  const created = new Date(sub.created * 1000);
-  const { data: terms } = await db.from("workspaces").select("old_plans_at").eq("id", workspaceId).maybeSingle();
-  if (!terms || !movesToNewPlans(terms as { old_plans_at: string | null }, created)) return;
-  const { error: e2 } = await db.from("workspaces").update({ old_plans_at: null }).eq("id", workspaceId);
-  if (e2) console.error("stripe: moving to the new plans failed", workspaceId, e2.message);
+  // A subscription from after the plans changed gets the new ones. One from before keeps the old ones, however often
+  // it changes, lapses or renews.
+  const { data: terms } = must(await db.from("workspaces").select("old_plans_at").eq("id", workspaceId).maybeSingle());
+  const moves = !!plan && !!terms && movesToNewPlans(terms as { old_plans_at: string | null }, new Date(sub.created * 1000));
+  must(
+    await db
+      .from("workspaces")
+      .update({
+        plan: plan ?? "free",
+        plan_status: sub.status,
+        stripe_customer_id: customer,
+        stripe_subscription_id: plan ? sub.id : null,
+        current_period_end: plan && end ? new Date(end * 1000).toISOString() : null,
+        billing_interval: plan ? interval : null,
+        credit_anchor: plan ? anchor : null,
+        ...(moves ? { old_plans_at: null } : {}),
+      })
+      .eq("id", workspaceId),
+  );
 }
 
 /** How many of these accounts aren't connected yet (reconnecting doesn't count against the limit). */

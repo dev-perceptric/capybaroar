@@ -11,11 +11,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { appUrl } from "./channels";
 import { withCredits, type Spender } from "./credits";
 import { FORMAT_CREDITS, WRITE_CREDITS } from "./creditRules";
 import { jsonOf, parsePoll, parseSlides, parseThread, type Slide } from "./formatRules";
-import { networkOf, type NetworkId } from "./networks";
+import { networkOf, type NetworkId, fitText } from "./networks";
 import { sniffMime } from "./api/net";
 
 // Tools for the composer: Claude rewrites, saved snippets, short links and video trims.
@@ -131,7 +132,7 @@ const SEE_BYTES = 5 * 1024 * 1024;
 export async function caption(sp: Spender, mediaId: string, notes: string, network: NetworkId | null): Promise<string> {
   const workspaceId = sp.workspaceId;
   const db = adminClient();
-  const { data: m } = await db.from("media").select("path, name, mime, size").eq("id", mediaId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: m } = must(await db.from("media").select("path, name, mime, size").eq("id", mediaId).eq("workspace_id", workspaceId).maybeSingle());
   if (!m) throw new Error("File not found");
   const n = network ? networkOf(network) : null;
   const content: Anthropic.Beta.BetaContentBlockParam[] = [];
@@ -153,7 +154,7 @@ export async function caption(sp: Spender, mediaId: string, notes: string, netwo
   return withCredits(sp, { tool: "caption" }, WRITE_CREDITS, async () => {
     const out = await ask(system, content, 1000, "low");
     if (out === null) throw new Error("Claude can't write a caption for this file");
-    return n && [...out].length > n.limit ? [...out].slice(0, n.limit).join("") : out;
+    return n ? fitText(n.id, out, n.limit) : out;
   });
 }
 
@@ -224,7 +225,7 @@ export async function resolveLink(c: string, human = true): Promise<string | nul
   const { data, error } = await db.rpc("link_open", { p_code: c, p_human: human });
   if (!error) return typeof data === "string" ? data : null;
   // A database without 014 yet: count the click the old way.
-  const { data: old } = await db.rpc("link_click", { p_code: c });
+  const { data: old } = must(await db.rpc("link_click", { p_code: c }));
   return typeof old === "string" ? old : null;
 }
 
@@ -238,7 +239,7 @@ const run = promisify(execFile);
 export async function trimVideo(workspaceId: string, userId: string, id: string, start: number, end: number): Promise<string> {
   if (!(start >= 0) || !(end > start) || end - start < 0.5) throw new Error("Pick at least half a second");
   const db = adminClient();
-  const { data: m } = await db.from("media").select("path, name, mime").eq("id", id).eq("workspace_id", workspaceId).single();
+  const { data: m } = must(await db.from("media").select("path, name, mime").eq("id", id).eq("workspace_id", workspaceId).single());
   if (!m || !String(m.mime).startsWith("video/")) throw new Error("Video not found");
   const { data: link, error } = await db.storage.from("media").createSignedUrl(m.path as string, 600);
   if (error || !link) throw new Error(error?.message ?? "Couldn't read the video");

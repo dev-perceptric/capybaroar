@@ -7,7 +7,7 @@ import { ArrowBigDown, ArrowBigUp, Bookmark, ChevronLeft, ChevronRight, FileText
 import { Loader } from "../Loader";
 import { Photo } from "../ui";
 import { fmtParts } from "@/lib/format";
-import { networkOf } from "@/lib/networks";
+import { networkOf, textLength } from "@/lib/networks";
 import { conversations } from "@/lib/publishedRules";
 import { isCapy } from "@/lib/viral";
 import { announceInboxCount } from "@/lib/inboxCount";
@@ -240,7 +240,7 @@ export function Talk({ p, voice, color }: { p: PageProps; voice: Voice; color: s
 
   const send = (id: string) => {
     const body = text.trim();
-    if (!body || busy || [...body].length > net.limit) return;
+    if (!body || busy || textLength(net.id, body) > net.limit) return;
     start(async () => {
       setError("");
       const r = await reply(id, body);
@@ -317,7 +317,7 @@ export function Talk({ p, voice, color }: { p: PageProps; voice: Voice; color: s
                   }}
                   className="min-w-0 flex-1 resize-none rounded-xl border border-black/15 bg-white px-3 py-2 text-[14px] outline-none focus:border-black/40"
                 />
-                <button type="submit" disabled={!text.trim() || busy || [...text].length > net.limit} className="flex h-9 items-center rounded-full px-4 text-[14px] font-semibold text-white transition-transform active:scale-[0.97] disabled:opacity-40" style={{ background: color }}>
+                <button type="submit" disabled={!text.trim() || busy || textLength(net.id, text) > net.limit} className="flex h-9 items-center rounded-full px-4 text-[14px] font-semibold text-white transition-transform active:scale-[0.97] disabled:opacity-40" style={{ background: color }}>
                   {busy ? <Loader /> : "Reply"}
                 </button>
               </form>

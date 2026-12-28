@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { schnorr } from "@noble/curves/secp256k1.js";
 import { bech32 } from "@scure/base";
-import { PostError, call, isVideo, type Account, type MediaFile, type Provider, type Secret } from "./types";
+import { Refused, PostError, call, isVideo, type Account, type MediaFile, type Provider, type Secret } from "./types";
 
 // Nostr: connected with the person's private key (nsec or hex) and the relays to post to. Notes are kind 1 events
 // signed here (BIP-340 Schnorr) and sent to every relay; it's out when one relay accepts it. Files go to a Blossom
@@ -120,7 +120,7 @@ async function broadcast(relays: string[], ev: Event, what: string) {
   if (answers.some((a) => a.message.startsWith("duplicate:"))) return answers;
   const refused = answers.find((a) => a.message && a.message !== "no answer" && a.message !== "can't connect");
   if (refused) throw new PostError(`${what}: ${refused.relay} said ${refused.message}`);
-  throw new Error(`${what}: no relay answered`);
+  throw new (answers.every((a) => a.message === "can't connect") ? Refused : Error)(`${what}: no relay answered`);
 }
 
 /** The newest profile (kind 0) one relay holds for this key, or null. Never throws. */
@@ -210,6 +210,7 @@ export const nostr: Provider = {
       if (p.reply.parent !== p.reply.root) tags.push(["e", p.reply.parent, "", "reply", pubkey]);
     }
     const ev = sign(s.accessToken, { kind: NOTE, tags, content });
+    await p.sending?.();
     await broadcast(relaysOf(s), ev, "Nostr note");
     return { id: ev.id, url: `https://njump.me/${bech32Encode("note", ev.id)}` };
   },

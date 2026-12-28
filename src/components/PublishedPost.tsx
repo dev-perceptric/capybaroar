@@ -8,6 +8,7 @@ import { Floating } from "./Floating";
 import { Badge, Button, Field, IconButton, IconLink, bareArea, boxClass, type Tone } from "./ui";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
+import { UnsureNotice } from "./UnsureNotice";
 import { ChannelFace } from "./NetworkLogo";
 import { NetworkPage, hasNumbers } from "./network/NetworkPage";
 import { setViral, useGrow, useViral } from "./viralMode";
@@ -192,7 +193,9 @@ export function PublishedPost({
           </button>
         </div>
       ) : null}
-      {failed && !fixing ? (
+      {failed && target.unsure ? (
+        <UnsureNotice key={target.id} postId={post.id} channelId={target.channel_id} channel={channel} canWrite={canWrite} onDone={onDone} />
+      ) : failed && !fixing ? (
         <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-danger-soft px-5 py-2.5 text-[14px] text-danger max-sm:px-3">
           <TriangleAlert size={16} className="shrink-0" />
           <p className="min-w-0 flex-1 wrap-break-word">

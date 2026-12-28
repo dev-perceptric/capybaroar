@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { cleanSignature, type Signature } from "./signatureRules";
 
 // Signatures (053_signatures.sql): saved sign-offs the composer adds to the end of a post. Rules in signatureRules.ts.
@@ -24,7 +25,7 @@ export async function saveSignature(workspaceId: string, userId: string, input: 
   const db = adminClient();
   const brandId = input.brandId || null;
   if (brandId) {
-    const { data: b } = await db.from("brands").select("id").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle();
+    const { data: b } = must(await db.from("brands").select("id").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle());
     if (!b) throw new Error("Brand not found");
   }
   if (input.isDefault) await clearDefault(workspaceId, brandId, input.id ?? null);
@@ -40,7 +41,7 @@ export async function saveSignature(workspaceId: string, userId: string, input: 
 /** Makes this signature the default for its brand (or the workspace), or turns its default off. */
 export async function setDefaultSignature(workspaceId: string, id: string, on: boolean) {
   const db = adminClient();
-  const { data: s } = await db.from("signatures").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: s } = must(await db.from("signatures").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!s) throw new Error("That signature was deleted");
   if (on) await clearDefault(workspaceId, (s.brand_id as string | null) ?? null, id);
   const { error } = await db.from("signatures").update({ is_default: on, updated_at: new Date().toISOString() }).eq("id", id).eq("workspace_id", workspaceId);

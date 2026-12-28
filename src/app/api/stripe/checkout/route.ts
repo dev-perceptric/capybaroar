@@ -4,7 +4,7 @@ import { adminClient } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/channels";
 import { packLine } from "@/lib/credits";
 import { packOf } from "@/lib/creditRules";
-import { PLANS, getBilling, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
+import { PLANS, getBilling, isLive, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
 
 // Start a subscription, monthly or yearly: make the Stripe customer once, then send the owner to Checkout.
 // Credits picked on the plan's card are one more line, paid once with the first bill; the webhook adds them.
@@ -29,6 +29,12 @@ export async function POST(request: NextRequest) {
     const { name, channels } = PLANS[plan];
     if ((count ?? 0) > channels) return NextResponse.json({ error: `${name} has ${channels} channels and you have ${count} connected. Remove ${count! - channels} or pick a bigger plan.` }, { status: 400 });
     const customer = await stripeCustomer(s, ws, ctx);
+    // One plan at a time: a second one would bill them twice. Asked of Stripe, so a tab left open can't start one.
+    const { data: subs } = await s.subscriptions.list({ customer, limit: 100 });
+    if (subs.some((x) => isLive(x.status))) return NextResponse.json({ error: "You already have a plan. Use Manage billing to change it." }, { status: 409 });
+    // An unfinished checkout from another tab could still be paid: close it.
+    const { data: open } = await s.checkout.sessions.list({ customer, status: "open", limit: 100 });
+    for (const x of open) if (x.mode === "subscription") await s.checkout.sessions.expire(x.id).catch(() => undefined);
     const back = `${appUrl()}/settings?tab=billing`;
     const session = await s.checkout.sessions.create({
       mode: "subscription",

@@ -3,6 +3,8 @@ import { EMPTY_KIT, cleanKit, type BrandKit } from "./brandKit";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must } from "./must";
 import { canManage, getCtx, type Ctx } from "./session";
 import { assertCanAddBrand } from "./billing";
 import { hashToken, newToken, open, seal } from "./crypto";
@@ -25,7 +27,7 @@ export async function listBrands(workspaceId: string): Promise<Brand[]> {
   if (error) throw new Error(error.message);
   if (data?.length) return data as Brand[];
   // Every workspace has at least one brand (006 made one for each workspace that existed then).
-  const { data: ws } = await db.from("workspaces").select("name").eq("id", workspaceId).single();
+  const { data: ws } = must(await db.from("workspaces").select("name").eq("id", workspaceId).single());
   const { data: made, error: e2 } = await db.from("brands").insert({ workspace_id: workspaceId, name: String(ws?.name ?? "Brand").slice(0, 60), color: COLORS[0] }).select("id, name, color, needs_approval").single();
   if (e2) throw new Error(e2.message);
   return [made as Brand];
@@ -62,7 +64,7 @@ export async function createBrand(workspaceId: string, name: string): Promise<Br
   if (n.length > 60) throw new Error("Names are up to 60 characters");
   await assertCanAddBrand(workspaceId);
   const db = adminClient();
-  const { count } = await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId);
+  const { count } = must(await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId));
   const { data, error } = await db.from("brands").insert({ workspace_id: workspaceId, name: n, color: COLORS[(count ?? 0) % COLORS.length] }).select("id, name, color, needs_approval").single();
   if (error) throw new Error(error.message);
   await record({ workspaceId, action: "brand.created", target: { type: "brand", id: data.id as string, label: n } });
@@ -74,7 +76,7 @@ export async function renameBrand(workspaceId: string, id: string, name: string)
   if (!n) throw new Error("Enter a name");
   if (n.length > 60) throw new Error("Names are up to 60 characters");
   const db = adminClient();
-  const { data: old } = await db.from("brands").select("name").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: old } = must(await db.from("brands").select("name").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   const { data, error } = await db.from("brands").update({ name: n }).eq("id", id).eq("workspace_id", workspaceId).select("id");
   if (error) throw new Error(error.message);
   if (data?.length && old?.name !== n) await record({ workspaceId, action: "brand.renamed", target: { type: "brand", id, label: n }, meta: { from: (old?.name as string | undefined) ?? null, to: n } });
@@ -89,9 +91,9 @@ export async function setApproval(workspaceId: string, id: string, on: boolean) 
 /** Delete a brand with no channels. The last brand stays. Its posts stay, under "All brands". */
 export async function deleteBrand(workspaceId: string, id: string) {
   const db = adminClient();
-  const { count } = await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId);
+  const { count } = must(await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId));
   if ((count ?? 0) <= 1) throw new Error("A workspace keeps at least one brand");
-  const { count: chans } = await db.from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("brand_id", id);
+  const { count: chans } = must(await db.from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("brand_id", id));
   if (chans) throw new Error("Move or remove this brand's channels first");
   const { data, error } = await db.from("brands").delete().eq("id", id).eq("workspace_id", workspaceId).select("name");
   if (error) throw new Error(error.message);
@@ -100,9 +102,9 @@ export async function deleteBrand(workspaceId: string, id: string) {
 
 export async function moveChannel(workspaceId: string, channelId: string, brandId: string) {
   const db = adminClient();
-  const { data: b } = await db.from("brands").select("id, name").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: b } = must(await db.from("brands").select("id, name").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle());
   if (!b) throw new Error("Brand not found");
-  const { data: ch } = await db.from("channels").select("name, network, brands(name)").eq("id", channelId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: ch } = must(await db.from("channels").select("name, network, brands(name)").eq("id", channelId).eq("workspace_id", workspaceId).maybeSingle());
   const { error } = await db.from("channels").update({ brand_id: brandId }).eq("id", channelId).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
   const from = (ch?.brands as unknown as { name: string } | null)?.name ?? null;
@@ -116,7 +118,7 @@ const reviewUrl = (token: string) => `${appUrl()}/review/${token}`;
 /** Make the brand's review link, replacing the old one. */
 export async function createReviewLink(workspaceId: string, brandId: string, userId: string) {
   const db = adminClient();
-  const { data: b } = await db.from("brands").select("id").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: b } = must(await db.from("brands").select("id").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle());
   if (!b) throw new Error("Brand not found");
   const token = newToken();
   const { error } = await db.from("review_links").upsert({ brand_id: brandId, workspace_id: workspaceId, token_hash: hashToken(token), token: seal(token), created_by: userId, created_at: new Date().toISOString() });
@@ -134,7 +136,7 @@ export async function revokeReviewLink(workspaceId: string, brandId: string) {
 /** A brand's name for the log, or null. Never throws. */
 async function brandName(workspaceId: string, id: string): Promise<string | null> {
   try {
-    const { data } = await adminClient().from("brands").select("name").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+    const { data } = must(await adminClient().from("brands").select("name").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
     return (data?.name as string | undefined) ?? null;
   } catch {
     return null;
@@ -160,16 +162,16 @@ export async function reviewLinks(workspaceId: string): Promise<Record<string, s
 export async function brandForReview(token: string): Promise<(Brand & { workspaceId: string }) | null> {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
   const db = adminClient();
-  const { data } = await db.from("review_links").select("brand_id, workspace_id").eq("token_hash", hashToken(token)).maybeSingle();
+  const { data } = must(await db.from("review_links").select("brand_id, workspace_id").eq("token_hash", hashToken(token)).setHeader(ANY_WORKSPACE, "1").maybeSingle());
   if (!data) return null;
-  const { data: b } = await db.from("brands").select("id, name, color, needs_approval").eq("id", data.brand_id).single();
+  const { data: b } = must(await db.from("brands").select("id, name, color, needs_approval").eq("id", data.brand_id).setHeader(ANY_WORKSPACE, "1").single());
   return b ? { ...(b as Brand), workspaceId: data.workspace_id as string } : null;
 }
 
 /** A brand's kit (029_brand_kit.sql); empty for a brand of another workspace. */
 export async function getBrandKit(workspaceId: string, brandId: string | null): Promise<BrandKit> {
   if (!brandId) return EMPTY_KIT;
-  const { data } = await adminClient().from("brands").select("voice, avoid, hashtags").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("brands").select("voice, avoid, hashtags").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle());
   return data ? { voice: (data.voice as string) ?? "", avoid: (data.avoid as string[]) ?? [], hashtags: (data.hashtags as string[]) ?? [] } : EMPTY_KIT;
 }
 

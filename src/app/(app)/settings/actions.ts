@@ -9,6 +9,7 @@ import { deleteAccount, requestWorkspaceDelete } from "@/lib/workspaceDelete";
 import { BRAND_COOKIE, createBrand, createReviewLink, deleteBrand, renameBrand, revokeReviewLink, setApproval } from "@/lib/brands";
 import { createInvite, removeMember, revokeInvite, setMemberBrands, setMemberRole } from "@/lib/team";
 import { adminClient, userClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { createApiKey, deleteApiKey } from "@/lib/api/keys";
 import { assertCanUseApprovals } from "@/lib/billing";
 import { createWebhook, deleteWebhook, setWebhookOn, testWebhook } from "@/lib/webhooks";
@@ -25,7 +26,7 @@ export async function saveWorkspace(name: string, timezone: string): Promise<{ e
     return { error: "Unknown time zone" };
   }
   if (!canManage(ctx.role)) return { error: "Only owners and admins can change this" };
-  const { data: old } = await adminClient().from("workspaces").select("name, timezone").eq("id", ctx.workspaceId).maybeSingle();
+  const { data: old } = must(await adminClient().from("workspaces").select("name, timezone").eq("id", ctx.workspaceId).maybeSingle());
   const { error } = await adminClient().from("workspaces").update({ name: name.trim(), timezone }).eq("id", ctx.workspaceId);
   if (error) return { error: error.message };
   const ws = { type: "workspace", id: ctx.workspaceId, label: name.trim() };
@@ -299,7 +300,7 @@ export async function saveAutoTopUp(pack: number | null, max: number): Promise<{
 export async function saveBrandLimit(brandId: string, limit: number | null): Promise<{ error?: string }> {
   const { setBrandLimit } = await import("@/lib/credits");
   return manage(async (ctx) => {
-    const { data: b } = await adminClient().from("brands").select("name, credit_limit").eq("id", brandId).eq("workspace_id", ctx.workspaceId).maybeSingle();
+    const { data: b } = must(await adminClient().from("brands").select("name, credit_limit").eq("id", brandId).eq("workspace_id", ctx.workspaceId).maybeSingle());
     await setBrandLimit(ctx.workspaceId, brandId, limit);
     const was = (b?.credit_limit as number | null | undefined) ?? null;
     if (b && was !== limit) await record({ workspaceId: ctx.workspaceId, action: "billing.limit_changed", target: { type: "brand", id: brandId, label: b.name as string }, meta: { from: was ?? "no limit", to: limit ?? "no limit" } }, ctx);

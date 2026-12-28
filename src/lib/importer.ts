@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { listChannels } from "./channels";
 import { savePost, type Actor, type PostStatus } from "./posts";
 import { MAX_CSV, parseBulk, queueTimes, dailyTimes, settingsFor, type BulkChoices } from "./bulk";
@@ -21,7 +22,7 @@ async function importMediaUrl(workspaceId: string, userId: string, url: string, 
 }
 
 async function workspaceZone(workspaceId: string) {
-  const { data } = await adminClient().from("workspaces").select("timezone, queue").eq("id", workspaceId).single();
+  const { data } = must(await adminClient().from("workspaces").select("timezone, queue").eq("id", workspaceId).single());
   return { timeZone: (data?.timezone as string | undefined) ?? "UTC", slots: (data?.queue ?? []) as Slot[] };
 }
 
@@ -108,7 +109,7 @@ export async function spreadTimes(workspaceId: string, n: number, how: "queue" |
     return times.map((d) => d.toISOString());
   }
   if (!slots.length) throw new Error("Add time slots to your queue in Settings first");
-  const { data: taken } = await adminClient().from("posts").select("publish_at").eq("workspace_id", workspaceId).in("status", ["scheduled", "publishing", "review"]).gte("publish_at", new Date().toISOString());
+  const { data: taken } = must(await adminClient().from("posts").select("publish_at").eq("workspace_id", workspaceId).in("status", ["scheduled", "publishing", "review"]).gte("publish_at", new Date().toISOString()));
   const times = queueTimes(n, slots, timeZone, new Set((taken ?? []).map((p) => new Date(p.publish_at as string).getTime())));
   if (!times) throw new Error("The queue has no free slot for every file in the next 8 weeks");
   return times.map((d) => d.toISOString());
@@ -119,7 +120,7 @@ export async function saveMediaPosts(workspaceId: string, userId: string, actor:
   if (items.length > 25) throw new Error("Up to 25 posts per request");
   const channels = await listChannels(workspaceId);
   const byId = new Map(channels.map((c) => [c.id, c]));
-  const { data: mine } = await adminClient().from("media").select("id").eq("workspace_id", workspaceId).in("id", items.map((i) => i.mediaId));
+  const { data: mine } = must(await adminClient().from("media").select("id").eq("workspace_id", workspaceId).in("id", items.map((i) => i.mediaId)));
   const ours = new Set((mine ?? []).map((m) => m.id as string));
   const out: BulkResult[] = [];
   for (const it of items) {
