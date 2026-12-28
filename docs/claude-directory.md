@@ -39,7 +39,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
 
 ## Test account for reviewers
 
-- Email and password: make a demo account and paste them in the form.
+- Don't put a login in the form. If the listing goes to Verified review, a reviewer emails to ask for one: make a demo account and send it then.
 - The workspace should have at least 2 connected channels (for example Bluesky and Mastodon) and a few published posts, so analytics show data.
 - Note for reviewers: "Sign in, pick the Demo workspace, press Allow. Posts are saved as drafts unless you ask to schedule or publish."
 
