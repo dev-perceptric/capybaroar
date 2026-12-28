@@ -9,14 +9,15 @@ Safe to run more than once. build_home_v2.py runs this at the end. To run it on 
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
-VER = '5'  # bump when motion.css or motion.js change, so browsers fetch the new files
+VER = '6'  # bump when motion.css or motion.js change, so browsers fetch the new files
 MARK = '<link rel="stylesheet" href="/motion.css?v=' + VER + '">'
+from industries import INDUSTRIES
 LANDING = """ai-social-media-agent ai-studio bluesky-scheduler brands-and-teams bulk-scheduling chatgpt claude-code
 claude-cowork claude client-reports codex creative-engines cursor discord-message-scheduler facebook-post-scheduler gemini-cli
 github-copilot grok instagram-post-scheduler link-in-bio linkedin-post-scheduler manus mastodon-scheduler mcp
 media-library n8n perplexity pinterest-pin-scheduler post-approval posting-queue pricing social-media-analytics
 social-media-automation social-media-calendar social-media-inbox social-media-scheduler threads-scheduler
-tiktok-scheduler windsurf x-post-scheduler youtube-video-scheduler""".split()
+tiktok-scheduler windsurf x-post-scheduler youtube-video-scheduler industries""".split() + [f'for/{x["slug"]}' for x in INDUSTRIES]
 
 PLATFORMS = {
  'instagram-post-scheduler': ('Instagram', 'instagram', 'img'),

@@ -447,8 +447,8 @@ export const RESERVED = new Set([
   "help", "home", "invite", "login", "logout", "mail", "me", "media", "null", "official", "page", "pages", "privacy", "review", "root",
   "security", "settings", "signin", "signup", "static", "status", "support", "system", "team", "terms", "undefined", "verify", "www",
   // Pages on capybaroar.com, where link-in-bio pages live too, now or soon.
-  "affiliates", "brand", "careers", "changelog", "compare", "cookies", "customers", "data-deletion", "features", "guides", "img",
-  "index", "integrations", "learn", "legal", "partners", "press", "pricing", "robots", "sitemap", "templates", "tools",
+  "affiliates", "brand", "careers", "changelog", "compare", "cookies", "customers", "data-deletion", "features", "for", "guides", "img",
+  "index", "industries", "integrations", "learn", "legal", "partners", "press", "pricing", "robots", "sitemap", "templates", "tools",
   // Agent pages (site/build/build_agents.py) and the MCP guide.
   "chatgpt", "claude", "claude-code", "claude-cowork", "codex", "cursor", "gemini-cli", "github-copilot", "grok", "manus", "mcp",
   "n8n", "perplexity", "windsurf",

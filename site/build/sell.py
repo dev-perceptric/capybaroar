@@ -22,7 +22,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '8'  # bump when sell.css or sell.js change
+V = '9'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -175,6 +175,7 @@ def anyone():
     return f'''<section id="anyone" class="band-gray" aria-label="Any kind of business">
 <div class="wrap"><header class="head">{head('Posts for any kind of business')}</header></div>
 {acts.shots()}
+<p class="se-go"><a class="btn ghost" href="/industries">Find your industry</a></p>
 </section>'''
 
 

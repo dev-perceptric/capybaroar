@@ -58,6 +58,8 @@ server {
 
   # The homepage preview became the homepage.
   location = /home-v2 { return 301 /; }
+  # The industry pages live under /for/, and the list of them has its own address.
+  location ~ ^/for/?$ { return 301 /industries; }
 
   # /docs, /docs.html, /docs.md, /docs/ and every /docs/... address.
   location ~ ^/docs(?:[./]|$) {

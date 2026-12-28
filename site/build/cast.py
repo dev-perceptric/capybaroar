@@ -106,6 +106,28 @@ BRANDS = {
         prompt='A hand holding an ice cream cone, bright orange background', links=('Get the app', 'See what&rsquo;s new', 'Read our guide'),
         body='Put one dollar a day in a jar, and you&rsquo;ll have a weekend away by summer. Here&rsquo;s how to set it up in a minute.', bit='Put one dollar a day in a jar&hellip;',
         own=('One dollar a day is a weekend away.', 'Your jar is growing. Go and look.', 'We looked at how people really save.')),
+    'larkstone': dict(name='Larkstone Homes', at='larkstonehomes', kind='Real estate', line='Find your front door', me='keys', top='porch', letter='L',
+        ask='Our Maple Street house goes live on Friday. Plan the week around it.', launch='Maple Street', season='Winter open houses', third='Moving tips',
+        post=dict(tease=('keys', 'Something new Friday', 'Coming Friday'), how=('kitchen2', 'A tour in 60 seconds', '60 sec tour'), why=('living', 'What we love inside', 'Inside'), eve=('bath', 'One day to go', 'One day'),
+                  now=('porch', '14 Maple Street is live', 'Maple Street'), promo=('villa', 'Open house Saturday', 'Open house'), chill=('garden', 'Plant now, sell in May', 'Garden tip'), fun=('dog', 'He approved the yard', 'Yard test')),
+        reply=('Answer everyone asking about Maple Street.', 'All three have an answer. Maya wants to see it this week, so I offered her two times.'),
+        qa=(('Is Maple Street still available?', 'It is! We have viewings on Thursday at 5 and Saturday at 11.'), ('Is there a garage?', 'Yes, Jon. Room for one car and three bikes.'), ('When is the open house?', 'Saturday, from 11 to 1. No need to book.')),
+        praise='You made our first home easy.', cheer='See you Saturday, thanks!',
+        art=('Make a picture of house keys on a wooden table for Friday&rsquo;s post.', 'keys', 'First keys?', 'Five things to check before you sign.', 'flux', 'FLUX'),
+        prompt='House keys next to a small model house, wooden table, soft daylight', links=('See all homes', 'Watch the tour', 'Book a viewing'),
+        body='14 Maple Street is open this Saturday from 11 to 1. Three bedrooms, one big porch, and coffee in the kitchen.', bit='14 Maple Street is open this Saturday&hellip;',
+        own=('Open house this Saturday, 11 to 1.', 'One big porch. Come and sit on it.', 'We&rsquo;re opening 14 Maple Street this weekend.')),
+    'loop': dict(name='Loop &amp; Comb', at='loopandcomb', kind='Hair and beauty', line='Good hair, no rush', me='hair', top='salon', letter='L',
+        ask='Our winter color menu starts on Friday. Plan the week around it.', launch='Winter color menu', season='Gift cards', third='Curl class',
+        post=dict(tease=('color', 'New colors are coming', 'New colors'), how=('blowdry', 'A blow-dry that lasts', 'Blow-dry'), why=('salon', 'Why we never rush', 'No rush'), eve=('makeup', 'Party looks tomorrow', 'Party looks'),
+                  now=('hair', 'Winter color is here', 'Winter color'), promo=('nails', 'Two for one Tuesday', 'Two for one'), chill=('candle', 'Late night Thursdays', 'Open late'), fun=('dog', 'Fresh cut, good boy', 'Fresh cut')),
+        reply=('Answer everyone asking about color.', 'All three have an answer. Maya has never colored her hair, so I offered her a free chat first.'),
+        qa=(('How long does a full color take?', 'About two hours. Bring a book, and we&rsquo;ll bring the coffee.'), ('Do you cut curly hair?', 'We do, Jon, and we cut it dry.'), ('Any space this Saturday?', 'One spot left, at 4.')),
+        praise='Best my hair has ever looked.', cheer='Booked for Friday, thanks!',
+        art=('Make a picture of makeup on a sand background for Thursday&rsquo;s post.', 'makeup', 'Party season.', 'Three looks, twenty minutes each. Book yours.', 'ideogram', 'Ideogram'),
+        prompt='Makeup brushes and lipstick on a sand background, hard shadows, top view', links=('Book now', 'Watch the blow-dry', 'Buy a gift card'),
+        body='Two for one on nails, every Tuesday in December. Bring a friend, and pick the same color or don&rsquo;t.', bit='Two for one on nails, every Tuesday&hellip;',
+        own=('Two for one on nails this Tuesday.', 'Bring a friend. Matching is optional.', 'We&rsquo;re treating two of you on Tuesday.')),
 }
 
 PAGES = {
@@ -116,7 +138,7 @@ PAGES = {
     'chatgpt': 'drift', 'claude': 'fern', 'claude-code': 'penny', 'claude-cowork': 'oak', 'codex': 'penny', 'cursor': 'penny', 'gemini-cli': 'penny', 'github-copilot': 'penny', 'windsurf': 'penny',
     'perplexity': 'gym', 'manus': 'thread', 'grok': 'sideb', 'n8n': 'stride',
 }
-ORDER = list(BRANDS)
+ORDER = [k for k in BRANDS if k not in ('larkstone', 'loop')]  # the ones that take turns on the feature, network and AI app pages
 _now = ['stride']
 
 
@@ -142,5 +164,8 @@ def post(key):
 
 def four(key):
     """Four businesses for the four scenes of a page's demo, so each tab tells a new story. The page's own one goes first."""
-    i = ORDER.index(key if key in BRANDS else PAGES[key])
+    key = key if key in BRANDS else PAGES[key]
+    if key not in ORDER:
+        return [key] + [ORDER[s] for s in (3, 5, 1)]
+    i = ORDER.index(key)
     return [ORDER[(i + s) % len(ORDER)] for s in (0, 3, 5, 1)]

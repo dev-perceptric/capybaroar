@@ -363,12 +363,12 @@ def row_parts(row):
     return g(r'<h2>(.*?)</h2>'), g(r'</h2>\s*(<p>.*?</p>)'), g(r'(<a class="more".*?</a>)'), g(r'data-ico="(.*?)"')
 
 
-def split(h2, p, view, k, more='', width=3):
+def split(h2, p, view, k, more='', width=3, full=False):
     """One feature as a card: its text and a view of the app. A full-width card puts them side by side, unless the view needs all the room."""
     name = getattr(view, '__name__', '')
     ui = f'<div class="bt-ui" data-acts="play" aria-hidden="true">{view() if callable(view) else view}</div>'
     text = f'<h2>{h2}</h2>{p}'
-    if width == 6 and name not in SPLIT_OUT:
+    if width == 6 and name not in SPLIT_OUT and not full:
         return f'<article class="bt-6 bt-s{" fl" if k % 2 else ""}"><div class="bt-tx">{text}{more}</div>{ui}</article>'
     return f'<article class="bt-{width}">{text}{ui}{more}</article>'
 

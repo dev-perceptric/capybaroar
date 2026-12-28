@@ -95,7 +95,7 @@
   });
 
   /* Cards and headings below the first screen */
-  var rises=all('.bt>*,.h4>li,.hli>li,.s3>li,.sp,.eg,.ep>li,.onets>li,.pcard,main .head,.faq details,.end').filter(function(x){return x.getBoundingClientRect().top>innerHeight});
+  var rises=all('.bt>*,.h4>li,.hli>li,.s3>li,.sp,.eg,.ep>li,.onets>li,.pcard,.ind>li,.ind-say>li,main .head,.faq details,.end').filter(function(x){return x.getBoundingClientRect().top>innerHeight});
   var ro=new IntersectionObserver(function(es){
     es.filter(function(e){return e.isIntersecting}).forEach(function(e,k){ro.unobserve(e.target);setTimeout(function(){
       e.target.classList.add('in');setTimeout(function(){e.target.classList.remove('rise','in')},900);

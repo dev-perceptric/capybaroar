@@ -85,11 +85,14 @@ _tile = lambda i: f'<span class="dd-i"><svg class="ico" aria-hidden="true"><use 
 _name = {u: (t, _tile(i)) for u, i, t, _ in PLATFORM}
 _pick = lambda *slugs: [('/' + x, *_name['/' + x]) for x in slugs]  # noqa: E731
 _tiles = lambda items: [(u, t, _tile(i)) for u, i, t, _ in items]  # noqa: E731
+from industries import INDUSTRIES
+IND_NAV = [(f'/for/{x["slug"]}', x['name'], f'<img class="dd-p" src="/img/for/{x["slug"]}.webp" alt="" width="32" height="32" loading="lazy">') for x in INDUSTRIES]
 MENU = [
     ('product', 'Product', [
         ('Plan and post', _pick('social-media-scheduler', 'social-media-calendar', 'posting-queue', 'bulk-scheduling', 'media-library', 'social-media-automation')),
         ('Reply and report', _pick('social-media-inbox', 'social-media-analytics', 'client-reports', 'link-in-bio', 'post-approval', 'brands-and-teams')),
         ('AI', _pick('ai-social-media-agent', 'mcp', 'ai-studio', 'creative-engines'))]),
+    ('industries', 'Industries', [('Made for', IND_NAV)]),
     ('works', 'Works with', [('Networks', [(u, t, f'<svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>') for u, i, t, _ in CHANNELS_NAV]), ('AI apps', AGENTS_NAV)]),
     ('resources', 'Resources', [('Learn', _tiles(RESOURCES)), ('Free tools', _tiles(UTILITIES))]),
 ]
@@ -103,12 +106,14 @@ def dd(key, label, cols):
 
 
 PRICING = '<a class="nav-a" href="/pricing">Pricing</a>'
-NAV = dd(*MENU[0]) + dd(*MENU[1]) + PRICING + dd(*MENU[2])
-SHEET = ('<a href="/pricing">Pricing</a>' + ''.join(f'<details><summary>{t}{CHEV}</summary><div>' + ''.join(f'<a href="{u}">{i}{n}</a>' for u, n, i in links) + '</div></details>' for _, _, cols in MENU for t, links in cols)
+NAV = dd(*MENU[0]) + dd(*MENU[1]) + dd(*MENU[2]) + PRICING + dd(*MENU[3])
+SHEET = ('<a href="/pricing">Pricing</a>' + ''.join(f'<details><summary>{dict(industries="Industries").get(key, t)}{CHEV}</summary><div>' + ''.join(f'<a href="{u}">{i}{n}</a>' for u, n, i in links) + '</div></details>' for key, _, cols in MENU for t, links in cols)
          + '<a href="https://app.capybaroar.com/login">Log in</a>')
 FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM)
 FOOT_RES = '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
+FOOT_IND = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n, _ in IND_NAV) + '<li><a href="/industries">All industries</a></li>'
 FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
+            f'<nav aria-labelledby="f-ind"><h2 id="f-ind">Industries</h2><ul>{FOOT_IND}</ul></nav>'
             f'<nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>{FOOT_RES}</ul></nav>')
 NETS_FOOT = '<nav aria-labelledby="f-nets"><h2 id="f-nets">Networks</h2><ul>' + ''.join(f'<li><a class="lg" href="{u}"><svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>{n}</a></li>' for u, i, n, _ in CHANNELS_NAV) + '</ul></nav>'
 NAV_IDS = ['i-calendar', 'i-video', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
@@ -129,7 +134,7 @@ NAV_SPRITE = nav_sprite(open(HOME_BASE).read())
 def renav(s):
     s, a = re.subn(r'<nav class="nav-links" aria-label="Main">.*?</nav>', lambda m: f'<nav class="nav-links" aria-label="Main">{NAV}</nav>', s, flags=re.S)
     s, b = re.subn(r'<nav class="nav-sheet" aria-label="Menu">.*?</nav>', lambda m: f'<nav class="nav-sheet" aria-label="Menu">{SHEET}</nav>', s, flags=re.S)
-    s, c = re.subn(r'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>.*?</ul></nav>(<nav aria-labelledby="f-res">.*?</ul></nav>)?', lambda m: FOOT_NAV, s, flags=re.S)
+    s, c = re.subn(r'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>.*?</ul></nav>(?:<nav aria-labelledby="f-ind">.*?</ul></nav>)?(<nav aria-labelledby="f-res">.*?</ul></nav>)?', lambda m: FOOT_NAV, s, flags=re.S)
     assert a == 1 and b == 1 and c == 1, (a, b, c)
     s = re.sub(r'<nav aria-labelledby="f-nets">.*?</ul></nav>', lambda m: NETS_FOOT, s, flags=re.S)
     # Pages that don't carry the full sprite get the nav's icons and logos.
@@ -306,7 +311,8 @@ def page(slug, key, title, desc, body, faqs):
     m = re.search(r'<section class="closing".*?</section>', body, re.S)
     end = m.group(0) if m else ''
     body = body.replace(end, '', 1) if end else body
-    lcss = (acts.CSS + '\n' if 'data-acts' in body else '') + LANDING_CSS + '\n' if 'data-acts' in body or 'id="tour"' in body or 'id="connect-sec"' in body else ''
+    moves = 'data-acts' in body or 'data-drift' in body
+    lcss = (acts.CSS + '\n' if moves else '') + LANDING_CSS + '\n' if moves or 'id="tour"' in body or 'id="connect-sec"' in body else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -345,7 +351,7 @@ def page(slug, key, title, desc, body, faqs):
 
 {footer}
 
-{acts.JS if "data-acts" in body else ""}<script src="/site.js?v=2" defer></script>
+{acts.JS if moves else ""}<script src="/site.js?v=2" defer></script>
 <script src="/nav.js?v=4" defer></script>
 <script src="/consent.js?v=2" defer></script>
 </body>

@@ -17,7 +17,7 @@ import cast
 import home_tiles as T
 from cast import b as biz, post
 
-V = '2'  # bump when acts.css or acts.js change
+V = '3'  # bump when acts.css or acts.js change
 CSS = f'<link rel="stylesheet" href="/acts.css?v={V}">'
 JS = f'<script src="/acts.js?v={V}" defer></script>\n'
 ico, net, ns, pic, face = T.ico, T.n, T.ns, T.pic, T.face
@@ -98,13 +98,13 @@ def pause(what):
     return f'<button type="button" class="ac-pause" data-what="{what}" aria-label="Pause {what}" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>{ico("i-play")}</button>'
 
 
-def everything(who=None, dev=False, key='stride'):
+def everything(who=None, dev=False, key='stride', one=False):
     """All four scenes, each with another business. key: the page (cast.PAGES) or the business to start with. who: the same AI app in
-    each scene, as (name, logo)."""
+    each scene, as (name, logo). one: stay with that business in every scene (the industry pages)."""
     kw = {'who': who} if who else {}
     first = dict(kw, ask='Read CHANGELOG.md and plan our launch week.', say='Your launch week is ready. Nothing goes out until you approve it.', steps=('Read your changelog', 'Wrote 5 posts', 'Put them on your calendar')) if dev else kw
     out = []
-    for b, (k, (t, f)) in zip(cast.four(key), SCENES.items()):
+    for b, (k, (t, f)) in zip([key] * 4 if one else cast.four(key), SCENES.items()):
         cast.use(b)
         out.append((t, f(**(first if k == 'week' else kw))))
     return stage(*out, cls='ac-dev' if dev else '')
@@ -205,9 +205,27 @@ def wall(*rows):
     return drift([''.join(map(li, r)) for r in rows], 'the logos', 'dr-logos')
 
 
-SHOTS = [('stride', 'now', 'instagram'), ('ramen', 'now', 'tiktok'), ('fern', 'now', 'pinterest'), ('gym', 'how', 'youtube'), ('drift', 'now', 'facebook'), ('oak', 'now', 'pinterest'), ('sideb', 'eve', 'threads'), ('thread', 'now', 'instagram'), ('penny', 'now', 'x')]
+SHOTS = [('stride', 'now', 'instagram'), ('ramen', 'now', 'tiktok'), ('fern', 'now', 'pinterest'), ('gym', 'how', 'youtube'), ('drift', 'now', 'facebook'), ('oak', 'now', 'pinterest'), ('sideb', 'eve', 'threads'), ('thread', 'now', 'instagram'), ('penny', 'now', 'x'), ('larkstone', 'now', 'facebook'), ('loop', 'now', 'instagram')]
+
+
+FOR = {'stride': 'online-shops', 'ramen': 'restaurants', 'fern': 'local-shops', 'gym': 'gyms', 'drift': 'travel', 'oak': 'interiors', 'sideb': 'musicians', 'thread': 'fashion', 'penny': 'startups', 'larkstone': 'real-estate', 'loop': 'salons'}
+
+
+def shot(k, p, net_, small, link=''):
+    """One post as a card: its picture, its network, its title and a line under it."""
+    pic_, title, _ = biz(k)['post'][p]
+    t, end = (f'a href="/for/{link}"', 'a') if link else ('span', 'span')
+    return f'<li><{t} class="dr-shot">{pic(pic_)}<em>{net(net_)}</em><b>{title}</b><small>{small}</small></{end}></li>'
 
 
 def shots():
-    """One post from each kind of business. They're made up, so it shows the kind of business and never a name."""
-    return drift([''.join(f'<li><span class="dr-shot">{pic(biz(k)["post"][p][0])}<em>{net(n)}</em><b>{biz(k)["post"][p][1]}</b><small>{biz(k)["kind"]}</small></span></li>' for k, p, n in SHOTS)], 'the posts', 'dr-shots')
+    """One post from each kind of business, linked to that industry's page. They're made up, so it shows the kind of business and never a name."""
+    return drift([''.join(shot(k, p, n, biz(k)['kind'], FOR[k]) for k, p, n in SHOTS)], 'the posts', 'dr-shots')
+
+
+IDEAS = [('tease', 'instagram', 'A teaser'), ('how', 'tiktok', 'A how-to video'), ('why', 'linkedin', 'The story behind it'), ('eve', 'threads', 'A reminder'), ('now', 'instagram', 'The big day'), ('promo', 'facebook', 'A reason to come by'), ('chill', 'bluesky', 'A slow day'), ('fun', 'instagram', 'Just for fun')]
+
+
+def ideas(k):
+    """An industry page: eight posts that kind of business could make, each with what it is."""
+    return drift([''.join(shot(k, p, n, t) for p, n, t in IDEAS)], 'the posts', 'dr-shots')

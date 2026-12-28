@@ -8,7 +8,7 @@
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '10'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
+VER = '11'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
 FIGURES = f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n'
 
@@ -34,7 +34,7 @@ NETS = [('instagram', 'Instagram', '/instagram-post-scheduler'), ('tiktok', 'Tik
 BACKDROP = '<div class="hero-bg v-bg" aria-hidden="true"></div>'  # the soft yellow behind every headline
 
 
-SITE = {'style.css': '9', 'home.css': '14', 'nav.js': '5', 'site.js': '4'}  # bump one when that file changes
+SITE = {'style.css': '10', 'home.css': '14', 'nav.js': '5', 'site.js': '4'}  # bump one when that file changes
 
 
 def shared(doc):
