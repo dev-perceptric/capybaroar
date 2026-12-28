@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
 import { listChannels } from "./channels";
 import { networkOf } from "./networks";
 import { memberActor, savePost } from "./posts";
@@ -85,7 +86,7 @@ export async function addFeed(workspaceId: string, userId: string, brandId: stri
 
 export async function updateFeed(workspaceId: string, id: string, brandIds: string[] | null, patch: Partial<Input> & { active?: boolean }) {
   const db = adminClient();
-  const { data: cur } = await db.from("feeds").select("brand_id, url, channel_ids, template, mode").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: cur } = must(await db.from("feeds").select("brand_id, url, channel_ids, template, mode").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!cur || (brandIds && !brandIds.includes(cur.brand_id as string))) throw new Error("Feed not found");
   const next: Record<string, unknown> = {};
   if (patch.active != null) next.active = patch.active;
@@ -148,14 +149,14 @@ async function postItems(workspaceId: string, feed: Claimed, items: FeedItem[]) 
     }
     seen.add(item.guid);
     feed.seen = [item.guid, ...feed.seen.filter((g) => g !== item.guid)].slice(0, KEEP_SEEN);
-    await db.from("feeds").update({ seen: feed.seen, last_item_guid: item.guid }).eq("id", feed.id);
+    must(await db.from("feeds").update({ seen: feed.seen, last_item_guid: item.guid }).eq("id", feed.id));
   }
   // Items older than the ones posted this round count as seen, so a burst isn't posted over the next reads. Items
   // still in the feed are kept first, so they're never forgotten and posted again.
   for (const i of items) if (!todo.includes(i)) seen.add(i.guid);
   const current = items.map((i) => i.guid).filter((g) => seen.has(g));
   const kept = [...new Set([...current, ...feed.seen])].slice(0, KEEP_SEEN);
-  await db.from("feeds").update({ seen: kept, error: lastError?.slice(0, 500) ?? null }).eq("id", feed.id);
+  must(await db.from("feeds").update({ seen: kept, error: lastError?.slice(0, 500) ?? null }).eq("id", feed.id));
 }
 
 /** Read every feed that's due. Runs on each server; a conditional update makes one server read each feed. */
@@ -172,13 +173,13 @@ export async function runFeeds() {
       const now = new Date().toISOString();
       let claim = db.from("feeds").update({ fetched_at: now }).eq("id", f.id);
       claim = f.fetched_at ? claim.eq("fetched_at", f.fetched_at) : claim.is("fetched_at", null);
-      const { data: won } = await claim.select("id").maybeSingle();
+      const { data: won } = must(await claim.select("id").maybeSingle());
       if (!won) continue;
       try {
         const feed = await readFeed(f.url);
         await postItems(f.workspace_id, f, feed.items);
       } catch (e) {
-        await db.from("feeds").update({ error: (e instanceof Error ? e.message : String(e)).slice(0, 500) }).eq("id", f.id);
+        soft("feed error", await db.from("feeds").update({ error: (e instanceof Error ? e.message : String(e)).slice(0, 500) }).eq("id", f.id));
       }
     }
   };

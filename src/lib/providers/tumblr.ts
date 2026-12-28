@@ -1,4 +1,4 @@
-import { AuthError, NotFound, PostError, form, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { failure, AuthError, NotFound, PostError, form, isVideo, qs, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // Tumblr: OAuth 2 + API v2, posts in the Neue Post Format (NPF). One sign-in gives one channel per blog the person
 // can post to. Access tokens last about 40 minutes; offline_access gives a refresh token.
@@ -49,7 +49,7 @@ async function api<T>(url: string, init: RequestInit, what: string): Promise<T> 
   if (res.status === UNAUTHORIZED) throw new AuthError(`${what}: ${msg}`);
   if (res.status === NOT_FOUND) throw new NotFound(`${what}: ${msg}`);
   if (REFUSED.has(res.status)) throw new PostError(`${what}: ${msg}`);
-  throw new Error(`${what}: ${msg}`);
+  throw failure(res.status, `${what}: ${msg}`);
 }
 
 const token = (body: Record<string, string>, what: string) =>
@@ -217,9 +217,11 @@ export const tumblr: Provider = {
   publish: async (s, accountId, p) => {
     const problem = tumblrProblem(p);
     if (problem) throw new PostError(problem);
+    const body = await multipart(p);
+    await p.sending?.();
     const r = await api<{ id: string | number; id_string?: string }>(
       `${API}/blog/${blogOf(s, accountId)}/posts`,
-      { method: "POST", headers: auth(s.accessToken), body: await multipart(p), signal: AbortSignal.timeout(UPLOAD_TIMEOUT) },
+      { method: "POST", headers: auth(s.accessToken), body, signal: AbortSignal.timeout(UPLOAD_TIMEOUT) },
       "Tumblr post",
     );
     const postId = r.id_string ?? String(r.id);

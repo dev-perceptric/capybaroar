@@ -1,4 +1,4 @@
-import { AuthError, NoAccounts, PostError, call, form, isPdf, isVideo, qs, sleep, type Account, type InboxBatch, type InboxItem, type InboxQuery, type PostStats, type Provider, type Publishable, type Published, type Secret } from "./types";
+import { findSent, failure, AuthError, NoAccounts, PostError, call, form, isPdf, isVideo, qs, sleep, type Account, type InboxBatch, type InboxItem, type InboxQuery, type PostStats, type Provider, type Publishable, type Published, type Secret } from "./types";
 
 // LinkedIn: Sign In with LinkedIn (OpenID) + Share on LinkedIn for people; Community Management API for Pages.
 // Pages use their own app (LinkedIn wants that product alone on its app).
@@ -130,6 +130,7 @@ async function post(tok: string, author: string, p: Publishable): Promise<Publis
     for (const m of p.media.slice(0, 20)) images.push({ id: await uploadImage(tok, author, await m.bytes()), ...(m.alt ? { altText: m.alt.slice(0, 4086) } : {}) });
     content = images.length === 1 ? { media: images[0] } : { multiImage: { images } };
   }
+  await p.sending?.();
   const res = await fetch("https://api.linkedin.com/rest/posts", {
     method: "POST",
     headers: rest(tok),
@@ -140,7 +141,7 @@ async function post(tok: string, author: string, p: Publishable): Promise<Publis
     const msg = `LinkedIn post: ${res.status} ${(await res.text()).slice(0, 300)}`;
     if (res.status === 401) throw new AuthError(msg);
     if (res.status === 400 || res.status === 403 || res.status === 422) throw new PostError(msg);
-    throw new Error(msg);
+    throw failure(res.status, msg);
   }
   const id = res.headers.get("x-restli-id") ?? "";
   const out: Published = { id, url: id ? `https://www.linkedin.com/feed/update/${id}/` : null };
@@ -356,6 +357,16 @@ export const linkedinPage: Provider = {
   refresh: (s) => refreshWith(s, pageId(), pageSecret()),
   check: linkedinMediaProblem,
   publish: (s, accountId, p) => post(s.accessToken, `urn:li:organization:${accountId}`, p),
+  // A Page's posts can be read back (r_organization_social); a person's can't, so there a person looks.
+  outcome: async (s, accountId, p, asked) => {
+    const author = `urn:li:organization:${accountId}`;
+    const r = await call<{ elements?: { id: string; commentary?: string; createdAt?: number }[] }>(
+      `https://api.linkedin.com/rest/posts?${qs({ q: "author", author, count: "10", sortBy: "CREATED" })}`,
+      { headers: { ...rest(s.accessToken), "X-RestLi-Method": "FINDER" } },
+      { what: "LinkedIn posts" },
+    );
+    return findSent((r.elements ?? []).map((e) => ({ id: e.id, url: `https://www.linkedin.com/feed/update/${e.id}/`, text: e.commentary ?? "", at: new Date(e.createdAt ?? 0) })), postBody(author, p, undefined).commentary, asked.at);
+  },
   unpublishable,
   unpublish: (s, _accountId, r) => remove(s.accessToken, r.id),
   edit: (s, _accountId, r, p) => change(s.accessToken, r.id, p),

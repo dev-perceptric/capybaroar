@@ -25,8 +25,8 @@ export function cleanThread(parts: ThreadPart[] | undefined): ThreadPart[] {
 }
 
 /** Why a part can't go to a network with this character limit, or null. `n` is its place in the thread (2 and up). */
-export function partProblem(p: ThreadPart, n: number, limit: number, networkName: string): string | null {
-  if ([...p.text].length > limit) return `Post ${n} of the thread is over ${networkName}'s ${limit.toLocaleString("en-US")} characters`;
+export function partProblem(p: ThreadPart, n: number, limit: number, networkName: string, length: (text: string) => number = (t) => [...t].length): string | null {
+  if (length(p.text) > limit) return `Post ${n} of the thread is over ${networkName}'s ${limit.toLocaleString("en-US")} characters`;
   return null;
 }
 

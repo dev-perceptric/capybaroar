@@ -1,6 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
 import { CANVAS, INFO_MODELS, answerSchema, checkSchema, checkSystem, cleanDesign, designPrompt, pageHtml, systemPrompt, type InfoAspect, type InfoModel } from "./infographicRules";
 import { renderPng, type Assets } from "./render";
 import { DEFAULT_STYLE, type BrandStyle } from "./styleRules";
@@ -53,7 +54,7 @@ async function ask<T>(model: string, system: string, content: Anthropic.Beta.Bet
 async function photoOf(workspaceId: string, id: string | null): Promise<Assets["photo"]> {
   if (!id) return null;
   const db = adminClient();
-  const { data: m } = await db.from("media").select("path, mime").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: m } = must(await db.from("media").select("path, mime").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!m || !/^image\/(jpeg|png|webp|gif)$/.test(m.mime as string)) throw new Error("Use a JPG, PNG or WebP picture from the library");
   const { data, error } = await db.storage.from("media").download(m.path as string);
   if (error || !data) throw new Error("Couldn't open the picture. Try again.");

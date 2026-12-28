@@ -1,5 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must, soft } from "./must";
 import { analytics, type Analytics } from "./analytics";
 import { appUrl, listChannels, type Channel } from "./channels";
 import { mailReady, sendEmail } from "./alerts";
@@ -102,11 +104,11 @@ export async function saveReport(ctx: Pick<Ctx, "workspaceId" | "userId" | "time
   const row = clean(input, limits.whiteLabel);
   const db = adminClient();
   if (input.brandId) {
-    const { data: b } = await db.from("brands").select("id").eq("id", input.brandId).eq("workspace_id", ctx.workspaceId).maybeSingle();
+    const { data: b } = must(await db.from("brands").select("id").eq("id", input.brandId).eq("workspace_id", ctx.workspaceId).maybeSingle());
     if (!b || !mayUseBrand(ctx, input.brandId)) throw new Error("Brand not found");
   } else if (ctx.brandIds) throw new Error("Pick a brand");
   if (row.logo_media_id) {
-    const { data: m } = await db.from("media").select("mime").eq("id", row.logo_media_id).eq("workspace_id", ctx.workspaceId).maybeSingle();
+    const { data: m } = must(await db.from("media").select("mime").eq("id", row.logo_media_id).eq("workspace_id", ctx.workspaceId).maybeSingle());
     if (!m || !String(m.mime).startsWith("image/")) throw new Error("Pick an image for the logo");
   }
   // A schedule set after this period's due time starts with the next period.
@@ -121,7 +123,7 @@ export async function saveReport(ctx: Pick<Ctx, "workspaceId" | "userId" | "time
     if (error) throw new Error(error.message);
     return data.id as string;
   }
-  const { data: cur } = await db.from("reports").select("brand_id, schedule").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle();
+  const { data: cur } = must(await db.from("reports").select("brand_id, schedule").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle());
   if (!cur || !mayUseBrand(ctx, cur.brand_id as string | null)) throw new Error("Report not found");
   const { error } = await db
     .from("reports")
@@ -134,7 +136,7 @@ export async function saveReport(ctx: Pick<Ctx, "workspaceId" | "userId" | "time
 
 export async function deleteReport(ctx: Pick<Ctx, "workspaceId" | "brandIds">, id: string) {
   const db = adminClient();
-  const { data: cur } = await db.from("reports").select("brand_id").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle();
+  const { data: cur } = must(await db.from("reports").select("brand_id").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle());
   if (!cur || !mayUseBrand(ctx, cur.brand_id as string | null)) throw new Error("Report not found");
   const { error } = await db.from("reports").delete().eq("id", id).eq("workspace_id", ctx.workspaceId);
   if (error) throw new Error(error.message);
@@ -160,12 +162,12 @@ export type ReportView = {
 };
 
 async function rowById(id: string) {
-  const { data } = await adminClient().from("reports").select(COLS).eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("reports").select(COLS).eq("id", id).maybeSingle());
   return (data as Row | null) ?? null;
 }
 
 async function workspaceOf(id: string): Promise<Ws | null> {
-  const { data } = await adminClient().from("workspaces").select("name, timezone, plan, trial_ends_at").eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("workspaces").select("name, timezone, plan, trial_ends_at").eq("id", id).maybeSingle());
   return (data as Ws | null) ?? null;
 }
 
@@ -206,7 +208,7 @@ async function build(r: Row, ws: Ws, now = new Date()): Promise<ReportView> {
 /** The report a share link opens, or null when it was deleted or the plan no longer has reports. */
 export async function reportForToken(token: string, now = new Date()): Promise<ReportView | null> {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
-  const { data } = await adminClient().from("reports").select(COLS).eq("token_hash", hashToken(token)).maybeSingle();
+  const { data } = must(await adminClient().from("reports").select(COLS).eq("token_hash", hashToken(token)).setHeader(ANY_WORKSPACE, "1").maybeSingle());
   if (!data) return null;
   const r = data as Row;
   const ws = await workspaceOf(r.workspace_id);
@@ -254,7 +256,7 @@ export async function sendReportNow(ctx: Pick<Ctx, "workspaceId" | "brandIds">, 
   if (day) throw new Error(`Daily limit of ${LIMITS.reportWorkspaceDay.max} report emails reached. ${retryIn(day)}`);
   const ws = await workspaceOf(r.workspace_id);
   if (!ws || !(await deliver(r, ws))) throw new Error("Couldn't send the email");
-  await adminClient().from("reports").update({ last_sent_at: new Date().toISOString() }).eq("id", id);
+  soft("report sent", await adminClient().from("reports").update({ last_sent_at: new Date().toISOString() }).eq("id", id));
 }
 
 // Scheduled sending (runner.ts): the hourly look for due reports and the job that emails one.

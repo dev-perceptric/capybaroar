@@ -1,4 +1,5 @@
-# Typecheck and tests. Pull requests and manual runs start it here; pushes to the deploy branch run it from
+# Typecheck, tests, and the tests against a real database (tests/db: 300 posts with the database and the networks failing
+# at random, crashes mid-send, one customer trying to reach another's data). Pull requests and manual runs start it here; pushes to the deploy branch run it from
 # build-images.yml (workflow_call), which builds the images only after these checks pass and then deploys them to
 # the OVH server.
 # Actions are pinned to full commit SHAs (the tag each one was at is in the comment).
@@ -26,3 +27,19 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The runner's image has PostgreSQL 16; this is for the day it doesn't.
+      - run: test -x /usr/lib/postgresql/16/bin/initdb || (sudo apt-get update && sudo apt-get install -y postgresql-16)
+      - run: npm run test:db

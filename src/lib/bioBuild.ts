@@ -1,6 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { listChannels } from "./channels";
 import { networkOf } from "./networks";
 import { withCredits } from "./credits";
@@ -53,7 +54,7 @@ async function readSite(address: string): Promise<SiteInfo> {
 /** The brand's last few published posts: a short text and the post's link on its network. */
 async function recentPosts(workspaceId: string, channelIds: string[], networks: Map<string, string>) {
   if (!channelIds.length) return [];
-  const { data } = await adminClient()
+  const { data } = must(await adminClient()
     .from("post_targets")
     .select("post_id, channel_id, url, text, posts(text)")
     .eq("workspace_id", workspaceId)
@@ -61,7 +62,7 @@ async function recentPosts(workspaceId: string, channelIds: string[], networks: 
     .in("channel_id", channelIds)
     .is("deleted_at", null)
     .order("published_at", { ascending: false })
-    .limit(20);
+    .limit(20));
   type R = { post_id: string; channel_id: string; url: string | null; text: string | null; posts: { text: string } | { text: string }[] | null };
   const seen = new Set<string>();
   const out: BuildContext["posts"] = [];

@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
 import { MOTION_MODEL, MOTION_SKILL, cleanPlan, motionPrompt, motionProps, planSchema, type MotionAspect, type Scene } from "./motionRules";
 import { DEFAULT_STYLE } from "./styleRules";
 import { brandStyleOf, readBrandStyle, scanStyle } from "./styleScan";
@@ -56,7 +57,7 @@ async function plan(prompt: string, used: { input: number; output: number }): Pr
 async function photoOf(workspaceId: string, id: string | null): Promise<string | null> {
   if (!id) return null;
   const db = adminClient();
-  const { data: m } = await db.from("media").select("path, mime").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: m } = must(await db.from("media").select("path, mime").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!m || !/^image\/(jpeg|png|webp|gif)$/.test(m.mime as string)) throw new Error("Use a JPG, PNG or WebP picture from the library");
   const { data, error } = await db.storage.from("media").download(m.path as string);
   if (error || !data) throw new Error("Couldn't open the picture. Try again.");

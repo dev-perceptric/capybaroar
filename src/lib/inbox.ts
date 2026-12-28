@@ -3,9 +3,10 @@ import { kitPrompt } from "./brandKit";
 import { getBrandKit } from "./brands";
 import Anthropic from "@anthropic-ai/sdk";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { providerOf } from "./providers";
-import { AuthError, type InboxKind, type InboxRef } from "./providers/types";
-import { networkOf, type NetworkId } from "./networks";
+import { AuthError, type InboxKind, type InboxRef, certain } from "./providers/types";
+import { networkOf, type NetworkId, textLength } from "./networks";
 import { supabaseStore } from "./runner";
 import { sendAlert } from "./alerts";
 import { withCredits } from "./credits";
@@ -89,7 +90,7 @@ export async function getThread(workspaceId: string, channelId: string, threadId
   let text = withPost?.post_text ?? null;
   let url = withPost?.post_url ?? null;
   if (withPost?.target_id) {
-    const { data: t } = await db.from("post_targets").select("text, url, posts(text)").eq("id", withPost.target_id).eq("workspace_id", workspaceId).maybeSingle();
+    const { data: t } = must(await db.from("post_targets").select("text, url, posts(text)").eq("id", withPost.target_id).eq("workspace_id", workspaceId).maybeSingle());
     if (t) {
       text = (t.text as string | null) ?? (t.posts as unknown as { text: string } | null)?.text ?? text;
       url = (t.url as string | null) ?? url;
@@ -102,13 +103,13 @@ export async function getThread(workspaceId: string, channelId: string, threadId
 export async function channelsIn(workspaceId: string, scope: string[] | null): Promise<string[] | null> {
   if (!scope) return null;
   if (!scope.length) return [];
-  const { data } = await adminClient().from("channels").select("id").eq("workspace_id", workspaceId).in("brand_id", scope);
+  const { data } = must(await adminClient().from("channels").select("id").eq("workspace_id", workspaceId).in("brand_id", scope));
   return (data ?? []).map((c) => c.id as string);
 }
 
 /** The channel an item belongs to, to check the person may act on it. */
 export async function itemChannel(workspaceId: string, id: string): Promise<string | null> {
-  const { data } = await adminClient().from("inbox_items").select("channel_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("inbox_items").select("channel_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   return (data?.channel_id as string | undefined) ?? null;
 }
 
@@ -132,7 +133,7 @@ export async function hasItems(workspaceId: string, channelIds: string[] | null 
   if (channelIds && !channelIds.length) return false;
   let q = adminClient().from("inbox_items").select("id").eq("workspace_id", workspaceId);
   if (channelIds) q = q.in("channel_id", channelIds);
-  const { data } = await q.limit(1);
+  const { data } = must(await q.limit(1));
   return Boolean(data?.length);
 }
 
@@ -147,7 +148,7 @@ type Chan = { id: string; workspace_id: string; network: NetworkId; account_id: 
 
 /** Runs one network call for an item's channel. A bad sign-in marks the channel for reconnecting, like publishing. */
 async function onNetwork<T>(item: Item, run: (p: NonNullable<ReturnType<typeof providerOf>>, ch: Chan, ref: InboxRef, secret: Awaited<ReturnType<typeof supabaseStore.secret>>) => Promise<T>) {
-  const { data: ch } = await adminClient().from("channels").select("id, workspace_id, network, account_id, name, avatar, status").eq("id", item.channel_id).maybeSingle();
+  const { data: ch } = must(await adminClient().from("channels").select("id, workspace_id, network, account_id, name, avatar, status").eq("id", item.channel_id).maybeSingle());
   if (!ch) throw new Error("This channel was removed");
   const c = ch as Chan;
   if (c.status === "reconnect") throw new Error(`Reconnect ${c.name} first`);
@@ -186,17 +187,21 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
   const db = adminClient();
   const { out, channel } = await onNetwork(item, (p, ch, ref, secret) => {
     const limit = networkOf(ch.network).limit;
-    if ([...body].length > limit) throw new Error(`${networkOf(ch.network).name} replies are up to ${limit.toLocaleString("en-US")} characters`);
-    return p.inbox!.reply(secret, ch.account_id, ref, body);
+    if (textLength(ch.network, body) > limit) throw new Error(`${networkOf(ch.network).name} replies are up to ${limit.toLocaleString("en-US")} characters`);
+    return p.inbox!.reply(secret, ch.account_id, ref, body).catch((e) => {
+      if (certain(e)) throw e;
+      // It may be there: answering again could answer twice.
+      throw new Error(`${networkOf(ch.network).name} didn't say whether your reply went out. Look there before sending it again.`);
+    });
   });
   const now = new Date().toISOString();
   let saved: Item | null = null;
   // The reply is out: from here, saving it must not report a failure (sending again would answer twice).
   try {
-    await db.from("inbox_items").update({ reply_text: body, replied_at: now, replied_by: userId, status: "done" }).eq("id", item.id);
-    await db.from("inbox_items").update({ status: "done" }).eq("channel_id", item.channel_id).eq("thread_id", item.thread_id).eq("status", "open").eq("mine", false).lte("created_at", now);
+    must(await db.from("inbox_items").update({ reply_text: body, replied_at: now, replied_by: userId, status: "done" }).eq("id", item.id));
+    must(await db.from("inbox_items").update({ status: "done" }).eq("channel_id", item.channel_id).eq("thread_id", item.thread_id).eq("status", "open").eq("mine", false).lte("created_at", now));
     if (out.id)
-      await db.from("inbox_items").upsert(
+      must(await db.from("inbox_items").upsert(
         {
           workspace_id: workspaceId,
           channel_id: item.channel_id,
@@ -218,10 +223,10 @@ export async function replyTo(workspaceId: string, userId: string, itemId: strin
           replied_by: userId,
         },
         { onConflict: "channel_id,network_id", ignoreDuplicates: true },
-      );
+      ));
     // Read back by the network's id: the Inbox read may have saved the same answer first.
     if (out.id) {
-      const { data } = await db.from("inbox_items").select(COLS).eq("workspace_id", workspaceId).eq("channel_id", item.channel_id).eq("network_id", out.id).maybeSingle();
+      const { data } = must(await db.from("inbox_items").select(COLS).eq("workspace_id", workspaceId).eq("channel_id", item.channel_id).eq("network_id", out.id).maybeSingle());
       saved = (data as Item | null) ?? null;
     }
   } catch (e) {
@@ -318,6 +323,6 @@ export async function suggestReply(workspaceId: string, userId: string, itemId: 
 /** Why reading stopped on a channel (a permission the network wants), by channel id. */
 export async function inboxErrors(channelIds: string[]): Promise<Record<string, string>> {
   if (!channelIds.length) return {};
-  const { data } = await adminClient().from("inbox_state").select("channel_id, error").in("channel_id", channelIds).not("error", "is", null);
+  const { data } = must(await adminClient().from("inbox_state").select("channel_id, error").in("channel_id", channelIds).not("error", "is", null));
   return Object.fromEntries((data ?? []).map((r) => [r.channel_id as string, r.error as string]));
 }

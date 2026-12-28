@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { cleanName, cleanTone, countCampaigns, fitsBrand, nextTone, type Campaign, type CampaignCounts } from "./campaignRules";
 
 // Campaigns (028_campaigns.sql). Rules in campaignRules.ts.
@@ -18,8 +19,9 @@ export async function listCampaigns(workspaceId: string, brandIds: string[] | nu
 export async function createCampaign(workspaceId: string, userId: string, a: { name: unknown; tone?: unknown; brandId?: string | null }): Promise<Campaign> {
   const name = cleanName(a.name);
   const db = adminClient();
-  const { data: all } = await db.from("campaigns").select("name, tone").eq("workspace_id", workspaceId);
+  const { data: all } = must(await db.from("campaigns").select("name, tone").eq("workspace_id", workspaceId));
   if ((all ?? []).some((c) => (c.name as string).toLowerCase() === name.toLowerCase())) throw new Error(`There is already a campaign called ${name}`);
+  if (a.brandId && !must(await db.from("brands").select("id").eq("id", a.brandId).eq("workspace_id", workspaceId).maybeSingle()).data) throw new Error("Brand not found");
   const tone = a.tone ? cleanTone(a.tone) : nextTone((all ?? []).map((c) => c.tone as string));
   const { data, error } = await db.from("campaigns").insert({ workspace_id: workspaceId, name, tone, brand_id: a.brandId ?? null, created_by: userId }).select(COLS).single();
   if (error) throw new Error(error.message);
@@ -42,7 +44,7 @@ export async function deleteCampaign(workspaceId: string, id: string) {
 
 /** Throws unless the campaign is this workspace's and may hold a post of this brand. */
 export async function assertCampaign(workspaceId: string, id: string, brandId: string | null) {
-  const { data } = await adminClient().from("campaigns").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("campaigns").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!data) throw new Error("That campaign was deleted");
   if (!fitsBrand(data.brand_id as string | null, brandId)) throw new Error("That campaign belongs to another brand");
 }

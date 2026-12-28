@@ -1,6 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
+import { setTenant } from "../supabase/tenant";
 import { hashToken } from "../crypto";
 import { ApiError } from "../api/input";
 import type { ApiCtx } from "../api/types";
@@ -27,13 +29,13 @@ export async function registerClient(name: string, redirectUris: string[]): Prom
 
 export async function getClient(id: string): Promise<{ id: string; name: string; redirectUris: string[] } | null> {
   if (!/^cbc_[A-Za-z0-9_-]{10,40}$/.test(id)) return null;
-  const { data } = await adminClient().from("oauth_clients").select("id, name, redirect_uris").eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("oauth_clients").select("id, name, redirect_uris").eq("id", id).maybeSingle());
   return data ? { id: data.id as string, name: data.name as string, redirectUris: data.redirect_uris as string[] } : null;
 }
 
 /** The workspaces this person may connect an app to: every one they're in, except as a client. */
 export async function connectableWorkspaces(userId: string): Promise<{ id: string; name: string }[]> {
-  const { data } = await adminClient().from("members").select("workspace_id, role, workspaces(name)").eq("user_id", userId).neq("role", "client").order("created_at");
+  const { data } = must(await adminClient().from("members").select("workspace_id, role, workspaces(name)").eq("user_id", userId).neq("role", "client").order("created_at"));
   return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name }));
 }
 
@@ -101,11 +103,11 @@ export async function exchangeCode(f: Record<string, string>): Promise<Pair> {
 async function revokeReused(hash: string) {
   try {
     const db = adminClient();
-    const { data: k } = await db.from("oauth_codes").select("client_id, workspace_id, user_id, grant_id").eq("hash", hash).not("used_at", "is", null).maybeSingle();
+    const { data: k } = must(await db.from("oauth_codes").select("client_id, workspace_id, user_id, grant_id").eq("hash", hash).not("used_at", "is", null).maybeSingle());
     if (!k?.grant_id) return;
-    await db
+    must(await db
       .from("oauth_grants")
-      .upsert({ id: k.grant_id, client_id: k.client_id, workspace_id: k.workspace_id, user_id: k.user_id, revoked_at: new Date().toISOString() }, { onConflict: "id" });
+      .upsert({ id: k.grant_id, client_id: k.client_id, workspace_id: k.workspace_id, user_id: k.user_id, revoked_at: new Date().toISOString() }, { onConflict: "id" }));
   } catch (e) {
     console.error("oauth code reuse:", e instanceof Error ? e.message : e);
   }
@@ -119,12 +121,12 @@ export async function refreshTokens(f: Record<string, string>): Promise<Pair> {
   const { data: t, error } = await db.from("oauth_tokens").update({ rotated_at: new Date().toISOString() }).eq("refresh_hash", hash).is("rotated_at", null).select("grant_id, refresh_expires_at").maybeSingle();
   if (error) throw busy();
   if (!t) {
-    const { data: old } = await db.from("oauth_tokens").select("grant_id").eq("refresh_hash", hash).maybeSingle();
-    if (old) await db.from("oauth_grants").update({ revoked_at: new Date().toISOString() }).eq("id", old.grant_id).is("revoked_at", null);
+    const { data: old } = must(await db.from("oauth_tokens").select("grant_id").eq("refresh_hash", hash).maybeSingle());
+    if (old) must(await db.from("oauth_grants").update({ revoked_at: new Date().toISOString() }).eq("id", old.grant_id).is("revoked_at", null));
     throw new OAuthError("invalid_grant", "The refresh token is wrong or was already used");
   }
   if (new Date(t.refresh_expires_at as string).getTime() < Date.now()) throw new OAuthError("invalid_grant", "The refresh token expired. Connect again.");
-  const { data: g } = await db.from("oauth_grants").select("id, client_id, revoked_at").eq("id", t.grant_id).maybeSingle();
+  const { data: g } = must(await db.from("oauth_grants").select("id, client_id, revoked_at").eq("id", t.grant_id).maybeSingle());
   if (!g || g.revoked_at) throw new OAuthError("invalid_grant", "This connection was removed. Connect again.");
   if (f.client_id && f.client_id !== g.client_id) throw new OAuthError("invalid_grant", "The refresh token was issued to another app");
   return issue(g.id as string);
@@ -135,9 +137,9 @@ export async function revokeToken(token: string) {
   if (!token) return;
   const db = adminClient();
   const h = hashToken(token);
-  const { data } = await db.from("oauth_tokens").select("grant_id").or(`access_hash.eq.${h},refresh_hash.eq.${h}`).maybeSingle();
+  const { data } = must(await db.from("oauth_tokens").select("grant_id").or(`access_hash.eq.${h},refresh_hash.eq.${h}`).maybeSingle());
   if (!data) return;
-  const { data: g } = await db.from("oauth_grants").update({ revoked_at: new Date().toISOString() }).eq("id", data.grant_id).is("revoked_at", null).select("workspace_id, user_id, oauth_clients(name)");
+  const { data: g } = must(await db.from("oauth_grants").update({ revoked_at: new Date().toISOString() }).eq("id", data.grant_id).is("revoked_at", null).select("workspace_id, user_id, oauth_clients(name)"));
   // The app asked to be disconnected itself.
   for (const r of g ?? [])
     await record(
@@ -166,6 +168,7 @@ export async function oauthCtx(token: string): Promise<ApiCtx> {
     void db.from("oauth_grants").update({ last_used_at: new Date().toISOString() }).eq("id", t.grant_id).then(() => undefined, () => undefined);
   }
   const ws = m.workspaces as unknown as { name: string; timezone: string };
+  setTenant(g.workspace_id);
   return {
     keyId: `oauth:${t.grant_id}`,
     workspaceId: g.workspace_id,

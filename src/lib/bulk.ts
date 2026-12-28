@@ -4,7 +4,7 @@
 // from Buffer and Hootsuite are read as they are (importFormats.ts).
 import { parseCsv } from "./csv";
 import { blankish, channelsForLabel, decideOrders, detectLayout, familyOf, isPublished, norm, readStamp, withLink, type Field, type Source, type Stamp, type YearLast } from "./importFormats";
-import { fieldShown, networkOf, type NetworkId } from "./networks";
+import { fieldShown, networkOf, type NetworkId, textLength } from "./networks";
 import { nextQueueSlot, todayIn, zonedInstant, type Slot } from "./queue";
 import { splitThread } from "./thread";
 
@@ -148,8 +148,8 @@ export function parseBulk(csv: string, channels: BulkChannel[], timeZone: string
       if (c.status === "reconnect") errors.push(`Reconnect ${c.name} first`);
       // A line holding only --- starts the next post of a thread. Networks without threads post the first only.
       const parts = splitThread(text);
-      if ([...parts.text].length > n.limit) errors.push(`${c.name}: ${n.name} posts are up to ${n.limit.toLocaleString("en-US")} characters`);
-      if (n.thread) parts.thread.forEach((p, k) => [...p.text].length > n.limit && errors.push(`${c.name}: post ${k + 2} of the thread is over ${n.limit.toLocaleString("en-US")} characters`));
+      if (textLength(n.id, parts.text) > n.limit) errors.push(`${c.name}: ${n.name} posts are up to ${n.limit.toLocaleString("en-US")} characters`);
+      if (n.thread) parts.thread.forEach((p, k) => textLength(n.id, p.text) > n.limit && errors.push(`${c.name}: post ${k + 2} of the thread is over ${n.limit.toLocaleString("en-US")} characters`));
       if (n.needsMedia && !mediaUrl) errors.push(`${c.name}: ${n.name} needs a picture or video`);
       const settings = settingsFor(c.network, { firstComment, title, board, link: source === "buffer" ? link : null });
       for (const f of n.fields ?? []) if (f.required && fieldShown(f, settings, n.fields) && !settings[f.key]?.trim()) holds.push(`${c.name}: ${f.label} is required`);

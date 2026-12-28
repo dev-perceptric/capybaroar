@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { BlockedAddress, safeFetch } from "../api/fetchSafe";
-import { AuthError, NotFound, PostError, form, isVideo, plainText, qs, sleep, type Account, type InboxItem, type MediaFile, type Provider, type Secret } from "./types";
+import { failure, AuthError, NotFound, PostError, form, isVideo, plainText, qs, sleep, type Account, type InboxItem, type MediaFile, type Provider, type Secret } from "./types";
 
 // Mastodon: any server. The app is registered on that server the first time someone signs in with it.
 // write:favourites is for likes in the Inbox; channels connected before it was added answer 403 there until reconnected.
@@ -32,7 +32,7 @@ async function call<T = Record<string, unknown>>(url: string, init: RequestInit 
   if (res.status === 401) throw new AuthError(`${opts.what}: ${msg}`);
   if (res.status === 400 || res.status === 403 || res.status === 422) throw new PostError(`${opts.what}: ${msg}`);
   if (res.status === 404) throw new NotFound(`${opts.what}: ${msg}`);
-  throw new Error(`${opts.what}: ${msg}`);
+  throw failure(res.status, `${opts.what}: ${msg}`);
 }
 
 function errorText(body: unknown): string {
@@ -163,6 +163,7 @@ export const mastodon: Provider = {
     const key = createHash("sha256")
       .update([accountId, p.text, visibility, spoiler ?? "", p.reply?.parent ?? "", ...p.media.map((m) => m.name)].join("\n"))
       .digest("hex");
+    await p.sending?.();
     const r = await call<{ id: string; url?: string | null; uri: string }>(
       `${base}/api/v1/statuses`,
       {
@@ -174,6 +175,8 @@ export const mastodon: Provider = {
     );
     return { id: r.id, url: r.url ?? r.uri };
   },
+  // A repeat within the hour is dropped by the key above, so sending again is safe until then.
+  outcome: async (_s, _accountId, _p, asked) => (Date.now() - asked.at.getTime() < 50 * 60000 ? "none" : null),
   unpublish: async (s, _accountId, r) => {
     await call(`https://${instanceOf(s)}/api/v1/statuses/${encodeURIComponent(r.id)}`, { method: "DELETE", headers: bearer(s.accessToken) }, { what: "Mastodon delete" });
   },

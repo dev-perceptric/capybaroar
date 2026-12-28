@@ -143,6 +143,7 @@ export const gbp: Provider = {
     if (problem) throw new PostError(problem);
     const image = p.media.find((m) => !isVideo(m));
     // Google fetches sourceUrl when the post is created, so the 1-hour signed link is enough.
+    await p.sending?.();
     const r = await call<{ name: string; searchUrl?: string }>(
       `https://mybusiness.googleapis.com/v4/${accountId}/localPosts`,
       {

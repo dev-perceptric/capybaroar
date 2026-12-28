@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { adminClient } from "@/lib/supabase/server";
+import { soft } from "./must";
 import { appUrl } from "@/lib/channels";
 import { sendEmail } from "@/lib/alerts";
 import { audit } from "@/lib/audit";
@@ -34,10 +35,10 @@ export async function noteSignIn(u: { userId: string; email: string | null; ip: 
     const known = (data ?? []).map((d) => d.device as string);
     const now = new Date().toISOString();
     if (known.includes(device)) {
-      await db.from("login_devices").update({ last_seen: now, label }).eq("user_id", u.userId).eq("device", device);
+      soft("device seen", await db.from("login_devices").update({ last_seen: now, label }).eq("user_id", u.userId).eq("device", device));
       return;
     }
-    await db.from("login_devices").upsert({ user_id: u.userId, device, label, last_seen: now }, { onConflict: "user_id,device" });
+    soft("device saved", await db.from("login_devices").upsert({ user_id: u.userId, device, label, last_seen: now }, { onConflict: "user_id,device" }));
     if (!alertFor(known, device)) return;
     // The log entry and the email go out after the page answers, so signing in never waits on the mail server.
     const when = new Date();

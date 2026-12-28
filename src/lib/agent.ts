@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import type { Ctx } from "./session";
 import { assertCanUseAi } from "./billing";
 import { hold, settle } from "./credits";
@@ -98,10 +99,10 @@ async function converse(ctx: Ctx, brandId: string | null, chatId: string | null,
     id = data.id as string;
   } else {
     // Marks the chat as just used, so it moves to the top of the panel's Recents.
-    const { data } = await db.from("agent_chats").update({ updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", ctx.userId).eq("workspace_id", ctx.workspaceId).select("id").maybeSingle();
+    const { data } = must(await db.from("agent_chats").update({ updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", ctx.userId).eq("workspace_id", ctx.workspaceId).select("id").maybeSingle());
     if (!data) throw new Error("Chat not found");
   }
-  const { data: rows } = await db.from("agent_messages").select("role, content").eq("chat_id", id).order("id");
+  const { data: rows } = must(await db.from("agent_messages").select("role, content").eq("chat_id", id).order("id"));
   const messages: Anthropic.MessageParam[] = (rows ?? []).map((r) => ({ role: r.role as "user" | "assistant", content: r.content }));
   const add = async (m: Anthropic.MessageParam) => {
     messages.push(m);

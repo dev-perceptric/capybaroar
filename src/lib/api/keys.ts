@@ -1,6 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
+import { setTenant } from "../supabase/tenant";
 import { hashToken } from "../crypto";
 import { ApiError } from "./input";
 import type { ApiCtx } from "./types";
@@ -27,7 +29,7 @@ export async function createApiKey(workspaceId: string, userId: string, name: st
   const clean = name.trim().slice(0, 60);
   if (!clean) throw new Error("Name the key");
   const db = adminClient();
-  const { count } = await db.from("api_keys").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).neq("kind", "brand");
+  const { count } = must(await db.from("api_keys").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).neq("kind", "brand"));
   if ((count ?? 0) >= MAX_KEYS) throw new Error(`A workspace can have up to ${MAX_KEYS} keys. Delete one first.`);
   const key = newKey(kind);
   const prefix = shownPrefix(key);
@@ -93,7 +95,15 @@ const lookup: KeyLookup = {
 };
 
 /** The workspace and person behind a member or brand key, checked on every request (keyRules.ts has the rules). */
-export const keyCtx = (key: string): Promise<ApiCtx> => keyContext(lookup, key, hashToken(key));
+export async function keyCtx(key: string): Promise<ApiCtx> {
+  const ctx = await keyContext(lookup, key, hashToken(key));
+  setTenant(ctx.workspaceId);
+  return ctx;
+}
 
 /** The workspace behind a partner key. */
-export const partnerCtx = (key: string | null): Promise<PartnerCtx> => partnerContext(lookup, key, key ? hashToken(key) : "");
+export async function partnerCtx(key: string | null): Promise<PartnerCtx> {
+  const ctx = await partnerContext(lookup, key, key ? hashToken(key) : "");
+  setTenant(ctx.workspaceId);
+  return ctx;
+}

@@ -10,6 +10,7 @@ import { safeNext } from "@/proxy";
 import { WORKSPACE_COOKIE } from "@/lib/session";
 import { BRAND_COOKIE } from "@/lib/brands";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import {
   backupLeft,
   backupStore,
@@ -46,7 +47,7 @@ const ip = async () => trustedIp(await headers());
 async function eventWorkspace(userId: string): Promise<string | null> {
   const want = (await cookies()).get(WORKSPACE_COOKIE)?.value;
   if (want) {
-    const { data } = await adminClient().from("members").select("workspace_id").eq("user_id", userId).eq("workspace_id", want).maybeSingle();
+    const { data } = must(await adminClient().from("members").select("workspace_id").eq("user_id", userId).eq("workspace_id", want).maybeSingle());
     if (data) return want;
   }
   return firstWorkspaceId(userId);
@@ -245,7 +246,7 @@ export async function newBackupCodes(code: string): Promise<{ codes: string[] } 
 export async function openWorkspace(id: string): Promise<{ error?: string }> {
   const m = await me();
   if (!m) redirect("/login");
-  const { data } = await adminClient().from("members").select("workspace_id").eq("user_id", m.userId).eq("workspace_id", id).maybeSingle();
+  const { data } = must(await adminClient().from("members").select("workspace_id").eq("user_id", m.userId).eq("workspace_id", id).maybeSingle());
   if (!data) return { error: "Workspace not found" };
   const jar = await cookies();
   jar.set(WORKSPACE_COOKIE, id, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax", httpOnly: true, secure: process.env.NODE_ENV === "production" });

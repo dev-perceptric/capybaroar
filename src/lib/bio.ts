@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must } from "./must";
 import { appUrl, listChannels } from "./channels";
 import { linkCode } from "./composer";
 import { PLANS, effectivePlan, limitsOf, type Billing } from "./billing";
@@ -220,7 +222,7 @@ export async function slugTaken(workspaceId: string, brandId: string, slug: stri
   const page = await getBioPage(workspaceId, brandId);
   const bad = slugProblem(slug, page?.slug);
   if (bad) return bad;
-  const { data, error } = await adminClient().from("bio_pages").select("brand_id").eq("slug", slug).maybeSingle();
+  const { data, error } = await adminClient().from("bio_pages").select("brand_id").eq("slug", slug).setHeader(ANY_WORKSPACE, "1").maybeSingle();
   if (error) throw new Error(error.message);
   return data && data.brand_id !== brandId ? "That address is taken" : null;
 }
@@ -230,10 +232,10 @@ export type LatestPost = { id: string; text: string; url: string; mediaId: strin
 /** The brand's newest published posts that have a picture and a link on their network, newest first. */
 export async function latestPosts(workspaceId: string, brandId: string, n = 12): Promise<LatestPost[]> {
   const db = adminClient();
-  const { data: chans } = await db.from("channels").select("id").eq("workspace_id", workspaceId).eq("brand_id", brandId);
+  const { data: chans } = must(await db.from("channels").select("id").eq("workspace_id", workspaceId).eq("brand_id", brandId));
   const ids = (chans ?? []).map((c) => c.id as string);
   if (!ids.length) return [];
-  const { data } = await db
+  const { data } = must(await db
     .from("post_targets")
     .select("post_id, url, text, posts(text, media_ids)")
     .eq("workspace_id", workspaceId)
@@ -242,7 +244,7 @@ export async function latestPosts(workspaceId: string, brandId: string, n = 12):
     .not("url", "is", null)
     .is("deleted_at", null)
     .order("published_at", { ascending: false })
-    .limit(80);
+    .limit(80));
   type Post = { text: string; media_ids: string[] };
   type R = { post_id: string; url: string; text: string | null; posts: Post | Post[] | null };
   const seen = new Set<string>();
@@ -274,7 +276,7 @@ const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ?
  */
 export const publicBio = cache(async (slug: string): Promise<{ page: BioPage; view: BioView; workspaceId: string; shareImage: string | null } | null> => {
   if (!SLUG.test(slug)) return null;
-  const { data, error } = await adminClient().from("bio_pages").select(`${COLS}, workspaces(plan, trial_ends_at)`).eq("slug", slug).maybeSingle();
+  const { data, error } = await adminClient().from("bio_pages").select(`${COLS}, workspaces(plan, trial_ends_at)`).eq("slug", slug).setHeader(ANY_WORKSPACE, "1").maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) return null;
   const row = data as unknown as Row & { workspaces: Ws | Ws[] | null };
@@ -312,7 +314,7 @@ export const publicBio = cache(async (slug: string): Promise<{ page: BioPage; vi
 /** A stored page by address, for the routes under /b/<slug>. */
 async function pageAt(slug: string): Promise<(BioPage & { workspace_id: string }) | null> {
   if (!SLUG.test(slug)) return null;
-  const { data } = await adminClient().from("bio_pages").select(COLS).eq("slug", slug).maybeSingle();
+  const { data } = must(await adminClient().from("bio_pages").select(COLS).eq("slug", slug).setHeader(ANY_WORKSPACE, "1").maybeSingle());
   return data ? { ...toPage(data as unknown as Row), workspace_id: (data as unknown as Row).workspace_id } : null;
 }
 
@@ -322,7 +324,7 @@ async function pageAt(slug: string): Promise<(BioPage & { workspace_id: string }
  */
 async function visitorPicture(workspaceId: string, mediaId: string): Promise<string | null> {
   const db = adminClient();
-  const { data: m } = await db.from("media").select("path, mime").eq("id", mediaId).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: m } = must(await db.from("media").select("path, mime").eq("id", mediaId).eq("workspace_id", workspaceId).maybeSingle());
   if (!m || !String(m.mime).startsWith("image/")) return null;
   const small = process.env.SUPABASE_IMAGE_TRANSFORMS === "1" ? { transform: { width: 640, quality: 75 } } : undefined;
   const { data } = await db.storage.from("media").createSignedUrl(m.path as string, 3600, small);
@@ -339,7 +341,7 @@ export async function bioMedia(slug: string, mediaId: string): Promise<string | 
   const own = [page.avatar_media_id, page.share_media_id, ...blockMedia(live)].includes(mediaId);
   if (!own) {
     if (!live.some((b) => b.type === "posts")) return null;
-    const { data: used } = await adminClient().from("posts").select("id").eq("workspace_id", page.workspace_id).eq("brand_id", page.brand_id).in("status", ["published", "partial"]).contains("media_ids", [mediaId]).limit(1);
+    const { data: used } = must(await adminClient().from("posts").select("id").eq("workspace_id", page.workspace_id).eq("brand_id", page.brand_id).in("status", ["published", "partial"]).contains("media_ids", [mediaId]).limit(1));
     if (!used?.length) return null;
   }
   return visitorPicture(page.workspace_id, mediaId);
@@ -355,10 +357,10 @@ export async function openPost(slug: string, blockId: string, postId: string, hu
   const block = page ? liveBlocks(page.blocks, new Date()).find((b) => b.id === blockId && b.type === "posts") : undefined;
   if (!page || !block || block.type !== "posts") return null;
   const db = adminClient();
-  const { data: chans } = await db.from("channels").select("id").eq("workspace_id", page.workspace_id).eq("brand_id", page.brand_id);
+  const { data: chans } = must(await db.from("channels").select("id").eq("workspace_id", page.workspace_id).eq("brand_id", page.brand_id));
   const ids = (chans ?? []).map((c) => c.id as string);
   if (!ids.length) return null;
-  const { data } = await db
+  const { data } = must(await db
     .from("post_targets")
     .select("url")
     .eq("workspace_id", page.workspace_id)
@@ -368,7 +370,7 @@ export async function openPost(slug: string, blockId: string, postId: string, hu
     .not("url", "is", null)
     .is("deleted_at", null)
     .order("published_at", { ascending: false })
-    .limit(1);
+    .limit(1));
   const own = data?.[0]?.url as string | undefined;
   if (!own) return null;
   const url = httpUrl(block.links[postId] ?? own);
@@ -460,10 +462,10 @@ export async function bioStats(workspaceId: string, brandId: string, days: numbe
   const items = s.items.slice(0, 10);
   // Names for each item: its block today, else the link it pointed at (a deleted block), else the post's text.
   const blocks = new Map(page.blocks.map((b) => [b.id, b]));
-  const { data: owned } = await db.from("links").select("item, url").eq("page_id", page.id);
+  const { data: owned } = must(await db.from("links").select("item, url").eq("page_id", page.id));
   const urls = new Map((owned ?? []).map((r) => [r.item as string, r.url as string]));
   const postIds = items.map((i) => i.item.split(".p.")[1]).filter((id): id is string => !!id && UUID.test(id));
-  const { data: posts } = postIds.length ? await db.from("posts").select("id, text").eq("workspace_id", workspaceId).in("id", postIds) : { data: [] };
+  const { data: posts } = postIds.length ? must(await db.from("posts").select("id, text").eq("workspace_id", workspaceId).in("id", postIds)) : { data: [] };
   const texts = new Map((posts ?? []).map((p) => [p.id as string, String(p.text ?? "")]));
   const host = (u: string | undefined) => {
     try {

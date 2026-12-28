@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adminClient, userClient } from "./supabase/server";
+import { must as answered } from "./must";
 import { LIMITS, hashed, retryIn, take } from "./limits";
 import { hashBackup, newBackupCodes, retry, verifiedTotp, type BackupStore, type TotpApi } from "./mfaRules";
 
@@ -107,7 +108,7 @@ export async function requiringWorkspaces(userId: string): Promise<{ id: string;
 
 /** The workspace of the person's first membership, for sign-in events in the audit log. */
 export async function firstWorkspaceId(userId: string): Promise<string | null> {
-  const { data } = await adminClient().from("members").select("workspace_id").eq("user_id", userId).order("created_at").limit(1);
+  const { data } = answered(await adminClient().from("members").select("workspace_id").eq("user_id", userId).order("created_at").limit(1));
   return (data?.[0]?.workspace_id as string | undefined) ?? null;
 }
 

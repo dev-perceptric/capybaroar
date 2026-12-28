@@ -5,7 +5,7 @@ import { Button, Field, bareArea, boxClass } from "./ui";
 import { SettingField, isSwitch, type LibraryFile } from "./SettingField";
 import { Loader } from "./Loader";
 import { ChannelFace } from "./NetworkLogo";
-import { networkOf } from "@/lib/networks";
+import { networkOf, textLength } from "@/lib/networks";
 import type { Channel } from "@/lib/channels";
 import type { PostRow, TargetRow } from "@/lib/posts";
 import type { EditResult, LiveCopy } from "@/lib/editor";
@@ -85,7 +85,7 @@ export function PublishedEdit({
               ) : null,
             )}
             {n.edit!.text ? (
-              <Field label="Text" aside={<span className={`text-[13px] tabular-nums ${[...text].length > n.limit ? "text-danger" : "text-muted"}`}>{[...text].length}/{n.limit}</span>}>
+              <Field label="Text" aside={<span className={`text-[13px] tabular-nums ${textLength(n.id, text) > n.limit ? "text-danger" : "text-muted"}`}>{textLength(n.id, text)}/{n.limit}</span>}>
                 <div className={boxClass}>
                   <textarea rows={8} aria-label={`Text for ${c.name}`} value={text} onChange={(e) => onDraft(t.channel_id, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
                 </div>

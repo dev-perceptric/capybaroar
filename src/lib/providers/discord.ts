@@ -1,4 +1,4 @@
-import { AuthError, PostError, type Account, type Provider } from "./types";
+import { failure, AuthError, PostError, type Account, type Provider } from "./types";
 
 // Discord: a channel webhook (Server settings, Integrations, Webhooks). No bot and no sign-in.
 const HOOK = /^https:\/\/(?:discord\.com|discordapp\.com)\/api\/(?:v\d+\/)?webhooks\/(\d+)\/([\w-]+)\/?$/;
@@ -104,13 +104,14 @@ export const discord: Provider = {
       if (bytes.length > MAX_FILE) throw new PostError(`Discord files must be under 10 MB (${m.name})`);
       fd.append(`files[${i}]`, new Blob([new Uint8Array(bytes)], { type: m.mime }), m.name);
     }
+    await p.sending?.();
     const res = await fetch(`${s.accessToken}?wait=true`, { method: "POST", body: fd, signal: AbortSignal.timeout(120000) });
     if (!res.ok) {
       const msg = await errorOf(res, "Discord post");
       // A deleted webhook answers 404 (Unknown Webhook): the channel must be connected again.
       if (res.status === 401 || res.status === 404) throw new AuthError(msg);
       if (res.status === 400 || res.status === 403 || res.status === 413 || res.status === 422) throw new PostError(msg);
-      throw new Error(msg);
+      throw failure(res.status, msg);
     }
     // The message is out: a body we can't read must not turn into a retry.
     const m = (await res.json().catch(() => null)) as Message | null;

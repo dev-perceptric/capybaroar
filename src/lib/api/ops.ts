@@ -16,6 +16,7 @@ import { uploadFromLink } from "./upload";
 import { getGeneration, startGeneration, type Generation } from "../generations";
 import { brandOfScope, creditsOf } from "../credits";
 import { adminClient } from "../supabase/server";
+import { must } from "../must";
 import { analytics, suggestedTimes } from "../analytics";
 import { unpublishPost } from "../unpublish";
 import { UnpublishError } from "../unpublisher";
@@ -71,7 +72,7 @@ export function toPost(p: PostRow): ApiPost {
     media_ids: p.media_ids ?? [],
     thread: (p.thread ?? []).map((t) => ({ text: t.text, media_ids: t.media_ids ?? [] })),
     campaign_id: p.campaign_id ?? null,
-    channels: p.post_targets.map((t) => ({ channel_id: t.channel_id, status: t.status, text: t.text, settings: t.settings ?? {}, url: t.url, error: t.error, deleted_at: t.deleted_at ?? null, thread_urls: (t.parts ?? []).map((x) => x.url) })),
+    channels: p.post_targets.map((t) => ({ channel_id: t.channel_id, status: t.status, ...(t.unsure ? { may_be_out: true } : {}), text: t.text, settings: t.settings ?? {}, url: t.url, error: t.error, deleted_at: t.deleted_at ?? null, thread_urls: (t.parts ?? []).map((x) => x.url) })),
   };
 }
 
@@ -230,7 +231,7 @@ function opsFor(ctx: ApiCtx): Ops {
   };
 
   const oneMedia = async (mediaId: string): Promise<ApiMedia | null> => {
-    const { data } = await adminClient().from("media").select("id, name, mime, size, alt, created_at, brand_id").eq("id", mediaId).eq("workspace_id", ctx.workspaceId).maybeSingle();
+    const { data } = must(await adminClient().from("media").select("id, name, mime, size, alt, created_at, brand_id").eq("id", mediaId).eq("workspace_id", ctx.workspaceId).maybeSingle());
     if (!data) return null;
     const [m] = await mediaThumbs(ctx.workspaceId, [mediaId]);
     return { id: mediaId, name: data.name as string, mime: data.mime as string, size: data.size as number, alt: (data.alt as string | null) ?? null, created_at: data.created_at as string, preview_url: m?.thumb ?? null, brand_id: (data.brand_id as string | null) ?? null };

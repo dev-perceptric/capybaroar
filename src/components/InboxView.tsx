@@ -8,7 +8,7 @@ import { Select } from "./Select";
 import { Loader } from "./Loader";
 import { NetworkLogo } from "./NetworkLogo";
 import { askConfirm } from "./Dialogs";
-import { networkOf } from "@/lib/networks";
+import { networkOf, textLength } from "@/lib/networks";
 import type { Channel } from "@/lib/channels";
 import type { InboxStatus, Item, Thread, ThreadRow } from "@/lib/inbox";
 import type { InboxKind } from "@/lib/providers/types";
@@ -398,7 +398,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
             </p>
           ) : null}
           <span className="flex-1" />
-          {net && text.length ? <span className={`text-[12px] tabular-nums ${[...text].length > net.limit ? "text-danger" : "text-faint"}`}>{net.limit - [...text].length}</span> : null}
+          {net && text.length ? <span className={`text-[12px] tabular-nums ${textLength(net.id, text) > net.limit ? "text-danger" : "text-faint"}`}>{net.limit - textLength(net.id, text)}</span> : null}
           <Button type="button" variant="ghost" size="sm" onClick={() => void draft()} disabled={!target || suggesting}>
             {suggesting ? <Loader /> : <Sparkles />}
             Suggest

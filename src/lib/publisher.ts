@@ -2,6 +2,9 @@
 // - A job is claimed under a lock; a crashed worker's lock expires after 10 minutes (claim_jobs in SQL).
 // - Once a network returns a post id it is saved before the job is marked done, and a target with a saved id is
 //   never published again.
+// - A send is marked (post_targets.sending) right before the request that makes it public. If the answer is lost, or the
+//   server stops there, the network is asked what came of it (provider.outcome) before anything is sent again; when it
+//   can't say, the channel fails as "unsure" and a person looks. Nothing is ever just sent a second time.
 // - AuthError marks the channel "reconnect"; AuthError and PostError fail the target at once; other errors retry
 //   with backoff until max_attempts.
 // - A post that is a draft or waits for approval (HELD) is never published, whatever jobs exist for it. Approving it
@@ -12,7 +15,7 @@
 // - Inbox reads (kind "inbox", one channel each) run on their own claim so they never hold up publishing. They don't
 //   retry: the next round reads again. Items are saved before the cursor moves, and an item already saved is never
 //   saved twice (unique per channel and network id), so a failed or repeated read loses and doubles nothing.
-import { AuthError, PostError, type InboxItem, type MediaFile, type PostStats, type Provider, type Published, type Secret } from "./providers/types";
+import { AuthError, PostError, Refused, certain, type Asked, type Publishable, type InboxItem, type MediaFile, type PostStats, type Provider, type Published, type Secret } from "./providers/types";
 import type { ThreadPart } from "./networks";
 import { partSettings } from "./thread";
 
@@ -39,7 +42,11 @@ export type TargetCtx = {
   /** A thread's parts after the first (empty on networks without threads), and those already out, in order. */
   thread?: ThreadPart[];
   parts?: Published[];
+  /** The network was asked and hasn't been heard from: when, what it calls the request, and which part (0: the post). */
+  sending?: Sending | null;
 };
+
+export type Sending = { at: string; ref: string | null; part: number };
 
 /** A channel as the Inbox reads it: where the last read stopped and when it ran. */
 export type InboxChannel = { id: string; workspaceId: string; name: string; network: string; accountId: string; status: string; cursor: string | null; fetchedAt: Date | null };
@@ -54,15 +61,19 @@ export interface Store {
   jobDone(id: number, error: string | null): Promise<void>;
   jobRetry(id: number, runAfter: Date, error: string): Promise<void>;
   target(id: string): Promise<TargetCtx | null>;
-  publishing(t: TargetCtx): Promise<void>;
+  /** Marks the target as going out. False when the post was deleted, held or handed to another job meanwhile. */
+  publishing(t: TargetCtx, jobId?: number): Promise<boolean | void>;
+  /** Saves that the network is about to be asked, or (null) that it certainly didn't post. */
+  sending(t: TargetCtx, mark: Sending | null): Promise<void>;
   published(t: TargetCtx, out: Published): Promise<void>;
   /** Saves a thread part that went out: `index` 0 is the second post. */
   savePart(t: TargetCtx, index: number, out: Published): Promise<void>;
   /** A live thread's remaining parts failed for good: keep why on the target. */
   threadStopped(t: TargetCtx, error: string): Promise<void>;
   retrying(targetId: string, error: string): Promise<void>;
-  /** Fails the target unless it was already published. Returns the target's context when it changed. */
-  failed(targetId: string, error: string): Promise<TargetCtx | null>;
+  /** Fails the target unless it was already published or failed. Returns the target's context when it changed.
+   *  `unsure`: it may be out, so only a person can say whether to send it again. */
+  failed(targetId: string, error: string, unsure?: boolean): Promise<TargetCtx | null>;
   reconnect(channelId: string): Promise<void>;
   settle(postId: string): Promise<void>;
   secret(channelId: string, provider: Provider): Promise<Secret>;
@@ -127,50 +138,76 @@ export async function runInbox(store: Store, providers: (network: string) => Pro
   return jobs.length;
 }
 
+/** It may be out and the network can't say. Never retried. */
+export class Unsure extends Error {}
+export const UNSURE_TEXT = "This may already be out: the network never answered. Look there first, then say whether it's there.";
+
 export async function runJob(store: Store, providers: (network: string) => Provider | null, job: Job) {
   try {
-    if (job.kind === "publish") await publishTarget(store, providers, job.payload.targetId);
+    if (job.kind === "publish") await publishTarget(store, providers, job.payload.targetId, job.id);
     else if (job.kind === "stats") await collectStats(store, providers, job.payload.targetId);
     else if (job.kind === "inbox") await collectInbox(store, providers, job.payload.channelId);
     else if (job.kind === "report") await store.report?.(job.payload);
     else if (job.kind === "workspace_delete") await store.deleteWorkspace?.(job.payload);
     else if (job.kind === "data_export") await store.dataExport?.(job.payload);
-    await store.jobDone(job.id, null);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    const final = e instanceof AuthError || e instanceof PostError || job.kind === "inbox" || job.attempts >= job.max_attempts;
+    const final = e instanceof AuthError || e instanceof PostError || e instanceof Unsure || job.kind === "inbox" || job.attempts >= job.max_attempts;
     if (final) {
-      await store.jobDone(job.id, msg);
-      if (job.kind === "publish") {
-        const t = await store.failed(job.payload.targetId, msg);
-        if (t) {
-          await store.settle(t.postId);
-          await store.alert(e instanceof AuthError ? "reconnect" : "post_failed", t, msg);
-          await tell(store, "post.failed", t, { error: msg });
-        } else {
-          // The first post is live, so the target stays published: the rest of its thread didn't make it.
-          const live = await store.target(job.payload.targetId);
-          if (live && unfinished(live)) {
-            const why = `Posts ${(live.parts?.length ?? 0) + 2} to ${(live.thread?.length ?? 0) + 1} of the thread didn't go out: ${msg}`;
-            await store.threadStopped(live, why);
-            await store.alert(e instanceof AuthError ? "reconnect" : "post_failed", live, why);
-          }
-        }
-      }
+      // The post first, then the job: if the server stops in between, the job runs again instead of leaving a post
+      // that says it's going out.
+      if (job.kind === "publish") await gaveUp(store, job.payload.targetId, e, msg);
+      await saveHard(() => store.jobDone(job.id, msg));
     } else {
       const wait = BACKOFF_MIN[Math.min(job.attempts - 1, BACKOFF_MIN.length - 1)] * 60000;
-      await store.jobRetry(job.id, new Date(Date.now() + wait), msg);
-      if (job.kind === "publish") await store.retrying(job.payload.targetId, `${msg} (retrying)`);
+      if (job.kind === "publish") await saveHard(() => store.retrying(job.payload.targetId, `${msg} (retrying)`));
+      await saveHard(() => store.jobRetry(job.id, new Date(Date.now() + wait), msg));
     }
+    return;
+  }
+  await saveHard(() => store.jobDone(job.id, null));
+}
+
+/** A target that won't be tried again: failed, or unsure when the network was asked and never answered. */
+async function gaveUp(store: Store, targetId: string, e: unknown, msg: string) {
+  const now = await hard(() => store.target(targetId));
+  if (!now) return;
+  const lost = now.sending ?? null;
+  const kind = e instanceof AuthError ? "reconnect" : "post_failed";
+  if (now.status !== "published") {
+    const unsure = e instanceof Unsure || lost?.part === 0;
+    const why = unsure ? UNSURE_TEXT : msg;
+    // No answer to give: it had failed already. That's this save too, when it worked and only its answer was lost, so
+    // the post is still settled and its people are still told (once an hour at most, alerts.ts).
+    const t = (await hard(() => store.failed(targetId, why, unsure))) ?? (await hard(() => store.target(targetId)));
+    if (!t || t.status === "published") return;
+    await saveHard(() => store.settle(t.postId));
+    await store.alert(kind, t, why);
+    await tell(store, "post.failed", t, { error: why });
+  } else if (unfinished(now)) {
+    // The first post is live, so the target stays published: the rest of its thread didn't make it.
+    const at = (now.parts?.length ?? 0) + 2;
+    const maybe = lost && lost.part === at - 1 ? ` Post ${at} may be out: the network never answered.` : "";
+    const why = `Posts ${at} to ${(now.thread?.length ?? 0) + 1} of the thread didn't go out: ${msg}${maybe}`;
+    await saveHard(() => store.threadStopped(now, why));
+    await store.alert(kind, now, why);
   }
 }
 
 /** A thread with parts that haven't gone out yet. */
 const unfinished = (t: TargetCtx) => (t.parts?.length ?? 0) < (t.thread?.length ?? 0);
 
-async function publishTarget(store: Store, providers: (network: string) => Provider | null, targetId: string) {
+async function publishTarget(store: Store, providers: (network: string) => Provider | null, targetId: string, jobId: number) {
   const t = await store.target(targetId);
   if (!t) return;
+  if (t.status === "failed") {
+    // The server stopped between saving that and telling anyone.
+    if (t.postStatus === "publishing") {
+      await store.settle(t.postId);
+      await store.alert("post_failed", t, "It didn't go out. Open the post to see why.");
+    }
+    return;
+  }
   // Already out (a retry after the post went through): never post twice.
   if (t.status === "published" || t.remoteId) {
     if (t.status !== "published") {
@@ -179,7 +216,7 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
     }
     await store.settle(t.postId);
     // Deleted on the network meanwhile: the thread has nothing left to answer.
-    if (unfinished(t) && !t.deletedAt) await publishParts(store, providers, t, t.remoteId!);
+    if (unfinished(t) && !t.deletedAt) await publishParts(store, providers, t, t.remoteId);
     return;
   }
   // Waiting for approval, or back to a draft: not now. The job ends; approving queues a new one.
@@ -187,19 +224,21 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
   if (t.channelStatus === "reconnect") throw new AuthError(`Reconnect ${t.channelName}`);
   const p = providers(t.network);
   if (!p) throw new PostError(`${t.network} isn't supported yet`);
-  await store.publishing(t);
+  // Deleted, sent back to drafts or handed to another job since it was read.
+  if ((await store.publishing(t, jobId)) === false) return;
   let out: Published;
   try {
     const secret = await store.secret(t.channelId, p);
     const media = await store.media(t.workspaceId, t.mediaIds);
     const cover = t.settings.cover ? ((await store.media(t.workspaceId, [t.settings.cover]))[0] ?? null) : null;
-    out = await p.publish(secret, t.accountId, { text: t.text, media, settings: t.settings, cover, key: t.id });
+    out = await send(store, p, secret, t, 0, { text: t.text, media, settings: t.settings, cover, key: t.id });
   } catch (e) {
     if (e instanceof AuthError) await store.reconnect(t.channelId);
     throw e;
   }
   // The post is live. Saving that is the one step that must not fail, or a retry would post again: try hard.
-  await saveHard(() => store.published(t, out));
+  await saveHard(() => store.published(t, out), SAVE_TRIES);
+  landed.delete(`${t.id}:0`);
   await store.settle(t.postId);
   await tell(store, "post.published", t, { url: out.url ?? null });
   try {
@@ -211,9 +250,10 @@ async function publishTarget(store: Store, providers: (network: string) => Provi
 }
 
 /** The thread's parts that haven't gone out, in order. Throws like publish does, so the job retries from the same part. */
-async function publishParts(store: Store, providers: (network: string) => Provider | null, t: TargetCtx, rootId: string) {
+async function publishParts(store: Store, providers: (network: string) => Provider | null, t: TargetCtx, rootId: string | null) {
   const p = providers(t.network);
   if (!p) throw new PostError(`${t.network} isn't supported yet`);
+  if (!rootId) throw new PostError("the network didn't say which post to answer");
   const thread = t.thread ?? [];
   const done = [...(t.parts ?? [])];
   const settings = partSettings(t.settings);
@@ -224,14 +264,74 @@ async function publishParts(store: Store, providers: (network: string) => Provid
       const secret = await store.secret(t.channelId, p);
       const media = await store.media(t.workspaceId, part.mediaIds);
       if (media.length !== part.mediaIds.length) throw new PostError(`A file in post ${i + 2} of the thread was deleted`);
-      out = await p.publish(secret, t.accountId, { text: part.text, media, settings, reply: { parent: i === 0 ? rootId : done[i - 1].id, root: rootId } });
+      out = await send(store, p, secret, t, i + 1, { text: part.text, media, settings, reply: { parent: i === 0 ? rootId : done[i - 1].id, root: rootId } });
     } catch (e) {
       if (e instanceof AuthError) await store.reconnect(t.channelId);
       throw e;
     }
-    await saveHard(() => store.savePart(t, i, out));
+    await saveHard(() => store.savePart(t, i, out), SAVE_TRIES);
+    landed.delete(`${t.id}:${i + 1}`);
     done.push(out);
   }
+}
+
+/** Posts that went out while the database couldn't be told: kept here, so the retry saves them instead of asking again. */
+const landed = new Map<string, Published>();
+
+/** Sends one post or thread part, unless an earlier try already did. */
+async function send(store: Store, p: Provider, secret: Secret, t: TargetCtx, part: number, post: Publishable): Promise<Published> {
+  const id = `${t.id}:${part}`;
+  const had = landed.get(id);
+  if (had) return had;
+  if (t.sending?.part === part) {
+    const out = await lookUp(store, p, secret, t, post, { ref: t.sending.ref, at: new Date(t.sending.at) });
+    if (out) return out;
+  }
+  let asked: Asked | null = null;
+  let out: Published;
+  try {
+    out = await p.publish(secret, t.accountId, {
+      ...post,
+      sending: async (ref) => {
+        const now: Asked = { ref: ref ?? null, at: asked?.at ?? new Date() };
+        // Not saved, not sent: nobody would know to look. Once it's under way, only the name is missing.
+        if (asked) await saveHard(() => store.sending(t, { at: now.at.toISOString(), ref: now.ref, part }));
+        else await store.sending(t, { at: now.at.toISOString(), ref: now.ref, part });
+        asked = now;
+      },
+    });
+  } catch (e) {
+    if (!asked) throw e;
+    if (certain(e)) {
+      await saveHard(() => store.sending(t, null));
+      throw e;
+    }
+    const found = await lookUp(store, p, secret, t, post, asked, e);
+    if (!found) throw e;
+    out = found;
+  }
+  landed.set(id, out);
+  return out;
+}
+
+/** What came of a request whose answer was lost. Null: it isn't out and may be sent (the mark is gone). */
+async function lookUp(store: Store, p: Provider, secret: Secret, t: TargetCtx, post: Publishable, asked: Asked, lost?: unknown): Promise<Published | null> {
+  let out: Awaited<ReturnType<NonNullable<Provider["outcome"]>>>;
+  try {
+    out = p.outcome ? await p.outcome(secret, t.accountId, post, asked) : null;
+  } catch (e) {
+    if (e instanceof AuthError) await store.reconnect(t.channelId);
+    // The network won't let us look (a permission, a sign-in): that's not a no. Anything else: ask again later.
+    if (!certain(e) || e instanceof Refused) throw e;
+    out = null;
+  }
+  if (!out) throw new Unsure(UNSURE_TEXT);
+  if (out !== "none" && !(out instanceof PostError)) return out;
+  // It can still turn up: a request can take a while to land. Look once more in a minute before sending again.
+  if (out === "none" && Date.now() - asked.at.getTime() < SETTLE_MS) throw new Error(`${lost instanceof Error ? lost.message : "The network didn't answer"}. Checking whether it went out`);
+  await saveHard(() => store.sending(t, null));
+  if (out instanceof PostError) throw out;
+  return null;
 }
 
 async function collectStats(store: Store, providers: (network: string) => Provider | null, targetId: string) {
@@ -288,7 +388,8 @@ export async function inboxRows(store: Pick<Store, "threadsOf">, channelId: stri
     .map((i) => ({ ...i, threadId: threadOf(i), status: i.mine ? ("done" as const) : ("open" as const) }));
 }
 
-async function saveHard(fn: () => Promise<void>, tries = 5) {
+/** Runs a save or a read, trying again when the database can't be reached for a moment. */
+async function hard<T>(fn: () => Promise<T>, tries = 5): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await fn();
@@ -298,9 +399,15 @@ async function saveHard(fn: () => Promise<void>, tries = 5) {
     }
   }
 }
+const saveHard = (fn: () => Promise<unknown>, tries?: number): Promise<void> => hard(fn, tries).then(() => undefined);
+/** For the save after a post went out: about 20 seconds of trying. */
+const SAVE_TRIES = 10;
 
 /** Wait between attempts to save a published post (tests set it to 0). */
 export let SAVE_RETRY_MS = 500;
 export const setSaveRetryMs = (ms: number) => {
   SAVE_RETRY_MS = ms;
 };
+/** How long after a lost answer a post can still turn up on the network (tests set it to 0). */
+let SETTLE_MS = 60000;
+export const setSettleMs = (ms: number) => void (SETTLE_MS = ms);

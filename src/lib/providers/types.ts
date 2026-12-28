@@ -26,13 +26,20 @@ export type MediaFile = { url: string; mime: string; size: number; name: string;
  */
 export type Publishable = { text: string; media: MediaFile[]; settings: Record<string, string>; cover?: MediaFile | null; reply?: ReplyTo;
   /** The same for every try of one post, for a network that can look up what an earlier try already sent. */
-  key?: string };
+  key?: string;
+  /** Call it right before the request that makes the post public (and again once the network named it, with that name
+   *  as `ref`). From then on a lost answer means "it may be out", and the post is looked up (`outcome`), never just
+   *  sent again. */
+  sending?: (ref?: string) => Promise<void> };
 
 /**
  * A thread part's place: it answers `parent` (the part before), and `root` is the thread's first post. Both are ids
  * exactly as publish returned them. Only networks marked `thread` in networks.ts get one.
  */
 export type ReplyTo = { parent: string; root: string };
+
+/** An earlier request nobody heard back from: what the network called it (`sending`), and when it was sent. */
+export type Asked = { ref: string | null; at: Date };
 
 /** `note` reports something that went wrong after the post was already out (a first comment that failed). */
 export type Published = { id: string; url?: string | null; note?: string | null };
@@ -151,6 +158,12 @@ export type Provider = {
    * Never throw after the post is live: report later problems (first comment) in `note`, or the retry posts twice.
    */
   publish: (s: Secret, accountId: string, p: Publishable) => Promise<Published>;
+  /**
+   * What came of a request whose answer was lost: the post when it's out, "none" when it isn't and may be sent again,
+   * null when the network can't say (a person looks), a PostError when it refused the post in the end. Throw to ask
+   * again later. Missing: always a person.
+   */
+  outcome?: (s: Secret, accountId: string, p: Publishable, asked: Asked) => Promise<Published | "none" | PostError | null>;
   /** Ends the app's access on the network's side when someone disconnects the channel. Best effort. */
   revoke?: (s: Secret) => Promise<void>;
   followers?: (s: Secret, accountId: string) => Promise<number | null>;
@@ -206,6 +219,35 @@ export class NoAccounts extends PostError {}
 /** The network answered 404: what was asked for isn't there (a deleted post). Still a plain, retryable Error elsewhere. */
 export class NotFound extends Error {}
 
+/** The network turned the request away (too many requests, down for a moment): nothing was posted, and it can be tried again. */
+export class Refused extends Error {}
+
+/** The error for an answer that isn't a yes: under 500 (and 503) the request wasn't taken, above it may have been. */
+export const failure = (status: number, msg: string) => (status < 500 || status === 503 ? new Refused(msg) : new Error(msg));
+
+/** The request never reached the network. */
+const NEVER_SENT = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "ENETUNREACH", "EHOSTUNREACH", "UND_ERR_CONNECT_TIMEOUT", "CERT_HAS_EXPIRED", "DEPTH_ZERO_SELF_SIGNED_CERT"]);
+
+/** Whether this failure means the post is certainly not out. Anything else (a timeout, a dropped line, a 500) may be. */
+export function certain(e: unknown): boolean {
+  if (e instanceof AuthError || e instanceof PostError || e instanceof NotFound || e instanceof Refused) return true;
+  const x = e as { code?: string; cause?: { code?: string } } | null;
+  return NEVER_SENT.has(x?.cause?.code ?? x?.code ?? "");
+}
+
+const bare = (t: string) => t.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+/**
+ * Looks for a post among the account's newest: found by its text (links aside: networks rewrite them), "none" when
+ * nothing at all went out since it was asked, null when something did but it doesn't match.
+ */
+export function findSent(list: { id: string; url?: string | null; text: string; at: Date }[], text: string, since: Date): Published | "none" | null {
+  const after = list.filter((x) => x.at.getTime() >= since.getTime() - 5000);
+  if (!after.length) return "none";
+  const want = bare(text);
+  const hit = want ? after.find((x) => bare(x.text) === want) : null;
+  return hit ? { id: hit.id, url: hit.url ?? null } : null;
+}
+
 /** fetch that turns network errors into AuthError, PostError, NotFound (404) or a plain (retryable) Error. */
 export async function call<T = Record<string, unknown>>(url: string, init: RequestInit = {}, opts: { what: string } = { what: "Request" }): Promise<T> {
   const res = await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(60000) });
@@ -222,7 +264,7 @@ export async function call<T = Record<string, unknown>>(url: string, init: Reque
   if (res.status === 401 || fb === 190) throw new AuthError(`${opts.what}: ${msg}`);
   if (res.status === 400 || res.status === 403 || res.status === 422) throw new PostError(`${opts.what}: ${msg}`);
   if (res.status === 404) throw new NotFound(`${opts.what}: ${msg}`);
-  throw new Error(`${opts.what}: ${msg}`);
+  throw failure(res.status, `${opts.what}: ${msg}`);
 }
 
 function errorText(body: unknown): string {

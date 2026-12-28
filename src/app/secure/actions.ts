@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { audit } from "@/lib/audit";
 import { trustedIp } from "@/lib/clientIp";
 import { firstWorkspaceId } from "@/lib/mfa";
@@ -28,7 +29,7 @@ export async function secureAccount(_: SecureState, form: FormData): Promise<Sec
     console.error("secure:", error.message);
     return { error: "Couldn't sign out every device. Try again in a minute." };
   }
-  await db.from("login_devices").delete().eq("user_id", who.userId).eq("device", who.device);
+  must(await db.from("login_devices").delete().eq("user_id", who.userId).eq("device", who.device));
   const { data } = await db.auth.admin.getUserById(who.userId);
   await audit({ workspaceId: await firstWorkspaceId(who.userId), actorId: who.userId, actorLabel: data.user?.email ?? null, action: "auth.secured", ip });
   return { done: true };

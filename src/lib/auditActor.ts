@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { audit } from "./audit";
 import { trustedIp } from "./clientIp";
 import { adminClient, userClient } from "./supabase/server";
+import { must } from "./must";
 import { recordSafely, type Actor } from "./auditLogRules";
 import type { AuditEvent } from "./auditRules";
 
@@ -60,7 +61,7 @@ export function record(ev: Omit<AuditEvent, "actorId" | "actorKind" | "actorLabe
 /** A post as a target: its first words, read before it's deleted. Never throws. */
 export async function postTarget(workspaceId: string, postId: string) {
   try {
-    const { data } = await adminClient().from("posts").select("text").eq("id", postId).eq("workspace_id", workspaceId).maybeSingle();
+    const { data } = must(await adminClient().from("posts").select("text").eq("id", postId).eq("workspace_id", workspaceId).maybeSingle());
     return { type: "post", id: postId, label: snippet((data?.text as string | undefined) ?? "") };
   } catch {
     return { type: "post", id: postId, label: null };

@@ -83,6 +83,7 @@ export const devto: Provider = {
   publish: async (s: Secret, _accountId, p) => {
     const why = problem(p);
     if (why) throw new PostError(why);
+    await p.sending?.();
     const r = await call<{ id: number; url?: string }>(`${API}/articles`, { method: "POST", headers: headers(s.accessToken), body: JSON.stringify(articleBody(p)) }, { what: "DEV post" });
     return { id: String(r.id), url: r.url ?? null };
   },

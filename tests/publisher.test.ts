@@ -4,10 +4,11 @@
 // taken over, auth failures stop retrying and alert once.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { runDue, sendsToReview, setSaveRetryMs, type Job, type Store, type TargetCtx } from "../src/lib/publisher";
+import { runDue, sendsToReview, setSaveRetryMs, setSettleMs, type Sending, type Job, type Store, type TargetCtx } from "../src/lib/publisher";
 import { AuthError, PostError, type Provider, type Published } from "../src/lib/providers/types";
 
 setSaveRetryMs(0);
+setSettleMs(0);
 
 type Row = Job & { runAfter: number; lockedAt: number | null; done: boolean; lastError: string | null };
 
@@ -70,12 +71,15 @@ class Memory implements Store {
     this.targets.get(t.id)!.status = "publishing";
     if (this.posts.get(t.postId) === "scheduled") this.posts.set(t.postId, "publishing");
   }
+  async sending(t: TargetCtx, mark: Sending | null) {
+    this.targets.get(t.id)!.sending = mark;
+  }
   async published(t: TargetCtx, out: Published) {
     if (this.failPublishedSaves > 0) {
       this.failPublishedSaves--;
       throw new Error("database hiccup");
     }
-    Object.assign(this.targets.get(t.id)!, { status: "published", remoteId: out.id, note: out.note ?? null, error: null });
+    Object.assign(this.targets.get(t.id)!, { status: "published", remoteId: out.id, note: out.note ?? null, error: null, sending: null });
   }
   failPartSaves = 0;
   async savePart(t: TargetCtx, index: number, out: Published) {
@@ -87,6 +91,7 @@ class Memory implements Store {
     const parts = (row.parts ?? []).slice(0, index);
     if (parts.length !== index) throw new Error("out of order");
     row.parts = [...parts, out];
+    row.sending = null;
   }
   async threadStopped(t: TargetCtx, error: string) {
     this.targets.get(t.id)!.note = error;
@@ -95,10 +100,12 @@ class Memory implements Store {
     const t = this.targets.get(id)!;
     if (t.status !== "published") Object.assign(t, { status: "pending", error });
   }
-  async failed(id: string, error: string) {
+  unsure: string[] = [];
+  async failed(id: string, error: string, unsure = false) {
     const t = this.targets.get(id)!;
-    if (t.status === "published") return null;
-    Object.assign(t, { status: "failed", error });
+    if (t.status === "published" || t.status === "failed") return null;
+    Object.assign(t, { status: "failed", error, ...(unsure ? {} : { sending: null }) });
+    if (unsure) this.unsure.push(id);
     return { ...t };
   }
   async reconnect(channelId: string) {

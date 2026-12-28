@@ -9,7 +9,8 @@ VPS: swap in the new address).
 
 Every merge to `claude/compassionate-bell-kidk43` deploys on its own:
 
-1. `checks.yml` runs the typecheck and tests. Only if they pass, `build-images.yml` builds `capybaroar-web` and
+1. `checks.yml` runs the typecheck, the tests and the tests against a real database (`npm run test:db`), and
+   `ops/check-db.sh` asks the live database whether it has the newest change. Only if all pass, `build-images.yml` builds `capybaroar-web` and
    `capybaroar-site`, tagged `latest` and the commit, with the commit inside each image.
 2. Job `deploy` SSHes to the server and runs `ops/deploy.sh <commit>`: it pulls the images and restarts only the
    containers that run them (found by image, in whichever compose project started them). The newest copy of the script
@@ -20,7 +21,9 @@ Every merge to `claude/compassionate-bell-kidk43` deploys on its own:
 The server's autodeploy also pulls `latest` every 5 minutes. Until the SSH settings exist, step 2 is skipped and step 3
 waits up to 12 minutes for autodeploy instead.
 
-Database changes are not deployed: apply a new `supabase/migrations` file in Studio before merging the code that reads it.
+Database changes are not deployed: run a new `supabase/migrations` file in Studio before merging the code that reads it.
+A merge that comes first stops at `ops/check-db.sh` and nothing goes live; run the file, then re-run the job. A new file
+ends with `schema_version()` returning its own number, which is what the check compares.
 
 Setup, once:
 

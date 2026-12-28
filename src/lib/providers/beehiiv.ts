@@ -87,7 +87,9 @@ export const beehiiv: Provider = {
   // Create Post with status "confirmed" sends it now (or keeps it as a draft). The address is read once: the post may
   // still be being made (202), and it's out either way, so nothing after the create throws.
   publish: async (s, _accountId, p) => {
-    const r = await bh<{ data: { id: string } }>(s.accessToken, `/publications/${pub(s)}/posts`, { method: "POST", json: postBody(p) }, "beehiiv post");
+    const json = postBody(p);
+    await p.sending?.();
+    const r = await bh<{ data: { id: string } }>(s.accessToken, `/publications/${pub(s)}/posts`, { method: "POST", json }, "beehiiv post");
     const id = r.data.id;
     try {
       const got = await bh<{ data?: { web_url?: string | null } }>(s.accessToken, `/publications/${pub(s)}/posts/${id}`, {}, "beehiiv post");

@@ -123,6 +123,20 @@ export async function retryFixed(id: string, fix: { channelId: string; text: str
   }
 }
 
+/** A channel's post the network never confirmed: the person looked. There: it counts as out. Not there: it's sent again. */
+export async function answerSent(id: string, channelId: string, there: boolean): Promise<{ error?: string }> {
+  const { answerUnsure, retryPost } = await import("@/lib/posts");
+  try {
+    const ctx = await writerCtx();
+    await assertPostAccess(ctx.workspaceId, id, ctx.brandIds);
+    await answerUnsure(ctx.workspaceId, id, channelId, there === true);
+    if (there !== true) await retryPost(ctx.workspaceId, ctx.userId, id, [channelId], { role: ctx.role, brandIds: ctx.brandIds, brandId: null });
+    return {};
+  } catch (e) {
+    return fail(e);
+  }
+}
+
 /** A published post as it is on its networks now, for the editor to open with. */
 export async function openLive(id: string): Promise<{ error?: string; copies?: import("@/lib/editor").LiveCopy[] }> {
   const { openPost } = await import("@/lib/edit");
@@ -375,7 +389,8 @@ export async function aiFormat(
     if (kind === "poll") return { poll: await c.writePoll(sp, text, kit) };
     const slides = await c.writeSlides(sp, text, kind, kit);
     const { adminClient } = await import("@/lib/supabase/server");
-    const { data: row } = brand ? await adminClient().from("brands").select("name, color").eq("id", brand).maybeSingle() : { data: null };
+    const { must } = await import("@/lib/must");
+    const { data: row } = brand ? must(await adminClient().from("brands").select("name, color").eq("id", brand).eq("workspace_id", ctx.workspaceId).maybeSingle()) : { data: null };
     const { ACCENTS, CAROUSEL, SLIDESHOW } = await import("@/lib/formatRules");
     const { slidesJpeg, slidesPdf } = await import("@/lib/slides");
     const { saveMadeFile } = await import("@/lib/media");

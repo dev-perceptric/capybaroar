@@ -5,6 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { writerCtx } from "@/lib/session";
 import { mayUseBrand } from "@/lib/brands";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { bioStats, createBioPage, deleteBioPage, saveBioPage, slugTaken, type BioDraft, type BioNumbers, type BioPage } from "@/lib/bio";
 import { buildBioDraft, type BuildAnswer } from "@/lib/bioBuild";
 
@@ -16,7 +17,7 @@ const fail = (e: unknown) => {
 /** The writer's context, when this brand is in their workspace and theirs to use. */
 async function brandCtx(brandId: string) {
   const ctx = await writerCtx();
-  const { data } = await adminClient().from("brands").select("id, name").eq("id", brandId).eq("workspace_id", ctx.workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("brands").select("id, name").eq("id", brandId).eq("workspace_id", ctx.workspaceId).maybeSingle());
   if (!data || !mayUseBrand(ctx, brandId)) throw new Error("Brand not found");
   return { ctx, brand: { id: data.id as string, name: data.name as string } };
 }

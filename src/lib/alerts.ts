@@ -1,6 +1,8 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
+import { trackError } from "./opsdb";
 import { mailFrom } from "./mailFrom";
 import { appUrl } from "./channels";
 import { networkOf, type NetworkId } from "./networks";
@@ -76,7 +78,7 @@ export async function sendReviewMail(kind: "submitted" | "approved" | "rejected"
     const preview = p.text.trim().slice(0, 140) || "A post";
     let ids: string[] = [];
     if (kind === "submitted") {
-      const { data } = await db.from("members").select("user_id, role, brand_ids").eq("workspace_id", p.workspaceId).in("role", ["owner", "admin", "client"]);
+      const { data } = must(await db.from("members").select("user_id, role, brand_ids").eq("workspace_id", p.workspaceId).in("role", ["owner", "admin", "client"]));
       ids = (data ?? []).filter((m) => m.role !== "client" || !m.brand_ids || (p.brandId && (m.brand_ids as string[]).includes(p.brandId))).map((m) => m.user_id as string);
       ids = ids.filter((id) => id !== p.authorId);
     } else if (p.authorId) ids = [p.authorId];
@@ -92,12 +94,15 @@ export async function sendReviewMail(kind: "submitted" | "approved" | "rejected"
 
 export async function sendAlert(kind: "post_failed" | "reconnect", t: Pick<TargetCtx, "workspaceId" | "channelId" | "channelName" | "network"> & { id?: string; postId?: string }, error: string) {
   if (!process.env.SMTP_HOST) return;
+  let claimed: string | null = null;
+  const db = adminClient();
   try {
-    const db = adminClient();
-    const ref = kind === "post_failed" ? t.id! : `${t.channelId}:${new Date().toISOString().slice(0, 10)}`;
+    const ref = kind === "post_failed" ? `${t.id}:${new Date().toISOString().slice(0, 13)}` : `${t.channelId}:${new Date().toISOString().slice(0, 10)}`;
     const { error: dup } = await db.from("alerts").insert({ workspace_id: t.workspaceId, kind, ref });
-    if (dup) return; // already sent
-    const { data: members } = await db.from("members").select("user_id").eq("workspace_id", t.workspaceId).in("role", ["owner", "admin"]);
+    if (dup?.code === "23505") return; // already sent
+    if (dup) throw new Error(dup.message);
+    claimed = ref;
+    const { data: members } = must(await db.from("members").select("user_id").eq("workspace_id", t.workspaceId).in("role", ["owner", "admin"]));
     const emails = await emailsOf((members ?? []).map((m) => m.user_id as string));
     if (!emails.length) return;
     const net = networkOf(t.network as NetworkId)?.name ?? t.network;
@@ -107,6 +112,9 @@ export async function sendAlert(kind: "post_failed" | "reconnect", t: Pick<Targe
         : { subject: `Reconnect ${t.channelName}`, html: html(`Reconnect ${t.channelName} (${net})`, `${net} stopped accepting posts from Capybaroar: ${error}. Scheduled posts to it wait until you reconnect.`, "Reconnect", `${appUrl()}/channels`) };
     await mailer().sendMail({ from: mailFrom(), to: emails, ...mail });
   } catch (e) {
+    // Nobody was told: give the claim back, so the next failure can be sent, and let us know.
+    if (claimed) soft("alert claim", await db.from("alerts").delete().eq("workspace_id", t.workspaceId).eq("kind", kind).eq("ref", claimed));
     console.error("alert:", e instanceof Error ? e.message : e);
+    void trackError(e, "alert email");
   }
 }

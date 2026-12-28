@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
 import { NO_AI, PLANS, effectivePlan, getBilling, monthStart, onTrial, stripe, stripeCustomer, type Billing, type PlanId } from "./billing";
 import { planTable } from "./plans";
 import { ApiError } from "./api/input";
@@ -145,6 +146,13 @@ export async function grantBought(workspaceId: string, key: string, credits: num
   return ledger<boolean>("credit_grant", { ws: workspaceId, p_key: key, p_bucket: "bought", p_period: null, p_amount: credits, p_expires: ends.toISOString(), p_note: note });
 }
 
+/** Adds the credits a paid Checkout session bought, alone or with a plan's first bill. Once, however often it's called. */
+export async function grantSession(cs: Pick<Stripe.Checkout.Session, "id" | "metadata" | "payment_status">) {
+  const pack = packOf(Number(cs.metadata?.credits));
+  if (cs.metadata?.kind !== "credits" || cs.payment_status !== "paid" || !pack || !cs.metadata.workspace_id) return false;
+  return grantBought(cs.metadata.workspace_id, `topup:${cs.id}`, pack.credits, `${pack.credits.toLocaleString("en-US")} credits`);
+}
+
 /** A pack as a line on a Checkout page, paid once. */
 export const packLine = (pack: { credits: number; price: number }) => ({ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } });
 
@@ -172,7 +180,7 @@ async function alertOnce(workspaceId: string, kind: "credits" | "topup_failed", 
   const db = adminClient();
   const { error: dup } = await db.from("alerts").insert({ workspace_id: workspaceId, kind, ref });
   if (dup) return;
-  const { data: members } = await db.from("members").select("user_id").eq("workspace_id", workspaceId).in("role", ["owner", "admin"]);
+  const { data: members } = must(await db.from("members").select("user_id").eq("workspace_id", workspaceId).in("role", ["owner", "admin"]));
   const to = await emailsOf((members ?? []).map((m) => m.user_id as string));
   await sendEmail(to, mail.subject, mail);
 }
@@ -192,10 +200,10 @@ async function afterSpend(workspaceId: string) {
       href,
     });
   }
-  const { data: ws } = await adminClient().from("workspaces").select("auto_topup_pack, auto_topup_max").eq("id", workspaceId).single();
+  const { data: ws } = must(await adminClient().from("workspaces").select("auto_topup_pack, auto_topup_max").eq("id", workspaceId).single());
   if (!ws?.auto_topup_pack) return;
   if (!topUpDue({ pack: ws.auto_topup_pack as number, max: ws.auto_topup_max as number, left: c.left, boughtThisMonth: await autoThisMonth(workspaceId) })) return;
-  await adminClient().from("workspaces").update({ topup_wanted_at: new Date().toISOString() }).eq("id", workspaceId).is("topup_wanted_at", null);
+  soft("top-up asked", await adminClient().from("workspaces").update({ topup_wanted_at: new Date().toISOString() }).eq("id", workspaceId).is("topup_wanted_at", null));
 }
 
 async function autoThisMonth(workspaceId: string) {
@@ -211,16 +219,16 @@ export async function runAutoTopUps() {
   const s = stripe();
   if (!s) return;
   const db = adminClient();
-  const { data } = await db.from("workspaces").select("id, topup_wanted_at").not("topup_wanted_at", "is", null).limit(10);
+  const { data } = must(await db.from("workspaces").select("id, topup_wanted_at").not("topup_wanted_at", "is", null).limit(10));
   for (const row of data ?? []) {
-    const { data: claimed } = await db.from("workspaces").update({ topup_wanted_at: null }).eq("id", row.id).eq("topup_wanted_at", row.topup_wanted_at).select("id");
+    const { data: claimed } = must(await db.from("workspaces").update({ topup_wanted_at: null }).eq("id", row.id).eq("topup_wanted_at", row.topup_wanted_at).select("id"));
     if (!claimed?.length) continue;
     await autoTopUp(s, row.id as string).catch((e) => console.error("auto top-up:", row.id, e instanceof Error ? e.message : e));
   }
 }
 
 async function autoTopUp(s: Stripe, workspaceId: string) {
-  const { data: ws } = await adminClient().from("workspaces").select("plan, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max").eq("id", workspaceId).single();
+  const { data: ws } = must(await adminClient().from("workspaces").select("plan, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max").eq("id", workspaceId).single());
   const pack = packOf(ws?.auto_topup_pack);
   if (!ws || !pack || ws.plan === "free" || !ws.stripe_customer_id) return;
   const [c, bought] = await Promise.all([creditsOf(workspaceId), autoThisMonth(workspaceId)]);
@@ -268,7 +276,7 @@ export async function sweepHolds() {
   for (const h of stale ?? []) {
     try {
       if (h.key.startsWith("gen:")) {
-        const { data: g } = await adminClient().from("generations").select("status, credits, post_id").eq("id", h.key.slice(4)).maybeSingle();
+        const { data: g } = must(await adminClient().from("generations").select("status, credits, post_id").eq("id", h.key.slice(4)).maybeSingle());
         if (g && (g.status === "queued" || g.status === "running")) continue;
         await settle(h.workspace_id, h.key, g?.status === "done" ? Number(g.credits) : 0, (g?.post_id as string | null) ?? null);
       } else await settle(h.workspace_id, h.key, 0);

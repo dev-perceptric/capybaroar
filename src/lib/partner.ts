@@ -1,6 +1,8 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { adminClient } from "./supabase/server";
+import { ANY_WORKSPACE } from "./supabase/guard";
+import { must } from "./must";
 import { assertCanAddBrand } from "./billing";
 import { record } from "./auditActor";
 import { disconnectChannel, revokeChannel } from "./workspaceDelete";
@@ -22,7 +24,7 @@ const busy = () => new ApiError(503, "unavailable", "Couldn't reach the database
 async function removeBrandData(workspaceId: string, brandId: string) {
   const db = adminClient();
   // Channels first, signed out on their networks where that's possible; their post targets and results go with them.
-  const { data: chans } = await db.from("channels").select("id").eq("workspace_id", workspaceId).eq("brand_id", brandId);
+  const { data: chans } = must(await db.from("channels").select("id").eq("workspace_id", workspaceId).eq("brand_id", brandId));
   const ids = (chans ?? []).map((c) => c.id as string);
   for (const id of ids) await revokeChannel(id, new Set(ids));
   if (ids.length) {
@@ -61,7 +63,7 @@ export const partnerStore: PartnerStore = {
       throw new ApiError(409, "plan_limit", e instanceof Error ? e.message : String(e));
     }
     const db = adminClient();
-    const { count } = await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", p.workspaceId);
+    const { count } = must(await db.from("brands").select("id", { count: "exact", head: true }).eq("workspace_id", p.workspaceId));
     const { data, error } = await db
       .from("brands")
       .insert({ workspace_id: p.workspaceId, name: b.name, website: b.website, external_id: b.externalId, color: COLORS[(count ?? 0) % COLORS.length] })
@@ -121,12 +123,12 @@ const LINK_COLS = "id, workspace_id, brand_id, created_by, expires_at, claimed_a
 
 export async function linkByToken(token: string): Promise<ConnectLink | null> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
-  const { data } = await adminClient().from("connect_links").select(LINK_COLS).eq("token_hash", sha256(token)).maybeSingle();
+  const { data } = must(await adminClient().from("connect_links").select(LINK_COLS).eq("token_hash", sha256(token)).setHeader(ANY_WORKSPACE, "1").maybeSingle());
   return (data as ConnectLink | null) ?? null;
 }
 
 export async function linkById(id: string): Promise<ConnectLink | null> {
-  const { data } = await adminClient().from("connect_links").select(LINK_COLS).eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("connect_links").select(LINK_COLS).eq("id", id).maybeSingle());
   return (data as ConnectLink | null) ?? null;
 }
 
@@ -136,14 +138,14 @@ export async function claimLink(token: string): Promise<{ link: ConnectLink; sec
   const problem = linkProblem(link, null);
   if (problem) return { problem };
   const secret = randomBytes(32).toString("base64url");
-  const { data } = await adminClient()
+  const { data } = must(await adminClient()
     .from("connect_links")
     .update({ claimed_at: new Date().toISOString(), browser_hash: sha256(secret) })
     .eq("id", link!.id)
     .is("browser_hash", null)
     .is("ended_at", null)
     .select(LINK_COLS)
-    .maybeSingle();
+    .maybeSingle());
   if (!data) return { problem: "claimed" };
   return { link: data as ConnectLink, secret };
 }
@@ -159,14 +161,14 @@ export async function linkSession(cookie: { linkId: string; secret: string } | n
 }
 
 export async function endLink(id: string) {
-  await adminClient().from("connect_links").update({ ended_at: new Date().toISOString() }).eq("id", id).is("ended_at", null);
+  must(await adminClient().from("connect_links").update({ ended_at: new Date().toISOString() }).eq("id", id).is("ended_at", null));
 }
 
 /** Seconds a connect cookie should last: until the link expires. */
 export const cookieAge = (link: ConnectLink) => Math.max(60, Math.min(LINK_TTL_MS / 1000, Math.floor((new Date(link.expires_at).getTime() - Date.now()) / 1000)));
 
 export async function brandName(id: string): Promise<string | null> {
-  const { data } = await adminClient().from("brands").select("name").eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("brands").select("name").eq("id", id).maybeSingle());
   return (data?.name as string | undefined) ?? null;
 }
 

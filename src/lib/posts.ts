@@ -1,10 +1,10 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
-import { cancelPostJobs, enqueue } from "./jobs";
+import { must, said, soft } from "./must";
 import { mediaInfo } from "./media";
 import { listChannels } from "./channels";
 import { providerOf } from "./providers";
-import { fieldShown, isPdfMime, limitOf, networkOf, type NetworkId, type ThreadPart } from "./networks";
+import { fieldShown, isPdfMime, limitOf, textLength, networkOf, type NetworkId, type ThreadPart } from "./networks";
 import { cleanThread, partProblem, partSettings, storedThread, threadOf, type StoredPart } from "./thread";
 import { nextQueueSlot, type Slot } from "./queue";
 import { assertCanSchedule } from "./billing";
@@ -13,6 +13,7 @@ import { sendReviewMail } from "./alerts";
 import { sendsToReview } from "./publisher";
 import { assertCampaign } from "./campaigns";
 import { emit } from "./webhooks";
+import { goodTime } from "./postTime";
 import { fixedTargets, retryChannels, type RetryFixes } from "./retryRules";
 import type { Role } from "./session";
 
@@ -26,6 +27,8 @@ export type TargetRow = {
   settings: Record<string, string>;
   url: string | null;
   error: string | null;
+  /** It may be out: the network never answered. A person looks and says (answerUnsure); nothing sends it again. */
+  unsure: boolean;
   note: string | null;
   /** When it was deleted on the network (the status stays "published"). */
   deleted_at: string | null;
@@ -35,7 +38,7 @@ export type TargetRow = {
 /** `thread`: the parts after the first, as stored. */
 export type PostRow = { id: string; text: string; media_ids: string[]; thread: StoredPart[]; status: PostStatus; publish_at: string | null; brand_id: string | null; campaign_id: string | null; post_targets: TargetRow[] };
 
-const COLS = "id, text, media_ids, thread, status, publish_at, brand_id, campaign_id, post_targets(id, channel_id, status, text, settings, url, error, note, deleted_at, parts)";
+const COLS = "id, text, media_ids, thread, status, publish_at, brand_id, campaign_id, post_targets(id, channel_id, status, text, settings, url, error, unsure, note, deleted_at, parts)";
 
 /** Posts in a time range; `scope` keeps only these brands' (null: every post). Posts deleted everywhere are left out. */
 export async function postsBetween(workspaceId: string, from: Date, to: Date, scope: string[] | null = null): Promise<PostRow[]> {
@@ -84,11 +87,16 @@ export type Actor = { role: Role; brandIds: string[] | null; brandId: string | n
 /** The person behind work done later on their behalf (a feed, an evergreen post), as an actor. Null once they left. */
 export async function memberActor(workspaceId: string, userId: string | null, brandId: string | null): Promise<Actor | null> {
   if (!userId) return null;
-  const { data } = await adminClient().from("members").select("role, brand_ids").eq("workspace_id", workspaceId).eq("user_id", userId).maybeSingle();
+  const { data } = must(await adminClient().from("members").select("role, brand_ids").eq("workspace_id", workspaceId).eq("user_id", userId).maybeSingle());
   if (!data || data.role === "client") return null;
   const role = data.role as Role;
   return { role, brandIds: role === "owner" || role === "admin" ? null : ((data.brand_ids as string[] | null) ?? null), brandId };
 }
+
+// The database can't store this one, and text copied from some apps carries it.
+const storable = (t: string) => t.replaceAll("\u0000", "");
+/** Text without the characters nobody can see, to tell an empty post from a written one. */
+const visible = (t: string) => t.replace(/[\p{Cf}\s]/gu, "");
 
 /** Everything that would stop this post going out, checked per channel before anything is saved. */
 async function validate(workspaceId: string, input: SaveInput, publishAt: Date, channels: Awaited<ReturnType<typeof listChannels>>) {
@@ -110,16 +118,16 @@ async function validate(workspaceId: string, input: SaveInput, publishAt: Date, 
     const n = networkOf(c.network as NetworkId);
     if (!n.documents && [...media, ...partMedia.flat()].some((m) => isPdfMime(m.mime))) throw new Error(`${c.name}: PDFs can only go to LinkedIn`);
     const text = (t.text ?? input.text).trim();
-    if (!text && !media.length) throw new Error(`${c.name}: write something or add media`);
+    if (!visible(text) && !media.length) throw new Error(`${c.name}: write something or add media`);
     const limit = limitOf(c);
-    if ([...text].length > limit) throw new Error(`${c.name}: ${n.name} posts are up to ${limit.toLocaleString("en-US")} characters`);
+    if (textLength(c.network, text) > limit) throw new Error(`${c.name}: ${n.name} posts are up to ${limit.toLocaleString("en-US")} characters`);
     for (const f of n.fields ?? []) if (f.required && fieldShown(f, t.settings, n.fields) && !t.settings[f.key]?.trim()) throw new Error(`${c.name}: ${f.label} is required`);
     const cover = t.settings.cover ? (all.find((m) => m.id === t.settings.cover) ?? null) : null;
     const reason = providerOf(c.network)?.check?.({ text, media, settings: t.settings, cover });
     if (reason) throw new Error(`${c.name}: ${reason}`);
     if (!n.thread) continue;
     for (const [i, part] of thread.entries()) {
-      const why = partProblem(part, i + 2, limit, n.name) ?? providerOf(c.network)?.check?.({ text: part.text, media: partMedia[i], settings: partSettings(t.settings) });
+      const why = partProblem(part, i + 2, limit, n.name, (t) => textLength(c.network, t)) ?? providerOf(c.network)?.check?.({ text: part.text, media: partMedia[i], settings: partSettings(t.settings) });
       if (why) throw new Error(`${c.name}: ${why.startsWith("Post ") ? why : `post ${i + 2} of the thread: ${why}`}`);
     }
   }
@@ -128,10 +136,10 @@ async function validate(workspaceId: string, input: SaveInput, publishAt: Date, 
 /** The next free slot of the workspace's queue. Throws when it has no slots or none is free in 8 weeks. */
 export async function queueTime(workspaceId: string): Promise<Date> {
   const db = adminClient();
-  const { data: ws } = await db.from("workspaces").select("queue, timezone").eq("id", workspaceId).single();
+  const { data: ws } = must(await db.from("workspaces").select("queue, timezone").eq("id", workspaceId).single());
   const slots = (ws?.queue ?? []) as Slot[];
   if (!slots.length) throw new Error("Add time slots to your queue in Settings first");
-  const { data: taken } = await db.from("posts").select("publish_at").eq("workspace_id", workspaceId).in("status", ["scheduled", "publishing"]).gte("publish_at", new Date().toISOString());
+  const { data: taken } = must(await db.from("posts").select("publish_at").eq("workspace_id", workspaceId).in("status", ["scheduled", "publishing"]).gte("publish_at", new Date().toISOString()));
   const at = nextQueueSlot(slots, ws!.timezone as string, new Set((taken ?? []).map((p) => new Date(p.publish_at as string).getTime())));
   if (!at) throw new Error("No free slot in the next 8 weeks");
   return at;
@@ -140,16 +148,23 @@ export async function queueTime(workspaceId: string): Promise<Date> {
 /**
  * Save a draft or send a post out. Sending checks every channel first and queues one job per channel. A post belongs
  * to its channels' brand. With an `actor`, an editor's post to a brand that needs approval goes to review instead,
- * with no jobs, and the approvers are emailed.
+ * with no jobs, and the approvers are emailed. The post, its channels and its jobs are saved in one step (save_post in
+ * 062): all of it or none, one save at a time per workspace. `expect`: the statuses it must still have by then, so
+ * Approve or Retry pressed twice acts once.
  */
-export async function savePost(workspaceId: string, userId: string, input: SaveInput, actor?: Actor): Promise<{ id: string; publishAt: string | null; status: PostStatus }> {
+export async function savePost(workspaceId: string, userId: string, input: SaveInput, actor?: Actor, expect?: PostStatus[]): Promise<{ id: string; publishAt: string | null; status: PostStatus }> {
   const sending = input.mode !== "draft";
-  input = { ...input, thread: cleanThread(input.thread) };
+  input = {
+    ...input,
+    text: storable(input.text),
+    thread: cleanThread(input.thread)?.map((p) => ({ ...p, text: storable(p.text) })),
+    targets: input.targets.map((t) => ({ ...t, text: t.text === null ? null : storable(t.text), settings: Object.fromEntries(Object.entries(t.settings).map(([k, v]) => [k, typeof v === "string" ? storable(v) : v])) })),
+  };
   const db = adminClient();
   type Cur = { status: PostStatus; brand_id: string | null; campaign_id: string | null };
   let cur: Cur | null = null;
   if (input.id) {
-    const { data } = await db.from("posts").select("status, brand_id, campaign_id").eq("id", input.id).eq("workspace_id", workspaceId).maybeSingle();
+    const { data } = must(await db.from("posts").select("status, brand_id, campaign_id").eq("id", input.id).eq("workspace_id", workspaceId).maybeSingle());
     if (!data || (actor && !mayUseBrand(actor, data.brand_id as string | null))) throw new Error("Post not found");
     cur = data as Cur;
     if (!EDITABLE.includes(cur.status) && !(input.retry && cur.status === "partial")) throw new Error("This post already went out");
@@ -168,44 +183,40 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
   if (sending) await assertCanSchedule(workspaceId, input.id);
   // Sending checks this in validate; a draft checks it here.
   if (!sending && input.mediaIds.length && (await mediaInfo(workspaceId, input.mediaIds)).some((m) => m.mime.startsWith("audio/"))) throw new Error("Audio can't go on a post on its own. Use a picture or a video.");
-  const { data: brand } = brandId ? await db.from("brands").select("name, needs_approval").eq("id", brandId).maybeSingle() : { data: null };
+  const { data: brand } = brandId ? must(await db.from("brands").select("name, needs_approval").eq("id", brandId).eq("workspace_id", workspaceId).maybeSingle()) : { data: null };
   const review = sending && sendsToReview(actor?.role, !!brand?.needs_approval);
   const status: PostStatus = !sending ? "draft" : review ? "review" : "scheduled";
-  const at = input.mode === "now" ? new Date() : input.mode === "queue" ? await queueTime(workspaceId) : input.publishAt ? new Date(input.publishAt) : null;
+  let at = input.mode === "now" ? new Date() : input.mode === "queue" ? await queueTime(workspaceId) : input.publishAt ? goodTime(input.publishAt) : null;
   if (sending) {
     if (!at) throw new Error("Pick a time");
     await validate(workspaceId, input, input.mode === "now" ? new Date(Date.now() + 60000) : at, channels);
   }
-  const row = { workspace_id: workspaceId, brand_id: brandId, text: input.text.trim(), media_ids: input.mediaIds, thread: storedThread(input.thread ?? []), campaign_id: campaignId, status, publish_at: at?.toISOString() ?? null, updated_at: new Date().toISOString(), ...(review ? { submitted_by: userId } : {}) };
-  let id = input.id;
-  if (id) {
-    await cancelPostJobs(id);
-    const { error } = await db.from("posts").update(row).eq("id", id);
-    if (error) throw new Error(error.message);
-    // A retry replaces only the failed channels it sends again; saving replaces every channel that didn't go out.
-    if (input.retry) await db.from("post_targets").delete().eq("post_id", id).eq("status", "failed").in("channel_id", input.targets.map((t) => t.channelId));
-    else await db.from("post_targets").delete().eq("post_id", id).neq("status", "published");
-  } else {
-    const { data, error } = await db.from("posts").insert({ ...row, created_by: userId }).select("id").single();
-    if (error) throw new Error(error.message);
-    id = data.id as string;
+  const text = input.text.trim();
+  const save = () =>
+    db.rpc("save_post", {
+      p: {
+        workspace: workspaceId,
+        user: userId || null,
+        id: input.id ?? null,
+        row: { brand_id: brandId, text, media_ids: input.mediaIds, thread: storedThread(input.thread ?? []), campaign_id: campaignId, status, publish_at: at?.toISOString() ?? null, submitted_by: review ? userId : null },
+        targets: input.targets.map((t) => ({ channel_id: t.channelId, text: t.text?.trim() ? t.text : null, settings: t.settings })),
+        retry: !!input.retry,
+        slot: input.mode === "queue" && status === "scheduled",
+        ...(expect ? { expect } : {}),
+      },
+    });
+  let { data: id, error } = await save();
+  // Someone took the slot between looking and saving: take the next one.
+  for (let i = 0; error?.message === "slot_taken" && i < 50; i++) {
+    at = await queueTime(workspaceId);
+    ({ data: id, error } = await save());
   }
-  if (input.targets.length) {
-    const { data: targets, error } = await db
-      .from("post_targets")
-      .upsert(
-        input.targets.map((t) => ({ post_id: id, workspace_id: workspaceId, channel_id: t.channelId, status: "pending", text: t.text?.trim() ? t.text : null, settings: t.settings })),
-        { onConflict: "post_id,channel_id", ignoreDuplicates: true },
-      )
-      .select("id");
-    if (error) throw new Error(error.message);
-    if (status === "scheduled") for (const t of targets ?? []) await enqueue("publish", { postId: id, targetId: t.id }, at!);
-  }
+  if (error) throw error.message === "slot_taken" ? new Error("The queue is busy. Try again in a moment.") : said(error);
   if (review && cur?.status !== "review") {
-    await sendReviewMail("submitted", { workspaceId, brandId, brandName: (brand?.name as string | undefined) ?? "brand", text: row.text, authorId: userId });
-    await emit(workspaceId, "post.in_review", { post_id: id, brand_id: brandId, publish_at: row.publish_at, text: row.text });
+    await sendReviewMail("submitted", { workspaceId, brandId, brandName: (brand?.name as string | undefined) ?? "brand", text, authorId: userId });
+    await emit(workspaceId, "post.in_review", { post_id: id, brand_id: brandId, publish_at: at?.toISOString() ?? null, text });
   }
-  return { id: id!, publishAt: at?.toISOString() ?? null, status };
+  return { id: id as string, publishAt: at?.toISOString() ?? null, status };
 }
 
 /**
@@ -233,6 +244,7 @@ export async function retryPost(workspaceId: string, userId: string, id: string,
       retry: true,
     },
     actor,
+    ["failed", "partial"],
   );
 }
 
@@ -264,36 +276,33 @@ export async function getPost(workspaceId: string, id: string): Promise<PostRow 
   return (data as PostRow | null) ?? null;
 }
 
-/** Throws unless this person may see the post's brand. */
+/** Throws unless the post is this workspace's and this person may see its brand (null: every brand). */
 export async function assertPostAccess(workspaceId: string, id: string, brandIds: string[] | null) {
-  if (!brandIds) return;
-  const { data } = await adminClient().from("posts").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await adminClient().from("posts").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!data || !mayUseBrand({ brandIds }, data.brand_id as string | null)) throw new Error("Post not found");
 }
 
-/** Move a draft or scheduled post to a new time (drag on the calendar). */
+/** Move a draft or scheduled post to a new time (drag on the calendar), with its jobs, in one step (move_post in 062).
+ *  A post that would go out passes the plan check, and one that failed is checked again like a new one. */
 export async function reschedulePost(workspaceId: string, id: string, publishAt: Date) {
-  const db = adminClient();
-  const { data: cur } = await db.from("posts").select("status").eq("id", id).eq("workspace_id", workspaceId).single();
-  if (!cur || !EDITABLE.includes(cur.status as PostStatus)) throw new Error("This post can't move");
+  goodTime(publishAt);
+  const cur = await getPost(workspaceId, id);
+  if (!cur || !EDITABLE.includes(cur.status)) throw new Error("This post can't move");
   if (cur.status !== "draft" && publishAt.getTime() < Date.now()) throw new Error("Pick a time in the future");
-  await cancelPostJobs(id);
-  // Drafts and posts in review keep waiting; the rest are scheduled at the new time.
-  const status = cur.status === "draft" || cur.status === "review" ? cur.status : "scheduled";
-  const { error } = await db.from("posts").update({ publish_at: publishAt.toISOString(), status, updated_at: new Date().toISOString() }).eq("id", id);
-  if (error) throw new Error(error.message);
-  if (status === "scheduled") {
-    await db.from("post_targets").update({ status: "pending", error: null }).eq("post_id", id).eq("status", "failed");
-    const { data: targets } = await db.from("post_targets").select("id").eq("post_id", id).eq("status", "pending");
-    for (const t of targets ?? []) await enqueue("publish", { postId: id, targetId: t.id }, publishAt);
+  if (cur.status === "scheduled" || cur.status === "failed") await assertCanSchedule(workspaceId, id);
+  if (cur.status === "failed") {
+    const targets = cur.post_targets.map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} }));
+    await validate(workspaceId, { text: cur.text, mediaIds: cur.media_ids ?? [], targets, thread: threadOf(cur.thread), publishAt: null, mode: "schedule" }, publishAt, await listChannels(workspaceId));
   }
+  const { error } = await adminClient().rpc("move_post", { ws: workspaceId, pid: id, at: publishAt.toISOString() });
+  if (error) throw said(error);
 }
 
 /** Copy a post as a draft a day later, or (`queue`) into the queue's next free slot. */
 /** `skip`: channels the copy leaves out. */
 export async function duplicatePost(workspaceId: string, userId: string, id: string, actor?: Actor, mode: "draft" | "queue" = "draft", skip: ReadonlySet<string> = new Set()): Promise<{ id: string; status: PostStatus }> {
   const db = adminClient();
-  const { data: p } = await db.from("posts").select(COLS).eq("id", id).eq("workspace_id", workspaceId).single();
+  const { data: p } = must(await db.from("posts").select(COLS).eq("id", id).eq("workspace_id", workspaceId).single());
   if (!p) throw new Error("Post not found");
   const src = p as PostRow;
   const base = src.publish_at ? new Date(src.publish_at) : new Date();
@@ -309,20 +318,22 @@ export async function duplicatePost(workspaceId: string, userId: string, id: str
   }, actor);
 }
 
+/** Removes a post with its jobs. Refused while it's going out: it would show up on the network with nothing here. */
 export async function deletePost(workspaceId: string, id: string) {
-  await cancelPostJobs(id);
-  const { error } = await adminClient().from("posts").delete().eq("id", id).eq("workspace_id", workspaceId);
-  if (error) throw new Error(error.message);
+  const { data, error } = await adminClient().rpc("delete_post", { ws: workspaceId, pid: id });
+  if (error) throw said(error);
+  if (!data) throw new Error("Post not found");
 }
 
 /** A post's status follows its channels: all out, some out, or all failed. A post deleted everywhere stays deleted. */
 export async function settlePost(postId: string) {
-  const db = adminClient();
-  const { data } = await db.from("post_targets").select("status").eq("post_id", postId);
-  const s = (data ?? []).map((t) => t.status as string);
-  if (!s.length || s.some((x) => x === "pending" || x === "publishing")) return;
-  const status = s.every((x) => x === "published") ? "published" : s.some((x) => x === "published") ? "partial" : "failed";
-  await db.from("posts").update({ status, updated_at: new Date().toISOString() }).eq("id", postId).neq("status", "deleted");
+  must(await adminClient().rpc("settle_post", { pid: postId }));
+}
+
+/** The network never said whether a channel's post went out, and the person looked: it's there, or it isn't. */
+export async function answerUnsure(workspaceId: string, postId: string, channelId: string, there: boolean) {
+  const { data } = must(await adminClient().rpc("answer_unsure", { ws: workspaceId, pid: postId, cid: channelId, there }));
+  if (!data) throw new Error("This was already answered");
 }
 
 // Approvals
@@ -346,11 +357,11 @@ type Reviewer = { userId: string | null; name: string; brandIds: string[] | null
 
 async function reviewPost(workspaceId: string, id: string, by: Reviewer) {
   const db = adminClient();
-  const { data } = await db.from("posts").select(`${COLS}, created_by, submitted_by`).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await db.from("posts").select(`${COLS}, created_by, submitted_by`).eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   const p = data as (PostRow & { created_by: string | null; submitted_by: string | null }) | null;
   if (!p || !mayUseBrand(by, p.brand_id)) throw new Error("Post not found");
   if (p.status !== "review") throw new Error("This post isn't waiting for approval");
-  const { data: brand } = p.brand_id ? await db.from("brands").select("name").eq("id", p.brand_id).maybeSingle() : { data: null };
+  const { data: brand } = p.brand_id ? must(await db.from("brands").select("name").eq("id", p.brand_id).eq("workspace_id", workspaceId).maybeSingle()) : { data: null };
   return { p, brandName: (brand?.name as string | undefined) ?? "brand" };
 }
 
@@ -368,8 +379,9 @@ export async function approvePost(workspaceId: string, id: string, by: Reviewer)
     targets: p.post_targets.map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} })),
     publishAt: p.publish_at,
     mode: late ? "now" : "schedule",
-  });
-  await adminClient().from("post_comments").insert({ post_id: p.id, workspace_id: workspaceId, author: by.userId, author_name: by.name, kind: "approved", body: "" });
+  }, undefined, ["review"]);
+  // It's approved and scheduled: a missed line in its history doesn't undo that.
+  soft("approval noted", await adminClient().from("post_comments").insert({ post_id: p.id, workspace_id: workspaceId, author: by.userId, author_name: by.name, kind: "approved", body: "" }));
   await sendReviewMail("approved", { workspaceId, brandId: p.brand_id, brandName, text: p.text, authorId: p.submitted_by ?? p.created_by });
   await emit(workspaceId, "post.approved", { post_id: p.id, brand_id: p.brand_id, approved_by: by.name });
 }
@@ -380,9 +392,8 @@ export async function rejectPost(workspaceId: string, id: string, by: Reviewer, 
   if (!body) throw new Error("Write what should change");
   const { p, brandName } = await reviewPost(workspaceId, id, by);
   const db = adminClient();
-  await cancelPostJobs(p.id);
-  const { error } = await db.from("posts").update({ status: "draft", updated_at: new Date().toISOString() }).eq("id", p.id).eq("status", "review");
-  if (error) throw new Error(error.message);
+  const { data: held } = must(await db.rpc("hold_post", { ws: workspaceId, pid: p.id }));
+  if (!held) throw new Error("This post isn't waiting for approval");
   const { error: e2 } = await db.from("post_comments").insert({ post_id: p.id, workspace_id: workspaceId, author: by.userId, author_name: by.name, kind: "rejected", body });
   if (e2) throw new Error(e2.message);
   await sendReviewMail("rejected", { workspaceId, brandId: p.brand_id, brandName, text: p.text, authorId: p.submitted_by ?? p.created_by, comment: body });

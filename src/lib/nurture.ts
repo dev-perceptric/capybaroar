@@ -7,6 +7,7 @@ import { creditsOf } from "./credits";
 import { aiMail, awayMail, bioMail, channelMail, endingMail, firstPostMail, helpMail, liveMail, overMail, welcomeMail, type Foot, type Mail, type Sign } from "./nurtureMail";
 import { nextSlots, pickStep, type NurtureStep } from "./nurturePlan";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 
 // Getting-started emails for a new workspace's first weeks, sent to the person who made it (its first owner).
 // Which one goes out when: src/lib/nurturePlan.ts. The words and look: src/lib/nurtureMail.ts. The runner calls
@@ -89,22 +90,22 @@ type Ws = { id: string; name: string; timezone: string | null; created_at: strin
 type Owner = { user_id: string; tips?: boolean; created_at: string };
 type Db = ReturnType<typeof adminClient>;
 
-async function count(q: PromiseLike<{ count: number | null }>) {
-  return (await q).count ?? 0;
+async function count(q: PromiseLike<{ count: number | null; error: { message: string; code?: string } | null }>) {
+  return (must(await q)).count ?? 0;
 }
 
 // ─────────────── one workspace ───────────────
 
 async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
-  const { data: owners } = await db.from("members").select("user_id, tips, created_at").eq("workspace_id", w.id).eq("role", "owner").order("created_at").limit(1);
+  const { data: owners } = must(await db.from("members").select("user_id, tips, created_at").eq("workspace_id", w.id).eq("role", "owner").order("created_at").limit(1));
   const owner = owners?.[0] as Owner | undefined;
   if (!owner || owner.tips === false) return false;
   // Someone who was already in another workspace isn't new. Only their first one gets these.
-  const { data: older } = await db.from("members").select("workspace_id").eq("user_id", owner.user_id).lt("created_at", owner.created_at).limit(1);
+  const { data: older } = must(await db.from("members").select("workspace_id").eq("user_id", owner.user_id).lt("created_at", owner.created_at).limit(1));
   if (older?.length) return false;
 
   const now = Date.now();
-  const { data: log } = await db.from("nurture_log").select("step, sent_at").eq("workspace_id", w.id).eq("user_id", owner.user_id);
+  const { data: log } = must(await db.from("nurture_log").select("step, sent_at").eq("workspace_id", w.id).eq("user_id", owner.user_id));
   const logged = (log ?? []) as { step: string; sent_at: string }[];
   const sent = new Set(logged.filter((r) => r.step !== "away" || now - Date.parse(r.sent_at) < AWAY_EVERY).map((r) => r.step));
   const sentRecently = logged.some((r) => now - Date.parse(r.sent_at) < 20 * HOUR);
@@ -163,7 +164,7 @@ async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
     } catch (e) {
       if (attempt >= 2) {
         console.error(`Nurture ${step} for ${w.id} failed:`, e instanceof Error ? e.message : e);
-        await db.from("nurture_log").delete().eq("workspace_id", w.id).eq("user_id", owner.user_id).eq("step", step).eq("period", period);
+        must(await db.from("nurture_log").delete().eq("workspace_id", w.id).eq("user_id", owner.user_id).eq("step", step).eq("period", period));
         return false;
       }
       await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
@@ -195,7 +196,7 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
       return (f) => firstPostMail({ slot, ai: PLANS[c.plan].ai, url: `${app}/calendar` }, f);
     }
     case "live": {
-      const { data } = await db.from("posts").select("text, publish_at").eq("workspace_id", w.id).in("status", ["scheduled", "review"]).gte("publish_at", new Date().toISOString()).order("publish_at").limit(3);
+      const { data } = must(await db.from("posts").select("text, publish_at").eq("workspace_id", w.id).in("status", ["scheduled", "review"]).gte("publish_at", new Date().toISOString()).order("publish_at").limit(3));
       const next = ((data ?? []) as { text: string | null; publish_at: string }[]).map((p) => ({ line: line(p.text), when: when(p.publish_at, w.timezone) }));
       return (f) => liveMail({ published: c.published, channels: c.channels, scheduled: c.scheduled, next, url: `${app}/calendar` }, f);
     }

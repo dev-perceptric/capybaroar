@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { BlockedAddress, safeFetch } from "../api/fetchSafe";
 import { toHtml } from "./wordpress";
-import { AuthError, NotFound, PostError, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
+import { certain, failure, AuthError, NotFound, PostError, type Account, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
 // Ghost sites through the Admin API (ghost/api/admin) with an Admin API key from a custom integration (Settings,
 // Integrations, Add custom integration). The key is "id:secret"; every call carries a 5 minute token signed with the
@@ -86,7 +86,7 @@ async function ghostCall<T>(site: string, key: string, path: string, init: { met
   if (res.status === UNAUTHORIZED) throw new AuthError(`${what}: ${msg}`);
   if (res.status === NOT_FOUND) throw new NotFound(`${what}: ${msg}`);
   if (REFUSED.has(res.status)) throw new PostError(`${what}: ${msg}`);
-  throw new Error(`${what}: ${msg}`);
+  throw failure(res.status, `${what}: ${msg}`);
 }
 
 const creds = (s: Secret) => ({ site: String(s.extra.site ?? ""), key: s.accessToken });
@@ -167,6 +167,7 @@ export const ghost: Provider = {
     const segment = SEGMENTS.has(p.settings.email) ? p.settings.email : null;
     const slug = body.status === "published" && segment ? await newsletter(site, key) : null;
     if (!slug) {
+      await p.sending?.();
       const r = await ghostCall<{ posts: GhostPost[] }>(site, key, "/posts/?source=html", { method: "POST", json: { posts: [body] } }, "Ghost post");
       const note = body.status === "published" && segment ? "Not emailed: this Ghost site has no active newsletter" : null;
       return { id: r.posts[0].id, url: r.posts[0].url ?? null, note };
@@ -176,11 +177,13 @@ export const ghost: Provider = {
     // Verify: whether POST /posts/?newsletter= also sends, which would save a call.
     const draft = (await ghostCall<{ posts: GhostPost[] }>(site, key, "/posts/?source=html", { method: "POST", json: { posts: [{ ...body, status: "draft" }] } }, "Ghost post")).posts[0];
     try {
+      await p.sending?.();
       const q = new URLSearchParams({ source: "html", newsletter: slug, email_segment: segment! });
       const r = await ghostCall<{ posts: GhostPost[] }>(site, key, `/posts/${draft.id}/?${q}`, { method: "PUT", json: { posts: [{ status: "published", updated_at: draft.updated_at }] } }, "Ghost publish");
       return { id: r.posts[0].id, url: r.posts[0].url ?? null };
     } catch (e) {
-      await ghostCall(site, key, `/posts/${draft.id}/`, { method: "DELETE" }, "Ghost delete").catch(() => undefined);
+      // With no clear answer it may be out and emailed: leave it.
+      if (certain(e)) await ghostCall(site, key, `/posts/${draft.id}/`, { method: "DELETE" }, "Ghost delete").catch(() => undefined);
       throw e;
     }
   },

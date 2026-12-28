@@ -1,4 +1,4 @@
-import { AuthError, PostError, call, isVideo, type InboxItem, type Provider, type Secret } from "./types";
+import { NotFound, AuthError, PostError, call, isVideo, type InboxItem, type Provider, type Secret } from "./types";
 
 // Bluesky: connected with the handle and an app password (Settings, App passwords), no app review.
 const PDS = "https://bsky.social/xrpc";
@@ -45,6 +45,15 @@ type Note = {
   author: { did: string; handle: string; displayName?: string; avatar?: string };
   record: { text?: string; createdAt?: string; reply?: { root: Ref; parent: Ref } };
 };
+
+/** A new record key the way Bluesky makes them (a TID): the time in microseconds and a random clock id, in sortable base32. */
+export function tid(now = Date.now()): string {
+  const ABC = "234567abcdefghijklmnopqrstuvwxyz";
+  let n = (BigInt(now) * BigInt(1000) + BigInt(Math.floor(Math.random() * 1000))) * BigInt(1024) + BigInt(Math.floor(Math.random() * 1024));
+  let out = "";
+  for (let i = 0; i < 13; i++, n /= BigInt(32)) out = ABC[Number(n % BigInt(32))] + out;
+  return out;
+}
 
 /** at://did/app.bsky.feed.post/rkey → the repo and rkey to delete. */
 const postKey = (uri: string) => {
@@ -112,12 +121,27 @@ export const bluesky: Provider = {
       const parent = await refOf(sess.accessJwt, p.reply.parent);
       record.reply = { root: p.reply.root === p.reply.parent ? parent : await refOf(sess.accessJwt, p.reply.root), parent };
     }
-    const r = await call<{ uri: string }>(`${PDS}/com.atproto.repo.createRecord`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ repo: did, collection: "app.bsky.feed.post", record }) }, { what: "Bluesky post" });
+    // The post's key is ours, so a post whose answer was lost can be looked up by it.
+    const key = tid();
+    await p.sending?.(`at://${did}/app.bsky.feed.post/${key}`);
+    const r = await call<{ uri: string }>(`${PDS}/com.atproto.repo.createRecord`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ repo: did, collection: "app.bsky.feed.post", rkey: key, record }) }, { what: "Bluesky post" });
     const rkey = r.uri.split("/").pop();
     return { id: r.uri, url: `https://bsky.app/profile/${sess.handle}/post/${rkey}` };
   },
   unpublishable: (_s, r) => (postKey(r.id) ? null : "Capybaroar didn't keep this post's id"),
   // com.atproto.repo.deleteRecord for the post's rkey. A record that's already gone deletes fine.
+  outcome: async (s, _did, _p, asked) => {
+    if (!asked.ref) return null;
+    const sess = await session(s);
+    try {
+      const r = await refOf(sess.accessJwt, asked.ref);
+      return { id: r.uri, url: `https://bsky.app/profile/${sess.handle}/post/${postKey(r.uri)?.rkey}` };
+    } catch (e) {
+      // "Could not locate record": it was never made.
+      if (e instanceof NotFound || (e instanceof PostError && /locate|not ?found/i.test(e.message))) return "none";
+      throw e;
+    }
+  },
   unpublish: async (s, _did, r) => {
     const k = postKey(r.id)!;
     await withSession(s, (jwt) =>

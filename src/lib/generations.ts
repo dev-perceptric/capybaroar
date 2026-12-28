@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { hostname } from "node:os";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { linkToMedia } from "./api/upload";
 import { makeThumb } from "./media";
 import { ApiError } from "./api/input";
@@ -172,7 +173,7 @@ export const runGenerations = () => run(genStore, falApi, WORKER);
 
 /** Charges a finished request's credits, or gives them back when it failed. Safe to repeat. */
 async function settleGeneration(id: string) {
-  const { data } = await adminClient().from("generations").select("workspace_id, status, credits, post_id").eq("id", id).maybeSingle();
+  const { data } = must(await adminClient().from("generations").select("workspace_id, status, credits, post_id").eq("id", id).maybeSingle());
   if (!data || (data.status !== "done" && data.status !== "failed")) return;
   await settle(data.workspace_id as string, `gen:${id}`, data.status === "done" ? Number(data.credits) : 0, (data.post_id as string | null) ?? null);
 }
@@ -202,7 +203,7 @@ export async function startGeneration(sp: Spender, r: GenRequest): Promise<Start
   const db = adminClient();
   let imageUrl: string | null = null;
   if (r.sourceMediaId && !capy) {
-    const { data: m } = await db.from("media").select("path, mime").eq("id", r.sourceMediaId).eq("workspace_id", workspaceId).maybeSingle();
+    const { data: m } = must(await db.from("media").select("path, mime").eq("id", r.sourceMediaId).eq("workspace_id", workspaceId).maybeSingle());
     if (!m) throw new ApiError(400, "invalid_request", "That picture isn't in this workspace's media library");
     if (!/^image\/(jpeg|png|webp)$/.test(m.mime as string)) throw new ApiError(400, "invalid_request", "Use a JPG, PNG or WebP picture");
     // fal fetches it when the request starts, which can wait in fal's queue: the link lasts 6 hours.
@@ -285,13 +286,13 @@ async function runMotion(id: string, sp: Spender, r: GenRequest) {
 async function bufferToMedia(workspaceId: string, userId: string | null, png: Buffer, fixed: string, name: string, alt: string, mime: string, brandId: string | null = null): Promise<string> {
   const db = adminClient();
   const path = `${workspaceId}/${fixed}`;
-  const { data: had } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
+  const { data: had } = must(await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle());
   if (had) return had.id as string;
   const up = await db.storage.from("media").upload(path, png, { contentType: mime, upsert: true });
   if (up.error) throw new Error(`Couldn't save the picture: ${up.error.message}`);
   const { data, error } = await db.from("media").insert({ workspace_id: workspaceId, brand_id: brandId, path, name, mime, size: png.length, alt, created_by: userId }).select("id").single();
   if (error) {
-    const { data: first } = await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle();
+    const { data: first } = must(await db.from("media").select("id").eq("path", path).eq("workspace_id", workspaceId).maybeSingle());
     if (first) return first.id as string;
     throw new Error(`Couldn't save the picture: ${error.message}`);
   }

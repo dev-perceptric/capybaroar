@@ -6,6 +6,7 @@ import { getCtx, writerCtx } from "@/lib/session";
 import { deleteMedia, finishUpload, prepareUpload } from "@/lib/media";
 import { isUuid } from "@/lib/uploadRules";
 import { adminClient } from "@/lib/supabase/server";
+import { must } from "@/lib/must";
 import { record } from "@/lib/auditActor";
 
 type FileInfo = { name: string; type: string; size: number };
@@ -51,19 +52,19 @@ export async function mediaUsage(id: string): Promise<number> {
   // The id goes into a filter string, so it must be a plain UUID.
   if (!isUuid(id)) return 0;
   const { adminClient } = await import("@/lib/supabase/server");
-  const { count } = await adminClient()
+  const { count } = must(await adminClient()
     .from("posts")
     .select("id", { count: "exact", head: true })
     .eq("workspace_id", ctx.workspaceId)
     .in("status", ["draft", "review", "scheduled"])
-    .or(`media_ids.cs.{${id}},thread.cs.[{"media_ids":["${id}"]}]`);
+    .or(`media_ids.cs.{${id}},thread.cs.[{"media_ids":["${id}"]}]`));
   return count ?? 0;
 }
 
 export async function removeMedia(id: string) {
   const ctx = await writerCtx();
   if (!isUuid(id)) return;
-  const { data: m } = await adminClient().from("media").select("name, mime").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle();
+  const { data: m } = must(await adminClient().from("media").select("name, mime").eq("id", id).eq("workspace_id", ctx.workspaceId).maybeSingle());
   await deleteMedia(ctx.workspaceId, id, { brandIds: ctx.brandIds, userId: ctx.userId });
   if (m) await record({ workspaceId: ctx.workspaceId, action: "media.deleted", target: { type: "media", id, label: m.name as string }, meta: { type: m.mime as string } }, ctx);
   revalidatePath("/media");

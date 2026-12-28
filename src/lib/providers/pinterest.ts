@@ -139,6 +139,7 @@ export const pinterest: Provider = {
       : { source_type: "image_url", url: m.url };
     const title = (p.settings.title ?? "").trim().slice(0, 100);
     const link = (p.settings.link ?? "").trim();
+    await p.sending?.();
     const r = await call<{ id: string }>(
       `${API}/pins`,
       {

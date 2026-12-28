@@ -82,6 +82,33 @@ export type Network = {
 /** A channel's character limit: its own when higher (an X account with Premium), else its network's. */
 export const limitOf = (c: { network: NetworkId; text_limit?: number | null }) => Math.max(networkOf(c.network).limit, c.text_limit ?? 0);
 
+// X counts by weight: a letter 1, most other scripts (Chinese, Japanese, Korean) 2, an emoji 2 however it's built, a
+// link 23 however long. https://docs.x.com/fundamentals/counting-characters
+const X_LINK = /(?:https?:\/\/|www\.)[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|co|ai|app|dev|me|ly|gg|tv|xyz|shop|store|info|biz)\b(?:\/[^\s]*)?/gi;
+const X_LIGHT = (c: number) => c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247);
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u;
+const marks = new Intl.Segmenter("en", { granularity: "grapheme" });
+
+/** How long a text is the way this network counts it. */
+export function textLength(network: string, text: string): number {
+  if (network !== "x") return [...text].length;
+  let n = 0;
+  const rest = text.normalize("NFC").replace(X_LINK, () => ((n += 23), ""));
+  for (const { segment } of marks.segment(rest)) {
+    if (EMOJI.test(segment) && !/^[\u00a9\u00ae]$/.test(segment)) n += 2;
+    else for (const ch of segment) n += X_LIGHT(ch.codePointAt(0)!) ? 1 : 2;
+  }
+  return n;
+}
+
+/** The text, cut to what the network takes. */
+export function fitText(network: string, text: string, limit: number): string {
+  if (textLength(network, text) <= limit) return text;
+  let t = [...text].slice(0, limit);
+  while (t.length && textLength(network, t.join("")) > limit) t = t.slice(0, -1);
+  return t.join("");
+}
+
 export const isPdfMime = (mime: string) => mime === "application/pdf";
 
 /** A thread's parts after the first: each its own text and files. */

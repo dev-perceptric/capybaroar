@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must, soft } from "./must";
 import { assertCanAddMember } from "./billing";
 import { hashToken, newToken, open, seal } from "./crypto";
 import { appUrl } from "./channels";
@@ -22,7 +23,7 @@ const memberTarget = async (userId: string) => ({ type: "member", id: userId, la
 /** Brand names for the log, or "All brands". */
 async function brandNames(workspaceId: string, ids: string[] | null) {
   if (!ids) return "All brands";
-  const { data } = await adminClient().from("brands").select("name").eq("workspace_id", workspaceId).in("id", ids);
+  const { data } = must(await adminClient().from("brands").select("name").eq("workspace_id", workspaceId).in("id", ids));
   return (data ?? []).map((b) => b.name as string);
 }
 
@@ -65,7 +66,7 @@ export async function listInvites(workspaceId: string): Promise<Invite[]> {
 /** Only this workspace's brands; null (or every brand) means all brands. */
 async function cleanBrands(workspaceId: string, brandIds: string[] | null) {
   if (!brandIds) return null;
-  const { data } = await adminClient().from("brands").select("id").eq("workspace_id", workspaceId);
+  const { data } = must(await adminClient().from("brands").select("id").eq("workspace_id", workspaceId));
   const all = (data ?? []).map((b) => b.id as string);
   const keep = [...new Set(brandIds)].filter((id) => all.includes(id));
   if (!keep.length) throw new Error("Pick at least one brand");
@@ -88,7 +89,7 @@ export async function createInvite(ctx: Ctx, input: { email: string; role: Role;
   if (to) throw new Error(`${email} was invited too many times today. ${retryIn(to)}`);
   const db = adminClient();
   // A new invite to the same address replaces the open one.
-  await db.from("invites").delete().eq("workspace_id", ctx.workspaceId).eq("email", email).is("accepted_at", null);
+  must(await db.from("invites").delete().eq("workspace_id", ctx.workspaceId).eq("email", email).is("accepted_at", null));
   await assertCanAddMember(ctx.workspaceId, input.role);
   const token = newToken();
   const { error } = await db.from("invites").insert({ workspace_id: ctx.workspaceId, email, role: input.role, brand_ids: brandIds, token_hash: hashToken(token), token: seal(token), invited_by: ctx.userId });
@@ -111,7 +112,7 @@ export async function revokeInvite(workspaceId: string, id: string) {
 }
 
 async function memberRow(workspaceId: string, userId: string) {
-  const { data } = await adminClient().from("members").select("role").eq("workspace_id", workspaceId).eq("user_id", userId).maybeSingle();
+  const { data } = must(await adminClient().from("members").select("role").eq("workspace_id", workspaceId).eq("user_id", userId).maybeSingle());
   if (!data) throw new Error("Member not found");
   return data.role as Role;
 }
@@ -155,7 +156,7 @@ export type OpenInvite = { id: string; workspaceId: string; workspaceName: strin
 export async function inviteByToken(token: string): Promise<OpenInvite | null> {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
   const db = adminClient();
-  const { data } = await db.from("invites").select("id, workspace_id, email, role, invited_by, expires_at, accepted_at, workspaces(name)").eq("token_hash", hashToken(token)).maybeSingle();
+  const { data } = must(await db.from("invites").select("id, workspace_id, email, role, invited_by, expires_at, accepted_at, workspaces(name)").eq("token_hash", hashToken(token)).maybeSingle());
   if (!data) return null;
   const inviter = data.invited_by ? ((await emailsOf([data.invited_by as string]))[0] ?? null) : null;
   return {
@@ -172,7 +173,7 @@ export async function inviteByToken(token: string): Promise<OpenInvite | null> {
 /** Join the invite's workspace as the signed-in user. Returns the workspace id. */
 export async function acceptInvite(token: string, user: { id: string; email: string }): Promise<string> {
   const db = adminClient();
-  const { data: inv } = await db.from("invites").select("id, workspace_id, email, role, brand_ids, expires_at, accepted_at, accepted_by").eq("token_hash", hashToken(token)).maybeSingle();
+  const { data: inv } = must(await db.from("invites").select("id, workspace_id, email, role, brand_ids, expires_at, accepted_at, accepted_by").eq("token_hash", hashToken(token)).maybeSingle());
   if (!inv) throw new Error("This invite was withdrawn");
   const ws = inv.workspace_id as string;
   if (inv.accepted_at) {
@@ -181,13 +182,13 @@ export async function acceptInvite(token: string, user: { id: string; email: str
   }
   if (new Date(inv.expires_at as string).getTime() < Date.now()) throw new Error("This invite has expired. Ask for a new one.");
   if ((inv.email as string).toLowerCase() !== user.email.toLowerCase()) throw new Error(`This invite is for ${inv.email}. Sign in with that address.`);
-  const { data: already } = await db.from("members").select("role").eq("workspace_id", ws).eq("user_id", user.id).maybeSingle();
+  const { data: already } = must(await db.from("members").select("role").eq("workspace_id", ws).eq("user_id", user.id).maybeSingle());
   if (!already) {
     await assertCanAddMember(ws, inv.role as string, false);
     const { error } = await db.from("members").insert({ workspace_id: ws, user_id: user.id, role: inv.role, brand_ids: inv.brand_ids ?? null });
     if (error && error.code !== "23505") throw new Error(error.message);
     if (!error) await record({ workspaceId: ws, action: "member.joined", target: { type: "member", id: user.id, label: user.email }, meta: { role: inv.role as string } }, { id: user.id, kind: "user", label: user.email });
   }
-  await db.from("invites").update({ accepted_at: new Date().toISOString(), accepted_by: user.id }).eq("id", inv.id).is("accepted_at", null);
+  soft("invite used", await db.from("invites").update({ accepted_at: new Date().toISOString(), accepted_by: user.id }).eq("id", inv.id).is("accepted_at", null));
   return ws;
 }

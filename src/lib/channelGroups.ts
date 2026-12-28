@@ -1,5 +1,6 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
+import { must } from "./must";
 import { listChannels } from "./channels";
 import { mayUseBrand } from "./brands";
 import { groupBrand, groupName, type ChannelGroup } from "./groupRules";
@@ -27,7 +28,7 @@ export async function createGroup(workspaceId: string, userId: string, brandIds:
 
 export async function deleteGroup(workspaceId: string, brandIds: string[] | null, id: string) {
   const db = adminClient();
-  const { data } = await db.from("channel_groups").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+  const { data } = must(await db.from("channel_groups").select("brand_id").eq("id", id).eq("workspace_id", workspaceId).maybeSingle());
   if (!data) return;
   if (!mayUseBrand({ brandIds }, data.brand_id as string | null)) throw new Error("You can't change this brand's groups");
   const { error } = await db.from("channel_groups").delete().eq("id", id).eq("workspace_id", workspaceId);
