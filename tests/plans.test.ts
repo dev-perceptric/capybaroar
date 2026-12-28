@@ -42,3 +42,7 @@ test("only a subscription started after the change moves a workspace", () => {
 test("both tables have the same features", () => {
   for (const id of IDS) for (const k of ["ai", "approvals", "brandLimits", "reports", "whiteLabel", "bioBadgeOff"] as const) assert.equal(OLD_PLANS[id][k], PLANS[id][k], `${id} ${k}`);
 });
+
+test("only Agency has brand limits: the ledger names it (063_credit_settle.sql)", () => {
+  assert.deepEqual(IDS.filter((id) => PLANS[id].brandLimits), ["agency"]);
+});

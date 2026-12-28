@@ -76,7 +76,15 @@ export async function agentTurn(ctx: Ctx, brandId: string | null, chatId: string
       // Before each round: hold more when this message has used what it holds. False when none is left.
       async room() {
         while (used >= held) {
-          const more = await hold(sp, key, AGENT_HOLD, { tool: "agent" }, { partial: true, seq: seq++ }).catch(() => 0);
+          // A database that can't answer isn't an empty balance: ask once more (the same seq counts once), then stop
+          // with the real error.
+          const n = seq++;
+          const ask = () => hold(sp, key, AGENT_HOLD, { tool: "agent" }, { partial: true, seq: n });
+          const none = (e: unknown) => {
+            if (e instanceof ApiError) return 0;
+            throw e;
+          };
+          const more = await ask().catch((e) => (e instanceof ApiError ? 0 : ask().catch(none)));
           if (more <= 0) return false;
           held += more;
         }

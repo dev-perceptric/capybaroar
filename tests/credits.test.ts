@@ -184,6 +184,11 @@ test("the usage list shows one row per action, adding up to the balance", () => 
   assert.equal(sum(rows.map((r) => r.credits)), sum(entries.map((x) => x.amount)));
 });
 
+test("a release whose hold is past the end of the list isn't shown as credits added", () => {
+  assert.deepEqual(usageRows([e({ key: "gen:cut", kind: "release", amount: 210, tool: "video" })]), []);
+  assert.equal(usageRows([e({ key: "x", amount: -10, tool: "format" })])[0].what, "Thread, poll or slides");
+});
+
 test("the usage CSV keeps numbers as numbers and can't run as a spreadsheet formula", () => {
   const csv = usageCsv(
     [

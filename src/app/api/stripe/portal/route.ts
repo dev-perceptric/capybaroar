@@ -9,9 +9,9 @@ export async function POST() {
   if (!s) return NextResponse.json({ error: "Billing isn't set up" }, { status: 503 });
   const ctx = await getCtx();
   if (!canManage(ctx.role)) return NextResponse.json({ error: "Only owners and admins can manage billing" }, { status: 403 });
-  const ws = await getBilling(ctx.workspaceId);
-  if (!ws.stripe_customer_id) return NextResponse.json({ error: "No billing account yet" }, { status: 400 });
   try {
+    const ws = await getBilling(ctx.workspaceId);
+    if (!ws.stripe_customer_id) return NextResponse.json({ error: "No billing account yet" }, { status: 400 });
     const session = await s.billingPortal.sessions.create({ customer: ws.stripe_customer_id, return_url: `${appUrl()}/settings?tab=billing` });
     return NextResponse.json({ url: session.url });
   } catch (e) {
