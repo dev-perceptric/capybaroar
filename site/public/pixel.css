@@ -107,6 +107,27 @@ main>section{padding-block:clamp(60px,7.4vw,96px)}
 .h4>li,.hli>li{padding:30px var(--gutter)}
 .h4 li>span,.hl-i,.eg header .ico{border-radius:0!important;background:var(--dots)!important;box-shadow:inset 0 0 0 1px var(--y-h)!important}
 
+.hero-text .rot-l{justify-content:flex-start}
+@media (min-width:901px){ /* the longest name, GitHub Copilot, has to fit beside the buttons */
+  .hero-text:has(.rot-l){grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 40px}
+  .hero-text:has(.rot-l)>h1{font-size:clamp(38px,4.3vw,56px)!important}
+}
+
+/* ---------- /integrations ---------- */
+.ig-all .wrap{display:grid;gap:clamp(44px,5vw,68px)}
+.ig-g h2{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;font-family:var(--serif);font-size:32px;line-height:1.15;font-weight:350;letter-spacing:-.025em}
+.ig-n{font:400 14px/1 var(--mono);letter-spacing:0;color:var(--gray)}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-inline:calc(var(--gutter) * -1);border-top:1px solid var(--line);list-style:none}
+.ig>li{border:solid var(--line);border-width:0 1px 1px 0;scroll-margin-top:120px}
+.ig>li:nth-child(4n){border-right:0}
+.ig :is(a,div){display:flex;align-items:center;gap:16px;height:100%;padding:22px var(--gutter);color:var(--ink);text-decoration:none;transition:background-color .16s}
+.ig :is(a:hover,li:target div){background:var(--y-1)}
+.ig :is(.nl,img){flex:none;width:28px;height:28px}
+.ig b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:500;line-height:1.35}
+.ig b .ico{width:15px;height:15px;opacity:0;transform:translateX(-4px);transition:opacity .16s,transform .2s var(--ease-out)}
+.ig a:is(:hover,:focus-visible) b .ico{opacity:1;transform:none}
+.ig small{display:block;margin-top:1px;font-size:14px;line-height:1.4;color:var(--gray)}
+
 /* ---------- Questions ---------- */
 .faq{border-top:1px solid var(--ink)!important;border-radius:0;background:none;box-shadow:none}
 .faq details,.faq details:last-child{border-bottom:1px solid var(--frame)}
@@ -136,6 +157,9 @@ main>section.closing::before{border-color:#26220926}
 .foot>.wrap{position:relative;z-index:2}
 
 @media (max-width:1000px){
+  .ig{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ig>li:nth-child(4n){border-right:1px solid var(--line)}
+  .ig>li:nth-child(2n){border-right:0}
   .s3,.sp-grid{max-width:none;margin-inline:0}
   .sp-more{max-width:none;margin-inline:calc(var(--gutter) * -1)}
   .ind{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -164,6 +188,9 @@ main>section.closing::before{border-color:#26220926}
   .rot-l{align-items:flex-start}
 }
 @media (max-width:640px){
+  .ig{grid-template-columns:minmax(0,1fr)}
+  .ig>li,.ig>li:nth-child(4n){border-right:0}
+  .ig :is(a,div){padding-block:16px}
   .fg.doc-fg{width:130px;margin:-10px -10px 0 12px}
   .wrap,body::before,main>section::before,.nav::before,.foot::before{width:calc(100% - 20px)}
   main>section::after,.nav::after{width:calc(100% - 10px)}

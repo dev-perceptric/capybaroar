@@ -143,3 +143,6 @@ exec(open(os.path.join(HERE, 'build_agents.py')).read())
 # One page for each kind of business, and /industries
 exec(open(os.path.join(HERE, 'build_industries.py')).read())
 
+
+# Everything Capybaroar connects to, on one page
+exec(open(os.path.join(HERE, "build_integrations.py")).read())

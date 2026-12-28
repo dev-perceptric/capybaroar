@@ -6,9 +6,10 @@
 
 """
 import os, re
+import integrations
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '12'  # bump when home-v3.css, views.css, pixel.css or pixels/ change, so browsers fetch the new files
+VER = '13'  # bump when home-v3.css, views.css, pixel.css or pixels/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
 PIXELS = f'<link rel="stylesheet" href="/pixel.css?v={VER}">\n<script type="module" src="/pixels/pixels.js?v={VER}"></script>\n'
 
@@ -27,8 +28,7 @@ NETS = [('instagram', 'Instagram', '/instagram-post-scheduler'), ('tiktok', 'Tik
         ('linkedin', 'LinkedIn', '/linkedin-post-scheduler'), ('x', 'X', '/x-post-scheduler'),
         ('threads', 'Threads', '/threads-scheduler'), ('bluesky', 'Bluesky', '/bluesky-scheduler'),
         ('pinterest', 'Pinterest', '/pinterest-pin-scheduler'), ('mastodon', 'Mastodon', '/mastodon-scheduler'),
-        ('discord', 'Discord', '/discord-message-scheduler'), ('telegram', 'Telegram', '/social-media-scheduler'),
-        ('wordpress', 'WordPress', '/social-media-scheduler')]
+        ('discord', 'Discord', '/discord-message-scheduler'), *((i, n, integrations.link(i)) for i, n in integrations.EXTRA.items())]
 
 
 BACKDROP = '<canvas class="px-field" data-kind="rise" aria-hidden="true"></canvas>'  # the plus marks behind every headline
@@ -40,7 +40,7 @@ DITHER = '<svg id="dither-defs" width="0" height="0" style="position:absolute" a
 WORD = '<div class="foot-word"><canvas class="px-field" data-kind="word" aria-hidden="true"></canvas></div>'
 
 
-SITE = {'style.css': '11', 'home.css': '15', 'nav.js': '6', 'site.js': '4', 'guide.css': '2', 'blog.css': '3'}  # bump one when that file changes
+SITE = {'style.css': '12', 'home.css': '15', 'nav.js': '6', 'site.js': '4', 'guide.css': '2', 'blog.css': '3'}  # bump one when that file changes
 
 
 def shared(doc):

@@ -12,6 +12,7 @@ The homepage stays short on purpose: a demo of AI at work (acts.py), the logos, 
 The plan and credits picked on a card go to sign-up in the link (?plan=pro&billing=year&credits=1000), and Billing in the app
 starts from them (src/lib/planPick.ts).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
+import integrations
 import json
 import os
 import acts
@@ -184,7 +185,7 @@ def demo():
 
 def networks(nets):
     """Every network and every AI app, as rows of logos that drift by. `nets` is build_recook.NETS."""
-    a = [(net(n), t, h) for n, t, h in nets]
+    a = [(integrations.mark(n, 24) if n in integrations.EXTRA else net(n), t, h) for n, t, h in nets]
     ai = [(f'<img src="/img/agents/logos/{x["logo"]}.svg" alt="" width="24" height="24" loading="lazy">', x['name'], x.get('href') or '/' + k) for k, x in APPS.items() if k != 'mcp']
     return f'''<section id="networks" class="hn" aria-label="Works with">
 {acts.wall(a, ai)}
@@ -252,7 +253,7 @@ def closing(a, b):
 
 Q_ASK = ('Will AI post without asking me?', 'No. Posts are saved as drafts for you to approve, unless you tell your AI to schedule them.')
 Q_PLAN = ('Which ChatGPT or Claude plan do I need?', 'Claude works on every plan, Free included. OpenAI lists custom connections for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. If you don&rsquo;t use either, Capybaroar has its own agent, which runs on pay-as-you-go credits.')
-Q_NETS = ('Where can it post?', 'Instagram, TikTok, Facebook, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram and WordPress. You can post to YouTube too, from the calendar. AI apps can&rsquo;t use your YouTube channel, so a person on your team sends those.')
+Q_NETS = ('Where can it post?', 'Instagram, TikTok, Facebook, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, LINE and Nostr. It also posts to blogs and stores on WordPress, Ghost, Shopify, Webflow, beehiiv and DEV. <a href="/integrations">See them all</a>. You can post to YouTube too, from the calendar. AI apps can&rsquo;t use your YouTube channel, so a person on your team sends those.')
 Q_DMS = ('Which DMs and comments can it answer?', 'DMs on Instagram, Facebook and Mastodon. Comments and replies on Instagram, Facebook, Threads, X, LinkedIn Pages, Bluesky and Mastodon.')
 Q_PAYG = ('What does pay as you go mean?', 'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits. You see what it takes first, and you get credits back if something fails. Credits you don&rsquo;t use roll over to next month, for up to 12 months. <a href="/creative-engines">See the engines</a>.')
 Q_FREE = ('Is there a free plan?', f'No. You get 14 days free without a card. After that, plans start at ${PLANS[0]["price"]} a month.')

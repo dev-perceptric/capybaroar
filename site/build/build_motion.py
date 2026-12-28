@@ -17,7 +17,7 @@ claude-cowork claude client-reports codex creative-engines cursor discord-messag
 github-copilot grok instagram-post-scheduler link-in-bio linkedin-post-scheduler manus mastodon-scheduler mcp
 media-library n8n perplexity pinterest-pin-scheduler post-approval posting-queue pricing social-media-analytics
 social-media-automation social-media-calendar social-media-inbox social-media-scheduler threads-scheduler
-tiktok-scheduler windsurf x-post-scheduler youtube-video-scheduler industries""".split() + [f'for/{x["slug"]}' for x in INDUSTRIES]
+tiktok-scheduler windsurf x-post-scheduler youtube-video-scheduler industries integrations""".split() + [f'for/{x["slug"]}' for x in INDUSTRIES]
 
 PLATFORMS = {
  'instagram-post-scheduler': ('Instagram', 'instagram', 'img'),

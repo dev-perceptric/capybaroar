@@ -86,14 +86,16 @@ _name = {u: (t, _tile(i)) for u, i, t, _ in PLATFORM}
 _pick = lambda *slugs: [('/' + x, *_name['/' + x]) for x in slugs]  # noqa: E731
 _tiles = lambda items: [(u, t, _tile(i)) for u, i, t, _ in items]  # noqa: E731
 from industries import INDUSTRIES
+import integrations
 IND_NAV = [(f'/for/{x["slug"]}', x['name'], f'<img class="dd-p" src="/img/for/{x["slug"]}.webp" alt="" width="32" height="32" loading="lazy">') for x in INDUSTRIES]
+_more = lambda items: [(integrations.link(i), n, integrations.mark(i)) for i, n, _ in items]  # noqa: E731
 MENU = [
     ('product', 'Product', [
         ('Plan and post', _pick('social-media-scheduler', 'social-media-calendar', 'posting-queue', 'bulk-scheduling', 'media-library', 'social-media-automation')),
         ('Reply and report', _pick('social-media-inbox', 'social-media-analytics', 'client-reports', 'link-in-bio', 'post-approval', 'brands-and-teams')),
         ('AI', _pick('ai-social-media-agent', 'mcp', 'ai-studio', 'creative-engines'))]),
     ('industries', 'Industries', [('Made for', IND_NAV)]),
-    ('works', 'Works with', [('Networks', [(u, t, f'<svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>') for u, i, t, _ in CHANNELS_NAV]), ('AI apps', AGENTS_NAV)]),
+    ('works', 'Works with', [('Networks', [(u, t, f'<svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>') for u, i, t, _ in CHANNELS_NAV] + _more(integrations.CHAT)), ('Blogs and stores', _more(integrations.BLOGS)), ('AI apps', AGENTS_NAV + [('/integrations', 'See them all', '<svg class="ico nl" aria-hidden="true"><use href="#i-grid"/></svg>')])]),
     ('resources', 'Resources', [('Learn', _tiles(RESOURCES)), ('Free tools', _tiles(UTILITIES))]),
 ]
 assert {u for u, *_ in PLATFORM} == {u for u, *_ in sum((c[1] for c in MENU[0][2]), [])}, 'a product page is missing from the menu'
@@ -115,7 +117,7 @@ FOOT_IND = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n, _ in IND_NAV) + '
 FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
             f'<nav aria-labelledby="f-ind"><h2 id="f-ind">Industries</h2><ul>{FOOT_IND}</ul></nav>'
             f'<nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>{FOOT_RES}</ul></nav>')
-NETS_FOOT = '<nav aria-labelledby="f-nets"><h2 id="f-nets">Networks</h2><ul>' + ''.join(f'<li><a class="lg" href="{u}"><svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>{n}</a></li>' for u, i, n, _ in CHANNELS_NAV) + '</ul></nav>'
+NETS_FOOT = '<nav aria-labelledby="f-nets"><h2 id="f-nets">Networks</h2><ul>' + ''.join(f'<li><a class="lg" href="{u}"><svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>{n}</a></li>' for u, i, n, _ in CHANNELS_NAV) + '<li><a href="/integrations">All integrations</a></li></ul></nav>'
 NAV_IDS = ['i-calendar', 'i-video', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
 
 
