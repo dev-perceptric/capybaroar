@@ -208,7 +208,7 @@ page('privacy', 'Privacy Policy', 'How Capybaroar collects, uses and protects pe
 <h2>Who we share it with</h2>
 <p>Only the companies we need to run Capybaroar: {shared}. Each is bound by data protection terms. The full list, with what each one handles and where, is on the <a href="/subprocessors">subprocessors</a> page. We also send your posts to the social networks you connect, which use them under their own terms.</p>
 <h2>Where your data is stored</h2>
-<p>Our servers are in the {e(CO["server_location"])}. When data from the EEA, the UK or Switzerland is sent there, or to our subprocessors outside those places, we use the EU Standard Contractual Clauses (with the UK Addendum for UK data).</p>
+<p>Our servers are in {e(CO["server_location"])}. When data from the EEA, the UK or Switzerland is sent there, or to our subprocessors outside those places, we use the EU Standard Contractual Clauses (with the UK Addendum for UK data).</p>
 <h2>How long we keep it</h2>
 <p>We keep your data while your workspace is open, and delete some of it sooner:</p>
 <ul><li>Unfinished sign-ins to a network: 1 hour.</li>
