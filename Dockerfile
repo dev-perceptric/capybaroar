@@ -25,6 +25,8 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/motion-bundle ./motion-bundle
 # The newest deploy script, which the server copies out on every deploy (ops/deploy.sh).
 COPY --from=build /app/ops/deploy.sh ./deploy.sh
+# Turns emails through Claritia on (ops/vps/CHECKLIST.md, step 4b). Copied out by hand, once.
+COPY --from=build /app/ops/emails.sh ./emails.sh
 # The commit this image is built from (build-images.yml), shown at /api/version so a deploy can check it went live.
 ARG GIT_COMMIT=""
 ENV GIT_COMMIT=$GIT_COMMIT
