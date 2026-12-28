@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/channels";
 import { packLine } from "@/lib/credits";
 import { packOf } from "@/lib/creditRules";
+import { refOf, withRefCode } from "@/lib/referral";
 import { PLANS, firstChargeAt, getBilling, isLive, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
 
 // Start a subscription, monthly or yearly: make the Stripe customer once, then send the owner to Checkout.
@@ -38,18 +39,21 @@ export async function POST(request: NextRequest) {
     for (const x of open) if (x.mode === "subscription") await s.checkout.sessions.expire(x.id).catch(() => undefined);
     const firstCharge = firstChargeAt(ws);
     const back = `${appUrl()}/settings?tab=billing`;
-    const session = await s.checkout.sessions.create({
-      mode: "subscription",
+    const affiliate = await refOf(db, ctx.workspaceId);
+    const params = {
+      mode: "subscription" as const,
       customer,
       client_reference_id: ctx.workspaceId,
       line_items: [{ price, quantity: 1 }, ...(pack ? [packLine(pack)] : [])],
       ...(pack ? { metadata: { workspace_id: ctx.workspaceId, kind: "credits", credits: String(pack.credits) } } : {}),
-      subscription_data: { metadata: { workspace_id: ctx.workspaceId }, ...(firstCharge ? { trial_end: Math.floor(firstCharge.getTime() / 1000) } : {}) },
-      // A code takes its percent off the whole first bill, and credits have a real cost, so codes are for plans alone.
-      allow_promotion_codes: !pack,
+      subscription_data: { metadata: { workspace_id: ctx.workspaceId, ...(affiliate ? { affiliate } : {}) }, ...(firstCharge ? { trial_end: Math.floor(firstCharge.getTime() / 1000) } : {}) },
       success_url: `${back}&done=1`,
       cancel_url: back,
-    });
+    };
+    // A code takes its percent off the whole first bill, and credits have a real cost, so codes are for plans alone.
+    const session = pack
+      ? await s.checkout.sessions.create(params)
+      : await withRefCode(affiliate, interval === "month", (code) => s.promotionCodes.list({ code, active: true }), (d) => s.checkout.sessions.create({ ...params, ...d }));
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("stripe checkout", e);

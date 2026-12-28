@@ -31,6 +31,7 @@ type Row = Record<string, unknown>;
 let row: Row = {};
 let listed: Row | null = null;
 let mails: string[] = [];
+let referred: string | null = null;
 const json = (b: unknown, headers = {}) => new Response(JSON.stringify(b), { headers: { "content-type": "application/json", ...headers } });
 globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
   const r = new Request(u, i);
@@ -42,6 +43,7 @@ globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
   if (r.method === "HEAD") return new Response(null, { headers: { "content-range": "*/0" } });
   if (r.method !== "GET") return new Response(null, { status: 204 });
   if (table === "members") return json(url.searchParams.has("workspace_id") ? [{ user_id: "00000000-0000-4000-8000-000000000001", tips: true, created_at: row.created_at }] : []);
+  if (table === "workspace_referrals") return json(referred ? [{ affiliate: referred }] : []);
   if (table !== "workspaces") return json([]);
   if (r.headers.get("accept")?.includes("object")) return json(row);
   return json([url.searchParams.has("deleting_at") ? (listed ?? row) : row]);
@@ -59,7 +61,7 @@ const set = (o: Row) => {
   row = { id: "w1", name: "Acme", timezone: "UTC", queue: [], plan: "free", plan_status: null, stripe_customer_id: "cus_1", stripe_subscription_id: null, trial_ends_at: null, current_period_end: null, billing_interval: null, credit_anchor: null, old_plans_at: null, created_at: inFrom(-12 * DAY), ...o };
 };
 
-type Sent = { subscription_data: { trial_end?: number }; line_items: unknown[] };
+type Sent = { subscription_data: { trial_end?: number; metadata?: Row }; line_items: unknown[]; allow_promotion_codes?: boolean; discounts?: unknown[] };
 async function buy(body: Row = {}, live: Row[] = []) {
   const { POST, stripe } = await load();
   const s = stripe()!;
@@ -157,5 +159,21 @@ test("trial emails stop once a plan is picked, also when it was picked while the
     listed = { ...row, plan: "free", plan_status: null };
     await sendNurture();
     assert.equal(mails.length, 0);
+  }
+});
+
+test("a referred workspace's subscription carries its affiliate, with their code on the plan and never on credits", async () => {
+  const { stripe } = await load();
+  Object.assign(stripe()!.promotionCodes, { list: async () => ({ data: [{ id: "promo_1", active: true, metadata: { affiliate: "anna" } }] }) });
+  set({});
+  assert.deepEqual((await buy()).sent?.subscription_data.metadata, { workspace_id: "w1" });
+  referred = "anna";
+  try {
+    const plan = (await buy()).sent!;
+    assert.deepEqual([plan.subscription_data.metadata, plan.discounts, plan.allow_promotion_codes], [{ workspace_id: "w1", affiliate: "anna" }, [{ promotion_code: "promo_1" }], undefined]);
+    const both = (await buy({ credits: 1000 })).sent!;
+    assert.deepEqual([both.subscription_data.metadata, both.discounts, both.allow_promotion_codes], [{ workspace_id: "w1", affiliate: "anna" }, undefined, undefined]);
+  } finally {
+    referred = null;
   }
 });

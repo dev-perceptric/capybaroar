@@ -46,7 +46,7 @@
       + '<p>We use cookies that keep you signed in and keep the site working. Analytics cookies stay off unless you allow them.</p>'
       + (details
         ? '<div class="cc-row"><div><b>Needed</b><small>Sign-in, security and your settings</small></div><span class="cc-on">Always on</span></div>'
-          + '<div class="cc-row"><div><b id="cc-an">Analytics</b><small>Counts visits so we can improve the site</small></div><button type="button" class="cc-sw" role="switch" aria-labelledby="cc-an" aria-checked="' + on + '"></button></div>'
+          + '<div class="cc-row"><div><b id="cc-an">Analytics</b><small>Counts visits so we can improve the site, and remembers who recommended us</small></div><button type="button" class="cc-sw" role="switch" aria-labelledby="cc-an" aria-checked="' + on + '"></button></div>'
           + '<div class="cc-acts"><button type="button" class="btn ghost" data-cc="n">Reject all</button><button type="button" class="btn" data-cc="save">Save</button></div>'
         : '<div class="cc-acts"><button type="button" class="btn cc-yes" data-cc="a">Accept all</button><button type="button" class="btn ghost" data-cc="n">Reject all</button><button type="button" class="cc-more" data-cc="more">Choose</button></div>');
     document.body.appendChild(box);
@@ -78,4 +78,38 @@
     if (!read()) show(false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// The affiliate who sent this visitor (?via=anna). Remembered for 60 days only after they accept cookies, and forgotten when
+// they say no. Until then the name only travels along in links to our own pages, so signing up on this visit still counts.
+(function () {
+  var ROOT = "capybaroar.com", DAYS = 60;
+  var via = (new URLSearchParams(location.search).get("via") || "").toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(via)) via = "";
+  // true after a yes, false after a no, null before they answer.
+  function answer() { var c = window.cbConsent; return c && c.analytics() ? true : /(?:^|;\s*)cb_consent=/.test(document.cookie) ? false : null; }
+  function put(name, seconds) {
+    var ours = location.hostname === ROOT || location.hostname.slice(-ROOT.length - 1) === "." + ROOT;
+    document.cookie = "aff_ref=" + name + "; Max-Age=" + seconds + "; Path=/; SameSite=Lax" + (ours ? "; Domain=." + ROOT : "") + (location.protocol === "https:" ? "; Secure" : "");
+  }
+  function kept() { return /(?:^|;\s*)aff_ref=[^;]/.test(document.cookie); }
+  function keep() {
+    var yes = answer();
+    if (yes && via) put(via, DAYS * 86400);
+    if (yes === false && kept()) put("", 0);
+  }
+  keep();
+  function onClick(e) {
+    setTimeout(keep, 0); // this click may be the one on "Accept"
+    var a = via && !kept() && e.target.closest && e.target.closest("a[href]");
+    if (!a || a.getAttribute("href").charAt(0) === "#") return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var ours = u.hostname === location.hostname || u.hostname === ROOT || u.hostname.slice(-ROOT.length - 1) === "." + ROOT;
+    if (!ours || !/^https?:$/.test(u.protocol) || u.searchParams.has("via")) return;
+    u.searchParams.set("via", via);
+    a.href = u.href;
+  }
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
 })();

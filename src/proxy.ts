@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicUrl } from "./lib/publicUrl";
 import { sessionClaims } from "./lib/jwt";
+import { REF_COOKIE, cleanRef } from "./lib/referral";
 
 // Keeps the Supabase session fresh and sends signed-out people to /login. Invites, review links, report links, connect links and
 // link-in-bio pages open signed out. /mfa and /mfa/setup need a session at any level; getCtx (src/lib/session.ts)
@@ -32,7 +33,21 @@ export function safeNext(v: string | null | undefined): string {
  *  being opened, so the two-factor step in getCtx can bring people back to it. */
 const PATH_HEADER = "x-cb-path";
 
+// Where an affiliate's link can land. Never people's own public pages (/b, /l, /r): those set no cookies of ours.
+const ENTRY = ["/", "/signup", "/login"];
+
+/** Keeps ?via= (an affiliate's link) for a day, so it's still there after Google or an email link brings them back. */
 export async function proxy(request: NextRequest) {
+  const response = await route(request);
+  const via = ENTRY.includes(request.nextUrl.pathname) ? cleanRef(request.nextUrl.searchParams.get("via")) : null;
+  if (via && via !== request.cookies.get(REF_COOKIE)?.value) {
+    const domain = /(^|\.)capybaroar\.com$/.test(new URL(site()).hostname) ? ".capybaroar.com" : undefined;
+    response.cookies.set(REF_COOKIE, via, { maxAge: 86400, path: "/", sameSite: "lax", secure: site().startsWith("https:"), domain });
+  }
+  return response;
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   request.headers.set(PATH_HEADER, request.nextUrl.pathname + request.nextUrl.search);
   let response = NextResponse.next({ request });
   const sb = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {

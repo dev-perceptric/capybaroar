@@ -9,6 +9,7 @@ import { mfaGate, mfaNext } from "./mfaRules";
 import { safeNext } from "../proxy";
 import { sessionClaims } from "./jwt";
 import { setTenant } from "./supabase/tenant";
+import { REF_COOKIE, cleanRef, saveRef } from "./referral";
 
 /** owner and admin run the workspace; editors write posts; clients see their brands' calendar and approve. */
 export type Role = "owner" | "admin" | "editor" | "client";
@@ -91,6 +92,7 @@ export const getCtx = cache(async (): Promise<Ctx> => {
   if (error) throw new Error(error.message);
   const { error: e2 } = await db.from("members").insert({ workspace_id: ws.id, user_id: user.id, role: "owner" });
   if (e2) throw new Error(e2.message);
+  await saveRef(db, ws.id as string, cleanRef((await cookies()).get(REF_COOKIE)?.value));
   soft("first brand", await db.from("brands").insert({ workspace_id: ws.id, name: String(ws.name).slice(0, 60) }));
   return { userId: user.id, email: user.email!, name, workspaceId: ws.id as string, workspaceName: ws.name as string, timezone: ws.timezone as string, role: "owner", brandIds: null, workspaces: [{ id: ws.id as string, name: ws.name as string }] };
 });

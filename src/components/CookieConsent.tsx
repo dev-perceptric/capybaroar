@@ -79,7 +79,7 @@ export function CookieConsent() {
           <div className="flex items-start gap-3 border-t border-line py-3">
             <div className="min-w-0 flex-1">
               <p className="font-medium text-ink">Analytics</p>
-              <p className="text-muted">Counts visits so we can improve the app</p>
+              <p className="text-muted">Counts visits so we can improve the app, and remembers who recommended us</p>
             </div>
             <Switch on={analytics} label="Analytics" onChange={setAnalytics} />
           </div>
