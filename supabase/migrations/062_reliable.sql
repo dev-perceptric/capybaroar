@@ -289,7 +289,6 @@ begin
   foreach w in array array[
     'agent_chats:id,workspace_id,user_id,title,created_at,starred,updated_at',
     'agent_messages:id,chat_id,role,content,created_at',
-    'ai_cache:key,response,created_at',
     'alerts:id,workspace_id,kind,ref,sent_at',
     'api_keys:id,workspace_id,user_id,name,prefix,hash,created_at,last_used_at,kind,brand_id',
     'app_errors:fingerprint,message,stack,route,machine,count,first_seen,last_seen,emailed_at',
