@@ -377,7 +377,7 @@ def simple(slug, title, desc, tag_icon, tag, h1a, h1b, lead, empty_t, empty_l):
 {footer}
 
 <script src="/nav.js?v=4" defer></script>
-<script src="/consent.js?v=2" defer></script>
+<script src="/consent.js?v=3" defer></script>
 </body>
 </html>
 '''

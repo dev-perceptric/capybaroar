@@ -180,7 +180,7 @@ S.bio = function(onEnd){
     t.addEventListener('click', function(){ pick(k); });
     t.addEventListener('keydown', function(e){ var j = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : null; if (j === null) return; e.preventDefault(); pick((j + tabs.length) % tabs.length, true); });
   });
-  /* The motion switch (figures/figure.js): off shows the open tab finished and still, on plays it again */
+  /* The motion switch (pixels/pixels.js): off shows the open tab finished and still, on plays it again */
   window.addEventListener('capy:motion', function(e){ RM = e.detail; pick(cur); });
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){

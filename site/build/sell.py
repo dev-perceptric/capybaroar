@@ -22,7 +22,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '9'  # bump when sell.css or sell.js change
+V = '10'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -40,6 +40,9 @@ def ico(name):
 
 def net(name):
     return f'<svg class="nl" aria-hidden="true"><use href="#n-{name}"/></svg>'
+
+
+FIELD = '<canvas class="px-field" data-kind="{}" aria-hidden="true"></canvas>'  # a field of plus marks, drawn by pixels/
 
 
 def fig(name):
@@ -108,11 +111,15 @@ def many(n, one, more):
     return f'Unlimited {more}' if n is None else f'{n} {one if n == 1 else more}'
 
 
+CUBES = {'creator': 1, 'pro': 3, 'agency': 10}  # the heap of blocks over each plan
+
+
 def plan_cards():
     out, below, has = '', None, rows()
     for p in PLANS:
         hot = p['id'] == 'pro'
         out += f'''<article class="sp{' sp-hot' if hot else ''}" data-plan="{p['id']}" data-month="{p['price']}" data-year="{p['yearly']}">
+<div class="fg" data-fig="blocks" data-n="{CUBES[p['id']]}" aria-hidden="true"></div>
 <h3>{p['name']}{'<em>Recommended</em>' if hot else ''}</h3>
 <p class="sp-price">$<b data-price>{p['price']}</b><small>/ month</small></p>
 <p class="sp-year"><span data-bill>Billed monthly after your trial</span></p>
@@ -136,7 +143,7 @@ PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with noth
 
 
 def plans_section(title=('Simple pricing', '')):
-    return f'''<section id="pricing" class="band-gray" aria-label="Pricing">
+    return f'''<section id="pricing" aria-label="Pricing">
 <div class="wrap">
 <header class="head">{head(*title)}</header>
 {plan_cards()}
@@ -150,14 +157,27 @@ def plans_section(title=('Simple pricing', '')):
 # ---------------------------------------------------------------------------------------------------------------
 def hero():
     chip = lambda i, t: f'<span class="sh-chip"><svg aria-hidden="true"><use href="#a-{i}"/></svg>{t}</span>'  # noqa: E731
-    return f'''<section class="hero sh">
-<div class="hero-bg v-bg" aria-hidden="true"></div>
+    return f'''<section class="hero sh" data-field>
+{FIELD.format('rise')}
 <div class="wrap hero-text">
 <h1>Let AI run your entire social&nbsp;media.</h1>
 <p class="lead">Tell {chip('chatgpt', 'ChatGPT')} or {chip('claude', 'Claude')} what you want.<br>Capybaroar gets it done.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="#pricing">See pricing</a></div>
 <p class="note">{NOTE}</p>
 </div>
+<div class="wrap">{scene()}</div>
+</section>'''
+
+
+def scene():
+    """The drawing under the headline: a person asks their AI, the capybara takes it, and it lands on the networks. pixels/hero.ts draws it."""
+    label = 'You ask ChatGPT, Claude or Grok. Capybaroar writes the posts, makes the pictures or answers people, and it goes out to your networks once you say yes.'
+    return f'''<div class="sc" data-hero><svg class="wires" role="img" aria-label="{label}"></svg>{fig('capybara')}<canvas aria-hidden="true"></canvas>{acts.pause('the drawing')}</div>'''
+
+
+def demo():
+    return f'''<section id="demo" aria-label="See it work">
+<div class="wrap"><header class="head">{head('Say it, and it&rsquo;s done')}</header></div>
 {acts.everything()}
 </section>'''
 
@@ -254,7 +274,7 @@ ENGINES_FAQ = [
 
 
 def home_main(nets):
-    return '\n\n'.join([hero(), networks(nets), features(), how(), anyone(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
+    return '\n\n'.join([hero(), networks(nets), demo(), features(), how(), anyone(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------

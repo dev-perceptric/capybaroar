@@ -1,0 +1,170 @@
+/* The pixel look's own parts, shared by every page and loaded last: the frame, the plus marks, the drawings, the homepage's
+   opening scene, the ruled grids, the closing band and the footer's name. Tokens come from style.css, drawings from pixels/. */
+
+/* ---------- The frame: two hairlines down the page, a rule under each part, a plus where they cross ---------- */
+main>section,.nav,.foot,body{position:relative}
+body::before{content:"";position:absolute;inset:0;z-index:-1;width:min(100% - 32px,1200px);margin:0 auto;border:solid var(--line);border-width:0 1px;pointer-events:none} /* pages of text */
+main:not(:has(>section))+.foot{border-top:1px solid var(--line)}
+.nav{position:sticky}
+main>section{border-bottom:1px solid var(--line)}
+main>section::before,.nav::before,.foot::before{content:"";position:absolute;inset:0;z-index:1;width:min(100% - 32px,1200px);margin:0 auto;border:solid var(--line);border-width:0 1px;pointer-events:none}
+main>section::after,.nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;z-index:3;width:calc(min(100% - 32px,1200px) + 10px);height:11px;margin:0 auto;pointer-events:none;
+  background:linear-gradient(var(--ink),var(--ink)) 5px 0/1px 11px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5px/11px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) calc(100% - 5px) 0/1px 11px no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 5px/11px 1px no-repeat}
+main>section.closing{border-bottom:0}
+main>section>.wrap,.nav>.wrap{position:relative;z-index:2}
+main>section.closing::after{display:none}
+.band-gray{border-top:0;background:var(--canvas)}
+
+/* ---------- Fields of plus marks (a canvas behind a block) ---------- */
+.px-field{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+:has(>.px-field)>*:not(.px-field){position:relative}
+.hero>.px-field{inset:auto 0 0;z-index:-1;height:min(100%,900px)}
+@media print{.px-field{display:none}}
+
+/* ---------- Line figures ---------- */
+.fg{width:100%;aspect-ratio:5/4;pointer-events:none;--hairline-stroke:1.1;--hairline-plate:#fff;--hairline-hi:var(--y);--hairline-edge:var(--ink);--hairline-mid:#a9a4a0;--hairline-lo:#dcd9d7}
+.fg svg{overflow:visible;width:100%;height:100%;max-width:none}
+.fg .sil.md{fill:url(#dither-soft)}
+.fg .sil.hi{fill:url(#dither);stroke:var(--ink)}
+.fg .sh{fill:url(#dither-shade);stroke:none}
+.fg .nf{fill:none}
+.fg .nf.eye{fill:var(--ink);stroke:var(--ink)}
+.fg .nf.hi{stroke:var(--y-ink)}
+.fg .lb{font:11px var(--mono);fill:var(--gray)}
+.fg.on-y{--hairline-plate:var(--y);--hairline-hi:#fff;--hairline-edge:var(--y-ink);--hairline-mid:#26220999;--hairline-lo:#26220955}
+.fg.on-y .sil.hi{fill:url(#dither-white)}
+.fg.on-y .sil.md{fill:url(#dither-white-soft)}
+.fg.on-y .sh{fill:url(#dither-white-shade)}
+
+.fg.doc-fg{float:right;width:190px;margin:-18px -20px 0 24px}
+
+/* ---------- Headlines: the title on the left, what to do on the right ---------- */
+.hero{padding-block:clamp(48px,6.4vw,92px) 0!important;overflow:clip visible}
+.hero-text{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:0 64px;justify-items:start;text-align:left}
+.hero-text>*{grid-column:2;margin:0}
+.hero-text>:is(h1,.tag,.eyebrow,.hero-lg,.crumbs,.bc){grid-column:1}
+.hero-text>:is(.tag,.eyebrow,.hero-lg){grid-row:1;margin:0 0 22px}
+.hero-text>h1,.hero.sh .hero-text>h1{grid-row:2/span 3;align-self:end;max-width:13em!important;margin:0!important;font-size:clamp(42px,5.7vw,70px)!important;line-height:1.03;letter-spacing:-.03em;text-wrap:balance}
+.hero-text>h1 .dim{color:inherit}
+.hero-text>.lead{grid-row:2;align-self:end;max-width:430px;font-size:18px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.hero-text>.cta{grid-row:3;justify-content:flex-start;margin-top:22px}
+.hero-text>.note{grid-row:4;margin-top:14px;font:400 13px/1.5 var(--mono)}
+.hero-text>.hb-fg{grid-row:1;justify-self:end;width:250px;margin:-20px -14px 0 0}
+/* An article: where you are and when it changed above the title, who wrote it on the right */
+.hero-text>:is(.lx-crumb,.lx-updated){grid-column:1}
+.lx-hero .hero-text{grid-template-rows:auto auto auto auto}
+.lx-hero .hero-text>.lx-crumb{grid-row:1;margin-bottom:22px;font:400 13px/1.5 var(--mono)}
+.hero-text>.lx-updated{grid-column:2;grid-row:2;align-self:end;font:400 13px/1.5 var(--mono)}
+.lx-hero .hero-text>h1{grid-row:2/span 3}
+.hero-text>.lx-by{grid-row:3;margin-top:4px;font:400 13px/1.5 var(--mono)}
+.hero-text>.lx-tagline{grid-row:4;justify-content:flex-start;margin-top:18px}
+.lx-hero>.wrap:last-child{margin-top:clamp(28px,3.4vw,44px)}
+.lx-hero .lx-cover{width:100%;max-width:none;margin:0;box-shadow:none}
+.hero:not(.sh)>.wrap:last-child{padding-bottom:clamp(40px,5vw,72px)}
+.head{max-width:none;margin:0 0 clamp(32px,4vw,52px);align-items:flex-start;text-align:left;gap:14px}
+.head h2{font-size:clamp(33px,4vw,48px);line-height:1.1;letter-spacing:-.027em}
+.head p:not(.tag){font-size:17px;line-height:1.5;max-width:560px}
+main>section{padding-block:clamp(60px,7.4vw,96px)}
+
+/* ---------- The homepage's opening scene ---------- */
+.sc{position:relative;aspect-ratio:1200/420;margin:clamp(20px,3vw,44px) calc(var(--gutter) * -1) clamp(24px,3vw,44px)}
+.sc .wires{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.sc .fg,.sc canvas{position:absolute;aspect-ratio:1}
+.sc .fg{aspect-ratio:5/4;pointer-events:auto;cursor:pointer}
+.wires text{font-family:var(--font);font-size:15px;fill:var(--ink)}
+.wires .s{font-family:var(--serif);font-size:22px;font-weight:350;letter-spacing:-.02em}
+.wires .m{font-family:var(--mono);font-size:13px;fill:var(--gray)}
+.wires .m.k{fill:var(--ink)}
+.wires .w{fill:none;stroke:#d8d5d3;stroke-width:1.5}
+.wires .w.on{stroke:var(--y-h);stroke-width:2}
+.wires .pk rect{fill:var(--ink)}
+.wires .pl{fill:#fff;stroke:#d8d5d3}
+.wires :is(.a,.c){cursor:pointer}
+.wires :is(.sq,.bx){fill:#fff;stroke:#dcd9d7;transition:stroke .16s}
+.wires .on .sq{fill:url(#dither);stroke:var(--y-h)}
+.wires .a.on .sq,.wires .n.on .sq{fill:#fff;stroke:var(--ink)}
+.wires .on .bx{stroke:var(--ink)}
+.wires .n{opacity:.42;transition:opacity .2s}
+.wires .n.on{opacity:1}
+.wires .ic{color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.7}
+.wires .st{transition:opacity .16s}
+.wires .s0{fill:#dedcdb}
+.wires .s1{fill:#f8f8f8}
+.wires .s2{fill:var(--y)}
+.sc .ac-pause{right:var(--gutter);top:-26px;bottom:auto;width:32px;height:32px}
+
+/* ---------- Grids ruled with hairlines, as wide as the frame ---------- */
+.rg,.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid{gap:1px!important;padding:0;border:solid var(--line);border-width:1px 0;background:var(--line)}
+.wrap>:is(.ac-cards,.s3,.h4,.hli,.em,.ep,.ind,.eg-grid),.sp-all>.sp-grid{margin-inline:calc(var(--gutter) * -1)}
+:is(.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid)>*{border-radius:0!important;box-shadow:none!important;background:var(--paper)}
+.band-gray :is(.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid)>*{background:#fff}
+
+.sp .fg{width:210px;margin:-14px 0 4px -40px}
+.sp .fg[data-n="1"]{margin-left:-84px}
+.sp .fg[data-n="3"]{margin-left:-60px}
+.sp{padding:28px var(--gutter) 34px}
+.bt.ac-cards>a{padding:30px var(--gutter) var(--gutter)}
+.h4>li,.hli>li{padding:30px var(--gutter)}
+.h4 li>span,.hl-i,.eg header .ico{border-radius:0!important;background:var(--dots)!important;box-shadow:inset 0 0 0 1px var(--y-h)!important}
+
+/* ---------- Questions ---------- */
+.faq{border-top:1px solid var(--ink)!important;border-radius:0;background:none;box-shadow:none}
+.faq details,.faq details:last-child{border-bottom:1px solid var(--frame)}
+.faq summary{padding:22px 0;font-size:18px;border-radius:0}
+.faq summary:hover{background:none;color:var(--ink-2)}
+.faq summary::after{width:28px;height:28px;background-color:var(--panel);background-size:16px;background-position:center;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--frame)}
+.faq details[open] summary::after{background-color:var(--y);box-shadow:inset 0 0 0 1px var(--y-h)}
+.faq details p{padding:0 48px 24px 0}
+.wrap .se-go{width:auto;padding:0}
+
+/* ---------- The last band on a page ---------- */
+.closing{padding:0!important;overflow:hidden;background:var(--y);color:var(--y-ink)}
+main>section.closing::before{border-color:#26220926}
+.closing .wrap{position:static;z-index:auto;padding:0}
+.end{position:static;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;gap:0 40px;align-items:center;min-height:430px;padding:28px var(--gutter)}
+.end>*{grid-column:1}
+.end .fg{grid-column:2;grid-row:1/-1;justify-self:end;width:min(100%,520px)}
+.end h2{grid-row:2;max-width:11em;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.end p{grid-row:3;margin-top:18px;font-size:17px;color:var(--y-ink)}
+.end .cta{grid-row:4;display:flex;flex-wrap:wrap;align-self:start;justify-content:flex-start;gap:10px;margin-top:26px}
+.end .btn:not(.ghost):hover{background:#fff;color:var(--ink)}
+.end .btn.ghost{background:none;color:var(--y-ink);box-shadow:inset 0 0 0 1px #26220966}
+.end .btn.ghost:hover{background:#ffffff66;box-shadow:inset 0 0 0 1px var(--y-ink)}
+
+/* ---------- The footer, with the name drawn in plus marks ---------- */
+.foot-word{position:relative;height:clamp(110px,24vw,330px);margin-top:12px}
+.foot>.wrap{position:relative;z-index:2}
+
+@media (max-width:1000px){
+  .s3,.sp-grid{max-width:none;margin-inline:0}
+  .sp-more{max-width:none;margin-inline:calc(var(--gutter) * -1)}
+  .ind{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:641px) and (max-width:1000px){
+  .s3>li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;padding:0}
+  .s3 .ac-c{grid-row:1/-1;margin:0}
+  .s3>li>h3{grid-row:2}.s3>li>p{grid-row:3}
+}
+@media (max-width:900px){
+  .hero-text{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:0}
+  .hero-text>*,.hero-text>h1,.hero.sh .hero-text>h1{grid-column:1!important;grid-row:auto!important}
+  .hero-text>.lead{margin-top:20px;max-width:560px}
+  .lx-hero .hero-text>h1{order:1}
+  .hero-text>.lx-updated{order:2;margin-top:18px}
+  .hero-text>:is(.lx-by,.lx-tagline){order:3}
+
+  .hero-text>.hb-fg{order:9;display:none}
+  .end{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-block:48px 12px}
+  .end>:is(h2,p,.cta,.fg){grid-column:1;grid-row:auto}
+  .end .fg{order:9;justify-self:center;width:min(100%,380px)}
+}
+@media (max-width:860px){
+  .sc{width:min(100%,400px);aspect-ratio:360/1016;margin-inline:auto}
+  .sc .ac-pause{top:0}
+  .rot-l{align-items:flex-start}
+}
+@media (max-width:640px){
+  .fg.doc-fg{width:130px;margin:-10px -10px 0 12px}
+  .wrap,body::before,main>section::before,.nav::before,.foot::before{width:calc(100% - 20px)}
+  main>section::after,.nav::after{width:calc(100% - 10px)}
+}

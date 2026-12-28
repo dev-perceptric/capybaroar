@@ -1,7 +1,7 @@
 /* A link with data-connect="<app>" opens the "Connect your AI" pop-up (connect.js, loaded the first time it's needed).
    With a new-tab click, or if the files don't load, it stays a normal link to the setup page. */
 (function(){
-var V='1', loading;
+var V='2', loading;
 function load(){
  return loading||(loading=Promise.all([
   new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='/connect.css?v='+V;l.onload=ok;l.onerror=no;document.head.appendChild(l)}),

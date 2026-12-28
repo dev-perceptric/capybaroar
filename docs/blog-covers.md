@@ -2,7 +2,7 @@
 
 ![24 covers](blog-covers.png)
 
-Every Capybaroar blog post gets one cover: a line scene drawn with [Hairline](https://github.com/lucasmarkes/hairline), the same engine as the figures on our site (`site/public/figures/hairline.js`, MIT). You give a post a type and its logos in a short spec, and the builder draws the rest. That way nobody has to draw a cover or pick colors, and the blog still looks like one set.
+Every Capybaroar blog post gets one cover: a line scene drawn with [Hairline](https://github.com/lucasmarkes/hairline), the same engine as the figures on our site (`site/build/hairline.js`, MIT). You give a post a type and its logos in a short spec, and the builder draws the rest. That way nobody has to draw a cover or pick colors, and the blog still looks like one set.
 
 ## How a cover is made
 

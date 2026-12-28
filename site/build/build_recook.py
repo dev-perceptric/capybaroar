@@ -1,16 +1,16 @@
 """Shared parts of the marketing site, and the last pass over every page. Run from build_home_v2.py.
 
 - NETS: the networks on the homepage.
-- fig() and BACKDROP: the line figures (public/figures) and the soft headline background.
+- fig() and BACKDROP: the line figures (build/pixels/figures.ts) and the rising field of plus marks.
 - finish(): gives every other page the background, a figure where it fits, and the shared files.
 
 """
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '11'  # bump when home-v3.css, views.css or figures/ change, so browsers fetch the new files
+VER = '12'  # bump when home-v3.css, views.css, pixel.css or pixels/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
-FIGURES = f'<script type="module" src="/figures/figure.js?v={VER}"></script>\n'
+PIXELS = f'<link rel="stylesheet" href="/pixel.css?v={VER}">\n<script type="module" src="/pixels/pixels.js?v={VER}"></script>\n'
 
 
 def ico(name):
@@ -31,10 +31,16 @@ NETS = [('instagram', 'Instagram', '/instagram-post-scheduler'), ('tiktok', 'Tik
         ('wordpress', 'WordPress', '/social-media-scheduler')]
 
 
-BACKDROP = '<div class="hero-bg v-bg" aria-hidden="true"></div>'  # the soft yellow behind every headline
+BACKDROP = '<canvas class="px-field" data-kind="rise" aria-hidden="true"></canvas>'  # the plus marks behind every headline
+DOTS = 'M0 0h1v1H0zM2 2h1v1H2z'  # what the figures are filled with, the same as the app's components/Dither.tsx
+DITHER = '<svg id="dither-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(
+    f'<pattern id="{i}" width="4" height="4" patternUnits="userSpaceOnUse">' + (f'<path fill="{p}" d="M0 0h4v4H0z"/>' if p else '') + f'<path fill="{k}"' + (f' fill-opacity="{o}"' if o else '') + f' d="{DOTS}"/></pattern>'
+    for i, p, k, o in (('dither', '#ffd202', '#d9a800', ''), ('dither-soft', '#fff', '#e6b800', ''), ('dither-shade', '', '#130f0c', '.34'),
+                       ('dither-white', '#fff', '#e6b800', ''), ('dither-white-soft', '#ffe680', '#fff', ''), ('dither-white-shade', '', '#262209', '.4'))) + '</defs></svg>'
+WORD = '<div class="foot-word"><canvas class="px-field" data-kind="word" aria-hidden="true"></canvas></div>'
 
 
-SITE = {'style.css': '10', 'home.css': '14', 'nav.js': '5', 'site.js': '4'}  # bump one when that file changes
+SITE = {'style.css': '11', 'home.css': '15', 'nav.js': '6', 'site.js': '4', 'guide.css': '2', 'blog.css': '3'}  # bump one when that file changes
 
 
 def shared(doc):
@@ -42,25 +48,38 @@ def shared(doc):
     for f, v in SITE.items():
         doc = re.sub(r'/' + re.escape(f) + r'\?v=\d+', f'/{f}?v={v}', doc)
     doc = re.sub(r'<aside class="promo".*?</aside>\n?|<script src="/promo\.js[^>]*></script>\n?', '', doc, flags=re.S)
-    return re.sub(r'<button class="h-mo[^>]*>.*?</button>', '', doc, flags=re.S)
+    doc = re.sub(r'<button class="h-mo[^>]*>.*?</button>', '', doc, flags=re.S)
+    return pixels(doc)
 
+
+def pixels(doc):
+    """Every page: the pixel look's sheet and script (last, so they win), the dot patterns, and the name under the footer."""
+    doc = re.sub(r'<link rel="stylesheet" href="/pixel\.css[^>]*>\n?|<script type="module" src="/(?:pixels/pixels|figures/figure)\.js[^>]*></script>\n?|<svg id="dither-defs".*?</svg>\n?', '', doc, flags=re.S)
+    doc = re.sub(r'<div class="foot-word">.*?</div>\n?', '', doc, flags=re.S)
+    doc = re.sub(r'<div class="hero-bg[^>]*></div>', BACKDROP, doc)
+    doc = re.sub(r'data-fig="(\w+)"', lambda m: f'data-fig="{NEW.get(m.group(1), m.group(1))}"', doc)
+    doc = doc.replace('</head>', PIXELS + '</head>', 1)
+    doc = re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + DITHER + '\n', doc, count=1)
+    return doc.replace('</footer>', WORD + '\n</footer>', 1)
+
+
+NEW = {'capy': 'capybara', 'tokens': 'keyboard', 'doors': 'vault', 'bricks': 'stack', 'bell': 'drawer', 'domino': 'branches', 'bubbles': 'riffle'}  # what the hand-written pages called their figures
 
 def home(doc):
     """The homepage: the shared views and figures."""
-    doc = doc.replace('</head>', ASSETS + '</head>', 1)
-    return doc.replace('</body>', FIGURES + '</body>', 1)
+    return doc.replace('</head>', ASSETS + '</head>', 1)
 
 
 PLAIN = '<div class="hero-bg dots" aria-hidden="true"></div>'
 SYMBOLS = {}
-DOC_FIGS = {'api': 'tokens', 'security': 'doors', 'privacy': 'doors', 'terms': 'bricks', 'data-deletion': 'bell', 'subprocessors': 'domino'}
-HUBS = {'tools': 'tokens', 'blog': 'bubbles', 'social-media-terms': 'bricks'}
+DOC_FIGS = {'api': 'keyboard', 'security': 'vault', 'privacy': 'vault', 'terms': 'stack', 'data-deletion': 'drawer', 'subprocessors': 'branches'}
+HUBS = {'tools': 'keyboard', 'blog': 'riffle', 'social-media-terms': 'stack'}
 
 
 def finish(slug, doc):
-    """Every other page: the soft headline background, a line figure where it fits, and the shared files.
+    """Every other page: the rising plus marks, a line figure where it fits, and the shared files.
     Safe to run again, because pricing, api and the legal pages are written by hand and keep what they got last time."""
-    if slug in HUBS and 'v-bg' not in doc:
+    if slug in HUBS and 'hb-fg' not in doc:
         doc = doc.replace(PLAIN, BACKDROP, 1)
         doc = re.sub(r'(<div class="wrap hero-text">\n)', lambda m: m.group(1) + fig(HUBS[slug], 'hb-fg') + '\n', doc, count=1)
     if slug in DOC_FIGS and 'doc-fg' not in doc:
@@ -72,11 +91,10 @@ def finish(slug, doc):
     if add:
         i = doc.index('<symbol') if '<symbol' in doc else -1
         doc = doc[:i] + add + doc[i:] if i > 0 else doc.replace('<body>', '<body>\n<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + add + '</svg>', 1)
-    if 'data-fig=' not in doc and 'v-bg' not in doc:
+    if 'data-fig=' not in doc and BACKDROP not in doc:
         return doc
-    doc = re.sub(r'<link rel="stylesheet" href="/views\.css[^>]*>\n|<script type="module" src="/figures/figure\.js[^>]*></script>\n', '', doc)
-    doc = doc.replace('</head>', ASSETS + '</head>', 1)
-    return doc.replace('</body>', FIGURES + '</body>', 1) if 'data-fig=' in doc else doc
+    doc = re.sub(r'<link rel="stylesheet" href="/views\.css[^>]*>\n', '', doc)
+    return doc.replace('</head>', ASSETS + '</head>', 1)
 
 
 def run():

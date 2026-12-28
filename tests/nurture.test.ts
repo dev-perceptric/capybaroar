@@ -81,8 +81,9 @@ const all = {
 test("every getting-started email has the yellow hero, one button, a plain-text copy and a way to turn it off", () => {
   for (const [name, m] of Object.entries(all)) {
     assert.ok(m.subject.length > 10 && !/[\r\n]/.test(m.subject), name);
-    assert.match(m.html, /bgcolor="#FFD202" style="background:#FFD202;border-radius:20px 20px 0 0/, `${name} hero`);
-    assert.match(m.html, /bgcolor="#333333"/, `${name} button`);
+    assert.match(m.html, /bgcolor="#FFD202" style="background:#FFD202;border-radius:11px 11px 0 0/, `${name} hero`);
+    assert.match(m.html, /bgcolor="#130F0C"/i, `${name} button`);
+    assert.ok(Buffer.byteLength(m.html) < 100_000, `${name} is small enough that Gmail shows all of it`);
     assert.match(m.text, /Turn them off: https:\/\/app\.capybaroar\.com\/api\/email\/tips/, `${name} text footer`);
     assert.doesNotMatch(m.html + m.text + m.subject, /·|gradient|undefined|NaN/, name);
   }

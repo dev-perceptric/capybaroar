@@ -44,10 +44,10 @@ function layout(wide: boolean): { size: [number, number]; lines: [string, string
       size: [1200, 420],
       lines: Y.map((y) => {
         const s = y > cy ? 10 : -10;
-        return [bend(y, 96, 122, 230), y === cy ? `M400 ${cy}H500` : `M400 ${cy}H456L466 ${cy + s}V${y - s}L476 ${y}H500`, bend(y, 788, 806, 1000)];
+        return [bend(y, 96, 122, 230), y === cy ? `M430 ${cy}H500` : `M430 ${cy}H450L460 ${cy + s}V${y - s}L470 ${y}H500`, bend(y, 788, 806, 984)];
       }),
-      nodes: Y.map((y, i) => ai(32, y - 32, i)).join("") + status(196, 318, 196) + Y.map((y, i) => card(500, y - 40, i)).join("") + pill(842, cy - 20, 112, "You say yes") + [[984, 74], [1062, 46], [1140, 74], [984, 318], [1062, 346], [1140, 318]].map(([x, y], i) => net(x! - 12, y!, i)).join(""),
-      capy: [150, 72, 330],
+      nodes: Y.map((y, i) => ai(32, y - 32, i)).join("") + status(206, 340, 196) + Y.map((y, i) => card(500, y - 40, i)).join("") + pill(842, cy - 20, 112, "You say yes") + [[984, 74], [1062, 46], [1140, 74], [984, 318], [1062, 346], [1140, 318]].map(([x, y], i) => net(x! - 12, y!, i)).join(""),
+      capy: [112, 56, 384],
       world: [980, 126, 180],
     };
   }
@@ -113,7 +113,7 @@ export function hero(stage: HTMLElement, { draw, field, tools: { decode, globe, 
     if (still() || paused) finish();
   };
   const lay = () => {
-    const now = stage.clientWidth > 700;
+    const now = stage.clientWidth > 820;
     if (now === wide) return;
     wide = now;
     const { size, lines, nodes, capy: s, world: g } = layout(now);

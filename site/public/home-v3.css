@@ -19,7 +19,7 @@
 /* ---------- For builders ---------- */
 .bd2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
 .bd2-tx{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.bd2-tx h2{font-size:40px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.bd2-tx h2{font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 .bd2-tx h2 span{color:var(--head-2)}
 .bd2-tx>p:not(.tag):not(.bd2-go){font-size:17px;color:var(--gray);text-wrap:pretty}
 .bd2 dl{width:100%}
@@ -27,12 +27,12 @@
 .bd2 dt{font-weight:600}
 .bd2 dd{color:var(--gray)}
 .bd2-go{display:flex;flex-wrap:wrap;gap:10px}
-.bd2-code{overflow:hidden;border-radius:16px;background:var(--code);color:var(--code-ink)}
+.bd2-code{overflow:hidden;border-radius:12px;background:var(--code);color:var(--code-ink)}
 .bd2-code>p:first-child{display:flex;justify-content:space-between;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
 .bd2-code>p:first-child b{font-weight:500}
 .bd2-code>p:first-child span{color:#a8a8a3}
 .bd2-code pre{padding:20px 22px;overflow-x:auto;font:13.5px/1.75 var(--mono)}
-.bd2-ok{display:flex;align-items:center;gap:8px;margin:0 14px 14px;padding:12px 14px;border-radius:10px;background:var(--y);color:var(--y-ink);font-size:14px;font-weight:500}
+.bd2-ok{display:flex;align-items:center;gap:8px;margin:0 14px 14px;padding:12px 14px;border-radius:6px;background:var(--y);color:var(--y-ink);font-size:14px;font-weight:500}
 
 /* ---------- Who it's for ---------- */
 #who{padding-top:0}

@@ -26,8 +26,10 @@ The first runs `build_tools.py`, which runs the others in order. The second buil
 | `build_tools.py` | The free tools under `/tools/` and the `/tools` index |
 | `tools_text.py`, `tools_plan.py`, `tools_media.py`, `tools_more.py` | The content of each tool page: the tool, the guide and the FAQ |
 | `build_motion.py` | Runs last, from `build_home_v2.py`. Adds `/motion.css` to every landing page, the plain closing card and three AI chat cards on each network page |
-| `build_recook.py` | Runs after everything else, from `build_home_v2.py`. The line figures. The feature views are in `home_tiles.py`. Look in `public/home-v3.css`, figures in `public/figures/` |
-| `build_recook.py`, `finish()` | A last pass over every other page: the soft headline background, a line figure on the hubs, API and legal pages, the shared `views.css` and `figure.js`, and any menu icon a hand-written page lacks. Safe to run again |
+| `build_recook.py` | Runs after everything else, from `build_home_v2.py`. The line figures. The feature views are in `home_tiles.py`. Look in `public/home-v3.css` |
+| `build_recook.py`, `finish()` | A last pass over every other page: the pixel look (`public/pixel.css`, `public/pixels/pixels.js`), a line figure on the hubs, API and legal pages, the shared `views.css`, and any menu icon a hand-written page lacks. Safe to run again |
+| `pixels/` | The moving parts, in TypeScript: `entry.ts` (fields of plus marks, figures, the closing capybara), `hero.ts` (the homepage's opening scene) and `figures.ts` (every line figure). They share `src/lib/pixels.ts` and `src/vendor/hairline` with the app. After a change, run `npm run site:pixels`, then bump `VER` in `build_recook.py` |
+| `hairline.js` | The older copy of Hairline that `cover-kit.mjs` draws blog covers with |
 | `emoji/` | Emoji data from emojibase-data 18.0.0 (MIT, see `emoji/LICENSE`) |
 
 `site/build/home-base.html` is the source for the parts other pages copy (the sprite of icons and logos, the header, the footer and the live scenes). `build_home_v2.py` turns it into the live homepage, `site/public/index.html`, so run it last and edit the homepage's sections in `sell.py`. The tools' behavior lives in `site/public/tools/tools.js` and the site's shared behavior in `site/public/site.js` and `site/public/nav.js`.

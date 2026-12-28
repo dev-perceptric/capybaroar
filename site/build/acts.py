@@ -17,7 +17,7 @@ import cast
 import home_tiles as T
 from cast import b as biz, post
 
-V = '3'  # bump when acts.css or acts.js change
+V = '4'  # bump when acts.css or acts.js change
 CSS = f'<link rel="stylesheet" href="/acts.css?v={V}">'
 JS = f'<script src="/acts.js?v={V}" defer></script>\n'
 ico, net, ns, pic, face = T.ico, T.n, T.ns, T.pic, T.face
@@ -157,7 +157,7 @@ def engines():
 
 # ---------- The homepage ----------
 def box(b, cls=''):
-    return f'<div class="ac-c {cls}" data-acts="once" aria-hidden="true"><div class="ac-s">{b}</div></div>'
+    return f'<div class="ac-c {cls}" data-acts="once" data-clear aria-hidden="true"><canvas class="px-field" data-kind="pan"></canvas><div class="ac-s">{b}</div></div>'
 
 
 def cards():

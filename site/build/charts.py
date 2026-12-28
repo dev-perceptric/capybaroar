@@ -9,7 +9,7 @@ each part and its value, plus a table for screen readers. Every mark has a hover
 Spec types (dicts): bars, columns, line, funnel, stack, steps, versus, formula. See render_chart()."""
 import html as _H
 
-PARTS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100']
+PARTS = ['#ffd202', '#130f0c', '#a8a19b', '#e0dbd7']
 
 
 def _e(s):

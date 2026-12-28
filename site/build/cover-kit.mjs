@@ -1,5 +1,5 @@
 // The cover kit: everything a blog cover is built from, drawn with the Hairline engine's geometry
-// (site/public/figures/hairline.js, MIT, https://github.com/lucasmarkes/hairline).
+// (site/build/hairline.js, MIT, https://github.com/lucasmarkes/hairline).
 //
 // One camera for every object, so any two can share a floor: +x runs down to the right, +y down to the left, z up.
 // at(sx, sy, s) puts an object's floor point on the 1200 x 630 canvas; one unit along x is (s, s/2) px.
@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import HL from "../public/figures/hairline.js";
+import HL from "./hairline.js";
 
 const { Cam, proj, facing, rrect, circ, hull, poly, open, ringAt, run, fillet, r2, lerp } = HL;
 const HERE = fileURLToPath(new URL(".", import.meta.url));

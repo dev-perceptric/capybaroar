@@ -9,7 +9,7 @@ Safe to run more than once. build_home_v2.py runs this at the end. To run it on 
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
-VER = '6'  # bump when motion.css or motion.js change, so browsers fetch the new files
+VER = '7'  # bump when motion.css or motion.js change, so browsers fetch the new files
 MARK = '<link rel="stylesheet" href="/motion.css?v=' + VER + '">'
 from industries import INDUSTRIES
 LANDING = """ai-social-media-agent ai-studio bluesky-scheduler brands-and-teams bulk-scheduling chatgpt claude-code
@@ -39,7 +39,7 @@ MIXED = ['instagram', 'linkedin', 'tiktok', 'x', 'facebook', 'threads', 'youtube
 def closing(h2, p, cta):
     h2 = re.sub(r'</?span[^>]*>', '', h2)
     cta = re.sub(r'<svg.*?</svg>', '', cta, flags=re.S)
-    return (f'<section class="closing" aria-labelledby="closing-title">\n<div class="wrap"><div class="end"><div class="fg" data-fig="capy" aria-hidden="true"></div>'
+    return (f'<section class="closing" aria-labelledby="closing-title">\n<div class="wrap"><div class="end"><canvas class="px-field" data-kind="band" aria-hidden="true"></canvas><div class="fg on-y" data-fig="capybara" aria-hidden="true"></div>'
             f'<h2 id="closing-title">{h2}</h2><p>{p}</p><div class="cta">{cta}</div></div></div>\n</section>')
 
 def swap_closing(body):
