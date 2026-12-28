@@ -18,7 +18,7 @@ import os, re, json, html as H
 import ai_views as AI
 
 AG = os.path.join(HERE, 'agents')
-AV = '7'  # bump when agents.css or agents.js change, so browsers fetch the new files
+AV = '8'  # bump when agents.css or agents.js change, so browsers fetch the new files
 ADATA = json.load(open(os.path.join(AG, 'agents.json')))
 ABODY = open(os.path.join(AG, 'body.html')).read()
 open(P + 'agents.css', 'w').write(open(os.path.join(AG, 'agents.css')).read())
@@ -71,8 +71,9 @@ LEAD = {  # one line for each app, about the way people use that app
 def agent_hero(key, A):
     n = H.escape(A['name'])
     kind = AI.KIND.get(key)
+    cast.use(key)
     demo = (f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*AI.hero_for(key))}</div></div></div>' if kind == 'flow'
-            else acts.everything((n, AI.logo(key)), dev=kind in ('cli', 'ide')))
+            else acts.everything((n, AI.logo(key)), dev=kind in ('cli', 'ide'), key=key))
     return f'''<section class="hero f-hero a-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">

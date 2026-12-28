@@ -198,7 +198,7 @@ TOOLS.append(dict(
 </div>
 </div>''',
     read='''<h2>Is there one best time to post?</h2>
-<p>No single time works for every account. The best time is when <b>your</b> followers are online, and that depends on where they live, what they do all day and which network they use. A bakery in Austin, a game streamer and a law firm have very different audiences.</p>
+<p>No single time works for every account. The best time is when <b>your</b> followers are online, and that depends on where they live, what they do all day and which network they use. A gym in Austin, a game streamer and a law firm have very different audiences.</p>
 <p>What most audiences share is a daily rhythm. People check their phones when they wake up, around lunch and in the evening. So a good place to start is those three windows, in the time zone where most of your followers live. This planner does the time zone math for you.</p>
 <h2>How to use the planner</h2>
 <ol>
@@ -242,8 +242,8 @@ TOOLS.append(dict(
 PRESETS = [('instagram', 'Instagram', 'instagram|social'), ('facebook', 'Facebook', 'facebook|social'), ('linkedin', 'LinkedIn', 'linkedin|social'), ('tiktok', 'TikTok', 'tiktok|social'),
            ('x', 'X', 'x|social'), ('youtube', 'YouTube', 'youtube|social'), ('pinterest', 'Pinterest', 'pinterest|social'), ('threads', 'Threads', 'threads|social')]
 presets = ''.join(f'<button class="t-btn" type="button" data-preset="{p}" aria-pressed="false"><svg class="nl" aria-hidden="true" style="width:15px;height:15px"><use href="#n-{i}"/></svg>{n}</button>' for i, n, p in PRESETS) + '<button class="t-btn" type="button" data-preset="newsletter|email" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email</button>'
-fields = [('url', 'Website address', 'https://yourshop.com/sourdough', 'wide'), ('source', 'Source (utm_source)', 'instagram', ''), ('medium', 'Medium (utm_medium)', 'social', ''),
-          ('campaign', 'Campaign (utm_campaign)', 'spring_launch', 'wide'), ('term', 'Term (utm_term), optional', 'sourdough', ''), ('content', 'Content (utm_content), optional', 'bio_link', '')]
+fields = [('url', 'Website address', 'https://yourshop.com/running-shoes', 'wide'), ('source', 'Source (utm_source)', 'instagram', ''), ('medium', 'Medium (utm_medium)', 'social', ''),
+          ('campaign', 'Campaign (utm_campaign)', 'spring_launch', 'wide'), ('term', 'Term (utm_term), optional', 'running shoes', ''), ('content', 'Content (utm_content), optional', 'bio_link', '')]
 f_html = ''.join(f'<div class="{c}"><label class="t-lab" for="utm-{k}">{l}</label><input id="utm-{k}" class="t-in" type="text" data-f="{k}" placeholder="{p}" autocomplete="off" spellcheck="false"></div>' for k, l, p, c in fields)
 TOOLS.append(dict(
     slug='/tools/utm-builder', key='utm', icon='i-link', group='plan',
@@ -268,7 +268,7 @@ TOOLS.append(dict(
 <tr><th>utm_source</th><td>Which site or app sent the visit?</td><td>instagram, linkedin, newsletter</td></tr>
 <tr><th>utm_medium</th><td>What kind of channel?</td><td>social, paid_social, email</td></tr>
 <tr><th>utm_campaign</th><td>Which campaign or promotion?</td><td>spring_launch, black_friday</td></tr>
-<tr><th>utm_term</th><td>Which keyword or topic? (optional)</td><td>sourdough, gift_box</td></tr>
+<tr><th>utm_term</th><td>Which keyword or topic? (optional)</td><td>running_shoes, gift_box</td></tr>
 <tr><th>utm_content</th><td>Which post, link or button? (optional)</td><td>bio_link, reel_0412, story_swipe</td></tr>
 </tbody></table></div>
 <p>Source, medium and campaign are the three that matter most. The tool reminds you if one is missing.</p>

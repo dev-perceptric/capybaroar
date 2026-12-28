@@ -1,24 +1,30 @@
 """The moving part of the site: someone asks an AI for something, and it happens in Capybaroar beside the chat.
 
 - stage(...): one or more scenes with the chat on the left and Capybaroar on the right. The homepage, the feature pages, the network
-  pages and the AI app pages open with one (HEROES says which).
-- cards(): the homepage's five small cards. Each plays once, when it comes into view.
+  pages and the AI app pages open with one (HEROES says which). Each scene is about another business from cast.py.
+- cards(), how() and shots(): the homepage's cards, its three steps, and the strip of posts.
+- wall(...): rows of logos that drift by.
 
 A scene is written in its finished state, so it reads the same without JavaScript or with motion turned off. public/acts.js hides the
 parts and brings them back in order: data-at="900" shows a part after 900 ms, data-type types its text, and data-do changes its state
-(Draft to Scheduled). Keep a scene to one request, three steps and one result. The look is in public/acts.css.
+(Draft to Scheduled). Keep a scene to one request, three steps and one result. data-acts="once" plays a small scene the first time it's
+seen, and data-acts="play" does the same for a view from views.py, which needs no times: acts.js brings its parts in one by one.
+The look is in public/acts.css.
 
 Only show things an AI app can do (src/lib/api/mcp.ts). AI apps can't use YouTube, so it never appears here. No credit costs.
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
+import cast
 import home_tiles as T
+from cast import b as biz, post
 
-V = '1'  # bump when acts.css or acts.js change
+V = '2'  # bump when acts.css or acts.js change
 CSS = f'<link rel="stylesheet" href="/acts.css?v={V}">'
-JS = f'<script src="/acts.js?v={V}" defer></script>'
+JS = f'<script src="/acts.js?v={V}" defer></script>\n'
 ico, net, ns, pic, face = T.ico, T.n, T.ns, T.pic, T.face
 CAPY = '<img src="/icon.svg" alt="" width="18" height="18">'
 APPS = {'chatgpt': ('ChatGPT', '<svg><use href="#a-chatgpt"/></svg>'), 'claude': ('Claude', '<svg><use href="#a-claude"/></svg>'), 'agent': ('Agent', CAPY)}
 CURSOR = '<svg class="ac-cur" data-at="{at}" viewBox="0 0 24 24"><path d="M5 3l14 7.2-6.3 1.6L9.9 18 5 3z"/></svg>'
+DAY = {'Thursday': 'Thu, 12:30 PM', 'Friday': 'Fri, 9:00 AM'}
 
 
 def swap(a, b, at):
@@ -39,39 +45,35 @@ def app(title, right, body, cls=''):
     return f'<div class="ac-w ac-app {cls}"><p class="ac-bar">{CAPY}<b>{title}</b><span>{right}</span></p>{body}</div>'
 
 
-WEEK = [('Mon', 'shelf', 'Rye is nearly ready', 'instagram facebook'), ('Tue', 'shape', 'How we shape a loaf', 'tiktok'), ('Wed', 'rack', 'Why we bake at dawn', 'linkedin'),
-        ('Thu', 'loaf', 'Tomorrow, 7&nbsp;AM', 'x threads'), ('Fri', 'croissant', 'Rye is here', 'instagram pinterest')]
+WEEK = [('Mon', 'tease', 'instagram facebook'), ('Tue', 'how', 'tiktok'), ('Wed', 'why', 'linkedin'), ('Thu', 'eve', 'x threads'), ('Fri', 'now', 'instagram pinterest')]
 
 
-def week(who='claude', ask='We launch our new rye on Friday. Plan the week around it.', say='Your week is ready. Nothing goes out until you approve it.',
-         steps=('Checked your best times', 'Wrote 5 posts in your voice', 'Put them on your calendar')):
-    days = ''.join(f'<li><small>{d}</small><span class="ac-post" data-at="{3500 + k * 260}">{pic(p)}<b>{t}</b><span>{ns(n)}</span></span></li>' for k, (d, p, t, n) in enumerate(WEEK))
+def week(who='claude', ask='', say='Your week is ready. Nothing goes out until you approve it.', steps=('Checked your best times', 'Wrote 5 posts in your voice', 'Put them on your calendar')):
+    days = ''.join(f'<li><small>{d}</small><span class="ac-post" data-at="{3500 + k * 260}">{pic(post(p)[0])}<b>{post(p)[1]}</b><span>{ns(n)}</span></span></li>' for k, (d, p, n) in enumerate(WEEK))
     foot = f'<p class="ac-foot"><span class="ac-fill" data-at="4900"><span>{swap("5 posts ready for you", "5 posts scheduled", 7100)}</span><b class="btn sm" data-do="7000">{swap("Approve all", "Approved", 7100)}</b></span>{CURSOR.format(at=6300)}</p>'
-    return chat(who, ask, steps, say, 5400) + app('Your calendar', 'This week', f'<ul class="ac-days">{days}</ul>{foot}')
+    return chat(who, ask or biz()['ask'], steps, say, 5400) + app('Your calendar', 'This week', f'<ul class="ac-days">{days}</ul>{foot}')
 
 
-def picture(who='chatgpt', ask='Make a picture of a warm loaf on linen for Thursday&rsquo;s post.', say='It&rsquo;s in Thursday&rsquo;s post. Want another one with more light?',
-            steps=('Picked Nano Banana', 'Made your picture', 'Added it to Thursday')):
-    body = f'''<div class="ac-made"><span class="ac-art" data-do="3700">{pic("loaf")}<em data-at="2900"><img src="/img/models/nano-banana.svg" alt="" width="18" height="18">Nano Banana</em></span>
-<div data-at="4500"><p><b>Tomorrow, 7 AM.</b> Set an alarm, because the first loaf never lasts.</p><p>{ns("instagram threads x")}<span>Thu, 12:30 PM</span></p></div></div>'''
-    return chat(who, ask, steps, say, 5400) + app('Thursday&rsquo;s post', swap('No picture yet', 'Picture added', 4500), body)
+def picture(who='chatgpt'):
+    ask, p, a, b, logo, engine = biz()['art']
+    day = 'Friday' if 'Friday' in ask else 'Thursday'
+    body = f'''<div class="ac-made"><span class="ac-art" data-do="3700">{pic(p)}<em data-at="2900"><img src="/img/models/{logo}.svg" alt="" width="18" height="18">{engine}</em></span>
+<div data-at="4500"><p><b>{a}</b> {b}</p><p>{ns("instagram threads x")}<span>{DAY[day]}</span></p></div></div>'''
+    return chat(who, ask, (f'Picked {engine}', 'Made your picture', f'Added it to {day}'), f'It&rsquo;s in {day}&rsquo;s post. Want to see another one?', 5400) + app(f'{day}&rsquo;s post', swap('No picture yet', 'Picture added', 4500), body)
 
 
-def reply(who='claude', ask='Answer everyone asking about Sunday.', say='All three have an answer. Maya wants two loaves, so I told her to order early.',
-          steps=('Found 3 questions', 'Wrote an answer to each', 'Sent them')):
-    rows = [('maya', 'Maya Ruiz', 'instagram', 'Do you deliver on Sundays? I&rsquo;d love two loaves.', 'We do, from 8 to noon. Order by Saturday to be sure of two.'),
-            ('jon', 'Jon Park', 'facebook', 'What time do you open on Sunday?', 'At 8, Jon. The rye comes out first.'),
-            ('ana', 'Ana Kim', 'threads', 'Any croissants left on Sundays?', 'Always, if you make it before 10.')]
+def reply(who='claude'):
+    ask, say = biz()['reply']
+    rows = [(f, w, n, *qa) for (f, w, n), qa in zip((('maya', 'Maya Ruiz', 'instagram'), ('jon', 'Jon Park', 'facebook'), ('ana', 'Ana Kim', 'threads')), biz()['qa'])]
     li = ''.join(f'<li>{face(f)}<div><p><b>{who_}</b>{net(n)}{swap("New", "Answered", 4500 + k * 250)}</p><p>{q}</p><p class="ac-re" data-at="{3600 + k * 380}">{a}</p></div></li>' for k, (f, who_, n, q, a) in enumerate(rows))
-    return chat(who, ask, steps, say, 5500) + app('Inbox', 'Comments', f'<ul class="ac-inbox">{li}</ul>')
+    return chat(who, ask, ('Found 3 questions', 'Wrote an answer to each', 'Sent them'), say, 5500) + app('Inbox', 'Comments', f'<ul class="ac-inbox">{li}</ul>')
 
 
-def results(who='chatgpt', ask='How did we do this month? What should we post more of?', say='Reach is up 18%, and video did best. I&rsquo;d plan two more for next week.',
-            steps=('Read your last 30 days', 'Compared every network', 'Found what worked')):
+def results(who='chatgpt'):
     bars = ''.join(f'<i style="--h:{h}%;--i:{k}"></i>' for k, h in enumerate((34, 46, 40, 58, 50, 66, 54, 72, 62, 100, 78, 84)))
     body = f'''<div class="ac-res"><p data-at="2900"><b>48.2k</b><em>{ico("i-arrow")}18%</em><small>people reached</small></p><div class="ac-bars" data-do="3300">{bars}</div>
-<p class="ac-best" data-at="4500">{pic("shape")}<span><small>Your best post</small><b>How we shape a loaf</b></span>{net("tiktok")}</p></div>'''
-    return chat(who, ask, steps, say, 5400) + app('Results', 'Last 30 days', body)
+<p class="ac-best" data-at="4500">{pic(post("how")[0])}<span><small>Your best post</small><b>{post("how")[1]}</b></span>{net("tiktok")}</p></div>'''
+    return chat(who, 'How did we do this month? What should we post more of?', ('Read your last 30 days', 'Compared every network', 'Found what worked'), 'Reach is up 18%, and video did best. I&rsquo;d plan two more for next week.', 5400) + app('Results', 'Last 30 days', body)
 
 
 def one_post(name, art, who='chatgpt', thing='photo'):
@@ -87,23 +89,31 @@ def stage(*scenes, cls=''):
     """scenes: (tab label, html). More than one gets tabs. They play in turn, with a button to pause."""
     many = len(scenes) > 1
     tabs = ''.join(f'<button type="button" aria-pressed="{"false" if i else "true"}">{t}</button>' for i, (t, _) in enumerate(scenes))
-    pause = f'<button type="button" class="ac-pause" aria-label="Pause the demo" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>{ico("i-play")}</button>'
     bar = f'<div class="ac-tabs" role="group" aria-label="Pick something to ask" hidden>{tabs}</div>' if many else ''
     body = ''.join(f'<div class="ac-s{"" if i == 0 else " ac-off"}">{h}</div>' for i, (_, h) in enumerate(scenes))
-    return f'<div class="wrap"><div class="ac {cls}" data-acts>{bar}{pause}<div class="ac-all" aria-hidden="true">{body}</div></div></div>'
+    return f'<div class="wrap"><div class="ac {cls}" data-acts>{bar}{pause("the demo")}<div class="ac-all" aria-hidden="true">{body}</div></div></div>'
 
 
-def everything(who=None, dev=False):
-    """All four scenes. who: the same AI app in each one, as (name, logo)."""
+def pause(what):
+    return f'<button type="button" class="ac-pause" data-what="{what}" aria-label="Pause {what}" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>{ico("i-play")}</button>'
+
+
+def everything(who=None, dev=False, key='stride'):
+    """All four scenes, each with another business. key: the page (cast.PAGES) or the business to start with. who: the same AI app in
+    each scene, as (name, logo)."""
     kw = {'who': who} if who else {}
     first = dict(kw, ask='Read CHANGELOG.md and plan our launch week.', say='Your launch week is ready. Nothing goes out until you approve it.', steps=('Read your changelog', 'Wrote 5 posts', 'Put them on your calendar')) if dev else kw
-    return stage(*[(t, f(**(first if k == 'week' else kw))) for k, (t, f) in SCENES.items()], cls='ac-dev' if dev else '')
+    out = []
+    for b, (k, (t, f)) in zip(cast.four(key), SCENES.items()):
+        cast.use(b)
+        out.append((t, f(**(first if k == 'week' else kw))))
+    return stage(*out, cls='ac-dev' if dev else '')
 
 
 # The page and the scene it opens with
 HEROES = {
     '/social-media-scheduler': lambda: week(),
-    '/social-media-calendar': lambda: week('chatgpt', 'Fill next week. Mix recipes and behind the scenes.', 'Next week is full. Nothing goes out until you approve it.'),
+    '/social-media-calendar': lambda: week('chatgpt', 'Fill next week. Mix the menu and behind the scenes.', 'Next week is full. Nothing goes out until you approve it.'),
     '/posting-queue': lambda: week('claude', 'Fill my queue for next week.', 'Your queue is full. Nothing goes out until you approve it.', ('Found your open times', 'Wrote 5 posts in your voice', 'Filled every slot')),
     '/bulk-scheduling': lambda: week('chatgpt', 'Turn our newsletter into a week of posts.', 'That&rsquo;s five posts from one newsletter. Approve them when you&rsquo;re ready.', ('Read your newsletter', 'Wrote 5 posts', 'Added them all at once')),
     '/social-media-automation': lambda: week('claude', 'Run our five best posts again next week.', 'Your best five go out again next week, once you approve them.', ('Found your best posts', 'Freshened up the words', 'Picked new times')),
@@ -118,23 +128,86 @@ HEROES = {
 
 def hero_for(slug):
     if slug == '/ai-social-media-agent':
-        return everything('agent')
-    return stage(('', HEROES[slug]())) if slug in HEROES else None
+        return everything('agent', key=slug)
+    if slug == '/link-in-bio':
+        return phones()
+    if slug in HEROES:
+        cast.use(slug)
+        return stage(('', HEROES[slug]()))
+    return None
 
 
-# ---------- The homepage cards ----------
+def phones():
+    """Link in bio: three businesses' pages, side by side."""
+    out = ''
+    for k in ('fern', 'sideb', 'drift'):
+        cast.use(k)
+        out += T.bio()
+    return f'<div class="wrap"><div class="ac ac-phones bt-ui" data-acts="play" aria-hidden="true">{out}</div></div>'
+
+
+def engines():
+    """/creative-engines: three pictures from three engines."""
+    out = []
+    for k, t in (('ramen', 'Food'), ('stride', 'Products'), ('sideb', 'Music')):
+        cast.use(k)
+        out.append((t, picture('chatgpt')))
+    return stage(*out)
+
+
+# ---------- The homepage ----------
+def box(b, cls=''):
+    return f'<div class="ac-c {cls}" data-acts="once" aria-hidden="true"><div class="ac-s">{b}</div></div>'
+
+
 def cards():
-    three = [('instagram', 'loaf', 'Rye is back. Fresh at 9, gone by noon.'), ('linkedin', 'shape', 'We spent two months on one loaf. Here&rsquo;s why.'), ('x', 'shelf', 'New rye. Friday. 9 AM.')]
+    three = [('instagram', 'ramen', 'It&rsquo;s back. Spicy miso, from 5 tonight.'), ('linkedin', 'kitchen', 'We changed one recipe 41 times. Here&rsquo;s why.'), ('x', 'drinks', 'Spicy miso. Tonight. 5 PM.')]
     posts = ''.join(f'<li data-at="{900 + k * 350}">{pic(p)}<span>{net(n)}{t}</span></li>' for k, (n, p, t) in enumerate(three))
     float_ = ''.join(f'<i data-at="{200 + k * 140}"><img src="/img/models/{m}.svg" alt="" width="24" height="24" loading="lazy"></i>' for k, m in enumerate(('nano-banana', 'flux', 'kling', 'veo', 'ideogram', 'seedance', 'elevenlabs')))
     heat = (1, 2, 1, 0, 1, 2, 3, 2, 1, 1, 1, 2, 2, 1, 0, 2, 4, 3, 1, 1, 1, 3, 2, 2, 1)
     cells = ''.join(f'<i class="h{h}"></i>' for h in heat)
-    links = ''.join(f'<li data-at="{500 + k * 250}">{t}</li>' for k, t in enumerate(('Order for the weekend', 'Watch us bake', 'Find the shop')))
+    band = biz('sideb')
+    links = ''.join(f'<li data-at="{500 + k * 250}">{t}</li>' for k, t in enumerate(band['links']))
+    p, title, _ = biz('fern')['post']['promo']
     items = [
-        (4, '/social-media-scheduler', 'Looks at home on every network', 'Say it once. Each network gets its own version.', f'<p class="ac-me" data-at="200">Tell everyone the rye is back.</p><ul class="ac-three">{posts}</ul>'),
+        (4, '/social-media-scheduler', 'Looks at home on every network', 'Say it once. Each network gets its own version.', f'<p class="ac-me" data-at="200">Tell everyone the spicy miso is back.</p><ul class="ac-three">{posts}</ul>'),
         (2, '/creative-engines', 'Makes pictures and videos', 'With Nano Banana, FLUX, Kling, Veo and more.', f'<span class="hj-logos">{float_}</span>'),
         (2, '/posting-queue', 'Picks the best time', 'It knows when your people are online.', f'<div class="ac-heat"><p>{"".join(f"<small>{d}</small>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri"))}</p><div data-do="600">{cells}</div><b data-at="1300">{ico("i-clock")}Tue, 12 PM</b></div>'),
-        (2, '/post-approval', 'Waits for your yes', 'Nothing goes out until you approve it.', f'<div class="ac-ok" >{pic("croissant")}<b>Weekend croissants</b><small>{ns("instagram tiktok")}Sat, 8:30 AM</small><p><b class="btn sm" data-do="1500">{swap("Approve", "Approved", 1600)}</b>{CURSOR.format(at=800)}</p></div>'),
-        (2, '/link-in-bio', 'One link for your bio', 'Your shop, your videos and your latest posts.', f'<div class="ac-bio">{pic("loaf")}<b>Leaf &amp; Loaf</b><ul>{links}</ul></div>'),
+        (2, '/post-approval', 'Waits for your yes', 'Nothing goes out until you approve it.', f'<div class="ac-ok" >{pic(p)}<b>{title}</b><small>{ns("instagram tiktok")}Sat, 8:30 AM</small><p><b class="btn sm" data-do="1500">{swap("Approve", "Approved", 1600)}</b>{CURSOR.format(at=800)}</p></div>'),
+        (2, '/link-in-bio', 'One link for your bio', 'Your shop, your videos and your latest posts.', f'<div class="ac-bio">{pic(band["me"])}<b>{band["name"]}</b><ul>{links}</ul></div>'),
     ]
-    return '<div class="bt ac-cards">' + ''.join(f'<a class="bt-{w}" href="{u}"><h3>{t}</h3><p>{d}</p><div class="ac-c" data-acts="once" aria-hidden="true"><div class="ac-s">{b}</div></div></a>' for w, u, t, d, b in items) + '</div>'
+    return '<div class="bt ac-cards">' + ''.join(f'<a class="bt-{w}" href="{u}"><h3>{t}</h3><p>{d}</p>{box(b)}</a>' for w, u, t, d, b in items) + '</div>'
+
+
+def how():
+    """The three steps, each one acted out."""
+    nets = ('instagram', 'tiktok', 'facebook', 'linkedin', 'x', 'threads', 'pinterest', 'youtube', 'bluesky')
+    grid = ''.join(f'<i data-do="{300 + k * 190}">{net(n)}{ico("i-check")}</i>' for k, n in enumerate(nets))
+    link = (f'<div class="ac-link"><p>{"".join(f"<span data-at={200 + k * 160}>{APPS[a][1]}</span>" for k, a in enumerate(("chatgpt", "claude")))}<span data-at="520"><svg><use href="#a-cursor"/></svg></span></p>'
+            f'<p class="ac-url" data-at="900"><span>app.capybaroar.com/api/mcp</span><b data-do="1700">{swap("Paste", "Added", 1700)}</b></p><p class="ac-in-ok" data-at="2200">{CAPY}{ico("i-check")}Capybaroar is connected</p></div>')
+    say = (f'<div class="ac-say3"><p class="ac-me" data-at="200">Post the day bag launch everywhere on Friday.</p><p class="ac-row" data-at="900">{pic("bag")}<span><b>The day bag is here</b><small>{ns("instagram x linkedin")}Fri, 9:00 AM</small></span></p>'
+           f'<p class="ac-go" data-at="1300"><b class="btn sm" data-do="2100">{swap("Approve", "Scheduled", 2200)}</b>{CURSOR.format(at=1500)}</p></div>')
+    steps = [('Connect your accounts', 'Sign in to each network once.', f'<div class="ac-grid">{grid}</div>'),
+             ('Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude.', link),
+             ('Say what you want', 'Approve the posts, and they go out on time.', say)]
+    return '<ol class="s3">' + ''.join(f'<li>{box(ui)}<h3><span>{k}</span>{t}</h3><p>{d}</p></li>' for k, (t, d, ui) in enumerate(steps, 1)) + '</ol>'
+
+
+def drift(rows, what, cls=''):
+    """Rows that drift sideways and come round again. rows: the <li>s of each. The second copy is only for the loop."""
+    out = ''.join(f'<div class="dr-row"><ul>{li}</ul><ul aria-hidden="true" inert>{li}</ul></div>' for li in rows)
+    return f'<div class="dr {cls}" data-drift>{out}{pause(what)}</div>'
+
+
+def wall(*rows):
+    """Logo tiles. rows: lists of (logo html, name, link or None)."""
+    li = lambda x: f'<li><a href="{x[2]}">{x[0]}<span>{x[1]}</span></a></li>' if x[2] else f'<li><span class="dr-t">{x[0]}<span>{x[1]}</span></span></li>'  # noqa: E731
+    return drift([''.join(map(li, r)) for r in rows], 'the logos', 'dr-logos')
+
+
+SHOTS = [('stride', 'now', 'instagram'), ('ramen', 'now', 'tiktok'), ('fern', 'now', 'pinterest'), ('gym', 'how', 'youtube'), ('drift', 'now', 'facebook'), ('oak', 'now', 'pinterest'), ('sideb', 'eve', 'threads'), ('thread', 'now', 'instagram'), ('penny', 'now', 'x')]
+
+
+def shots():
+    """One post from each kind of business. They're made up, so it shows the kind of business and never a name."""
+    return drift([''.join(f'<li><span class="dr-shot">{pic(biz(k)["post"][p][0])}<em>{net(n)}</em><b>{biz(k)["post"][p][1]}</b><small>{biz(k)["kind"]}</small></span></li>' for k, p, n in SHOTS)], 'the posts', 'dr-shots')

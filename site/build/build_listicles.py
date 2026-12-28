@@ -324,7 +324,7 @@ def agent_card(p):
                    for i, (d, t) in enumerate(zip(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], titles)))
     html = MO.card(utm('/ai-social-media-agent'), 'i-spark', 'AI agent', 'Ask once. Get a week of posts.',
                    'Tell the agent, Claude or ChatGPT what you want. Capybaroar drafts the week and puts every post on your calendar for you to review.', 'cl',
-                   f'<p class="ai-me" data-s>Plan next week\'s {where} posts about our sourdough launch and save them as drafts.</p>{MO.USED}'
+                   f'<p class="ai-me" data-s>Plan next week\'s {where} posts about our new day bag and save them as drafts.</p>{MO.USED}'
                    f'<p class="ai-say" data-s>Done. 5 drafts are on your Capybaroar calendar for next week. Nothing goes live until you approve it.</p><ul class="ai-week">{week}</ul>')
     html = html.replace('</p></div>', f'</p><a class="btn sm lx-shine" href="{SIGNUP_URL}">Try it free for 14 days<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>', 1)
     return f'<div class="lx-agent">{html}</div>'

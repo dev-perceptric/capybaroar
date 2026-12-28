@@ -16,9 +16,9 @@ LANDING_CSS = sell.CSS.strip()
 # ---------------------------------------------------------------------------------------------------------------
 # 1. Zigzag tour
 # ---------------------------------------------------------------------------------------------------------------
-def tour(rows, which):
-    """The feature tour (views.py). which: the page's path, or its views."""
-    return views.tiles(rows, views.VIEWS[which] if isinstance(which, str) else which)
+def tour(rows, which, key=None):
+    """The feature tour (views.py). which: the page's path, or its views with the page's key in cast.py."""
+    return views.tiles(rows, views.VIEWS[which] if isinstance(which, str) else which, which if isinstance(which, str) else key)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -35,6 +35,6 @@ def how_band(a, b, steps, figure):
     return f'''<section id="how" aria-labelledby="how-title">
 <div class="wrap">
 <header class="head"><h2 id="how-title">{a.rstrip('.')}</h2></header>
-<ol class="h4">{''.join(f'<li><h3>{t}</h3></li>' for _, t, _ in steps)}</ol>
+<ol class="h4">{''.join(f'<li><span>{i if i.startswith('<') else ico(i)}</span><h3>{t}</h3></li>' for i, t, _ in steps)}</ol>
 </div>
 </section>'''

@@ -8,7 +8,7 @@
 Every claim comes from the app. Before adding one, check networks.ts, billing.ts and api/mcp.ts. Two limits to keep in mind:
 YouTube can't be used by AI apps, and DMs work on Instagram, Facebook and Mastodon only.
 The look is in public/sell.css. The plan cards' switch and steppers are in public/sell.js.
-The homepage stays short on purpose: a demo of AI at work (acts.py), five cards, three steps, plans, questions.
+The homepage stays short on purpose: a demo of AI at work (acts.py), the logos, five cards, three steps, a strip of posts, plans, questions.
 The plan and credits picked on a card go to sign-up in the link (?plan=pro&billing=year&credits=1000), and Billing in the app
 starts from them (src/lib/planPick.ts).
 Running cost: static files only, nothing added to the bill at Beta or Growth."""
@@ -19,9 +19,10 @@ import acts
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, 'sell.json'), encoding='utf-8'))
 PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA['free']
+APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '7'  # bump when sell.css or sell.js change
+V = '8'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -162,9 +163,18 @@ def hero():
 
 
 def networks(nets):
-    """Every network, standing still. `nets` is build_recook.NETS."""
-    return f'''<section id="networks" class="hn" aria-label="Networks">
-<div class="wrap"><ul>{''.join(f'<li><a href="{h}">{net(n)}{t}</a></li>' for n, t, h in nets)}</ul></div>
+    """Every network and every AI app, as rows of logos that drift by. `nets` is build_recook.NETS."""
+    a = [(net(n), t, h) for n, t, h in nets]
+    ai = [(f'<img src="/img/agents/logos/{x["logo"]}.svg" alt="" width="24" height="24" loading="lazy">', x['name'], x.get('href') or '/' + k) for k, x in APPS.items() if k != 'mcp']
+    return f'''<section id="networks" class="hn" aria-label="Works with">
+{acts.wall(a, ai)}
+</section>'''
+
+
+def anyone():
+    return f'''<section id="anyone" class="band-gray" aria-label="Any kind of business">
+<div class="wrap"><header class="head">{head('Posts for any kind of business')}</header></div>
+{acts.shots()}
 </section>'''
 
 
@@ -178,26 +188,22 @@ def features():
 
 
 def how():
-    steps = [('tokens', 'Connect your accounts', 'Sign in to each network once.'),
-             ('bubbles', 'Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude.'),
-             ('bell', 'Say what you want', 'Approve the posts, and they go out on time.')]
     return f'''<section id="how" aria-label="How it works">
 <div class="wrap">
 <header class="head">{head('Set it up once, then just ask')}</header>
-<ol class="s3">{''.join(f'<li>{fig(f)}<h3><span>{k}</span>{t}</h3><p>{d}</p></li>' for k, (f, t, d) in enumerate(steps, 1))}</ol>
+{acts.how()}
 <p class="s3-go"><a class="btn" href="/mcp" data-connect>Connect your AI{ico('i-arrow')}</a></p>
 </div>
 </section>'''
 
 
 def engines_band():
-    logos = ''.join(f'<li>{model(k)}{n}</li>' for k, n in LOGOS.items())
     return f'''<section id="engines" aria-label="Creative engines">
 <div class="wrap">
 <header class="head">{head(f'{COUNT} creative engines', '', 'Pictures, videos, voices and music. Pay as you go, and unused credits roll over to next month.')}</header>
-<ul class="se-logos">{logos}</ul>
-<p class="se-go"><a class="btn ghost" href="/creative-engines">See the engines</a></p>
 </div>
+{acts.wall([(model(k), n, None) for k, n in LOGOS.items()])}
+<p class="se-go"><a class="btn ghost" href="/creative-engines">See the engines</a></p>
 </section>'''
 
 
@@ -247,7 +253,7 @@ ENGINES_FAQ = [
 
 
 def home_main(nets):
-    return '\n\n'.join([hero(), networks(nets), features(), how(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
+    return '\n\n'.join([hero(), networks(nets), features(), how(), anyone(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -284,6 +290,7 @@ def engines_main():
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 <p class="note">Your trial comes with {FREE} free credits. No card needed.</p>
 </div>
+{acts.engines()}
 </section>''', f'''<section id="engines" class="eg-sec" aria-label="Every engine">
 <div class="wrap"><div class="eg-grid">{groups}</div></div>
 </section>''', f'''<section id="packs" aria-label="Credit packs">

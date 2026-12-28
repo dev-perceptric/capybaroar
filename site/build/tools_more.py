@@ -136,7 +136,7 @@ TOOLS.append(dict(
 </ol>
 <h2>Bio ideas that look good</h2>
 <ul>
-<li><b>Name in bold script, details plain.</b> 𝓒𝓻𝓾𝓶𝓫 & 𝓒𝓸. on top, then "Sourdough, baked daily in Austin" in normal text.</li>
+<li><b>Name in bold script, details plain.</b> 𝓕𝓮𝓻𝓷 & 𝓕𝓲𝓰 on top, then "House plants, potted daily in Austin" in normal text.</li>
 <li><b>Small caps for a tagline.</b> ʙᴀᴋᴇʀ | ᴛᴇᴀᴄʜᴇʀ | ᴅᴏɢ ᴍᴏᴍ reads cleanly in a line.</li>
 <li><b>A framed name.</b> The frames at the bottom of the list, like ꧁ ꧂, make a name pop.</li>
 <li><b>Bold sans for one call to action.</b> 𝗡𝗲𝘄 𝗿𝗲𝗰𝗶𝗽𝗲𝘀 𝗲𝘃𝗲𝗿𝘆 𝗙𝗿𝗶𝗱𝗮𝘆 above your link.</li>

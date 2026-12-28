@@ -177,7 +177,7 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
-/* ---- The menu: plain text links in columns under the bar ---- */
+/* ---- The menu: links in columns under the bar, each with its logo or icon ---- */
 .nav{padding:0;background:var(--panel)}
 .nav-in{position:relative;height:72px;padding:0;gap:20px;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav-links{margin:0 auto 0 12px}
@@ -186,18 +186,30 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
 .dd-btn{position:relative}
 .dd-panel{left:-12px;padding-top:12px;transform:none}
 .dd:hover .dd-panel,.dd:focus-within .dd-panel,.dd.open .dd-panel{transform:none}
-.dd-box{display:flex;gap:48px;padding:28px 32px;border-radius:16px}
-.dd-box p{margin-bottom:10px;font-size:13px;color:var(--gray);white-space:nowrap}
+.dd-box{display:flex;gap:28px;padding:22px 20px;border-radius:20px}
+.dd-box p{margin:0 0 8px 10px;font-size:13px;color:var(--gray);white-space:nowrap}
 .dd-box ul{list-style:none}
-.dd-box .two ul{columns:2;column-gap:32px}
-.dd-box a{display:block;padding:5px 0;font-size:15px;line-height:1.5;color:var(--ink);text-decoration:none;white-space:nowrap}
-.dd-box a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--y-h)}
+.dd-box .two ul{columns:2;column-gap:8px}
+.dd-box li{break-inside:avoid}
+.dd-box a{display:flex;align-items:center;gap:12px;min-height:44px;padding:5px 18px 5px 10px;border-radius:12px;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background-color var(--fast)}
+.dd-box a:hover{background:var(--y-3)}
+.dd-box :is(.nl,img),.nav-sheet details a :is(.nl,img){flex:none;width:22px;height:22px;transition:transform .3s var(--ease-out)}
+.dd-i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--shell);color:var(--ink);transition:background-color var(--fast),transform .3s var(--ease-out)}
+.dd-i .ico{width:17px;height:17px}
+.dd-box a:hover .dd-i{background:var(--y);color:var(--y-ink)}
+.dd-box a:hover :is(.dd-i,.nl,img){transform:scale(1.12) rotate(-6deg)}
+.dd-box li{transition:opacity .3s var(--ease-out),transform .35s var(--ease-out)}
+.dd:not(:hover):not(:focus-within):not(.open) .dd-box li{opacity:0;transform:translateY(8px)}
+.foot a.lg{display:inline-flex;align-items:center;gap:9px}
+.foot a.lg .nl{flex:none;width:16px;height:16px}
 .nav-sheet{padding:8px 16px}
 .nav-sheet>a,.nav-sheet summary{display:flex;align-items:center;justify-content:space-between;width:100%;height:auto;min-height:48px;padding:0;border-radius:0;box-shadow:none;background:none;font-size:16px;font-weight:500}
 .nav-sheet>*+*{border-top:1px solid var(--line)}
 .nav-sheet details[open] .dd-chev{transform:rotate(180deg)}
 .nav-sheet details>div{display:grid;grid-template-columns:1fr 1fr;padding-bottom:10px}
-.nav-sheet details a{min-height:38px;padding:6px 0;font-size:15px;color:var(--ink-2)}
+.nav-sheet details a{gap:10px;min-height:44px;padding:6px 0;font-size:15px;color:var(--ink-2)}
+.nav-sheet .dd-i{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){.dd-box *{transition:none!important}}
 @media (max-width:760px){.nav-in{height:64px}}
 
 /* ---- The last card on a page ---- */

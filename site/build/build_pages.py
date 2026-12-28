@@ -2,6 +2,7 @@
 footer on every page. Run from anywhere; writes into site/public."""
 import os, re, json, html as H
 import ai_views as AI
+import cast  # the made-up businesses in the demos
 HOME_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home-base.html')  # the homepage's source; build_home_v2.py writes the live index.html from it
 
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public') + os.sep  # site/public/
@@ -68,42 +69,48 @@ AGENT_ROLE = {'chatgpt': 'Chat app', 'claude': 'Chat app', 'claude-code': 'In yo
               'cursor': 'Code editor', 'gemini-cli': 'In your terminal', 'github-copilot': 'In VS Code', 'windsurf': 'Code editor', 'perplexity': 'Desktop app',
               'manus': 'AI agent', 'grok': 'Chat app', 'n8n': 'Automations'}
 os.makedirs(P + 'img/agents/logos', exist_ok=True)
+_ink = {a['logo']: a['ink'] for a in AGENT_JSON['agents'].values()}
 for _logo, _svg in AGENT_JSON['logos'].items():
+    if _ink.get(_logo, 'ink') != 'ink':  # an <img> can't take its color from the page
+        _svg = _svg.replace('currentColor', _ink[_logo])
     if 'xmlns=' not in _svg[:200]:
         _svg = _svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
     open(P + f'img/agents/logos/{_logo}.svg', 'w').write(_svg)
-AGENTS_NAV = [('/' + k, a['name']) for k, a in AGENT_JSON['agents'].items() if not a.get('href')]
+_mark = lambda logo: f'<img src="/img/agents/logos/{logo}.svg" alt="" width="20" height="20" loading="lazy">'  # noqa: E731
+AGENTS_NAV = [('/' + k, a['name'], _mark(a['logo'])) for k, a in AGENT_JSON['agents'].items() if not a.get('href')]
 CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-# The menu is plain text links under short headings: no icons, pictures or previews.
-_name = {u: t for u, _, t, _ in PLATFORM}
-_pick = lambda *slugs: [('/' + x, _name['/' + x]) for x in slugs]  # noqa: E731
-_plain = lambda items: [(u, t) for u, _, t, _ in items]  # noqa: E731
+# Every link in the menu has its logo, or an icon in a soft tile. No descriptions: the name is enough.
+_tile = lambda i: f'<span class="dd-i"><svg class="ico" aria-hidden="true"><use href="#{i}"/></svg></span>'  # noqa: E731
+_name = {u: (t, _tile(i)) for u, i, t, _ in PLATFORM}
+_pick = lambda *slugs: [('/' + x, *_name['/' + x]) for x in slugs]  # noqa: E731
+_tiles = lambda items: [(u, t, _tile(i)) for u, i, t, _ in items]  # noqa: E731
 MENU = [
     ('product', 'Product', [
         ('Plan and post', _pick('social-media-scheduler', 'social-media-calendar', 'posting-queue', 'bulk-scheduling', 'media-library', 'social-media-automation')),
         ('Reply and report', _pick('social-media-inbox', 'social-media-analytics', 'client-reports', 'link-in-bio', 'post-approval', 'brands-and-teams')),
         ('AI', _pick('ai-social-media-agent', 'mcp', 'ai-studio', 'creative-engines'))]),
-    ('works', 'Works with', [('Networks', _plain(CHANNELS_NAV)), ('AI apps', AGENTS_NAV)]),
-    ('resources', 'Resources', [('Learn', _plain(RESOURCES)), ('Free tools', _plain(UTILITIES))]),
+    ('works', 'Works with', [('Networks', [(u, t, f'<svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>') for u, i, t, _ in CHANNELS_NAV]), ('AI apps', AGENTS_NAV)]),
+    ('resources', 'Resources', [('Learn', _tiles(RESOURCES)), ('Free tools', _tiles(UTILITIES))]),
 ]
-assert {u for u, *_ in PLATFORM} == {u for u, _ in sum((c[1] for c in MENU[0][2]), [])}, 'a product page is missing from the menu'
+assert {u for u, *_ in PLATFORM} == {u for u, *_ in sum((c[1] for c in MENU[0][2]), [])}, 'a product page is missing from the menu'
 
 
 def dd(key, label, cols):
-    body = ''.join(f'<div{" class=two" if len(links) > 8 else ""}><p>{t}</p><ul>' + ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in links) + '</ul></div>' for t, links in cols)
+    body = ''.join(f'<div{" class=two" if len(links) > 8 else ""}><p>{t}</p><ul>' + ''.join(f'<li><a href="{u}">{i}{n}</a></li>' for u, n, i in links) + '</ul></div>' for t, links in cols)
     return (f'<div class="dd" data-dd="{key}"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{key}">{label}{CHEV}</button>'
             f'<div class="dd-panel" id="dd-{key}"><div class="dd-box">{body}</div></div></div>')
 
 
 PRICING = '<a class="nav-a" href="/pricing">Pricing</a>'
 NAV = dd(*MENU[0]) + dd(*MENU[1]) + PRICING + dd(*MENU[2])
-SHEET = ('<a href="/pricing">Pricing</a>' + ''.join(f'<details><summary>{t}{CHEV}</summary><div>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in links) + '</div></details>' for _, _, cols in MENU for t, links in cols)
+SHEET = ('<a href="/pricing">Pricing</a>' + ''.join(f'<details><summary>{t}{CHEV}</summary><div>' + ''.join(f'<a href="{u}">{i}{n}</a>' for u, n, i in links) + '</div></details>' for _, _, cols in MENU for t, links in cols)
          + '<a href="https://app.capybaroar.com/login">Log in</a>')
 FOOT = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, _, n, _ in PLATFORM)
 FOOT_RES = '<li><a href="/pricing">Pricing</a></li><li><a href="https://docs.capybaroar.com/">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/tools">Free tools</a></li><li><a href="/api">API docs</a></li>'
 FOOT_NAV = (f'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>{FOOT}</ul></nav>'
             f'<nav aria-labelledby="f-res"><h2 id="f-res">Resources</h2><ul>{FOOT_RES}</ul></nav>')
+NETS_FOOT = '<nav aria-labelledby="f-nets"><h2 id="f-nets">Networks</h2><ul>' + ''.join(f'<li><a class="lg" href="{u}"><svg class="nl" aria-hidden="true"><use href="#n-{i}"/></svg>{n}</a></li>' for u, i, n, _ in CHANNELS_NAV) + '</ul></nav>'
 NAV_IDS = ['i-calendar', 'i-video', 'i-inbox', 'i-chart', 'i-link', 'i-spark', 'i-bot', 'i-file', 'i-layers', 'i-grid', 'i-arrow', 'i-smile', 'i-text', 'i-pen', 'i-image', 'i-clock', 'i-upload', 'i-repeat', 'i-users', 'i-check-circle'] + [f'n-{c[1]}' for c in CHANNELS_NAV]
 
 
@@ -124,6 +131,7 @@ def renav(s):
     s, b = re.subn(r'<nav class="nav-sheet" aria-label="Menu">.*?</nav>', lambda m: f'<nav class="nav-sheet" aria-label="Menu">{SHEET}</nav>', s, flags=re.S)
     s, c = re.subn(r'<nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul>.*?</ul></nav>(<nav aria-labelledby="f-res">.*?</ul></nav>)?', lambda m: FOOT_NAV, s, flags=re.S)
     assert a == 1 and b == 1 and c == 1, (a, b, c)
+    s = re.sub(r'<nav aria-labelledby="f-nets">.*?</ul></nav>', lambda m: NETS_FOOT, s, flags=re.S)
     # Pages that don't carry the full sprite get the nav's icons and logos.
     if 'id="n-instagram"' not in s:
         s = s.replace('<body>\n', '<body>\n' + NAV_SPRITE, 1)
@@ -175,7 +183,6 @@ header = home[home.index('<header class="nav">'):home.index('</header>') + 9]
 footer = home[home.index('<footer class="foot">'):home.index('</footer>') + 9]
 closing = grab(home, 'closing-title')  # the h2; we rebuild the band below
 STAGE = {k: grab(home, k) for k in ['sc-sched', 'sc-inbox', 'sc-agent', 'sc-ana', 'sc-bio']}
-STAGE['sc-bio'] = STAGE['sc-bio'].replace('/img/faces/owner.webp', '/img/food/loaf.webp')  # the bakery's own picture
 ZVIS = {k: grab(home, k) for k in ['z-prev', 'z-inbox', 'z-heat', 'z-bio']}
 guide_apps = grab(home, 'mcp-title')  # not used; keeps grab honest
 mcp_sec = grab(home, 'mcp')
@@ -183,7 +190,7 @@ g_start = mcp_sec.index('<div class="g-apps"')
 g_end = mcp_sec.index('<p class="g-dev">')
 GUIDE = mcp_sec[g_start:g_end]
 # the demo's five drafts: each day gets its own network and title
-for _day, _net, _t in (('Mon', 'instagram', 'The starter is ready'), ('Tue', 'tiktok', 'Folding, slowly'), ('Wed', 'linkedin', 'Why we waited a year'), ('Thu', 'instagram', 'Tomorrow at 7 AM'), ('Fri', 'tiktok', 'First loaves out')):
+for _day, _net, _t in (('Mon', 'instagram', 'A first look at 2.4'), ('Tue', 'tiktok', 'Set a budget in a minute'), ('Wed', 'linkedin', 'Why we built it'), ('Thu', 'instagram', 'Tomorrow, 9 AM'), ('Fri', 'tiktok', 'Shared jars are here')):
     _old = f'<span class="lg"><svg><use href="#n-linkedin"/></svg></span><p>{_day}</p>'
     assert _old in GUIDE
     GUIDE = GUIDE.replace(_old, f'<span class="lg"><svg><use href="#n-{_net}"/></svg></span><p>{_day}</p><b>{_t}</b>')
@@ -206,7 +213,7 @@ def face(n, size=28):
 
 
 def food(n, cls=''):
-    return f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="/img/food/{n}.webp" alt="" loading="lazy" decoding="async">'
+    return f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="/img/{"photos" if n in ("cake", "dog", "pineapples", "mic") else "shots"}/{n}.webp" alt="" loading="lazy" decoding="async">'
 
 
 def checks(items):
@@ -281,6 +288,7 @@ def hero_stage(k, slug=None):
     if acts.hero_for(slug):
         return acts.hero_for(slug)
     if slug in views.HEROES:
+        cast.use(slug)
         return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card">{views.hero_views(*views.HEROES[slug])}</div></div></div>'
     st = STAGE[k]
     st = st.replace(f'<div class="stage dots" id="{k}" aria-hidden="true">', f'<div class="stage dots" id="{k}" aria-hidden="true" data-scene="{k[3:]}">', 1)
@@ -642,7 +650,7 @@ def sources_mock():
 
 
 bio_body = hero('bio', 'Link in bio', 'A link in bio page', 'that counts every click',
-                'One page for every link you share, with views and clicks.', hero_stage('sc-bio'))
+                'One page for every link you share, with views and clicks.', hero_stage('sc-bio', '/link-in-bio'))
 bio_body += tour([
     zrow('i-grid', 'Blocks', 'Build it from blocks.', 'Change it any time.', 'Add links, videos and your latest posts, then drag them into order.',
          ['Links, text and social icons', 'Videos and your latest posts', 'An email button for sign-ups', 'Hide a block without deleting it'], ZVIS['z-bio']),
@@ -698,7 +706,7 @@ mcp_body = f'''<section class="hero f-hero">
 <div class="cta"><a class="btn" href="#how" data-connect>Connect your AI</a><a class="btn ghost" href="#how">See the setup</a></div>
 <p class="note">On every plan. Set up in about two minutes.</p>
 </div>
-{acts.everything()}
+{acts.everything(key='/mcp')}
 </section>'''
 # id "how" keeps landing.py from adding its own three steps, and puts the live demo right after the guide
 mcp_body += section('how', 'Connect your AI', 'in about two minutes.', '', f'<div class="a-guide">{GUIDE}</div>')
@@ -706,7 +714,7 @@ mcp_body += AI.everywhere()
 mcp_body += section('prompts', 'Copy a prompt.', 'Paste it into your AI.', '', prompt_cards)
 mcp_body += f'''<section id="developers" class="ht v-tour" aria-label="Developers"><div class="wrap"><div class="bt"><article class="bt-6 bt-s"><div class="bt-tx"><h2>Build your own</h2><p>Use the same actions from your own code, with a REST API and webhooks.</p>
 <details class="a-tools"><summary>See all {sum(len(xs) for _, _, xs in TOOLS)} MCP tools</summary>{tool_list}</details>
-<a class="btn ghost" href="/api">Read the API docs</a></div><div class="bt-ui" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
+<a class="btn ghost" href="/api">Read the API docs</a></div><div class="bt-ui" data-acts="play" aria-hidden="true">{AI.code_view()}</div></article></div></div></section>'''
 mcp_body += CLOSE.format(a='Your AI,', b='now on social.')
 mcp_faq = [
     ('What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI apps use tools. Capybaroar\'s MCP server gives your AI most of the actions you have in the app, on every network except YouTube.'),

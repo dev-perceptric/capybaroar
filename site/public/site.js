@@ -84,7 +84,7 @@ S.sched = function(onEnd){
     reset: function(){ chs.forEach(function(c){ off(c, 'on'); }); txt.textContent = ''; off(comp, 'out'); off(nw, 'in'); off(btn, 'press'); off(time, 'pick'); off(toast, 'in'); },
     steps: function(sc){ return [
       [500, function(){ on(chs[0], 'on'); }], [220, function(){ on(chs[1], 'on'); }], [220, function(){ on(chs[2], 'on'); }], [220, function(){ on(chs[3], 'on'); }],
-      [400, function(){ sc.type(txt, 'Sourdough drops Friday at 8. Pre-order now and we save you a loaf.', 40); }],
+      [400, function(){ sc.type(txt, 'The new running shoe drops Friday at 9. Join the list and we save you a pair.', 40); }],
       [2000, function(){ on(time, 'pick'); }],
       [700, function(){ on(btn, 'press'); }], [180, function(){ off(btn, 'press'); }],
       [200, function(){ on(comp, 'out'); }],
@@ -213,9 +213,9 @@ S.bio = function(onEnd){
   var its = $$('.m-it', root), res = $('#m-res'), layers = [res.children[0], res.children[1], res.children[2]], prog = $('#m-prog'), pi = $('i', prog), prompt = $('#m-prompt'), kind = $('#m-kind'), go = $('#m-go'), wave = $('.m-wave', res);
   wave.innerHTML = [30,55,80,45,90,60,35,70,95,50,28,65,85,40,58].map(function(h, k){ return '<i style="--h:' + h + '%;--d:' + (k * 70) + 'ms"></i>'; }).join('');
   var jobs = [
-    [0, 'Picture', 'A round sourdough loaf on a wood board, soft morning light, top view'],
+    [0, 'Picture', 'A running shoe on a white block, bright studio light'],
     [3, 'Video', 'Slow push in on a baker shaping dough, flour in the air, 8 seconds'],
-    [6, 'Voiceover', 'Warm, friendly voice: "Fresh sourdough, every Friday at Crumb and Co."']
+    [6, 'Voiceover', 'Warm, friendly voice: "New shoes, every Friday at Stride Lab."']
   ];
   function reset(){ its.forEach(function(x){ off(x, 'on'); }); layers.forEach(function(l){ off(l, 'on'); }); off(prog, 'on'); pi.style.transition = 'none'; pi.style.width = '0'; prompt.textContent = ''; }
   whenSeen(root, Scene({ reset: reset, steps: function(sc){ var out = [];
@@ -281,7 +281,7 @@ S.bio = function(onEnd){
   var apps = [['a-claude','Claude'],['a-chatgpt','ChatGPT'],['a-cursor','Cursor'],['a-code','Claude Code']];
   function reset(){ ask.textContent = ''; calls.forEach(function(c){ off(c, 'in'); off(c, 'done'); }); off(done, 'in'); evs.forEach(function(e){ off(e, 'in'); }); }
   var sc = Scene({ reset: reset, steps: function(s){ var out = [
-    [400, function(){ s.type(ask, 'Use Capybaroar. Look at my channels and recent posts, then write a week of posts about our sourdough launch. Save them as drafts at my next queue times.', 55); }],
+    [400, function(){ s.type(ask, 'Use Capybaroar. Look at my channels and recent posts, then write a week of posts about shared jars, our new feature. Save them as drafts at my next queue times.', 55); }],
     [2900, function(){ on(calls[0], 'in'); }], [800, function(){ on(calls[0], 'done'); }],
     [300, function(){ on(calls[1], 'in'); }], [700, function(){ on(calls[1], 'done'); }],
     [300, function(){ on(calls[2], 'in'); }]

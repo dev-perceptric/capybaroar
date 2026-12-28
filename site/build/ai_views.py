@@ -3,7 +3,7 @@ uses Capybaroar, and the result shows up. build_pages.py (/mcp, the agent page) 
 public/views.css draws them (classes start with a-).
 
 Every tool named here is a real MCP tool (src/lib/api/mcp.ts) and does what the view shows. An AI app keeps its own shape:
-a chat, a terminal, a code editor or a workflow (KIND). No status dots: a check, a tag or the AI's own logo.
+a chat or a workflow (KIND). No status dots: a check, a tag or the AI's own logo.
 """
 from views import *  # noqa: F401,F403
 import html as H
@@ -40,18 +40,6 @@ def chat(key, ask, used, say, body=''):
                f'<span class="v-talk"><span class="v-me">{ask}</span>{calls(used)}<span class="v-say">{logo(key)}<span>{say}</span></span>{body}</span>', 'a-chat')
 
 
-def terminal(key, ask, used, say):
-    lines = ''.join(f'<span class="a-t" style="--i:{i}"><b>capybaroar</b> {t}<small>{r}</small></span>' for i, (t, r) in enumerate(used))
-    return win(f'{logo(key)}<b>{name(key)}</b>{SP}<small>~/leaf-and-loaf</small>',
-               f'<span class="a-term"><span class="a-ask">&gt; {ask}</span>{lines}<span class="a-out">{say}</span><span class="a-ask a-cur">&gt; <s></s></span></span>', 'a-cli')
-
-
-def editor(key, ask, used, say):
-    code = ''.join(f'<span><i>{i + 1}</i>{x or "&nbsp;"}</span>' for i, x in enumerate(['<b># Changelog</b>', '', '<b>## 2.4 Pre-orders</b>', '- Order a loaf up to a week ahead', '- Pick a time to collect it', '- Pay online or at the counter', '', '<b>## 2.3 Shop hours</b>', '- Hours now show on every page', '- Holiday hours in one place', '', '<b>## 2.2 Faster menu</b>', '- The menu loads twice as fast']))
-    return win(f'{ico("i-file")}<b>CHANGELOG.md</b>{SP}{logo(key)}<small>{name(key)}</small>',
-               f'<span class="v-cols a-ide"><span class="a-code">{code}</span><span class="v-talk"><span class="v-me">{ask}</span>{calls(used)}<span class="v-say">{logo(key)}<span>{say}</span></span></span></span>', 'a-chat')
-
-
 def workflow(key):
     node = lambda ic, t, s, c='': f'<span class="a-node {c}">{ic}<span><b>{t}</b><small>{s}</small></span></span>'  # noqa: E731
     return win(f'{logo(key)}<b>New product to social</b>{SP}{tag("Active", "g")}',
@@ -62,35 +50,16 @@ def workflow(key):
 
 def board(items, note, title='Your calendar'):
     """The Capybaroar side: what the AI saved."""
-    return win(f'{CAPY}<b>{title}</b>{SP}{pick("Leaf &amp; Loaf")}', rows(post_row(p, t, x, w, tag(s, c)) for p, t, x, w, s, c in items) + foot(ico('i-shield'), f'<small>{note}</small>'))
+    return win(f'{CAPY}<b>{title}</b>{SP}{pick(biz()["name"])}', rows(post_row(p, t, x, w, tag(s, c)) for p, t, x, w, s, c in items) + foot(ico('i-shield'), f'<small>{note}</small>'))
 
 
-WEEK = [('shelf', 'Rye is nearly ready', 'instagram facebook', 'Mon, 8:30 AM', 'Draft', 'n'), ('shape', 'How we shape a loaf', 'tiktok pinterest', 'Tue, 12:30 PM', 'Draft', 'n'), ('rack', 'Why we bake at dawn', 'linkedin', 'Wed, 8:30 AM', 'Draft', 'n'),
-        ('loaf', 'Tomorrow, 7 AM', 'x threads', 'Thu, 12:30 PM', 'Draft', 'n'), ('croissant', 'Rye is here', 'instagram pinterest', 'Fri, 8:30 AM', 'Draft', 'n')]
-SAFE = 'Drafts stay here until you say go'
 
 
-# ---------- What each app's page opens with: the ask in its own window, and what lands in Capybaroar ----------
 def hero_for(key):
-    kind = KIND.get(key, 'chat')
-    if kind == 'flow':
-        return [lambda: workflow(key), lambda: board([('croissant', 'New: almond croissants', 'instagram facebook', 'Today, 12:30 PM', 'Scheduled', 'y'), ('cake', 'New: sprinkle cake', 'instagram pinterest', 'Tomorrow, 8:30 AM', 'Scheduled', 'y'), ('loaf', 'New: seeded rye', 'x threads', 'Tomorrow, 12:30 PM', 'Scheduled', 'y'),
-                                                        ('coffee', 'New: house blend coffee', 'facebook', 'Published yesterday', 'Published', 'g')], 'A new product today is a post tomorrow', 'Queue')]
-    if kind in ('cli', 'ide'):
-        ask = 'Read CHANGELOG.md and write launch posts for 2.4. Save them as drafts for Tuesday at 9.'
-        used = [('list_channels', '8 channels'), ('create_posts', '4 drafts saved')]
-        say = 'Four drafts are on your calendar for Tuesday at 9 AM. X got the short one, and LinkedIn tells the story behind it.'
-        out = [('shelf', 'Order your loaf a week ahead', 'x bluesky', 'Tue, 9:00 AM', 'Draft', 'n'), ('rack', 'Why we built pre-orders', 'linkedin linkedin-page', 'Tue, 9:00 AM', 'Draft', 'n'), ('loaf', 'Never miss the last rye again', 'instagram facebook', 'Tue, 9:00 AM', 'Draft', 'n'), ('coffee', 'Pick a time, skip the line', 'threads mastodon', 'Tue, 9:00 AM', 'Draft', 'n')]
-        return [lambda: (terminal if kind == 'cli' else editor)(key, ask, used, say), lambda: board(out, SAFE)]
-    if key in ('perplexity', 'grok'):
-        out = [('loaf', 'Is rye the new sourdough?', 'x threads', 'Tue, 12:30 PM', 'Draft', 'n'), ('shape', 'Two-day dough, explained', 'instagram tiktok', 'Wed, 8:30 AM', 'Draft', 'n'), ('rack', 'What local flour changes', 'linkedin', 'Thu, 8:30 AM', 'Draft', 'n')]
-        return [lambda: chat(key, 'Look up what home bakers are asking about rye this week, then draft three posts that answer them.', [('list_channels', '8 channels'), ('next_queue_slot', 'Tue, 12:30 PM'), ('create_posts', '3 drafts saved')],
-                             'I read this week&rsquo;s questions and turned three into posts. Each one answers a question in the first line.'), lambda: board(out, SAFE)]
-    if key in ('claude-cowork', 'manus'):
-        return [lambda: chat(key, 'Run our holiday bread box launch: twelve posts over three weeks, in one campaign. Use the photos in our library.', [('list_campaigns', 'Holiday bread box'), ('list_media', '48 files'), ('bulk_create_posts', '12 drafts saved'), ('get_analytics', 'Best time: Thu, 9 AM')],
-                             'Twelve posts are in the campaign, from the first teaser to last orders. They sit at the times that work best for you.'), V.campaigns]
-    return [lambda: chat(key, 'We launch a new rye on Friday. Plan the week around it.', [('list_channels', '8 channels'), ('get_analytics', 'Best time: Thu, 9 AM'), ('next_queue_slot', 'Mon, 8:30 AM'), ('create_posts', '5 drafts saved')],
-                         'Your week is ready. Five drafts lead up to Friday, and nothing goes out until you say so.'), lambda: board(WEEK, SAFE)]
+    """n8n: the workflow, and what it added to the queue. The other apps open with acts.everything()."""
+    out = [('shoe2', 'New: Stair Runner shoes', 'instagram facebook', 'Today, 12:30 PM', 'Scheduled', 'y'), ('watch', 'New: run watch', 'instagram pinterest', 'Tomorrow, 8:30 AM', 'Scheduled', 'y'), ('bag', 'New: commuter bag', 'x threads', 'Tomorrow, 12:30 PM', 'Scheduled', 'y'),
+           ('tshirt', 'New: feather tee', 'facebook', 'Published yesterday', 'Published', 'g')]
+    return [lambda: workflow(key), lambda: board(out, 'A new product today is a post tomorrow', 'Queue')]
 
 
 # ---------- The tour ----------
@@ -101,7 +70,7 @@ def mini():
 
 
 def ask_month(key):
-    return '<span class="a-pair">' + chat(key, 'Fill December for us. Mix recipes, behind the scenes and the holiday box.', [('list_posts', 'Last 30 days'), ('bulk_create_posts', '22 drafts saved')], 'December is planned: 22 drafts across eight channels, with the box in the last two weeks.') + mini() + '</span>'
+    return '<span class="a-pair">' + chat(key, f'Fill December for us. Mix tips, behind the scenes and &ldquo;{biz()["season"]}&rdquo;.', [('list_posts', 'Last 30 days'), ('bulk_create_posts', '22 drafts saved')], f'December is planned: 22 drafts across eight channels, with &ldquo;{biz()["season"]}&rdquo; in the last two weeks.') + mini() + '</span>'
 
 
 def ask_results(key):
@@ -110,8 +79,10 @@ def ask_results(key):
 
 
 def ask_picture(key):
-    return chat(key, 'Make a square picture of a warm loaf on linen for Thursday&rsquo;s post.', [('generate_media', 'FLUX.2 Pro, 1:1'), ('get_generation', 'Ready'), ('update_post', 'Added to Thursday')], 'It&rsquo;s in Thursday&rsquo;s post. Want a second version with more light?',
-                f'<span class="a-card a-made">{pic("loaf")}<span><b>Tomorrow, 7 AM</b><small>{ns("x threads")}Thu, 12:30 PM</small>{tag("Draft")}</span></span>')
+    ask, p, a, _, _, engine = biz()['art']
+    day = 'Friday' if 'Friday' in ask else 'Thursday'
+    return chat(key, ask, [('generate_media', engine), ('get_generation', 'Ready'), ('update_post', f'Added to {day}')], f'It&rsquo;s in {day}&rsquo;s post. Want to see another one?',
+                f'<span class="a-card a-made">{pic(p)}<span><b>{a}</b><small>{ns("x threads")}{day[:3]}, 12:30 PM</small>{tag("Draft")}</span></span>')
 
 
 # ---------- Setup ----------
@@ -131,6 +102,7 @@ def tour(keys, title):
     """Three things people ask for. keys: one AI app for all of them, or one for each tile."""
     out = []
     for i, (w, a, b, p, view) in enumerate(TILES):
+        cast.use(cast.four(keys if isinstance(keys, str) else keys[i])[i + 1])
         out.append(V.split(f'{a} <span>{b}</span>', f'<p>{p}</p>', view(keys if isinstance(keys, str) else keys[i]), 0, width=w))
     return f'<section id="tour" class="ht v-tour" aria-labelledby="tour-title"><div class="wrap"><header class="head"><h2 id="tour-title">{title}</h2></header><div class="bt">{"".join(out)}</div></div></section>'
 
@@ -200,7 +172,7 @@ def code_view():
   -H "Content-Type: application/json" \\
   -d '{
     "channel_ids": ["CHANNEL_ID"],
-    "text": "Rye is back on the shelf.",
+    "text": "Shared jars are here.",
     "mode": "queue"
   }\''''
     h = '''<b>POST</b> your-site.com/hooks/capybaroar

@@ -20,8 +20,8 @@ ch('facebook', slug='/facebook-post-scheduler', name='Facebook', h1='Facebook Po
    lead='Plan Page posts, Reels and Stories, and answer comments from one inbox.',
    account='your Facebook Pages', connect='Sign in with Facebook and pick the Pages you manage.',
    specs=[('Characters', '63,206'), ('Formats', 'Post, Reel or Story'), ('Media', 'Pictures, or one video'), ('Reels and Stories', 'One video, or one picture for a Story'), ('First comment', 'Yes'), ('Accounts', 'Facebook Pages')],
-   fields=['format', 'first comment'], sets=[('Format', 'Reel'), ('First comment', 'Order before Friday noon'), ('Alt text', 'Added'), ('Post again', 'Every 8 weeks')],
-   preview='vertical', img='croissant', text='Croissant day is back this Saturday. Doors open at 7, and the first 50 people get a free coffee.',
+   fields=['format', 'first comment'], sets=[('Format', 'Reel'), ('First comment', 'Book a table from our page'), ('Alt text', 'Added'), ('Post again', 'Every 8 weeks')],
+   preview='vertical', img='ramen', text='Spicy miso is back tonight. Doors open at 5, and we stop when the pot is empty.',
    inbox={'Comments and replies': True, 'Messages': True, 'Like': True, 'Hide': True}, stats=True,
    faq=[('Can I schedule Facebook Reels?', 'Yes. Pick Reel in the composer and add one video. Capybaroar uploads it and publishes the Reel at the time you pick.'),
         ('Can I schedule Facebook Stories?', 'Yes. Pick Story in the composer and add one picture or video. It goes live on your Page at the time you pick.'),
@@ -36,8 +36,8 @@ ch('instagram', slug='/instagram-post-scheduler', name='Instagram', h1='Instagra
    lead='Plan your feed, Reels and Stories. They go out by themselves, with no phone reminders.',
    account='your Instagram professional account', connect='Sign in with Facebook and pick the Instagram professional account linked to your Page.',
    specs=[('Characters', '2,200'), ('Formats', 'Post, carousel, Reel or Story'), ('Carousels', 'Up to 10 pictures or videos'), ('Reels', 'One video, with a cover'), ('Stories', 'One picture or video'), ('Accounts', 'Professional accounts')],
-   fields=['format', 'Reel cover', 'first comment'], sets=[('Format', 'Reel'), ('Reel cover', 'shaping.jpg'), ('Trial Reel', 'Off'), ('First comment', '#sourdough #baking')],
-   preview='vertical', img='shape', text='How we shape a loaf, start to finish. Pre-orders open now, link in bio.',
+   fields=['format', 'Reel cover', 'first comment'], sets=[('Format', 'Reel'), ('Reel cover', 'day-bag.jpg'), ('Trial Reel', 'Off'), ('First comment', '#daybag #newin')],
+   preview='vertical', img='bag', text='One bag for work, the gym and the train. The day bag is out on Friday, link in bio.',
    inbox={'Comments and replies': True, 'Messages': True, 'Like': False, 'Hide': True}, stats=True,
    faq=[('Can I schedule Instagram Reels?', 'Yes. Pick Reel, add one video and choose a cover. Capybaroar publishes the Reel at the time you pick.'),
         ('Can I schedule Instagram Stories?', 'Yes. Pick Story and add one picture or video. It goes live on its own, with no reminder to tap.'),
@@ -52,8 +52,8 @@ ch('linkedin', slug='/linkedin-post-scheduler', name='LinkedIn', h1='LinkedIn Po
    lead='Schedule posts and PDF carousels to your profile and your company Pages.',
    account='your LinkedIn profile or Pages', connect='Sign in with LinkedIn, then add your profile, your Pages or both.',
    specs=[('Characters', '3,000'), ('Media', 'Up to 20 pictures, one video or one PDF'), ('First comment', 'Yes'), ('Accounts', 'Profiles and company Pages'), ('Page comments', 'In the inbox'), ('Results', 'For every post')],
-   fields=['who can see it', 'first comment'], sets=[('Who can see it', 'Anyone'), ('Resharing', 'On'), ('PDF title', 'Our bread guide'), ('First comment', 'Ask us anything')],
-   preview='feed', img='loaf', text='We start our dough at 4 AM so you can have warm bread at 8. This Friday we launch our first sourdough. Pre-orders are open now.',
+   fields=['who can see it', 'first comment'], sets=[('Who can see it', 'Anyone'), ('Resharing', 'On'), ('PDF title', 'What we learned'), ('First comment', 'Ask us anything')],
+   preview='feed', img='laptop2', text="We built the first version of shared jars in a week. Then we spent four months making it feel fair. It's out on Friday, and here's what we learned.",
    inbox={'Comments and replies': True, 'Messages': False, 'Like': True, 'Hide': False}, inbox_note='Comments come from company Pages. Personal profiles are for posting.', stats=True,
    faq=[('Can I schedule posts to a LinkedIn company Page?', 'Yes. Connect any Page you are an admin of and schedule to it like any other channel.'),
         ('Can I schedule to my personal profile too?', 'Yes. Connect your profile and your Pages, and pick one or both for each post.'),
@@ -71,7 +71,7 @@ ch('tiktok', slug='/tiktok-scheduler', name='TikTok', h1='TikTok Scheduler', dim
    account='your TikTok account', connect='Sign in with TikTok and allow Capybaroar to post for you.',
    specs=[('Caption', '2,200 characters'), ('Media', 'One video, or 1 to 35 pictures'), ('Who can watch', 'Everyone, friends, followers or only me'), ('Comments', 'On or off'), ('Posting', 'Straight to your profile'), ('Results', 'For every video')],
    fields=['who can watch', 'comments', 'Duets'], sets=[('How to post', 'Post it'), ('Who can watch', 'Everyone'), ('Allow comments', 'On'), ('Allow Duet', 'Off'), ('Allow Stitch', 'Off'), ('Promotional content', 'No')],
-   preview='vertical', img='shape', text='How we shape a loaf in 30 seconds. Would you try this at home?',
+   preview='vertical', img='gym2', text='One small fix for your deadlift, in 30 seconds. Would you try this at home?',
    inbox=None, stats=True,
    faq=[('Does Capybaroar post straight to TikTok?', 'Yes. Your video is published to your profile at the time you pick. You do not need to finish it in the TikTok app.'),
         ('Can I schedule TikTok photo posts?', 'Yes. Add 1 to 35 JPG or WebP pictures instead of a video, and add a title if you like. TikTok shows them as a swipeable photo post.'),
@@ -86,8 +86,8 @@ ch('youtube', slug='/youtube-video-scheduler', name='YouTube', h1='YouTube Video
    lead='Upload once, add the title and thumbnail, and pick a time.',
    account='your YouTube channel', connect='Sign in with Google and pick your YouTube channel.',
    specs=[('Title', 'Up to 100 characters'), ('Description', 'Up to 5,000 characters'), ('Video', 'One per post'), ('Visibility', 'Public, unlisted or private'), ('Thumbnail', 'Your own picture'), ('Made for kids', 'Yes or no')],
-   fields=['title', 'visibility', 'thumbnail'], sets=[('Title', 'How we shape a loaf'), ('Visibility', 'Public'), ('Thumbnail', 'shaping.jpg'), ('Category', 'How-to and style'), ('Made for kids', 'No'), ('Notify subscribers', 'Yes')],
-   preview='video', img='shape', text='How we shape a sourdough loaf, start to finish',
+   fields=['title', 'visibility', 'thumbnail'], sets=[('Title', 'Learn this riff'), ('Visibility', 'Public'), ('Thumbnail', 'riff.jpg'), ('Category', 'Music'), ('Made for kids', 'No'), ('Notify subscribers', 'Yes')],
+   preview='video', img='guitar', text='Learn this riff in ten minutes, start to finish',
    inbox={'Comments and replies': True, 'Messages': False, 'Like': False, 'Hide': True}, stats=True,
    faq=[('What can I set for each video?', 'Title, description, tags, visibility, made for kids and a thumbnail, all in the composer.'),
         ('Can I schedule YouTube Shorts?', 'You can upload vertical videos like any other. YouTube decides which videos it shows as Shorts, usually vertical videos up to 3 minutes.'),
@@ -104,7 +104,7 @@ ch('x', slug='/x-post-scheduler', name='X', h1='X (Twitter) Post Scheduler', dim
    account='your X account', connect='Sign in with X and allow Capybaroar to post for you.',
    specs=[('Characters', '280, or 25,000 with X Premium'), ('Pictures', 'Up to 4, each under 5 MB'), ('Video or GIF', 'One per post'), ('Video size', 'Up to 512 MB'), ('Threads and polls', 'Yes'), ('Replies and mentions', 'In the inbox'), ('Results', 'For every post')],
    fields=['who can reply', 'poll'], sets=[('Who can reply', 'Everyone'), ('Thread', '2 posts'), ('Made with AI', 'No'), ('Paid partnership', 'No')],
-   preview='text', img='loaf', text='Sourdough drops Friday, 8 AM. Pre-order now so we save you a loaf.',
+   preview='text', img='shoe2', text='Light, loud and made for city miles. The new shoe drops Friday, 9 AM.',
    inbox={'Comments and replies': True, 'Messages': False, 'Like': True, 'Hide': True}, stats=True,
    faq=[('Can I schedule tweets?', 'Yes. Posts on X are what used to be called tweets. Write one, pick a time and Capybaroar posts it.'),
         ('Can I schedule a thread or a poll?', 'Yes. Press Add to thread for a thread of up to 25 posts, or write 2 to 4 options in Poll. You can also pick who can reply and mark a post as made with AI or as a paid partnership.'),
@@ -120,7 +120,7 @@ ch('threads', slug='/threads-scheduler', name='Threads', h1='Threads Scheduler',
    account='your Threads account', connect='Sign in with Threads and allow Capybaroar to post for you.',
    specs=[('Characters', '500'), ('Text posts', 'Yes'), ('Carousels', 'Up to 20 pictures or videos'), ('Replies', 'In the inbox'), ('Hide replies', 'Yes'), ('Results', 'For every post')],
    fields=[], sets=[('Thread', '3 posts'), ('Alt text', 'Added'), ('Post again', 'Every 8 weeks')],
-   preview='text', img=None, text='Real talk: we tested this sourdough 41 times. Friday at 8 it is finally yours. Who is coming?',
+   preview='text', img='plant1', text="Real talk: we've lost a lot of plants so you don't have to. Cactus week starts Friday. What's your longest survivor?",
    inbox={'Comments and replies': True, 'Messages': False, 'Like': False, 'Hide': True}, stats=True,
    faq=[('Can I schedule text-only Threads posts?', 'Yes. Text posts are up to 500 characters.'),
         ('Can I schedule carousels on Threads?', 'Yes. Add up to 20 pictures or videos to one post.'),
@@ -135,8 +135,8 @@ ch('pinterest', slug='/pinterest-pin-scheduler', name='Pinterest', h1='Pinterest
    lead='Pick the board, add your link, and set a time.',
    account='your Pinterest account', connect='Sign in with Pinterest and allow Capybaroar to create Pins.',
    specs=[('Description', 'Up to 500 characters'), ('Title', 'Up to 100 characters'), ('Media', 'One picture or one video'), ('Board', 'Any board you own'), ('Link', 'Where the Pin sends people'), ('Results', 'For every Pin')],
-   fields=['board', 'title', 'link'], sets=[('Board', 'Bread recipes'), ('Board section', 'Sourdough'), ('Title', 'Easy sourdough'), ('Link', 'Our recipe page')],
-   preview='pin', img='loaf', text='Our easiest sourdough recipe, made for first-time bakers.',
+   fields=['board', 'title', 'link'], sets=[('Board', 'Living rooms'), ('Board section', 'Reading corners'), ('Title', 'One chair, three ways'), ('Link', 'Our chair page')],
+   preview='pin', img='chair', text='Three easy ways to style a reading corner, starting with one yellow chair.',
    inbox=None, stats=True,
    faq=[('Can I pick the board?', 'Yes. Type the board name in the composer and the Pin goes to that board.'),
         ('Can I add a link to my Pin?', 'Yes. Add the page you want people to visit when they tap the Pin.'),
@@ -152,7 +152,7 @@ ch('bluesky', slug='/bluesky-scheduler', name='Bluesky', h1='Bluesky Scheduler',
    account='your Bluesky account', connect='Make an app password in Bluesky (Settings, App passwords) and enter it with your handle.',
    specs=[('Characters', '300'), ('Pictures', 'Up to 4'), ('Video', 'Not yet'), ('Connect', 'Handle and app password'), ('Replies and mentions', 'In the inbox'), ('Results', 'For every post')],
    fields=[], sets=[('Thread', '2 posts'), ('Alt text', 'Added'), ('Post again', 'Every 8 weeks')],
-   preview='text', img='croissant', text='Croissant day is back this Saturday. Doors at 7. Bring a friend.',
+   preview='text', img='headph', text='Out at midnight. Headphones on, lights off. Tell us your favorite track in the morning.',
    inbox={'Comments and replies': True, 'Messages': False, 'Like': True, 'Hide': False}, stats=True,
    faq=[('How do I connect Bluesky?', 'In Bluesky, open Settings, then App passwords, and make one. Enter it in Capybaroar with your handle. Your main password stays private.'),
         ('Can I add pictures?', 'Yes. Add up to 4 pictures to a post.'),
@@ -168,7 +168,7 @@ ch('mastodon', slug='/mastodon-scheduler', name='Mastodon', h1='Mastodon Schedul
    account='your Mastodon account', connect='Type your server name, like mastodon.social, and sign in there.',
    specs=[('Characters', '500'), ('Media', 'Up to 4 pictures or videos'), ('Visibility', 'Public, quiet public or followers'), ('Content warning', 'Yes'), ('Servers', 'Any Mastodon server'), ('Mentions and messages', 'In the inbox')],
    fields=['visibility', 'content warning'], sets=[('Visibility', 'Public'), ('Content warning', 'None'), ('Thread', '2 posts'), ('Alt text', 'Added')],
-   preview='text', img='rack', text='New flour from a farm 40 miles away. The crumb on this one is something else.',
+   preview='text', img='lakeboat', text='Twelve seats, one boat and no signal. Lake week is open, and the water is as green as it looks.',
    inbox={'Comments and replies': True, 'Messages': True, 'Like': True, 'Hide': False}, stats=True,
    faq=[('Which Mastodon servers work?', 'Any of them. Type your server name, like mastodon.social, and sign in there.'),
         ('Can I set visibility?', 'Yes. Pick public, quiet public or followers for each post.'),
@@ -183,8 +183,8 @@ ch('discord', slug='/discord-message-scheduler', name='Discord', h1='Discord Mes
    lead='Schedule announcements to any channel, with no bot to install.',
    account='a Discord channel', connect='In Discord, open Server settings, then Integrations, then Webhooks. Make one for your channel and paste its link.',
    specs=[('Characters', '2,000'), ('Files', 'Up to 10'), ('Connect', 'A channel webhook'), ('Bot needed', 'No'), ('Channels', 'Any channel you can add a webhook to'), ('Delete', 'Take a message down from Capybaroar')],
-   fields=['name to post as'], sets=[('Post as', 'Leaf & Loaf'), ('Picture link', 'The channel&rsquo;s picture'), ('Forum post title', 'Saturday bake')],
-   preview='discord', img='croissant', text='Croissant day is back this Saturday. Doors open at 7, and the first 50 people get a free coffee.',
+   fields=['name to post as'], sets=[('Post as', 'Penny Jar'), ('Picture link', 'The channel&rsquo;s picture'), ('Forum post title', 'Shared jars are here')],
+   preview='discord', img='icecream', text="Shared jars are live! Open a jar, press Share and send the link to a friend. Tell us what you're saving for.",
    inbox=None, stats=False,
    faq=[('Do I need a Discord bot?', 'No. Capybaroar posts through a channel webhook, which any server admin can make in a minute.'),
         ('How do I make a webhook?', 'In Discord, open Server settings, then Integrations, then Webhooks. Press New Webhook, pick the channel and copy the webhook link.'),
@@ -214,17 +214,19 @@ def composer(c):
 
 def preview(c):
     t = H.escape(c['text'])
-    head = f'<div class="pvx-h">{face("owner", 30)}<div><b>Leaf &amp; Loaf</b><small>Scheduled for Fri, 9:00 AM</small></div>{net(c["id"])}</div>'
+    who = cast.b()['name']
+    me = lambda size: f'<span class="av" style="width:{size}px;height:{size}px">{views.pic(cast.b()["me"])}</span>'  # noqa: E731
+    head = f'<div class="pvx-h">{me(30)}<div><b>{who}</b><small>Scheduled for Fri, 9:00 AM</small></div>{net(c["id"])}</div>'
     img = c.get('img')
     kind = c['preview']
     if kind == 'vertical':
-        return f'<div class="pvx pvx-v rv pop">{food(img)}<div class="pvx-ov"><b>Leaf &amp; Loaf</b><p>{t}</p></div><span class="pvx-play">{ico("i-play")}</span>{net(c["id"]).replace("class=" + chr(34) + "nl", "class=" + chr(34) + "nl pvx-logo")}</div>'
+        return f'<div class="pvx pvx-v rv pop">{food(img)}<div class="pvx-ov"><b>{who}</b><p>{t}</p></div><span class="pvx-play">{ico("i-play")}</span>{net(c["id"]).replace("class=" + chr(34) + "nl", "class=" + chr(34) + "nl pvx-logo")}</div>'
     if kind == 'video':
-        return f'<div class="pvx rv pop"><div class="pvx-169">{food(img)}<span class="pvx-play">{ico("i-play")}</span><span class="badge m-dur">2:41</span></div><div class="pvx-yt">{face("owner", 30)}<div><b>{t}</b><small>Leaf &amp; Loaf</small></div>{net(c["id"])}</div></div>'
+        return f'<div class="pvx rv pop"><div class="pvx-169">{food(img)}<span class="pvx-play">{ico("i-play")}</span><span class="badge m-dur">2:41</span></div><div class="pvx-yt">{me(30)}<div><b>{t}</b><small>{who}</small></div>{net(c["id"])}</div></div>'
     if kind == 'pin':
-        return f'<div class="pvx pvx-pin rv pop">{food(img)}<div class="pvx-pad"><b>Easy sourdough for beginners</b><p>{t}</p><div class="pvx-by">{face("owner", 22)}Leaf &amp; Loaf{net(c["id"])}</div></div></div>'
+        return f'<div class="pvx pvx-pin rv pop">{food(img)}<div class="pvx-pad"><b>One chair, three ways</b><p>{t}</p><div class="pvx-by">{me(22)}{who}{net(c["id"])}</div></div></div>'
     if kind == 'discord':
-        return f'<div class="pvx pvx-dc rv pop"><div class="dc-h"># announcements{net(c["id"])}</div><div class="dc-m">{face("owner", 36)}<div><b>Leaf &amp; Loaf</b><span class="badge">APP</span><small>Today at 9:00 AM</small><p>{t}</p>{food(img, "dc-img")}</div></div></div>'
+        return f'<div class="pvx pvx-dc rv pop"><div class="dc-h"># announcements{net(c["id"])}</div><div class="dc-m">{me(36)}<div><b>{who}</b><span class="badge">APP</span><small>Today at 9:00 AM</small><p>{t}</p>{food(img, "dc-img")}</div></div></div>'
     media = f'<div class="pvx-img">{food(img)}</div>' if img else ''
     if kind == 'feed':
         return f'<div class="pvx rv pop">{head}<p class="pvx-t">{t}</p>{media}<div class="pvx-f"><span>Like</span><span>Comment</span><span>Repost</span></div></div>'
@@ -240,13 +242,13 @@ def steps4(c):
          ('Write your post', 'Add your text and media' + (', then set the ' + join_and(c['fields']) if c['fields'] else '') + ' in the composer.'),
          ('Pick a time', 'Choose a date and time, or add it to your queue and it takes the next free time.'),
          ('It goes out on time', f'Capybaroar posts it to {c["name"]} through the official API. You don\'t need to be online.')]
-    return [(ic, a, '') for ic, (a, b) in zip(['i-link', 'i-pen', 'i-clock', 'i-send'], s)]
+    return [(ic, a, '') for ic, (a, b) in zip([net(c['id']), 'i-pen', 'i-clock', 'i-send'], s)]
 
 
 def channel_demo(cid, c):
     """An AI posting to this network. AI apps can't use YouTube, so that page shows the composer instead."""
     if cid == 'youtube':
-        return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card"><div class="ch-stage dots" aria-hidden="true" data-reveal>{composer(c)}{preview(c)}</div></div></div></div>'
+        return f'<div class="wrap"><div class="showcase f-show"><div class="sc-card"><div class="ch-stage dots" data-acts="play" aria-hidden="true">{composer(c)}{preview(c).replace(" rv pop", "")}</div></div></div></div>'
     who = 'claude' if ORDER.index(cid) % 2 else 'chatgpt'
     thing = 'video' if c['preview'] == 'vertical' else 'photo' if c.get('img') else 'news'
     return acts.stage(('', acts.one_post(c['name'], preview(c).replace(' rv pop', ''), who, thing)))
@@ -256,6 +258,7 @@ FIGS = ['month', 'bubbles', 'domino', 'bricks', 'doors', 'bell', 'tokens']
 for cid in ORDER:
     c = C[cid]
     n = c['name']
+    cast.use(cid)
     body = f'''<section class="hero f-hero ch-hero">
 {recook_parts.BACKDROP}
 <div class="wrap hero-text">
@@ -298,7 +301,7 @@ for cid in ORDER:
     vs = [lambda: views.net_settings(cid, n, len(c['text']), LIMIT[cid], c['sets']), lambda: views.month(cid, n),
           (lambda: views.net_inbox(cid, n, c['inbox'])) if c['inbox'] else (lambda: views.net_cross(cid, n)), (lambda: views.net_stats(cid, n)) if c['stats'] else (lambda: views.plan(cid, n))]
     vs[1].__name__ = 'month'
-    body += tour(rows, vs)
+    body += tour(rows, vs, cid)
     body += how_band(f'How to schedule {n} posts.', 'In four steps.', steps4(c), FIGS[ORDER.index(cid) % len(FIGS)])
     body += CLOSE.format(a=f'Your next month of {n} posts,', b='planned today.')
     takes = (f'What can I post to {n}?', '. '.join(f'{a}: {b}' for a, b in c['specs']) + '.')
@@ -306,7 +309,6 @@ for cid in ORDER:
     open(P + c['slug'][1:] + '.html', 'w').write(html)
 
 # ---------- link the channel pages from the site ----------
-NETS_FOOT = '<nav aria-labelledby="f-nets"><h2 id="f-nets">Networks</h2><ul>' + ''.join(f'<li><a href="{C[o]["slug"]}">{C[o]["name"]}</a></li>' for o in ORDER) + '</ul></nav>'
 for f in sorted(os.listdir(P)):
     if not f.endswith('.html'):
         continue

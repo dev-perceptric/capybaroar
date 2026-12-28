@@ -61,11 +61,11 @@ def card(tag_href, tag_ico, tag, h3, p, app, inner):
             f'<h3>{h3}</h3><p>{p}</p></div>{win(app, inner)}</article>')
 
 def platform_cards(name, nid, kind):
-    titles = ['Launch day is here', 'How we feed the starter', 'Meet our bakers', 'Behind the oven', 'Weekend bake list']
+    titles = ['Launch day is here', 'A look inside', 'Meet the team', 'Behind the scenes', 'Weekend plans']
     week = ''.join(f'<li data-s><small>{d}</small><svg class="v2-net" aria-hidden="true"><use href="#n-{nid}"/></svg><span>{t}</span><em class="v2-state s-mute">Draft</em></li>'
                    for d, t in zip(['Mon','Tue','Wed','Thu','Fri'], titles))
     c1 = card('/ai-social-media-agent', 'i-spark', 'Agents', f'Plan a week of {name} posts', f'Ask once. The {name} posts go on your calendar as drafts for you to check.', 'gpt',
-        f'<p class="ai-me" data-s>Write next week\'s {name} posts about our sourdough launch and save them as drafts.</p>{USED}'
+        f'<p class="ai-me" data-s>Write next week\'s {name} posts about our new running shoe and save them as drafts.</p>{USED}'
         f'<p class="ai-say" data-s>Done. 5 {name} drafts are on your calendar for next week. Nothing is published yet.</p><ul class="ai-week">{week}</ul>')
     c2 = card('/social-media-analytics', 'i-chart', 'Analytics', f'See how {name} is doing', f'Ask how your {name} posts did and get reach, top posts and your best time to post.', 'cl',
         f'<p class="ai-me" data-s>How did my {name} posts do last month?</p>{USED}'
@@ -76,15 +76,15 @@ def platform_cards(name, nid, kind):
         vid = kind == 'video'
         what = 'a short video' if vid else 'a photo'
         c3 = card('/ai-studio', 'i-video' if vid else 'i-image', 'AI Studio', f'Make {"videos" if vid else "pictures"} for {name}', f'Ask for {what} and it is made in AI Studio and added to the post.', 'gpt',
-            f'<p class="ai-me" data-s>Make {what} of our sourdough loaf and add it to Thursday\'s {name} post.</p>{USED}'
-            f'<div class="ai-media{" ai-vid" if vid else ""}" data-s><img src="/img/food/loaf.webp" alt="AI {"video still" if vid else "picture"} of a sourdough loaf" width="96" height="96">'
+            f'<p class="ai-me" data-s>Make {what} of our new shoe and add it to Thursday\'s {name} post.</p>{USED}'
+            f'<div class="ai-media{" ai-vid" if vid else ""}" data-s><img src="/img/shots/shoe2.webp" alt="AI {"video still" if vid else "picture"} of a running shoe" width="96" height="96">'
             f'<div><b>{"Video" if vid else "Picture"} added to Thursday\'s post</b><span><svg class="v2-net" aria-hidden="true"><use href="#n-{nid}"/></svg>{name} · Thu, 8:00 AM</span><small>Made in AI Studio</small></div></div>')
     else:
         c3 = card('/posting-queue', 'i-clock', 'Posting queue', f'Fix and move {name} posts', 'Edit or reschedule with one sentence. The queue finds the next open time.', 'gpt',
             f'<p class="ai-me" data-s>Move Friday\'s {name} post to the next free slot and fix the typo in it.</p>{USED}'
-            '<div class="ai-move"><div class="ai-post old" data-s><small>Fri, 12:00 PM</small><span>Fresh loaves every mornign from 7.</span></div>'
+            '<div class="ai-move"><div class="ai-post old" data-s><small>Fri, 12:00 PM</small><span>New shoes every mornign from 7.</span></div>'
             '<svg class="ico ai-arr" data-s aria-hidden="true"><use href="#i-arrow"/></svg>'
-            '<div class="ai-post new" data-s><small>Sat, 10:30 AM · Queue</small><span>Fresh loaves every morning from 7.</span></div></div>')
+            '<div class="ai-post new" data-s><small>Sat, 10:30 AM · Queue</small><span>New shoes every morning from 7.</span></div></div>')
     return f'<div class="ai-grid three">{c1}{c2}{c3}</div>'
 
 def add_assets(doc):
