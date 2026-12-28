@@ -29,7 +29,8 @@ jobs:
       - run: npm test
 
   database:
-    runs-on: ubuntu-latest
+    # 24.04 comes with PostgreSQL 16 (tests/db/up.sh); newer images have a later one.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -40,6 +41,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The runner's image has PostgreSQL 16; this is for the day it doesn't.
+      # For the day the image comes without it.
       - run: test -x /usr/lib/postgresql/16/bin/initdb || (sudo apt-get update && sudo apt-get install -y postgresql-16)
       - run: npm run test:db
