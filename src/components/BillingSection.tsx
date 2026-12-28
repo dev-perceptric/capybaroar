@@ -28,6 +28,8 @@ export type BillingInfo = {
   status: string | null;
   interval: "month" | "year" | null;
   trialDays: number;
+  /** When a plan picked now is first charged, while trial days are left. */
+  firstCharge: string | null;
   periodEnd: string | null;
   paying: boolean;
   ready: boolean;
@@ -129,7 +131,7 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
         </h2>
         {info.paying && info.periodEnd ? (
           <p className="mt-2.5 text-[14px] text-muted">
-            {info.interval === "year" ? "Yearly" : "Monthly"}, renews {fmtDate(info.periodEnd, { year: true })}
+            {info.interval === "year" ? "Yearly" : "Monthly"}, {info.status === "trialing" ? "free until" : "renews"} {fmtDate(info.periodEnd, { year: true })}
           </p>
         ) : null}
         {info.ready && info.canManage && info.paying ? (
@@ -198,6 +200,11 @@ function PlanBox({ info, p, below, star, interval, extra, setExtra, busy, run }:
           {busy === p.id ? <Loader /> : null}
           {info.paying ? "Upgrade" : `Get ${p.name}`}
         </Button>
+      ) : null}
+      {get && !info.paying && info.firstCharge ? (
+        <p className="mt-2 text-[13px] text-muted">
+          You won&apos;t be charged {pack ? "for the plan " : ""}until {fmtDate(info.firstCharge, { year: true })}.{pack ? " Credits are charged today." : ""}
+        </p>
       ) : null}
       <p className="mt-5">
         <span className="font-serif text-[21px] font-light tracking-[-0.02em]">{many(p.channels, "channel", "channels")}</span>

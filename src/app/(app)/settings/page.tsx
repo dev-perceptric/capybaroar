@@ -6,7 +6,7 @@ import type { ApiInfo } from "@/components/ApiSettings";
 import { canManage, getCtx, type Ctx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { must } from "@/lib/must";
-import { PLANS, billingReady, effectivePlan, getBilling, trialDaysLeft, type PlanId } from "@/lib/billing";
+import { PLANS, billingReady, effectivePlan, firstChargeAt, getBilling, trialDaysLeft, type PlanId } from "@/lib/billing";
 import { planTable, plansOffered } from "@/lib/plans";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
 import { MODELS, modelOf } from "@/lib/genRules";
@@ -129,6 +129,7 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     status: ws.plan_status,
     interval: ws.billing_interval,
     trialDays: trialDaysLeft(ws),
+    firstCharge: firstChargeAt(ws)?.toISOString() ?? null,
     periodEnd: ws.current_period_end,
     paying: ws.plan !== "free" && !!ws.stripe_subscription_id,
     ready: billingReady(),

@@ -4,10 +4,11 @@ import { adminClient } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/channels";
 import { packLine } from "@/lib/credits";
 import { packOf } from "@/lib/creditRules";
-import { PLANS, getBilling, isLive, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
+import { PLANS, firstChargeAt, getBilling, isLive, isPlan, priceFor, stripe, stripeCustomer, type Interval } from "@/lib/billing";
 
 // Start a subscription, monthly or yearly: make the Stripe customer once, then send the owner to Checkout.
 // Credits picked on the plan's card are one more line, paid once with the first bill; the webhook adds them.
+// Days left in the trial stay free, for a first plan only. Credits are still paid today.
 export async function POST(request: NextRequest) {
   const s = stripe();
   if (!s) return NextResponse.json({ error: "Billing isn't set up" }, { status: 503 });
@@ -35,6 +36,7 @@ export async function POST(request: NextRequest) {
     // An unfinished checkout from another tab could still be paid: close it.
     const { data: open } = await s.checkout.sessions.list({ customer, status: "open", limit: 100 });
     for (const x of open) if (x.mode === "subscription") await s.checkout.sessions.expire(x.id).catch(() => undefined);
+    const firstCharge = firstChargeAt(ws);
     const back = `${appUrl()}/settings?tab=billing`;
     const session = await s.checkout.sessions.create({
       mode: "subscription",
@@ -42,7 +44,7 @@ export async function POST(request: NextRequest) {
       client_reference_id: ctx.workspaceId,
       line_items: [{ price, quantity: 1 }, ...(pack ? [packLine(pack)] : [])],
       ...(pack ? { metadata: { workspace_id: ctx.workspaceId, kind: "credits", credits: String(pack.credits) } } : {}),
-      subscription_data: { metadata: { workspace_id: ctx.workspaceId } },
+      subscription_data: { metadata: { workspace_id: ctx.workspaceId }, ...(firstCharge ? { trial_end: Math.floor(firstCharge.getTime() / 1000) } : {}) },
       // A code takes its percent off the whole first bill, and credits have a real cost, so codes are for plans alone.
       allow_promotion_codes: !pack,
       success_url: `${back}&done=1`,

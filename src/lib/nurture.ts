@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { sendBuiltMail, mailReady } from "./alerts";
-import { effectivePlan, onTrial, PAID, PLANS, trialDaysLeft, type Billing, type PlanId } from "./billing";
+import { effectivePlan, getBilling, hadPlan, onTrial, PAID, PLANS, trialDaysLeft, type Billing, type PlanId } from "./billing";
 import { appUrl } from "./channels";
 import { creditsOf } from "./credits";
 import { aiMail, awayMail, bioMail, channelMail, endingMail, firstPostMail, helpMail, liveMail, overMail, welcomeMail, type Foot, type Mail, type Sign } from "./nurtureMail";
@@ -126,13 +126,16 @@ async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
   const trialEnd = w.trial_ends_at ? Date.parse(w.trial_ends_at) : NaN;
   const local = localNow(w.timezone);
 
+  // Someone who picked a plan during the trial and then canceled it knows: no trial emails for them.
+  const picked = hadPlan(w);
+
   const step = pickStep({
     ageHours: (now - Date.parse(w.created_at)) / HOUR,
     plan,
-    trial,
+    trial: trial && !picked,
     paid,
     daysLeft: trialDaysLeft(w),
-    trialEndedHours: w.plan === "free" && Number.isFinite(trialEnd) && trialEnd < now ? (now - trialEnd) / HOUR : null,
+    trialEndedHours: w.plan === "free" && !picked && Number.isFinite(trialEnd) && trialEnd < now ? (now - trialEnd) / HOUR : null,
     channels,
     scheduled,
     published,
@@ -144,6 +147,8 @@ async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
     sentRecently,
   });
   if (!step) return false;
+  // Asked again, so a plan picked since the list was read counts.
+  if ((step === "ending" || step === "over") && hadPlan(await getBilling(w.id))) return false;
 
   const build = await builder(db, step, w, { plan, trial, trialEnd, channels, scheduled, published, generations, bio: bios > 0, local });
   if (!build) return false;

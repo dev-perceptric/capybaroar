@@ -43,6 +43,20 @@ export function effectivePlan(ws: Pick<Billing, "plan" | "trial_ends_at">): Plan
   return onTrial(ws) ? "pro" : "free";
 }
 
+/** Whether they ever had a subscription. One whose first payment never went through doesn't count. */
+export const hadPlan = (ws: Pick<Billing, "plan_status">) => !!ws.plan_status && !ws.plan_status.startsWith("incomplete");
+
+/** Stripe Checkout needs a trial to end at least 48 hours out. The extra hour covers the time to open it. */
+const MIN_FREE_MS = 49 * 3600000;
+
+/** When a plan picked now is first charged: when the trial ends, or in 49 hours when less than that is left. Null means
+ *  right away: the trial is over, or they had a plan before. */
+export function firstChargeAt(ws: Pick<Billing, "plan" | "plan_status" | "trial_ends_at">, now = Date.now()): Date | null {
+  const end = ws.trial_ends_at ? new Date(ws.trial_ends_at).getTime() : 0;
+  if (ws.plan !== "free" || hadPlan(ws) || end <= now) return null;
+  return new Date(Math.max(end, now + MIN_FREE_MS));
+}
+
 /** none: the trial is over and no plan was picked. */
 export type PlanView = { name: string; none: boolean; trial: boolean; ahead: PlanAhead[] };
 
