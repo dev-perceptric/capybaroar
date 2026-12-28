@@ -141,19 +141,7 @@ export const authorizationServer = (base: string) => ({
 export const challengeHeader = (base: string, error?: string) =>
   `Bearer resource_metadata="${resourceMetadataUrl(base)}"${error ? `, error="${error}"` : ""}`;
 
-/** MCP tools the directory listing leaves out: making AI pictures and videos (the directory's rules). */
-export const DIRECTORY_HIDDEN = new Set(["generate_media", "get_generation"]);
-
-/** Claude signs in through claude.ai or claude.com, so its connections follow the directory's rules. ChatGPT and
- * other apps that connect with OAuth keep every tool, AI pictures and videos included. */
-export const isClaudeApp = (redirectUris: string[]) =>
-  redirectUris.some((u) => {
-    try {
-      return /(^|\.)claude\.(ai|com)$/.test(new URL(u).hostname);
-    } catch {
-      return false;
-    }
-  });
-
-/** The tools an OAuth app doesn't get, from the redirect addresses it registered. */
-export const hiddenForApp = (redirectUris: string[]) => (isClaudeApp(redirectUris) ? DIRECTORY_HIDDEN : new Set<string>());
+/** MCP tools every app that signs in goes without: making AI pictures, videos and audio (the Claude directory's rules,
+ * and what the ChatGPT listing says). Not decided by who's asking, because Claude Code signs in through a local address
+ * and looks like any other app. API keys keep every tool. */
+export const DIRECTORY_HIDDEN: ReadonlySet<string> = new Set(["generate_media", "get_generation"]);

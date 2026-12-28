@@ -3,11 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
   CLAUDE_CALLBACK,
   DIRECTORY_HIDDEN,
-  hiddenForApp,
-  isClaudeApp,
   authorizationServer,
   backTo,
   challengeHeader,
@@ -118,14 +117,9 @@ test("the directory connection doesn't list or run the AI media tools", async ()
   assert.equal(call.error.code, -32602);
 });
 
-test("Claude keeps the directory's rules; ChatGPT and other apps get the AI media tools", () => {
-  assert.ok(isClaudeApp(["https://claude.ai/api/mcp/auth_callback"]));
-  assert.ok(isClaudeApp(["https://claude.com/api/mcp/auth_callback"]));
-  assert.ok(isClaudeApp(["http://localhost:6274/cb", "https://claude.ai/api/mcp/auth_callback"]));
-  assert.ok(!isClaudeApp(["https://chatgpt.com/connector_platform_oauth_redirect"]));
-  assert.ok(!isClaudeApp(["https://notclaude.ai/cb", "https://claude.ai.evil.com/cb", "not a url"]));
-  assert.equal(hiddenForApp(["https://claude.ai/api/mcp/auth_callback"]), DIRECTORY_HIDDEN);
-  assert.equal(hiddenForApp(["https://chatgpt.com/connector_platform_oauth_redirect"]).size, 0);
+test("the MCP route hides the AI media tools from every app that signs in, whichever app it is", () => {
+  const route = readFileSync("src/lib/api/mcpRoute.ts", "utf8");
+  assert.match(route, /via === "oauth" \? \{ hide: DIRECTORY_HIDDEN, oauth: true \} : \{\}/);
 });
 
 test("every tool has a title and a read-only or destructive hint (directory rule)", async () => {

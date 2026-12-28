@@ -1,6 +1,6 @@
 ---
 name: plan-social-week
-description: Plan and write a week of social media posts in Capybaroar and save them as drafts at the right times. Use when someone asks to plan, fill or write their social posts, a content calendar or a week or month of posts for Instagram, LinkedIn, TikTok, X, Facebook, Threads, YouTube, Pinterest, Bluesky, Mastodon or Discord.
+description: Plan and write a week of social media posts in Capybaroar and save them as drafts at the right times. Use when someone asks to plan, fill or write their social posts, a content calendar or a week or month of posts for Instagram, LinkedIn, TikTok, X, Facebook, Threads, Pinterest, Bluesky, Mastodon or Discord.
 ---
 
 # Plan a week of social posts

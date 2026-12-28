@@ -7,7 +7,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
 - **Name:** Capybaroar
 - **Server URL:** https://app.capybaroar.com/api/mcp
 - **Auth:** OAuth 2.0 (sign in with Capybaroar, PKCE, dynamic client registration)
-- **One-liner:** Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and 7 more networks, and see what worked.
+- **One-liner:** Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and more, and see what worked.
 - **Description:**
 
   Capybaroar is a social media scheduler for teams and creators. Connect it to Claude and ask for a week of posts, a LinkedIn version of your latest article or a recap of last month's results.
@@ -22,7 +22,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
 
   Networks: Instagram, Facebook, TikTok, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon and Discord. YouTube isn't available through this connector: people post and reply there in Capybaroar itself.
 
-  You sign in with your Capybaroar account and pick one workspace. Claude acts with your role and brand access, and every post goes through the same checks as the app (limits, required media, approvals). Remove the connection any time in Settings, API and MCP, Connected apps. Capybaroar has a free plan.
+  You sign in with your Capybaroar account and pick one workspace. Claude acts with your role and brand access, and every post goes through the same checks as the app (limits, required media, approvals). Remove the connection any time in Settings, API and MCP, Connected apps.
 
 - **Categories:** Marketing, Productivity
 - **Docs:** https://docs.capybaroar.com/ai/mcp/
@@ -45,7 +45,7 @@ Submit at claude.ai/directory/manage. Paste these fields as they are.
 
 ## Tools
 
-Every tool has a title and a readOnlyHint or destructiveHint. Picture and video generation (generate_media, get_generation) is left out of OAuth connections.
+Every tool has a title and a readOnlyHint or destructiveHint. Picture and video generation (generate_media, get_generation) is left out for every app that signs in, Claude Code included. Tools that publish, send, overwrite or delete have destructiveHint on, so Claude asks first.
 
 ## Plugin (skills)
 

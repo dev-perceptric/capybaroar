@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "capybaroar": {
+      "type": "streamable-http",
+      "url": "https://app.capybaroar.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.capybaroar.com/oauth/authorize",
+            "tokenUrl": "https://app.capybaroar.com/api/oauth/token",
+            "registrationUrl": "https://app.capybaroar.com/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

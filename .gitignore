@@ -29,3 +29,6 @@ motion-bundle/
 
 # Email previews (scripts/nurture-previews.ts)
 /email-previews/
+
+# The packed ChatGPT plugin (npm run chatgpt-plugin)
+/capybaroar-chatgpt-plugin-*.zip

@@ -1,6 +1,6 @@
 # Capybaroar for Claude
 
-Plan, write and schedule social media posts to 11 networks from Claude, and recap what worked.
+Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and more from Claude, and recap what worked.
 
 - **Connector:** the Capybaroar MCP server (`https://app.capybaroar.com/api/mcp`). Claude signs you in with Capybaroar and you pick the workspace.
 - **Skills:**
@@ -17,6 +17,6 @@ Networks: Instagram, Facebook, TikTok, LinkedIn (profiles and Pages), X, Threads
 /plugin install capybaroar@capybaroar
 ```
 
-You need a Capybaroar account (free plan available): https://app.capybaroar.com/signup
+You need a Capybaroar account (14-day free trial, no card needed): https://app.capybaroar.com/signup
 
 Docs: https://docs.capybaroar.com/ai/mcp/, Privacy: https://capybaroar.com/privacy, Support: hello@capybaroar.com

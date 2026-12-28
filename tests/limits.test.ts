@@ -51,3 +51,9 @@ test("webhook tools are marked so clients ask first", () => {
   assert.equal(hints("set_webhook").openWorldHint, true);
   assert.equal(hints("upload_media").openWorldHint, true);
 });
+
+test("tools that publish, send or overwrite are marked destructive, so apps ask first (OpenAI's rule)", () => {
+  const hints = (n: string) => TOOLS.find((t) => t.name === n)!.annotations;
+  for (const n of ["create_posts", "bulk_create_posts", "update_post", "retry_failed_post", "reply_inbox", "delete_post"]) assert.equal(hints(n).destructiveHint, true, n);
+  for (const t of TOOLS) if (t.annotations.readOnlyHint) assert.equal(t.annotations.destructiveHint, false, t.name);
+});

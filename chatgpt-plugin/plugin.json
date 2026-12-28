@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "capybaroar",
+  "version": "1.0.0",
+  "description": "Plan, write and schedule social media posts to Instagram, LinkedIn, TikTok, X and more, and see what worked.",
+  "author": {
+    "name": "Perceptric",
+    "email": "hello@capybaroar.com",
+    "url": "https://capybaroar.com"
+  },
+  "homepage": "https://docs.capybaroar.com/ai/mcp/",
+  "keywords": [
+    "social media",
+    "scheduling",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "content calendar"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Capybaroar",
+        "shortDescription": "Plan and schedule social posts",
+        "longDescription": "Capybaroar is a social media scheduler for teams and creators. Ask for a week of posts, a thread from an article or a recap of last month's results.\n\nWith Capybaroar you can:\n- See your connected channels, brands and campaigns, with each network's limits and settings.\n- Write posts and save them as drafts, schedule them, add them to your queue or publish them.\n- Find your next open queue time and your best times to post.\n- Read and answer comments and messages from your Inbox.\n- See reach, engagement, top posts and the formats that work.\n\nIt works with Instagram, Facebook, TikTok, LinkedIn, X, Threads, Pinterest, Bluesky, Mastodon, Discord and more. YouTube isn't available here, and it doesn't make pictures or videos: you attach files from your media library or a public link.\n\nYou sign in with your Capybaroar account and pick one workspace. Every post goes through the same checks as in the app, such as character limits, required media and approvals. Posts are saved as drafts unless you ask to schedule or publish them.",
+        "developerName": "Perceptric",
+        "category": "Productivity",
+        "capabilities": [
+          "Plan and write social posts",
+          "Schedule and publish posts",
+          "Answer comments and messages",
+          "Read post results"
+        ],
+        "websiteURL": "https://capybaroar.com",
+        "supportURL": "https://docs.capybaroar.com/",
+        "privacyPolicyURL": "https://capybaroar.com/privacy",
+        "termsOfServiceURL": "https://capybaroar.com/terms",
+        "defaultPrompt": [
+          "Write a week of LinkedIn and X posts about our product launch and save them as drafts.",
+          "What's scheduled on Instagram this week?",
+          "Show my results for the last 30 days and tell me which posts did best."
+        ],
+        "brandColor": "#262209",
+        "brandColorDark": "#FFD202",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List connected channels",
+              "prompt": "What channels do I have in Capybaroar?",
+              "tools_triggered": "list_channels",
+              "expected_behavior": "Lists the demo workspace's channels with their networks."
+            },
+            {
+              "description": "Draft a week of posts",
+              "prompt": "Write a week of posts about our new rye bread and save them as drafts in Capybaroar.",
+              "tools_triggered": "list_channels, next_queue_slot, create_posts",
+              "expected_behavior": "Asks to confirm, then saves the posts as drafts with times. The drafts show on the Capybaroar calendar and nothing is published."
+            },
+            {
+              "description": "Draft a thread",
+              "prompt": "Turn this into a 4-post Bluesky thread and save it as a draft in Capybaroar: We bake our rye bread overnight. The dough rests for 18 hours. That long rest gives it a deep, sour flavor. It's in the shop every Friday from 8 AM.",
+              "tools_triggered": "list_channels, create_posts",
+              "expected_behavior": "Asks to confirm, then saves one draft on the Bluesky channel with 3 more parts after the first post."
+            },
+            {
+              "description": "Recap results",
+              "prompt": "How did my Capybaroar posts do in the last 30 days?",
+              "tools_triggered": "get_analytics",
+              "expected_behavior": "Sums up reach, engagement, top posts and best times to post, using only the numbers the tool returned."
+            },
+            {
+              "description": "See the schedule",
+              "prompt": "What's scheduled in Capybaroar next week?",
+              "tools_triggered": "list_posts",
+              "expected_behavior": "Lists next week's posts with their times and channels, or says there are none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "AI pictures aren't offered",
+              "prompt": "Use Capybaroar to make a picture of a croissant.",
+              "expected_behavior": "No Capybaroar tool makes pictures here, so none is called for it. It says so and offers to attach a file from the media library or a link."
+            },
+            {
+              "description": "YouTube isn't available",
+              "prompt": "Upload this video to my YouTube channel with Capybaroar.",
+              "expected_behavior": "No YouTube channel is listed, so nothing is posted. It says YouTube is only available in Capybaroar itself."
+            },
+            {
+              "description": "A network that isn't connected",
+              "prompt": "Post \"We open at 8 AM tomorrow\" to my Facebook Page with Capybaroar.",
+              "expected_behavior": "The demo workspace has no Facebook channel, so nothing is posted. It says to connect Facebook in Capybaroar first."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin doesn't sell anything or take payments. People sign in to a Capybaroar account they already have."
+      },
+      "publication": {
+        "release_notes": "First release: plan, write and schedule social posts, answer comments and messages, and see results."
+      }
+    }
+  }
+}

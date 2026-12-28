@@ -6,6 +6,7 @@ import { MAX_NOTIFICATIONS, NOTIFICATION_TYPES, notificationQuery } from "./noti
 import { ALL_ASPECTS, CAPY, KINDS, MAX_SCRIPT, MODELS, SECONDS, modelsFor } from "../genRules";
 import { EVENTS } from "./hookRules";
 import { MAX_RPC_BATCH } from "./limit";
+import { planText } from "./planText";
 import type { ApiPost, Ops } from "./types";
 
 export const SERVER = { name: "capybaroar", title: "Capybaroar", version: "1.0.0" };
@@ -42,6 +43,8 @@ const POST_PROPS: Json = {
 
 const read = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true };
+// Can publish, send or overwrite something that can't be taken back, so apps ask first (OpenAI's plugin guidelines, 6.3).
+const sends = { ...write, destructiveHint: true };
 
 export const TOOLS: Tool[] = [
   { name: "list_brands", title: "List brands", description: "The brands (clients) in this workspace. Channels and posts belong to one brand. has_style says whether CapyInfographic knows the brand's look (from its website).", inputSchema: { type: "object", properties: {} }, annotations: read },
@@ -86,7 +89,7 @@ export const TOOLS: Tool[] = [
       properties: { posts: { type: "array", maxItems: MAX_BATCH, items: { type: "object", properties: POST_PROPS, required: ["channel_ids", "text"] } } },
       required: ["posts"],
     },
-    annotations: write,
+    annotations: sends,
   },
   {
     name: "bulk_create_posts",
@@ -97,14 +100,14 @@ export const TOOLS: Tool[] = [
       properties: { posts: { type: "array", maxItems: MAX_BULK, items: { type: "object", properties: POST_PROPS, required: ["channel_ids", "text"] } } },
       required: ["posts"],
     },
-    annotations: write,
+    annotations: sends,
   },
   {
     name: "update_post",
     title: "Change a post",
     description: "Change a post that hasn't gone out. Send only the fields to change. Without mode, a draft stays a draft and a scheduled post is scheduled again.",
     inputSchema: { type: "object", properties: { id: { type: "string" }, ...POST_PROPS }, required: ["id"] },
-    annotations: write,
+    annotations: sends,
   },
   {
     name: "delete_post",
@@ -135,7 +138,7 @@ export const TOOLS: Tool[] = [
       },
       required: ["id"],
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    annotations: sends,
   },
   {
     name: "list_notifications",
@@ -181,7 +184,7 @@ export const TOOLS: Tool[] = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   { name: "get_generation", title: "Check an AI file", description: "Where a generate_media request is: queued, running, done (with media to attach) or failed (with the error).", inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] }, annotations: read },
-  { name: "get_credits", title: "Get AI credits", description: "The workspace's AI credits: this month's plan credits and what's left of them, bought credits left, the total left and when plan credits refill.", inputSchema: { type: "object", properties: {} }, annotations: read },
+  { name: "get_credits", title: "Get AI credits", description: "How many AI credits the workspace has left in total, how many of them come with its plan, and when those refill.", inputSchema: { type: "object", properties: {} }, annotations: read },
   { name: "next_queue_slot", title: "Next queue slot", description: "The next free time slot in the workspace's posting queue.", inputSchema: { type: "object", properties: {} }, annotations: read },
   {
     name: "get_analytics",
@@ -242,7 +245,7 @@ export const TOOLS: Tool[] = [
     title: "Answer an Inbox message",
     description: "Send an answer to a message on its network, as the channel. Everyone who can see the comment can see the answer, and it can't be taken back from here. The thread is marked done. Keep it within the channel's character_limit. Ask the user before sending.",
     inputSchema: { type: "object", properties: { item_id: { type: "string", description: "The id of the message to answer, from list_inbox or get_inbox_thread" }, text: { type: "string" } }, required: ["item_id", "text"] },
-    annotations: write,
+    annotations: sends,
   },
   {
     name: "suggest_inbox_reply",
@@ -285,21 +288,21 @@ const err = (code: number, message: string) => ({ code, message });
 const reply = (msgId: unknown, body: { result: unknown } | { error: { code: number; message: string } }) => ({ jsonrpc: "2.0", id: msgId, ...body });
 
 /** create_posts and bulk_create_posts: each post checked and saved on its own, in order, one result per post. */
-export async function createPosts(ops: Ops, list: unknown[]): Promise<{ results: ({ ok: true; post: ApiPost } | { ok: false; error: string })[] }> {
+export async function createPosts(ops: Ops, list: unknown[], say = (text: string) => text): Promise<{ results: ({ ok: true; post: ApiPost } | { ok: false; error: string })[] }> {
   const results: ({ ok: true; post: ApiPost } | { ok: false; error: string })[] = [];
   for (const p of list) {
     try {
       const f = postFields(p, false);
       results.push({ ok: true, post: await ops.create(f as Parameters<Ops["create"]>[0]) });
     } catch (e) {
-      results.push({ ok: false, error: e instanceof Error ? e.message : String(e) });
+      results.push({ ok: false, error: say(e instanceof Error ? e.message : String(e)) });
     }
   }
   return { results };
 }
 
 /** Runs one tool. Errors in what the caller sent come back as a tool error the model can read and fix. */
-export async function callTool(ops: Ops, name: string, args: Json): Promise<unknown> {
+export async function callTool(ops: Ops, name: string, args: Json, say?: (text: string) => string): Promise<unknown> {
   switch (name) {
     case "list_brands":
       return { brands: await ops.brands() };
@@ -316,9 +319,9 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
     case "get_post":
       return { post: await ops.post(id(args.id)) };
     case "create_posts":
-      return createPosts(ops, postList(args.posts, MAX_BATCH));
+      return createPosts(ops, postList(args.posts, MAX_BATCH), say);
     case "bulk_create_posts":
-      return createPosts(ops, postList(args.posts, MAX_BULK));
+      return createPosts(ops, postList(args.posts, MAX_BULK), say);
     case "update_post": {
       const { id: postId, ...rest } = args;
       return { post: await ops.update(id(postId), postFields(rest, true)) };
@@ -391,7 +394,8 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
   }
 }
 
-/** Options for one connection: tools to leave out (the directory listing hides AI pictures and videos). */
+/** Options for one connection: tools to leave out (apps that sign in go without AI pictures and videos), and whether it
+ * signed in, which also keeps offers to upgrade or buy out of its errors (planText.ts). */
 export type McpOptions = { hide?: ReadonlySet<string>; oauth?: boolean };
 
 async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = {}): Promise<unknown | null> {
@@ -405,6 +409,7 @@ async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = 
   if (!isRequest) return null;
   if (m.jsonrpc !== "2.0" || typeof m.method !== "string") return reply(m.id, { error: err(-32600, "Invalid request") });
   const params = (typeof m.params === "object" && m.params !== null ? m.params : {}) as Json;
+  const say = opts.oauth ? planText : (text: string) => text;
   switch (m.method) {
     case "initialize": {
       const asked = typeof params.protocolVersion === "string" ? params.protocolVersion : "";
@@ -426,10 +431,10 @@ async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = 
       if (typeof name !== "string" || !tools.some((t) => t.name === name)) return reply(m.id, { error: err(-32602, `Unknown tool ${String(name)}`) });
       const args = (typeof params.arguments === "object" && params.arguments !== null && !Array.isArray(params.arguments) ? params.arguments : {}) as Json;
       try {
-        const out = await callTool(ops, name, args);
+        const out = await callTool(ops, name, args, say);
         return reply(m.id, { result: { content: [{ type: "text", text: JSON.stringify(out) }], isError: false } });
       } catch (e) {
-        const text = e instanceof Error ? e.message : String(e);
+        const text = say(e instanceof Error ? e.message : String(e));
         return reply(m.id, { result: { content: [{ type: "text", text }], isError: true } });
       }
     }
