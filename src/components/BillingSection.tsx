@@ -69,6 +69,8 @@ export function BillingSection({ info }: { info: BillingInfo }) {
     setBusy(key);
     try {
       await toStripe(path, body);
+    } catch {
+      await tell("Couldn't open Stripe", "Check your connection and try again.");
     } finally {
       setBusy(null);
     }

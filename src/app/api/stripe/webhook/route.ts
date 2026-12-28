@@ -1,9 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { stripe, syncPlan, workspaceOfSubscription } from "@/lib/billing";
-import { grantBought, grantSession } from "@/lib/credits";
+import { isLive, stripe, syncPlan, workspaceOfSubscription } from "@/lib/billing";
+import { grantAutoCharge, grantSession } from "@/lib/credits";
 import { trackError } from "@/lib/opsdb";
-import { packOf } from "@/lib/creditRules";
 import { adminClient } from "@/lib/supabase/server";
 import { must } from "@/lib/must";
 import { SYSTEM, record } from "@/lib/auditActor";
@@ -18,6 +17,8 @@ async function apply(s: Stripe, sub: Stripe.Subscription, hint?: string | null) 
   const ws = await workspaceOfSubscription(sub, hint);
   if (!ws) return console.error("stripe: no workspace for subscription", sub.id);
   const before = await planOf(ws);
+  // Deleted since. Nobody here can cancel it, and it would go on being charged: we do it by hand.
+  if (!before && isLive(sub.status)) return trackError(new Error(`Subscription ${sub.id} is paid for workspace ${ws}, which is gone: cancel it in Stripe`), "stripe webhook");
   await syncPlan(s, ws, typeof sub.customer === "string" ? sub.customer : sub.customer.id);
   const after = await planOf(ws).catch(() => null);
   if (!before || !after || (after.plan === before.plan && after.plan_status === before.plan_status && after.billing_interval === before.billing_interval)) return;
@@ -59,8 +60,7 @@ export async function POST(request: NextRequest) {
   } else if (event.type === "payment_intent.succeeded") {
     // Automatic top-ups (credits.ts) are charged off-session; this grants them if the charge's own answer was lost.
     const pi = event.data.object;
-    const pack = packOf(Number(pi.metadata?.credits));
-    if (pi.metadata?.kind === "auto_credits" && pack && pi.metadata.workspace_id) await attempt(() => grantBought(pi.metadata.workspace_id, `auto:${pi.id}`, pack.credits, "Automatic top-up"));
+    await attempt(() => grantAutoCharge(pi));
   } else if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
     const sub = event.data.object;
     await attempt(() => apply(s, sub));

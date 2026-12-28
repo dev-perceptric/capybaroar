@@ -177,11 +177,15 @@ const TOOL_NAMES: Record<string, string> = {
   caption: "Caption",
   reply: "Suggested reply",
   bio: "Link in bio",
+  format: "Thread, poll or slides",
+  infographic: "Infographic",
+  motion: "Animated video",
 };
 export const toolName = (tool: string | null) => (tool ? (TOOL_NAMES[tool] ?? tool) : "AI");
 
 /** One row per action from ledger entries: what it charged (spends) or added (grants, as a positive number). Holds
- *  still open show as what they hold, so the list adds up to the balance. Newest first. */
+ *  still open show as what they hold, so the list adds up to the balance. A release whose hold is past the end of the
+ *  list isn't credits added. Newest first. */
 export function usageRows(entries: Entry[]): UsageRow[] {
   const by = new Map<string, UsageRow & { charged: boolean; open: number }>();
   for (const e of [...entries].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
@@ -198,7 +202,7 @@ export function usageRows(entries: Entry[]): UsageRow[] {
     } else r.open += e.amount;
   }
   return [...by.values()]
-    .map(({ charged, open, ...r }) => ({ ...r, credits: charged ? r.credits : r.credits + open }))
+    .map(({ charged, open, ...r }) => ({ ...r, credits: charged ? r.credits : r.credits + Math.min(0, open) }))
     .filter((r) => r.credits !== 0)
     .sort((a, b) => b.at.localeCompare(a.at));
 }

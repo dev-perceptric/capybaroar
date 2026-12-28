@@ -243,6 +243,22 @@ export async function workspaceOfSubscription(sub: Stripe.Subscription, hint?: s
 }
 const customerOf = (sub: Stripe.Subscription) => (typeof sub.customer === "string" ? sub.customer : sub.customer.id);
 
+/** The workspace's billing columns for the subscription it's on, or for none. syncPlan writes them and the hourly check
+ *  (reconcile.ts) compares them, so both mean the same by "right". */
+export function planFields(sub: Stripe.Subscription | null, plan: PlanId | null) {
+  const item = sub?.items.data[0];
+  const time = (at: number | null | undefined) => (plan && at ? new Date(at * 1000).toISOString() : null);
+  return {
+    plan: plan ?? ("free" as const),
+    plan_status: sub?.status ?? null,
+    stripe_subscription_id: plan ? (sub?.id ?? null) : null,
+    current_period_end: time(item?.current_period_end),
+    billing_interval: plan ? ((item?.price.recurring?.interval === "year" ? "year" : "month") as Interval) : null,
+    // Credits refill monthly from the day the subscription's billing started (creditRules.ts periodOf).
+    credit_anchor: time(sub?.billing_cycle_anchor),
+  };
+}
+
 /** Writes what a customer pays for onto their workspace, from all their subscriptions as Stripe has them now. Safe to
  *  run any number of times. Throws when anything fails, so Stripe sends the event again. */
 export async function syncPlan(s: Stripe, workspaceId: string, customer: string) {
@@ -251,11 +267,6 @@ export async function syncPlan(s: Stripe, workspaceId: string, customer: string)
   for await (const x of s.subscriptions.list({ customer, status: "all", limit: 100 })) all.push(x);
   const { sub, plan } = pickSubscription(all.filter((x) => !x.metadata?.workspace_id || x.metadata.workspace_id === workspaceId));
   if (!sub) return;
-  const item = sub.items.data[0];
-  const end = item?.current_period_end;
-  const interval: Interval = item?.price.recurring?.interval === "year" ? "year" : "month";
-  // Credits refill monthly from the day the subscription's billing started (creditRules.ts periodOf).
-  const anchor = sub.billing_cycle_anchor ? new Date(sub.billing_cycle_anchor * 1000).toISOString() : null;
   // A subscription from after the plans changed gets the new ones. One from before keeps the old ones, however often
   // it changes, lapses or renews.
   const { data: terms } = must(await db.from("workspaces").select("old_plans_at").eq("id", workspaceId).maybeSingle());
@@ -264,13 +275,8 @@ export async function syncPlan(s: Stripe, workspaceId: string, customer: string)
     await db
       .from("workspaces")
       .update({
-        plan: plan ?? "free",
-        plan_status: sub.status,
+        ...planFields(sub, plan),
         stripe_customer_id: customer,
-        stripe_subscription_id: plan ? sub.id : null,
-        current_period_end: plan && end ? new Date(end * 1000).toISOString() : null,
-        billing_interval: plan ? interval : null,
-        credit_anchor: plan ? anchor : null,
         ...(moves ? { old_plans_at: null } : {}),
       })
       .eq("id", workspaceId),

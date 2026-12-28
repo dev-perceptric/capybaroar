@@ -78,7 +78,8 @@ export async function disconnectChannel(workspaceId: string, ch: Removing, by: P
   return true;
 }
 
-/** Cancels every live subscription of the workspace's Stripe customer. An already cancelled one counts as done. */
+/** Closes the workspace's open Stripe checkouts, so nobody pays for it once it's gone, then cancels every live
+ *  subscription of its customer. An already closed or cancelled one counts as done. */
 async function cancelBilling(workspaceId: string) {
   const s = stripe();
   if (!s) return;
@@ -87,6 +88,12 @@ async function cancelBilling(workspaceId: string) {
   const subs = new Set<string>();
   if (data?.stripe_subscription_id) subs.add(data.stripe_subscription_id as string);
   if (data?.stripe_customer_id) {
+    for await (const cs of s.checkout.sessions.list({ customer: data.stripe_customer_id as string, status: "open", limit: 100 })) {
+      await s.checkout.sessions.expire(cs.id).catch((e) => {
+        // Paid or run out since it was listed: a plan it started is in the list below.
+        if ((e as { type?: string }).type !== "StripeInvalidRequestError") throw e;
+      });
+    }
     for await (const sub of s.subscriptions.list({ customer: data.stripe_customer_id as string, status: "all", limit: 100 })) {
       if (sub.status !== "canceled" && sub.status !== "incomplete_expired") subs.add(sub.id);
     }

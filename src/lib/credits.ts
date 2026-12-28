@@ -153,6 +153,14 @@ export async function grantSession(cs: Pick<Stripe.Checkout.Session, "id" | "met
   return grantBought(cs.metadata.workspace_id, `topup:${cs.id}`, pack.credits, `${pack.credits.toLocaleString("en-US")} credits`);
 }
 
+/** Adds the credits of a paid automatic top-up. Once, however often it's called: by the charge itself, the webhook, the
+ *  next top-up and the hourly check. */
+export async function grantAutoCharge(pi: Pick<Stripe.PaymentIntent, "id" | "metadata" | "status">) {
+  const pack = packOf(Number(pi.metadata?.credits));
+  if (pi.metadata?.kind !== "auto_credits" || pi.status !== "succeeded" || !pack || !pi.metadata.workspace_id) return false;
+  return grantBought(pi.metadata.workspace_id, `auto:${pi.id}`, pack.credits, "Automatic top-up");
+}
+
 /** A pack as a line on a Checkout page, paid once. */
 export const packLine = (pack: { credits: number; price: number }) => ({ quantity: 1, price_data: { currency: "usd", unit_amount: pack.price * 100, product_data: { name: `${pack.credits.toLocaleString("en-US")} credits` } } });
 
@@ -213,8 +221,9 @@ async function autoThisMonth(workspaceId: string) {
 }
 
 /** The runner's loop: buys the pack for each workspace that asked for an automatic top-up. One server claims each
- *  request (compare and set), and Stripe's idempotency key (the month and the pack's number in it) means a retry
- *  never charges the card twice. */
+ *  request (compare and set), and Stripe's idempotency key (the month, the pack's number in it, the pack and the card)
+ *  means a retry never charges the card twice. When Stripe or the database can't answer, the request is put back for
+ *  the next round; a card that's declined isn't tried again until someone spends. */
 export async function runAutoTopUps() {
   const s = stripe();
   if (!s) return;
@@ -223,16 +232,28 @@ export async function runAutoTopUps() {
   for (const row of data ?? []) {
     const { data: claimed } = must(await db.from("workspaces").update({ topup_wanted_at: null }).eq("id", row.id).eq("topup_wanted_at", row.topup_wanted_at).select("id"));
     if (!claimed?.length) continue;
-    await autoTopUp(s, row.id as string).catch((e) => console.error("auto top-up:", row.id, e instanceof Error ? e.message : e));
+    try {
+      await autoTopUp(s, row.id as string);
+    } catch (e) {
+      console.error("auto top-up:", row.id, e instanceof Error ? e.message : e);
+      soft("top-up put back", await db.from("workspaces").update({ topup_wanted_at: row.topup_wanted_at }).eq("id", row.id).is("topup_wanted_at", null));
+    }
   }
 }
 
+/** Stripe said no for good (the card, or what we asked), as against not answering. */
+const refused = (e: unknown) => ["StripeCardError", "StripeInvalidRequestError"].includes((e as { type?: string } | null)?.type ?? "");
+
 async function autoTopUp(s: Stripe, workspaceId: string) {
-  const { data: ws } = must(await adminClient().from("workspaces").select("plan, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max").eq("id", workspaceId).single());
+  const { data: ws } = must(await adminClient().from("workspaces").select("plan, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max, deleting_at").eq("id", workspaceId).single());
   const pack = packOf(ws?.auto_topup_pack);
-  if (!ws || !pack || ws.plan === "free" || !ws.stripe_customer_id) return;
+  if (!ws || !pack || ws.plan === "free" || !ws.stripe_customer_id || ws.deleting_at) return;
   const [c, bought] = await Promise.all([creditsOf(workspaceId), autoThisMonth(workspaceId)]);
   if (!topUpDue({ pack: pack.credits, max: ws.auto_topup_max as number, left: c.left, boughtThisMonth: bought })) return;
+  // One that was charged but never added (the answer was lost, or the ledger was down) comes first: no second charge.
+  let added = false;
+  for await (const pi of s.paymentIntents.list({ customer: ws.stripe_customer_id as string, created: { gte: Math.floor(Date.now() / 1000) - 30 * 86400 }, limit: 100 })) added = (await grantAutoCharge(pi)) || added;
+  if (added) return;
   const customer = (await s.customers.retrieve(ws.stripe_customer_id as string)) as Stripe.Customer;
   let pm = customer.invoice_settings?.default_payment_method ?? null;
   if (!pm && ws.stripe_subscription_id) pm = (await s.subscriptions.retrieve(ws.stripe_subscription_id as string)).default_payment_method ?? null;
@@ -245,26 +266,31 @@ async function autoTopUp(s: Stripe, workspaceId: string) {
       href: `${appUrl()}/settings?tab=billing`,
     });
   if (!pm) return failed("There's no card on file. Add one in Card and invoices, or buy credits yourself.");
+  const card = typeof pm === "string" ? pm : pm.id;
   const month = new Date().toISOString().slice(0, 7);
+  let pi: Stripe.PaymentIntent;
   try {
-    const pi = await s.paymentIntents.create(
+    pi = await s.paymentIntents.create(
       {
         amount: pack.price * 100,
         currency: "usd",
         customer: ws.stripe_customer_id as string,
-        payment_method: typeof pm === "string" ? pm : pm.id,
+        payment_method: card,
         off_session: true,
         confirm: true,
         description: `${pack.credits.toLocaleString("en-US")} Capybaroar credits`,
         metadata: { workspace_id: workspaceId, kind: "auto_credits", credits: String(pack.credits) },
       },
-      { idempotencyKey: `auto:${workspaceId}:${month}:${bought + 1}` },
+      // Stripe repeats its first answer to a key for a day, so another card or pack needs a key of its own.
+      { idempotencyKey: `auto:${workspaceId}:${month}:${bought + 1}:${pack.credits}:${card}` },
     );
-    // The webhook (payment_intent.succeeded) grants it too; the key makes it once.
-    if (pi.status === "succeeded") await grantBought(workspaceId, `auto:${pi.id}`, pack.credits, "Automatic top-up");
   } catch (e) {
-    await failed(e instanceof Error ? e.message : "The card was declined.");
+    if (!refused(e)) throw e;
+    return failed((e as { type: string }).type === "StripeCardError" && e instanceof Error ? e.message : "The card couldn't be charged. Check it in Card and invoices, or buy credits yourself.");
   }
+  // Outside the try: from here the card is charged, so a hiccup is never told as a failed payment. The webhook
+  // (payment_intent.succeeded) grants it too; the key makes it once.
+  await grantAutoCharge(pi);
 }
 
 // The hourly sweep
@@ -290,14 +316,25 @@ export async function sweepHolds() {
 
 /** The usage list: one row per action and grant, newest first. */
 export async function usageOf(workspaceId: string, max = 300): Promise<UsageRow[]> {
-  const { data, error } = await adminClient()
-    .from("credit_entries")
-    .select("key, kind, bucket, amount, tool, model, note, brand_id, user_id, post_id, created_at")
-    .eq("workspace_id", workspaceId)
-    .order("created_at", { ascending: false })
-    .limit(Math.min(5000, max * 6));
-  if (error) throw new Error(error.message);
-  return usageRows((data ?? []) as Entry[]).slice(0, max);
+  // An action is a few entries (hold, release, charge, each from one or more lots). The database hands out at most
+  // PAGE rows at a time, whatever the limit says.
+  const PAGE = 1000;
+  const most = max * 6;
+  const entries: Entry[] = [];
+  while (entries.length < most) {
+    const size = Math.min(PAGE, most - entries.length);
+    const { data, error } = await adminClient()
+      .from("credit_entries")
+      .select("key, kind, bucket, amount, tool, model, note, brand_id, user_id, post_id, created_at")
+      .eq("workspace_id", workspaceId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(entries.length, entries.length + size - 1);
+    if (error) throw new Error(error.message);
+    entries.push(...((data ?? []) as Entry[]));
+    if ((data ?? []).length < size) break;
+  }
+  return usageRows(entries).slice(0, max);
 }
 
 /** What each brand used this period, for Agency's brand limits. */
