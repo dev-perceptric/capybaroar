@@ -4,12 +4,14 @@ import { adminClient } from "./supabase/server";
 import { must, soft } from "./must";
 import { trackError } from "./opsdb";
 import { mailFrom } from "./mailFrom";
+import { claritiaOn, sendClaritia } from "./claritia";
 import { appUrl } from "./channels";
 import { networkOf, type NetworkId } from "./networks";
 import type { TargetCtx } from "./publisher";
 
 // Emails owners and admins when a post fails or a channel needs reconnecting. Each failure is sent once
-// (alerts table); a channel's reconnect alert at most once a day. Off until SMTP_HOST is set.
+// (alerts table); a channel's reconnect alert at most once a day. Sent through Claritia, our own email service,
+// when CLARITIA_API_KEY is set (ops/emails.sh), else through SMTP_HOST. Off without either.
 let transport: Transporter | null = null;
 const mailer = () =>
   (transport ??= nodemailer.createTransport({
@@ -37,7 +39,24 @@ ${head}
 </div>`;
 }
 
-export const mailReady = () => !!process.env.SMTP_HOST;
+/** The same words without HTML, for mail apps and filters that read it. */
+const plain = (title: string, body: string, button: string, href: string, label?: string) => [label, title, body, `${button}: ${href}`].filter(Boolean).join("\n\n");
+
+type Built = { subject: string; html: string; text: string };
+const built = (subject: string, title: string, body: string, button: string, href: string, label?: string): Built => ({ subject, html: html(title, body, button, href, label), text: plain(title, body, button, href, label) });
+
+/** Throws when nobody could be written to. One email per address through Claritia, so nobody sees anyone else's. */
+async function deliver(to: string[], m: Built, extra: { replyTo?: string; headers?: Record<string, string> } = {}) {
+  if (!claritiaOn()) return void (await mailer().sendMail({ from: mailFrom(), to, ...m, ...extra }));
+  const fromName = /^\s*"?([^"<]+?)"?\s*</.exec(mailFrom())?.[1];
+  const done = await Promise.allSettled([...new Set(to)].map((one) => sendClaritia({ to: one, ...m, ...extra, fromName })));
+  const failed = done.filter((d) => d.status === "rejected");
+  if (failed.length === done.length) throw failed[0]?.reason ?? new Error("no address to write to");
+  // Someone got it, so the caller mustn't send it to everyone again.
+  for (const f of failed) console.error("mail:", f.reason instanceof Error ? f.reason.message : f.reason);
+}
+
+export const mailReady = () => claritiaOn() || !!process.env.SMTP_HOST;
 
 /** The email addresses of these users (skips anyone without one). */
 export async function emailsOf(userIds: string[]) {
@@ -51,11 +70,11 @@ export async function emailsOf(userIds: string[]) {
 }
 
 /** One email in the house style: a title, a line and a button. `label` replaces the name on top (a white-label
- *  report). Off until SMTP_HOST is set; never throws. */
+ *  report). Never throws. */
 export async function sendEmail(to: string[], subject: string, mail: { title: string; body: string; button: string; href: string; label?: string }) {
   if (!mailReady() || !to.length) return false;
   try {
-    await mailer().sendMail({ from: mailFrom(), to, subject, html: html(mail.title, mail.body, mail.button, mail.href, mail.label) });
+    await deliver(to, built(subject, mail.title, mail.body, mail.button, mail.href, mail.label));
     return true;
   } catch (e) {
     console.error("mail:", e instanceof Error ? e.message : e);
@@ -65,9 +84,9 @@ export async function sendEmail(to: string[], subject: string, mail: { title: st
 
 /** An email built elsewhere (getting-started emails, src/lib/nurtureMail.ts): its HTML and plain text, with a
  *  reply-to and headers like List-Unsubscribe. Throws, so the caller can give its claim back. */
-export async function sendBuiltMail(to: string, m: { subject: string; html: string; text: string }, extra: { replyTo?: string; headers?: Record<string, string> } = {}) {
-  if (!mailReady()) throw new Error("SMTP_HOST is not set");
-  await mailer().sendMail({ from: mailFrom(), to, subject: m.subject, html: m.html, text: m.text, ...(extra.replyTo ? { replyTo: extra.replyTo } : {}), ...(extra.headers ? { headers: extra.headers } : {}) });
+export async function sendBuiltMail(to: string, m: Built, extra: { replyTo?: string; headers?: Record<string, string> } = {}) {
+  if (!mailReady()) throw new Error("Email isn't set up");
+  await deliver([to], { subject: m.subject, html: m.html, text: m.text }, extra);
 }
 
 /** Approvals: tell approvers a post is waiting, or tell its author it was approved or sent back. Never throws. */
@@ -93,7 +112,7 @@ export async function sendReviewMail(kind: "submitted" | "approved" | "rejected"
 }
 
 export async function sendAlert(kind: "post_failed" | "reconnect", t: Pick<TargetCtx, "workspaceId" | "channelId" | "channelName" | "network"> & { id?: string; postId?: string }, error: string) {
-  if (!process.env.SMTP_HOST) return;
+  if (!mailReady()) return;
   let claimed: string | null = null;
   const db = adminClient();
   try {
@@ -108,9 +127,9 @@ export async function sendAlert(kind: "post_failed" | "reconnect", t: Pick<Targe
     const net = networkOf(t.network as NetworkId)?.name ?? t.network;
     const mail =
       kind === "post_failed"
-        ? { subject: `A post to ${t.channelName} didn't go out`, html: html(`A post to ${t.channelName} (${net}) didn't go out`, error, "Open the calendar", `${appUrl()}/calendar`) }
-        : { subject: `Reconnect ${t.channelName}`, html: html(`Reconnect ${t.channelName} (${net})`, `${net} stopped accepting posts from Capybaroar: ${error}. Scheduled posts to it wait until you reconnect.`, "Reconnect", `${appUrl()}/channels`) };
-    await mailer().sendMail({ from: mailFrom(), to: emails, ...mail });
+        ? built(`A post to ${t.channelName} didn't go out`, `A post to ${t.channelName} (${net}) didn't go out`, error, "Open the calendar", `${appUrl()}/calendar`)
+        : built(`Reconnect ${t.channelName}`, `Reconnect ${t.channelName} (${net})`, `${net} stopped accepting posts from Capybaroar: ${error}. Scheduled posts to it wait until you reconnect.`, "Reconnect", `${appUrl()}/channels`);
+    await deliver(emails, mail);
   } catch (e) {
     // Nobody was told: give the claim back, so the next failure can be sent, and let us know.
     if (claimed) soft("alert claim", await db.from("alerts").delete().eq("workspace_id", t.workspaceId).eq("kind", kind).eq("ref", claimed));

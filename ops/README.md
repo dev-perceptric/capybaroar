@@ -64,7 +64,7 @@ at `https://app.capybaroar.com/api/health` every 1 to 5 minutes.
 ## Errors
 
 Server errors go to `app_errors`, one row per fingerprint with a count, first and last seen, the route and a trimmed
-stack, with tokens and keys scrubbed. With `SMTP_HOST` and `ALERT_EMAIL` in the app's environment, each error emails
+stack, with tokens and keys scrubbed. With email set up (`ops/vps/CHECKLIST.md`, step 4b) and `ALERT_EMAIL` in the app's environment, each error emails
 at most once an hour. Read them in Studio (`ssh -L 3000:127.0.0.1:3000 root@45.90.109.7`, then
 http://localhost:3000, SQL editor):
 

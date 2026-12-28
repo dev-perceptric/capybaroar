@@ -25,13 +25,13 @@ The look: a yellow hero (#FFD202, ink on it), a kicker, the title and one big vi
 progress bar, a post card, a link-in-bio card or the sender). Then one short list on white and the dark gray pill.
 
 Settings (all optional): `NURTURE_START` (default 2026-11-19; older workspaces never get them), `NURTURE_REPLY_TO`
-(default hello@mail.capybaroar.com), `NURTURE_SIGN_NAME` and `NURTURE_SIGN_ROLE` (shown on the help email),
+(default hello@capybaroar.com), `NURTURE_SIGN_NAME` and `NURTURE_SIGN_ROLE` (shown on the help email),
 `NURTURE_OFF=1`. The turn-off link is signed with `TOKEN_KEY`.
 
 Previews: `npx tsx scripts/nurture-previews.ts` writes `email-previews/`.
 
 ## Running cost
 
-No new service and no AI. At most 10 emails per new workspace through the Resend SMTP account the alerts already
-use: about 500 emails a month at Beta (50 teams) and 5,000 at Growth (500 teams), inside the current Resend plan.
-$0 added a month at both stages (check the Resend plan's monthly cap).
+No new service and no AI. At most 10 emails per new workspace through Claritia, our own email
+service, which the alerts use too: about 500 emails a month at Beta (50 teams) and 5,000 at Growth (500 teams). At
+Amazon SES's $0.10 per 1,000 that's about $0.05 and $0.50 a month (check).

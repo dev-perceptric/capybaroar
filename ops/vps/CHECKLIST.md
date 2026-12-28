@@ -72,6 +72,20 @@ until step 8 is done, so a firewall mistake can't lock you out.
 
    Expect `GOTRUE_MAILER_AUTOCONFIRM=false` and `GOTRUE_PASSWORD_MIN_LENGTH=8`.
 
+4b. Emails through Claritia, our own email service on the same server, in place of Resend. Once the app is deployed:
+
+   ```sh
+   docker run --rm --entrypoint cat ghcr.io/dev-perceptric/capybaroar-web:latest emails.sh > capybaroar-emails.sh && sudo bash capybaroar-emails.sh
+   ```
+
+   It makes a workspace, a key and a webhook in Claritia, lists the DNS records for `capybaroar.com` and waits for them.
+   Then it saves `CLARITIA_API_KEY`, `CLARITIA_WEBHOOK_SECRET` and `SEND_EMAIL_HOOK_SECRET` in the app's `.env`, adds
+   `GOTRUE_HOOK_SEND_EMAIL_*` to `auth` in `sb-capybaroar/docker-compose.override.yml` (the file as it was is kept next
+   to it as `.before-claritia`), and restarts those two only. Supabase Auth then asks the app to send its emails
+   (`/api/email/signin`), and bounces come to `/api/email/events` and show in the app's log with the email's id. The
+   `SMTP_*` settings are used only without the key. Copying a new override up means running the script again.
+   To go back: empty `CLARITIA_API_KEY`, take out the three `GOTRUE_HOOK_SEND_EMAIL_*` lines, and start both again.
+
 5. Caddy. Copy `ops/vps/Caddyfile.example` up, merge it into `/etc/caddy/Caddyfile`, and give Caddy the addresses
    (your own IP for Studio; where the app and homepage containers listen):
 
