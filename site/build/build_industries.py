@@ -35,6 +35,14 @@ def cards(it):
     return f'<section id="tour" class="ht v-tour" aria-label="What it does"><div class="wrap"><div class="bt">{"".join(out)}</div><ul class="hli">{"".join(rest)}</ul></div></section>'
 
 
+def run_by(it):
+    """The headline's second line: "run by your" and a chip that turns through the AI apps we have pages for (acts.js)."""
+    keys = ('claude-code', 'cursor', 'codex', 'chatgpt', 'github-copilot', 'grok') if it['slug'] == 'startups' else ('chatgpt', 'claude', 'grok', 'perplexity', 'manus')
+    a = [AGENT_JSON['agents'][k] for k in keys]
+    items = ''.join(f'<i{"" if k else " class=on"}><img src="/img/agents/logos/{x["logo"]}.svg" alt="" width="48" height="48">{x["name"]}</i>' for k, x in enumerate(a))
+    return f'<span class="sr">run by {a[0]["name"]}, {a[1]["name"]} and more</span><span class="rot-l" aria-hidden="true">run by your <span class="rot" data-rot>{items}</span></span>'
+
+
 def ind_head(id_, t):
     return f'<header class="head"><h2 id="{id_}">{t}</h2></header>'
 
@@ -53,7 +61,9 @@ def ind_body(it):
     posts = 'Every client, in their own voice' if it.get('mixed') else f'Post ideas for {who}'
     says = ''.join(f'<li><p>{t}</p><button class="g-copy" type="button">{ico("i-copy")}<span>Copy</span></button></li>' for t in it['ask'])
     cast.use(key)
-    return (hero('ai', '', f'Social media for {who},', 'run by your AI.', it['lead'], demo)
+    top = hero('ai', '', f'Social media for {who},', '@@', it['lead'], demo)
+    assert '<span class="dim">@@</span>' in top
+    return (top.replace('<span class="dim">@@</span>', run_by(it), 1)
             + f'<section class="band-gray" aria-labelledby="posts-title"><div class="wrap">{ind_head("posts-title", posts)}</div>\n{row}\n</section>'
             + cards(it)
             + f'<section aria-labelledby="say-title"><div class="wrap">{ind_head("say-title", "Say it like this")}<ul class="g-prompts ind-say">{says}</ul></div></section>'

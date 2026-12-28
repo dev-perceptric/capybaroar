@@ -94,6 +94,21 @@
     io.observe(box);
   });
 
+  /* A headline chip that turns through the AI apps. Three rounds, then it rests on the first one. It waits while you point at it. */
+  if(!still)all('[data-rot]').forEach(function(box){
+    var it=all('i',box),now=0,left=it.length*3,over=false;
+    var fit=function(){var c=getComputedStyle(box);box.style.width=it[now].offsetWidth+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+'px'};
+    box.addEventListener('mouseenter',function(){over=true});box.addEventListener('mouseleave',function(){over=false});
+    addEventListener('resize',function(){if(box.style.width)fit()});
+    var t=setInterval(function(){
+      if(over||document.hidden)return;
+      var was=it[now];fit();box.offsetWidth;now=(now+1)%it.length;
+      was.classList.replace('on','out');it[now].classList.add('on');fit();
+      setTimeout(function(){was.classList.remove('out')},600);
+      if(!--left)clearInterval(t);
+    },2000);
+  });
+
   /* Cards and headings below the first screen */
   var rises=all('.bt>*,.h4>li,.hli>li,.s3>li,.sp,.eg,.ep>li,.onets>li,.pcard,.ind>li,.ind-say>li,main .head,.faq details,.end').filter(function(x){return x.getBoundingClientRect().top>innerHeight});
   var ro=new IntersectionObserver(function(es){

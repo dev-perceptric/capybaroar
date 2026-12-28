@@ -278,3 +278,12 @@ a.dr-shot:hover{transform:translateY(-5px)}
   .ac-three span{display:flex;align-items:flex-start;gap:8px;padding:0}
   .ac-three .nl{margin:2px 0 0}
 }
+
+/* ---------- The headline chip that turns through the AI apps ---------- */
+.rot-l{display:flex;align-items:center;justify-content:center;gap:.26em;margin-top:.14em;white-space:nowrap}
+.rot{position:relative;display:block;box-sizing:border-box;height:1.3em;padding:0 .34em 0 .28em;overflow:hidden;border-radius:.36em;background:var(--panel);box-shadow:var(--sh-lift);transition:width .5s var(--ease-out)}
+.rot i{display:flex;align-items:center;gap:.24em;width:max-content;height:100%;font-style:normal;line-height:1;transition:transform .55s var(--ease-out),opacity .35s}
+.rot i:not(.on){position:absolute;left:.28em;top:0;opacity:0;transform:translateY(80%)}
+.rot i.out{transform:translateY(-80%)!important}
+.rot img{width:.86em;height:.86em}
+@media (max-width:640px){.rot-l{flex-direction:column;gap:.2em}}
