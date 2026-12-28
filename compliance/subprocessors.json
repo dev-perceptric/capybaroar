@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "notice_days": 30,
   "subprocessors": [
     {
-      "id": "hostinger",
-      "name": "Hostinger International Ltd.",
-      "purpose": "Servers for the app, the database and stored files; sending Capybaroar's emails",
+      "id": "ovh",
+      "name": "OVHcloud",
+      "purpose": "Servers for the app, the database and stored files",
       "data": "All customer data: accounts, workspaces, posts, files, connected channel tokens (encrypted), inbox messages, analytics",
-      "location": "United States (Phoenix, Arizona)",
-      "transfer": "EU Standard Contractual Clauses",
-      "dpa": "https://www.hostinger.com/legal/dpa",
+      "location": "Canada (Beauharnois, Quebec)",
+      "transfer": "",
+      "dpa": "https://www.ovhcloud.com/en/terms-and-conditions/contracts/",
       "since": "",
+      "active": true
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services, Inc.",
+      "purpose": "Sending Capybaroar's emails",
+      "data": "The email address and name of the person written to, and the email itself",
+      "location": "United States (Ohio)",
+      "transfer": "EU Standard Contractual Clauses",
+      "dpa": "https://aws.amazon.com/service-terms/",
+      "since": "2026-12-28",
       "active": true
     },
     {
