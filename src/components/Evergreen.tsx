@@ -45,15 +45,15 @@ export function EvergreenButton({ postId }: { postId: string }) {
         <Floating anchor={ref} placement="bottom-end" onClose={() => setOpen(false)} role="dialog" aria-label="Evergreen" className="w-72 rounded-lg bg-panel p-4 shadow-menu">
           <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2">
-              <span className="flex-1 text-[13px] font-medium">Evergreen</span>
+              <span className="flex-1 text-[14px] font-medium">Evergreen</span>
               <Switch on={!!state} label="Evergreen" disabled={busy} onChange={(on) => apply(on ? weeks : null)} />
             </div>
             <Field label="Post again">
               <Select ariaLabel="Post again" value={weeks} onChange={(w) => (setWeeks(w), state ? apply(w) : undefined)} options={EVERGREEN_WEEKS.map((w) => ({ value: w, label: label(w) }))} disabled={busy} />
             </Field>
-            {state ? <p className="text-[12px] text-muted">Next copy {fmtDate(state.nextAt, { weekday: "short" })}</p> : null}
-            {state?.error ? <p className="text-[12px] text-danger">{state.error}</p> : null}
-            {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+            {state ? <p className="text-[13px] text-muted">Next copy {fmtDate(state.nextAt, { weekday: "short" })}</p> : null}
+            {state?.error ? <p className="text-[13px] text-danger">{state.error}</p> : null}
+            {error ? <p className="text-[13px] text-danger">{error}</p> : null}
           </div>
         </Floating>
       ) : null}

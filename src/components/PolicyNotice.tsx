@@ -27,7 +27,7 @@ export function PolicyNotice({ pending, first }: { pending: Policy[]; first: boo
       onClose={() => undefined}
       footer={
         <>
-          {error ? <span className="mr-auto text-[12px] text-danger">{error}</span> : null}
+          {error ? <span className="mr-auto text-[13px] text-danger">{error}</span> : null}
           <Button disabled={busy} onClick={accept}>
             {busy ? <Loader /> : null}
             Accept and continue
@@ -35,11 +35,11 @@ export function PolicyNotice({ pending, first }: { pending: Policy[]; first: boo
         </>
       }
     >
-      <p className="text-[13px] text-muted">{first ? "Please accept these to use Capybaroar:" : "Please review and accept:"}</p>
-      <ul className="mt-3 flex flex-col gap-2 text-[13px]">
+      <p className="text-[14px] text-muted">{first ? "Please accept these to use Capybaroar:" : "Please review and accept:"}</p>
+      <ul className="mt-3 flex flex-col gap-2 text-[14px]">
         {pending.map((p) => (
           <li key={p.doc}>
-            <a href={p.url} target="_blank" rel="noreferrer" className="font-medium text-ink underline underline-offset-2">
+            <a href={p.url} target="_blank" rel="noreferrer" className="text-ink underline decoration-line-strong decoration-1 underline-offset-4 hover:decoration-signal">
               {p.title}
             </a>
           </li>

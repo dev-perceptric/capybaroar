@@ -31,20 +31,20 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
         {FIELDS.map((k) => (q[k] ? <input key={k} type="hidden" name={k} value={q[k]} /> : null))}
         {workspaces.length ? (
           <fieldset className="flex flex-col gap-1.5">
-            <legend className="mb-1.5 text-[12.5px] font-medium text-body">Workspace</legend>
+            <legend className="mb-1.5 text-[13px] font-medium text-body">Workspace</legend>
             {workspaces.map((w) => (
-              <label key={w.id} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-[13px] shadow-rest has-checked:bg-signal-soft has-checked:shadow-picked has-focus-visible:shadow-focus">
+              <label key={w.id} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-[14px] shadow-rest has-checked:bg-signal-pale has-checked:shadow-picked has-focus-visible:shadow-focus">
                 <input type="radio" name="workspace" value={w.id} defaultChecked={w.id === picked} className="size-4 shrink-0 accent-signal focus-visible:outline-none" />
                 <span className="min-w-0 wrap-anywhere">{w.name}</span>
               </label>
             ))}
           </fieldset>
         ) : (
-          <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
+          <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger">
             Connecting an app takes a member role in a workspace. Clients can&rsquo;t connect apps.
           </p>
         )}
-        <div className="rounded-lg bg-paper px-3.5 py-3 text-[12.5px] text-body shadow-track">
+        <div className="rounded-md bg-shell-deep px-3.5 py-3 text-[13px] text-body">
           It can see your channels, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP.
         </div>
         <div className="flex gap-2">

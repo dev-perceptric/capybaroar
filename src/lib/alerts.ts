@@ -25,13 +25,13 @@ const LOGO = "https://capybaroar.com/brand/wordmark-light@2x.png";
 /** An email: Capybaroar's logo on top, or the workspace's name in white-label reports. */
 function html(title: string, body: string, button: string, href: string, label?: string) {
   const head = label
-    ? `<p style="font-size:13px;font-weight:600;letter-spacing:.18em">${esc(label.toUpperCase())}</p>`
+    ? `<p style="font-size:15px;font-weight:500">${esc(label)}</p>`
     : `<p><img src="${LOGO}" width="136" height="24" alt="Capybaroar" style="display:block;border:0;width:136px;height:auto"></p>`;
-  return `<div style="font-family:Inter,Helvetica,Arial,sans-serif;color:#0A0A0A;max-width:520px">
+  return `<div style="font-family:Inter,Helvetica,Arial,sans-serif;color:#130F0C;max-width:520px">
 ${head}
-<h1 style="font-size:20px;font-weight:600">${esc(title)}</h1>
-<p style="font-size:14px;color:#737373;line-height:1.5;white-space:pre-line">${esc(body)}</p>
-<p><a href="${href}" style="display:inline-block;background:#FFE100;color:#0A0A0A;border:1px solid #0A0A0A;padding:10px 16px;text-decoration:none;font-weight:600;font-size:13px">${esc(button)}</a></p>
+<h1 style="font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:28px;line-height:1.15;font-weight:400;letter-spacing:-0.02em">${esc(title)}</h1>
+<p style="font-size:14px;color:#6B6560;line-height:1.5;white-space:pre-line">${esc(body)}</p>
+<p><a href="${href}" style="display:inline-block;background:#130F0C;color:#FFFFFF;border-radius:999px;padding:12px 22px;text-decoration:none;font-size:14px">${esc(button)}</a></p>
 </div>`;
 }
 

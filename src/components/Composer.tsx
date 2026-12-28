@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { CalendarClock, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Crop, FilePen, Flag, History, ImagePlus, Images, Layers, ListPlus, Monitor, Pencil, Plus, Rocket, RotateCcw, Scissors, Send, Signature, SlidersHorizontal, Smartphone, Sparkles, Trash2, TrendingUp, TriangleAlert, Upload, X } from "lucide-react";
-import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Photo, Segmented, bareArea, boxClass, inputLook } from "./ui";
+import { Badge, Button, Chip, Empty, IconButton, LinkButton, Panel, Photo, Segmented, bareArea, boxClass, inputLook, Meter } from "./ui";
 import { MultiSelect, Select } from "./Select";
 import { Loader } from "./Loader";
 import { ChannelFace, NetworkLogo } from "./NetworkLogo";
@@ -642,7 +642,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   return (
     <div ref={shell} data-composer className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label={post ? "Edit post" : "New post"}>
       <div
-        className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal"
+        className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-xl bg-paper shadow-modal"
         onDragOver={(e) => {
           if (locked || !e.dataTransfer.types.includes("Files")) return;
           e.preventDefault();
@@ -659,7 +659,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         }}
       >
         <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5 max-sm:gap-x-1 max-sm:pr-2 max-sm:pl-3">
-          <h2 className={`text-[16px] font-semibold tracking-[-0.02em] ${nav ? "max-sm:sr-only" : ""}`}>{post ? (locked ? "Post" : "Edit post") : "New post"}</h2>
+          <h2 className={`text-[21px] ${nav ? "max-sm:sr-only" : ""}`}>{post ? (locked ? "Post" : "Edit post") : "New post"}</h2>
           {nav ? (
             <span className="flex items-center gap-0.5">
               <IconButton label={`Previous post (${isMac() ? "←" : "← or Alt+←"})`} onClick={() => void step(nav.prev)} disabled={!nav.prev}>
@@ -668,13 +668,13 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
               <IconButton label={`Next post (${isMac() ? "→" : "→ or Alt+→"})`} onClick={() => void step(nav.next)} disabled={!nav.next}>
                 <ChevronRight size={16} />
               </IconButton>
-              <span className="px-1 text-[12px] text-muted tabular-nums max-sm:sr-only" aria-label={`Post ${nav.index + 1} of ${nav.total}`}>
+              <span className="px-1 text-[13px] text-muted tabular-nums max-sm:sr-only" aria-label={`Post ${nav.index + 1} of ${nav.total}`}>
                 {nav.index + 1}/{nav.total}
               </span>
             </span>
           ) : null}
           {inReview ? <Badge tone="violet">In review</Badge> : null}
-          {locked && error ? <span className="min-w-0 truncate text-[12px] text-danger">{error}</span> : null}
+          {locked && error ? <span className="min-w-0 truncate text-[13px] text-danger">{error}</span> : null}
           {/* With several channels, a phone's bar has room for the picker or the tag; the picker says each one's state. */}
           {wentOut && post ? (
             <span className={outTarget && post.post_targets.length > 1 ? "max-sm:sr-only" : ""}>
@@ -728,7 +728,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         </header>
 
         {restorable ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-line bg-signal-pale px-5 py-2 text-[13px]">
+          <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-line bg-signal-pale px-5 py-2 text-[14px]">
             <History size={14} />
             <span>Unsaved changes from {new Date(restorable.savedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
             <span className="flex-1" />
@@ -915,7 +915,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                           className={`group/thumb relative ${files.length > 1 && !locked ? "cursor-grab active:cursor-grabbing" : ""} ${dragId === m.id ? "opacity-40" : ""}`}
                         >
                           <Thumb m={m} small />
-                          {files.length > 1 ? <span className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-panel text-[10px] font-semibold tabular-nums shadow-chip">{i + 1}</span> : null}
+                          {files.length > 1 ? <span className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-panel text-[11px] font-semibold tabular-nums shadow-chip">{i + 1}</span> : null}
                           {!locked ? (
                             <>
                               <span className="absolute top-1.5 right-1.5 hidden gap-1 group-focus-within/thumb:flex group-hover/thumb:flex">
@@ -929,7 +929,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                                 </button>
                               </span>
                               {!m.mime.startsWith("video/") && !isPdf(m) ? (
-                                <button type="button" onClick={() => editAlt(m)} title={m.alt ?? "Describe the picture for people who can't see it"} className={`absolute bottom-1.5 left-1.5 inline-flex h-5 items-center gap-0.5 rounded-full bg-panel px-1.5 text-[10px] font-medium shadow-chip ${m.alt ? "" : "text-muted"}`}>
+                                <button type="button" onClick={() => editAlt(m)} title={m.alt ?? "Describe the picture for people who can't see it"} className={`absolute bottom-1.5 left-1.5 inline-flex h-5 items-center gap-0.5 rounded-full bg-panel px-1.5 text-[11px] font-medium shadow-chip ${m.alt ? "" : "text-muted"}`}>
                                                                   {m.alt ? <Check size={10} /> : <Plus size={10} />}
                                 Alt
                                 </button>
@@ -939,7 +939,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                         </div>
                       ))}
                       {uploading.map((u) => (
-                        <div key={u.key} className={`flex size-20 flex-col items-center justify-center gap-1.5 rounded-lg p-1.5 text-center text-[10.5px] ${u.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
+                        <div key={u.key} className={`flex size-20 flex-col items-center justify-center gap-1.5 rounded-lg p-1.5 text-center text-[11px] ${u.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
                           {u.error ? (
                             <>
                               <span className="line-clamp-3">{u.error}</span>
@@ -986,9 +986,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                   </div>
                   <input ref={fileInput} type="file" multiple accept={PICK} className="hidden" onChange={(e) => e.target.files && void upload(e.target.files).then(() => (e.target.value = ""))} />
                   {picking === "generate" ? (
-                    <div className="rounded-lg bg-paper p-3 shadow-track">
+                    <div className="rounded-md bg-shell-deep p-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[13px] font-medium">Generate</span>
+                        <span className="text-[14px] font-medium">Generate</span>
                         <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
                           <X />
                         </IconButton>
@@ -996,9 +996,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                       <GenerateForm pictures={[...files, ...(library ?? []).filter((m) => !mediaIds.includes(m.id))]} onStarted={gens.add} />
                     </div>
                   ) : picking ? (
-                    <div className="rounded-lg bg-paper p-3 shadow-track">
+                    <div className="rounded-md bg-shell-deep p-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[13px] font-medium">Library</span>
+                        <span className="text-[14px] font-medium">Library</span>
                         <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
                           <X />
                         </IconButton>
@@ -1020,7 +1020,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                                 >
                                   <Thumb m={m} small />
                                   {on ? (
-                                    <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-signal text-on-signal">
+                                    <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full px-fill text-on-signal">
                                       <Check size={12} />
                                     </span>
                                   ) : null}
@@ -1059,7 +1059,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                           <Panel key={c.id}>
                             <button type="button" aria-expanded={open} onClick={() => setOpenSettings((o) => ({ ...o, [c.id]: !open }))} className="flex min-h-12 w-full items-center gap-2.5 rounded-lg px-4 py-2 text-left">
                               <ChannelFace channel={c} size={24} badge={11} />
-                              <span className="min-w-0 truncate text-[13px] font-medium">{c.name}</span>
+                              <span className="min-w-0 truncate text-[14px] font-medium">{c.name}</span>
                               <span className="flex-1" />
                               {nag && fields.some((f) => f.required && !targets[c.id].settings[f.key]?.trim()) ? <TriangleAlert size={14} className="shrink-0 text-warning" aria-label="Something is missing" /> : null}
                               <ChevronDown size={16} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
@@ -1073,9 +1073,9 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
 
                 {comments.length ? (
                   <div className="flex flex-col gap-2 border-t border-line pt-4">
-                    <p className="text-[12.5px] font-medium text-body">Approval</p>
+                    <p className="text-[13px] font-medium text-body">Approval</p>
                     {comments.map((c) => (
-                      <div key={c.id} className="flex flex-col gap-0.5 text-[12px]">
+                      <div key={c.id} className="flex flex-col gap-0.5 text-[13px]">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">{c.author_name || "Review link"}</span>
                           {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes asked</Badge> : null}
@@ -1092,7 +1092,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     {post.post_targets.map((t) => {
                       const c = channels.find((x) => x.id === t.channel_id);
                       return (
-                        <p key={t.id} className="flex flex-wrap items-center gap-2 text-[12px]">
+                        <p key={t.id} className="flex flex-wrap items-center gap-2 text-[13px]">
                           {c ? <NetworkLogo id={c.network} size={12} /> : null}
                           <span className="font-medium">{c?.name ?? "Removed channel"}</span>
                           {t.url && !t.deleted_at ? (
@@ -1174,7 +1174,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                 { value: NEW_CAMPAIGN, label: "New campaign", icon: <Plus size={14} /> },
               ]}
             />
-            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate px-1 text-right text-[12px] empty:hidden max-md:order-last max-md:basis-full max-md:text-left">
+            <span role={error ? "alert" : undefined} className="min-w-0 flex-1 truncate px-1 text-right text-[13px] empty:hidden max-md:order-last max-md:basis-full max-md:text-left">
               {making ? <Loader /> : error ? <span className="text-danger">{error}</span> : problems.length && nag ? problems[0] === missing?.says ? <button type="button" onClick={goToMissing} className="text-warning underline underline-offset-2">{brief(problems[0])}</button> : <span className="text-warning">{brief(problems[0])}</span> : avoided.length ? <span className="text-warning">Words to avoid: {avoided.join(", ")}</span> : null}
             </span>
             <span className="ml-auto">
@@ -1220,7 +1220,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
         ) : null}
 
         {dragging ? (
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-signal-strong bg-signal-pale/90">
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-signal-strong bg-signal-pale/90">
             <span className="flex items-center gap-2 rounded-full bg-panel px-5 py-3 text-[14px] font-semibold shadow-menu">
               <Upload size={18} /> Drop pictures or videos to add them
             </span>
@@ -1261,7 +1261,8 @@ function Counters({ items }: { items: { c: Channel; text: string }[] }) {
   const rows = [...new Set(items.map((x) => x.c.network))].map((net) => items.filter((x) => x.c.network === net).map((x) => ({ net, len: count(x.text), limit: limitOf(x.c) })).reduce((a, b) => (b.len - b.limit > a.len - a.limit ? b : a)));
   const tight = rows.reduce((a, b) => (b.limit - b.len < a.limit - a.len ? b : a));
   return (
-    <span className={`inline-flex items-center gap-1.5 px-1.5 text-[12px] tabular-nums ${tight.len > tight.limit ? "text-danger" : "text-muted"}`}>
+    <span className={`inline-flex items-center gap-2 px-1.5 font-mono text-[12px] ${tight.len > tight.limit ? "text-danger" : "text-muted"}`}>
+      <Meter value={tight.len / tight.limit} tone={tight.len > tight.limit ? "red" : undefined} className="w-[60px] max-sm:hidden" />
       <NetworkLogo id={tight.net} size={12} />
       {tight.len}/{tight.limit}
       {rows.length > 1 ? <HoverTip placement="top" text={rows.map((x) => `${networkOf(x.net).name} ${x.len}/${x.limit}`).join(", ")} wrap /> : null}
@@ -1275,7 +1276,7 @@ function TitleLine({ f, id, value, locked, onChange }: { f: NetworkField; id: st
   return (
     <div data-setting={id} className="flex items-center gap-3 border-b border-line px-4">
       <input aria-label={f.label} aria-required={f.required} value={value} readOnly={locked} placeholder={f.required ? f.label : `${f.label} (optional)`} onChange={(e) => onChange(e.target.value)} className="h-12 min-w-0 flex-1 bg-transparent text-[15px] font-medium tracking-[-0.01em] text-ink outline-none placeholder:font-normal placeholder:text-faint" />
-      {f.max && len > f.max * 0.7 ? <span className={`shrink-0 text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len}/{f.max}</span> : null}
+      {f.max && len > f.max * 0.7 ? <span className={`shrink-0 text-[13px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len}/{f.max}</span> : null}
     </div>
   );
 }
@@ -1315,7 +1316,7 @@ function MoreOptions({ fields, settings, open, onOpen, children }: { fields: Net
   const show = open || fields.some((f) => f.max && fieldLength(f, settings[f.key] ?? "") > f.max);
   return (
     <div className="flex flex-col gap-4">
-      <button type="button" aria-expanded={show} onClick={() => onOpen(!show)} className="flex h-8 w-fit max-w-full items-center gap-1.5 rounded-sm text-[12.5px] font-medium text-muted transition-colors hover:text-ink">
+      <button type="button" aria-expanded={show} onClick={() => onOpen(!show)} className="flex h-8 w-fit max-w-full items-center gap-1.5 rounded-sm text-[13px] font-medium text-muted transition-colors hover:text-ink">
         <SlidersHorizontal size={14} className="shrink-0" />
         More options
         {changed.length && !show ? <span className="min-w-0 truncate font-normal text-faint">{changed.join(", ")}</span> : null}
@@ -1342,9 +1343,9 @@ function WhenPick({ value, onChange, times, why }: { value: string; onChange: (v
         {d ? <span className="font-normal text-muted">{clock(d)}</span> : null}
       </Button>
       {open ? (
-        <Floating anchor={ref} placement="top-start" onClose={() => setOpen(false)} role="dialog" aria-label="Publish time" className="w-64 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
+        <Floating anchor={ref} placement="top-start" onClose={() => setOpen(false)} role="dialog" aria-label="Publish time" className="w-64 rounded-lg bg-panel p-1.5 text-[14px] shadow-menu">
           <input type="datetime-local" autoFocus aria-label="Date and time" value={value} onChange={(e) => onChange(e.target.value)} className={`${inputLook} w-full`} />
-          {times.length ? <p className="px-2.5 pt-3 pb-1 text-[11.5px] font-medium text-faint">{why}</p> : null}
+          {times.length ? <p className="px-2.5 pt-3 pb-1 text-[12px] font-medium text-faint">{why}</p> : null}
           {times.map((t) => {
             const on = value === localValue(t);
             return (
@@ -1417,7 +1418,7 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
                     <Images />
                   </IconButton>
                   <span className="flex-1" />
-                  {limit !== null ? <span className={`px-1.5 text-[12px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>{len}/{limit}</span> : null}
+                  {limit !== null ? <span className={`px-1.5 text-[13px] tabular-nums ${len > limit ? "text-danger" : "text-muted"}`}>{len}/{limit}</span> : null}
                   <IconButton label="Remove from thread" align="end" onClick={() => onChange(parts.filter((_, j) => j !== i))}>
                     <Trash2 />
                   </IconButton>
@@ -1425,9 +1426,9 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
               ) : null}
             </div>
             {picking === i ? (
-              <div className="rounded-lg bg-paper p-3 shadow-track">
+              <div className="rounded-md bg-shell-deep p-3">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[13px] font-medium">Library</span>
+                  <span className="text-[14px] font-medium">Library</span>
                   <IconButton label="Close" align="end" className="-my-1 -mr-1.5" onClick={() => setPicking(null)}>
                     <X />
                   </IconButton>
@@ -1442,7 +1443,7 @@ function ThreadEditor({ parts, onChange, limit, library, locked, onUpload }: { p
                         <button key={m.id} type="button" onClick={() => toggleFile(i, m.id)} className="relative">
                           <Thumb m={m} small />
                           {p.mediaIds.includes(m.id) ? (
-                            <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-signal text-on-signal">
+                            <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full px-fill text-on-signal">
                               <Check size={12} />
                             </span>
                           ) : null}
@@ -1509,7 +1510,7 @@ function TikTokConsent({ brand }: { brand: string }) {
     </a>
   );
   return (
-    <div className="flex flex-col gap-1 text-[12px] text-muted">
+    <div className="flex flex-col gap-1 text-[13px] text-muted">
       {brand === "own" ? <p>Your video will be labeled “Promotional content”.</p> : null}
       {brand === "branded" ? <p>Your video will be labeled “Paid partnership”.</p> : null}
       <p>
@@ -1524,15 +1525,15 @@ function TikTokConsent({ brand }: { brand: string }) {
 function TikTokCreator({ info }: { info: CreatorInfo | { error: string } | undefined }) {
   if (!info)
     return (
-      <div className="flex items-center gap-2 text-[12.5px] text-muted">
+      <div className="flex items-center gap-2 text-[13px] text-muted">
         <Loader /> TikTok account
       </div>
     );
-  if ("error" in info) return <p className="text-[12.5px] text-danger">{info.error}</p>;
+  if ("error" in info) return <p className="text-[13px] text-danger">{info.error}</p>;
   return (
     <div className="flex items-center gap-2.5">
       {info.avatar ? <Photo src={info.avatar} label="TikTok" size={28} /> : null}
-      <p className="text-[12.5px] text-muted">
+      <p className="text-[13px] text-muted">
         Posting as <span className="font-medium text-ink">{info.nickname}</span>
       </p>
     </div>

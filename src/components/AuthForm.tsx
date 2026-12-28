@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Badge, Button, Checkbox, Field, Input, LinkButton } from "./ui";
+import { Badge, Button, Checkbox, Field, Input, LinkButton, Meter } from "./ui";
 import { Loader } from "./Loader";
 import { CardNote, PublicCard, TOUCH, TOUCH_LINK } from "./PublicCard";
 import { keepPick } from "@/lib/planPick";
@@ -70,7 +70,7 @@ function GoogleLogo() {
   );
 }
 
-const METER = ["", "bg-danger", "bg-warning", "bg-signal", "bg-success"];
+const METER = [undefined, "red", "amber", undefined, "green"] as const;
 
 /** A password box with show/hide and a Caps Lock warning; `meter` adds the strength bar for a new password. Hidden again on send. */
 function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
@@ -93,7 +93,7 @@ function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
       label={mode === "reset" ? "New password" : "Password"}
       aside={
         mode === "login" ? (
-          <Link href="/reset" className="-my-1 py-1 text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
+          <Link href="/reset" className="-my-1 py-1 text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline">
             Forgot password?
           </Link>
         ) : null
@@ -132,18 +132,14 @@ function PasswordField({ mode }: { mode: "login" | "signup" | "reset" }) {
         </button>
       </div>
       {caps ? (
-        <p role="status" className="text-[12px] text-warning">
+        <p role="status" className="text-[13px] text-warning">
           Caps Lock is on
         </p>
       ) : null}
       {meter ? (
         <div className="flex items-center gap-3">
-          <div className="flex flex-1 gap-1" aria-hidden>
-            {[1, 2, 3, 4].map((n) => (
-              <span key={n} className={`h-1 flex-1 rounded-full ${value && n <= s.score ? METER[s.score] : "bg-line"}`} />
-            ))}
-          </div>
-          <span className="shrink-0 text-right text-[12px] text-muted" aria-live="polite">
+          <Meter value={value ? s.score / 4 : 0} tone={METER[s.score]} className="flex-1" />
+          <span className="shrink-0 text-right text-[13px] text-muted" aria-live="polite">
             {value ? s.label : "8+ characters"}
           </span>
         </div>
@@ -178,11 +174,11 @@ function CheckInbox({ email, next, siteKey }: { email: string; next?: string; si
         {next ? <input type="hidden" name="next" value={next} /> : null}
         {siteKey ? <Turnstile siteKey={siteKey} round={round} /> : null}
         {state.error ? (
-          <p role="alert" className="text-[12px] text-danger">
+          <p role="alert" className="text-[13px] text-danger">
             {state.error}
           </p>
         ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[13px]">
           <Link href={`/signup${next ? `?${new URLSearchParams({ next })}` : ""}`} className={`text-muted underline-offset-2 hover:text-ink hover:underline ${TOUCH_LINK}`}>
             Use a different email
           </Link>
@@ -252,7 +248,7 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
           />
         </Field>
         {checked.error ? (
-          <p role="alert" className="text-[12px] text-danger">
+          <p role="alert" className="text-[13px] text-danger">
             {checked.error}
           </p>
         ) : null}
@@ -267,11 +263,11 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
         {next ? <input type="hidden" name="next" value={next} /> : null}
         {siteKey ? <Turnstile siteKey={siteKey} round={round} /> : null}
         {again.error ? (
-          <p role="alert" className="text-[12px] text-danger">
+          <p role="alert" className="text-[13px] text-danger">
             {again.error}
           </p>
         ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-[13px]">
           <Link href={`/login/link${keep}`} className={`text-muted underline-offset-2 hover:text-ink hover:underline ${TOUCH_LINK}`}>
             Use a different email
           </Link>
@@ -320,7 +316,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
   // Once the email is on its way, the title says what to do next; the note under it says where it went.
   const [title, sub] = state.sent ? ["Check your email.", undefined] : mode === "mfa" ? ["Two-factor sign-in.", backup ? "Enter a backup code." : "Enter the code from your app."] : TITLES[mode];
   return (
-    <PublicCard title={title} sub={sub}>
+    <PublicCard title={title} sub={sub} aside={mode === "login" || mode === "signup" || mode === "link"}>
       {state.sent && mode === "signup" ? (
         <CheckInbox email={typed.trim()} next={next} siteKey={key} />
       ) : state.sent && mode === "link" ? (
@@ -341,7 +337,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
                   {lastTag("google")}
                 </Button>
               </form>
-              <div className="my-3 flex items-center gap-2 text-[12px] text-muted">
+              <div className="my-3 flex items-center gap-2 text-[13px] text-muted">
                 <span className="h-px flex-1 bg-line" />
                 or
                 <span className="h-px flex-1 bg-line" />
@@ -362,7 +358,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
                 <Field label="Name">
                   <Input name="name" autoComplete="name" required className={TOUCH} />
                 </Field>
-                <Field label="Company" aside={<span className="text-[12px] text-muted">Optional</span>}>
+                <Field label="Company" aside={<span className="text-[13px] text-muted">Optional</span>}>
                   <Input name="company" autoComplete="organization" className={TOUCH} />
                 </Field>
               </>
@@ -371,7 +367,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
               <Field
                 label={backup ? "Backup code" : "Code"}
                 aside={
-                  <button type="button" onClick={() => setBackup(!backup)} className="-my-1 py-1 text-[12px] text-muted underline-offset-2 hover:text-ink hover:underline">
+                  <button type="button" onClick={() => setBackup(!backup)} className="-my-1 py-1 text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline">
                     {backup ? "Use your app" : "Use a backup code"}
                   </button>
                 }
@@ -393,7 +389,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
               <Field label="Email">
                 <Input name="email" type="email" autoComplete={mode === "signup" ? "email" : "username"} autoCapitalize="none" spellCheck={false} value={typed} onChange={(e) => setTyped(e.target.value)} required className={TOUCH} />
                 {typo ? (
-                  <p className="text-[12px] text-muted">
+                  <p className="text-[13px] text-muted">
                     Did you mean{" "}
                     <button type="button" onClick={() => setTyped(typo)} className="font-medium break-all text-ink underline-offset-2 hover:underline">
                       {typo}
@@ -405,7 +401,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
             ) : null}
             {mode === "login" || mode === "signup" || mode === "reset" ? <PasswordField mode={mode} /> : null}
             {mode === "signup" && policiesPublished() ? (
-              <label className="flex items-start gap-2 text-[12px] leading-relaxed text-muted">
+              <label className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
                 <Checkbox checked={agree} onChange={setAgree} label="I agree to the Terms, Privacy Policy and Data Processing Agreement" className="mt-0.5" />
                 <input type="hidden" name="agree" value={agree ? "yes" : ""} />
                 <span>
@@ -426,7 +422,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
             ) : null}
             {siteKey ? <Turnstile siteKey={siteKey} round={round} /> : null}
             {state.error ? (
-              <p role="alert" className="text-[12px] text-danger">
+              <p role="alert" className="text-[13px] text-danger">
                 {state.error}
               </p>
             ) : null}
@@ -439,13 +435,13 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
         </>
       )}
       {mode === "reset" ? null : (
-        <p className="mt-4 text-center text-[12px] text-muted max-sm:mt-2">
+        <p className="mt-5 text-[14px] text-muted max-sm:mt-2">
           {mode === "mfa" ? (
             <button type="submit" form="mfa-sign-out" className={`${footLink} ${TOUCH_LINK}`}>
               Sign out
             </button>
           ) : mode === "login" ? (
-            <span className="flex flex-col items-center gap-2 max-sm:gap-0">
+            <span className="flex flex-col items-start gap-2 max-sm:gap-0">
               <Link href={`/login/link${keep}`} className={`${footLink} ${TOUCH_LINK}`}>
                 Email me a sign-in link
               </Link>
@@ -475,4 +471,4 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
   );
 }
 
-const footLink = "font-medium text-ink underline underline-offset-2";
+const footLink = "text-ink underline decoration-line-strong decoration-1 underline-offset-4 hover:text-signal-ink hover:decoration-signal";

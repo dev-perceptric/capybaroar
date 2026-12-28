@@ -30,14 +30,18 @@ const ITEMS: { href: string; label: string; icon: React.ReactNode; client?: bool
   { href: "/bio", label: "Link in bio", icon: <Link2 /> },
 ];
 
-// Sidebar links sit on the gray shell, like Claritia's rail: no group titles, the open page a white chip on a soft ring
-// with a medium label and its icon on a small yellow square. Notifications and Settings are at the bottom, above the
-// account.
+// The sidebar is ruled off from the page by one hairline, with a plus where the lines cross. Each link has its icon in a
+// small square: white when closed, dithered yellow when open, like the routes on the homepage. Notifications and Settings
+// are at the bottom, above the account.
 // On a computer the sidebar collapses to icons (`rail:` classes, set by data-rail on <html>): RailScript in the app
 // layout sets it from localStorage before the first paint, so a collapsed sidebar never opens wide first.
-const item = "group relative flex h-8 shrink-0 items-center max-md:h-11 gap-2 rounded-md px-2 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-instant)] rail:w-9 rail:justify-center rail:self-center rail:px-0 [&_svg]:size-4";
-const itemOn = "bg-panel font-medium text-ink shadow-chip";
-const itemOff = "text-body hover:bg-hover hover:text-ink";
+const item = "group relative flex h-[38px] shrink-0 items-center max-md:h-11 gap-3 rounded-md px-2 text-[14px] whitespace-nowrap transition-[background-color,color] duration-[var(--duration-instant)] rail:w-10 rail:justify-center rail:self-center rail:px-0 [&_svg]:size-4";
+/** The square an icon sits in. */
+const tile = "flex size-[26px] shrink-0 items-center justify-center rounded-[3px] transition-colors duration-[var(--duration-instant)] [&_svg]:size-[15px]";
+const tileOn = "px-fill text-on-signal";
+const tileOff = "bg-panel text-muted shadow-chip group-hover:text-ink";
+const itemOn = "text-ink";
+const itemOff = "text-muted hover:text-ink";
 
 const RAIL_KEY = "capybaroar:sidebar";
 const railOn = () => document.documentElement.dataset.rail === "collapsed";
@@ -79,7 +83,7 @@ function Count({ value }: { value: number | Promise<number> }) {
   return (
     <span
       aria-label={`${count} open`}
-      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-signal px-1.5 text-[11px] leading-none font-medium text-on-signal tabular-nums rail:absolute rail:-top-1 rail:-right-1.5 rail:h-4 rail:min-w-4 rail:px-1 rail:text-[10px]"
+      className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center bg-signal px-1.5 font-mono text-[12px] leading-none tracking-normal text-on-signal rail:absolute rail:-top-0.5 rail:-right-0.5 rail:h-4 rail:min-w-4 rail:px-1 rail:text-[11px]"
     >
       {count > 99 ? "99+" : count}
     </span>
@@ -101,7 +105,7 @@ function NavLink({ href, label, icon, count, locked = false }: { href: string; l
   }, [on]);
   return (
     <Link ref={ref} href={href} prefetch={warm ? true : null} onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)} aria-current={on ? "page" : undefined} className={`${item} ${on ? itemOn : itemOff}`}>
-      <span className={`-ml-0.5 flex size-5 shrink-0 items-center justify-center rounded-xs rail:ml-0 [&_svg]:size-3.5 ${on ? "bg-signal text-on-signal [&_svg]:stroke-[2.25]" : "text-muted group-hover:text-ink"}`}>{icon}</span>
+      <span className={`${tile} ${on ? tileOn : tileOff}`}>{icon}</span>
       <span className="rail:sr-only">{label}</span>
       {count !== undefined ? (
         <Suspense fallback={null}>
@@ -125,14 +129,14 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
   const locks = new Set(plan.ahead.flatMap((p) => p.perks.map((k) => k.key)));
   const more = canUpgrade && plan.ahead.length ? <NavLink href={MORE} label="More to try" icon={<Sparkles />} /> : null;
   return (
-    <aside className="flex shrink-0 flex-col gap-2 border-b border-line px-3 pt-2.5 pb-2 md:w-[240px] md:gap-3 md:border-b-0 md:pt-4 md:pb-3 rail:w-[60px] rail:px-2">
+    <aside className="relative z-10 flex shrink-0 flex-col gap-2 border-b border-line bg-paper px-3 pt-2.5 pb-2 md:w-[244px] md:gap-3 md:border-r md:border-b-0 md:pt-0 md:pb-3 rail:w-[64px] rail:px-2">
       {/* The logo, then the brand. On a phone they share one row with the stacked mark; on a computer the wordmark
           sits above the brand, and the collapsed sidebar shows the stacked mark alone. */}
       <div className="flex items-center gap-2 md:flex-col md:items-stretch md:gap-3">
-        <div className="flex shrink-0 items-center justify-between rail:justify-center">
-          <Link href="/calendar" aria-label="Capybaroar" className="flex h-9 shrink-0 items-center rounded-md px-1 rail:justify-center rail:px-0">
-            <Logo variant="stacked" title="" className="size-9 md:hidden rail:block rail:size-11" />
-            <Logo variant="wordmark" title="" className="hidden h-[22px] w-auto md:block rail:hidden" />
+        <div className="flex shrink-0 items-center justify-between md:plus-r md:-mx-3 md:h-[68px] md:border-b md:border-line md:pr-3 md:pl-4 rail:-mx-2 rail:justify-center rail:px-0">
+          <Link href="/calendar" aria-label="Capybaroar" className="flex h-9 shrink-0 items-center rounded-md rail:justify-center">
+            <Logo variant="stacked" title="" className="size-9 md:hidden rail:block" />
+            <Logo variant="wordmark" title="" className="hidden h-[23px] w-auto md:block rail:hidden" />
           </Link>
           <span className="hidden md:flex rail:hidden">
             <IconButton label="Collapse sidebar" align="end" onClick={toggleRail}>
@@ -142,7 +146,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
         </div>
         <BrandSwitcher s={switcher} workspace={workspace} />
       </div>
-      <nav aria-label="Main" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:mx-0 md:min-h-0 md:flex-1 md:flex-col md:gap-0.5 md:overflow-y-auto md:px-0 md:pt-2 md:pb-0">
+      <nav aria-label="Main" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] md:mx-0 md:min-h-0 md:flex-1 md:flex-col md:gap-0.5 md:overflow-y-auto md:px-0 md:pt-1 md:pb-0">
         {ITEMS.filter((n) => switcher.role !== "client" || n.client).map((n) => (
           <NavLink key={n.href} href={n.href} label={n.label} icon={n.icon} count={n.href === "/inbox" ? inbox : undefined} locked={!!n.perk && locks.has(n.perk)} />
         ))}
@@ -162,13 +166,13 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
           <NotificationBell initial={bell} brand={switcher.brand} rail={rail} className={`${item} ${itemOff}`} />
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
         </div>
-        <div className="flex items-center gap-2 border-t border-line px-1 pt-3 rail:flex-col rail:px-0">
+        <div className="flex items-center gap-2 -mx-3 border-t border-line px-4 pt-3 rail:mx-0 rail:flex-col rail:px-0">
           <span title={rail ? `${name}, ${email}` : undefined} className="flex">
             <Avatar label={name} size={28} />
           </span>
           <div className="min-w-0 flex-1 rail:hidden">
-            <p className="truncate text-[13px] font-medium">{name}</p>
-            <p className="truncate text-[11px] text-faint">{email}</p>
+            <p className="truncate text-[14px] font-medium">{name}</p>
+            <p className="truncate text-[13px] text-muted">{email}</p>
           </div>
           <form action={signOut}>
             <IconButton type="submit" label="Sign out" tip="top" align="end">
@@ -187,7 +191,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
   );
 }
 
-const MENU = "min-w-56 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu";
+const MENU = "min-w-56 rounded-lg bg-panel p-1.5 text-[14px] shadow-menu";
 const ROW = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover";
 /** More brands than this, and the menu gets a search box. */
 const SEARCH_FROM = 8;
@@ -202,7 +206,7 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
   const manager = s.role === "owner" || s.role === "admin";
   if (!manager && s.brands.length < 2 && s.workspaces.length < 2)
     return (
-      <p className="flex h-9 min-w-0 flex-1 items-center px-1 text-[13px] font-semibold md:flex-none rail:hidden" title={workspace}>
+      <p className="flex h-9 min-w-0 flex-1 items-center text-[14px] font-medium md:flex-none rail:hidden" title={workspace}>
         <span className="truncate">{workspace}</span>
       </p>
     );
@@ -231,7 +235,7 @@ function BrandSwitcher({ s, workspace }: { s: Switcher; workspace: string }) {
           setOpen(!open);
         }}
         title={`${workspace}: ${current?.name ?? "All brands"}`}
-        className="flex h-9 w-full items-center gap-2 rounded-md bg-panel px-3 text-left text-[13px] font-medium shadow-chip transition-shadow hover:shadow-pill aria-expanded:shadow-focus disabled:opacity-60 rail:size-9 rail:justify-center rail:px-0"
+        className="flex h-10 w-full items-center gap-2 rounded-md bg-panel px-3 text-left text-[14px] shadow-outline transition-shadow hover:shadow-input-hover aria-expanded:shadow-focus disabled:opacity-60 rail:size-10 rail:justify-center rail:px-0"
       >
         {/* The collapsed sidebar has room for one letter. */}
         <span aria-hidden="true" className="hidden rail:block">

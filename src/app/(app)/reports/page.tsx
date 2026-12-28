@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import { Page } from "@/components/ui";
 import { LockedTool } from "@/components/Perks";
 import { ReportsView } from "@/components/ReportsView";
@@ -15,7 +14,7 @@ export default async function ReportsPage() {
   if (!plan.reports) {
     const perk = (await planView(ctx.workspaceId)).ahead.flatMap((p) => p.perks).find((p) => p.key === "reports")!;
     return (
-      <Page icon={<FileText />} title="Reports">
+      <Page title="Reports">
         <LockedTool perk={perk} canUpgrade={canManage(ctx.role)} />
       </Page>
     );

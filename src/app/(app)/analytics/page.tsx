@@ -1,4 +1,3 @@
-import { BarChart3 } from "lucide-react";
 import { LinkButton, Page } from "@/components/ui";
 import { ToolIntro } from "@/components/ToolIntro";
 import { AnalyticsView } from "@/components/AnalyticsView";
@@ -15,7 +14,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const channels = await listChannels(ctx.workspaceId, ctx.scope);
   if (!channels.length)
     return (
-      <Page icon={<BarChart3 />} title="Analytics">
+      <Page title="Analytics">
         <ToolIntro
           figure="plot"
           title="See how your posts do"
@@ -29,7 +28,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   const channel = channels.some((c) => c.id === q.channel) ? q.channel! : null;
   const data = await analytics(ctx.workspaceId, ctx.timezone, days, channel ?? (ctx.scope ? channels.map((c) => c.id) : null));
   return (
-    <Page icon={<BarChart3 />} title="Analytics" flush>
+    <Page title="Analytics" flush>
       <AnalyticsView data={data} channels={channels} channel={channel} timezone={ctx.timezone} />
     </Page>
   );

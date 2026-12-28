@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, CalendarDays, ChartColumn, Check, ChevronDown, Coins, CreditCard, Download, FileText, Gauge, Image as Picture, Layers, Link2, MessageCircle, RefreshCw, Send, Users } from "lucide-react";
-import { Badge, Button, CardHead, LinkButton, Panel, Row, RowIcon, Segmented, Switch, late } from "./ui";
+import { Badge, Button, CardHead, LinkButton, Panel, Row, RowIcon, Segmented, Switch } from "./ui";
+import { PixelField } from "./PixelField";
 import { Hairline } from "./Hairline";
 import { Select } from "./Select";
 import { Loader } from "./Loader";
@@ -79,11 +80,11 @@ export function BillingSection({ info }: { info: BillingInfo }) {
       {paid ? credits : null}
       <section aria-labelledby="plans-title" id="plans" className="flex scroll-mt-6 flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 id="plans-title" className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">
+          <h3 id="plans-title" className="text-[27px] leading-tight">
             {paid ? "Plans" : "Pick your plan"}
           </h3>
           <div className="flex items-center gap-2.5">
-            <Badge tone="yellow">Save 20% yearly</Badge>
+            <Badge tone="brand">Save 20% yearly</Badge>
             <Segmented
               size="sm"
               label="Billing period"
@@ -96,9 +97,9 @@ export function BillingSection({ info }: { info: BillingInfo }) {
             />
           </div>
         </div>
-        <div className={`grid gap-4 ${info.plans.length > 3 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+        <div className={`grid gap-px overflow-hidden rounded-lg bg-line shadow-card ${info.plans.length > 3 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
           {info.plans.map((p, i) => (
-            <PlanBox key={p.id} info={info} p={p} below={info.plans[i - 1]} i={i} star={!info.paying && p.id === picked} interval={interval} extra={extra} setExtra={setExtra} busy={busy} run={run} />
+            <PlanBox key={p.id} info={info} p={p} below={info.plans[i - 1]} star={!info.paying && p.id === picked} interval={interval} extra={extra} setExtra={setExtra} busy={busy} run={run} />
           ))}
         </div>
       </section>
@@ -113,18 +114,21 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
   const days = `${info.trialDays} ${info.trialDays === 1 ? "day" : "days"}`;
   const [lead, rest] = ended ? ["Your trial has ended.", "Pick a plan to keep posting."] : info.trialDays > 0 ? [`${days} left`, `on your ${info.own.name} trial.`] : ["You're on", `${info.own.name}.`];
   return (
-    <header className="rise flex flex-col items-center gap-x-8 rounded-2xl bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-3 sm:pr-6 sm:pl-9">
+    <header data-field="" className="rise relative flex flex-col items-center gap-x-8 overflow-hidden rounded-lg bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-3 sm:pr-6 sm:pl-9 [&>*]:relative">
+      <span aria-hidden="true" className="absolute! inset-0 max-sm:hidden">
+        <PixelField />
+      </span>
       <div className="min-w-0 flex-1 max-sm:order-2 max-sm:text-center">
         {info.status === "past_due" ? (
           <div className="mb-3 flex max-sm:justify-center">
             <Badge tone="red">Payment due</Badge>
           </div>
         ) : null}
-        <h2 className="text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
+        <h2 className="text-[38px] leading-[1.1] text-balance">
           {info.paying ? <span className="text-muted">{lead}</span> : lead} {info.paying ? rest : <span className="text-muted">{rest}</span>}
         </h2>
         {info.paying && info.periodEnd ? (
-          <p className="mt-2.5 text-[13px] text-muted">
+          <p className="mt-2.5 text-[14px] text-muted">
             {info.interval === "year" ? "Yearly" : "Monthly"}, renews {fmtDate(info.periodEnd, { year: true })}
           </p>
         ) : null}
@@ -159,7 +163,7 @@ function has(p: PlanCard) {
 }
 
 /** One plan: its price, the button, the accounts, the credits to add with minus and plus, and what comes with it. */
-function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run }: { info: BillingInfo; p: PlanCard; below?: PlanCard; i: number; star: boolean; interval: "month" | "year"; extra: number; setExtra: (credits: number) => void; busy: string | null; run: (key: string, path: string, body?: object) => Promise<void> }) {
+function PlanBox({ info, p, below, star, interval, extra, setExtra, busy, run }: { info: BillingInfo; p: PlanCard; below?: PlanCard; star: boolean; interval: "month" | "year"; extra: number; setExtra: (credits: number) => void; busy: string | null; run: (key: string, path: string, body?: object) => Promise<void> }) {
   const current = p.id === info.plan && info.paying;
   const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
   const get = info.ready && info.canManage && !current && higher;
@@ -170,16 +174,16 @@ function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run
   // Adding credits is part of picking a plan; people who pay already add them above.
   const adds = get && !info.paying;
   return (
-    <div style={late(i)} className={`rise flex flex-col rounded-2xl p-5 ${star ? "bg-signal-pale shadow-picked" : "bg-panel shadow-card"}`}>
+    <div className={`flex flex-col bg-panel p-6 ${star ? "dash-l" : ""}`}>
       <div className="flex min-h-5 items-center justify-between gap-2">
-        <span className="text-[16px] font-semibold tracking-[-0.01em]">{p.name}</span>
-        {current ? <Badge>Current</Badge> : star ? <Badge tone="yellow">{p.id === "pro" ? "Recommended" : "Your pick"}</Badge> : null}
+        <span className="text-[15px]">{p.name}</span>
+        {current ? <Badge>Current</Badge> : star ? <Badge tone="brand">{p.id === "pro" ? "Recommended" : "Your pick"}</Badge> : null}
       </div>
-      <div className="mt-3 text-[40px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
+      <div className="mt-3 text-[46px] leading-none font-serif font-light tracking-[-0.03em] tabular-nums">
         ${fmtNum(year ? p.yearly / 12 : p.price)}
-        <span className="text-[13px] font-normal tracking-normal text-muted"> / month</span>
+        <span className="font-sans text-[14px] font-normal tracking-normal text-muted"> / month</span>
       </div>
-      <p className="mt-2 text-[12px] text-muted tabular-nums">
+      <p className="mt-2 font-mono text-[12px] text-muted">
         {year ? `$${fmtNum(p.yearly)} billed yearly` : "Billed monthly"}
         {adds && pack ? <span className="font-medium text-ink"> + ${pack.price} once</span> : null}
       </p>
@@ -196,18 +200,18 @@ function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run
         </Button>
       ) : null}
       <p className="mt-5">
-        <span className="border-b-2 border-signal pb-0.5 text-[17px] font-semibold tracking-[-0.02em]">{many(p.channels, "channel", "channels")}</span>
+        <span className="font-serif text-[21px] font-light tracking-[-0.02em]">{many(p.channels, "channel", "channels")}</span>
       </p>
       {adds ? (
         <div className="mt-3.5 flex items-center justify-between gap-2">
-          <span className="min-w-0 text-[13px] font-medium" aria-live="polite">
+          <span className="min-w-0 text-[14px] font-medium" aria-live="polite">
             {pack ? `${fmtNum(pack.credits)} AI credits` : "Add AI credits"}
-            <span className="block text-[12px] font-normal text-muted">{pack ? `$${pack.price} once, rolls over` : "Pay as you go"}</span>
+            <span className="block text-[13px] font-normal text-muted">{pack ? `$${pack.price} once, rolls over` : "Pay as you go"}</span>
           </span>
           <Stepper label="credits" down={at < 0 || busy ? undefined : () => setExtra(PACKS[at - 1]?.credits ?? 0)} up={at >= PACKS.length - 1 || busy ? undefined : () => setExtra(PACKS[at + 1].credits)} />
         </div>
       ) : null}
-      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 border-y border-dashed border-line-strong py-3 text-[13px] text-body [&_svg]:size-3.5 [&_svg]:text-muted">
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 border-y border-line py-3 text-[14px] text-body [&_svg]:size-3.5 [&_svg]:text-muted">
         <span className="flex items-center gap-1.5">
           <Users />
           {p.members === 1 ? "Just you" : many(p.members, "person", "people")}
@@ -217,8 +221,8 @@ function PlanBox({ info, p, below, i, star, interval, extra, setExtra, busy, run
           {many(p.brands, "brand", "brands")}
         </span>
       </p>
-      {below ? <p className="mt-4 text-[13px] font-semibold">Everything in {below.name}, plus:</p> : null}
-      <ul className="mt-4 flex flex-col gap-3 text-[13px] text-body">
+      {below ? <p className="mt-4 text-[14px]">Everything in {below.name}, plus:</p> : null}
+      <ul className="mt-4 flex flex-col gap-3 text-[14px] text-body">
         {p.aiCredits ? (
           <Has icon={<Coins />}>{fmtNum(p.aiCredits)} credits/month</Has>
         ) : null}
@@ -276,14 +280,14 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
     <section aria-labelledby="credits-title" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
-          <h3 id="credits-title" className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">
+          <h3 id="credits-title" className="text-[27px] leading-tight">
             Credits for pictures, videos and voices
           </h3>
-          <p className="mt-1 text-[13px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines. Pay as you go, and unused credits roll over.</p>
+          <p className="mt-1 text-[14px] text-muted">FLUX, Kling, Veo, ElevenLabs and more: {info.engines} AI engines. Pay as you go, and unused credits roll over.</p>
         </div>
         {paid || trial || c.waiting ? (
-          <p className="text-[13px] text-muted">
-            <span className={`mr-1.5 text-[24px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.left + c.waiting > 0 ? "text-ink" : "text-danger"}`}>{fmtNum(c.waiting || c.left)}</span>
+          <p className="text-[14px] text-muted">
+            <span className={`mr-1.5 text-[32px] leading-none font-serif font-light tracking-[-0.03em] tabular-nums ${c.left + c.waiting > 0 ? "text-ink" : "text-danger"}`}>{fmtNum(c.waiting || c.left)}</span>
             credits {c.waiting ? "waiting for you" : "left"}
             {c.refillAt ? `, refills ${fmtDate(c.refillAt)}` : ""}
           </p>
@@ -293,9 +297,9 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
         <div className="grid items-center gap-x-8 gap-y-5 p-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <Amounts name="pack" value={pick} onChange={setPick} disabled={!buy || !!busy} />
           <div className="flex flex-col gap-3">
-            <p className="text-[30px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+            <p className="text-[38px] leading-none font-serif font-light tracking-[-0.03em] tabular-nums">
               {fmtNum(chosen.credits)}
-              <span className="text-[13px] font-normal tracking-normal text-muted"> credits</span>
+              <span className="font-sans text-[14px] font-normal tracking-normal text-muted"> credits</span>
             </p>
             <Makes credits={chosen.credits} />
             {buy ? (
@@ -306,7 +310,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
             ) : null}
           </div>
         </div>
-        <p className="px-5 pb-5 text-[12px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? `Your trial comes with ${TRIAL_CREDITS} free. Credits you buy roll over each month, for up to 12 months, and need a plan after your trial.` : "Unused credits roll over to next month, for up to 12 months."}</p>
+        <p className="px-5 pb-5 text-[13px] text-muted">{!buy ? (c.waiting ? "Pick a plan to use your credits." : "You can buy credits once you're on a plan.") : trial ? `Your trial comes with ${TRIAL_CREDITS} free. Credits you buy roll over each month, for up to 12 months, and need a plan after your trial.` : "Unused credits roll over to next month, for up to 12 months."}</p>
         {buy && paid ? (
           <Row
             className="border-t border-line px-5 py-3"
@@ -344,7 +348,7 @@ function Credits({ info, paid, busy, run }: { info: BillingInfo; paid: boolean; 
   );
 }
 
-const HEAD = "border-b border-line text-left text-[12px] text-muted";
+const HEAD = "border-b border-line text-left text-[13px] text-muted";
 const TH = "h-10 px-4 font-medium whitespace-nowrap";
 const TD = "px-4 py-2.5";
 const FIRST = 10;
@@ -370,7 +374,7 @@ function History({ rows }: { rows: BillingInfo["history"] }) {
         </LinkButton>
       </CardHead>
       <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[600px] text-[13px]">
+        <table className="w-full min-w-[600px] text-[14px]">
           <thead>
             <tr className={HEAD}>
               <th className={TH}>Date</th>

@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Clapperboard, ChartColumn, ArrowUp, AudioLines, Bot, CalendarCheck, CalendarDays, Check, ChevronDown, Coins, Copy, History, Image as ImageIcon, Link2, Megaphone, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { Clapperboard, ChartColumn, ArrowUp, AudioLines, CalendarCheck, CalendarDays, Check, ChevronDown, Coins, Copy, History, Image as ImageIcon, Link2, Megaphone, PanelLeftOpen, Paperclip, Plus, RotateCcw, Sparkles, TrendingUp, Video, X } from "lucide-react";
 import { Button, Chip, Empty, IconButton, Page, late } from "./ui";
 import { TopUp } from "./TopUp";
 import { Loader } from "./Loader";
 import { PlanLock } from "./Perks";
 import { Logo } from "./Logo";
+import { PixelField } from "./PixelField";
 import { Hairline } from "./Hairline";
 import { Floating } from "./Floating";
 import { VideoTile } from "./MediaThumb";
@@ -218,15 +219,15 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
     <div className="mx-auto w-full max-w-[760px]">
       {/* Out of credits: the way to add more sits right where they were typing. */}
       {out && credits?.canBuy && !busy ? (
-        <section aria-label="Add credits" className="rise mb-3 rounded-2xl bg-panel p-5 shadow-card">
-          <h3 className="text-center text-[18px] leading-tight font-semibold tracking-[-0.02em] text-balance">{credits.left < AGENT_MIN ? (credits.free ? "That was the last of your free credits." : "You're out of credits.") : "This one needs a few more credits."}</h3>
-          <p className="mt-1 mb-4 text-center text-[13px] text-muted">Add some and keep going. Your message stays here.</p>
+        <section aria-label="Add credits" className="rise mb-3 rounded-lg bg-panel p-5 shadow-card">
+          <h3 className="text-center text-[22px] leading-tight text-balance">{credits.left < AGENT_MIN ? (credits.free ? "That was the last of your free credits." : "You're out of credits.") : "This one needs a few more credits."}</h3>
+          <p className="mt-1 mb-4 text-center text-[14px] text-muted">Add some and keep going. Your message stays here.</p>
           <TopUp chat={chatId} trial={credits.free} onLeave={keepDraft} />
         </section>
       ) : null}
       <div className="relative z-10">{composer}</div>
       {credits && !(out && credits.canBuy) && (empty || credits.left < LOW) ? (
-        <div className={`-mt-4 flex items-center justify-between gap-3 rounded-b-2xl px-4 pt-6 pb-2 text-[12.5px] ${credits.free ? "bg-signal-soft text-on-signal" : "bg-paper-deep text-body"}`}>
+        <div className={`-mt-4 flex items-center justify-between gap-3 rounded-b-lg px-4 pt-6 pb-2 text-[13px] ${credits.free ? "bg-signal-soft text-signal-ink" : "bg-paper-deep text-body"}`}>
           <span className="flex min-w-0 items-center gap-2 tabular-nums">
             <Coins size={14} className="shrink-0" />
             <span className="truncate font-medium">{leftLine(credits)}</span>
@@ -251,7 +252,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
           aria-expanded={adding}
           aria-label={`${credits.left.toLocaleString("en-US")} credits left${credits.canBuy ? ". Add credits" : ""}`}
           onClick={() => setAdding(!adding)}
-          className="inline-flex h-7 items-center gap-1.5 rounded-full bg-panel px-2.5 text-[12px] font-medium text-ink tabular-nums shadow-chip transition-shadow duration-[var(--duration-fast)] enabled:hover:shadow-pill"
+          className="inline-flex h-7 items-center gap-1.5 rounded-full bg-panel px-2.5 text-[13px] font-medium text-ink tabular-nums shadow-chip transition-shadow duration-[var(--duration-fast)] enabled:hover:shadow-pill"
         >
           <Coins size={14} className="text-muted" />
           {credits.left.toLocaleString("en-US")}
@@ -262,7 +263,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
         <Floating anchor={coinBtn} placement="bottom-end" gap={8} onClose={() => setAdding(false)} role="dialog" aria-label="Add credits" className="w-[360px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-4 shadow-menu">
           <p className="mb-4 flex items-baseline justify-between text-[14px] font-semibold tracking-[-0.01em]">
             Add credits
-            <span className="text-[12px] font-normal tracking-normal text-muted tabular-nums">{leftLine(credits)}</span>
+            <span className="text-[13px] font-normal tracking-normal text-muted tabular-nums">{leftLine(credits)}</span>
           </p>
           <TopUp chat={chatId} trial={credits.free} onLeave={keepDraft} />
         </Floating>
@@ -294,13 +295,14 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
     <div className="flex h-full min-h-0">
       <ChatPanel />
       <div className="min-w-0 flex-1">
-        <Page icon={<Bot />} title={title ?? "Agents"} actions={actions} onRename={rename} flush>
-          <div className="flex h-full min-h-0 flex-col bg-panel">
+        <Page title={title ?? "Agents"} actions={actions} onRename={rename} flush>
+          <div data-field="" className="relative flex h-full min-h-0 flex-col bg-paper">
+            {empty ? <PixelField /> : null}
             {empty ? (
-              <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="relative min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex min-h-full w-full max-w-[860px] flex-col items-center justify-center px-4 py-10">
-                  <Hairline name="keyboard" walk="once" className="max-w-[210px] max-sm:max-w-[170px]" />
-                  <h2 className="rise mt-1 text-center text-[36px] leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-ink max-sm:text-[28px]">What should we post this week?</h2>
+                  <Hairline name="branches" walk="loop" className="max-w-[260px] max-sm:max-w-[170px]" />
+                  <h2 className="rise mt-1 text-center text-[48px] leading-[1.08] text-balance text-ink max-sm:text-[34px]">What should we post this week?</h2>
                   <p className="mt-2.5 mb-7 text-center text-[15px] text-balance text-muted">{ai ? "Your posts written, pictured and scheduled." : "Your posts written and scheduled."}</p>
                   <div className="-mt-3 mb-5 flex justify-center empty:hidden">
                     <PlanLock perk="ai" />
@@ -317,12 +319,12 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                           requestAnimationFrame(() => document.getElementById("agent-box")?.focus());
                         }}
                         style={late(i)}
-                        className="rise flex min-w-0 flex-col items-start rounded-xl bg-panel p-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
+                        className="rise group flex min-w-0 flex-col items-start rounded-lg bg-panel p-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] hover:shadow-hover active:scale-[0.98]"
                       >
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-signal-soft text-on-signal [&_svg]:size-4">{s.icon}</span>
-                        <span className="mt-3 text-[14px] font-semibold tracking-[-0.01em] text-ink">{s.title}</span>
-                        <span className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-muted">{s.text}</span>
-                        {s.cost ? <span className="mt-auto pt-3 text-[11.5px] font-medium text-body tabular-nums">{s.cost}</span> : null}
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-[3px] bg-panel text-ink shadow-chip transition-colors duration-[var(--duration-instant)] group-hover:bg-signal group-hover:text-on-signal [&_svg]:size-4">{s.icon}</span>
+                        <span className="mt-3 font-serif text-[18px] leading-tight font-light tracking-[-0.02em] text-ink">{s.title}</span>
+                        <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-muted">{s.text}</span>
+                        {s.cost ? <span className="mt-auto pt-3 font-mono text-[12px] text-muted">{s.cost}</span> : null}
                       </button>
                     ))}
                   </div>
@@ -343,7 +345,7 @@ export function AgentChat({ chatId, title, messages, ai = false, credits = null 
                           <Avatar />
                           <span className="flex h-7 items-center gap-1" aria-label="Working">
                             {[0, 1, 2].map((d) => (
-                              <span key={d} className="size-1.5 animate-pulse rounded-full bg-faint" style={{ animationDelay: `${d * 150}ms` }} />
+                              <span key={d} className="size-1.5 animate-pulse bg-faint" style={{ animationDelay: `${d * 150}ms` }} />
                             ))}
                           </span>
                         </div>
@@ -392,12 +394,12 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
         e.preventDefault();
         onSend();
       }}
-      className="w-full rounded-2xl bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus"
+      className="w-full rounded-lg bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus"
     >
       {files.length ? (
         <div className="flex flex-wrap gap-1.5 px-3 pt-3">
           {files.map((f) => (
-            <span key={f.id} className="inline-flex h-7 max-w-56 items-center gap-1.5 rounded-full bg-paper pr-1 pl-2.5 text-[12px] text-ink shadow-chip">
+            <span key={f.id} className="inline-flex h-7 max-w-56 items-center gap-1.5 rounded-full bg-paper pr-1 pl-2.5 text-[13px] text-ink shadow-chip">
               <Paperclip size={12} className="shrink-0 text-muted" />
               <span className="truncate">{f.name}</span>
               <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((x) => x.id !== f.id))} className="flex size-5 items-center justify-center rounded-full text-muted hover:bg-hover hover:text-ink">
@@ -444,7 +446,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
             </Chip>
           ) : null}
           {error ? (
-            <p role="alert" className="min-w-0 pl-1 text-[12px] text-danger">
+            <p role="alert" className="min-w-0 pl-1 text-[13px] text-danger">
               {error}
             </p>
           ) : null}
@@ -455,7 +457,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
       </div>
       {open === "make" ? (
         <Floating anchor={makeBtn} placement="top-start" gap={8} onClose={() => setOpen(null)} role="listbox" className="w-[340px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-1.5 shadow-menu">
-          <p className="px-2 pt-1 pb-1.5 text-[11.5px] font-medium text-faint">Make</p>
+          <p className="px-2 pt-1 pb-1.5 text-[12px] font-medium text-faint">Make</p>
           {MAKES.map((m) => (
             <button
               key={m.value}
@@ -469,10 +471,10 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
               }}
               className="grid w-full grid-cols-[30px_minmax(0,1fr)_16px] items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover:bg-hover"
             >
-              <span className={`flex size-[30px] items-center justify-center rounded-md [&_svg]:size-4 ${m.value === make ? "bg-signal text-on-signal" : "bg-paper-deep text-ink"}`}>{MAKE_ICON[m.value]}</span>
+              <span className={`flex size-[30px] items-center justify-center rounded-[3px] [&_svg]:size-4 ${m.value === make ? "px-fill text-on-signal" : "bg-panel text-ink shadow-chip"}`}>{MAKE_ICON[m.value]}</span>
               <span>
-                <span className="block text-[13px] font-medium text-ink">{m.label}</span>
-                <span className="block text-[12px] text-muted">{m.line}</span>
+                <span className="block text-[14px] font-medium text-ink">{m.label}</span>
+                <span className="block text-[13px] text-muted">{m.line}</span>
               </span>
               {m.value === make ? <Check size={14} className="text-ink" /> : <span />}
             </button>
@@ -481,7 +483,7 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
       ) : null}
       {open === "model" && make !== "auto" ? (
         <Floating anchor={modelBtn} placement="top-start" gap={8} onClose={() => setOpen(null)} role="listbox" className="w-[320px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-1.5 shadow-menu">
-          <p className="px-2 pt-1 pb-1.5 text-[11.5px] font-medium text-faint">Model</p>
+          <p className="px-2 pt-1 pb-1.5 text-[12px] font-medium text-faint">Model</p>
           {[{ id: null as string | null, name: "Capy picks", line: "The best model for each request" }, ...modelsFor(make)].map((m) => (
             <button
               key={m.id ?? "auto"}
@@ -496,8 +498,8 @@ function Composer({ text, setText, files, setFiles, make, setMake, model, setMod
               className="grid w-full grid-cols-[minmax(0,1fr)_16px] items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover:bg-hover"
             >
               <span>
-                <span className="block text-[13px] font-medium text-ink">{m.name}</span>
-                <span className="block text-[12px] text-muted">{m.line}</span>
+                <span className="block text-[14px] font-medium text-ink">{m.name}</span>
+                <span className="block text-[13px] text-muted">{m.line}</span>
               </span>
               {m.id === model ? <Check size={14} className="text-ink" /> : <span />}
             </button>
@@ -522,8 +524,8 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
   return (
     <Floating anchor={anchor} placement="top-start" gap={8} onClose={onClose} className="w-[360px] max-w-[calc(100vw-32px)] rounded-xl bg-panel p-2.5 shadow-menu">
       <div className="mb-2 flex items-center justify-between px-0.5">
-        <span className="text-[13px] font-medium text-ink">Add from Media</span>
-        <Link href="/media" className="text-[12px] text-muted hover:text-ink">
+        <span className="text-[14px] font-medium text-ink">Add from Media</span>
+        <Link href="/media" className="text-[13px] text-muted hover:text-ink">
           Open Media
         </Link>
       </div>
@@ -542,7 +544,7 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
                 <img src={f.tile ?? f.thumb ?? ""} alt={f.name} loading="lazy" decoding="async" className="size-full object-cover" />
               )}
               {on(f) ? (
-                <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-signal text-on-signal">
+                <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full px-fill text-on-signal">
                   <Check size={12} />
                 </span>
               ) : null}
@@ -557,12 +559,12 @@ function FilePicker({ anchor, picked, onPick, onClose }: { anchor: React.RefObje
 }
 
 function Bubble({ m, first, last, onRetry }: { m: Shown; first: boolean; last: boolean; onRetry?: () => void }) {
-  if (m.role === "user") return <p className="ml-auto max-w-[78%] rounded-2xl bg-paper-deep px-3.5 py-2 text-[14px] leading-normal whitespace-pre-wrap text-ink">{m.text}</p>;
+  if (m.role === "user") return <p className="ml-auto max-w-[78%] rounded-lg bg-paper-deep px-3.5 py-2 text-[14px] leading-normal whitespace-pre-wrap text-ink">{m.text}</p>;
   if (m.role === "files")
     return (
       <div className="-mt-3 ml-auto flex max-w-[78%] flex-wrap justify-end gap-1.5">
         {(m.files ?? []).map((f, i) => (
-          <span key={`${i}:${f}`} className="inline-flex h-6 max-w-56 items-center gap-1 rounded-full bg-paper px-2 text-[11.5px] text-muted shadow-chip">
+          <span key={`${i}:${f}`} className="inline-flex h-6 max-w-56 items-center gap-1 rounded-full bg-paper px-2 text-[12px] text-muted shadow-chip">
             <Paperclip size={11} className="shrink-0" />
             <span className="truncate">{f}</span>
           </span>
@@ -614,10 +616,10 @@ function Body({ m }: { m: Shown }) {
     const f = m.media;
     const label = f.kind === "image" ? "Picture" : f.kind === "video" ? "Video" : "Audio";
     let body: React.ReactNode;
-    if (f.status === "failed") body = <p className="w-fit max-w-[80%] rounded-lg bg-danger-soft px-3 py-2 text-[12px] text-danger">{f.error ?? "Couldn't make it"}</p>;
+    if (f.status === "failed") body = <p className="w-fit max-w-[80%] rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger">{f.error ?? "Couldn't make it"}</p>;
     else if (f.status !== "done" || !f.thumb)
       body = (
-        <div className={`flex items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong text-[12px] text-muted ${f.kind === "audio" ? "h-12 w-64" : "size-40 flex-col"}`}>
+        <div className={`flex items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong text-[13px] text-muted ${f.kind === "audio" ? "h-12 w-64" : "size-40 flex-col"}`}>
           <Loader />
           {label}
         </div>
@@ -636,8 +638,8 @@ function Body({ m }: { m: Shown }) {
       );
     return (
       <div className="flex flex-col gap-2">
-        <p className="flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
-          <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-signal-soft px-2 font-medium text-ink shadow-picked [&_svg]:size-3">
+        <p className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">
+          <span className="inline-flex h-[22px] items-center gap-1 rounded-full bg-signal-soft px-2 text-signal-ink [&_svg]:size-3">
             {MAKE_ICON[f.kind]}
             {CAPY[f.kind].name}
           </span>
@@ -651,7 +653,7 @@ function Body({ m }: { m: Shown }) {
   }
   if (m.role === "tool")
     return (
-      <Link href={m.href ?? "/calendar"} className="inline-flex h-7 w-fit items-center gap-1.5 rounded-full bg-signal-soft px-3 text-[12px] font-medium text-ink shadow-picked">
+      <Link href={m.href ?? "/calendar"} className="inline-flex h-7 w-fit items-center gap-1.5 rounded-full bg-signal-soft px-3 text-[13px] text-signal-ink">
         <CalendarCheck size={14} /> {m.text}
       </Link>
     );

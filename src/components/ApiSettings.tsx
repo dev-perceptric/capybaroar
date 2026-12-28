@@ -105,7 +105,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
       {api.hooks ? <Webhooks hooks={api.hooks} /> : null}
       {made ? (
         <Modal title="Your new key" wide onClose={() => setMade(null)} footer={<Button onClick={() => setMade(null)}>Done</Button>}>
-          <p className="text-[13px] text-muted">It shows only once. Keep it somewhere safe.</p>
+          <p className="text-[14px] text-muted">It shows only once. Keep it somewhere safe.</p>
           {made.kind === "partner" ? (
             <Rows>
               <CopyField label="Partner key" value={made.key} />
@@ -206,10 +206,10 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
                   <Webhook />
                 </RowIcon>
               }
-              title={<span className="font-mono text-[12px]">{h.url}</span>}
+              title={<span className="font-mono text-[13px]">{h.url}</span>}
               sub={<span className={`block truncate ${h.last_error ? "text-danger" : ""}`}>{last(h)}</span>}
             >
-              <span tabIndex={0} aria-label={`Events: ${h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")}`} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[12px] text-muted tabular-nums outline-none focus-visible:shadow-focus">
+              <span tabIndex={0} aria-label={`Events: ${h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")}`} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[13px] text-muted tabular-nums outline-none focus-visible:shadow-focus">
                 <Bell size={14} />
                 {h.events.length}
                 <HoverTip text={h.events.map((e) => EVENT_LABEL[e] ?? e).join(", ")} wrap />
@@ -250,22 +250,22 @@ function Webhooks({ hooks }: { hooks: Hook[] }) {
             <Input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" inputMode="url" />
           </Field>
           <Field label="Events" icon={<Bell />}>
-            <div className="flex flex-col rounded-lg bg-paper p-1 shadow-track">
+            <div className="flex flex-col rounded-md bg-shell-deep p-1">
               {EVENTS.map((e) => (
-                <label key={e} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[13px] hover:bg-hover">
+                <label key={e} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] hover:bg-hover">
                   <Checkbox checked={events.includes(e)} onChange={(on) => setEvents((x) => (on ? [...x, e] : x.filter((y) => y !== e)))} />
                   <span className="flex-1">{EVENT_LABEL[e]}</span>
-                  <code className="font-mono text-[11px] text-faint">{e}</code>
+                  <code className="font-mono text-[12px] text-faint">{e}</code>
                 </label>
               ))}
             </div>
           </Field>
-          {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+          {error ? <p className="text-[13px] text-danger">{error}</p> : null}
         </Modal>
       ) : null}
       {secret ? (
         <Modal title="Webhook added" onClose={() => setSecret(null)} footer={<Button onClick={() => setSecret(null)}>Done</Button>}>
-          <p className="text-[13px] text-muted">The signing secret shows only once.</p>
+          <p className="text-[14px] text-muted">The signing secret shows only once.</p>
           <Rows>
             <CopyField label="Secret" value={secret} />
           </Rows>

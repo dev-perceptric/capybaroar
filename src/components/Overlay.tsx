@@ -89,16 +89,16 @@ export function Modal({ title, onClose, children, footer, wide = false }: { titl
         aria-label={title}
         tabIndex={-1}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`w-full overflow-hidden rounded-2xl bg-panel shadow-modal outline-none ${wide ? "max-w-2xl" : "max-w-md"}`}
+        className={`w-full overflow-hidden rounded-xl bg-paper shadow-modal outline-none ${wide ? "max-w-2xl" : "max-w-md"}`}
       >
         <div className="flex min-h-14 items-center gap-2 border-b border-line py-2 pr-3 pl-5">
-          <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.02em]">{title}</h2>
+          <h2 className="min-w-0 flex-1 truncate text-[21px]">{title}</h2>
           <IconButton label="Close" align="end" onClick={onClose}>
             <X size={15} />
           </IconButton>
         </div>
         <div className="flex flex-col gap-4 px-5 py-5">{children}</div>
-        {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-paper px-5 py-3">{footer}</div> : null}
+        {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-3">{footer}</div> : null}
       </div>
     </div>
   );
@@ -139,11 +139,11 @@ function SheetPanel({ onClose, side = "right", label, title, over = false, wide 
         role={over ? "dialog" : undefined}
         aria-modal={(over && !peek) || undefined}
         tabIndex={-1}
-        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-panel shadow-modal outline-none md:inset-x-auto md:inset-y-2 md:max-h-none md:max-w-[calc(100vw-1rem)] md:rounded-2xl ${wide ? "md:w-[640px]" : "md:w-[480px]"} ${side === "right" ? "md:right-2" : "md:left-2"} ${over ? "" : "lg:static lg:z-auto lg:max-w-none lg:rounded-none lg:border-l lg:border-line lg:shadow-none"}`}
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-xl bg-panel shadow-modal outline-none md:inset-x-auto md:inset-y-2 md:max-h-none md:max-w-[calc(100vw-1rem)] md:rounded-lg ${wide ? "md:w-[640px]" : "md:w-[480px]"} ${side === "right" ? "md:right-2" : "md:left-2"} ${over ? "" : "lg:static lg:z-auto lg:max-w-none lg:rounded-none lg:border-l lg:border-line lg:shadow-none"}`}
       >
         {title ? (
           <div className="flex min-h-14 shrink-0 items-center gap-2 border-b border-line py-2 pr-3 pl-5">
-            <h2 className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.02em]">{title}</h2>
+            <h2 className="min-w-0 flex-1 truncate text-[21px]">{title}</h2>
             <IconButton label="Close" align="end" onClick={onClose}>
               <X size={15} />
             </IconButton>

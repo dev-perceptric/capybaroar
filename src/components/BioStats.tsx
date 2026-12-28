@@ -34,7 +34,7 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
   return (
     <div className="mx-auto w-full max-w-[1120px] pb-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
+        <h2 className="text-[30px] leading-none">
           {since ? (
             <>
               {day(since)} <span className="text-muted">to {day(data!.daily.at(-1)!.day)}</span>
@@ -85,12 +85,12 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
                     <div key={t.item} role="listitem" className="flex min-h-14 items-center gap-3 px-4 py-2.5">
                       <Lead t={t} />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-medium">{t.label}</div>
-                        {t.sub ? <div className="truncate text-[12px] text-muted">{t.sub}</div> : null}
+                        <div className="truncate text-[14px] font-medium">{t.label}</div>
+                        {t.sub ? <div className="truncate text-[13px] text-muted">{t.sub}</div> : null}
                       </div>
                       <div className="text-right">
-                        <div className="text-[13px] font-semibold tabular-nums">{num(t.clicks)}</div>
-                        {data.views ? <div className="text-[11px] text-faint tabular-nums">{pct(t.clicks / data.views)}</div> : null}
+                        <div className="text-[14px] font-semibold tabular-nums">{num(t.clicks)}</div>
+                        {data.views ? <div className="text-[12px] text-faint tabular-nums">{pct(t.clicks / data.views)}</div> : null}
                       </div>
                     </div>
                   ))}
@@ -107,9 +107,9 @@ export function BioNumbersView({ days, setDays, data, error }: { days: string; s
                       <span className="flex size-7 items-center justify-center rounded-md bg-paper text-muted shadow-track">
                         <Globe size={14} />
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{r.host === "other" ? "Other" : r.host || "Direct"}</span>
-                      <span className="text-[13px] font-semibold tabular-nums">{num(r.views)}</span>
-                      <span className="w-14 text-right text-[11px] text-faint tabular-nums">{pct(r.views / Math.max(1, data.views))}</span>
+                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{r.host === "other" ? "Other" : r.host || "Direct"}</span>
+                      <span className="text-[14px] font-semibold tabular-nums">{num(r.views)}</span>
+                      <span className="w-14 text-right text-[12px] text-faint tabular-nums">{pct(r.views / Math.max(1, data.views))}</span>
                     </div>
                   ))}
                 </Rows>

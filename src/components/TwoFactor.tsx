@@ -102,7 +102,7 @@ export function TwoFactor({ initial, next }: { initial?: TwoFactorState; next?: 
           <img src={step.qr} alt="QR code for your authenticator app" width={176} height={176} className="size-44 shrink-0 rounded-md bg-white p-2 shadow-rest" />
           <div className="flex min-w-[14rem] flex-1 flex-col gap-4">
             <Field label="Secret" aside={<CopyButton text={step.secret} label="Copy secret" />}>
-              <code className="rounded-sm bg-paper px-2.5 py-1.5 font-mono text-[12px] wrap-anywhere shadow-track">{step.secret}</code>
+              <code className="rounded-sm bg-shell-deep px-2.5 py-1.5 font-mono text-[13px] wrap-anywhere">{step.secret}</code>
             </Field>
             <Field label="Code">
               <Input value={code} onChange={(e) => setCode(e.target.value)} autoFocus required autoComplete="one-time-code" inputMode="numeric" maxLength={7} placeholder="123456" className="font-mono tracking-[0.12em]" />
@@ -174,7 +174,7 @@ function BackupCodes({ codes, onDone, doneLabel }: { codes: string[]; onDone: ()
           Download
         </Button>
       </div>
-      <ol className="grid grid-cols-1 gap-2 rounded-md bg-paper p-3 font-mono text-[13px] tracking-[0.06em] shadow-track sm:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-2 rounded-md bg-shell-deep p-3 font-mono text-[14px] tracking-[0.06em] sm:grid-cols-2">
         {codes.map((c) => (
           <li key={c} className="wrap-anywhere">
             {c}

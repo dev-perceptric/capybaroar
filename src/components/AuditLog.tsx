@@ -83,7 +83,7 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
       ) : (
         <Panel className="overflow-hidden">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13px]">
+            <table className="w-full min-w-[760px] text-[14px]">
               <thead>
                 <tr className={HEAD}>
                   <th className={TH}>Time</th>
@@ -125,6 +125,6 @@ export function AuditLog({ timezone, people }: { timezone: string; people: { use
   );
 }
 
-const HEAD = "border-b border-line text-left text-[12px] text-muted";
+const HEAD = "border-b border-line text-left text-[13px] text-muted";
 const TH = "h-10 px-4 font-medium whitespace-nowrap";
 const TD = "px-4 py-2.5";

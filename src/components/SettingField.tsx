@@ -26,7 +26,7 @@ export function SettingField({ f, value, locked = false, library, keep = false, 
     const now = value || f.initial!;
     const to = (on: boolean) => f.options!.find((o) => ["on", "yes"].includes(o.value) === on)?.value;
     return (
-      <div className="flex min-h-9 items-center gap-2 text-[13px]">
+      <div className="flex min-h-9 items-center gap-2 text-[14px]">
         <span className="flex shrink-0 text-muted [&_svg]:size-4">{icon}</span>
         <span className="min-w-0 flex-1 text-body">{f.label}</span>
         <Switch on={["on", "yes"].includes(now)} label={f.label} disabled={locked || f.options!.length < 2} onChange={(on) => onChange(to(on) ?? now)} />
@@ -49,7 +49,7 @@ export function SettingField({ f, value, locked = false, library, keep = false, 
   if (f.kind === "captions") return <CaptionsField icon={icon} label={label} value={value} locked={locked} onChange={onChange} />;
   const len = fieldLength(f, value);
   return (
-    <Field label={label} icon={icon} aside={f.max ? <span className={`text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
+    <Field label={label} icon={icon} aside={f.max ? <span className={`text-[13px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
       <Input aria-label={f.label} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );
@@ -130,7 +130,7 @@ function CaptionsField({ label, icon, value, locked, onChange }: { label: string
     <Field label={label} icon={icon}>
       <div className="flex flex-wrap items-center gap-2">
         {value ? (
-          <span className="text-[13px] tabular-nums">
+          <span className="text-[14px] tabular-nums">
             {cues.toLocaleString("en-US")} caption{cues === 1 ? "" : "s"}
           </span>
         ) : null}
@@ -149,7 +149,7 @@ function CaptionsField({ label, icon, value, locked, onChange }: { label: string
         ) : null}
         <input ref={input} type="file" aria-label="Caption file" accept=".srt,.vtt,text/vtt" className="hidden" onChange={(e) => void pick(e.target.files?.[0]).finally(() => (e.target.value = ""))} />
       </div>
-      {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
+      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
     </Field>
   );
 }

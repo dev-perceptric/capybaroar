@@ -43,7 +43,7 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
     </Button>
   );
   return (
-    <Page icon={<FileText />} title="Reports" count={reports.length || undefined} actions={reports.length ? add : undefined}>
+    <Page title="Reports" count={reports.length || undefined} actions={reports.length ? add : undefined}>
       {reports.length ? (
         <Rows label="Reports" className="mx-auto w-full max-w-[960px]">
           {reports.map((r) => {
@@ -69,14 +69,14 @@ export function ReportsView({ reports, brands, brand, allBrands, whiteLabel, ima
                 }
               >
                 {emailed ? (
-                  <span tabIndex={0} className="mr-3 flex items-center gap-1.5 text-[12px] text-muted outline-none focus-visible:shadow-focus">
+                  <span tabIndex={0} className="mr-3 flex items-center gap-1.5 text-[13px] text-muted outline-none focus-visible:shadow-focus">
                     <CalendarClock size={14} />
                     {emailed}
                     <HoverTip text={r.lastSentAt ? `Last sent ${fmtDate(r.lastSentAt)}` : "Not sent yet"} />
                   </span>
                 ) : null}
                 {r.sendTo.length ? (
-                  <span tabIndex={0} aria-label={`Goes to ${r.sendTo.join(", ")}`} className="mr-2 flex items-center gap-1.5 text-[12px] text-muted tabular-nums outline-none focus-visible:shadow-focus">
+                  <span tabIndex={0} aria-label={`Goes to ${r.sendTo.join(", ")}`} className="mr-2 flex items-center gap-1.5 text-[13px] text-muted tabular-nums outline-none focus-visible:shadow-focus">
                     <Users size={14} />
                     {r.sendTo.length}
                     <HoverTip text={r.sendTo.join(", ")} wrap />
@@ -188,9 +188,9 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
             </div>
           </Field>
           <Field label="Sections" icon={<LayoutList />}>
-            <div className="grid gap-x-3 rounded-lg bg-paper px-1 py-1 shadow-track sm:grid-cols-2">
+            <div className="grid gap-x-3 rounded-md bg-shell-deep px-1 py-1 sm:grid-cols-2">
               {SECTIONS.map((s) => (
-                <label key={s.key} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[13px] hover:bg-hover">
+                <label key={s.key} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] hover:bg-hover">
                   <Checkbox checked={draft.sections.includes(s.key)} onChange={(on) => toggle(s.key, on)} />
                   {s.label}
                 </label>
@@ -223,9 +223,9 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               </Field>
             </>
           ) : (
-            <LockedRow perk="whiteLabel" label="Your logo and color" className="rounded-lg bg-paper shadow-track" />
+            <LockedRow perk="whiteLabel" label="Your logo and color" className="rounded-lg bg-paper" />
           )}
-          {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+          {error ? <p className="text-[13px] text-danger">{error}</p> : null}
         </form>
       </Modal>
       {picking ? (
@@ -249,7 +249,7 @@ function ReportDialog({ report, brands, brand, allBrands, whiteLabel, images, on
               ))}
             </div>
           ) : (
-            <p className="text-[13px] text-muted">Upload a picture in Media first</p>
+            <p className="text-[14px] text-muted">Upload a picture in Media first</p>
           )}
         </Modal>
       ) : null}

@@ -165,14 +165,14 @@ export function InboxView({ channels, errors, initial }: { channels: Channel[]; 
             />
             {listBusy ? <Loader /> : null}
             {attention ? (
-              <Link href="/channels" className="ml-auto flex items-center gap-1.5 text-[12px] text-danger hover:underline">
+              <Link href="/channels" className="ml-auto flex items-center gap-1.5 text-[13px] text-danger hover:underline">
                 <TriangleAlert size={14} />
                 Reconnect {attention}
               </Link>
             ) : null}
           </div>
           {error ? (
-            <p role="alert" className="text-[12px] text-danger">
+            <p role="alert" className="text-[13px] text-danger">
               {error}
             </p>
           ) : null}
@@ -230,16 +230,16 @@ function Row({ row, channel, on, onClick }: { row: ThreadRow; channel?: Channel;
       <Face item={it} channel={channel} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="truncate text-[13px] font-medium">{it.author_name || it.author_handle || "Someone"}</span>
+          <span className="truncate text-[14px] font-medium">{it.author_name || it.author_handle || "Someone"}</span>
           {row.count > 1 ? (
-            <span className="flex items-center gap-1 text-[11px] text-faint tabular-nums">
+            <span className="flex items-center gap-1 text-[12px] text-faint tabular-nums">
               <MessagesSquare size={12} />
               {row.count}
             </span>
           ) : null}
-          <span className="ml-auto shrink-0 text-[11px] text-faint">{timeAgo(it.created_at)}</span>
+          <span className="ml-auto shrink-0 text-[12px] text-faint">{timeAgo(it.created_at)}</span>
         </span>
-        <span className="mt-0.5 line-clamp-2 text-[12px] text-muted">{it.text || "No text"}</span>
+        <span className="mt-0.5 line-clamp-2 text-[13px] text-muted">{it.text || "No text"}</span>
       </span>
     </button>
   );
@@ -326,8 +326,8 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
         </IconButton>
         {head ? (
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium">{head.author_name || head.author_handle || "Someone"}</p>
-            <p className="truncate text-[11px] text-faint">
+            <p className="truncate text-[14px] font-medium">{head.author_name || head.author_handle || "Someone"}</p>
+            <p className="truncate text-[12px] text-faint">
               {channel?.name}
               {head.author_handle ? `, @${head.author_handle}` : ""}
             </p>
@@ -347,7 +347,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
         ) : (
           <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 py-5">
             {thread?.post.text || thread?.post.url ? (
-              <div className="rounded-lg bg-paper px-4 py-3 shadow-track">
+              <div className="rounded-md bg-shell-deep px-4 py-3">
                 <div className="mb-1 flex min-h-6 items-center gap-2">
                   <p className="label-mono">Post</p>
                   <span className="flex-1" />
@@ -357,7 +357,7 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
                     </IconLink>
                   ) : null}
                 </div>
-                {thread.post.text ? <p className="line-clamp-4 text-[13px] whitespace-pre-wrap text-muted">{thread.post.text}</p> : null}
+                {thread.post.text ? <p className="line-clamp-4 text-[14px] whitespace-pre-wrap text-muted">{thread.post.text}</p> : null}
               </div>
             ) : null}
             {items.map((i) => (
@@ -393,12 +393,12 @@ function ThreadPane({ picked, channel, status, onBack, onToggle, onSent }: { pic
         />
         <div className="flex items-center gap-2 border-t border-line bg-paper px-2 py-1.5">
           {error ? (
-            <p role="alert" className="min-w-0 truncate pl-1 text-[12px] text-danger">
+            <p role="alert" className="min-w-0 truncate pl-1 text-[13px] text-danger">
               {error}
             </p>
           ) : null}
           <span className="flex-1" />
-          {net && text.length ? <span className={`text-[11px] tabular-nums ${[...text].length > net.limit ? "text-danger" : "text-faint"}`}>{net.limit - [...text].length}</span> : null}
+          {net && text.length ? <span className={`text-[12px] tabular-nums ${[...text].length > net.limit ? "text-danger" : "text-faint"}`}>{net.limit - [...text].length}</span> : null}
           <Button type="button" variant="ghost" size="sm" onClick={() => void draft()} disabled={!target || suggesting}>
             {suggesting ? <Loader /> : <Sparkles />}
             Suggest
@@ -416,8 +416,8 @@ function Message({ item, channel, like, hide }: { item: Item; channel?: Channel;
   if (item.mine)
     return (
       <div className="ml-auto max-w-[85%]">
-        <p className="rounded-lg bg-paper px-3 py-2 text-[13px] whitespace-pre-wrap shadow-track">{item.text}</p>
-        <p className="mt-1 text-right text-[11px] text-faint">
+        <p className="rounded-md bg-shell-deep px-3 py-2 text-[14px] whitespace-pre-wrap">{item.text}</p>
+        <p className="mt-1 text-right text-[12px] text-faint">
           {channel?.name}, {timeAgo(item.created_at)}
         </p>
       </div>
@@ -427,11 +427,11 @@ function Message({ item, channel, like, hide }: { item: Item; channel?: Channel;
       <Face item={item} size={28} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="truncate text-[13px] font-medium">{item.author_name || item.author_handle || "Someone"}</span>
-          <span className="shrink-0 text-[11px] text-faint">{timeAgo(item.created_at)}</span>
+          <span className="truncate text-[14px] font-medium">{item.author_name || item.author_handle || "Someone"}</span>
+          <span className="shrink-0 text-[12px] text-faint">{timeAgo(item.created_at)}</span>
           {item.hidden ? <Badge>Hidden</Badge> : null}
         </div>
-        <p className="mt-0.5 text-[13px] leading-relaxed whitespace-pre-wrap">{item.text || "No text"}</p>
+        <p className="mt-0.5 text-[14px] leading-relaxed whitespace-pre-wrap">{item.text || "No text"}</p>
         <div className="mt-1 -ml-2 flex items-center gap-0.5">
           {like ? (
             <IconButton label={item.liked ? "Unlike" : "Like"} onClick={like} aria-pressed={item.liked} className={item.liked ? "text-ink" : ""}>

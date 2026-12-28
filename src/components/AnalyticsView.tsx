@@ -29,7 +29,7 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
   return (
     <div className="mx-auto w-full max-w-[1200px] p-4 pb-10 md:p-6 md:pb-12">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-[22px] leading-none font-semibold tracking-[-0.03em]">
+        <h2 className="text-[30px] leading-none">
           {day(data.since)} <span className="text-muted">to {day(data.daily.at(-1)?.day ?? data.since)}</span>
         </h2>
         <span className="flex-1" />
@@ -63,7 +63,7 @@ export function AnalyticsView({ data, channels, channel, timezone }: { data: Ana
           <div className="mt-5">
             <Tiles data={data} />
           </div>
-          {noStats ? <p className="mt-2 text-[12px] text-muted">Results arrive 1 hour after a post goes out.</p> : null}
+          {noStats ? <p className="mt-2 text-[13px] text-muted">Results arrive 1 hour after a post goes out.</p> : null}
 
           <Section title="Engagements by day">
             <Bars daily={data.daily} />

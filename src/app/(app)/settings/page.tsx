@@ -1,4 +1,3 @@
-import { Settings } from "lucide-react";
 import { Page } from "@/components/ui";
 import { SettingsView, type SettingsData } from "@/components/SettingsView";
 import type { BillingInfo } from "@/components/BillingSection";
@@ -29,7 +28,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const manager = canManage(ctx.role);
   const data = await load(ctx, openTab(raw, manager));
   return (
-    <Page icon={<Settings />} title="Settings">
+    <Page title="Settings">
       <SettingsView name={ctx.workspaceName} timezone={ctx.timezone} data={data} owner={ctx.role === "owner"} email={ctx.email} accountOnly={!manager} />
     </Page>
   );

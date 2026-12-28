@@ -324,7 +324,7 @@ export function BioEditor({
               ))}
             </div>
           ) : (
-            <p className="text-[13px] text-muted">Upload a picture in Media first</p>
+            <p className="text-[14px] text-muted">Upload a picture in Media first</p>
           )}
         </Modal>
       ) : null}
@@ -336,7 +336,7 @@ export function BioEditor({
 /** The section's page frame: the title, the tabs once there's a page, and the actions. */
 function Page({ tabs, actions, children }: { tabs?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <UiPage icon={<Link2 />} title="Link in bio" tabs={tabs} actions={actions}>
+    <UiPage title="Link in bio" tabs={tabs} actions={actions}>
       {children}
     </UiPage>
   );
@@ -356,7 +356,7 @@ function AppearanceTab({ draft, patch, images, pick }: { draft: BioDraft; patch:
           <Field label="Title" icon={<Type />}>
             <Input aria-label="Title" value={draft.title} maxLength={80} onChange={(e) => patch({ title: e.target.value })} />
           </Field>
-          <Field label="Bio" icon={<AlignLeft />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.bio.length}/300</span>}>
+          <Field label="Bio" icon={<AlignLeft />} aside={<span className="text-[12px] text-faint tabular-nums">{draft.bio.length}/300</span>}>
             <TextArea aria-label="Bio" rows={3} value={draft.bio} maxLength={300} onChange={(e) => patch({ bio: e.target.value })} />
           </Field>
         </div>
@@ -396,7 +396,7 @@ function AppearanceTab({ draft, patch, images, pick }: { draft: BioDraft; patch:
                 <span className="text-[24px] leading-none font-semibold text-ink" style={{ fontFamily: f.family }}>
                   Aa
                 </span>
-                <span className="text-[11.5px] font-medium text-muted">{f.name}</span>
+                <span className="text-[12px] font-medium text-muted">{f.name}</span>
               </button>
             );
           })}
@@ -502,11 +502,11 @@ function SettingsTab({
         </CardHead>
         <div className="flex flex-col gap-2 p-4">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-[13px] text-muted">{base.replace(/^https?:\/\//, "")}</span>
+            <span className="shrink-0 text-[14px] text-muted">{base.replace(/^https?:\/\//, "")}</span>
             <Input value={slug} onChange={(e) => patch({ slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })} maxLength={40} aria-label="Address" aria-invalid={status ? !status.ok : undefined} />
           </div>
           {status ? (
-            <p role="status" className={`text-[12px] ${status.ok ? "text-success" : "text-danger"}`}>
+            <p role="status" className={`text-[13px] ${status.ok ? "text-success" : "text-danger"}`}>
               {status.text}
             </p>
           ) : null}
@@ -518,10 +518,10 @@ function SettingsTab({
       <Panel>
         <CardHead label="Search and sharing" icon={<Search />} />
         <div className="flex flex-col gap-4 p-4">
-          <Field label="Title" icon={<Type />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoTitle.length}/70</span>}>
+          <Field label="Title" icon={<Type />} aside={<span className="text-[12px] text-faint tabular-nums">{draft.seoTitle.length}/70</span>}>
             <Input aria-label="Search title" value={draft.seoTitle} placeholder={draft.title} maxLength={70} onChange={(e) => patch({ seoTitle: e.target.value })} />
           </Field>
-          <Field label="Description" icon={<AlignLeft />} aside={<span className="text-[11px] text-faint tabular-nums">{draft.seoDescription.length}/200</span>}>
+          <Field label="Description" icon={<AlignLeft />} aside={<span className="text-[12px] text-faint tabular-nums">{draft.seoDescription.length}/200</span>}>
             <TextArea aria-label="Search description" rows={2} value={draft.seoDescription} placeholder={draft.bio} maxLength={200} onChange={(e) => patch({ seoDescription: e.target.value })} />
           </Field>
           <Field label="Picture" icon={<ImageIcon />}>
@@ -625,7 +625,7 @@ function ThemeSwatch({ t, on, onPick }: { t: BioTheme; on: boolean; onPick: () =
           <span className="h-1 w-6 rounded-full" style={{ background: t.btnInk, opacity: 0.5 }} />
         </span>
       </span>
-      <span className="px-0.5 text-[12px] font-medium">{t.name}</span>
+      <span className="px-0.5 text-[13px] font-medium">{t.name}</span>
     </button>
   );
 }

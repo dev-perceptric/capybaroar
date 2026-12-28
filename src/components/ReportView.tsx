@@ -29,7 +29,7 @@ export function ReportView({ report: r }: { report: Report }) {
   add("best", "Best time to post", () => <Heatmap cells={d!.best} />, r.timezone.replace(/_/g, " "));
   add("formats", "By format", () => <Formats formats={d!.formats} />);
   if (channelsAt) add(channelsAt, "Channels", () => <ChannelTable data={d!} channels={r.channels} />);
-  if (r.notes) add("notes", "Notes", () => <p className="rounded-lg bg-panel p-4 text-[13px] leading-relaxed whitespace-pre-line shadow-card">{r.notes}</p>);
+  if (r.notes) add("notes", "Notes", () => <p className="rounded-lg bg-panel p-4 text-[14px] leading-relaxed whitespace-pre-line shadow-card">{r.notes}</p>);
 
   return (
     <div className="min-h-dvh bg-shell print:bg-panel">
@@ -46,10 +46,10 @@ export function ReportView({ report: r }: { report: Report }) {
         <header className="flex flex-col-reverse items-start gap-4 sm:flex-row">
           <div className="min-w-0 flex-1">
             <p className="label-mono">{r.name}</p>
-            <h1 className="mt-2 text-[30px] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
+            <h1 className="mt-2 text-[38px] leading-[1.1] text-balance">
               {r.title} <span className="text-muted">{r.period}</span>
             </h1>
-            <p className="mt-2 text-[12px] text-muted">Prepared by {r.workspace}</p>
+            <p className="mt-2 text-[13px] text-muted">Prepared by {r.workspace}</p>
           </div>
           {r.white?.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -64,7 +64,7 @@ export function ReportView({ report: r }: { report: Report }) {
           </Section>
         ))}
         {r.white ? null : (
-          <footer className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-[11px] text-muted">
+          <footer className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-[12px] text-muted">
             <Logo variant="icon" small title="" className="size-4" />
             Made with Capybaroar
           </footer>

@@ -79,7 +79,7 @@ function Crop({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
       footer={
         <>
           {error ? (
-            <span role="alert" className="mr-auto text-[12px] text-danger">
+            <span role="alert" className="mr-auto text-[13px] text-danger">
               {error}
             </span>
           ) : null}
@@ -101,7 +101,7 @@ function Crop({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
             </Chip>
           ))}
         </div>
-        <div className="flex justify-center rounded-lg bg-paper p-3 shadow-track">
+        <div className="flex justify-center rounded-md bg-shell-deep p-3">
           <div
             className="relative touch-none select-none"
             onPointerDown={(e) => {
@@ -129,7 +129,7 @@ function Crop({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
             ) : null}
           </div>
         </div>
-        <label className="flex items-center gap-3 text-[12px] text-muted">
+        <label className="flex items-center gap-3 text-[13px] text-muted">
           Zoom
           <input type="range" min={1} max={4} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="flex-1 accent-ink" />
           {box ? (
@@ -188,7 +188,7 @@ function Trim({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
       footer={
         <>
           {error ? (
-            <span role="alert" className="mr-auto text-[12px] text-danger">
+            <span role="alert" className="mr-auto text-[13px] text-danger">
               {error}
             </span>
           ) : null}
@@ -218,9 +218,9 @@ function Trim({ m, onClose, onDone }: { m: Media; onClose: () => void; onDone: (
           />
         </div>
         {len ? (
-          <div className="flex flex-col gap-2 text-[12px]">
-            <div className="relative h-2 rounded-full bg-line">
-              <div className="absolute inset-y-0 rounded-full bg-signal shadow-picked" style={{ left: `${(range[0] / len) * 100}%`, width: `${((range[1] - range[0]) / len) * 100}%` }} />
+          <div className="flex flex-col gap-2 text-[13px]">
+            <div className="relative h-2 bg-line">
+              <div className="absolute px-fill inset-y-0" style={{ left: `${(range[0] / len) * 100}%`, width: `${((range[1] - range[0]) / len) * 100}%` }} />
             </div>
             <label className="flex items-center gap-3 text-muted">
               <span className="w-10">Start</span>

@@ -71,7 +71,7 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
       <div className="flex flex-wrap items-center gap-2">
         <Select value={kind} onChange={pickKind} options={KIND_OPTIONS} ariaLabel="What to make" size="sm" className="w-auto" />
         {left != null ? (
-          <span title="Credits left" className="ml-auto text-[12px] text-muted tabular-nums">
+          <span title="Credits left" className="ml-auto text-[13px] text-muted tabular-nums">
             {left.toLocaleString("en-US")} left
           </span>
         ) : null}
@@ -109,7 +109,7 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
               .map((m) => ({ value: m.id, label: m.name, hint: `${m.credits({ prompt, seconds: secs })} credits` })),
           ]}
         />
-        <span title={`${credits} credits`} className="ml-auto inline-flex items-center gap-1 text-[12px] text-muted tabular-nums">
+        <span title={`${credits} credits`} className="ml-auto inline-flex items-center gap-1 text-[13px] text-muted tabular-nums">
           <Coins size={14} />
           {credits}
           <span className="sr-only">credits</span>
@@ -119,7 +119,7 @@ export function GenerateForm({ pictures, onStarted, primary = false }: { picture
           Generate
         </Button>
       </div>
-      {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
     </div>
   );
 }
@@ -174,7 +174,7 @@ export function useGenerations(onDone: (mediaId: string, kind: GenKind) => void 
 /** A tile for a file still being made, or the reason it failed. */
 export function PendingTile({ p, onDismiss, className = "size-28" }: { p: Pending; onDismiss: () => void; className?: string }) {
   return (
-    <div className={`flex flex-col items-center justify-center gap-2 rounded-lg p-2 text-center text-[11px] ${className} ${p.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
+    <div className={`flex flex-col items-center justify-center gap-2 rounded-lg p-2 text-center text-[12px] ${className} ${p.error ? "bg-danger-soft text-danger" : "border border-dashed border-line-strong text-muted"}`}>
       {p.error ? (
         <>
           <span className="wrap-break-word">{p.error}</span>

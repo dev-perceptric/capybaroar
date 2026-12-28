@@ -1,13 +1,13 @@
 // Writes the sign-in emails Supabase Auth sends (public/email-templates/*.html), all in the house style of the app's
-// own emails (src/lib/alerts.ts: the wordmark, a yellow button with a black edge). Supabase Auth loads them from
+// own emails (src/lib/alerts.ts: the wordmark, a serif title, an ink pill button). Supabase Auth loads them from
 // https://app.capybaroar.com/email-templates/<name>.html (ops/vps/docker-compose.override.yml) and fills in
 // {{ .ConfirmationURL }}, {{ .Token }}, {{ .Email }} and {{ .NewEmail }}. Change the words here and run
 // `npm run email-templates`; never edit the HTML files by hand. tests/emailTemplates.test.ts checks them.
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const LOGO = "https://capybaroar.com/brand/wordmark-light@2x.png";
-const INK = "#0A0A0A";
-const MUTED = "#737373";
+const INK = "#130F0C";
+const MUTED = "#6B6560";
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -27,12 +27,12 @@ function page({ title, preview, lines, button, code, note }) {
 <span style="display:none;max-height:0;overflow:hidden">${esc(preview)}</span>
 <div style="max-width:520px">
 <p style="margin:0 0 24px"><img src="${LOGO}" width="136" height="24" alt="Capybaroar" style="display:block;border:0;width:136px;height:auto"></p>
-<h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:${INK}">${esc(title)}</h1>
+<h1 style="margin:0 0 12px;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:28px;line-height:1.15;font-weight:400;letter-spacing:-0.02em;color:${INK}">${esc(title)}</h1>
 ${lines.map(p).join("\n")}
-${button ? `<p style="margin:0 0 20px"><a href="${button.href}" style="display:inline-block;background:#FFE100;color:${INK};border:1px solid ${INK};padding:10px 16px;text-decoration:none;font-weight:600;font-size:13px">${esc(button.label)}</a></p>` : ""}
+${button ? `<p style="margin:0 0 20px"><a href="${button.href}" style="display:inline-block;background:${INK};color:#FFFFFF;border-radius:999px;padding:12px 22px;text-decoration:none;font-size:14px">${esc(button.label)}</a></p>` : ""}
 ${code ? `<p style="margin:0 0 6px;font-size:12px;color:${MUTED}">${esc(code.label)}</p>
-<p style="margin:0 0 20px"><span style="display:inline-block;border:1px solid ${INK};padding:8px 14px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:22px;letter-spacing:6px;font-weight:600;color:${INK}">{{ .Token }}</span></p>` : ""}
-<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #EDEDED;font-size:12px;line-height:1.55;color:${MUTED}">${esc(note)}</p>
+<p style="margin:0 0 20px"><span style="display:inline-block;background:#FFF6C7;padding:10px 16px;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,Consolas,monospace;font-size:24px;letter-spacing:6px;color:${INK}">{{ .Token }}</span></p>` : ""}
+<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #E9E7E6;font-size:12px;line-height:1.55;color:${MUTED}">${esc(note)}</p>
 </div>
 </body>
 </html>

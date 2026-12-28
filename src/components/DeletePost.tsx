@@ -59,7 +59,7 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
       footer={
         <>
           {error ? (
-            <span role="alert" className="mr-auto min-w-0 truncate self-center text-[12px] text-danger">
+            <span role="alert" className="mr-auto min-w-0 truncate self-center text-[13px] text-danger">
               {error}
             </span>
           ) : null}
@@ -82,7 +82,7 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
           <Loader />
         </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-line rounded-lg bg-paper px-1 shadow-track">
+        <ul className="flex flex-col divide-y divide-line rounded-md bg-shell-deep px-1">
           {items.map((i) => {
             const r = results?.get(i.channelId);
             const can = !i.deleted && !i.reason && !results;
@@ -112,14 +112,14 @@ export function DeletePost({ postId, onClose, onDone }: { postId: string; onClos
                   <NetworkLogo id={i.network as NetworkId} size={16} />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate text-[13px] font-medium">{i.channelName}</span>
-                  {why ? <span className="text-[12px] text-muted">{why}</span> : null}
-                  {r?.result === "failed" && r.error ? <span className="text-[12px] text-danger">{r.error}</span> : null}
-                  {r?.note ? <span className="text-[12px] text-warning">{r.note}</span> : null}
+                  <span className="truncate text-[14px] font-medium">{i.channelName}</span>
+                  {why ? <span className="text-[13px] text-muted">{why}</span> : null}
+                  {r?.result === "failed" && r.error ? <span className="text-[13px] text-danger">{r.error}</span> : null}
+                  {r?.note ? <span className="text-[13px] text-warning">{r.note}</span> : null}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
                   {manual && i.url ? (
-                    <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12px] text-ink underline underline-offset-2">
+                    <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13px] text-ink underline underline-offset-2">
                       Open <ExternalLink size={12} />
                     </a>
                   ) : null}

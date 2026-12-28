@@ -87,13 +87,13 @@ export function AddChannel({ ready, asks }: { ready: NetworkId[]; asks: Record<s
                   className="group flex min-h-12 w-full items-center gap-3 px-5 py-2 text-left outline-none enabled:hover:bg-hover focus-visible:bg-hover"
                 >
                   <NetworkLogo id={n.id} size={20} />
-                  <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{n.name}</span>
                   {ready.includes(n.id) ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
                 </button>
               ))}
             </div>
           ) : (
-            <p className="text-[13px] text-muted">No matches</p>
+            <p className="text-[14px] text-muted">No matches</p>
           )}
         </Modal>
       ) : null}
@@ -153,7 +153,7 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
                   }
                   sub={<span className="block truncate">{c.username ? `@${c.username}` : networkOf(c.network).name}</span>}
                 >
-                  {mixed ? <span className="mr-2 hidden text-[12px] text-muted sm:block">{brandName(c.brand_id)}</span> : null}
+                  {mixed ? <span className="mr-2 hidden text-[13px] text-muted sm:block">{brandName(c.brand_id)}</span> : null}
                   {c.status === "reconnect" ? (
                     <Button variant="danger" size="sm" onClick={() => connect(c.network)}>
                       <RefreshCw /> Reconnect
@@ -178,15 +178,15 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
               ))}
             </Rows>
           ) : (
-            <p className="rounded-lg bg-panel px-4 py-6 text-center text-[13px] text-muted shadow-card">No matches</p>
+            <p className="rounded-lg bg-panel px-4 py-6 text-center text-[14px] text-muted shadow-card">No matches</p>
           )}
         </section>
       ) : (
-        <>
-          <h2 className="text-[22px] leading-[1.15] font-medium tracking-[-0.025em] text-balance">
+        <section className="flex flex-col items-start gap-5">
+          <h2 className="text-[30px] leading-[1.15] text-balance">
             Connect a channel. <span className="text-muted">Post to it from the calendar.</span>
           </h2>
-          <section className="flex flex-col gap-2">
+          <div className="w-full">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {readyFirst(ready).map((n) => {
                 const on = ready.includes(n.id);
@@ -200,14 +200,14 @@ export function ChannelsView({ channels, ready, asks, error, brands = [], start:
                     className="group flex h-16 items-center gap-3 rounded-lg bg-panel px-4 text-left shadow-card transition-[box-shadow,scale] duration-[var(--duration-fast)] enabled:hover:shadow-hover enabled:active:scale-[0.98]"
                   >
                     <NetworkLogo id={n.id} size={22} />
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{n.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{n.name}</span>
                     {on ? <Plus size={16} className="text-muted group-hover:text-ink" /> : <Badge>Soon</Badge>}
                   </button>
                 );
               })}
             </div>
-          </section>
-        </>
+          </div>
+        </section>
       )}
       {moving ? (
         <Modal title={`Move ${moving.name}`} onClose={() => setMoving(null)}>
@@ -254,7 +254,7 @@ function AskDialog({ network, ask, onClose, onDone }: { network: NetworkId; ask:
       <form action={submit} className="flex flex-col gap-4">
         <div className="flex items-start gap-3">
           <NetworkLogo id={network} size={28} />
-          <ol className="flex min-w-0 flex-1 list-decimal flex-col gap-1.5 pl-4 text-[13px] text-body marker:text-muted">
+          <ol className="flex min-w-0 flex-1 list-decimal flex-col gap-1.5 pl-4 text-[14px] text-body marker:text-muted">
             {(manual ? MANUAL_STEPS : ask.guide.steps).map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -273,7 +273,7 @@ function AskDialog({ network, ask, onClose, onDone }: { network: NetworkId; ask:
         <ErrorNote message={error} />
         <div className="flex items-center justify-between gap-3">
           {ask.alt ? (
-            <button type="button" className="text-[12.5px] text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => setManual(!manual)}>
+            <button type="button" className="text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => setManual(!manual)}>
               {manual ? "Back to the easy way" : "Use an application password instead"}
             </button>
           ) : (

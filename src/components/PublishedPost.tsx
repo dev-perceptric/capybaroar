@@ -63,7 +63,7 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
     const v = r ? seenBy(r) : null;
     return s ? s.label : v ? `${fmtNum(v.n)} ${v.label.toLowerCase()}` : undefined;
   };
-  const box = "w-64 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu";
+  const box = "w-64 rounded-lg bg-panel p-1.5 text-[14px] shadow-menu";
   return (
     <>
       {post.post_targets.length > 1 ? (
@@ -111,7 +111,7 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
               <span className="font-medium tabular-nums">{fmtNum(r.n)}</span>
             </p>
           ))}
-          <p className="px-2.5 pt-1.5 pb-1 text-[11.5px] text-faint">Updated {fmtDateTime(m.fetchedAt)}</p>
+          <p className="px-2.5 pt-1.5 pb-1 text-[12px] text-faint">Updated {fmtDateTime(m.fetchedAt)}</p>
         </Floating>
       ) : null}
       {open === "approval" ? (
@@ -122,7 +122,7 @@ export function PublishedBar({ post, channels, approvals, went, target, canWrite
                 <span className="font-medium">{c.author_name || "Review link"}</span>
                 {c.kind === "approved" ? <Badge tone="green">Approved</Badge> : c.kind === "rejected" ? <Badge tone="red">Changes asked</Badge> : null}
               </span>
-              <span className="text-[12px] text-faint">{fmtDateTime(c.created_at)}</span>
+              <span className="text-[13px] text-faint">{fmtDateTime(c.created_at)}</span>
               {c.body ? <p className="whitespace-pre-line">{c.body}</p> : null}
             </div>
           ))}
@@ -184,7 +184,7 @@ export function PublishedPost({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {viral ? (
-        <div className="flex min-h-10 shrink-0 items-center gap-2 bg-signal-soft px-5 text-[13px] max-sm:px-3">
+        <div className="flex min-h-10 shrink-0 items-center gap-2 bg-signal-soft px-5 text-[14px] max-sm:px-3">
           <PartyPopper size={16} className="shrink-0" />
           <span className="min-w-0 flex-1 truncate">Just for fun: made-up numbers</span>
           <button type="button" onClick={() => setViral(false)} className="shrink-0 font-medium underline underline-offset-2">
@@ -193,7 +193,7 @@ export function PublishedPost({
         </div>
       ) : null}
       {failed && !fixing ? (
-        <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-danger-soft px-5 py-2.5 text-[13px] text-danger max-sm:px-3">
+        <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-danger-soft px-5 py-2.5 text-[14px] text-danger max-sm:px-3">
           <TriangleAlert size={16} className="shrink-0" />
           <p className="min-w-0 flex-1 wrap-break-word">
             <span className="font-medium">{`Didn't go out on ${network}.`}</span> {target.error}
@@ -206,12 +206,12 @@ export function PublishedPost({
           ) : null}
         </div>
       ) : waiting ? (
-        <p className="shrink-0 bg-paper-deep px-5 py-2.5 text-[13px] text-muted">{waiting}</p>
+        <p className="shrink-0 bg-paper-deep px-5 py-2.5 text-[14px] text-muted">{waiting}</p>
       ) : !failed && (target.error || target.note) ? (
-        <p className="shrink-0 bg-signal-pale px-5 py-2.5 text-[13px]">{target.error || target.note}</p>
+        <p className="shrink-0 bg-signal-pale px-5 py-2.5 text-[14px]">{target.error || target.note}</p>
       ) : null}
       {links.length ? (
-        <p className="flex shrink-0 flex-wrap gap-x-3 border-b border-line px-5 py-2 text-[12px]">
+        <p className="flex shrink-0 flex-wrap gap-x-3 border-b border-line px-5 py-2 text-[13px]">
           {target.parts.map((x, i) =>
             x.url ? (
               <a key={x.id} href={x.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
@@ -250,7 +250,7 @@ export function PublishedPost({
         {fixing && canFix ? (
           <aside className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-line p-5 lg:w-[440px] lg:border-l" aria-label="Fix and send again">
             <div className="flex items-center justify-between">
-              <h3 className="text-[14px] font-semibold">Fix and send again</h3>
+              <h3 className="text-[18px]">Fix and send again</h3>
               <IconButton
                 label="Close"
                 align="end"
@@ -262,7 +262,7 @@ export function PublishedPost({
                 <X />
               </IconButton>
             </div>
-            <p className="rounded-lg bg-danger-soft px-4 py-3 text-[13px] wrap-break-word text-danger">{target.error || `Didn't go out on ${network}`}</p>
+            <p className="rounded-lg bg-danger-soft px-4 py-3 text-[14px] wrap-break-word text-danger">{target.error || `Didn't go out on ${network}`}</p>
             <SendAgain
               post={post}
               channel={channel}
@@ -319,7 +319,7 @@ function SendAgain({ post, channel, draft, settings, onDraft, onDone, onCancel }
       </Field>
       {settings}
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {error ? <span className="mr-auto text-[12.5px] text-danger">{error}</span> : null}
+        {error ? <span className="mr-auto text-[13px] text-danger">{error}</span> : null}
         <Button variant="ghost" disabled={busy} onClick={onCancel}>
           Cancel
         </Button>

@@ -3,9 +3,10 @@
 import { createContext, useContext, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Sparkles } from "lucide-react";
-import { Button, LinkButton, Page } from "./ui";
+import { Lock } from "lucide-react";
+import { Backdrop, Button, LinkButton, Page } from "./ui";
 import { Modal } from "./Overlay";
+import { PixelField } from "./PixelField";
 import { Hairline, PadlockMark } from "./Hairline";
 import type { FigureName } from "./hairlineFigures";
 import { perksLine, type LockedPerk, type PerkKey, type PlanAhead } from "@/lib/perks";
@@ -72,7 +73,7 @@ export function PlanLock({ perk: key }: { perk: PerkKey }) {
       aria-haspopup="dialog"
       aria-label={`${lock.perk.title}, comes with ${lock.perk.planName}`}
       onClick={lock.peek}
-      className="relative inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-panel pr-2.5 pl-2 text-[12px] leading-none font-medium text-ink shadow-chip transition-shadow duration-[var(--duration-fast)] hover:shadow-pill pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-['']"
+      className="relative inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-panel pr-2.5 pl-2 text-[13px] leading-none font-medium text-ink shadow-chip transition-shadow duration-[var(--duration-fast)] hover:shadow-pill pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-['']"
     >
       <Lock size={12} className="text-muted" />
       {lock.perk.planName}
@@ -84,7 +85,7 @@ export function PlanLock({ perk: key }: { perk: PerkKey }) {
 export function LockedRow({ perk, label, className = "" }: { perk: PerkKey; label: string; className?: string }) {
   if (!useLock(perk)) return null;
   return (
-    <div className={`flex min-h-12 items-center gap-3 px-4 py-2 text-[13px] ${className}`}>
+    <div className={`flex min-h-12 items-center gap-3 px-4 py-2 text-[14px] ${className}`}>
       <span className="min-w-0 flex-1 text-muted">{label}</span>
       <PlanLock perk={perk} />
     </div>
@@ -118,12 +119,13 @@ function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boo
         )
       }
     >
-      <div className="rounded-lg bg-paper shadow-track">
-        <Hairline name={FIGURE[perk.key]} className="mx-auto max-w-[320px]" />
+      <div className="relative overflow-hidden rounded-md bg-shell-deep">
+        <PixelField kind="pan" />
+        <Hairline name={FIGURE[perk.key]} className="relative mx-auto max-w-[320px]" />
       </div>
       <div>
         <p className="text-[14px] leading-relaxed text-body">{perk.lead}</p>
-        <p className="mt-2 text-[12px] text-muted">{canUpgrade ? priced(perk) : `Comes with ${perk.planName}. An owner or admin can upgrade.`}</p>
+        <p className="mt-2 text-[13px] text-muted">{canUpgrade ? priced(perk) : `Comes with ${perk.planName}. An owner or admin can upgrade.`}</p>
       </div>
     </Modal>
   );
@@ -132,10 +134,11 @@ function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boo
 /** A whole tool the plan doesn't have: its figure, what it does and the way to it, where the tool would be. */
 export function LockedTool({ perk, canUpgrade }: { perk: LockedPerk; canUpgrade: boolean }) {
   return (
-    <section className="rise flex min-h-[calc(100dvh-200px)] flex-col items-center justify-center px-6 py-12 text-center">
+    <section data-field="" className="relative flex min-h-[calc(100dvh-200px)] flex-col items-center justify-center px-6 py-12 text-center md:min-h-[calc(100dvh-117px)] [&>*]:relative">
+      <Backdrop />
       <Hairline name={FIGURE[perk.key]} walk="loop" className="max-w-[380px]" />
-      <h2 className="mt-4 max-w-md text-[26px] leading-[1.15] font-medium tracking-[-0.03em] text-balance">{perk.title}</h2>
-      <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-balance text-muted">{perk.lead}</p>
+      <h2 className="mt-4 max-w-md text-[33px] leading-[1.15] text-balance">{perk.title}</h2>
+      <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-balance text-muted">{perk.lead}</p>
       {canUpgrade ? (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <LinkButton href={BILLING}>Upgrade</LinkButton>
@@ -144,7 +147,7 @@ export function LockedTool({ perk, canUpgrade }: { perk: LockedPerk; canUpgrade:
           </LinkButton>
         </div>
       ) : null}
-      <p className="mt-4 flex items-center gap-1.5 text-[12px] text-muted">
+      <p className="mt-4 flex items-center gap-1.5 text-[13px] text-muted">
         <Lock size={12} />
         {canUpgrade ? priced(perk) : `Comes with ${perk.planName}. An owner or admin can upgrade.`}
       </p>
@@ -157,11 +160,11 @@ export function MoreCard() {
   const { plan, canUpgrade } = usePerks();
   if (!canUpgrade || !plan.ahead.length) return null;
   return (
-    <Link href={MORE} className="group flex items-center gap-3 rounded-lg bg-panel py-2 pr-3 pl-2.5 shadow-chip transition-shadow duration-[var(--duration-fast)] hover:shadow-pill rail:hidden">
+    <Link href={MORE} className="group flex items-center gap-3 rounded-lg bg-panel py-2.5 pr-3 pl-3 shadow-outline transition-shadow duration-[var(--duration-fast)] hover:shadow-pill rail:hidden">
       <PadlockMark className="h-10 w-auto shrink-0" />
       <span className="min-w-0">
-        <span className="block text-[13px] font-medium">More to try</span>
-        <span className="block text-[11px] leading-snug text-pretty text-muted">{perksLine(plan.ahead)}</span>
+        <span className="block text-[14px] font-medium">More to try</span>
+        <span className="block text-[12px] leading-snug text-pretty text-muted">{perksLine(plan.ahead)}</span>
       </span>
     </Link>
   );
@@ -171,14 +174,17 @@ export function MoreCard() {
 export function MoreView() {
   const { plan, canUpgrade } = usePerks();
   return (
-    <Page icon={<Sparkles />} title="More to try">
+    <Page title="More to try">
       <div className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 pb-10">
-        <header className="rise flex flex-col items-center gap-x-10 rounded-2xl bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-2 sm:pr-4 sm:pl-10">
+        <header data-field="" className="rise flex flex-col items-center gap-x-10 relative overflow-hidden rounded-lg bg-panel px-6 py-6 shadow-card sm:flex-row sm:py-2 sm:pr-4 sm:pl-10 [&>*]:relative">
+            <span aria-hidden="true" className="absolute! inset-0 max-sm:hidden">
+              <PixelField />
+            </span>
           <div className="min-w-0 flex-1 max-sm:order-2 max-sm:text-center">
-            <h2 className="text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
+            <h2 className="text-[38px] leading-[1.1] text-balance">
               There&apos;s more here <span className="text-muted">when you&apos;re ready for it.</span>
             </h2>
-            <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted max-sm:mx-auto">
+            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted max-sm:mx-auto">
               {plan.trial ? `Your trial includes everything in ${plan.name}. Here's what the plan above it adds.` : plan.none ? "Your trial has ended. Here's what each plan comes with, and your posts and channels are all still here." : `You're on ${plan.name}. Here's what each plan above it adds, and your posts and channels stay as they are when you move up.`}
             </p>
           </div>
@@ -188,11 +194,11 @@ export function MoreView() {
           <section key={p.id} id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-6">
             <div className="mb-4 flex flex-wrap items-end gap-x-4 gap-y-3">
               <div className="min-w-0 flex-1">
-                <h2 id={`${p.id}-name`} className="flex items-baseline gap-2 text-[20px] leading-tight font-semibold tracking-[-0.02em]">
+                <h2 id={`${p.id}-name`} className="flex items-baseline gap-2 text-[27px] leading-tight">
                   {p.name}
-                  <span className="text-[13px] font-normal tracking-normal text-muted tabular-nums">${p.price} a month</span>
+                  <span className="font-sans text-[14px] font-normal tracking-normal text-muted tabular-nums">${p.price} a month</span>
                 </h2>
-                <p className="mt-1 text-[13px] text-muted">{p.line}</p>
+                <p className="mt-1 text-[14px] text-muted">{p.line}</p>
               </div>
               {canUpgrade ? (
                 <LinkButton href={BILLING} variant={i === 0 ? "primary" : "ghost"}>
@@ -202,23 +208,24 @@ export function MoreView() {
             </div>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {p.perks.map((k, j) => (
-                <li key={k.key} className="rise relative flex flex-col rounded-xl bg-panel p-1.5 shadow-card transition-shadow duration-[var(--duration-normal)] hover:shadow-hover" style={{ "--d": `${j * 40}ms` } as React.CSSProperties}>
-                  <div className="rounded-lg bg-paper">
-                    <Hairline name={FIGURE[k.key]} className="mx-auto max-w-[280px]" />
+                <li key={k.key} className="rise relative flex flex-col overflow-hidden rounded-lg bg-panel shadow-card transition-shadow duration-[var(--duration-normal)] hover:shadow-hover" style={{ "--d": `${j * 40}ms` } as React.CSSProperties}>
+                  <div className="relative overflow-hidden bg-shell-deep">
+                    <PixelField kind="pan" />
+                    <Hairline name={FIGURE[k.key]} className="relative mx-auto max-w-[280px]" />
                   </div>
-                  <span className="absolute top-3.5 right-3.5 flex size-6 items-center justify-center rounded-full bg-panel text-muted shadow-chip">
+                  <span className="absolute top-3.5 right-3.5 flex size-6 items-center justify-center rounded-[3px] bg-ink text-white">
                     <Lock size={12} aria-label="Locked" />
                   </span>
-                  <div className="px-3 pt-3.5 pb-3">
-                    <h3 className="text-[14px] leading-snug font-semibold tracking-[-0.01em]">{k.title}</h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{k.lead}</p>
+                  <div className="px-5 pt-4 pb-5">
+                    <h3 className="text-[18px] leading-snug">{k.title}</h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{k.lead}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </section>
         ))}
-        {canUpgrade ? null : <p className="text-center text-[13px] text-muted">An owner or admin can change the plan.</p>}
+        {canUpgrade ? null : <p className="text-center text-[14px] text-muted">An owner or admin can change the plan.</p>}
       </div>
     </Page>
   );

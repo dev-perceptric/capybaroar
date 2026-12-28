@@ -79,7 +79,7 @@ export function TemplateGallery({
           <li key={t.id} className="relative flex flex-col rounded-lg bg-panel p-1.5 shadow-chip transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus hover:shadow-pill">
             <MiniPage view={view} />
             <div className="min-w-0 px-1.5 pt-2 pb-1">
-              <button type="button" title={t.line} onClick={() => onPick(t)} className="block max-w-full truncate text-left text-[13px] font-medium outline-none after:absolute after:inset-0 after:rounded-lg after:content-['']">
+              <button type="button" title={t.line} onClick={() => onPick(t)} className="block max-w-full truncate text-left text-[14px] font-medium outline-none after:absolute after:inset-0 after:rounded-lg after:content-['']">
                 {t.name}
               </button>
             </div>
@@ -111,7 +111,7 @@ export function BuildForm({
   if (!agent)
     return (
       <Modal title="Build with AI" onClose={onClose} footer={canUpgrade ? <LinkButton href="/settings?tab=billing">Upgrade</LinkButton> : undefined}>
-        <p className="text-[13px] text-body">Build with AI comes with every paid plan.</p>
+        <p className="text-[14px] text-body">Build with AI comes with every paid plan.</p>
       </Modal>
     );
   const ready = !!about.trim() && !busy;
@@ -133,7 +133,7 @@ export function BuildForm({
       }
     >
       <ErrorNote message={error} />
-      <Field label="What's this page for?" icon={<CircleHelp />} aside={<span className="text-[11px] text-faint tabular-nums">{about.length}/400</span>}>
+      <Field label="What's this page for?" icon={<CircleHelp />} aside={<span className="text-[12px] text-faint tabular-nums">{about.length}/400</span>}>
         <TextArea aria-label="What's this page for?" autoFocus rows={3} maxLength={400} value={about} onChange={(e) => setAbout(e.target.value)} disabled={busy} />
       </Field>
       <Field label="Website" icon={<Globe />}>
@@ -160,7 +160,7 @@ export function DraftBar({ onKeep, onDiscard }: { onKeep: () => void; onDiscard:
   return (
     <div role="status" className="flex min-h-14 flex-wrap items-center gap-3 rounded-lg bg-signal-pale px-4 py-2.5 shadow-picked">
       <Sparkles size={16} className="shrink-0 text-ink" aria-hidden="true" />
-      <span className="min-w-0 flex-1 text-[13px] font-medium">Draft from AI</span>
+      <span className="min-w-0 flex-1 text-[14px] font-medium">Draft from AI</span>
       <Button variant="ghost" size="sm" onClick={onDiscard}>
         Discard
       </Button>

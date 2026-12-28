@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 const noop = () => () => {};
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, Calendar1, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Columns3, CopyPlus, Eye, FilePen, Flag, Grid3x3, Heart, ListFilter, Pencil, Plug, Plus, RotateCw, Rows3, Settings2, Trash2 } from "lucide-react";
+import { AlertTriangle, Calendar1, Check, ChevronLeft, ChevronRight, Clock, Columns3, CopyPlus, Eye, FilePen, Flag, Grid3x3, Heart, ListFilter, Pencil, Plug, Plus, RotateCw, Rows3, Settings2, Trash2 } from "lucide-react";
 import { HoverTip } from "@/components/Floating";
 import { MenuButton, MenuItem } from "@/components/Menu";
 import { Badge, Button, Empty, IconButton, LinkButton, Page, Photo, Segmented } from "@/components/ui";
@@ -220,7 +220,6 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
 
   return (
     <Page
-      icon={<CalendarDays />}
       title={title}
       flush
       tabs={
@@ -228,7 +227,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
           <button type="button" onClick={() => step(-1)} aria-label="Previous" className="flex w-8 items-center justify-center pl-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
             <ChevronLeft size={16} />
           </button>
-          <button type="button" onClick={() => setAnchor(new Date())} className="border-x border-line px-3 text-[12.5px] font-medium transition-colors hover:bg-paper">
+          <button type="button" onClick={() => setAnchor(new Date())} className="border-x border-line px-3 text-[13px] font-medium transition-colors hover:bg-paper">
             Today
           </button>
           <button type="button" onClick={() => step(1)} aria-label="Next" className="flex w-8 items-center justify-center pr-0.5 text-muted transition-colors hover:bg-paper hover:text-ink">
@@ -397,9 +396,9 @@ function Faces({ post, byId, size = 18 }: { post: PostRow; byId: Map<string, Cha
 const BAR: Record<PostRow["status"], string> = {
   draft: "bg-line-strong",
   review: "bg-tone-violet",
-  scheduled: "bg-ink",
-  publishing: "bg-yolk",
-  published: "bg-yolk",
+  scheduled: "bg-signal",
+  publishing: "bg-signal",
+  published: "bg-success",
   partial: "bg-warning",
   failed: "bg-danger",
   deleted: "bg-line-strong",
@@ -436,18 +435,18 @@ function PostCard({ post, byId, onOpen, compact = false, narrow = false, movable
       {compact ? (
         <span className="flex min-w-0 flex-1 items-center gap-1.5 pr-1.5 pl-2.5">
           <Faces post={post} byId={byId} size={14} />
-          <span className="shrink-0 text-[11px] font-medium tabular-nums">{time}</span>
-          <span className={`min-w-0 truncate text-[11px] ${post.status === "draft" ? "text-muted" : ""}`}>{postText(post)}</span>
+          <span className="shrink-0 text-[12px] font-medium tabular-nums">{time}</span>
+          <span className={`min-w-0 truncate text-[12px] ${post.status === "draft" ? "text-muted" : ""}`}>{postText(post)}</span>
         </span>
       ) : (
         <span className="flex min-w-0 flex-1 flex-col gap-0.5 py-1.5 pr-2 pl-2.5">
           <span className="flex min-w-0 items-center gap-1.5">
             {narrow ? null : <Faces post={post} byId={byId} />}
-            <span className="text-[11px] font-semibold whitespace-nowrap tabular-nums">{narrow ? time.replace(/ ([AP])M/, "$1").toLowerCase() : time}</span>
+            <span className="text-[12px] font-semibold whitespace-nowrap tabular-nums">{narrow ? time.replace(/ ([AP])M/, "$1").toLowerCase() : time}</span>
             <span className="flex-1" />
             <StatusIcon status={post.status} />
           </span>
-          <span className={`line-clamp-1 text-[12px] leading-snug ${post.status === "draft" ? "text-muted" : "text-ink"}`}>{postText(post)}</span>
+          <span className={`line-clamp-1 text-[13px] leading-snug ${post.status === "draft" ? "text-muted" : "text-ink"}`}>{postText(post)}</span>
         </span>
       )}
     </button>
@@ -503,17 +502,17 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
   const nowTop = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX;
   return (
     <div className={`${single ? "" : "min-w-[840px]"} pr-6`}>
-      <div className="sticky top-0 z-20 grid border-r border-b border-line bg-panel" style={cols}>
-        <div className="sticky left-0 z-10 bg-panel" />
+      <div className="sticky top-0 z-20 grid border-r border-b border-line bg-paper" style={cols}>
+        <div className="sticky left-0 z-10 bg-paper" />
         {days.map((d) => {
           const today = sameDay(d, now);
           const n = posts.filter((p) => p.publish_at && sameDay(new Date(p.publish_at), d)).length;
           return (
             <div key={d.toISOString()} className="flex items-end gap-2 border-l border-line px-3 pt-3 pb-2.5">
-              <span className={`flex h-8 min-w-8 items-center justify-center px-1 text-[20px] leading-none tabular-nums ${today ? "rounded-md bg-signal font-semibold text-on-signal" : isWeekend(d) ? "font-[350] text-muted" : "font-[350]"}`}>{d.getDate()}</span>
+              <span className={`flex h-8 min-w-8 items-center justify-center font-serif text-[27px] leading-none font-light tabular-nums ${today ? "px-fill px-1.5 text-on-signal" : isWeekend(d) ? "text-muted" : ""}`}>{d.getDate()}</span>
               <span className="mb-0.5 flex flex-col leading-tight">
-                <span className={`text-[12px] font-medium ${today ? "text-ink" : "text-muted"}`}>{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
-                <span className="text-[11px] text-faint tabular-nums" title={n ? `${n} post${n === 1 ? "" : "s"}` : undefined}>
+                <span className={`text-[13px] ${today ? "text-ink" : "text-muted"}`}>{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
+                <span className="font-mono text-[12px] text-faint" title={n ? `${n} post${n === 1 ? "" : "s"}` : undefined}>
                   {n || "\u00a0"}
                 </span>
               </span>
@@ -522,14 +521,14 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
         })}
       </div>
       <div className="relative mb-6 grid border-r border-b border-line" style={cols}>
-        <div className="sticky left-0 z-[15] bg-panel">
+        <div className="sticky left-0 z-[15] bg-paper">
           {HOURS.map((h) => (
             <div key={h} ref={h === 0 ? seven : undefined} className="relative" style={{ height: HOUR_PX }}>
-              {h && !(thisWeek && Math.abs(h * HOUR_PX - nowTop) < 15) ? <span className="absolute top-0 right-3 -translate-y-1/2 text-[11px] text-faint tabular-nums">{hourLabel(h)}</span> : null}
+              {h && !(thisWeek && Math.abs(h * HOUR_PX - nowTop) < 15) ? <span className="absolute top-0 right-3 -translate-y-1/2 font-mono text-[11px] text-faint">{hourLabel(h)}</span> : null}
             </div>
           ))}
           {thisWeek ? (
-            <span className="absolute right-1 z-10 -translate-y-1/2 rounded-xs bg-ink px-1 py-0.5 text-[10px] font-medium text-inverted tabular-nums" style={{ top: nowTop }}>
+            <span className="absolute right-1 z-10 -translate-y-1/2 bg-signal px-1 py-0.5 font-mono text-[11px] text-on-signal" style={{ top: nowTop }}>
               {clock(now).replace(/ [AP]M/, "")}
             </span>
           ) : null}
@@ -547,7 +546,7 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
                     <span className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-line-light" />
                     {!past && onPick ? (
                       <button type="button" onClick={() => onPick(at)} aria-label={`New post ${at.toLocaleString("en-US", { weekday: "long", hour: "numeric" })}`} className="group absolute inset-0">
-                        <span className="absolute inset-1 hidden items-center gap-1 rounded-md border border-dashed border-line-strong bg-panel px-2 text-[11px] text-muted group-hover:flex">
+                        <span className="absolute inset-1 hidden items-center gap-1 rounded-md border border-dashed border-line-strong bg-panel px-2 text-[12px] text-muted group-hover:flex">
                           <Plus size={12} /> {hourLabel(h).replace(" ", ":00 ")}
                         </span>
                       </button>
@@ -565,8 +564,8 @@ function Week({ anchor, now, posts, byId, onOpen, onPick, onDrop, single = false
                 );
               })}
               {today ? (
-                <span className="pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-ink" style={{ top: nowTop }}>
-                  <span className="absolute -top-[3px] -left-[4px] size-2 rounded-full bg-ink" />
+                <span className="pointer-events-none absolute inset-x-0 z-10 h-px bg-signal" style={{ top: nowTop }}>
+                  <span className="absolute -top-[3px] -left-[4px] size-[7px] bg-signal" />
                 </span>
               ) : null}
             </div>
@@ -585,7 +584,7 @@ function Month({ anchor, now, posts, byId, onOpen, onPick, onDrop, onDay }: View
     <div className="min-w-[840px] px-6 pt-4 pb-6">
       <div className="sticky top-0 z-20 grid grid-cols-7 rounded-t-lg border-x border-t border-b border-line bg-panel">
         {days.slice(0, 7).map((d) => (
-          <div key={d.getDay()} className={`border-l border-line px-3 py-2 text-[12px] font-medium first:border-l-0 ${isWeekend(d) ? "text-faint" : "text-muted"}`}>
+          <div key={d.getDay()} className={`border-l border-line px-3 py-2 text-[13px] font-medium first:border-l-0 ${isWeekend(d) ? "text-faint" : "text-muted"}`}>
             {d.toLocaleDateString("en-US", { weekday: "short" })}
           </div>
         ))}
@@ -604,7 +603,7 @@ function Month({ anchor, now, posts, byId, onOpen, onPick, onDrop, onDay }: View
             >
               {!past && onPick ? <button type="button" aria-label={`New post ${d.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`} onClick={() => onPick(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9))} className="absolute inset-0 hover:bg-hover/60" /> : null}
               <div className="pointer-events-none relative flex items-center justify-between px-0.5">
-                <span className={`flex h-6 min-w-6 items-center justify-center px-1 text-[13px] tabular-nums ${today ? "rounded-sm bg-signal font-semibold text-on-signal" : inMonth ? "font-medium text-ink" : "text-faint"}`}>
+                <span className={`flex h-6 min-w-6 items-center justify-center px-1 font-mono text-[13px] ${today ? "px-fill text-on-signal" : inMonth ? "text-ink" : "text-faint"}`}>
                   {d.getDate() === 1 ? d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : d.getDate()}
                 </span>
                 {!past && onPick ? <Plus size={13} className="hidden text-muted group-hover:block" /> : null}
@@ -614,7 +613,7 @@ function Month({ anchor, now, posts, byId, onOpen, onPick, onDrop, onDay }: View
                   <PostCard key={p.id} post={p} byId={byId} onOpen={() => onOpen(p)} movable={!!onPick} compact />
                 ))}
                 {here.length > 3 ? (
-                  <button type="button" onClick={() => onDay(d)} className="w-fit px-1 text-[11px] font-medium text-muted hover:text-ink">
+                  <button type="button" onClick={() => onDay(d)} className="w-fit px-1 text-[12px] font-medium text-muted hover:text-ink">
                     {here.length - 3} more
                   </button>
                 ) : null}
@@ -648,7 +647,7 @@ function dropTarget(past: boolean, at: () => Date, onDrop: (postId: string, at: 
 }
 
 const LABEL: Record<PostRow["status"], string> = { draft: "Draft", review: "In review", scheduled: "Scheduled", publishing: "Posting", published: "Published", partial: "Partly published", failed: "Failed", deleted: "Deleted" };
-const TONE: Record<PostRow["status"], "gray" | "violet" | "yellow" | "green" | "amber" | "red"> = { draft: "gray", review: "violet", scheduled: "yellow", publishing: "yellow", published: "green", partial: "amber", failed: "red", deleted: "gray" };
+const TONE: Record<PostRow["status"], "gray" | "violet" | "brand" | "green" | "amber" | "red"> = { draft: "gray", review: "violet", scheduled: "brand", publishing: "brand", published: "green", partial: "amber", failed: "red", deleted: "gray" };
 
 function List({ posts, byId, onOpen }: { posts: PostRow[]; byId: Map<string, Channel>; onOpen: (p: PostRow) => void }) {
   if (!posts.length)
@@ -668,16 +667,16 @@ function List({ posts, byId, onOpen }: { posts: PostRow[]; byId: Map<string, Cha
         const d = new Date(day);
         return (
           <section key={day} className="mb-8">
-            <h3 className="mb-2.5 text-[16px] font-semibold tracking-[-0.02em]">
+            <h3 className="mb-2.5 text-[21px]">
               {d.toLocaleDateString("en-US", { weekday: "long" })} <span className="text-muted">{d.toLocaleDateString("en-US", { month: "long", day: "numeric" })}</span>
             </h3>
             <div className="divide-y divide-line overflow-hidden rounded-lg bg-panel shadow-card">
               {list.map((p) => (
                 <button key={p.id} type="button" onClick={() => onOpen(p)} className="relative flex min-h-14 w-full items-center gap-4 py-3 pr-4 pl-5 text-left transition-colors hover:bg-hover">
                   <span className={`absolute inset-y-0 left-0 w-[3px] ${BAR[p.status]}`} />
-                  <span className="w-16 shrink-0 text-[13px] font-semibold tabular-nums">{clock(new Date(p.publish_at!))}</span>
+                  <span className="w-16 shrink-0 text-[14px] font-semibold tabular-nums">{clock(new Date(p.publish_at!))}</span>
                   <Faces post={p} byId={byId} size={20} />
-                  <span className={`min-w-0 flex-1 truncate text-[13px] ${p.status === "draft" ? "text-muted" : ""}`}>{postText(p)}</span>
+                  <span className={`min-w-0 flex-1 truncate text-[14px] ${p.status === "draft" ? "text-muted" : ""}`}>{postText(p)}</span>
                   <Badge tone={TONE[p.status]}>{LABEL[p.status]}</Badge>
                 </button>
               ))}
@@ -729,9 +728,9 @@ function CampaignList({ campaigns, onChange, onShow }: { campaigns: (Campaign & 
       </div>
       {campaigns.length ? (
         <div className="relative overflow-x-auto rounded-lg bg-panel shadow-card">
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[14px]">
             <thead>
-              <tr className="border-b border-line text-left text-[12px] text-muted">
+              <tr className="border-b border-line text-left text-[13px] text-muted">
                 <th className="h-10 px-4 font-medium">Campaign</th>
                 {COLS.map((c) => (
                   <th key={c.key} className="h-10 px-2 font-medium" aria-label={c.label}>

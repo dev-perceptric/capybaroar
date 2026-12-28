@@ -11,7 +11,7 @@ function Line({ parts }: { parts: Inline[] }) {
         ) : p.kind === "italic" ? (
           <em key={i}>{p.text}</em>
         ) : p.kind === "code" ? (
-          <code key={i} className="rounded-xs bg-paper px-1 font-mono text-[12px]">
+          <code key={i} className="rounded-xs bg-paper px-1 font-mono text-[13px]">
             {p.text}
           </code>
         ) : p.kind === "link" ? (

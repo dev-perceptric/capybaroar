@@ -143,7 +143,7 @@ function Bell({ initial, brand, rail, className }: { initial: Promise<Feed>; bra
         <Floating anchor={row} placement={open} onClose={close} role="dialog" aria-label="Notifications" className="w-[380px] max-w-[calc(100vw-16px)] rounded-lg bg-panel shadow-menu">
           <div ref={panel} tabIndex={-1} className="flex max-h-[70dvh] flex-col outline-none">
             <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line pr-1.5 pl-3">
-              <h2 className="text-[13px] font-medium">Notifications</h2>
+              <h2 className="text-[17px]">Notifications</h2>
               <IconButton label="Mark all read" align="end" onClick={markAll} disabled={!count}>
                 <CheckCheck />
               </IconButton>
@@ -166,18 +166,18 @@ function Bell({ initial, brand, rail, className }: { initial: Promise<Feed>; bra
   );
 }
 
-/** The sidebar row: the bell, "Notifications" and the yellow count (the inbox count's look). */
+/** The sidebar row: the bell, "Notifications" and the blue count (the inbox count's look). */
 function BellRow({ ref, className, rail, count, open, onClick }: { ref?: React.Ref<HTMLButtonElement>; className: string; rail: boolean; count: number; open: boolean; onClick?: () => void }) {
   return (
-    <button ref={ref} type="button" aria-haspopup="dialog" aria-expanded={open} onClick={onClick} className={`${className} aria-expanded:bg-hover aria-expanded:text-ink`}>
-      <span className="-ml-0.5 flex size-5 shrink-0 items-center justify-center rounded-xs text-muted group-hover:text-ink rail:ml-0 [&_svg]:size-3.5">
+    <button ref={ref} type="button" aria-haspopup="dialog" aria-expanded={open} onClick={onClick} className={`${className} aria-expanded:text-ink`}>
+      <span className={`flex size-[26px] shrink-0 items-center justify-center rounded-[3px] transition-colors duration-[var(--duration-instant)] [&_svg]:size-[15px] ${open ? "px-fill text-on-signal" : "bg-panel text-muted shadow-chip group-hover:text-ink"}`}>
         <BellIcon />
       </span>
       <span className="rail:sr-only">Notifications</span>
       {count ? (
         <span
           aria-label={`${count} unread`}
-          className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-signal px-1.5 text-[11px] leading-none font-medium text-on-signal tabular-nums rail:absolute rail:-top-1 rail:-right-1.5 rail:h-4 rail:min-w-4 rail:px-1 rail:text-[10px]"
+          className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center bg-signal px-1.5 font-mono text-[12px] leading-none tracking-normal text-on-signal rail:absolute rail:-top-0.5 rail:-right-0.5 rail:h-4 rail:min-w-4 rail:px-1 rail:text-[11px]"
         >
           {count > COUNT_MAX ? `${COUNT_MAX}+` : count}
         </span>
@@ -204,7 +204,7 @@ const APPROVAL_ICON = { "post.in_review": <Clock />, "post.rejected": <Undo2 />,
 function Face({ g }: { g: BellGroup }) {
   if (isNetwork(g.network)) return <ChannelFace channel={{ name: g.channel_name ?? "", avatar: null, network: g.network }} size={28} />;
   const icon = g.type in APPROVAL_ICON ? APPROVAL_ICON[g.type as keyof typeof APPROVAL_ICON] : <BellIcon />;
-  return <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-hover text-muted [&_svg]:size-3.5">{icon}</span>;
+  return <span className="flex size-7 shrink-0 items-center justify-center rounded-[3px] bg-panel text-muted shadow-chip [&_svg]:size-3.5">{icon}</span>;
 }
 
 function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: string | null; seen: string | null; onDone: () => void; onLeave: () => void }) {
@@ -275,17 +275,17 @@ function BellItem({ g, brand, seen, onDone, onLeave }: { g: BellGroup; brand: st
   const detail = g.reason ?? g.text;
   return (
     <li tabIndex={0} aria-label={unread ? `${title}, unread` : title} className="relative flex gap-3 rounded-md py-2.5 pr-2 pl-4 outline-none focus-visible:shadow-focus">
-      {unread ? <span aria-hidden="true" className="absolute top-[22px] left-1.5 size-1.5 rounded-full bg-signal" /> : null}
+      {unread ? <span aria-hidden="true" className="absolute top-[22px] left-1.5 size-1.5 bg-signal" /> : null}
       <Face g={g} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="min-w-0 truncate text-[13px] font-medium">{title}</p>
+          <p className="min-w-0 truncate text-[14px] font-medium">{title}</p>
           {g.resolved ? <Badge tone="green">Fixed</Badge> : null}
-          <time dateTime={g.at} title={fmtDateTime(g.at)} className="ml-auto shrink-0 text-[11px] text-faint">
+          <time dateTime={g.at} title={fmtDateTime(g.at)} className="ml-auto shrink-0 text-[12px] text-faint">
             {timeAgo(g.at)}
           </time>
         </div>
-        {detail ? <p className="mt-0.5 line-clamp-2 text-[12px] text-muted">{detail}</p> : null}
+        {detail ? <p className="mt-0.5 line-clamp-2 text-[13px] text-muted">{detail}</p> : null}
       </div>
       <div className="flex shrink-0 self-center">{button()}</div>
     </li>

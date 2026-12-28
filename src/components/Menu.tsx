@@ -26,7 +26,7 @@ export function MenuBox({ anchor, onClose, placement = "bottom-end", label, clas
     };
   }, []);
   return (
-    <Floating anchor={anchor} placement={placement} onClose={onClose} innerRef={box} className={`rounded-lg bg-panel text-[13px] shadow-menu ${className}`}>
+    <Floating anchor={anchor} placement={placement} onClose={onClose} innerRef={box} className={`rounded-lg bg-panel text-[14px] shadow-menu ${className}`}>
       <div
         data-menu
         role="menu"
@@ -70,7 +70,7 @@ export function MenuItem({ icon, children, hint, danger = false, disabled = fals
     >
       {icon}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      {hint != null ? <span className="pl-4 text-[11.5px] text-faint tabular-nums">{hint}</span> : null}
+      {hint != null ? <span className="pl-4 text-[12px] text-faint tabular-nums">{hint}</span> : null}
     </button>
   );
 }

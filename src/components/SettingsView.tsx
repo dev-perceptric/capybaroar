@@ -58,7 +58,7 @@ export type SettingsData =
 /** A short "Saved" or the error, after a save. */
 export function SaveNote({ msg }: { msg: string }) {
   return msg ? (
-    <span role="status" className={`text-[12px] ${msg === "Saved" ? "text-success" : "text-danger"}`}>
+    <span role="status" className={`text-[13px] ${msg === "Saved" ? "text-success" : "text-danger"}`}>
       {msg}
     </span>
   ) : null;
@@ -110,7 +110,7 @@ export function SettingsView({ name, timezone, data, owner = false, email, accou
                 onClick={() => {
                   if (t.id !== tab) go(t.id);
                 }}
-                className={`flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-left [&_svg]:size-4 [&_svg]:text-muted text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] ${tab === t.id ? "bg-panel font-medium text-ink shadow-chip" : "text-body hover:bg-hover hover:text-ink"}`}
+                className={`flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-left [&_svg]:size-4 [&_svg]:text-muted text-[14px] whitespace-nowrap transition-[background-color,box-shadow,color] duration-[var(--duration-fast)] ${tab === t.id ? "dash-l text-ink [&_svg]:text-ink" : "text-body hover:bg-hover hover:text-ink"}`}
               >
                 {TAB_ICON[t.id]}
                 {t.label}
@@ -368,10 +368,10 @@ function QueueDay({ day, times, onAdd, onRemove }: { day: number; times: { time:
   };
   return (
     <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2">
-      <span className="w-24 shrink-0 text-[13px] font-medium">{DAYS[day]}</span>
+      <span className="w-24 shrink-0 text-[14px] font-medium">{DAYS[day]}</span>
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
         {times.map((t) => (
-          <span key={t.i} className="inline-flex h-7 items-center gap-0.5 rounded-full bg-panel pr-1 pl-2.5 text-[12px] text-body tabular-nums shadow-chip">
+          <span key={t.i} className="inline-flex h-7 items-center gap-0.5 rounded-full bg-panel pr-1 pl-2.5 text-[13px] text-body tabular-nums shadow-chip">
             {fmtTime(`2000-01-01T${t.time}:00`)}
             <button type="button" aria-label={`Remove ${DAYS[day]} ${t.time}`} onClick={() => onRemove(t.i)} className="inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink">
               <X size={12} />
@@ -390,7 +390,7 @@ function QueueDay({ day, times, onAdd, onRemove }: { day: number; times: { time:
                 if (e.key === "Enter") commit();
                 if (e.key === "Escape") setAdding(null);
               }}
-              className={`${inputLook} h-7 w-28 px-2 text-[12px]`}
+              className={`${inputLook} h-7 w-28 px-2 text-[13px]`}
             />
             <IconButton label="Add" onClick={commit}>
               <Check />

@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/* `md:plus-r` needs the class as a utility */
+@utility plus-r {
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    right: -6px;
+    bottom: -6px;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--text-primary), var(--text-primary)) 50% / 1px 100% no-repeat,
+      linear-gradient(var(--text-primary), var(--text-primary)) 50% / 100% 1px no-repeat;
+  }
+  position: relative;
+}
+
 /* The sidebar collapsed to icons: data-rail="collapsed" on <html>, on a computer only (Sidebar.tsx). */
 @custom-variant rail {
   @media (width >= 48rem) {
@@ -10,107 +28,59 @@
 }
 
 /*
- * Capybaroar's look: the calm style shared with Claritia and Omniscient (Claritia's docs/brand.md, version 4). A light
- * gray shell with the sidebar on it and the page as one white raised panel: a white header bar, then a paper work area
- * where white cards sit on soft ring shadows. Inter at a 13px base, a 4px grid. Buttons, chips and switches are pills;
- * tags 6px, inputs 8px, cards 12px, dialogs 16px. Yellow is the one accent, Zite's palette: the logo, focus, the open
- * sidebar item, today, picked things, about 5% of a screen. Yellow is always a fill with ink on it, never yellow text
- * or icons on white. The one primary action is dark gray. Other hues only mean status or object type.
- * The raw tokens keep Twenty's names; the Tailwind names (ink, panel, line, brand...) map onto them so every screen
- * reads the same tokens. Dark mode: data-theme="dark" on <html> swaps the tokens, not the components.
+ * Capybaroar's look, in the app and on the website: warm white paper ruled with hairlines, a small plus where lines cross, serif
+ * headings (Newsreader, light), Inter for reading and IBM Plex Mono for numbers, labels and codes. One accent: pixel
+ * yellow, always a fill or a thin edge with ink on it, never yellow words. Where it fills something it is dithered (`px-fill`), like the figures. Actions are ink pills that turn yellow
+ * under the pointer. Things that report a state are square: a colored block and a mono word. Motion runs in steps,
+ * like the figures. Other hues only mean status or object type.
  */
-
-:root,
-[data-theme="light"] {
-  /* Primary: dark gray for the one main action; a soft yellow halo for focus */
-  --accent-3: #f2f2f2; --accent-5: #fff2b1; --accent-9: #333333; --accent-10: #1f1f1f; --accent-11: #171717;
-  --accent-flash: #fffced;
-  /* Signal: Zite's yellows, about 5% of a screen. 9 is the fill, 10 its hover and ring, 11 gold text, on-signal the
-     ink that sits on a yellow fill. */
-  --signal-1: #fffced; --signal-3: #fff6c7; --signal-6: #fff2b1; --signal-7: #ffe674; --signal-9: #ffd202;
-  --signal-10: #e6bd00; --signal-11: #7a5c00; --on-signal: #262209;
-  /* Older names for the yellow, kept so every screen reads the same tokens */
-  --yolk-3: #fff6c7; --yolk-9: #ffd202; --yolk-10: #e6bd00; --on-yolk: #262209;
-  /* Surfaces: a gray shell, white panels, a near-white canvas, gray fills for hover and pressed */
-  --bg-primary: #ffffff; --bg-secondary: #fafafa; --bg-tertiary: #f5f5f5; --bg-quaternary: #ededed; --bg-shell: #f5f5f5;
-  --bg-inverted: #333333; --bg-danger: #fde8e8; --overlay: rgba(15, 15, 15, 0.28); --hover: rgba(15, 15, 15, 0.04);
+:root {
+  /* The yellow, and the deeper step it needs as a line or a dot on white */
+  --pix: #ffd202; --pix-line: #e6b800;
+  /* Primary: ink for the one main action, yellow under the pointer */
+  --accent-3: #efefef; --accent-5: #ffe680; --accent-9: #130f0c; --accent-10: #ffd202; --accent-11: #130f0c;
+  --accent-flash: #fff6c7;
+  /* Signal: the yellow. 9 is the fill, 10 its darker step, 11 words beside it, on-signal what sits on a yellow fill */
+  --signal-1: #fffced; --signal-3: #fff6c7; --signal-6: #ffe680; --signal-7: #f5cf2e; --signal-9: #ffd202;
+  --signal-10: #e6b800; --signal-11: #262209; --on-signal: #262209;
+  /* Surfaces: white cards on warm paper, and a gray well */
+  --bg-primary: #ffffff; --bg-secondary: #fdfcfc; --bg-tertiary: #f7f7f7; --bg-quaternary: #efefef; --bg-shell: #fdfcfc;
+  --bg-inverted: #130f0c; --bg-danger: #fbe9e7; --overlay: rgba(19, 16, 12, 0.4); --hover: rgba(19, 16, 12, 0.045);
   /* Text */
-  --text-primary: #171717; --text-body: #262626; --text-secondary: #5e5e5e; --text-tertiary: #8f8f8f; --text-light: #c4c4c4;
-  --text-extra-light: #dcdcdc; --text-inverted: #ffffff; --text-on-accent: #ffffff; --text-danger: #b91c1c;
-  /* Lines: a soft ring around panels, gray hairlines inside them */
-  --border-frame: #e5e5e5; --border-strong: #d4d4d4; --border-medium: #ebebeb; --border-light: #f2f2f2; --border-blue: #e6bd00; --border-danger: #f5c2c2;
-  /* Status */
-  --status-success: #086444; --status-error: #dc2626; --status-warning: #9a3412; --status-info: #171717;
-  --status-success-bg: #0c8c5e14; --status-error-bg: #dc262614; --status-warning-bg: #ea7a1a1f; --status-info-bg: #1717170d;
+  --text-primary: #130f0c; --text-body: #2b2622; --text-secondary: #6b6560; --text-tertiary: #756f6a; --text-light: #b5b0ac;
+  --text-inverted: #ffffff; --text-danger: #c4281c;
+  /* Hairlines */
+  --border-frame: #e9e7e6; --border-strong: #d8d5d3; --border-medium: #e9e7e6; --border-light: #f0eeed; --border-pix: #e6b800; --border-danger: #f0c4bf;
   /* Tag palette: step 3 fill, step 9 solid, step 11 text */
-  --red-3: #fde8e8; --red-9: #dc2626; --red-11: #a8201a;
-  --orange-3: #ffe9cc; --orange-9: #ea7a1a; --orange-11: #9a3412;
-  --yellow-3: #fff6c7; --yellow-9: #ffd202; --yellow-11: #7a5c00;
-  --green-3: #e3f4ec; --green-9: #0c8c5e; --green-11: #086444;
-  --turquoise-3: #e0f6f4; --turquoise-9: #15a39a; --turquoise-11: #0b6f69;
-  --sky-3: #e3f2fe; --sky-9: #2f9bf0; --sky-11: #0b5a9e;
-  --blue-3: #e2effd; --blue-9: #2563eb; --blue-11: #1e4f9a;
-  --purple-3: #e9e3fd; --purple-9: #6d45e6; --purple-11: #5429d6;
-  --pink-3: #fde8f0; --pink-9: #e0457f; --pink-11: #a61e55;
-  --gray-3: #ededed; --gray-9: #8f8f8f; --gray-11: #3d3d3d;
-  /* Shadows: a 1px ring plus soft layers. Raised things lean on these, never a dark border. */
-  --sh-rest: 0 4px 4px -12px rgba(0,0,0,.02), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.02), 0 3px 3px -1.5px rgba(0,0,0,.02), 0 1px 1px -.5px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.06);
-  --sh-hover: 0 24px 24px -12px rgba(0,0,0,.04), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.04), 0 3px 3px -1.5px rgba(0,0,0,.08), 0 1px 1px -.5px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.08);
-  --sh-chip: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06);
-  --sh-outline: 0 0 0 1px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.16);
-  --sh-primary: 0 0 0 1px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.4), 1px 4px 8px rgba(0,0,0,.12);
-  --sh-signal: 0 0 0 1px #e6bd00, 0 1px 3px rgba(122,92,0,.3), 1px 4px 8px rgba(122,92,0,.12);
-  --sh-menu: 0 12px 32px -6px rgba(0,0,0,.12), 0 0 0 1px rgba(111,107,107,.1), 0 1px 3px rgba(63,70,75,.1);
-  --sh-modal: 0 0 0 1px rgba(0,0,0,.04), 0 1px 1px -.5px rgba(0,0,0,.04), 0 6px 6px -3px rgba(0,0,0,.04), 0 12px 12px -6px rgba(0,0,0,.03), 0 24px 48px -16px rgba(0,0,0,.18);
-  --sh-input: 0 0 0 1px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.16);
-  --sh-input-hover: 0 0 0 1px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.16);
-  --sh-pill: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08);
-  --sh-picked: 0 0 0 1px #e6bd00;
-  --sh-track: inset 0 0 0 1px #ebebeb;
-  /* Focus: a dark 2px ring that reads on white (3:1 and up), with the yellow as a soft halo outside it */
-  --sh-focus: 0 0 0 2px #171717, 0 0 0 5px rgba(255,210,2,.45);
-  --sh-error: 0 0 0 1px rgba(220,38,38,.6), 0 1px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(220,38,38,.12);
-  --shadow-light: var(--sh-chip);
-  --shadow-strong: var(--sh-menu);
-  --shadow-super-heavy: var(--sh-modal);
-  --shadow-bottom-panel: 0px 0px 20px 0px rgba(0, 0, 0, 0.06);
-  --shadow-underline: 0px 1px 0px 0px rgba(0, 0, 0, 0.3);
-}
-
-[data-theme="dark"] {
-  --accent-3: #272725; --accent-5: #4a420f; --accent-9: #42423e; --accent-10: #4d4d48; --accent-11: #f5f5f0;
-  --accent-flash: #2e2a0c;
-  --signal-1: #262209; --signal-3: #2e2a0c; --signal-6: #4a420f; --signal-7: #6b5e12; --signal-9: #ffd202;
-  --signal-10: #e6bd00; --signal-11: #ffe674; --on-signal: #262209;
-  --yolk-3: #2e2a0c; --yolk-9: #ffd202; --yolk-10: #e6bd00; --on-yolk: #262209;
-  --bg-primary: #1f1f1d; --bg-secondary: #1a1a18; --bg-tertiary: #272725; --bg-quaternary: #2e2e2b; --bg-shell: #161614;
-  --bg-inverted: #f5f5f0; --bg-danger: #3d1a14; --overlay: rgba(0, 0, 0, 0.55); --hover: rgba(255, 255, 255, 0.05);
-  --text-primary: #e8e8e3; --text-body: #d9d9d4; --text-secondary: #9a9a95; --text-tertiary: #6b6b67; --text-light: #52524e;
-  --text-extra-light: #3d3d39; --text-inverted: #171717; --text-on-accent: #171717; --text-danger: #f87171;
-  --border-frame: #333331; --border-strong: #3d3d39; --border-medium: #2c2c29; --border-light: #252523; --border-blue: #ffd202; --border-danger: #5c2419;
-  --status-success: #5fc79a; --status-error: #f87171; --status-warning: #fdba74; --status-info: #f5f5f0;
-  --status-success-bg: #5fc79a24;
-  --red-3: #3d1a14; --red-11: #ff9d80; --orange-3: #3a2410; --orange-11: #fdba74;
-  --yellow-3: #3a2c05; --yellow-11: #ffd166; --green-3: #12301f; --green-11: #5fc79a;
-  --turquoise-3: #0c302d; --turquoise-11: #5fdcd1; --sky-3: #0f2c4d; --sky-11: #7cc3ff;
-  --blue-3: #13253f; --blue-9: #3d7bf2; --blue-11: #93c5fd; --purple-3: #261d45; --purple-11: #c4b5fd;
-  --pink-3: #3d1426; --pink-11: #ff94bb; --gray-3: #2c2c29; --gray-9: #6b6b67; --gray-11: #c4c4bf;
-  --sh-rest: 0 1px 2px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08);
-  --sh-hover: 0 12px 24px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12);
-  --sh-chip: 0 1px 2px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08);
-  --sh-outline: 0 0 0 1px rgba(255,255,255,.12), 0 1px 3px rgba(0,0,0,.5);
-  --sh-primary: 0 0 0 1px rgba(255,255,255,.14), 0 1px 3px rgba(0,0,0,.5);
-  --sh-signal: 0 0 0 1px #e6bd00, 0 1px 3px rgba(0,0,0,.5);
-  --sh-menu: 0 12px 32px -6px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1);
-  --sh-modal: 0 24px 48px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1);
-  --sh-input: 0 0 0 1px rgba(255,255,255,.14), 0 1px 3px rgba(0,0,0,.5);
-  --sh-input-hover: 0 0 0 1px rgba(255,255,255,.24), 0 1px 3px rgba(0,0,0,.5);
-  --sh-pill: 0 1px 2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
-  --sh-picked: 0 0 0 1px #ffd202;
-  --sh-track: inset 0 0 0 1px #2c2c29;
-  --sh-focus: 0 0 0 2px #e8e8e3, 0 0 0 5px rgba(255,210,2,.3);
-  --sh-error: 0 0 0 1px rgba(248,113,113,.7), 0 0 0 3px rgba(248,113,113,.18);
-  --shadow-underline: 0px 1px 0px 0px rgba(0, 0, 0, 0.32);
+  --red-3: #fbe9e7; --red-9: #c4281c; --red-11: #a92117;
+  --orange-3: #fbf1dd; --orange-9: #b07400; --orange-11: #875900;
+  --yellow-3: #faf3d6; --yellow-9: #d9a900; --yellow-11: #735a00;
+  --green-3: #e4f3e7; --green-9: #1a7f37; --green-11: #156a2d;
+  --turquoise-3: #e0f4f2; --turquoise-9: #12857d; --turquoise-11: #0b6f69;
+  --sky-3: #e3f2fe; --sky-9: #1f8ee0; --sky-11: #0b5a9e;
+  --blue-3: #e8f0fe; --blue-9: #266df0; --blue-11: #1b57c8;
+  --purple-3: #eee9fd; --purple-9: #6d45e6; --purple-11: #5429d6;
+  --pink-3: #fce8f0; --pink-9: #d63a75; --pink-11: #a61e55;
+  --gray-3: #efefef; --gray-9: #8d8884; --gray-11: #3d3834;
+  /* A ring and a breath of shadow. Raised things lean on the ring. */
+  --sh-rest: 0 0 0 1px #13100c12, 0 1px 2px #13100c0d;
+  --sh-hover: 0 0 0 1px #13100c1c, 0 6px 18px -8px #13100c2b;
+  --sh-chip: 0 0 0 1px #13100c14, 0 1px 2px #13100c0d;
+  --sh-outline: 0 0 0 1px #13100c1c, 0 1px 2px #13100c12;
+  --sh-primary: 0 0 0 0 #0000;
+  --sh-menu: 0 0 0 1px #13100c14, 0 24px 60px -12px #13100c33;
+  --sh-modal: 0 0 0 1px #13100c14, 0 24px 60px -12px #13100c33;
+  --sh-input: 0 0 0 1px #13100c1c, 0 1px 2px #13100c0d;
+  --sh-input-hover: 0 0 0 1px #13100c45, 0 1px 2px #13100c0d;
+  --sh-pill: 0 0 0 1px #130f0c, 0 1px 2px #13100c12;
+  --sh-picked: 0 0 0 1px #e6b800;
+  --sh-track: inset 0 0 0 1px #13100c0f;
+  --sh-focus: 0 0 0 1.5px #130f0c, 0 0 0 4px #ffe68099;
+  --sh-error: 0 0 0 1.5px #c4281c;
+  /* Pixels: a 4px tile of yellow with deeper dots, and its negative */
+  --px-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd202' d='M0 0h4v4H0z'/%3E%3Cpath fill='%23e0ae00' fill-opacity='.75' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  --px-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6b800' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  --px-dash: repeating-linear-gradient(var(--pix-line) 0 4px, transparent 4px 6px);
 }
 
 :root {
@@ -119,7 +89,7 @@
   --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px; --icon-xl: 24px;
   --duration-instant: 120ms; --duration-fast: 150ms; --duration-normal: 280ms; --duration-slow: 560ms;
   --duration-quick: 150ms; --duration-calm: 280ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-spring: cubic-bezier(0.23, 1, 0.32, 1); --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --sidebar-width: 240px; --side-panel-width: 500px; --header-height: 48px; --row-height: 32px;
 }
 
@@ -140,19 +110,19 @@
 /* Tailwind names on the tokens. `inline` keeps the var() so dark mode swaps at runtime. */
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Inter is variable, so every weight is one step heavier than the stock scale: text reads firmer. */
-  --font-weight-normal: 450; --font-weight-medium: 550; --font-weight-semibold: 650; --font-weight-bold: 700;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-newsreader), Newsreader, Georgia, "Times New Roman", serif;
+  --font-weight-light: 350;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* 4px grid in pixels, whatever the root size. The root is Twenty's 13px, so Tailwind's rem-based widths and type
-     sizes are pinned to pixels here to keep their usual size. */
+  /* 4px grid in pixels, whatever the root size. The root is 14px, so Tailwind's rem-based widths and type sizes are
+     pinned to pixels here to keep their usual size. */
   --spacing: 4px;
   --container-3xs: 256px; --container-2xs: 288px; --container-xs: 320px; --container-sm: 384px; --container-md: 448px;
   --container-lg: 512px; --container-xl: 576px; --container-2xl: 672px; --container-3xl: 768px; --container-4xl: 896px;
   --container-5xl: 1024px; --container-6xl: 1152px; --container-7xl: 1280px;
-  --text-xs: 11px; --text-xs--line-height: 1.5;
-  --text-sm: 12px; --text-sm--line-height: 1.5;
-  --text-base: 13px; --text-base--line-height: 1.5;
+  --text-xs: 12px; --text-xs--line-height: 1.5;
+  --text-sm: 13px; --text-sm--line-height: 1.5;
+  --text-base: 14px; --text-base--line-height: 1.5;
   --text-lg: 16px; --text-lg--line-height: 1.4;
   --text-xl: 20px; --text-xl--line-height: 1.3;
   --text-2xl: 24px; --text-2xl--line-height: 1.2;
@@ -176,10 +146,11 @@
   /* Surfaces and borders */
   --color-panel: var(--bg-primary);
   --color-canvas: var(--bg-secondary);
-  /* Claritia's names: the white card, the paper work area, the gray shell and gray tags */
+  /* The white card, the warm paper, and two gray wells: tags and codes (deep), tracks (chip) */
   --color-card: var(--bg-primary);
   --color-paper: var(--bg-secondary);
-  --color-paper-deep: var(--bg-shell);
+  --color-paper-deep: var(--bg-tertiary);
+  --color-shell-deep: var(--bg-tertiary);
   --color-chip: var(--bg-quaternary);
   --color-side: var(--bg-shell);
   --color-shell: var(--bg-shell);
@@ -193,21 +164,19 @@
   --color-frame: var(--border-frame);
   --color-scrim: var(--overlay);
 
-  /* Dark gray for the one primary action and the open item; links read in ink */
+  /* Ink for the one primary action; links read in ink */
   --color-brand: var(--accent-9);
   --color-brand-hover: var(--accent-10);
   --color-brand-ink: var(--accent-11);
   --color-brand-soft: var(--accent-3);
   --color-brand-pale: var(--accent-3);
   --color-brand-halo: var(--accent-5);
-  --color-brand-line: var(--border-blue);
+  --color-brand-line: var(--border-pix);
   --color-brand-flash: var(--accent-flash);
-  --color-fire: var(--orange-9);
-  /* The main series in a chart: a white-label report's accent when its page sets --chart, else ink */
-  --color-chart: var(--chart, var(--text-primary));
+    /* The main series in a chart: a white-label report's accent when its page sets --chart, else yellow */
+  --color-chart: var(--chart, var(--pix));
 
-  /* Yellow for the signal, Zite's palette: the logo, focus, the open item, today and picked things. Always a fill with
-     ink on it (on-signal); signal-ink is the one gold for small text. */
+  /* The yellow: picked things, the open item, today, focus and progress. signal-ink is the ink for words beside it. */
   --color-signal: var(--signal-9);
   --color-signal-strong: var(--signal-10);
   --color-signal-pale: var(--signal-1);
@@ -215,10 +184,6 @@
   --color-signal-soft: var(--signal-3);
   --color-signal-line: var(--signal-6);
   --color-on-signal: var(--on-signal);
-  --color-yolk: var(--signal-9);
-  --color-yolk-hover: var(--signal-10);
-  --color-yolk-soft: var(--signal-3);
-  --color-on-yolk: var(--on-signal);
 
   /* Status: step 11 text on its step 3 fill */
   --color-success: var(--green-11);
@@ -242,22 +207,18 @@
   --color-blue: var(--blue-11);
   --color-blue-soft: var(--blue-3);
 
-  /* Solid tones for dots and status edges (a brand's dot, a post's edge on the calendar) */
-
-  /* Corners grow with the size of the thing: tags 6px, inputs and tabs 8px, cards and menus 12px, dialogs 16px.
-     Buttons, chips, switches and segmented controls are pills (rounded-full), like Claritia's. */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius: 6px;
+  /* Corners: states and meters are square, inputs 8px, cards 12px, dialogs 16px, actions are pills (rounded-full). */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 16px;
   --radius-3xl: 20px;
 
-  /* Shadows: a ring and soft layers for raised things (card or rest), chips and tabs (chip, pill on hover), outline
-     buttons and inputs (outline, input), the primary button (primary), the yellow button (signal), a picked chip's
-     yellow ring (picked), menus (pop or menu) and dialogs (modal). */
+  /* Shadows: card and rest for cards, chip and outline for controls, pill for their hover, picked for a picked one,
+     input and focus for boxes, menu and modal for what floats. */
   --shadow-xs: var(--sh-chip);
   --shadow-sm: var(--sh-chip);
   --shadow-chip: var(--sh-chip);
@@ -273,22 +234,21 @@
   --shadow-focus: var(--sh-focus);
   --shadow-error: var(--sh-error);
   --shadow-primary: var(--sh-primary);
-  --shadow-signal: var(--sh-signal);
   --shadow-pop: var(--sh-menu);
   --shadow-menu: var(--sh-menu);
   --shadow-modal: var(--sh-modal);
 }
 
 html {
-  font-size: 13px;
+  font-size: 14px;
 }
 html,
 body {
   background: var(--bg-secondary);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  line-height: 1.5;
-  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
 }
 
 /* On a touch screen: no gray flash on a tap, no wait for a second tap, a long press on a button doesn't select its
@@ -304,21 +264,20 @@ button { -webkit-user-select: none; user-select: none; }
   h1,
   h2,
   h3 {
-    font-weight: 600;
-    line-height: 1.1;
+    font-family: var(--font-serif);
+    font-weight: 350;
+    line-height: 1.15;
     letter-spacing: -0.02em;
-    font-feature-settings: "ss07" 1, "ss08" 1, "liga" 0;
+    text-wrap: balance;
   }
   b,
   strong {
-    font-weight: 650;
+    font-weight: 600;
   }
   a {
     transition: background 0.1s ease;
   }
-  /* Keyboard focus: a dark 2px ring set 2px off the edge, so it shows on white and on yellow alike (yellow alone is
-     under 2:1 on white). Boxes that draw their own ring use shadow-focus, which pairs the same dark ring with a
-     yellow halo. */
+  /* Keyboard focus. Boxes that draw their own ring use shadow-focus. */
   :focus-visible {
     outline: 2px solid var(--text-primary);
     outline-offset: 2px;
@@ -340,52 +299,84 @@ button { -webkit-user-select: none; user-select: none; }
 }
 
 ::selection {
-  background: var(--signal-6);
-  color: var(--text-primary);
+  background: var(--pix);
+  color: var(--on-signal);
 }
 
-/* Section labels: Inter at caption size, medium weight, secondary gray, sentence case. Mono is only for code, keys
-   and ids now. `.bracket` is kept so older labels still read, and adds nothing. */
 @layer components {
+  /* Small labels over a group */
   .label-mono {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 550;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.45;
     color: var(--text-secondary);
   }
-  /* Small metadata captions */
-  .fig {
-    font-size: 11px;
-    font-weight: 450;
-    line-height: 1.5;
-    color: var(--text-tertiary);
-  }
-  /* A card's header row: 40px, a medium-weight label, a hairline under it */
-  .card-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 40px;
-    padding: 0 var(--space-3);
-    border-bottom: 1px solid var(--border-medium);
-    font-size: 13px;
-    font-weight: 550;
-    color: var(--text-primary);
-  }
-  /* A section header inside a page */
-  .section-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--text-primary);
-  }
-  /* Framed blocks are cards now: the old corner marks are gone. */
-  .frame {
-    position: relative;
-  }
+}
+
+/* A dithered yellow fill, for the open item, bars and avatars. It stays inside whatever it's put on. */
+.px-fill {
+  background: var(--px-fill) var(--pix);
+  color: var(--on-signal);
+}
+.px-soft {
+  background-image: var(--px-soft);
+}
+/* A dashed yellow edge: the picked tab, the row that's open */
+.dash-l,
+.dash-b {
+  position: relative;
+}
+.dash-l::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--px-dash);
+}
+.dash-b::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--pix-line) 0 4px, transparent 4px 6px);
+}
+/* Plus marks where two hairlines cross: on the bottom corners of a ruled block. `plus-r` (above) draws the right one. */
+.plus {
+  position: relative;
+}
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--text-primary), var(--text-primary)) 50% / 1px 100% no-repeat,
+    linear-gradient(var(--text-primary), var(--text-primary)) 50% / 100% 1px no-repeat;
+}
+.plus::before {
+  left: -6px;
+}
+.plus::after {
+  right: -6px;
+}
+/* A meter of blocks: `--on` of `--of` are filled. */
+.blocks {
+  --size: 6px;
+  display: block;
+  height: var(--size);
+  background:
+    linear-gradient(var(--tone, var(--pix-line)), var(--tone, var(--pix-line))) 0 / calc(var(--on, 0) * 100%) 100% no-repeat,
+    #13100c1c;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 var(--size), transparent var(--size) calc(var(--size) + 2px));
+  mask: repeating-linear-gradient(90deg, #000 0 var(--size), transparent var(--size) calc(var(--size) + 2px));
+}
+/* A column of blocks, for bar charts */
+.column {
+  -webkit-mask: repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 7px);
+  mask: repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 7px);
 }
 
 /* Numbers in tables and meters */
@@ -396,37 +387,63 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-/* Page background behind content: white, like Twenty's content panel. */
-.paper {
-  background-color: var(--bg-primary);
-}
-/* The dotted canvas, for maps and workflow diagrams only */
-.canvas-dots,
-.dot-grid {
-  background-color: var(--bg-secondary);
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* Line figures (components/Hairline.tsx): white solids, ink outlines, and yellow on the one part that answers the
-   pointer, like the figures on capybaroar.com. */
+/* Line figures (components/Hairline.tsx): white blocks, ink edges, and dithered yellow on the one part that answers the
+   pointer. The dot patterns are drawn once, in the root layout (components/Dither.tsx). */
 .hl {
   --hairline-plate: var(--bg-primary);
-  --hairline-hi: var(--text-primary);
-  --hairline-edge: var(--text-body);
-  --hairline-mid: var(--text-tertiary);
-  --hairline-lo: var(--text-light);
+  --hairline-hi: var(--pix);
+  --hairline-edge: var(--text-primary);
+  --hairline-mid: #a9a4a0;
+  --hairline-lo: #dcd9d7;
   --hairline-stroke: 1.1;
 }
+.hl svg {
+  overflow: visible;
+}
+.hl .sil.md {
+  fill: url(#dither-soft);
+}
 .hl .sil.hi {
-  fill: var(--signal-9);
+  fill: url(#dither);
+  stroke: var(--hairline-edge);
+}
+.hl .nf.eye {
+  fill: var(--hairline-edge);
+  stroke: var(--hairline-edge);
+}
+.hl .sh {
+  fill: url(#dither-shade);
+  stroke: none;
+}
+.hl .nf {
+  fill: none;
+}
+.hl .nf.hi {
   stroke: var(--on-signal);
 }
-
-/* A plain hairline */
-.ticks {
-  height: 1px;
-  background: var(--border-medium);
+.hl .lb {
+  font: 11px var(--font-mono);
+  fill: var(--text-secondary);
+}
+/* On the yellow: ink lines on white blocks */
+.hl-white {
+  --hairline-plate: var(--pix);
+  --hairline-hi: #ffffff;
+  --hairline-edge: var(--on-signal);
+  --hairline-mid: #26220999;
+  --hairline-lo: #26220955;
+}
+.hl-white .sil.hi {
+  fill: url(#dither-white);
+}
+.hl-white .sil.md {
+  fill: url(#dither-white-soft);
+}
+.hl-white .sh {
+  fill: url(#dither-white-shade);
+}
+.hl-white .nf.hi {
+  stroke: var(--on-signal);
 }
 
 /* Thin scrollbars */
@@ -440,43 +457,11 @@ input[type="radio"] {
   accent-color: var(--signal-9);
 }
 
-/* A Twenty toggle, for checkboxes that switch something on or off: add class "toggle". */
-input[type="checkbox"].toggle {
-  appearance: none;
-  position: relative;
-  width: 28px;
-  height: 16px;
-  margin: 0;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  background: var(--border-strong);
-  cursor: pointer;
-  transition: background var(--duration-fast) ease;
-}
-input[type="checkbox"].toggle::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  transition: transform var(--duration-fast) ease;
-}
-input[type="checkbox"].toggle:checked {
-  background: var(--signal-9);
-}
-input[type="checkbox"].toggle:checked::after {
-  transform: translateX(12px);
-}
+/* Motion: three speeds (120, 150, 280ms) and one curve, transform and opacity only. Leaving is quicker than arriving.
+   Motion answers what people do; what moves by itself is work in progress (loaders) and the one figure on a screen with
+   nothing on it yet. Pixels move in steps. Menus, dialogs and sheets move with src/lib/motion.ts. */
 
-/* Motion: three speeds (120, 150, 280ms), two curves (ease-out, spring), transform and opacity only. Leaving is
-   quicker than arriving. Motion answers what people do; what moves by itself is work in progress (loaders) and the one
-   figure on a screen with nothing on it yet. Menus, dialogs and sheets move with src/lib/motion.ts. */
-
-/* The loader: the mark's four squares blinking in turn. */
+/* The loader: four pixels blinking in turn. */
 .loader {
   display: inline-grid;
   grid-template-columns: repeat(2, var(--l, 6px));
@@ -486,14 +471,13 @@ input[type="checkbox"].toggle:checked::after {
 .loader > i {
   width: var(--l, 6px);
   height: var(--l, 6px);
-  border-radius: calc(var(--l, 6px) / 3);
   background: currentColor;
-  animation: loader-blink 1.2s infinite;
+  animation: loader-blink 1.2s steps(1) infinite;
 }
 .loader > i:nth-child(2) { animation-delay: 0.15s; }
 .loader > i:nth-child(4) { animation-delay: 0.3s; }
 .loader > i:nth-child(3) { animation-delay: 0.45s; }
-@keyframes loader-blink { 50% { opacity: 0.2; } }
+@keyframes loader-blink { 0% { opacity: 1; } 50% { opacity: 0.2; } }
 
 /* Skeleton bars while a list loads: soft gray that breathes (opacity only, no gradient). */
 .bone {
@@ -507,25 +491,12 @@ input[type="checkbox"].toggle:checked::after {
 .rise { animation: rise var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes appear { from { opacity: 0; } }
-/* Link in bio: the avatar, title and blocks rise in one after another (BioCard sets --d). */
-.bio-rise { animation: bio-rise 520ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
-@keyframes bio-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
-@media (prefers-reduced-motion: reduce) { .bio-rise { animation: none; } }
-.slide-in { animation: slide-in var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
-@keyframes slide-in { from { opacity: 0; transform: translateX(14px); } }
 /* A bar grows from the baseline when its chart arrives. */
 .grow-up { transform-origin: bottom; animation: grow-up var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes grow-up { from { transform: scaleY(0); } }
 @media print { .grow-up, .rise { animation: none; } }
 /* The copy of a closed menu or dialog, fading (leaveBehind): nothing inside it starts over. */
 [data-leaving] * { animation: none !important; transition: none !important; }
-/* A row that just arrived flashes pale yellow and fades to normal. */
-.row-new { animation: rise var(--duration-normal) var(--ease-out) both, row-flash 1.6s ease-out; }
-@keyframes row-flash { from { background: var(--accent-flash); } }
-
-/* Answers to a press: a pop, a ring, a check that draws itself, a word that flips. */
-.pop-once { animation: pop-once var(--duration-normal) var(--ease-spring); }
-@keyframes pop-once { 40% { transform: scale(1.3); } }
 /* "Go viral": hearts drift up over the post once (--x is how far each one drifts sideways). */
 .float-up { opacity: 0; animation: float-up 1.8s var(--ease-out) var(--d, 0ms); }
 @keyframes float-up {
@@ -534,51 +505,11 @@ input[type="checkbox"].toggle:checked::after {
   to { opacity: 0; transform: translate(var(--x, 0), -70dvh) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .float-up { animation: none; } }
-.ring-once { animation: ring-once 500ms var(--ease-out); }
-@keyframes ring-once { from { box-shadow: 0 0 0 0 var(--accent-5); } to { box-shadow: 0 0 0 10px transparent; } }
-.draw-check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 360ms var(--ease-out) 100ms forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.flip-word { animation: flip-word 380ms var(--ease-out); }
-@keyframes flip-word {
-  45% { transform: translateY(-40%); opacity: 0; }
-  55% { transform: translateY(40%); opacity: 0; }
-}
-/* Criteria words in a sentence underline themselves on load. */
-.under-draw { position: relative; }
-.under-draw::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: max(2px, 0.07em);
-  background: var(--accent-5);
-  transform-origin: left;
-  animation: under-draw 520ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-  transition: background var(--duration-instant);
-}
-.under-draw:hover::after,
-.under-draw[aria-expanded="true"]::after { background: var(--accent-9); }
-@keyframes under-draw { from { transform: scaleX(0); } }
-/* Fit drawn with the mark: the filled quarters pop in one after another. */
-.quarters .on { transform-box: fill-box; transform-origin: center; animation: quarter 360ms var(--ease-spring) both; }
-.quarters .on:nth-child(2) { animation-delay: 60ms; }
-.quarters .on:nth-child(3) { animation-delay: 120ms; }
-.quarters .on:nth-child(4) { animation-delay: 180ms; }
-@keyframes quarter { from { opacity: 0; transform: scale(0.4); } }
-
-/* The open row in a list takes the palest yellow, with a yellow edge on its left. */
-tr.row-sel > td {
-  background: var(--signal-1);
-}
+/* The open row in a list: pale yellow, with a yellow edge on its left. */
 .row-on {
-  background: var(--signal-1);
-  box-shadow: inset 2px 0 0 var(--signal-9);
+  background: var(--signal-3);
+  box-shadow: inset 3px 0 0 var(--pix-line);
 }
-
-/* Big moments only (a list launched, a person added to a campaign): small squares burst out. */
-.burst-bit { position: fixed; z-index: 120; border-radius: 1.5px; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   /* Colors still fade, so a change is easy to follow. Nothing moves or grows. */
@@ -587,18 +518,33 @@ tr.row-sel > td {
   *::after {
     transition-property: color, background-color, border-color, box-shadow, opacity, fill, stroke !important;
   }
-  .loader > i, .bone, .row-new, .pop-once, .ring-once, .flip-word, .under-draw::after, .quarters .on, .grow-up {
+  .loader > i, .bone, .grow-up {
     animation: none !important;
   }
-  .rise, .slide-in { animation: appear var(--duration-fast) ease both !important; }
-  .draw-check path { animation: none; stroke-dashoffset: 0; }
+  .rise { animation: appear var(--duration-fast) ease both !important; }
 }
+
+/* Reports (/r/<token>): printed to A4 from the browser's print to PDF. Each section starts a page; charts and table
+   rows never split; fills print as shown. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: var(--bg-primary); }
+  .report { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .report-section + .report-section { break-before: page; }
+  .report figure, .report tr, .report .break-inside-avoid { break-inside: avoid; }
+  .report .shadow-card { box-shadow: none; border: 1px solid var(--border-medium); }
+}
+
+/* Link in bio: the avatar, title and blocks rise in one after another (BioCard sets --d). */
+.bio-rise { animation: bio-rise 520ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes bio-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { .bio-rise { animation: none; } }
 
 /* Legal pages */
 .legal h2 {
   margin: 2.25rem 0 0.75rem;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .legal p,
 .legal li {
@@ -647,75 +593,13 @@ tr.row-sel > td {
   border-bottom-color: var(--border-medium);
 }
 
-/* Marketing site */
-.mk-dots {
-  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-.mk-fade {
-  animation: mk-fade 0.7s ease-out both;
-}
-@keyframes mk-fade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-.mk-pulse {
-  animation: mk-pulse 2s ease-in-out infinite;
-}
-@keyframes mk-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-/* Side panels slide in from the right. */
-.drawer-in {
-  animation: drawer-in var(--duration-normal) var(--ease-out) both;
-}
-@keyframes drawer-in {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mk-fade,
-  .mk-pulse,
-  .drawer-in {
-    animation: none;
-  }
+.paper {
+  background-color: var(--bg-primary);
 }
 
-/* Studio pages (055): block styles people pick in Studio. Widths, space and size apply to the block's inner
-   wrapper; card styles and column counts to the cards and grids inside it. */
-.blk-w-narrow > div { max-width: 760px !important; }
-.blk-w-full > div { max-width: none !important; }
-.blk-s-tight > div { padding-top: 2rem !important; padding-bottom: 2rem !important; }
-.blk-s-roomy > div { padding-top: 7rem !important; padding-bottom: 7rem !important; }
-.blk-z-sm { zoom: 0.9; }
-.blk-z-lg { zoom: 1.12; }
-.blk-c-plain [data-card] { border-color: transparent !important; background: transparent !important; }
-.blk-c-filled [data-card] { border-color: transparent !important; background: var(--b-tint) !important; color: var(--b-ink) !important; }
-.blk-c-plain [data-grid].gap-px, .blk-c-filled [data-grid].gap-px { gap: 1.25rem !important; background: transparent !important; border-color: transparent !important; }
-@container (min-width: 42rem) {
-  .blk-cols-1 [data-grid] { grid-template-columns: minmax(0, 1fr) !important; }
-  .blk-cols-2 [data-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .blk-cols-3 [data-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .blk-cols-4 [data-grid] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
-[data-buttons="outline"] .b-btn-primary { background: transparent !important; color: var(--b-primary) !important; box-shadow: inset 0 0 0 1.5px var(--b-primary); }
-[data-spacing="tight"] [data-block]:not([data-type="header"]):not([class*="blk-s-tight"]):not([class*="blk-s-roomy"]) > div { padding-top: 3rem !important; padding-bottom: 3rem !important; }
-[data-spacing="roomy"] [data-block]:not([data-type="header"]):not([class*="blk-s-tight"]):not([class*="blk-s-roomy"]) > div { padding-top: 6.5rem !important; padding-bottom: 6.5rem !important; }
-[data-pictures="rounded"] [data-block] img:not([data-logo]):not([width]), [data-pictures="rounded"] [data-block] video, [data-pictures="rounded"] [data-block] iframe { border-radius: 14px; }
-
-/* Reports (/r/<token>): printed to A4 from the browser's print to PDF. Each section starts a page; charts and table
-   rows never split; fills print as shown. */
-@media print {
-  @page { size: A4; margin: 14mm; }
-  html, body { background: var(--bg-primary); }
-  .report { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .report-section + .report-section { break-before: page; }
-  .report figure, .report tr, .report .break-inside-avoid { break-inside: avoid; }
-  .report .shadow-card { box-shadow: none; border: 1px solid var(--border-medium); }
+/* On a phone a page header's buttons are only their icon, so they get narrower and stay on one row. */
+@media (max-width: 639px) {
+  [data-head-actions] :is(a, button):has(> .max-sm\:sr-only) {
+    padding-inline: 11px;
+  }
 }

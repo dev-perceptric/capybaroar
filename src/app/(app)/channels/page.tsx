@@ -1,4 +1,3 @@
-import { Plug } from "lucide-react";
 import { Page } from "@/components/ui";
 import { AddChannel, ChannelsView } from "@/components/ChannelsView";
 import { ChannelTabs } from "@/components/ChannelTabs";
@@ -30,7 +29,7 @@ export default async function ChannelsPage({ searchParams }: { searchParams: Pro
   );
   const start = q.connect && ready.includes(q.connect as NetworkId) ? (q.connect as NetworkId) : null;
   return (
-    <Page icon={<Plug />} title="Channels" count={channels.length || undefined} tabs={<ChannelTabs />} actions={channels.length ? <AddChannel ready={ready} asks={asks} /> : undefined}>
+    <Page title="Channels" count={channels.length || undefined} tabs={<ChannelTabs />} actions={channels.length ? <AddChannel ready={ready} asks={asks} /> : undefined}>
       <ChannelsView channels={channels} ready={ready} asks={asks} error={q.error ?? null} start={start} brands={canManage(b.role) && b.brands.length > 1 ? b.brands.map((x) => ({ id: x.id, name: x.name })) : []} />
     </Page>
   );

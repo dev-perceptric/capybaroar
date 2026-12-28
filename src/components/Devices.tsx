@@ -40,7 +40,7 @@ export function Devices() {
       {!rows ? (
         list.error ? null : <Loading />
       ) : rows.length === 0 ? (
-        <p className="px-4 py-3 text-[13px] text-muted">Devices show here after your next sign-in.</p>
+        <p className="px-4 py-3 text-[14px] text-muted">Devices show here after your next sign-in.</p>
       ) : (
         <div className="divide-y divide-line">
           {rows.map((d) => (

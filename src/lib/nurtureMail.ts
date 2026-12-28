@@ -1,16 +1,17 @@
 // Getting-started emails (src/lib/nurture.ts): the layout and the words. Pure, so tests/nurture.test.ts and
-// scripts/nurture-previews.ts run it. Each email opens with a yellow hero (the brand's one accent, always a fill with
-// ink on it): a kicker, the title and one big visual. Then one short list on white and the dark gray pill button.
+// scripts/nurture-previews.ts run it. Each email opens with a yellow hero that ends in a row of pixels, like the last
+// section of the website: a kicker, the title and one big visual, in ink. Then one short list and the ink pill button.
 // Built for mail apps: tables, inline styles, a PNG wordmark, light only. Which one goes out when: nurturePlan.ts.
 import { PLANS } from "./plans";
 
 const FONT = "Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const INK = "#0A0A0A";
-const BODY = "#525252";
-const FAINT = "#8A8A8A";
-const LINE = "#EDEDED";
-const SHELL = "#F5F5F5";
-const BRAND = "#333333";
+const SERIF = "Newsreader,Georgia,'Times New Roman',serif";
+const MONO = "'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
+const INK = "#130F0C";
+const BODY = "#2B2622";
+const FAINT = "#6B6560";
+const LINE = "#E9E7E6";
+const SHELL = "#F7F7F7";
 const YELLOW = "#FFD202";
 const ON_YELLOW = "#262209";
 const YELLOW_SOFT = "#FFF6C7";
@@ -26,11 +27,11 @@ const plural = (x: number, one: string, many = `${one}s`) => `${n(x)} ${x === 1 
 const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const table = (inner: string, style = "") => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${style}">${inner}</table>`;
 
-/** Badge tones (soft fill, deep text). */
-const TAGS = { green: ["#E3F4EC", "#086444"], yellow: [YELLOW_SOFT, ON_YELLOW], gray: ["#EDEDED", "#262626"], blue: ["#E2EFFD", "#1E4F9A"], purple: ["#E9E3FD", "#5429D6"] } as const;
+/** A tag: a square in its color and a mono word, like the states in the app. */
+const TAGS = { green: "#1A7F37", ink: INK, gray: "#8D8884", yellow: "#E6BD00", blue: "#2F6FDE", purple: "#6D45E6" } as const;
 type Tone = keyof typeof TAGS;
 const tag = (text: string, tone: Tone) =>
-  `<span style="display:inline-block;background:${TAGS[tone][0]};color:${TAGS[tone][1]};font-family:${FONT};font-size:12px;line-height:18px;font-weight:500;border-radius:6px;padding:1px 8px;white-space:nowrap">${esc(text)}</span>`;
+  `<span style="display:inline-block;background:${SHELL};font-family:${MONO};font-size:12px;line-height:20px;color:${INK};padding:1px 8px;white-space:nowrap"><span style="color:${TAGS[tone]}">&#9632;</span>&nbsp;${esc(text)}</span>`;
 
 /** Each network's own color, for its dot. */
 const NET: Record<string, string> = {
@@ -41,31 +42,44 @@ const NET: Record<string, string> = {
 // ─────────────── hero visuals (ink on yellow) ───────────────
 
 function big(value: string, label: string) {
-  return `<div style="font-family:${FONT};font-size:64px;line-height:66px;font-weight:700;letter-spacing:-0.045em;color:${ON_YELLOW};font-variant-numeric:tabular-nums">${esc(value)}</div>
-<div style="padding-top:6px;font-family:${FONT};font-size:14px;line-height:20px;color:${ON_YELLOW};opacity:0.75">${esc(label)}</div>`;
+  return `<div style="font-family:${SERIF};font-size:64px;line-height:66px;font-weight:400;letter-spacing:-0.03em;color:${ON_YELLOW};font-variant-numeric:tabular-nums">${esc(value)}</div>
+<div style="padding-top:6px;font-family:${FONT};font-size:14px;line-height:20px;color:${ON_YELLOW}">${esc(label)}</div>`;
 }
 
 function stats(items: { n: string; label: string }[]) {
   const w = Math.floor(100 / Math.max(1, items.length));
   const td = items
-    .map((i, k) => `<td width="${w}%" valign="top" style="padding:0 ${k < items.length - 1 ? 6 : 0}px 0 0">${table(`<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:14px;padding:14px 10px 12px 12px"><div style="font-family:${FONT};font-size:26px;line-height:32px;font-weight:700;letter-spacing:-0.03em;color:${INK};font-variant-numeric:tabular-nums">${esc(i.n)}</div><div style="margin-top:2px;font-family:${FONT};font-size:12px;line-height:16px;color:${BODY}">${esc(i.label)}</div></td></tr>`)}</td>`)
+    .map((i, k) => `<td width="${w}%" valign="top" style="padding:0 ${k < items.length - 1 ? 6 : 0}px 0 0">${table(`<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:4px;padding:14px 10px 12px 12px"><div style="font-family:${SERIF};font-size:28px;line-height:32px;font-weight:400;letter-spacing:-0.02em;color:${INK};font-variant-numeric:tabular-nums">${esc(i.n)}</div><div style="margin-top:2px;font-family:${FONT};font-size:12px;line-height:16px;color:${BODY}">${esc(i.label)}</div></td></tr>`)}</td>`)
     .join("");
   return table(`<tr>${td}</tr>`);
 }
 
+/** A meter made of blocks: ink for what's done. */
+function blocks(pct: number) {
+  const of = 24;
+  const on = Math.round((pct / 100) * of);
+  return table(`<tr>${Array.from({ length: of }, (_, i) => `<td height="12" bgcolor="${i < on ? ON_YELLOW : "#EBC000"}" style="background:${i < on ? ON_YELLOW : "#EBC000"};height:12px;font-size:0;line-height:0;border-right:2px solid ${YELLOW}">&nbsp;</td>`).join("")}</tr>`);
+}
+
+/** The yellow breaking up into pixels at the bottom of the hero. */
+function edge() {
+  const row = (every: (i: number) => boolean) => `<tr>${Array.from({ length: 65 }, (_, i) => `<td height="4" ${every(i) ? `bgcolor="${YELLOW}" ` : ""}style="${every(i) ? `background:${YELLOW};` : ""}height:4px;font-size:0;line-height:0"></td>`).join("")}</tr>`;
+  return table(row((i) => i % 2 === 0) + row((i) => i % 4 === 1) + row((i) => i % 8 === 4), "table-layout:fixed");
+}
+
 function progress(done: number, total: number, label: string) {
   const pct = Math.min(100, Math.max(4, Math.round((done / (total || 1)) * 100)));
-  return `<div style="padding-bottom:10px;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;color:${ON_YELLOW}">${esc(label)}</div>
-${table(`<tr><td width="${pct}%" bgcolor="${ON_YELLOW}" style="background:${ON_YELLOW};height:8px;border-radius:4px;font-size:0;line-height:0">&nbsp;</td>${pct < 100 ? `<td bgcolor="#E6BD00" style="background:#E6BD00;height:8px;border-radius:4px;font-size:0;line-height:0">&nbsp;</td>` : ""}</tr>`)}`;
+  return `<div style="padding-bottom:10px;font-family:${FONT};font-size:14px;line-height:20px;color:${ON_YELLOW}">${esc(label)}</div>
+${blocks(pct)}`;
 }
 
 /** A post as a little card, the way the calendar shows one. */
 function postCard(when: string, line: string) {
   return table(
-    `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:14px;padding:16px">
-<div style="font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${BODY}">${esc(when)}</div>
+    `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:4px;padding:16px">
+<div style="font-family:${MONO};font-size:12px;line-height:16px;color:${BODY}">${esc(when)}</div>
 <div style="padding-top:8px;font-family:${FONT};font-size:15px;line-height:22px;color:${INK}">${esc(line)}</div>
-${table(`<tr><td width="70%" style="padding-top:12px"><div style="height:8px;border-radius:4px;background:${LINE};font-size:0;line-height:0">&nbsp;</div></td><td></td></tr><tr><td width="45%" style="padding-top:8px"><div style="height:8px;border-radius:4px;background:${LINE};font-size:0;line-height:0">&nbsp;</div></td><td></td></tr>`)}
+${table(`<tr><td width="70%" style="padding-top:12px"><div style="height:8px;background:${LINE};font-size:0;line-height:0">&nbsp;</div></td><td></td></tr><tr><td width="45%" style="padding-top:8px"><div style="height:8px;background:${LINE};font-size:0;line-height:0">&nbsp;</div></td><td></td></tr>`)}
 </td></tr>`,
   );
 }
@@ -82,8 +96,8 @@ ${table(row + row + row)}
 
 function person(name: string, role?: string) {
   const ini = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td><div style="width:52px;height:52px;line-height:52px;border-radius:26px;background:${ON_YELLOW};color:${YELLOW};font-family:${FONT};font-size:18px;font-weight:700;text-align:center">${esc(ini)}</div></td>
-<td style="padding-left:14px"><div style="font-family:${FONT};font-size:15px;line-height:22px;font-weight:600;color:${ON_YELLOW}">${esc(name)}</div>${role ? `<div style="font-family:${FONT};font-size:13px;line-height:18px;color:${ON_YELLOW};opacity:0.75">${esc(role)}</div>` : ""}</td></tr></table>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td><div style="width:52px;height:52px;line-height:52px;border-radius:26px;background:${ON_YELLOW};color:${YELLOW};font-family:${MONO};font-size:17px;text-align:center">${esc(ini)}</div></td>
+<td style="padding-left:14px"><div style="font-family:${FONT};font-size:15px;line-height:22px;font-weight:600;color:${ON_YELLOW}">${esc(name)}</div>${role ? `<div style="font-family:${FONT};font-size:13px;line-height:18px;color:${ON_YELLOW}">${esc(role)}</div>` : ""}</td></tr></table>`;
 }
 
 // ─────────────── body parts ───────────────
@@ -93,8 +107,8 @@ function steps(items: { title: string; done: boolean }[]) {
     items
       .map((s, i) => {
         const mark = s.done
-          ? `<div style="width:24px;height:24px;line-height:24px;border-radius:12px;background:${YELLOW};color:${ON_YELLOW};font-family:${FONT};font-size:13px;font-weight:700;text-align:center">&#10003;</div>`
-          : `<div style="width:22px;height:22px;line-height:22px;border-radius:12px;border:1px solid #DADADA;color:${FAINT};font-family:${FONT};font-size:12px;font-weight:600;text-align:center">${i + 1}</div>`;
+          ? `<div style="width:24px;height:24px;line-height:24px;background:${YELLOW};color:${ON_YELLOW};font-family:${MONO};font-size:13px;text-align:center">&#10003;</div>`
+          : `<div style="width:22px;height:22px;line-height:22px;border:1px solid #D8D5D3;color:${FAINT};font-family:${MONO};font-size:12px;text-align:center">${i + 1}</div>`;
         return `<tr><td width="38" style="padding:11px 0;border-top:1px solid ${LINE}">${mark}</td><td style="padding:11px 0;border-top:1px solid ${LINE};font-family:${FONT};font-size:14px;line-height:20px;font-weight:500;color:${s.done ? FAINT : INK}">${esc(s.title)}</td></tr>`;
       })
       .join(""),
@@ -106,7 +120,7 @@ function tagged(rows: { main: string; tag: string; tone: Tone }[]) {
 }
 
 function rows(items: { main: string; side?: string }[]) {
-  return table(items.map((r) => `<tr><td style="padding:12px 0;border-top:1px solid ${LINE};font-family:${FONT};font-size:14px;line-height:20px;font-weight:500;color:${INK}">${esc(r.main)}</td>${r.side ? `<td align="right" valign="top" style="padding:12px 0 12px 16px;border-top:1px solid ${LINE};font-family:${FONT};font-size:13px;line-height:20px;color:${FAINT};white-space:nowrap">${esc(r.side)}</td>` : ""}</tr>`).join(""));
+  return table(items.map((r) => `<tr><td style="padding:12px 0;border-top:1px solid ${LINE};font-family:${FONT};font-size:14px;line-height:20px;font-weight:500;color:${INK}">${esc(r.main)}</td>${r.side ? `<td align="right" valign="top" style="padding:12px 0 12px 16px;border-top:1px solid ${LINE};font-family:${MONO};font-size:12px;line-height:20px;color:${FAINT};white-space:nowrap">${esc(r.side)}</td>` : ""}</tr>`).join(""));
 }
 
 /** Networks as chips with their color, wrapping on a phone. */
@@ -118,7 +132,7 @@ function networks(names: string[]) {
 
 function compare(cols: string[], body: { label: string; values: string[] }[], pick: number) {
   const w = Math.floor(60 / Math.max(1, cols.length));
-  const head = `<tr><td style="padding:0 0 10px"></td>${cols.map((c, i) => `<td width="${w}%" align="center" style="padding:0 4px 10px;font-family:${FONT};font-size:13px;line-height:18px;font-weight:600;color:${i === pick ? ON_YELLOW : FAINT}">${i === pick ? `<span style="display:inline-block;background:${YELLOW};color:${ON_YELLOW};border-radius:999px;padding:3px 10px">${esc(c)}</span>` : esc(c)}</td>`).join("")}</tr>`;
+  const head = `<tr><td style="padding:0 0 10px"></td>${cols.map((c, i) => `<td width="${w}%" align="center" style="padding:0 4px 10px;font-family:${FONT};font-size:13px;line-height:18px;color:${i === pick ? INK : FAINT}">${i === pick ? `<span style="display:inline-block;background:${YELLOW_SOFT};color:${ON_YELLOW};padding:3px 10px">${esc(c)}</span>` : esc(c)}</td>`).join("")}</tr>`;
   return table(
     head +
       body
@@ -132,7 +146,7 @@ const para = (t: string) => `<p style="margin:0;font-family:${FONT};font-size:15
 const note = (html: string) => `<p style="margin:16px 0 0;font-family:${FONT};font-size:13px;line-height:20px;color:${FAINT}">${html}</p>`;
 
 function button(text: string, href: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0"><tr><td bgcolor="${BRAND}" style="background:${BRAND};border-radius:999px"><a href="${esc(href)}" target="_blank" style="display:inline-block;padding:13px 24px;font-family:${FONT};font-size:15px;line-height:18px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:999px">${esc(text)}&nbsp;&nbsp;&rarr;</a></td></tr></table>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:999px"><a href="${esc(href)}" target="_blank" style="display:inline-block;padding:13px 24px;font-family:${FONT};font-size:15px;line-height:18px;color:#FFFFFF;text-decoration:none;border-radius:999px">${esc(text)}</a></td></tr></table>`;
 }
 
 // ─────────────── the whole email ───────────────
@@ -144,14 +158,15 @@ function layout(o: { preheader: string; kicker: string; title: string; sub?: str
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${SHELL}" style="background:${SHELL}"><tr><td align="center" style="padding:40px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">
 <tr><td style="padding:0 4px 22px"><img src="${LOGO}" width="136" alt="Capybaroar" style="display:block;border:0;width:136px;height:auto"></td></tr>
-<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:20px;box-shadow:0 0 0 1px #E6E6E6,0 24px 48px -24px rgba(0,0,0,0.18)">
-${table(`<tr><td bgcolor="${YELLOW}" style="background:${YELLOW};border-radius:20px 20px 0 0;padding:32px 32px 30px">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="${ON_YELLOW}" style="background:${ON_YELLOW};border-radius:999px;padding:5px 12px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${YELLOW}">${esc(o.kicker)}</td></tr></table>
-<h1 style="margin:0;font-family:${FONT};font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.03em;color:${ON_YELLOW}">${esc(o.title)}</h1>
-${o.sub ? `<p style="margin:10px 0 0;font-family:${FONT};font-size:15px;line-height:22px;color:${ON_YELLOW};opacity:0.8">${esc(o.sub)}</p>` : ""}
+<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid ${LINE};border-radius:12px">
+${table(`<tr><td bgcolor="${YELLOW}" style="background:${YELLOW};border-radius:11px 11px 0 0;padding:32px 32px 28px">
+<p style="margin:0 0 16px;font-family:${MONO};font-size:12px;line-height:16px;color:${ON_YELLOW}">&#9632;&nbsp; ${esc(o.kicker)}</p>
+<h1 style="margin:0;font-family:${SERIF};font-size:36px;line-height:40px;font-weight:400;letter-spacing:-0.02em;color:${ON_YELLOW}">${esc(o.title)}</h1>
+${o.sub ? `<p style="margin:10px 0 0;font-family:${FONT};font-size:15px;line-height:22px;color:${ON_YELLOW}">${esc(o.sub)}</p>` : ""}
 ${o.visual ? `<div style="padding-top:26px">${o.visual}</div>` : ""}
 </td></tr>
-<tr><td style="padding:28px 32px 36px">${o.body}${button(o.button.label, o.button.url)}${o.after ?? ""}</td></tr>`)}
+<tr><td style="padding:0">${edge()}</td></tr>
+<tr><td style="padding:20px 32px 36px">${o.body}${button(o.button.label, o.button.url)}${o.after ?? ""}</td></tr>`)}
 </td></tr>
 <tr><td style="padding:22px 4px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${FAINT}">You get getting-started tips because you made this workspace. <a href="${esc(f.unsubscribe)}" style="color:${BODY};text-decoration:underline">Turn them off</a>&nbsp;&nbsp;<a href="${esc(f.settings)}" style="color:${BODY};text-decoration:underline">Settings</a><br><br>Capybaroar, every social channel from one calendar.</td></tr>
 </table></td></tr></table></body></html>`;

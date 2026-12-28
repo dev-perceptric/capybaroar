@@ -81,7 +81,7 @@ export function DialogHost() {
         role="dialog"
         aria-modal="true"
         aria-label={req.title}
-        className="flex w-[440px] max-w-full flex-col gap-5 rounded-2xl bg-panel p-6 shadow-modal"
+        className="flex w-[440px] max-w-full flex-col gap-5 rounded-lg bg-panel p-6 shadow-modal"
         onMouseDown={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault();
@@ -89,8 +89,8 @@ export function DialogHost() {
         }}
       >
         <div className="flex flex-col gap-3">
-          <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.02em] text-balance">{req.title}</h2>
-          {"body" in req && req.body ? <p className="max-h-64 overflow-auto text-[13px] leading-relaxed whitespace-pre-line text-muted">{req.body}</p> : null}
+          <h2 className="text-[27px] leading-tight text-balance">{req.title}</h2>
+          {"body" in req && req.body ? <p className="max-h-64 overflow-auto text-[14px] leading-relaxed whitespace-pre-line text-muted">{req.body}</p> : null}
           {req.kind === "text" ? (
             <input
               autoFocus

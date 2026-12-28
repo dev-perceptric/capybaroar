@@ -71,7 +71,7 @@ export function PublishedEdit({
           <section key={t.id} className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <ChannelFace channel={c} size={24} badge={11} />
-              <span className="text-[13px] font-medium">{c.name}</span>
+              <span className="text-[14px] font-medium">{c.name}</span>
             </div>
             {[fields.filter((f) => !isSwitch(f)), fields.filter(isSwitch)].map((group, i) =>
               group.length ? (
@@ -85,19 +85,19 @@ export function PublishedEdit({
               ) : null,
             )}
             {n.edit!.text ? (
-              <Field label="Text" aside={<span className={`text-[12px] tabular-nums ${[...text].length > n.limit ? "text-danger" : "text-muted"}`}>{[...text].length}/{n.limit}</span>}>
+              <Field label="Text" aside={<span className={`text-[13px] tabular-nums ${[...text].length > n.limit ? "text-danger" : "text-muted"}`}>{[...text].length}/{n.limit}</span>}>
                 <div className={boxClass}>
                   <textarea rows={8} aria-label={`Text for ${c.name}`} value={text} onChange={(e) => onDraft(t.channel_id, { text: e.target.value })} className={`${bareArea} resize-y text-[14px] leading-relaxed`} />
                 </div>
               </Field>
             ) : null}
-            {live?.[t.channel_id]?.error ? <p className="text-[12.5px] text-warning">Showing the last saved copy. {live[t.channel_id].error}</p> : null}
-            {errors[t.channel_id] ? <p className="text-[12.5px] text-danger">{errors[t.channel_id]}</p> : null}
+            {live?.[t.channel_id]?.error ? <p className="text-[13px] text-warning">Showing the last saved copy. {live[t.channel_id].error}</p> : null}
+            {errors[t.channel_id] ? <p className="text-[13px] text-danger">{errors[t.channel_id]}</p> : null}
           </section>
         );
       })}
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
-        {error ? <span className="mr-auto text-[12px] text-danger">{error}</span> : null}
+        {error ? <span className="mr-auto text-[13px] text-danger">{error}</span> : null}
         <Button variant="ghost" disabled={busy} onClick={onCancel}>
           Cancel
         </Button>

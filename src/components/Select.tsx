@@ -38,7 +38,7 @@ export function Select<T extends string | number>({
   /** An icon (or a gray word) before the value in the button, for filters. */
   lead?: React.ReactNode;
   /** The value that means "nothing picked". With it picked the button is only its `lead` icon, with the name in a
-   *  tooltip; with anything else it shows the pick in soft yellow, so a filter that's on is easy to see. */
+   *  tooltip; with anything else it shows the pick in soft blue, so a filter that's on is easy to see. */
   rest?: T;
   /** `sm`: a 32px pill on a soft ring, for filter bars. */
   size?: "sm" | "md";
@@ -134,7 +134,7 @@ export function Select<T extends string | number>({
             }
           }
         }}
-        className={`inline-flex min-w-0 items-center justify-between gap-2 bg-panel text-left text-[13px] text-ink outline-none transition-shadow duration-[var(--duration-fast)] focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted disabled:shadow-none ${resting ? "size-8 shrink-0 !justify-center rounded-full !bg-transparent hover:!bg-hover aria-expanded:!bg-hover active:scale-[0.94] [&_svg]:size-4" : rest !== undefined ? "h-8 rounded-full !bg-signal-soft px-3 text-[12.5px] shadow-picked" : size === "sm" ? "h-8 rounded-full px-3 text-[12.5px] shadow-chip hover:shadow-pill" : "h-9 rounded-md px-3 shadow-input hover:shadow-input-hover"} aria-expanded:shadow-focus ${resting ? "" : className || (rest !== undefined ? "max-w-60" : "w-full")}`}
+        className={`inline-flex min-w-0 items-center justify-between gap-2 bg-panel text-left text-[14px] text-ink outline-none transition-shadow duration-[var(--duration-fast)] focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted disabled:shadow-none ${resting ? "size-8 shrink-0 !justify-center rounded-full !bg-transparent hover:!bg-hover aria-expanded:!bg-hover active:scale-[0.94] [&_svg]:size-4" : rest !== undefined ? "h-8 rounded-full !bg-signal-soft px-3 text-[13px] shadow-picked" : size === "sm" ? "h-8 rounded-full px-3 text-[13px] shadow-chip hover:shadow-pill" : "h-9 rounded-md px-3 shadow-input hover:shadow-input-hover"} aria-expanded:shadow-focus ${resting ? "" : className || (rest !== undefined ? "max-w-60" : "w-full")}`}
       >
         {resting ? (
           <span className="flex text-muted">{lead}</span>
@@ -158,7 +158,7 @@ export function Select<T extends string | number>({
             role="listbox"
             aria-label={ariaLabel}
             style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 280 }}
-            className="z-[100] overflow-y-auto rounded-lg bg-panel p-1.5 text-[13px] shadow-menu"
+            className="z-[100] overflow-y-auto rounded-lg bg-panel p-1.5 text-[14px] shadow-menu"
           >
             {options.map((o, i) => (
               <li
@@ -171,10 +171,10 @@ export function Select<T extends string | number>({
                 onClick={() => pickAt(i)}
                 className={`flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2.5 whitespace-nowrap ${i === active ? "bg-hover" : ""} ${o.value === value ? "font-medium" : ""}`}
               >
-                {o.dot ? <span className="size-2 shrink-0 rounded-full" style={{ background: o.dot }} /> : null}
+                {o.dot ? <span className="size-2 shrink-0" style={{ background: o.dot }} /> : null}
                 {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
                 <span className="flex-1">{o.label}</span>
-                {o.hint ? <span className="font-mono text-[11px] text-faint tabular-nums">{o.hint}</span> : null}
+                {o.hint ? <span className="font-mono text-[12px] text-faint tabular-nums">{o.hint}</span> : null}
                 {o.value === value ? <Check size={13} className="shrink-0 text-ink" /> : <span className="w-[13px] shrink-0" />}
               </li>
             ))}
@@ -274,7 +274,7 @@ export function MultiSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className={`inline-flex h-10 min-w-0 items-center justify-between gap-2 rounded-md bg-panel px-3 text-left text-[13px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] hover:shadow-input-hover focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted aria-expanded:shadow-focus ${className || "w-full"}`}
+        className={`inline-flex h-10 min-w-0 items-center justify-between gap-2 rounded-md bg-panel px-3 text-left text-[14px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] hover:shadow-input-hover focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-paper disabled:text-muted aria-expanded:shadow-focus ${className || "w-full"}`}
       >
         <span className={`flex min-w-0 items-center gap-2 ${picked.length ? "" : "text-faint"}`}>
           {picked.slice(0, 5).map((o) => (o.icon ? <span key={String(o.value)} className="flex shrink-0">{o.icon}</span> : null))}
@@ -284,15 +284,15 @@ export function MultiSelect<T extends string>({
       </button>
       {open && pos ? (
         <PopLayer box={menu} anchor={button}>
-          <div ref={menu} data-floating={depth} role="listbox" aria-multiselectable aria-label={ariaLabel} style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 360 }} className="z-[100] flex flex-col rounded-lg bg-panel p-1.5 text-[13px] shadow-menu">
-            {options.length > 8 ? <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" className="mb-1 h-8 w-full shrink-0 rounded-sm bg-paper px-2.5 text-[13px] outline-none placeholder:text-faint focus:shadow-focus" /> : null}
+          <div ref={menu} data-floating={depth} role="listbox" aria-multiselectable aria-label={ariaLabel} style={{ position: "fixed", left: pos.left, top: pos.top, minWidth: pos.width, maxHeight: 360 }} className="z-[100] flex flex-col rounded-lg bg-panel p-1.5 text-[14px] shadow-menu">
+            {options.length > 8 ? <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" className="mb-1 h-8 w-full shrink-0 rounded-sm bg-shell-deep px-2.5 text-[14px] outline-none placeholder:text-faint focus:shadow-focus" /> : null}
             {allowAll && free.length > 1 ? (
               <div className="flex shrink-0 justify-between px-1 pb-1">
-                <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([...new Set([...values, ...free.map((o) => o.value)])])}>
+                <button type="button" className="h-7 rounded-sm px-1.5 text-[13px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([...new Set([...values, ...free.map((o) => o.value)])])}>
                   Select all
                 </button>
                 {values.length ? (
-                  <button type="button" className="h-7 rounded-sm px-1.5 text-[12px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([])}>
+                  <button type="button" className="h-7 rounded-sm px-1.5 text-[13px] font-medium text-muted hover:bg-hover hover:text-ink" onClick={() => onChange([])}>
                     Clear
                   </button>
                 ) : null}
@@ -313,14 +313,14 @@ export function MultiSelect<T extends string>({
                     onClick={() => flip(o.value)}
                     className="flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <span className={`flex size-4 shrink-0 items-center justify-center rounded-[4px] ${on ? "bg-signal text-on-signal" : "shadow-input"}`}>{on ? <Check size={11} /> : null}</span>
+                    <span className={`flex size-4 shrink-0 items-center justify-center rounded-[2px] ${on ? "px-fill text-on-signal" : "shadow-input"}`}>{on ? <Check size={11} /> : null}</span>
                     {o.icon ? <span className="flex shrink-0">{o.icon}</span> : null}
                     <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                    {o.hint ? <span className="text-[11px] text-faint">{o.hint}</span> : null}
+                    {o.hint ? <span className="text-[12px] text-faint">{o.hint}</span> : null}
                   </button>
                 );
               })}
-              {!shown.length ? <p className="px-2.5 py-2 text-[12px] text-muted">No matches</p> : null}
+              {!shown.length ? <p className="px-2.5 py-2 text-[13px] text-muted">No matches</p> : null}
             </div>
           </div>
         </PopLayer>

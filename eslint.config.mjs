@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Agent skills and their scripts are tooling, not app code.
     ".claude/**",
+    // Line figures from the hairline package, kept as they came.
+    "src/vendor/**",
   ]),
 ]);
 

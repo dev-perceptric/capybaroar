@@ -10,7 +10,7 @@ import type { Analytics, BestCell } from "@/lib/analytics";
 import { fmtNum, fmtParts } from "@/lib/format";
 
 // The analytics charts, shared by the Analytics screen and the report page. The main series color is `--chart`
-// when a parent sets it (a white-label report's accent), else ink.
+// when a parent sets it (a white-label report's accent), else blue.
 
 export const num = (n: number) => fmtNum(n, 0);
 export const pct = (n: number) => `${fmtNum(n * 100, 1)}%`;
@@ -24,8 +24,8 @@ export function Section({ title, note, className = "", children }: { title: stri
   return (
     <section className={`mt-8 ${className}`}>
       <div className="mb-2.5 flex items-baseline gap-2">
-        <h2 className="text-[14px] font-semibold tracking-[-0.01em]">{title}</h2>
-        {note ? <span className="text-[12px] text-faint">{note}</span> : null}
+        <h2 className="text-[18px]">{title}</h2>
+        {note ? <span className="text-[13px] text-faint">{note}</span> : null}
       </div>
       {children}
     </section>
@@ -81,21 +81,21 @@ export function DayBars({ days, label, unit }: { days: { day: string; value: num
   return (
     <figure className={`relative px-4 pt-9 pb-3 ${CARD}`}>
       {h ? (
-        <figcaption className="pointer-events-none absolute top-2.5 right-3 rounded-md bg-panel px-2 py-0.5 text-[11px] tabular-nums shadow-menu">
+        <figcaption className="pointer-events-none absolute top-2.5 right-3 rounded-md bg-panel px-2 py-0.5 text-[12px] tabular-nums shadow-menu">
           {dayLabel(h.day)}: {num(h.value)} {unit}
           {h.note ? `, ${h.note}` : ""}
         </figcaption>
       ) : (
-        <figcaption className="absolute top-3 right-4 text-[11px] text-faint tabular-nums">Max {num(max)}</figcaption>
+        <figcaption className="absolute top-3 right-4 text-[12px] text-faint tabular-nums">Max {num(max)}</figcaption>
       )}
-      <div className="flex h-36 items-end gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
+      <div className="flex h-36 items-end gap-1 max-sm:gap-[2px]" onMouseLeave={() => setHover(null)} role="img" aria-label={label}>
         {days.map((d, i) => (
           <div key={d.day} className="flex h-full min-w-0 flex-1 items-end" onMouseEnter={() => setHover(i)}>
-            <div className={`grow-up mx-auto w-full max-w-10 rounded-t-xs ${hover === i ? "bg-signal" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
+            <div className={`grow-up column mx-auto w-full max-w-10 ${hover === i ? "bg-ink" : d.value ? "bg-chart" : "bg-line"}`} style={{ height: d.value ? `${Math.max(3, (d.value / max) * 100)}%` : "2px", "--d": `${Math.round((i / days.length) * 200)}ms` } as React.CSSProperties} />
           </div>
         ))}
       </div>
-      <div className="mt-1.5 flex justify-between text-[10px] text-faint tabular-nums">
+      <div className="mt-1.5 flex justify-between text-[11px] text-faint tabular-nums">
         <span>{days[0] ? dayLabel(days[0].day) : ""}</span>
         <span>{days.length ? dayLabel(days.at(-1)!.day) : ""}</span>
       </div>
@@ -114,7 +114,7 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
   const best = [...cells].filter((c) => c.posts >= 2).sort((a, b) => b.engagement - a.engagement)[0];
   return (
     <figure className={`p-4 ${CARD}`}>
-      <figcaption className="mb-2.5 h-4 text-[12px] tabular-nums">
+      <figcaption className="mb-2.5 h-4 text-[13px] tabular-nums">
         {hover ? (
           <span>
             {DAYS[hover.day]} {hourLong(hover.hour)}: {num(hover.engagement)} avg engagements over {hover.posts} post{hover.posts === 1 ? "" : "s"}
@@ -130,10 +130,10 @@ export function Heatmap({ cells }: { cells: BestCell[] }) {
       <div className="grid grid-cols-[32px_repeat(24,minmax(0,1fr))] gap-[2px]" onMouseLeave={() => setHover(null)}>
         {order.map((d) => (
           <div key={d} className="contents">
-            <span className="flex items-center text-[10px] text-faint">{DAYS[d]}</span>
+            <span className="flex items-center text-[11px] text-faint">{DAYS[d]}</span>
             {Array.from({ length: 24 }, (_, h) => {
               const c = map.get(`${d}:${h}`);
-              return <div key={h} onMouseEnter={() => setHover(c ?? null)} className={`aspect-square rounded-[2px] ${c ? shade[step(c.engagement)] : "bg-paper shadow-track"} ${c && best && c.day === best.day && c.hour === best.hour ? "outline outline-2 outline-signal-strong" : ""}`} />;
+              return <div key={h} onMouseEnter={() => setHover(c ?? null)} className={`aspect-square ${c ? shade[step(c.engagement)] : "bg-shell-deep"} ${c && best && c.day === best.day && c.hour === best.hour ? "outline outline-2 outline-ink" : ""}`} />;
             })}
           </div>
         ))}
@@ -155,18 +155,18 @@ export function Formats({ formats }: { formats: Analytics["formats"] }) {
       {formats.map((f) => (
         <div key={f.format} className="flex min-h-12 items-center gap-3 px-4 py-2.5">
           <span className="flex text-muted [&_svg]:size-4">{f.format === "video" ? <Film /> : f.format === "picture" ? <ImageIcon /> : <Type />}</span>
-          <span className="w-16 text-[13px] font-medium capitalize">{f.format}</span>
-          <span className="flex-1 text-[12px] text-muted tabular-nums">
+          <span className="w-16 text-[14px] font-medium capitalize">{f.format}</span>
+          <span className="flex-1 text-[13px] text-muted tabular-nums">
             {num(f.posts)} post{f.posts === 1 ? "" : "s"}
           </span>
           {f.avg != null ? (
-            <span title="Average engagements a post" className="flex items-center gap-1.5 text-[13px] tabular-nums">
+            <span title="Average engagements a post" className="flex items-center gap-1.5 text-[14px] tabular-nums">
               <Heart size={14} className="text-muted" />
               {num(f.avg)}
               <span className="sr-only print:not-sr-only">average engagements</span>
             </span>
           ) : (
-            <span className="text-[13px] text-faint">–</span>
+            <span className="text-[14px] text-faint">–</span>
           )}
         </div>
       ))}
@@ -175,7 +175,7 @@ export function Formats({ formats }: { formats: Analytics["formats"] }) {
 }
 
 const TH = "h-10 px-4 text-right font-medium";
-const HEAD = "border-b border-line text-left text-[12px] text-muted";
+const HEAD = "border-b border-line text-left text-[13px] text-muted";
 
 export function NoResults({ text = "No results in this period yet", figure = "plot" }: { text?: string; figure?: FigureName }) {
   return (
@@ -191,7 +191,7 @@ export function TopPosts({ top, channels, timezone }: { top: Analytics["top"]; c
   const byId = new Map(channels.map((c) => [c.id, c]));
   return (
     <div className={`relative overflow-x-auto ${CARD}`}>
-      <table className="w-full min-w-[720px] text-[13px] print:min-w-0">
+      <table className="w-full min-w-[720px] text-[14px] print:min-w-0">
         <thead>
           <tr className={HEAD}>
             <th className="h-10 px-4 font-medium">Post</th>
@@ -220,7 +220,7 @@ export function TopPosts({ top, channels, timezone }: { top: Analytics["top"]; c
                     ) : null}
                     {t.deleted ? <Badge>Deleted</Badge> : null}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-faint">
+                  <p className="mt-0.5 text-[12px] text-faint">
                     {c?.name}, {fmtParts(t.at, { month: "short", day: "numeric", timeZone: timezone })}
                   </p>
                 </td>
@@ -246,7 +246,7 @@ export function ChannelTable({ data, channels }: { data: Analytics; channels: Ch
   const by = new Map(data.byChannel.map((r) => [r.channelId, r]));
   return (
     <div className={`relative overflow-x-auto ${CARD}`}>
-      <table className="w-full min-w-[820px] text-[13px] print:min-w-0">
+      <table className="w-full min-w-[820px] text-[14px] print:min-w-0">
         <thead>
           <tr className={HEAD}>
             <th className="h-10 px-4 font-medium">Channel</th>
@@ -319,11 +319,11 @@ function Line({ points, label, compact = false }: { points: { day: string; value
           setHover(Math.max(0, Math.min(points.length - 1, Math.round(((e.clientX - r.left) / r.width) * (points.length - 1)))));
         }}
       >
-        <path d={d} fill="none" stroke="var(--chart, var(--text-primary))" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-        {h ? <circle cx={x(hover!)} cy={y(h.value)} r="4" fill="var(--yolk-9)" stroke="var(--text-primary)" strokeWidth="2" vectorEffect="non-scaling-stroke" /> : null}
+        <path d={d} fill="none" stroke="var(--chart, var(--blue))" strokeWidth="1.5" strokeLinejoin="miter" vectorEffect="non-scaling-stroke" />
+        {h ? <rect x={x(hover!) - 4} y={y(h.value) - 4} width="8" height="8" fill="var(--blue)" stroke="var(--bg-primary)" strokeWidth="2" vectorEffect="non-scaling-stroke" /> : null}
       </svg>
       {h ? (
-        <figcaption className="pointer-events-none absolute top-0 right-0 rounded-md bg-panel px-2 py-0.5 text-[11px] tabular-nums shadow-menu">
+        <figcaption className="pointer-events-none absolute top-0 right-0 rounded-md bg-panel px-2 py-0.5 text-[12px] tabular-nums shadow-menu">
           {dayLabel(h.day)}: {num(h.value)}
         </figcaption>
       ) : null}

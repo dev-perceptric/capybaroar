@@ -87,7 +87,7 @@ export function useChatPanel() {
 }
 
 const row =
-  "relative flex h-8 w-full items-center rounded-md pr-8 pl-2.5 text-left text-[13px] transition-colors";
+  "relative flex h-8 w-full items-center rounded-md pr-8 pl-2.5 text-left text-[14px] transition-colors";
 
 function ChatItem({
   c,
@@ -155,7 +155,7 @@ function ChatItem({
           if (e.key === "Enter") e.currentTarget.blur();
           if (e.key === "Escape") setEditing(false);
         }}
-        className="h-8 w-full rounded-md bg-panel px-2.5 text-[13px] text-ink shadow-input outline-none focus:shadow-focus"
+        className="h-8 w-full rounded-md bg-panel px-2.5 text-[14px] text-ink shadow-input outline-none focus:shadow-focus"
       />
     );
   return (
@@ -168,7 +168,7 @@ function ChatItem({
           setEditing(true);
         }}
         aria-current={on ? "page" : undefined}
-        className={`${row} ${on ? "bg-paper-deep font-medium text-ink" : "text-body hover:bg-hover hover:text-ink"}`}
+        className={`${row} ${on ? "bg-shell-deep text-ink" : "text-body hover:bg-hover hover:text-ink"}`}
         title={c.title}
       >
         <span className="truncate">{c.title}</span>
@@ -246,12 +246,12 @@ function ChatList({
           placeholder="Search chats"
           aria-label="Search chats"
           autoFocus={autoFocus}
-          className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-faint"
+          className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-faint"
         />
       </label>
       <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-2">
         {chats && !groups.length ? (
-          <p className="px-2.5 py-2 text-[12.5px] text-muted">
+          <p className="px-2.5 py-2 text-[13px] text-muted">
             {q.trim() ? "No chats match" : "No chats yet"}
           </p>
         ) : null}
@@ -285,10 +285,10 @@ export function ChatPanel() {
   return (
     <aside
       aria-label="Chats"
-      className="hidden w-[264px] shrink-0 flex-col gap-2 border-r border-line bg-paper px-2.5 pt-2.5 md:flex"
+      className="hidden w-[264px] shrink-0 flex-col gap-2 border-r border-line bg-paper px-3 md:flex"
     >
-      <div className="flex h-8 items-center justify-between pl-2.5">
-        <span className="flex-1 text-[13px] font-medium text-ink">Chats</span>
+      <div className="-mx-3 mb-1 flex h-[69px] shrink-0 items-center justify-between border-b border-line pr-3 pl-5">
+        <h2 className="flex-1 text-[19px]">Chats</h2>
         <IconButton label="New chat" onClick={() => router.push("/agents")}>
           <SquarePen size={16} />
         </IconButton>

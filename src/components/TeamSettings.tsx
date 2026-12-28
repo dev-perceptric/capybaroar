@@ -215,7 +215,7 @@ function SignaturesSection({ signatures, brands }: { signatures: Signature[]; br
                 title={s.name}
                 sub={<span className="block truncate">{s.text}</span>}
               >
-                <span className="mr-1 flex items-center gap-2 text-[12px] text-muted">
+                <span className="mr-1 flex items-center gap-2 text-[13px] text-muted">
                   {s.is_default ? <Badge>Default</Badge> : null}
                   {b ? b.name : "All brands"}
                 </span>
@@ -284,13 +284,13 @@ function SignatureModal({ signature, brands, onClose }: { signature: Signature |
             options={[{ value: "", label: "All brands" }, ...brands.map((b) => ({ value: b.id, label: b.name }))]}
           />
         </Field>
-        <Field label="Text" icon={<Text />} aside={<span className="text-[12px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
+        <Field label="Text" icon={<Text />} aside={<span className="text-[13px] text-muted tabular-nums">{[...text].length} / {MAX_SIGNATURE_TEXT}</span>}>
           <TextArea rows={4} value={text} maxLength={MAX_SIGNATURE_TEXT} placeholder="Thanks for reading. The Crumb & Co team" onChange={(e) => setText(e.target.value)} />
         </Field>
         <Field label="New posts start with it" icon={<Star />} row>
           <Switch on={isDefault} label="New posts start with it" onChange={setIsDefault} />
         </Field>
-        {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
+        {error ? <p className="text-[13px] text-danger">{error}</p> : null}
       </div>
     </Modal>
   );
@@ -342,7 +342,7 @@ function BrandKitModal({ brand, onClose }: { brand: Brand; onClose: () => void }
             <Input value={kit.hashtags} placeholder="#crumbandco #sourdough" onChange={(e) => setKit({ ...kit, hashtags: e.target.value })} />
           </Field>
           <BrandLook brand={brand} />
-          {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
+          {error ? <p className="text-[13px] text-danger">{error}</p> : null}
         </div>
       ) : (
         <Loader />
@@ -400,7 +400,7 @@ function BrandLook({ brand }: { brand: Brand }) {
               <span key={i} title={c} className="size-6 rounded-sm ring-1 ring-line" style={{ background: c }} />
             ))}
           </div>
-          <span className="min-w-0 flex-1 text-[12.5px] text-muted">
+          <span className="min-w-0 flex-1 text-[13px] text-muted">
             {FONTS[style.headFont].family}, {FONTS[style.bodyFont].family}
           </span>
           <Button variant="plain" size="sm" disabled={busy} onClick={clear}>
@@ -408,7 +408,7 @@ function BrandLook({ brand }: { brand: Brand }) {
           </Button>
         </div>
       ) : null}
-      {error ? <p className="text-[12.5px] text-danger">{error}</p> : null}
+      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
     </div>
   );
 }
@@ -430,7 +430,7 @@ export function MembersSection({ team }: { team: MembersInfo }) {
     if (!many || role === "owner" || role === "admin" || ids === null) return null;
     const names = team.brands.filter((b) => ids.includes(b.id)).map((b) => b.name);
     return (
-      <span tabIndex={0} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[12px] text-muted outline-none focus-visible:shadow-focus">
+      <span tabIndex={0} className="mr-2 flex cursor-default items-center gap-1.5 rounded-xs text-[13px] text-muted outline-none focus-visible:shadow-focus">
         <Layers size={14} />
         {names.length === 1 ? names[0] : names.length ? `${names.length} brands` : "No brands"}
         {names.length > 1 ? <HoverTip text={names.join(", ")} wrap /> : null}
@@ -482,7 +482,7 @@ export function MembersSection({ team }: { team: MembersInfo }) {
             {brandsCell(i.role, i.brandIds)}
             <span className="mr-1 flex gap-1.5">
               <Badge>{roleName(i.role)}</Badge>
-              <Badge tone="yellow">Invited</Badge>
+              <Badge tone="brand">Invited</Badge>
             </span>
             {i.link ? <CopyButton text={i.link} label="Copy invite link" /> : null}
             <IconButton label="Withdraw invite" align="end" disabled={busy} onClick={() => void withdraw(i)}>
@@ -501,13 +501,13 @@ export function MembersSection({ team }: { team: MembersInfo }) {
 function BrandPicks({ brands, value, onChange }: { brands: Brand[]; value: string[] | null; onChange: (v: string[] | null) => void }) {
   const on = (id: string) => value === null || value.includes(id);
   return (
-    <div className="flex flex-col rounded-lg bg-paper p-1 shadow-track">
-      <label className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[13px] font-medium hover:bg-hover">
+    <div className="flex flex-col rounded-md bg-shell-deep p-1">
+      <label className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] font-medium hover:bg-hover">
         <Checkbox checked={value === null} onChange={(v) => onChange(v ? null : [])} />
         All brands
       </label>
       {brands.map((b) => (
-        <label key={b.id} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[13px] hover:bg-hover">
+        <label key={b.id} className="flex h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] hover:bg-hover">
           <Checkbox
             checked={on(b.id)}
             onChange={(v) => {
@@ -588,13 +588,13 @@ function InviteDialog({ team, onClose }: { team: MembersInfo; onClose: () => voi
         <Field label="Role" icon={<ShieldUser />}>
           <Select ariaLabel="Role" value={role} onChange={setRole} options={ROLES} />
         </Field>
-        {noClients ? <LockedRow perk="approvals" label="Clients who approve posts" className="rounded-lg bg-paper shadow-track" /> : null}
+        {noClients ? <LockedRow perk="approvals" label="Clients who approve posts" className="rounded-lg bg-paper" /> : null}
         {role !== "admin" && team.brands.length > 1 ? (
           <Field label="Brands" icon={<Layers />}>
             <BrandPicks brands={team.brands} value={brands} onChange={setBrands} />
           </Field>
         ) : null}
-        {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+        {error ? <p className="text-[13px] text-danger">{error}</p> : null}
       </form>
     </Modal>
   );
@@ -629,7 +629,7 @@ function AccessDialog({ team, member, onClose }: { team: MembersInfo; member: Me
       }
     >
       <BrandPicks brands={team.brands} value={brands} onChange={setBrands} />
-      {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
     </Modal>
   );
 }

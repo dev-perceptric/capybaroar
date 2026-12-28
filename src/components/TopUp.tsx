@@ -50,11 +50,11 @@ export function Amounts({ value, onChange, disabled = false, name }: { value: nu
         return (
           <label
             key={p.credits}
-            className={`relative flex h-12 flex-col items-center justify-center rounded-lg text-[15px] leading-none font-semibold tracking-[-0.02em] tabular-nums transition-[background-color,box-shadow,scale] duration-[var(--duration-fast)] has-focus-visible:shadow-focus ${on ? "bg-signal text-on-signal shadow-picked" : `bg-panel text-ink shadow-chip ${disabled ? "text-muted" : "cursor-pointer hover:shadow-pill active:scale-[0.98]"}`}`}
+            className={`relative flex h-12 flex-col items-center justify-center rounded-md font-mono text-[15px] leading-none transition-[background-color,box-shadow,scale] duration-[var(--duration-fast)] has-focus-visible:shadow-focus ${on ? "px-fill text-on-signal" : `bg-panel text-ink shadow-chip ${disabled ? "text-muted" : "cursor-pointer hover:shadow-pill active:scale-[0.98]"}`}`}
           >
             <input type="radio" name={name} className="sr-only" checked={on} onChange={() => onChange(p.credits)} />${p.price}
             {saves(p) > 0 ? (
-              <span className={`mt-0.5 text-[10.5px] leading-none font-medium tracking-normal ${on ? "" : "text-muted"}`}>{saves(p)}% off</span>
+              <span className={`mt-0.5 text-[11px] leading-none ${on ? "" : "text-muted"}`}>{saves(p)}% off</span>
             ) : null}
           </label>
         );
@@ -67,7 +67,7 @@ export function Amounts({ value, onChange, disabled = false, name }: { value: nu
 export function Makes({ credits, className = "" }: { credits: number; className?: string }) {
   const w = worth(credits);
   return (
-    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-[14px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0 ${className}`}>
       <li className="flex items-center gap-1.5">
         <Picture />
         About {fmtNum(w.pictures)} pictures
@@ -111,7 +111,7 @@ export function TopUp({ chat, onLeave, trial = false }: { chat?: string | null; 
         {busy ? <Loader /> : null}
         Buy {fmtNum(pack.credits)} credits for ${fmtNum(pack.price)}
       </Button>
-      <p className="text-center text-[12px] text-balance text-muted">Pay as you go. Unused credits roll over to next month, for up to 12 months{trial ? ". You need a plan after your trial" : ""}.</p>
+      <p className="text-center text-[13px] text-balance text-muted">Pay as you go. Unused credits roll over to next month, for up to 12 months{trial ? ". You need a plan after your trial" : ""}.</p>
     </div>
   );
 }

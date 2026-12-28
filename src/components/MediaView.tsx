@@ -92,7 +92,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
   );
   const shown = files.length || gens.pending.length;
   return (
-    <Page icon={<ImageIcon />} title="Media" count={files.length || undefined} actions={
+    <Page title="Media" count={files.length || undefined} actions={
         shown ? (
           <>
             {files.length > 8 ? (
@@ -133,7 +133,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
                   {f.mime === "application/pdf" ? (
                     <div className="flex size-full flex-col items-center justify-center gap-2 p-3 text-center">
                       <FileText size={28} className="text-muted" />
-                      <span className="text-[12px] text-body">PDF</span>
+                      <span className="text-[13px] text-body">PDF</span>
                     </div>
                   ) : f.mime.startsWith("audio/") ? (
                     <div className="flex size-full items-center justify-center p-3">
@@ -151,7 +151,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
                     </IconButton>
                   </span>
                 </div>
-                <figcaption className="flex items-center gap-2 border-t border-line px-3 py-2 text-[12px]">
+                <figcaption className="flex items-center gap-2 border-t border-line px-3 py-2 text-[13px]">
                   <span className="min-w-0 flex-1 truncate">{f.name}</span>
                   <span className="text-faint tabular-nums">{mb(f.size)}</span>
                 </figcaption>

@@ -28,11 +28,11 @@ type Result = { status?: PostStatus; error?: string };
 const ACCEPT = "image/jpeg,image/png,image/gif,image/webp,video/mp4,video/quicktime";
 const CHUNK = 10;
 const LABEL: Partial<Record<PostStatus, string>> = { draft: "Draft", review: "In review", scheduled: "Scheduled" };
-const TONE: Partial<Record<PostStatus, Tone>> = { draft: "gray", review: "violet", scheduled: "yellow" };
+const TONE: Partial<Record<PostStatus, Tone>> = { draft: "gray", review: "violet", scheduled: "brand" };
 
 function ResultTag({ r }: { r: Result | undefined }) {
   if (!r) return null;
-  if (r.error) return <span className="text-[12px] text-danger">{r.error}</span>;
+  if (r.error) return <span className="text-[13px] text-danger">{r.error}</span>;
   return r.status ? <Badge tone={TONE[r.status] ?? "gray"}>{LABEL[r.status] ?? r.status}</Badge> : null;
 }
 
@@ -71,9 +71,9 @@ export function BulkSheet({ channels, onClose, onSaved }: { channels: Channel[];
   const work = { busy, setBusy, onSaved: () => setSaved(true) };
   return (
     <div ref={shell} className="fixed inset-0 z-[80] flex bg-scrim md:p-4" role="dialog" aria-modal="true" aria-label="Add many posts">
-      <div className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-panel shadow-modal">
+      <div className="relative flex min-h-0 w-full flex-col overflow-hidden rounded-xl bg-paper shadow-modal">
         <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-2 pr-3 pl-5">
-          <h2 className="text-[16px] font-semibold tracking-[-0.02em]">Add many posts</h2>
+          <h2 className="text-[21px]">Add many posts</h2>
           <Segmented<Tab>
             label="Import from"
             size="sm"
@@ -100,7 +100,7 @@ type Work = { busy: boolean; setBusy: (b: boolean) => void; onSaved: () => void 
 function Footer({ note, busy, onDrafts, onSchedule, ready, scheduleCount }: { note: React.ReactNode; busy: boolean; onDrafts: () => void; onSchedule: () => void; ready: number; scheduleCount: number }) {
   return (
     <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3">
-      <span role="status" className="min-w-0 flex-1 text-[12px] text-muted">
+      <span role="status" className="min-w-0 flex-1 text-[13px] text-muted">
         {note}
       </span>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
@@ -221,7 +221,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
           }
         />
         {fileError ? (
-          <p role="alert" className="pb-6 text-center text-[13px] text-danger">
+          <p role="alert" className="pb-6 text-center text-[14px] text-danger">
             {fileError}
           </p>
         ) : null}
@@ -232,10 +232,10 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
     <>
       {picker}
       <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-3 border-b border-line px-5 py-2">
-        <span className="min-w-0 truncate text-[13px] font-medium">{file.name}</span>
+        <span className="min-w-0 truncate text-[14px] font-medium">{file.name}</span>
         {parsed && parsed.source !== "capybaroar" ? <Badge>{SOURCE_NAME[parsed.source]}</Badge> : null}
-        <span className="text-[12px] text-muted tabular-nums">{rows.length} rows</span>
-        {parsed?.skipped ? <span className="text-[12px] text-muted tabular-nums">{parsed.skipped} already published, skipped</span> : null}
+        <span className="text-[13px] text-muted tabular-nums">{rows.length} rows</span>
+        {parsed?.skipped ? <span className="text-[13px] text-muted tabular-nums">{parsed.skipped} already published, skipped</span> : null}
         {errors ? <Badge tone="red">{errors} with errors</Badge> : null}
         <span className="flex-1" />
         <IconButton label="Choose another file" align="end" onClick={() => void replace()} disabled={busy}>
@@ -276,9 +276,9 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
       ) : null}
       <div className="min-h-0 flex-1 overflow-auto">
         {parsed?.error ? (
-          <p className="px-6 py-16 text-center text-[13px] text-danger">{parsed.error}</p>
+          <p className="px-6 py-16 text-center text-[14px] text-danger">{parsed.error}</p>
         ) : parsed && !rows.length && parsed.skipped ? (
-          <p className="px-6 py-16 text-center text-[13px] text-muted">Every post in this file was already published</p>
+          <p className="px-6 py-16 text-center text-[14px] text-muted">Every post in this file was already published</p>
         ) : (
           <table className="w-full min-w-[880px] border-collapse text-left">
             <thead>
@@ -310,7 +310,7 @@ function CsvTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } & 
 
 function CsvRow({ row, byId, result }: { row: BulkRow; byId: Map<string, Channel>; result: Result | undefined }) {
   return (
-    <tr className="border-b border-line-light align-top text-[13px]">
+    <tr className="border-b border-line-light align-top text-[14px]">
       <td className="px-3 py-2 text-faint tabular-nums">{row.line}</td>
       <td className="px-3 py-2 whitespace-nowrap tabular-nums">{row.at ? fmtDateTime(row.at) : row.queue ? "Queue" : "—"}</td>
       <td className="px-3 py-2">
@@ -324,16 +324,16 @@ function CsvRow({ row, byId, result }: { row: BulkRow; byId: Map<string, Channel
       </td>
       <td className="max-w-[420px] px-3 py-2">
         <p className="line-clamp-2 whitespace-pre-line">{row.text || <span className="text-faint">No text</span>}</p>
-        {row.firstComment ? <p className="mt-0.5 line-clamp-1 text-[12px] text-muted">First comment: {row.firstComment}</p> : null}
+        {row.firstComment ? <p className="mt-0.5 line-clamp-1 text-[13px] text-muted">First comment: {row.firstComment}</p> : null}
       </td>
-      <td className="max-w-[160px] truncate px-3 py-2 text-[12px] text-muted" title={row.mediaUrl ?? undefined}>
+      <td className="max-w-[160px] truncate px-3 py-2 text-[13px] text-muted" title={row.mediaUrl ?? undefined}>
         {row.mediaUrl ? row.mediaUrl.replace(/^https?:\/\//, "") : ""}
       </td>
       <td className="w-[260px] px-3 py-2">
         {result ? (
           <ResultTag r={result} />
         ) : row.errors.length ? (
-          <span className="text-[12px] text-danger" title={row.errors.join("\n")}>
+          <span className="text-[13px] text-danger" title={row.errors.join("\n")}>
             {row.errors[0]}
             {row.errors.length > 1 ? ` and ${row.errors.length - 1} more` : ""}
           </span>
@@ -511,7 +511,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
               />
               {how === "daily" ? <input type="time" aria-label="Time" value={time} onChange={(e) => setTime(e.target.value)} className={`${inputLook} w-28`} /> : null}
             </div>
-            {timesError ? <p className="text-[12px] text-danger">{timesError}</p> : null}
+            {timesError ? <p className="text-[13px] text-danger">{timesError}</p> : null}
           </Field>
           <Field label="Captions" icon={<Text />}>
             <div className="flex flex-col gap-2">
@@ -539,7 +539,7 @@ function MediaTab({ channels, busy, setBusy, onSaved }: { channels: Channel[] } 
                   )}
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <div className="flex items-center gap-2 text-[12px]">
+                  <div className="flex items-center gap-2 text-[13px]">
                     <span className="min-w-0 truncate font-medium">{it.name}</span>
                     {!it.mediaId && !it.uploadError ? <Loader /> : null}
                     <span className="flex-1" />

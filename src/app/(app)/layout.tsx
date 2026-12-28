@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const [policy, plan] = await Promise.all([pendingFor(ctx.userId), ctx.role === "client" ? null : planView(ctx.workspaceId).catch(() => null)]);
   return (
     <PerksProvider plan={plan} canUpgrade={canManage(ctx.role)}>
-      <div className="flex h-dvh flex-col overflow-hidden bg-shell md:flex-row">
+      <div className="flex h-dvh flex-col overflow-hidden bg-paper md:flex-row">
         <RailScript />
         <Sidebar
           name={ctx.name}
@@ -32,10 +32,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           bell={bell}
           switcher={{ role: ctx.role, brands: ctx.brands, brand: ctx.brand?.id ?? null, workspaces: ctx.workspaces, workspaceId: ctx.workspaceId }}
         />
-        {/* The page: one white panel on the gray shell, 8px from its edges. Keyed by brand and workspace, so a switch
+        {/* The page, ruled off from the sidebar. Keyed by brand and workspace, so a switch
             starts every page fresh instead of keeping the last brand's lists. */}
         {policy.pending.length ? <PolicyNotice pending={policy.pending} first={policy.first} /> : null}
-        <main key={`${ctx.workspaceId}:${ctx.brand?.id ?? "all"}`} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-paper md:my-2 md:mr-2 md:rounded-lg md:shadow-card">{children}</main>
+        <main key={`${ctx.workspaceId}:${ctx.brand?.id ?? "all"}`} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-paper">{children}</main>
       </div>
     </PerksProvider>
   );

@@ -81,7 +81,7 @@ const AI: { how: string; label: string; icon: React.ReactNode }[] = [
   { how: "fix", label: "Fix spelling and grammar", icon: <SpellCheck /> },
 ];
 
-const MENU = "min-w-60 rounded-lg bg-panel p-1.5 text-[13px] shadow-menu";
+const MENU = "min-w-60 rounded-lg bg-panel p-1.5 text-[14px] shadow-menu";
 const ROW = "flex h-8 w-full items-center gap-2 rounded-sm px-2.5 text-left hover:bg-hover disabled:text-faint [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted";
 
 /** The bar under a post's text, inside the text's box (`boxClass`): formatting, short links, snippets and Claude. */
@@ -255,7 +255,7 @@ export function TextTools({
               maxLength={500}
               onChange={(e) => setAsked(e.target.value)}
               placeholder="Tell Claude what to change"
-              className="h-8 w-full rounded-sm bg-paper px-2.5 text-[13px] outline-none placeholder:text-faint focus:shadow-focus"
+              className="h-8 w-full rounded-sm bg-shell-deep px-2.5 text-[14px] outline-none placeholder:text-faint focus:shadow-focus"
             />
           </form>
           {AI.filter((x) => x.how !== "fit" || network).map((x) => (
@@ -287,7 +287,7 @@ export function TextTools({
               <div key={s.id} className="group/snip flex items-center rounded-sm hover:bg-hover">
                 <button type="button" role="menuitem" title={s.body} className="flex min-w-0 flex-1 flex-col px-2.5 py-1.5 text-left" onMouseDown={(e) => e.preventDefault()} onClick={() => (setSnipOpen(false), insertAtCursor(s.body))}>
                   <span className="truncate font-medium">{s.name}</span>
-                  <span className="truncate text-[12px] text-muted">{s.body}</span>
+                  <span className="truncate text-[13px] text-muted">{s.body}</span>
                 </button>
                 <IconButton label="Delete snippet" className="mr-0.5 opacity-0 group-focus-within/snip:opacity-100 group-hover/snip:opacity-100" onClick={() => delSnip(s)}>
                   <Trash2 />

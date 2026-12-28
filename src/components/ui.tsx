@@ -5,12 +5,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Check, Copy, SearchIcon } from "./Icons";
 import { Hairline, type FigureName } from "./Hairline";
 import { HoverTip, Tip, useTip } from "./Floating";
+import { PixelField } from "./PixelField";
 
 import { fmtDate, fmtDateTime } from "@/lib/format";
 
-// The app's shared parts, after Claritia's (docs/brand.md version 4, the calm style): a white header bar over a paper
-// work area, white cards on soft ring shadows, pill buttons and chips, 8px inputs, chip tabs beside the page title.
-// Yellow (`signal`) stays Capybaroar's one accent, always a fill with ink on it.
+// The app's shared parts, in the homepage's language: ruled pages with serif titles, white cards on a hairline ring,
+// ink pills that turn yellow, square state marks with mono words. Yellow (`signal`) is the one
+// accent, always a fill with ink on it.
 
 /** Load data once, and again when `reload`is called, `key`changes or its page is shown again. */
 export function useLoad<T>(fn: () => Promise<T>, key: string) {
@@ -65,12 +66,11 @@ export function when(iso: string) {
 }
 
 /**
- * A page in the app: a white header bar (a back crumb, the icon and title, a count, the section's tabs beside the
- * title, actions on the right), an optional toolbar row, then the work area on paper. `flush` pages draw their own
- * body edge to edge (the calendar, the inbox, the agent).
+ * A page in the app: a ruled header (a back crumb, the serif title, a count, the section's tabs beside it, actions on
+ * the right), an optional toolbar row, then the work area. `flush` pages draw their own body edge to edge (the
+ * calendar, the inbox, the agent).
  */
 export function Page({
-  icon,
   title,
   count,
   actions,
@@ -91,7 +91,6 @@ export function Page({
   back?: { label: string; onClick: () => void };
   /** Where this page sits, left to right, before its own title: "Data model / People". */
   crumbs?: { label: string; onClick: () => void }[];
-  icon: React.ReactNode;
   title: string;
   count?: number | string;
   actions?: React.ReactNode;
@@ -102,32 +101,31 @@ export function Page({
   const trail = [...(back ? [back] : []), ...(crumbs ?? [])];
   return (
     <div className="flex h-full min-h-0 flex-col bg-paper">
-      <header className="flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-line bg-panel px-3 py-2">
+      <header className="relative z-[5] flex min-h-14 shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-line bg-paper px-4 py-2 md:min-h-[68px] md:px-6">
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1">
           {trail.map((c, i) => (
             <span key={`${i}:${c.label}`} className="contents">
-              <button type="button" onClick={c.onClick} className="min-w-0 truncate rounded-sm px-1 py-0.5 text-[13px] text-muted transition-colors hover:bg-hover hover:text-ink">
+              <button type="button" onClick={c.onClick} className="min-w-0 truncate rounded-sm px-1 py-0.5 text-[14px] text-muted transition-colors hover:bg-hover hover:text-ink">
                 {c.label}
               </button>
               <span className="text-light">/</span>
             </span>
           ))}
-          <span className="flex min-w-0 items-center gap-1.5 px-1">
-            <span className="flex shrink-0 items-center text-muted [&_svg]:size-4">{icon}</span>
+          <span className="flex min-w-0 items-baseline gap-2.5">
             {onRename ? (
               <EditableTitle title={title} onRename={onRename} />
             ) : (
-              <h1 aria-current="page" className="truncate text-[15px] leading-normal font-medium tracking-[-0.01em]">
+              <h1 aria-current="page" className="truncate text-[27px] leading-[1.25]">
                 {title}
               </h1>
             )}
-            {count != null ? <span className="text-[13px] text-faint tabular-nums">{count}</span> : null}
+            {count != null ? <span className="font-mono text-[13px] text-faint">{count}</span> : null}
           </span>
         </nav>
         {tabs ? <div className="flex max-w-full min-w-0 items-center">{tabs}</div> : null}
-        {actions ? <div className="ml-auto flex max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+        {actions ? <div data-head-actions="" className="ml-auto flex max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
       </header>
-      {toolbar ? <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-2 border-b border-line bg-panel px-3 py-1.5">{toolbar}</div> : null}
+      {toolbar ? <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-2 border-b border-line bg-paper px-4 py-1.5 md:px-6">{toolbar}</div> : null}
       <div className={`min-h-0 flex-1 overflow-auto ${flush ? "" : "p-4 md:p-6"}`}>{children}</div>
       {dock}
     </div>
@@ -150,19 +148,19 @@ function EditableTitle({ title, onRename }: { title: string; onRename: (name: st
         onChange={(e) => setDraft(e.target.value)}
         onBlur={done}
         onKeyDown={(e) => (e.key === "Enter" ? done() : e.key === "Escape" ? setDraft(null) : null)}
-        className="h-7 w-[min(480px,60vw)] rounded-md bg-panel px-1.5 text-[15px] font-medium shadow-focus outline-none"
+        className="h-10 w-[min(480px,60vw)] rounded-md bg-panel px-2 font-serif text-[24px] font-light shadow-focus outline-none"
       />
     );
   return (
     <h1 aria-current="page" className="min-w-0">
-      <button type="button" title="Rename" onClick={() => setDraft(title)} className="max-w-full truncate rounded-sm px-1 py-0.5 text-left text-[15px] leading-normal font-medium tracking-[-0.01em] hover:bg-hover">
+      <button type="button" title="Rename" onClick={() => setDraft(title)} className="max-w-full truncate rounded-sm text-left text-[27px] leading-[1.25] font-light decoration-line-strong decoration-1 underline-offset-4 hover:underline">
         {title}
       </button>
     </h1>
   );
 }
 
-/** A card: white on a soft ring shadow. `frame` gives the one frame a screen is about a deeper shadow. */
+/** A card: white on a hairline ring. `frame` gives the one frame a screen is about a deeper shadow. */
 export function Panel({ children, className = "", frame = false }: { children: React.ReactNode; className?: string; frame?: boolean }) {
   return <div className={`rounded-lg bg-panel ${frame ? "shadow-hover" : "shadow-card"} ${className}`}>{children}</div>;
 }
@@ -172,8 +170,8 @@ export function CardHead({ label, icon, count, children }: { label: string; icon
   return (
     <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-4 py-2">
       {icon ? <span className="flex shrink-0 text-muted [&_svg]:size-4">{icon}</span> : null}
-      <h2 className="min-w-0 truncate text-[14px] font-semibold tracking-[-0.01em]">{label}</h2>
-      {count != null ? <span className="text-[12px] text-muted tabular-nums">{count}</span> : null}
+      <h2 className="min-w-0 truncate text-[18px]">{label}</h2>
+      {count != null ? <span className="text-[13px] text-muted tabular-nums">{count}</span> : null}
       {children ? <div className="ml-auto flex flex-wrap items-center gap-1.5">{children}</div> : null}
     </div>
   );
@@ -197,17 +195,17 @@ export function Row({ lead, title, sub, children, className = "", top = false }:
     <div className={`flex min-h-14 flex-wrap gap-x-3 gap-y-2 px-4 py-2.5 ${top ? "items-start" : "items-center"} ${className}`}>
       {lead ? <span className={`flex shrink-0 items-center ${top ? "mt-0.5" : ""}`}>{lead}</span> : null}
       <div className="min-w-[10rem] flex-1">
-        <div className="truncate text-[13px] font-medium">{title}</div>
-        {sub ? <div className="text-[12px] text-muted">{sub}</div> : null}
+        <div className="truncate text-[14px] font-medium">{title}</div>
+        {sub ? <div className="text-[13px] text-muted">{sub}</div> : null}
       </div>
       {children ? <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1">{children}</div> : null}
     </div>
   );
 }
 
-/** The small gray tile an icon sits on at the start of a `Row`. */
+/** The square tile an icon sits on at the start of a `Row`. */
 export function RowIcon({ children, danger = false }: { children: React.ReactNode; danger?: boolean }) {
-  return <span className={`flex size-8 shrink-0 items-center justify-center rounded-md shadow-track [&_svg]:size-4 ${danger ? "bg-danger-soft text-danger" : "bg-paper text-muted"}`}>{children}</span>;
+  return <span className={`flex size-8 shrink-0 items-center justify-center rounded-xs [&_svg]:size-4 ${danger ? "bg-tone-red text-white" : "bg-panel text-ink shadow-chip"}`}>{children}</span>;
 }
 
 /** The title of a settings pane or a big section: the name, one gray line, and actions on the right. */
@@ -215,8 +213,8 @@ export function PaneHead({ title, line, children }: { title: string; line?: stri
   return (
     <header className="flex flex-wrap items-end gap-3">
       <div className="min-w-0 flex-1">
-        <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
-        {line ? <p className="mt-1 text-[13px] text-muted">{line}</p> : null}
+        <h2 className="text-[27px] leading-tight">{title}</h2>
+        {line ? <p className="mt-1 text-[14px] text-muted">{line}</p> : null}
       </div>
       {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}
     </header>
@@ -226,18 +224,28 @@ export function PaneHead({ title, line, children }: { title: string; line?: stri
 /** When a part of a screen arrives after the ones before it: the nth thing in a group with class `rise` waits its turn. */
 export const late = (n: number) => ({ "--d": `${n * 45}ms` }) as React.CSSProperties;
 
-/** Nothing to show yet, like Twenty: a blank page with one line figure in the middle, a short title, one line and the
- *  button that makes the first one. The figure moves by itself one time, then answers the pointer. `compact` is for a
- *  section inside a page, `small` for a card or a popup. */
+/** The field of marks behind a whole page: it reaches over the page's padding to its edges. */
+export function Backdrop() {
+  return (
+    <span aria-hidden="true" className="absolute! -inset-4 overflow-hidden md:-inset-6">
+      <PixelField />
+    </span>
+  );
+}
+
+/** Nothing to show yet: one figure, a serif title, one line and the button that makes the first one, over a field of
+ *  marks. The figure moves by itself one time, then answers the pointer. `compact` is for a section inside a page,
+ *  `small` for a card or a popup. */
 export function Empty({ title, children, figure = "loupe", action, compact = false, small = false }: { title: string; children?: React.ReactNode; figure?: FigureName; action?: React.ReactNode; compact?: boolean; small?: boolean }) {
   return (
-    <section className={`flex flex-col items-center justify-center text-center ${small ? "px-4 py-4" : compact ? "px-6 py-10" : "min-h-[calc(100dvh-200px)] px-6 py-10"}`}>
+    <section data-field="" className={`relative flex flex-col items-center justify-center text-center [&>*]:relative ${small ? "px-4 py-4" : compact ? "px-6 py-10" : "min-h-[calc(100dvh-200px)] px-6 py-10 md:min-h-[calc(100dvh-117px)]"}`}>
+      {small || compact ? null : <Backdrop />}
       <Hairline name={figure} walk="once" className={small ? "max-w-[120px]" : compact ? "max-w-[190px]" : "max-w-[270px]"} />
-      <h2 className={`rise font-medium ${small ? "mt-1 text-[13px] text-muted" : "mt-3 text-[16px] tracking-[-0.01em]"}`} style={late(0)}>
+      <h2 className={`rise ${small ? "mt-1 text-[17px] text-muted" : "mt-3 text-[21px]"}`} style={late(0)}>
         {title}
       </h2>
       {children ? (
-        <div className="rise mt-1 max-w-sm text-[13px] text-balance text-muted" style={late(1)}>
+        <div className="rise mt-1 max-w-sm text-[14px] text-balance text-muted" style={late(1)}>
           {children}
         </div>
       ) : null}
@@ -265,10 +273,10 @@ export function Hint({ text, align = "center" }: { text: string; align?: "center
   );
 }
 
-/** A real error, in a soft red box. */
+/** A real error, in a soft red box with a red edge. */
 export function ErrorNote({ message, className = "" }: { message: string; className?: string }) {
   return message ? (
-    <p role="alert" className={`rounded-lg bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger ${className}`}>
+    <p role="alert" className={`rounded-md bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger shadow-[inset_3px_0_0_var(--red-9)] ${className}`}>
       {message}
     </p>
   ) : null;
@@ -276,7 +284,7 @@ export function ErrorNote({ message, className = "" }: { message: string; classN
 
 export function Notice({ message, className = "" }: { message: string; className?: string }) {
   return message ? (
-    <p role="status" className={`rounded-lg bg-success-soft px-3.5 py-2.5 text-[13px] text-success ${className}`}>
+    <p role="status" className={`rounded-md bg-success-soft px-3.5 py-2.5 text-[14px] text-success shadow-[inset_3px_0_0_var(--green-9)] ${className}`}>
       {message}
     </p>
   ) : null;
@@ -371,20 +379,20 @@ const tapRound = "pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 p
 export function buttonLook(variant: ButtonVariant, size: ButtonSize) {
   const look =
     variant === "primary"
-      ? "bg-brand text-white shadow-primary hover:bg-brand-hover"
+      ? "bg-brand text-white hover:bg-brand-hover hover:text-on-signal"
       : variant === "ghost"
-        ? "bg-panel text-ink shadow-outline hover:bg-paper"
+        ? "bg-panel text-ink shadow-outline hover:shadow-pill"
         : variant === "danger"
           ? "bg-panel text-danger shadow-outline hover:bg-danger-soft"
           : variant === "destroy"
-            ? "bg-danger text-white shadow-primary hover:brightness-110"
+            ? "bg-danger text-white hover:brightness-110"
             : "text-body hover:bg-hover hover:text-ink";
   // lg: a full-size tap target (44px), for the one action on a signed-out card or a phone screen.
-  const box = { sm: "h-7 px-3 text-[12px] [&_svg]:size-3.5", md: "h-[34px] px-4 text-[13px] [&_svg]:size-4", lg: "h-11 px-5 text-[14px] [&_svg]:size-4" }[size];
-  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-1.5 rounded-full leading-none font-medium whitespace-nowrap transition-[background-color,box-shadow,color,opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${tapTall} ${box} ${look}`;
+  const box = { sm: "h-[30px] px-3.5 text-[13px] [&_svg]:size-3.5", md: "h-9 px-[18px] text-[14px] [&_svg]:size-4", lg: "h-11 px-6 text-[15px] [&_svg]:size-4" }[size];
+  return `inline-flex max-w-full min-w-0 shrink-0 items-center justify-center gap-2 rounded-full leading-none whitespace-nowrap transition-[background-color,box-shadow,color,opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 ${tapTall} ${box} ${look}`;
 }
 
-/** Buttons are pills: primary is the one dark gray action on a view, ghost is secondary (a soft ring), plain is
+/** Buttons are pills: primary is the one ink action on a view (blue under the pointer), ghost is secondary, plain is
  *  tertiary, danger is a red word on white, destroy the red button that confirms a delete. */
 export function Button({ variant = "primary", size = "md", className = "", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement>; variant?: ButtonVariant; size?: ButtonSize }) {
   return <button type="button" {...props} className={`${buttonLook(variant, size)} ${className}`} />;
@@ -407,25 +415,25 @@ export function LinkButton({ href, variant = "primary", size = "md", external = 
 }
 
 export type Tone = "gray" | "brand" | "violet" | "green" | "amber" | "red" | "turquoise" | "sky" | "pink" | "yellow";
-// Tags: a step 3 fill with step 11 text, 6px corners, no frame. The dot is the solid step 9.
-const TONES: Record<Tone, { bg: string; dot: string }> = {
-  gray: { bg: "bg-gray-soft text-ink", dot: "bg-tone-gray" },
-  brand: { bg: "bg-blue-soft text-blue", dot: "bg-tone-blue" },
-  violet: { bg: "bg-violet-soft text-violet", dot: "bg-tone-violet" },
-  green: { bg: "bg-success-soft text-success", dot: "bg-tone-green" },
-  amber: { bg: "bg-warning-soft text-warning", dot: "bg-tone-amber" },
-  red: { bg: "bg-danger-soft text-danger", dot: "bg-tone-red" },
-  turquoise: { bg: "bg-turquoise-soft text-turquoise", dot: "bg-tone-turquoise" },
-  sky: { bg: "bg-sky-soft text-sky", dot: "bg-tone-sky" },
-  pink: { bg: "bg-pink-soft text-pink", dot: "bg-tone-pink" },
-  yellow: { bg: "bg-yellow-soft text-yellow", dot: "bg-tone-yellow" },
+// A state is a square in its color and a word in mono. Gray is a plain word.
+const TONES: Record<Tone, string> = {
+  gray: "bg-tone-gray",
+  brand: "bg-signal-strong",
+  violet: "bg-tone-violet",
+  green: "bg-tone-green",
+  amber: "bg-tone-amber",
+  red: "bg-tone-red",
+  turquoise: "bg-tone-turquoise",
+  sky: "bg-tone-sky",
+  pink: "bg-tone-pink",
+  yellow: "bg-tone-yellow",
 };
 
-/** A record's state: a 6px tag, soft fill and deep text, with an optional dot. */
+/** A record's state: a colored square and a mono word. `dot` gives a gray one its square too. */
 export function Badge({ children, tone = "gray", dot = false }: { children: React.ReactNode; tone?: Tone; dot?: boolean }) {
   return (
-    <span className={`inline-flex h-5 w-fit shrink-0 items-center gap-1.5 rounded-sm px-2 text-[12px] leading-none font-medium whitespace-nowrap ${TONES[tone].bg}`}>
-      {dot ? <span className={`size-1.5 rounded-full ${TONES[tone].dot}`} /> : null}
+    <span className="inline-flex h-[22px] w-fit shrink-0 items-center gap-2 bg-shell-deep px-2 font-mono text-[12px] leading-none tracking-normal whitespace-nowrap text-ink">
+      {dot || tone !== "gray" ? <span className={`size-[7px] ${TONES[tone]}`} /> : null}
       {children}
     </span>
   );
@@ -440,15 +448,14 @@ const initialsOf = (label: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join("") || "?";
 
-// Avatars take a soft color from their name, like Twenty's.
-const AVATAR_TONES = ["blue", "purple", "green", "orange", "pink", "turquoise", "sky", "red"];
-const toneOf = (label: string) => AVATAR_TONES[[...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % AVATAR_TONES.length]!;
+// Without a picture, people and accounts get their initials on one of four grounds, picked by the name.
+const GROUNDS = ["bg-ink text-white", "bg-signal-soft text-signal-ink", "bg-signal text-on-signal", "bg-chip text-ink"];
+const groundOf = (label: string) => GROUNDS[[...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % GROUNDS.length]!;
 
 /** A round avatar with initials, for people. */
 export function Avatar({ label, size = 24 }: { label: string; size?: number }) {
-  const t = toneOf(label);
   return (
-    <span className="inline-flex shrink-0 items-center justify-center rounded-full font-medium" style={{ width: size, height: size, fontSize: Math.max(9, size * 0.4), background: `var(--${t}-3)`, color: `var(--${t}-11)` }}>
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-medium tracking-normal ${groundOf(label)}`} style={{ width: size, height: size, fontSize: Math.max(9, size * 0.36) }}>
       {initialsOf(label)}
     </span>
   );
@@ -484,15 +491,15 @@ export function Search({ value, onChange, placeholder, className = "w-64" }: { v
   return (
     <label className={`flex h-9 max-w-full items-center gap-2 rounded-md bg-panel px-3 text-muted shadow-input transition-shadow hover:shadow-input-hover focus-within:shadow-focus ${className}`}>
       <SearchIcon size={14} />
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-faint" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-faint" />
     </label>
   );
 }
 
-/** A section's tabs, each its own address: small chips beside the page title, the open one in soft yellow. */
+/** A section's tabs, each its own address: words beside the page title, the open one on a dashed blue line. */
 export function TabNav<T extends string>({ value, tabs, onChange, label }: { value: T; tabs: { value: T; label: string; icon?: React.ReactNode; count?: number }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <nav className="flex max-w-full min-w-0 items-center gap-1.5 overflow-x-auto p-0.5 [scrollbar-width:none]" aria-label={label}>
+    <nav className="flex max-w-full min-w-0 items-center gap-5 overflow-x-auto [scrollbar-width:none] md:-my-2" aria-label={label}>
       {tabs.map((t) => {
         const on = value === t.value;
         return (
@@ -501,11 +508,11 @@ export function TabNav<T extends string>({ value, tabs, onChange, label }: { val
             type="button"
             aria-current={on ? "page" : undefined}
             onClick={() => onChange(t.value)}
-            className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] whitespace-nowrap transition-[background-color,box-shadow,color,scale] duration-[var(--duration-fast)] active:scale-[0.97] max-md:h-9 [&_svg]:size-3.5 ${on ? "bg-signal-soft text-ink shadow-picked" : "bg-panel text-body shadow-chip hover:text-ink hover:shadow-pill"}`}
+            className={`relative inline-flex h-9 shrink-0 items-center gap-1.5 text-[14px] whitespace-nowrap transition-colors duration-[var(--duration-fast)] md:h-[67px] [&_svg]:size-4 ${on ? "dash-b text-ink" : "text-muted hover:text-ink"}`}
           >
             {t.icon}
             {t.label}
-            {t.count != null ? <span className={`text-[12px] tabular-nums ${on ? "text-ink/60" : "text-faint"}`}>{t.count}</span> : null}
+            {t.count != null ? <span className="font-mono text-[12px] text-faint">{t.count}</span> : null}
           </button>
         );
       })}
@@ -534,7 +541,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
   );
   const sm = size === "sm";
   return (
-    <div ref={box} role="radiogroup" aria-label={label} className={`relative inline-flex w-fit max-w-full shrink-0 items-center gap-0.5 overflow-x-auto rounded-full bg-paper-deep shadow-track [scrollbar-width:none] ${sm ? "h-8 p-[3px]" : "h-9 p-1"}`}>
+    <div ref={box} role="radiogroup" aria-label={label} className={`relative inline-flex w-fit max-w-full shrink-0 items-center gap-0.5 overflow-x-auto rounded-full bg-chip [scrollbar-width:none] ${sm ? "h-8 p-[3px]" : "h-9 p-1"}`}>
       {at ? (
         <span
           aria-hidden="true"
@@ -554,7 +561,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
             disabled={o.disabled}
             onClick={() => onChange(o.value)}
             aria-label={o.label}
-            className={`${tapTall} inline-flex shrink-0 items-center gap-1.5 rounded-full ${icons === "all" || (icons === "picked" && !on) ? "px-2" : "px-3"} text-[12.5px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
+            className={`${tapTall} inline-flex shrink-0 items-center gap-1.5 rounded-full ${icons === "all" || (icons === "picked" && !on) ? "px-2" : "px-3"} text-[13px] whitespace-nowrap transition-colors duration-[var(--duration-normal)] disabled:opacity-45 [&_svg]:size-3.5 ${sm ? "h-[26px]" : "h-7"} ${on ? "text-ink" : "text-muted hover:text-ink"} ${at ? "" : on ? "bg-panel shadow-chip" : ""}`}
           >
             {o.icon}
             {icons === "all" || (icons === "picked" && !on) ? <HoverTip text={o.label} /> : o.label}
@@ -567,11 +574,11 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
 }
 
 /**
- * A chip that can be picked: channel filters, channels to post to, a suggested time. A pill on a soft ring; picked,
- * it takes the soft yellow with a yellow ring and ink on it. `lg` fits a channel's picture.
+ * A chip that can be picked: channel filters, channels to post to, a suggested time. A pill; picked,
+ * it turns pale blue with a blue ring. `lg` fits a channel's picture.
  */
 export function Chip({ on, size = "md", dashed = false, className = "", children, ...props }: React.ComponentProps<"button"> & { on?: boolean; size?: "sm" | "md" | "lg"; dashed?: boolean }) {
-  const box = size === "sm" ? "h-7 gap-1.5 px-2.5 text-[12px]" : size === "lg" ? "h-10 gap-2 pr-3.5 pl-1.5 text-[13px]" : "h-8 gap-1.5 px-3 text-[12.5px]";
+  const box = size === "sm" ? "h-7 gap-1.5 px-2.5 text-[13px]" : size === "lg" ? "h-10 gap-2 pr-3.5 pl-1.5 text-[14px]" : "h-8 gap-1.5 px-3 text-[13px]";
   const look = dashed
     ? "border border-dashed border-line-strong text-muted hover:border-ink/40 hover:text-ink"
     : on
@@ -592,7 +599,7 @@ export function Chip({ on, size = "md", dashed = false, className = "", children
 /** A table header cell. */
 export function Th({ icon, children, className = "" }: { icon?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <th className={`sticky top-0 z-10 h-10 border-b border-line bg-panel px-3 text-left text-[12px] font-medium whitespace-nowrap text-muted ${className}`}>
+    <th className={`sticky top-0 z-10 h-10 border-b border-line bg-panel px-3 text-left text-[13px] font-normal whitespace-nowrap text-muted ${className}`}>
       <span className="inline-flex items-center gap-1">
         {icon ? <span className="text-muted [&_svg]:size-4">{icon}</span> : null}
         {children}
@@ -603,7 +610,7 @@ export function Th({ icon, children, className = "" }: { icon?: React.ReactNode;
 
 export function Td({ children, className = "", ...rest }: React.TdHTMLAttributes<HTMLTableCellElement> & { children: React.ReactNode; className?: string }) {
   return (
-    <td {...rest} className={`border-b border-line-light px-3 py-2 text-[13px] ${className}`}>
+    <td {...rest} className={`border-b border-line-light px-3 py-2 text-[14px] ${className}`}>
       {children}
     </td>
   );
@@ -611,29 +618,44 @@ export function Td({ children, className = "", ...rest }: React.TdHTMLAttributes
 
 export type StatCard = { label: string; icon?: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; tone?: "red" | "green" | "amber" };
 
-/** The key numbers on a screen: separate cards, each a label, a big number and an optional line under it. */
+/** The key numbers on a screen: one ruled strip, each cell a label, a big serif number and an optional line under it. */
 export function StatCards({ cards, className = "" }: { cards: StatCard[]; className?: string }) {
   return (
-    <div className={`grid grid-cols-2 gap-3 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${className}`}>
+    <div className={`grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line shadow-card ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${className}`}>
       {cards.map((c) => (
-        <div key={c.label} className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-panel px-4 py-3.5 shadow-card break-inside-avoid">
-          <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0">
+        <div key={c.label} className="flex min-w-0 flex-col gap-1.5 bg-panel px-5 py-4 last:odd:col-span-2 break-inside-avoid lg:last:odd:col-span-1">
+          <span className="flex min-w-0 items-center gap-2 text-[13px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0">
             {c.icon}
             <span className="truncate">{c.label}</span>
           </span>
-          <span className={`truncate text-[26px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${c.tone === "red" ? "text-danger" : c.tone === "green" ? "text-success" : c.tone === "amber" ? "text-warning" : ""}`}>{c.value}</span>
-          {c.note !== undefined ? <span className="min-h-4 truncate text-[12px] text-faint tabular-nums">{c.note}</span> : null}
+          <span className={`truncate font-serif text-[38px] leading-[1.1] font-light tracking-[-0.02em] ${c.tone === "red" ? "text-danger" : c.tone === "green" ? "text-success" : c.tone === "amber" ? "text-warning" : ""}`}>{c.value}</span>
+          {c.note !== undefined ? <span className="min-h-4 truncate font-mono text-[12px] text-faint">{c.note}</span> : null}
         </div>
       ))}
     </div>
   );
 }
 
-export function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded-xs bg-hover px-1 font-sans text-[11px] leading-none text-muted shadow-track">{children}</kbd>;
+/** How much of something is used: a row of blocks, `value` from 0 to 1. */
+export function Meter({ value, tone, size = 6, label, className = "" }: { value: number; tone?: "red" | "amber" | "green"; size?: number; label?: string; className?: string }) {
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <span
+      role={label ? "meter" : undefined}
+      aria-label={label}
+      aria-valuenow={label ? Math.round(v * 100) : undefined}
+      aria-hidden={label ? undefined : true}
+      className={`blocks ${className}`}
+      style={{ "--on": v, "--size": `${size}px`, ...(tone ? { "--tone": `var(--${tone === "amber" ? "orange" : tone}-9)` } : {}) } as React.CSSProperties}
+    />
+  );
 }
 
-/** A round button that is only an icon. The label shows as a tooltip on hover and keyboard focus, and is read by screen readers. */
+export function Kbd({ children }: { children: React.ReactNode }) {
+  return <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-panel px-1 py-0.5 font-mono text-[11px] leading-none text-muted shadow-chip">{children}</kbd>;
+}
+
+/** A square button that is only an icon. The label shows as a tooltip on hover and keyboard focus, and is read by screen readers. */
 export function IconButton({
   label,
   variant = "plain",
@@ -646,11 +668,11 @@ export function IconButton({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement>; label: string; variant?: "primary" | "ghost" | "plain"; tip?: "top" | "bottom"; align?: "center" | "start" | "end"; on?: boolean }) {
   const look = picked
-    ? "bg-signal-soft text-ink shadow-picked"
+    ? "bg-signal-soft text-signal-ink"
     : variant === "primary"
-      ? "bg-brand text-white shadow-primary hover:bg-brand-hover"
+      ? "bg-brand text-white hover:bg-brand-hover hover:text-on-signal"
       : variant === "ghost"
-        ? "bg-panel text-muted shadow-outline hover:bg-paper hover:text-ink"
+        ? "bg-panel text-muted shadow-outline hover:text-ink hover:shadow-pill"
         : "text-muted hover:bg-hover hover:text-ink";
   const ref = useRef<HTMLButtonElement>(null);
   const hover = useTip();
@@ -677,14 +699,14 @@ export function IconButton({
       onFocus={on("onFocus")}
       onBlur={on("onBlur")}
       aria-label={label}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${tapRound} ${look} ${className}`}>
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center ${variant === "plain" ? "rounded-sm" : "rounded-full"} transition-[background-color,color,box-shadow,scale] duration-[var(--duration-fast)] ease-[var(--ease-spring)] active:scale-[0.94] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 ${tapRound} ${look} ${className}`}>
       {children}
       {hover.on && !props.disabled ? <Tip anchor={ref} text={label} placement={at} /> : null}
     </button>
   );
 }
 
-/** A round icon that opens a link in a new tab (a post on its network, the docs, a live page), with a tooltip. */
+/** An icon that opens a link in a new tab (a post on its network, the docs, a live page), with a tooltip. */
 export function IconLink({ href, label, children, className = "" }: { href: string; label: string; children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const hover = useTip();
@@ -696,7 +718,7 @@ export function IconLink({ href, label, children, className = "" }: { href: stri
       rel="noreferrer"
       aria-label={label}
       {...hover.handlers}
-      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-[background-color,color,scale] duration-[var(--duration-fast)] hover:bg-hover hover:text-ink active:scale-[0.94] [&_svg]:size-4 ${tapRound} ${className}`}
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-muted transition-[background-color,color,scale] duration-[var(--duration-fast)] hover:bg-hover hover:text-ink active:scale-[0.94] [&_svg]:size-4 ${tapRound} ${className}`}
     >
       {children}
       {hover.on ? <Tip anchor={ref} text={label} placement="bottom" /> : null}
@@ -704,15 +726,15 @@ export function IconLink({ href, label, children, className = "" }: { href: stri
   );
 }
 
-/** The one look for a text box: 8px corners, a soft ring, the yellow ring and halo on focus. `inputLook` has no
+/** The one look for a text box: 8px corners, a hairline ring, a blue one on focus. `inputLook` has no
  *  width, for boxes that set their own (a time, a date). */
-export const inputLook = "h-9 rounded-md bg-panel px-3 text-[13px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] placeholder:text-faint hover:shadow-input-hover focus:shadow-focus disabled:bg-paper disabled:text-muted disabled:shadow-none";
+export const inputLook = "h-9 rounded-md bg-panel px-3 text-[14px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] placeholder:text-faint hover:shadow-input-hover focus:shadow-focus disabled:bg-paper disabled:text-muted disabled:shadow-none";
 export const inputClass = `${inputLook} w-full`;
-export const areaClass = "w-full rounded-md bg-panel px-3 py-2 text-[13px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] placeholder:text-faint hover:shadow-input-hover focus:shadow-focus disabled:bg-paper disabled:text-muted disabled:shadow-none";
+export const areaClass = "w-full rounded-md bg-panel px-3 py-2 text-[14px] text-ink shadow-input outline-none transition-shadow duration-[var(--duration-fast)] placeholder:text-faint hover:shadow-input-hover focus:shadow-focus disabled:bg-paper disabled:text-muted disabled:shadow-none";
 /** A box that holds a text area with a bar of tools above or below it (the composer, a reply, the agent's prompt).
  *  The text area inside takes `bareArea`: no box of its own. */
 export const boxClass = "overflow-hidden rounded-lg bg-panel shadow-input transition-shadow duration-[var(--duration-fast)] focus-within:shadow-focus";
-export const bareArea = "block w-full resize-none bg-transparent px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-faint disabled:text-muted";
+export const bareArea = "block w-full resize-none bg-transparent px-3 py-2.5 text-[14px] text-ink outline-none placeholder:text-faint disabled:text-muted";
 
 /** `touch` makes the box 44px tall on a phone (signed-out forms, where it is the main thing on screen). */
 export function Input({ className = "", touch = false, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement>; touch?: boolean }) {
@@ -723,7 +745,7 @@ export function TextArea({ className = "", ...props }: React.TextareaHTMLAttribu
   return <textarea {...props} className={`${areaClass} ${className}`} />;
 }
 
-const FIELD_LABEL = "flex items-center gap-1.5 text-[12.5px] font-medium text-body [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted";
+const FIELD_LABEL = "flex items-center gap-1.5 text-[13px] text-muted [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted";
 
 /** A label over its control, with an optional icon before it. `aside` sits on the right of the label; `row` puts them side by side. */
 export function Field({ label, icon, aside, row = false, children }: { label: string; icon?: React.ReactNode; aside?: React.ReactNode; row?: boolean; children: React.ReactNode }) {
@@ -751,16 +773,16 @@ export function Field({ label, icon, aside, row = false, children }: { label: st
   );
 }
 
-/** An on/off switch: a pill with a thumb, yellow when on. */
+/** An on/off switch: a square thumb in a square track, dithered blue when on. */
 export function Switch({ on, label, disabled, onChange }: { on: boolean; label: string; disabled?: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className={`relative h-5 w-9 shrink-0 rounded-full transition-colors pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-[''] duration-[var(--duration-normal)] disabled:cursor-not-allowed disabled:opacity-45 ${on ? "bg-signal" : "bg-line-strong"}`}>
-      <span className={`absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-chip transition-transform duration-[var(--duration-normal)] ease-[var(--ease-spring)] ${on ? "translate-x-4" : ""}`} />
+    <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className={`relative h-5 w-9 shrink-0 rounded-xs transition-colors pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-[''] duration-[var(--duration-normal)] disabled:cursor-not-allowed disabled:opacity-45 ${on ? "px-fill" : "bg-line-strong"}`}>
+      <span className={`absolute top-0.5 left-0.5 size-4 rounded-[1px] bg-white transition-transform duration-[var(--duration-normal)] ease-[var(--ease-spring)] ${on ? "translate-x-4" : ""}`} />
     </button>
   );
 }
 
-/** A checkbox, one size and the yellow. It can show "some picked" with `indeterminate`. */
+/** A checkbox, one size and the blue. It can show "some picked" with `indeterminate`. */
 export function Checkbox({ checked, indeterminate = false, onChange, label, disabled, className = "" }: { checked: boolean; indeterminate?: boolean; onChange: (v: boolean) => void; label?: string; disabled?: boolean; className?: string }) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -788,8 +810,8 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 export function CopyField({ label, value, copyLabel }: { label: string; value: string; copyLabel?: string }) {
   return (
     <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
-      <span className="w-24 shrink-0 text-[12px] text-muted">{label}</span>
-      <code className="min-w-[12rem] flex-1 rounded-sm bg-paper px-2.5 py-1.5 font-mono text-[12px] wrap-anywhere shadow-track">{value}</code>
+      <span className="w-24 shrink-0 text-[13px] text-muted">{label}</span>
+      <code className="min-w-[12rem] flex-1 rounded-sm bg-shell-deep px-2.5 py-1.5 font-mono text-[13px] wrap-anywhere">{value}</code>
       <CopyButton text={value} label={copyLabel ?? `Copy ${label}`} />
     </div>
   );

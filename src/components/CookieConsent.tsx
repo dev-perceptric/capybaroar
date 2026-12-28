@@ -61,8 +61,8 @@ export function CookieConsent() {
   };
 
   return (
-    <section ref={box} role="dialog" aria-labelledby="cc-title" className="fixed right-4 bottom-4 left-4 z-[60] rounded-2xl bg-panel p-5 text-[13px] shadow-modal sm:right-auto sm:w-[380px]">
-      <h2 id="cc-title" className="flex items-center gap-2 text-[14px] font-semibold text-ink">
+    <section ref={box} role="dialog" aria-labelledby="cc-title" className="fixed right-4 bottom-4 left-4 z-[60] rounded-lg bg-panel p-5 text-[14px] shadow-modal sm:right-auto sm:w-[380px]">
+      <h2 id="cc-title" className="flex items-center gap-2 text-[18px] text-ink">
         <Cookie size={16} className="text-muted" />
         Cookies
       </h2>
@@ -74,7 +74,7 @@ export function CookieConsent() {
               <p className="font-medium text-ink">Needed</p>
               <p className="text-muted">Sign-in, security and your settings</p>
             </div>
-            <span className="rounded-sm bg-shell px-2 py-0.5 text-[12px] font-medium text-muted">Always on</span>
+            <span className="rounded-sm bg-shell px-2 py-0.5 text-[13px] font-medium text-muted">Always on</span>
           </div>
           <div className="flex items-start gap-3 border-t border-line py-3">
             <div className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ export function CookieConsent() {
           <Button variant="ghost" onClick={() => save(false)}>
             Reject all
           </Button>
-          <button type="button" onClick={() => setDetails(true)} className="ml-auto min-h-[34px] px-1 font-medium text-ink underline underline-offset-2">
+          <button type="button" onClick={() => setDetails(true)} className="ml-auto min-h-[34px] px-1 text-ink underline decoration-line-strong decoration-1 underline-offset-4 hover:decoration-signal">
             Choose
           </button>
         </div>

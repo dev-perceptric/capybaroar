@@ -15,7 +15,7 @@ export function InviteCard({ title, line, token, mismatch, children }: { title: 
   return (
     <PublicCard title={title} line={line}>
       {mismatch ? (
-        <p role="alert" className="mt-6 rounded-lg bg-danger-soft px-3.5 py-2.5 text-[13px] text-danger">
+        <p role="alert" className="mt-6 rounded-lg bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger">
           This invite is for <span className="font-medium break-all">{mismatch.invited}</span>. You are signed in as <span className="font-medium break-all">{mismatch.signedIn}</span>.
         </p>
       ) : null}
