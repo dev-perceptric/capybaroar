@@ -34,16 +34,37 @@ jobs:
     permissions:
       contents: read
 
-  # Database changes are run by hand (ops/README.md, Deploys). The app must never go live ahead of the one it needs, so
-  # nothing is built until the live database says it has it: images tagged latest deploy themselves.
+  # Database changes first (ops/README.md, Database changes): published once the tests pass, and run by the server
+  # itself. The app must never go live ahead of the one it needs, so nothing is built until the live database says it has
+  # it: images tagged latest deploy themselves.
   database:
+    needs: checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Check the live database has the newest change
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: ops/db.Dockerfile
+          push: true
+          provenance: false
+          tags: ghcr.io/${{ github.repository_owner }}/capybaroar-web:db
+      - name: Wait until the live database has the newest change
         run: bash ops/check-db.sh
+        env:
+          WAIT_MINUTES: 5
 
   web:
     needs: [checks, database]

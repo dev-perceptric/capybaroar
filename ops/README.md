@@ -21,9 +21,18 @@ Every merge to `claude/compassionate-bell-kidk43` deploys on its own:
 The server's autodeploy also pulls `latest` every 5 minutes. Until the SSH settings exist, step 2 is skipped and step 3
 waits up to 12 minutes for autodeploy instead.
 
-Database changes are not deployed: run a new `supabase/migrations` file in Studio before merging the code that reads it.
-A merge that comes first stops at `ops/check-db.sh` and nothing goes live; run the file, then re-run the job. A new file
-ends with `schema_version()` returning its own number, which is what the check compares.
+### Database changes
+
+New `supabase/migrations` files run by themselves. Once the tests pass, CI publishes them as `capybaroar-web:db`. On the
+server, cron runs `ops/db-migrate.sh` every minute: it runs each new file once, in order, and a file that fails leaves
+nothing behind. CI waits for that before it builds the app. Turn it on once, as the deploy user (`ubuntu`):
+
+`mkdir -p ~/capybaroar && curl -fsSL https://raw.githubusercontent.com/dev-perceptric/capybaroar/claude/compassionate-bell-kidk43/ops/db-migrate.sh -o ~/capybaroar/db-migrate.sh && bash ~/capybaroar/db-migrate.sh install`
+
+What ran is in the table `deploys.migrations`, and the log is `~/capybaroar/db-migrate.log`. `db-migrate.sh undo` turns
+it off. Until it's on, run a new file in Studio before merging the code that reads it: a merge that comes first stops at
+`ops/check-db.sh` and nothing goes live. A file the app can't do without ends with `schema_version()` returning its own
+number.
 
 Setup, once:
 
@@ -65,7 +74,7 @@ at `https://app.capybaroar.com/api/health` every 1 to 5 minutes.
 
 Server errors go to `app_errors`, one row per fingerprint with a count, first and last seen, the route and a trimmed
 stack, with tokens and keys scrubbed. With email set up (`ops/vps/CHECKLIST.md`, step 4b) and `ALERT_EMAIL` in the app's environment, each error emails
-at most once an hour. Read them in Studio (`ssh -L 3000:127.0.0.1:3000 root@45.90.109.7`, then
+at most once an hour. Read them in Studio (`ssh -L 3000:127.0.0.1:3000 ubuntu@149.56.19.140`, then
 http://localhost:3000, SQL editor):
 
 ```sql
