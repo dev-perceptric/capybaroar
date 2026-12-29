@@ -11,8 +11,7 @@
 # When the deploy user can't read a project's compose file or .env (owned by root), the restart runs in a throwaway
 # docker CLI container instead, which reads them as root through the Docker socket (the docker group already allows it).
 #
-# Database changes (supabase/migrations) are not run here: apply a new file in Studio before merging the code that
-# reads it, as before.
+# Database changes (supabase/migrations) are not run here: ops/db-migrate.sh does that, before the app is built.
 #
 # Setup, once, on the server (ops/README.md, Deploys):
 #   1. Put this file in the deploy user's home (/home/ubuntu/capybaroar/deploy.sh), owned by that user so it can
