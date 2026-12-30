@@ -46,10 +46,11 @@ const samples = {
     {
       cols: ["Creator", "Pro", "Agency"],
       rows: [
-        { label: "Channels", values: ["3", "5", "30"] },
+        { label: "Channels", values: ["15", "40", "200"] },
         { label: "Posts a month", values: ["Unlimited", "Unlimited", "Unlimited"] },
-        { label: "Brands", values: ["1", "5", "Unlimited"] },
-        { label: "Team", values: ["3", "Unlimited", "Unlimited"] },
+        { label: "X posts a month", values: ["100", "300", "1,000"] },
+        { label: "Brands", values: ["5", "15", "Unlimited"] },
+        { label: "Team", values: ["5", "Unlimited", "Unlimited"] },
         { label: "Price a month", values: ["$29", "$49", "$99"] },
       ],
       pick: 1,

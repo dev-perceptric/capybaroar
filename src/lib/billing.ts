@@ -74,13 +74,18 @@ export const limitsOf = async (workspaceId: string) => {
 };
 
 /** Throws when connecting these accounts would pass the plan's channel limit. `adding` counts only new accounts. */
-export async function assertCanAddChannel(workspaceId: string, adding: number) {
+export async function assertCanAddChannel(workspaceId: string, adding: number, network?: string) {
   if (adding <= 0) return;
   const limits = await limitsOf(workspaceId);
   const { count, error } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
   if (!limits.channels) throw new Error("Your trial has ended. Pick a plan to connect accounts.");
   if ((count ?? 0) + adding > limits.channels) throw new Error(`Your plan allows ${limits.channels} channels. Upgrade to add more.`);
+  if (network !== "x") return;
+  // X bills us for every post, so plans hold fewer X accounts than others.
+  const { count: have, error: e2 } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("network", "x");
+  if (e2) throw new Error(e2.message);
+  if ((have ?? 0) + adding > limits.xAccounts) throw new Error(`Your plan allows ${limits.xAccounts} X ${limits.xAccounts === 1 ? "account" : "accounts"}. Upgrade to add more.`);
 }
 
 /** Throws when one more brand would pass the plan's brand limit. */

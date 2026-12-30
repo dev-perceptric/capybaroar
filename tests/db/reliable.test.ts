@@ -52,6 +52,7 @@ const load = async () => ({
   ...(await import("../../src/lib/channels")),
   runner: await import("../../src/lib/runner"),
   rescue: await import("../../src/lib/rescue"),
+  credits: await import("../../src/lib/credits"),
   server: await import("../../src/lib/supabase/server"),
   guard: await import("../../src/lib/supabase/guard"),
   seal: (await import("../../src/lib/crypto")).seal,
@@ -94,7 +95,7 @@ const channel = async (w: string, network: string, account: string) => {
 /** The networks: what's public on them, and how often a request's answer is lost (half the time after posting it). */
 const net = { live: [] as string[], lost: 0, die: false };
 const provider = (network: string) => {
-  const canLook = network === "linkedin";
+  const canLook = network === "linkedin" || network === "x";
   return {
     publish: async (_s: unknown, account: string, p: { text: string; sending?: (ref?: string) => Promise<void> }) => {
       await p.sending?.();
@@ -300,6 +301,119 @@ test("the account limit holds when several connect at once", async () => {
   if (fill.length) ok(await db().from("channels").delete().eq("workspace_id", ws).in("account_id", fill).select("id"));
 });
 
+// X's limits (xLimits.ts)
+
+const xWorkspace = async (plan: string, credits = 0) => {
+  ok(await db().from("workspaces").update({ plan, plan_status: "active" }).eq("id", ws).select("id"));
+  if (credits) ok(await db().rpc("credit_grant", { ws, p_key: "topup:x", p_bucket: "bought", p_period: null, p_amount: credits, p_expires: new Date(Date.now() + 86400000 * 90).toISOString(), p_note: "test" }));
+  return channel(ws, "x", `x-${ws}`);
+};
+const places = async () => ok<unknown[]>(await db().from("x_posts").select("part").eq("workspace_id", ws)).length;
+/** Fills the month up to `left` free places, as posts that already went out. */
+const fillMonth = async (max: number, left: number) => {
+  const month = `${new Date().toISOString().slice(0, 7)}-01`;
+  ok(await db().from("x_posts").insert(Array.from({ length: max - left }, () => ({ workspace_id: ws, target_id: crypto.randomUUID(), part: 0, month }))).select("part"));
+};
+const creditsLeft = async () => (await m.credits.creditsOf(ws)).left as number;
+const charges = async () => ok<{ amount: number }[]>(await db().from("credit_entries").select("amount").eq("workspace_id", ws).eq("kind", "charge")).map((r) => r.amount);
+
+test("X places: the last ones aren't handed out twice, a retry keeps its own, and other teams don't share them", async () => {
+  await xWorkspace("creator");
+  const take = async (w: string, tid: string, max = 5) => ok<boolean>(await db().rpc("x_take", { ws: w, tid, p_part: 0, p_max: max }));
+  const ids = Array.from({ length: 12 }, () => crypto.randomUUID());
+  const got = await Promise.all(ids.map((id) => take(ws, id)));
+  assert.equal(got.filter(Boolean).length, 5);
+  const mine = ids[got.indexOf(true)];
+  assert.equal(await take(ws, mine), true, "a retry of a post that has a place");
+  assert.equal(await places(), 5);
+  assert.equal(await take(await workspace("two"), crypto.randomUUID()), true);
+});
+
+test("X posts: scheduling past the month's number is refused, waiting posts and thread parts count, and saving again doesn't count twice", async () => {
+  const x = await xWorkspace("creator");
+  await fillMonth(PLANS.creator.xPosts, 3);
+  const one = await post("one", { targets: [to(x)] });
+  // The one above waits and takes 1, so 2 are left.
+  await assert.rejects(post("two", { targets: [to(x)], thread: [{ text: "b", mediaIds: [] }, { text: "c", mediaIds: [] }] }), /100 X posts a month\. This needs 3, and 2 are left/);
+  await post("one again", { id: one.id, targets: [to(x)], thread: [{ text: "b", mediaIds: [] }, { text: "c", mediaIds: [] }] });
+  await assert.rejects(post("three", { targets: [to(x)] }), /all taken/);
+  await post("a draft is fine", { targets: [to(x)], mode: "draft" });
+  await post("so is another network");
+});
+
+test("X posts: sending counts them, deleting one doesn't give its place back, and a full month fails cleanly", async () => {
+  const x = await xWorkspace("creator");
+  const one = await post("one", { targets: [to(x)] });
+  await due();
+  await run();
+  assert.equal(await places(), 1);
+  ok(await db().from("posts").delete().eq("id", one.id).select("id"));
+  assert.equal(await places(), 1);
+  // Room when it was scheduled, none when it goes out.
+  await post("late", { targets: [to(x)] });
+  await fillMonth(PLANS.creator.xPosts, 1);
+  await due();
+  await run();
+  assert.equal(net.live.filter((l) => l.endsWith(":late")).length, 0);
+  assert.equal(told.length, 1);
+  assert.equal(ok<{ error: string }[]>(await db().from("post_targets").select("error").eq("workspace_id", ws).eq("status", "failed"))[0].error.includes("all taken"), true);
+});
+
+test("X links: 20 credits are charged once when it goes out, and scheduling one without them is refused", async () => {
+  const x = await xWorkspace("creator", 45);
+  await post("see https://example.com/a", { targets: [to(x)] });
+  await post("see https://example.com/b", { targets: [to(x)] });
+  // 45 credits, 40 of them spoken for by the posts that wait.
+  await assert.rejects(post("see https://example.com/c", { targets: [to(x)] }), /needs 20 credits and 5 are left/);
+  assert.equal(await creditsLeft(), 45, "nothing is taken before it goes out");
+  await due();
+  await run();
+  assert.equal(net.live.length, 2);
+  assert.deepEqual(await charges(), [-20, -20]);
+  assert.equal(await creditsLeft(), 5);
+});
+
+test("X links: a post the network refuses gives its credits and its place back", async () => {
+  const x = await xWorkspace("creator", 40);
+  await post("see https://example.com/a", { targets: [to(x)] });
+  await due();
+  const { PostError } = await import("../../src/lib/providers/types");
+  const no = () => ({
+    publish: async (_s: unknown, _a: string, p: { sending?: () => Promise<void> }) => {
+      await p.sending?.();
+      throw new PostError("X says no");
+    },
+  });
+  await m.runDue(store(), no, "w");
+  assert.equal(await places(), 0);
+  assert.deepEqual(await charges(), []);
+  assert.equal(await creditsLeft(), 40);
+});
+
+test("X links: with answers lost half the time, every post goes out once and is charged once", async () => {
+  const x = await xWorkspace("agency", 1000);
+  const n = 12;
+  for (let i = 0; i < n; i++) await post(`p${i} https://example.com/${i}`, { targets: [to(x)] });
+  net.lost = 0.5;
+  await due();
+  await run();
+  net.lost = 0;
+  await run();
+  const sent = new Set(net.live);
+  assert.equal(net.live.length, sent.size, "one went out twice");
+  const out = ok<unknown[]>(await db().from("post_targets").select("id").eq("workspace_id", ws).eq("status", "published")).length;
+  assert.equal(out, sent.size);
+  assert.deepEqual(await charges(), Array(out).fill(-20));
+  assert.equal(await places(), out);
+  assert.equal(await creditsLeft(), 1000 - 20 * out);
+});
+
+test("X accounts: a plan holds its own number of them, and other networks still fit", async () => {
+  await xWorkspace("creator");
+  await assert.rejects(m.saveAccounts(ws, "x", [{ accountId: "second", name: "second", accessToken: "x" }]), /1 X account\./);
+  await m.saveAccounts(ws, "bluesky", [{ accountId: "sky", name: "sky", accessToken: "x" }]);
+});
+
 test("a login that can be renewed once is renewed once", async () => {
   let good = "r0";
   let n = 0;
@@ -386,5 +500,5 @@ test("every table with a customer's data is guarded, or is on this list for a re
 test("the public key can't reach the new functions, only ask how new the database is", async () => {
   const anon = (fn: string, body: object) => real(`${REST}/rpc/${fn}`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", authorization: `Bearer ${token("anon")}` } });
   assert.equal((await anon("schema_version", {})).status, 200);
-  for (const [fn, body] of Object.entries({ save_post: { p: {} }, delete_post: { ws, pid: ws }, rescue_posts: {}, claim_publish_jobs: { worker: "x", n: 1, big: false }, answer_unsure: { ws, pid: ws, cid: ws, there: true }, save_channels: { ws, net: "x", accounts: [], brand: null, cap: null }, settle_post: { pid: ws } })) assert.ok([401, 403, 404].includes((await anon(fn, body)).status), fn);
+  for (const [fn, body] of Object.entries({ save_post: { p: {} }, delete_post: { ws, pid: ws }, rescue_posts: {}, claim_publish_jobs: { worker: "x", n: 1, big: false }, answer_unsure: { ws, pid: ws, cid: ws, there: true }, x_take: { ws, tid: ws, p_part: 0, p_max: 1 }, save_channels: { ws, net: "x", accounts: [], brand: null, cap: null }, settle_post: { pid: ws } })) assert.ok([401, 403, 404].includes((await anon(fn, body)).status), fn);
 });

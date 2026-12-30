@@ -98,6 +98,7 @@
 .sp-plus+.sp-list{margin-top:14px}
 .sp-list>li{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr) 18px 16px;gap:10px}
 .sp-list>li>.ico{width:18px;height:18px;margin-top:2px;color:var(--gray)}
+.sp-list>li>.nl{margin:3px 0 0 1px}
 .sp-list>li>.ico:last-child{width:16px;height:16px;margin-top:3px;color:var(--ink)}
 .sp-nets{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;list-style:none}
 .sp-nets .nl{width:17px;height:17px}

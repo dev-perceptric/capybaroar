@@ -79,6 +79,10 @@ export interface Store {
   secret(channelId: string, provider: Provider): Promise<Secret>;
   media(workspaceId: string, ids: string[]): Promise<MediaFile[]>;
   alert(kind: "post_failed" | "reconnect", t: TargetCtx, error: string): Promise<void>;
+  /** For networks that bill us for each post (X): takes its place and price right before it's sent, or throws PostError.
+   *  Then settled: charged when it went out, given back when it certainly didn't. An unanswered send settles neither. */
+  holdCost?(t: TargetCtx, part: number, post: Publishable): Promise<void>;
+  settleCost?(t: TargetCtx, part: number, post: Publishable, sent: boolean): Promise<void>;
   /** Queue result checks for a post that just went out (STATS_AFTER). */
   statsLater(t: TargetCtx): Promise<void>;
   saveStats(t: TargetCtx, stats: PostStats): Promise<void>;
@@ -116,6 +120,9 @@ export const INBOX_MARGIN_MIN = 360;
 
 /** When to read a post's results after it goes out: 1 hour, 1 day, 7 days, 30 days. */
 export const STATS_AFTER_MIN = [60, 1440, 10080, 43200];
+
+/** X bills each read, so its results are read twice: after 1 day and 7 days. */
+export const X_STATS_AFTER_MIN = [1440, 10080];
 
 /** Post statuses the publisher leaves alone. */
 export const HELD = ["draft", "review"];
@@ -278,15 +285,28 @@ async function publishParts(store: Store, providers: (network: string) => Provid
 /** Posts that went out while the database couldn't be told: kept here, so the retry saves them instead of asking again. */
 const landed = new Map<string, Published>();
 
+/** Never stops a post: what's left open is given back by the hourly sweep (credits.ts). */
+async function settled(store: Store, t: TargetCtx, part: number, post: Publishable, sent: boolean) {
+  try {
+    await saveHard(async () => store.settleCost?.(t, part, post, sent));
+  } catch {
+    // the post matters more than its price
+  }
+}
+
 /** Sends one post or thread part, unless an earlier try already did. */
 async function send(store: Store, p: Provider, secret: Secret, t: TargetCtx, part: number, post: Publishable): Promise<Published> {
   const id = `${t.id}:${part}`;
   const had = landed.get(id);
   if (had) return had;
   if (t.sending?.part === part) {
-    const out = await lookUp(store, p, secret, t, post, { ref: t.sending.ref, at: new Date(t.sending.at) });
-    if (out) return out;
+    const out = await lookUp(store, p, secret, t, part, post, { ref: t.sending.ref, at: new Date(t.sending.at) });
+    if (out) {
+      await settled(store, t, part, post, true);
+      return out;
+    }
   }
+  await store.holdCost?.(t, part, post);
   let asked: Asked | null = null;
   let out: Published;
   try {
@@ -301,21 +321,29 @@ async function send(store: Store, p: Provider, secret: Secret, t: TargetCtx, par
       },
     });
   } catch (e) {
-    if (!asked) throw e;
+    if (!asked) {
+      await settled(store, t, part, post, false);
+      throw e;
+    }
     if (certain(e)) {
+      await settled(store, t, part, post, false);
       await saveHard(() => store.sending(t, null));
       throw e;
     }
-    const found = await lookUp(store, p, secret, t, post, asked, e);
-    if (!found) throw e;
+    const found = await lookUp(store, p, secret, t, part, post, asked, e);
+    if (!found) {
+      await settled(store, t, part, post, false);
+      throw e;
+    }
     out = found;
   }
   landed.set(id, out);
+  await settled(store, t, part, post, true);
   return out;
 }
 
 /** What came of a request whose answer was lost. Null: it isn't out and may be sent (the mark is gone). */
-async function lookUp(store: Store, p: Provider, secret: Secret, t: TargetCtx, post: Publishable, asked: Asked, lost?: unknown): Promise<Published | null> {
+async function lookUp(store: Store, p: Provider, secret: Secret, t: TargetCtx, part: number, post: Publishable, asked: Asked, lost?: unknown): Promise<Published | null> {
   let out: Awaited<ReturnType<NonNullable<Provider["outcome"]>>>;
   try {
     out = p.outcome ? await p.outcome(secret, t.accountId, post, asked) : null;
@@ -330,7 +358,10 @@ async function lookUp(store: Store, p: Provider, secret: Secret, t: TargetCtx, p
   // It can still turn up: a request can take a while to land. Look once more in a minute before sending again.
   if (out === "none" && Date.now() - asked.at.getTime() < SETTLE_MS) throw new Error(`${lost instanceof Error ? lost.message : "The network didn't answer"}. Checking whether it went out`);
   await saveHard(() => store.sending(t, null));
-  if (out instanceof PostError) throw out;
+  if (out instanceof PostError) {
+    await settled(store, t, part, post, false);
+    throw out;
+  }
   return null;
 }
 

@@ -9,7 +9,7 @@
 /** Tables whose rows belong to one workspace. members, invites, exports, sign-in and OAuth tables are read across
  *  workspaces on purpose (a person can be in several) and are left alone. */
 export const OWNED = new Set(
-  "agent_chats api_keys bio_pages brands campaigns channel_groups channels connect_links evergreen feeds generations inbox_items links media metrics notification_seen post_comments post_metrics post_targets posts reports review_links signatures snippets webhook_deliveries webhooks".split(" "),
+  "agent_chats api_keys bio_pages brands campaigns channel_groups channels connect_links evergreen feeds generations inbox_items links media metrics notification_seen post_comments post_metrics post_targets posts reports review_links signatures snippets webhook_deliveries webhooks x_posts".split(" "),
 );
 
 /** Put on a query that has to look across workspaces: `.setHeader(ANY_WORKSPACE, "why")`. */

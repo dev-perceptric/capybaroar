@@ -8,6 +8,7 @@ import { fieldShown, isPdfMime, limitOf, textLength, networkOf, type NetworkId, 
 import { cleanThread, partProblem, partSettings, storedThread, threadOf, type StoredPart } from "./thread";
 import { nextQueueSlot, type Slot } from "./queue";
 import { assertCanSchedule } from "./billing";
+import { assertXRoom } from "./xLimits";
 import { mayUseBrand } from "./brands";
 import { sendReviewMail } from "./alerts";
 import { sendsToReview } from "./publisher";
@@ -190,6 +191,8 @@ export async function savePost(workspaceId: string, userId: string, input: SaveI
   if (sending) {
     if (!at) throw new Error("Pick a time");
     await validate(workspaceId, input, input.mode === "now" ? new Date(Date.now() + 60000) : at, channels);
+    const onX = input.targets.filter((t) => channels.some((c) => c.id === t.channelId && c.network === "x"));
+    await assertXRoom(workspaceId, onX.map((t) => ({ text: t.text?.trim() ? t.text : input.text, thread: input.thread ?? [], settings: t.settings })), at, input.id);
   }
   const text = input.text.trim();
   const save = () =>
@@ -293,6 +296,10 @@ export async function reschedulePost(workspaceId: string, id: string, publishAt:
   if (cur.status === "failed") {
     const targets = cur.post_targets.map((t) => ({ channelId: t.channel_id, text: t.text, settings: t.settings ?? {} }));
     await validate(workspaceId, { text: cur.text, mediaIds: cur.media_ids ?? [], targets, thread: threadOf(cur.thread), publishAt: null, mode: "schedule" }, publishAt, await listChannels(workspaceId));
+  }
+  if (cur.status !== "draft") {
+    const xs = new Set((await listChannels(workspaceId)).filter((c) => c.network === "x").map((c) => c.id));
+    await assertXRoom(workspaceId, cur.post_targets.filter((t) => xs.has(t.channel_id) && t.status !== "published").map((t) => ({ text: t.text ?? cur.text, thread: threadOf(cur.thread), settings: t.settings ?? {} })), publishAt, id);
   }
   const { error } = await adminClient().rpc("move_post", { ws: workspaceId, pid: id, at: publishAt.toISOString() });
   if (error) throw said(error);

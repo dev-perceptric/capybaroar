@@ -486,3 +486,90 @@ test("a thread deleted on the network meanwhile doesn't post its remaining parts
   await drain(m, net.provider);
   assert.equal(net.live.length, 0);
 });
+
+// Networks that bill us for each post (X): holdCost and settleCost
+
+/** A store that writes down what was held and how it ended. */
+class Billed extends Memory {
+  bill: string[] = [];
+  full = false;
+  async holdCost(t: TargetCtx, part: number) {
+    if (this.full) throw new PostError("No room this month");
+    this.bill.push(`hold ${t.id}:${part}`);
+  }
+  async settleCost(t: TargetCtx, part: number, _p: unknown, sent: boolean) {
+    this.bill.push(`${sent ? "charge" : "back"} ${t.id}:${part}`);
+  }
+}
+const billed = () => {
+  const m = new Billed();
+  m.add(1, "x");
+  return m;
+};
+/** Sends, but the answer never comes; asked later, the network says `then`. */
+const silent = (then: () => Published | "none" | PostError | null, lands = false) => {
+  const live: string[] = [];
+  const provider = {
+    network: "x" as never,
+    publish: async (_s: unknown, _a: string, p: { text: string; sending?: () => Promise<void> }) => {
+      await p.sending?.();
+      if (lands || live.length) live.push(p.text);
+      throw new Error("timeout");
+    },
+    outcome: async () => then(),
+  } as unknown as Provider;
+  return { provider, live };
+};
+
+test("a billed post is held before it's sent and charged once after, also when saving it fails first", async () => {
+  const m = billed();
+  m.failPublishedSaves = 11;
+  const net = fakeNetwork();
+  await drain(m, net.provider);
+  assert.equal(net.live.length, 1);
+  assert.deepEqual(m.bill, ["hold t0:0", "charge t0:0"]);
+});
+
+test("a billed post with no room fails without being sent, and nothing is owed", async () => {
+  const m = billed();
+  m.full = true;
+  const net = fakeNetwork();
+  await drain(m, net.provider);
+  assert.equal(net.live.length, 0);
+  assert.equal(m.targets.get("t0")!.status, "failed");
+  assert.equal(m.targets.get("t0")!.error, "No room this month");
+  assert.deepEqual(m.bill, []);
+});
+
+test("a billed post the network refuses is given back", async () => {
+  const m = billed();
+  await drain(m, fakeNetwork({ failRate: 1, error: () => new PostError("no") }).provider);
+  assert.deepEqual(m.bill, ["hold t0:0", "back t0:0"]);
+});
+
+test("a billed post whose answer was lost: charged when it's out, given back when it isn't, left open when nobody knows", async () => {
+  const out = billed();
+  const landed = silent(() => ({ id: "r1", url: null }) as Published, true);
+  await drain(out, landed.provider);
+  assert.equal(landed.live.length, 1);
+  assert.deepEqual(out.bill, ["hold t0:0", "charge t0:0"]);
+
+  const refused = billed();
+  await drain(refused, silent(() => new PostError("it was refused")).provider);
+  assert.deepEqual(refused.bill, ["hold t0:0", "back t0:0"]);
+
+  const unknown = billed();
+  await drain(unknown, silent(() => null).provider);
+  assert.ok(unknown.bill.length && unknown.bill.every((b) => b === "hold t0:0"), unknown.bill.join());
+});
+
+test("a price that can't be saved never sends a post twice or fails it", async () => {
+  const m = billed();
+  m.settleCost = async () => {
+    throw new Error("database down");
+  };
+  const net = fakeNetwork();
+  await drain(m, net.provider);
+  assert.equal(net.live.length, 1);
+  assert.equal(m.targets.get("t0")!.status, "published");
+});

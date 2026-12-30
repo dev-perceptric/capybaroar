@@ -9,19 +9,21 @@ export type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 /** yearly: the price for a year (20% off). ai: the agent, AI writing and AI media; without a plan there's none. */
 /** aiCredits: credits each month, refilled on the billing date. 0 on the plans sold now: AI is pay as you go, from
  *  credit packs (creditRules.ts has the price list). */
+/** xAccounts, xPosts: X accounts, and X posts a month (each post in a thread is one). X bills us for every post, so no
+ *  plan has unlimited ones; a link takes credits on top (xRules.ts). */
 /** approvals: brands can ask for approval and clients can be invited. brandLimits: a credit limit for each brand. */
 /** reports: saved reports with share links and scheduled emails; whiteLabel: the agency's logo and color on them. */
 /** bioBadgeOff: link-in-bio pages may turn off "Made with Capybaroar" (without a plan it always shows). */
-export type Plan = { name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type Plan = { name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; xAccounts: number; xPosts: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
 
 /** The plans sold now. The site shows the same numbers (site/build/sell.json, checked by tests/site.test.ts). */
 export const PLANS: Record<PlanId, Plan> = {
-  free: { name: "No plan", sold: false, price: 0, yearly: 0, members: 1, brands: 1, channels: 0, postsPerMonth: 0, ai: false, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: false },
+  free: { name: "No plan", sold: false, price: 0, yearly: 0, members: 1, brands: 1, channels: 0, xAccounts: 0, xPosts: 0, postsPerMonth: 0, ai: false, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: false },
   // Not sold. Here so a subscription moved to it in Stripe never gets more than Creator.
-  solo: { name: "Solo", sold: false, price: 15, yearly: 144, members: 1, brands: 1, channels: 3, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  creator: { name: "Creator", sold: true, price: 29, yearly: 276, members: 5, brands: 5, channels: 15, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  pro: { name: "Pro", sold: true, price: 49, yearly: 468, members: null, brands: 15, channels: 40, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
-  agency: { name: "Agency", sold: true, price: 99, yearly: 948, members: null, brands: null, channels: 200, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
+  solo: { name: "Solo", sold: false, price: 15, yearly: 144, members: 1, brands: 1, channels: 3, xAccounts: 1, xPosts: 100, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
+  creator: { name: "Creator", sold: true, price: 29, yearly: 276, members: 5, brands: 5, channels: 15, xAccounts: 1, xPosts: 100, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
+  pro: { name: "Pro", sold: true, price: 49, yearly: 468, members: null, brands: 15, channels: 40, xAccounts: 3, xPosts: 300, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
+  agency: { name: "Agency", sold: true, price: 99, yearly: 948, members: null, brands: null, channels: 200, xAccounts: 10, xPosts: 1000, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
 };
 
 /** The plans from before 061_new_plans.sql. Workspaces from that time keep them, and customers who pay can still move

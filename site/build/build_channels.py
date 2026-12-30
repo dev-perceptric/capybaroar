@@ -111,7 +111,8 @@ ch('x', slug='/x-post-scheduler', name='X', h1='X (Twitter) Post Scheduler', dim
         ('What can I attach?', 'Up to 4 pictures, or one video or GIF. Pictures must be under 5 MB and videos up to 512 MB.'),
         ('Can I post longer than 280 characters?', 'Yes, if your X account has Premium. Capybaroar reads your account and lets you write up to 25,000 characters. Other accounts get 280.'),
         ('Can I answer replies and mentions?', 'Yes. They land in the inbox, where you can reply, like and hide them.'),
-        ('Is the X scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $29 a month, and every plan has unlimited posts.')])
+        ('Is the X scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $29 a month.'),
+        ('How many X posts do I get?', 'Creator has 100 a month, Pro has 300 and Agency has 1,000. Each post in a thread counts as one. X charges more for links, so a post with a link takes 20 credits.')])
 
 ch('threads', slug='/threads-scheduler', name='Threads', h1='Threads Scheduler', dim='to schedule Threads posts',
    title='Threads Scheduler: Schedule Posts on Threads | Capybaroar',

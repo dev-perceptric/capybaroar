@@ -85,7 +85,7 @@ export const TOOLS: Tool[] = [
   {
     name: "create_posts",
     title: "Create posts",
-    description: `Create up to ${MAX_BATCH} posts. Each one is checked on its own: one bad post doesn't stop the rest. Posts are drafts unless mode says otherwise. A brand that needs approval keeps an editor's posts in review.`,
+    description: `Create up to ${MAX_BATCH} posts. Each one is checked on its own: one bad post doesn't stop the rest. Posts are drafts unless mode says otherwise. A brand that needs approval keeps an editor's posts in review. X has a monthly number of posts on every plan (each post in a thread counts), and an X post with a link or a quoted post takes 20 credits when it goes out: tell the person before you schedule one.`,
     inputSchema: {
       type: "object",
       properties: { posts: { type: "array", maxItems: MAX_BATCH, items: { type: "object", properties: POST_PROPS, required: ["channel_ids", "text"] } } },

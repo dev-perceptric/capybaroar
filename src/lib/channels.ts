@@ -33,7 +33,7 @@ type Saved = { id: string; workspace_id: string; brand_id: string | null; networ
  *  when they'd pass the plan's limit, also when several people connect at once. Reconnecting the same account updates
  *  it in place and keeps its brand. Returns the channels it saved. */
 export async function saveAccounts(workspaceId: string, network: NetworkId, accounts: Account[], brandId: string | null = null): Promise<Saved[]> {
-  await assertCanAddChannel(workspaceId, await newChannelCount(workspaceId, network, accounts.map((a) => a.accountId)));
+  await assertCanAddChannel(workspaceId, await newChannelCount(workspaceId, network, accounts.map((a) => a.accountId)), network);
   if (!accounts.length) return [];
   const { data, error } = await adminClient().rpc("save_channels", {
     ws: workspaceId,

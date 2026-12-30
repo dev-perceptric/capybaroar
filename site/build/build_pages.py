@@ -489,7 +489,7 @@ sched_faq = [
     ('Which networks can I schedule to?', 'LinkedIn profiles and Pages, Facebook Pages, Instagram, Threads, TikTok, YouTube, X, Pinterest, Bluesky, Mastodon, Discord, Telegram and WordPress.'),
     ('Can I schedule Instagram Reels and Stories?', 'Yes. Pick Post, Reel or Story in the composer. Reels can have their own cover. Facebook Reels and Stories work too.'),
     ('Can I schedule YouTube videos and TikToks?', 'Yes. YouTube gets its title, tags, visibility and thumbnail. TikTok gets who can watch and whether comments are on.'),
-    ('How many posts can I schedule?', 'As many as you like. Every plan has unlimited scheduled posts.'),
+    ('How many posts can I schedule?', 'As many as you like on almost every network. X is the exception, because it charges us for each post: Creator has 100 X posts a month, Pro has 300 and Agency has 1,000.'),
     ('What is a posting queue?', 'A set of times you want to post each day. When you add a post to the queue, it takes the next free time.'),
     ('Can I upload many posts at once?', 'Yes. Upload a CSV file or a batch of pictures and videos. Each picture can get its own caption.'),
     ('Can my team and clients approve posts?', 'Yes. Turn on approvals for a brand and posts wait for a yes. Clients can approve from a review link without an account.'),

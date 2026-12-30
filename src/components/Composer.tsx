@@ -18,6 +18,7 @@ import { PublishedBar, PublishedPost, targetOn } from "./PublishedPost";
 import { Thumb } from "./MediaThumb";
 import { SettingField, fieldLength, isSwitch } from "./SettingField";
 import { TextTools, mod, toggleStyle, type FormatKind } from "./TextTools";
+import { xCost } from "@/lib/xRules";
 import { creditGate } from "./creditGate";
 import { isAppOnly } from "@/lib/appOnly";
 import { THREAD_MAX, fieldShown, limitOf, networkOf, takesThread, type NetworkField, type ThreadPart, textLength } from "@/lib/networks";
@@ -360,6 +361,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   // The brand kit's words to avoid, anywhere in the post: the text each channel gets and the thread.
   const kit = picked[0]?.brand_id ? kits[picked[0].brand_id] : undefined;
   const avoided = kit?.avoid.length ? avoidedIn([text, ...picked.map((c) => targets[c.id]?.text ?? ""), ...thread.map((p) => p.text)].join("\n"), kit.avoid) : [];
+  // X charges for links, so the price shows before the post is scheduled.
+  const linkCredits = locked ? 0 : picked.filter((c) => c.network === "x").reduce((sum, c) => sum + xCost(textOf(c), thread, targets[c.id]?.settings).credits, 0);
   const threadPreview = (c: Channel) =>
     takesThread(c.network) ? thread.map((p) => ({ text: p.text, media: p.mediaIds.map(fileOf).filter((m): m is Media => Boolean(m)) })) : [];
   const problems = useMemo(
@@ -1049,6 +1052,8 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
                     onUpload={(list, i) => void upload(list, undefined, (id) => setThread((t) => t.map((p, j) => (j === i ? { ...p, mediaIds: [...p.mediaIds, id] } : p))))}
                   />
                 ) : null}
+
+                {linkCredits ? <p className="text-[13px] text-muted">Links on X: {linkCredits} credits</p> : null}
 
                 {solo && fieldsShown(solo, false).length ? (
                   <div className="flex flex-col gap-4 pt-1">{settingsOf(solo, fieldsShown(solo, false))}</div>

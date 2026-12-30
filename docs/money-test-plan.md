@@ -19,6 +19,7 @@ Codes like T2 are tests in `tests/db/money.test.ts`. Nothing here calls the real
 | Hourly check | `src/lib/reconcile.ts` | Puts right what the webhook missed |
 | Credit rules | `src/lib/creditRules.ts`, `src/lib/packWorth.ts` | Markup, packs, refill months, alerts, the usage list |
 | Credit ledger | `src/lib/credits.ts`, migrations 025 and 063 | Holds, charges, grants, automatic top-ups, brand limits |
+| X limits | `src/lib/xLimits.ts`, `src/lib/xRules.ts`, migration 064, `docs/x-limits.md` | X accounts, X posts a month, credits for links |
 | What spends credits | `src/lib/generations.ts`, `generator.ts`, `genRules.ts`, `agent.ts`, `composer.ts`, `inbox.ts`, `bioBuild.ts`, `src/lib/capy/infoModels.ts` | AI files, the agent, rewrites, captions, replies, link pages |
 | Loops | `src/lib/runner.ts` | Top-ups every 30 seconds; forgotten holds and the hourly check |
 | Deleting | `src/lib/workspaceDelete.ts` | Cancels plans and closes checkouts |

@@ -19,7 +19,7 @@ import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
 type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
-export type PlanCard = { id: PlanId; name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type PlanCard = { id: PlanId; name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; xAccounts: number; xPosts: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
 
 export type BillingInfo = {
   plan: PlanId;
@@ -235,6 +235,9 @@ function PlanBox({ info, p, below, star, interval, extra, setExtra, busy, run }:
         {p.aiCredits ? (
           <Has icon={<Coins />}>{fmtNum(p.aiCredits)} credits/month</Has>
         ) : null}
+        <Has icon={<NetworkLogo id="x" size={14} />}>
+          {many(p.xAccounts, "X account", "X accounts")}, {fmtNum(p.xPosts)} X posts a month
+        </Has>
         {has(p)
           .filter((x) => !before.has(x.key))
           .map((x) => (

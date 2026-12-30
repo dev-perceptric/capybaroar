@@ -180,6 +180,7 @@ const TOOL_NAMES: Record<string, string> = {
   format: "Thread, poll or slides",
   infographic: "Infographic",
   motion: "Animated video",
+  x_link: "Link in an X post",
 };
 export const toolName = (tool: string | null) => (tool ? (TOOL_NAMES[tool] ?? tool) : "AI");
 

@@ -89,6 +89,9 @@ const X_LIGHT = (c: number) => c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 82
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u;
 const marks = new Intl.Segmenter("en", { granularity: "grapheme" });
 
+/** Whether a text has a link in it, the way X counts links. */
+export const hasLink = (text: string) => text.search(X_LINK) >= 0;
+
 /** How long a text is the way this network counts it. */
 export function textLength(network: string, text: string): number {
   if (network !== "x") return [...text].length;

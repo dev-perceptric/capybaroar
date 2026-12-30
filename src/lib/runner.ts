@@ -9,7 +9,7 @@ import { providerOf } from "./providers";
 import { AuthError, type Published } from "./providers/types";
 import { takesThread } from "./networks";
 import { threadOf, type StoredPart } from "./thread";
-import { STATS_AFTER_MIN, runInbox, runJob, type Sending, type Job, type Store, type TargetCtx } from "./publisher";
+import { STATS_AFTER_MIN, X_STATS_AFTER_MIN, runInbox, runJob, type Sending, type Job, type Store, type TargetCtx } from "./publisher";
 import { fillPool, newPool } from "./api/hookPool";
 import { rescuePosts } from "./rescue";
 import { reconcilePlans } from "./reconcile";
@@ -24,6 +24,7 @@ import { sendNurture } from "./nurture";
 import { BEAT_LINE_MS, logLine, runnerLine } from "./logLines";
 import { aiReady, runGenerations } from "./generations";
 import { runAutoTopUps, sweepHolds } from "./credits";
+import { holdX, settleX } from "./xLimits";
 import { runWorkspaceDelete } from "./workspaceDelete";
 import { pruneOld } from "./prune";
 import { sendSubprocessorNotices } from "./subprocessorNotices";
@@ -167,8 +168,10 @@ export const supabaseStore: Store = {
   secret: (channelId, p) => freshSecret(channelId, p),
   media: mediaFiles,
   alert: (kind: "post_failed" | "reconnect", t: TargetCtx, error: string) => sendAlert(kind, t, error),
+  holdCost: (t, part, post) => holdX(t, part, post.text, post.settings),
+  settleCost: (t, part, post, sent) => settleX(t, part, post.text, post.settings, sent),
   async statsLater(t) {
-    for (const min of STATS_AFTER_MIN) await enqueue("stats", { targetId: t.id }, new Date(Date.now() + min * 60000));
+    for (const min of t.network === "x" ? X_STATS_AFTER_MIN : STATS_AFTER_MIN) await enqueue("stats", { targetId: t.id }, new Date(Date.now() + min * 60000));
   },
   async saveStats(t, st) {
     const n = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? null : Math.round(v));

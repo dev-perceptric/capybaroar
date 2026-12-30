@@ -1,8 +1,8 @@
 {
   "plans": [
-    { "id": "creator", "name": "Creator", "price": 29, "yearly": 276, "accounts": 15, "people": 5, "brands": 5 },
-    { "id": "pro", "name": "Pro", "price": 49, "yearly": 468, "accounts": 40, "people": null, "brands": 15 },
-    { "id": "agency", "name": "Agency", "price": 99, "yearly": 948, "accounts": 200, "people": null, "brands": null }
+    { "id": "creator", "name": "Creator", "price": 29, "yearly": 276, "accounts": 15, "xAccounts": 1, "xPosts": 100, "people": 5, "brands": 5 },
+    { "id": "pro", "name": "Pro", "price": 49, "yearly": 468, "accounts": 40, "xAccounts": 3, "xPosts": 300, "people": null, "brands": 15 },
+    { "id": "agency", "name": "Agency", "price": 99, "yearly": 948, "accounts": 200, "xAccounts": 10, "xPosts": 1000, "people": null, "brands": null }
   ],
   "free": 50,
   "packs": [

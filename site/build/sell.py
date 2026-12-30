@@ -87,7 +87,7 @@ def rows():
             ('i-send', f'Your AI posts everywhere<ul class="sp-nets">{logos}</ul>', 'Ask in ChatGPT, Claude or Capybaroar. You can post to YouTube too, from the calendar.'),
             ('i-reply', 'Answers your DMs and comments', 'DMs on Instagram, Facebook and Mastodon. Comments on those, and on Threads, X, LinkedIn Pages and Bluesky.'),
             ('i-image', f'<a href="/creative-engines">{COUNT} creative engines</a>', 'Pay as you go for pictures, videos and voices.'),
-            ('i-calendar', 'Unlimited posts', 'Schedule as far ahead as you like.'),
+            ('i-calendar', 'Unlimited posts', 'Schedule as far ahead as you like. Only X has a monthly limit.'),
             ('i-chart', 'Analytics for your networks', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon.'),
         ],
         'pro': [
@@ -101,15 +101,20 @@ def rows():
     }
 
 
-def row(icon, text, tip):
-    name = text.split('<ul')[0]
+def row(icon, text, tip, name=None):
+    name = name or text.split('<ul')[0]
     if name.startswith('<a'):
         name = name.split('>')[1].split('<')[0]
-    return f'<li>{ico(icon)}<span>{text}</span><button type="button" class="sp-i" aria-label="More about: {name}"><span role="tooltip">{tip}</span></button>{ico("i-check")}</li>'
+    return f'<li>{icon if icon.startswith("<") else ico(icon)}<span>{text}</span><button type="button" class="sp-i" aria-label="More about: {name}"><span role="tooltip">{tip}</span></button>{ico("i-check")}</li>'
 
 
 def many(n, one, more):
     return f'Unlimited {more}' if n is None else f'{n} {one if n == 1 else more}'
+
+
+def x_row(p):
+    """X charges us for every post, so each plan says how many it has."""
+    return row(net('x'), f"{many(p['xAccounts'], 'X account', 'X accounts')}, {p['xPosts']:,} X posts a month", 'Each post in a thread counts as one. A link in an X post takes 20 credits, because X charges more for those.', 'X accounts and posts')
 
 
 CUBES = {'creator': 1, 'pro': 3, 'agency': 10}  # the heap of blocks over each plan
@@ -129,7 +134,7 @@ def plan_cards():
 <div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Pay as you go from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
-<ul class="sp-list">{''.join(row(*x) for x in has[p['id']])}</ul>
+<ul class="sp-list">{x_row(p)}{''.join(row(*x) for x in has[p['id']])}</ul>
 </article>'''
         below = p['name']
     packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
@@ -255,17 +260,18 @@ Q_ASK = ('Will AI post without asking me?', 'No. Posts are saved as drafts for y
 Q_PLAN = ('Which ChatGPT or Claude plan do I need?', 'Claude works on every plan, Free included. OpenAI lists custom connections for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. If you don&rsquo;t use either, Capybaroar has its own agent, which runs on pay-as-you-go credits.')
 Q_NETS = ('Where can it post?', 'Instagram, TikTok, Facebook, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, LINE and Nostr. It also posts to blogs and stores on WordPress, Ghost, Shopify, Webflow, beehiiv and DEV. <a href="/integrations">See them all</a>. You can post to YouTube too, from the calendar. AI apps can&rsquo;t use your YouTube channel, so a person on your team sends those.')
 Q_DMS = ('Which DMs and comments can it answer?', 'DMs on Instagram, Facebook and Mastodon. Comments and replies on Instagram, Facebook, Threads, X, LinkedIn Pages, Bluesky and Mastodon.')
-Q_PAYG = ('What does pay as you go mean?', 'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits. You see what it takes first, and you get credits back if something fails. Credits you don&rsquo;t use roll over to next month, for up to 12 months. <a href="/creative-engines">See the engines</a>.')
+Q_PAYG = ('What does pay as you go mean?', 'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits. A link in an X post takes 20 credits too, because X charges more for those. You see what it takes first, and you get credits back if something fails. Credits you don&rsquo;t use roll over to next month, for up to 12 months. <a href="/creative-engines">See the engines</a>.')
 Q_FREE = ('Is there a free plan?', f'No. You get 14 days free without a card. After that, plans start at ${PLANS[0]["price"]} a month.')
 Q_CANCEL = ('Can I cancel anytime?', 'Yes, from Settings, Billing. Your plan stays active to the end of the period you paid for.')
 Q_ACCOUNT = ('What counts as a connected account?', 'One profile or page you post to: an Instagram account, a Facebook Page, a LinkedIn profile and so on.')
 Q_MORE = ('What else is different between plans?', 'People, brands and approvals. Creator has 5 brands and 5 people. Pro has 15 brands, unlimited people, client approvals and reports. Agency has unlimited brands, and reports with your own logo.')
+Q_X = ('How many posts can I send to X?', 'Creator has 1 X account and 100 X posts a month. Pro has 3 accounts and 300 posts, and Agency has 10 accounts and 1,000 posts. Each post in a thread counts as one. X charges us for every post, so this is the one network with a monthly limit. A link costs more on X, so a post with one, or with a quoted post, takes 20 credits.')
 Q_STATS = ('Which networks have analytics?', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon. TikTok, Discord, Telegram and WordPress don&rsquo;t send us post numbers.')
 
 HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_PAYG, Q_CANCEL]
-PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_STATS, Q_DMS, Q_CANCEL]
+PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_X, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
-    ('What is a credit?', 'It&rsquo;s how you pay for anything the engines make. You see how many credits something takes before you press the button.'),
+    ('What is a credit?', 'It&rsquo;s how you pay for anything the engines make, and for links in X posts. You see how many credits something takes before you press the button.'),
     ('Do unused credits roll over?', 'Yes. Credits you buy roll over from month to month, for up to 12 months. Add $1 or more when you need to. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
     ('What if something fails?', 'You get the credits back.'),
     ('Which engine should I pick?', 'You don&rsquo;t have to. Describe what you want, and Capybaroar picks the engine that fits. You can change it before you press the button.'),
