@@ -79,6 +79,9 @@
 .sp>.btn{width:100%;margin-top:20px}
 .sp>.btn .ico{width:15px;height:15px;transform:rotate(-45deg)}
 .sp-big{width:max-content;max-width:100%;margin-top:28px;padding-bottom:6px;background:var(--dots) 0 100%/4px 4px repeat-x;font-family:var(--serif);font-size:26px;line-height:1.2;font-weight:350;letter-spacing:-.02em}
+.sp-un{margin-top:18px}
+.sp-un b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.sp-un small{display:block;font-size:14px;color:var(--gray)}
 .sp-cr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .sp-cr b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .sp-cr small{display:block;font-size:14px;color:var(--gray);font-variant-numeric:tabular-nums}

@@ -87,7 +87,6 @@ def rows():
             ('i-send', f'Your AI posts everywhere<ul class="sp-nets">{logos}</ul>', 'Ask in ChatGPT, Claude or Capybaroar. You can post to YouTube too, from the calendar.'),
             ('i-reply', 'Answers your DMs and comments', 'DMs on Instagram, Facebook and Mastodon. Comments on those, and on Threads, X, LinkedIn Pages and Bluesky.'),
             ('i-image', f'<a href="/creative-engines">{COUNT} creative engines</a>', 'Pay as you go for pictures, videos and voices.'),
-            ('i-calendar', 'Unlimited posts', 'Schedule as far ahead as you like. Only X has a monthly limit.'),
             ('i-chart', 'Analytics for your networks', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon.'),
         ],
         'pro': [
@@ -137,6 +136,7 @@ def plan_cards():
 <p class="sp-year"><span data-bill>Billed monthly after your trial</span></p>
 <a class="btn{'' if hot else ' ghost'}" href="{SIGNUP}?plan={p['id']}">Try 14 days free{ico('i-arrow')}</a>
 <p class="sp-big">{p['accounts']} connected accounts</p>
+<p class="sp-un"><b>Unlimited posts</b><small>Only X has a monthly limit</small></p>
 <div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Pay as you go from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
