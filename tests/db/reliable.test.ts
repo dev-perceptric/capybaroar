@@ -8,6 +8,7 @@ import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { TestContext } from "node:test";
+import { PLANS } from "../../src/lib/plans";
 
 const REST = `http://127.0.0.1:${process.env.TEST_REST_PORT ?? 3998}`;
 const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -288,9 +289,15 @@ test("a save is all or nothing", async () => {
 
 test("the account limit holds when several connect at once", async () => {
   ok(await db().from("workspaces").update({ plan: "creator" }).eq("id", ws).select("id"));
+  // Fill the plan up to its last free place, so only one of the three below can fit.
+  const max = PLANS.creator.channels;
+  const had = ok<unknown[]>(await db().from("channels").select("id").eq("workspace_id", ws)).length;
+  const fill = Array.from({ length: max - 1 - had }, (_, i) => `fill${i}`);
+  if (fill.length) await m.saveAccounts(ws, "bluesky", fill.map((a) => ({ accountId: a, name: a, accessToken: "x" })));
   const r = await Promise.allSettled(["a", "b", "c"].map((a) => m.saveAccounts(ws, "bluesky", [{ accountId: a, name: a, accessToken: "x" }])));
   assert.equal(r.filter((x) => x.status === "fulfilled").length, 1);
-  assert.equal(ok<unknown[]>(await db().from("channels").select("id").eq("workspace_id", ws)).length, 3);
+  assert.equal(ok<unknown[]>(await db().from("channels").select("id").eq("workspace_id", ws)).length, max);
+  if (fill.length) ok(await db().from("channels").delete().eq("workspace_id", ws).in("account_id", fill).select("id"));
 });
 
 test("a login that can be renewed once is renewed once", async () => {
