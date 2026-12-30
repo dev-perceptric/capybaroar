@@ -76,7 +76,7 @@ Agorapulse suits a team that spends its day answering people, and Capybaroar sui
 
 ::facts agorapulse, capybaroar
 
-With Capybaroar, an AI agent drafts the posts with you and the price stays flat, at $29 a month for 3 channels and 3 members, or $49 for 5 channels and as many members as you like.
+With Capybaroar, an AI agent drafts the posts with you and the price stays flat, at $29 a month for 15 channels and 5 members, or $49 for 40 channels and as many members as you like.
 
 Our [inbox](/social-media-inbox) is much simpler. It gathers comments and mentions from seven networks, but direct messages only work for Mastodon today, and there are no moderation rules. If private messages are where your customers reach you, Agorapulse is the better fit.
 

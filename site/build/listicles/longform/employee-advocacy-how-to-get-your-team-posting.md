@@ -120,7 +120,7 @@ You can start without an employee advocacy tool, and a scheduler helps once peop
 
 ::capy week | See everyone's posts in one week | Put your colleagues' LinkedIn posts beside the company Page in Capybaroar, spread them out, and add a first comment where it helps. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-A few details help you plan. The Pro plan covers 5 channels and unlimited teammates for $49 a month, and Agency has room for 30 channels at $99. Both let posts [wait for approval](/post-approval). For personal profiles, LinkedIn passes Capybaroar only likes and comments, and replies need to be answered in LinkedIn itself. That's no great loss here, since a personal conversation should come from the person anyway.
+A few details help you plan. The Pro plan covers 40 channels and unlimited teammates for $49 a month, and Agency has room for 200 channels at $99. Both let posts [wait for approval](/post-approval). For personal profiles, LinkedIn passes Capybaroar only likes and comments, and replies need to be answered in LinkedIn itself. That's no great loss here, since a personal conversation should come from the person anyway.
 
 ## How to Measure Employee Advocacy
 

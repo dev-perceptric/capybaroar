@@ -51,9 +51,9 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant social media tools for agencies that want to run many clients without paying per seat. Instead of only scheduling client posts, it adds client approvals that take no seat, an AI agent that drafts each brand\'s week and reports with your logo. Agency is $99 a month for unlimited client brands, unlimited members and 30 channels. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant social media tools for agencies that want to run many clients without paying per seat. Instead of only scheduling client posts, it adds client approvals that take no seat, an AI agent that drafts each brand\'s week and reports with your logo. Agency is $99 a month for unlimited client brands, unlimited members and 200 channels. That makes it a strong fit for agencies that want every social channel in one calendar.</p>',
          'pros': ['<a href="/brands-and-teams">Unlimited client brands</a> on Agency',
-                  '<a href="/social-media-calendar">One calendar</a> across 30 channels',
+                  '<a href="/social-media-calendar">One calendar</a> across 200 channels',
                   '<a href="/post-approval">Client approvals</a> that take no seat',
                   '<a href="/client-reports">Reports with your logo</a> by link, PDF or email',
                   '<a href="/ai-social-media-agent">AI agent</a> with credit limits per brand'],

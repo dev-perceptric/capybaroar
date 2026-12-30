@@ -80,13 +80,13 @@ The Google Play page still says Loomly can publish to Twitter, but the website's
 
 ## Loomly vs Capybaroar
 
-Loomly suits a small team that approves on the go, and Capybaroar is cheaper once you have more than three people.
+Loomly suits a small team that approves on the go, and Capybaroar is cheaper, most of all once you have more than three people.
 
 ::facts loomly, capybaroar
 
 Loomly is stronger if you want Google Business Profile, direct messages in the inbox, or a phone app for quick approvals. Those are real gaps on our side.
 
-Capybaroar's Pro plan is $49 a month with unlimited people and 5 channels, or $99 on Agency for 30 channels, and clients approve from a [review link](/post-approval) without an account. It also covers X, Bluesky and Mastodon. If you like working from Claude or ChatGPT, you can plan and schedule from there on every plan.
+Capybaroar's Pro plan is $49 a month with unlimited people and 40 channels, or $99 on Agency for 200 channels, and clients approve from a [review link](/post-approval) without an account. It also covers X, Bluesky and Mastodon. If you like working from Claude or ChatGPT, you can plan and schedule from there on every plan.
 
 ::capy approvals | One link, and your client can say yes | Posts wait on the calendar until someone approves them. If they'd like a change, they write it on the post and it goes back to the person who made it. | /post-approval | See how approvals work
 

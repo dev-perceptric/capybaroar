@@ -106,7 +106,7 @@ The best Postiz alternative depends on what you'd like the AI to do, such as han
 
 Prices are from each company's site in November 2026. For a closer look at two of these, see [Buffer MCP](/blog/buffer-mcp-how-it-works-and-best-alternatives) and [SocialPilot MCP](/blog/socialpilot-mcp).
 
-Compared with our own tool, Postiz gives you more channels for the money. Both have a $49 plan with unlimited people, and it covers 30 channels at Postiz and 5 with us. Postiz also posts to more networks and lets you host it yourself, and both can make pictures and video.
+Postiz and our own tool cost about the same. Both have a $49 plan with unlimited people, and it covers 30 channels at Postiz and 40 with us. Postiz posts to more networks and lets you host it yourself, and both can make pictures and video.
 
 Capybaroar's server adds comments: it lists new ones, suggests an answer and sends it when you agree. It also saves drafts unless you ask it to schedule, and it can remove a live post on the networks that allow it.
 

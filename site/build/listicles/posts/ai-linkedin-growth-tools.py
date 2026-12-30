@@ -50,7 +50,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'analytics', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, including LinkedIn profiles and company Pages. For growth, it keeps your posting habit steady: you set your queue times once, and each new post takes the next free time, up to 8 weeks ahead. The AI agent writes a week of LinkedIn posts as drafts, and Post again sends a winning post out again every few weeks. Analytics show reach, engagement and new followers, plus your best times to post from your last 90 days. Creator costs $29 a month for 3 channels after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, including LinkedIn profiles and company Pages. For growth, it keeps your posting habit steady: you set your queue times once, and each new post takes the next free time, up to 8 weeks ahead. The AI agent writes a week of LinkedIn posts as drafts, and Post again sends a winning post out again every few weeks. Analytics show reach, engagement and new followers, plus your best times to post from your last 90 days. Creator costs $29 a month for 15 channels after a 14-day free trial.</p>',
          'pros': ['<a href="/posting-queue">Posting queue</a> fills your LinkedIn week',
                   '<a href="/social-media-analytics">Analytics</a> for reach, engagement and new followers',
                   '<a href="/social-media-automation">Post again</a> for your best posts',

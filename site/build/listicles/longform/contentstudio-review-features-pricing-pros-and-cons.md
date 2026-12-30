@@ -94,7 +94,7 @@ Capybaroar gives you unlimited people at a lower price, and ContentStudio has ro
 | Competitor analytics | Yes | No |
 | Phone app | Yes | No |
 
-If several people work on five accounts or fewer, our [Pro plan](/pricing) does the job for a little less money. If you live in the inbox, or your clients ask how they compare with rivals, ContentStudio is the better choice. At 25 accounts with a big team, its Agency plan is good value too, so do compare both.
+If several people plan and approve posts, our [Pro plan](/pricing) does the job for less money, with up to 40 accounts. If you live in the inbox, or your clients ask how they compare with rivals, ContentStudio is the better choice. Its Agency plan also has unlimited people and workspaces, so do compare both.
 
 ::capy approvals | Client approval by link | Send a link, and your client can approve a post or ask for a change without creating an account. | /post-approval | See client approvals
 

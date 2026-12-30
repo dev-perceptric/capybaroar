@@ -87,18 +87,18 @@ On the other side, the Cloud trial is short and needs a card, so set a reminder 
 
 ## Mixpost Cloud vs Capybaroar
 
-At $29 a month, Mixpost Cloud gives you more channels, and Capybaroar gives you more people and no limit on scheduled posts.
+At $29 a month, Capybaroar gives you more channels and people, and Mixpost gives you a few networks we don't have and the choice to host it yourself.
 
 | $29 a month | Mixpost Spark | Capybaroar Creator |
 |---|---|---|
-| Channels | 11 | 3 |
-| People | 1 | 3 |
-| Scheduled posts | 100 waiting at once | Unlimited |
+| Channels | 11 | 15 |
+| People | 1 | 5 |
+| Scheduled posts | 100 waiting at once | Unlimited (100 a month on X) |
 | Google Business and Pixelfed | Yes | No |
 | Trial | 7 days, card needed | 14 days, no card |
 | Can you host it yourself? | Yes, other versions | No |
 
-Approvals start on [our Pro plan](/pricing) at $49, with 5 channels and unlimited people. We'd point you to Mixpost if the number of channels, hosting, open code, Google Business or Pixelfed is on your must-have list.
+Approvals start on [our Pro plan](/pricing) at $49, with 40 channels and unlimited people. We'd point you to Mixpost if hosting, open code, Google Business or Pixelfed is on your must-have list.
 
 ::capy week | Nothing to install or update | Connect your accounts, write the week, and leave the server to us. You can bring posts over from a spreadsheet, up to 500 at a time. | /social-media-scheduler | See the scheduler
 

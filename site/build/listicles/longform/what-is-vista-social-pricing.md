@@ -85,18 +85,18 @@ A team of six would need to ask about extra people, since even Scale includes on
 
 ## Vista Social vs Capybaroar Pricing
 
-Capybaroar costs about the same as Vista Social for around 15 profiles, and about half as much once clients need to approve posts. Vista Social does several jobs that we don't.
+Capybaroar costs a good deal less than Vista Social, both for around 15 profiles and once clients need to approve posts. Vista Social does several jobs that we don't.
 
 | | Vista Social | Capybaroar |
 |---|---|---|
-| Around 15 profiles | $80 a month (2 people) | $79 a month on Agency, with 30 channels and unlimited people |
-| Clients approve without an account | From $160 a month | Included |
-| Posting to X | $29 a month extra | Included |
+| Around 15 profiles | $80 a month (2 people) | $23 a month on Creator, with 15 channels and 5 people |
+| Clients approve without an account | From $160 a month | $39 a month on Pro, with 40 channels and unlimited people |
+| Posting to X | $29 a month extra | Included, with a monthly limit |
 | Google Business, Reddit and Snapchat | Yes | No |
 | Direct messages and reviews | Yes | Messages on Mastodon only, no reviews |
 | Phone apps | iPhone and Android | None listed |
 
-Both columns use yearly rates. Capybaroar's Agency plan is $99 if you pay by the month.
+Both columns use yearly rates. If you pay by the month, Creator is $29 and Pro is $49.
 
 So if your work is planning, [approving](/post-approval) and publishing posts, our plan may be all you need. If your clients expect you to answer their messages, look after reviews and run ads, Vista Social covers jobs that we don't, and it's the better buy.
 

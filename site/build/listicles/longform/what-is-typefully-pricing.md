@@ -86,10 +86,12 @@ Typefully costs less for one or two people who write for X and LinkedIn, and Cap
 | A solo writer on X and LinkedIn | $99 a year | $276 a year |
 | A solo shop owner on LinkedIn, Instagram and TikTok | Doesn't cover Instagram or TikTok | $276 a year |
 | Two founders sharing one brand on X and LinkedIn | $18 a month | $23 a month |
-| A freelancer with 5 client brands, one account each | $90 a month | $39 a month |
-| A freelancer with 5 client brands, 3 accounts each | $90 a month | $79 a month |
+| A freelancer with 5 client brands, one account each | $90 a month | $23 a month, or $39 with approvals |
+| A freelancer with 5 client brands, 3 accounts each | $90 a month | $23 a month, or $39 with approvals |
 
-For the solo writer and the two founders, Typefully also has an editor built for their kind of work. The picture changes with more brands or more visual networks. Capybaroar's Pro plan holds [5 brands](/brands-and-teams) and 5 channels for one price, Agency holds 30 channels, and even our smallest plan posts to Instagram, TikTok, YouTube, Facebook and Pinterest as well as the text networks.
+One thing to check first is X. Our Creator plan connects one X account and sends 100 X posts a month, Pro has three accounts and 300 posts, and Agency at $79 has ten accounts and 1,000 posts. If most of your clients are on X, that decides which plan you need.
+
+For the solo writer and the two founders, Typefully also has an editor built for their kind of work. The picture changes with more brands or more visual networks. Capybaroar's Creator plan holds [5 brands](/brands-and-teams) and 15 channels for one price, Pro holds 15 brands and 40 channels, and even our smallest plan posts to Instagram, TikTok, YouTube, Facebook and Pinterest as well as the text networks.
 
 We don't have a free plan, though, only a 14-day trial. If ten posts a month is enough, Typefully's free plan is the better deal. [Buffer's free plan](/blog/what-is-buffer-pricing) is another one to look at if you need Instagram too.
 

@@ -118,11 +118,11 @@ SocialPilot says there are [no contracts](https://www.socialpilot.co/plans) and 
 
 ## SocialPilot vs Capybaroar Pricing
 
-For an agency that needs client approvals, SocialPilot Premium costs $100 a month for 25 accounts. Capybaroar Pro costs $49 for 5 accounts, and Agency costs $99 for 30, all on monthly billing. This table has more of the differences:
+For an agency that needs client approvals, SocialPilot Premium costs $100 a month for 25 accounts. Capybaroar Pro costs $49 for 40 accounts, and Agency costs $99 for 200, all on monthly billing. This table has more of the differences:
 
 ::facts socialpilot, capybaroar
 
-Premium has 25 accounts and 6 users. Pro has 5 channels, 5 brands and no limit on people. If you have more than five accounts, the plan to compare is Capybaroar's Agency at $99, which also has no limit on brands.
+Premium has 25 accounts and 6 users. Pro has 40 channels, 15 brands and no limit on people. If you have more than 40 accounts or 15 clients, the plan to compare is Capybaroar's Agency at $99, which also has no limit on brands.
 
 SocialPilot gives you more in some places. Premium includes competitor reports, which we don't have, and reports with your own branding, which start on our Agency plan. You can compare all of ours on the [pricing page](/pricing).
 

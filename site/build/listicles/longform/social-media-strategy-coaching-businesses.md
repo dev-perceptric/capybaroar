@@ -72,7 +72,7 @@ To fit social media around your sessions, try writing and coaching on different 
 
 Your sessions will keep giving you ideas in between, so keep a note on your phone called "things people asked". One line after each call is enough, as long as nothing in it could identify the person.
 
-Capybaroar, our own scheduler, can hold that week for you. You set your posting times once in the [queue](/posting-queue), and each finished post takes the next free slot. If you use the AI to tidy a draft, the brand kit keeps notes on your voice and a list of words to avoid, which is handy if you'd never say "transformation" out loud. The Creator plan is $29 a month for 3 channels.
+Capybaroar, our own scheduler, can hold that week for you. You set your posting times once in the [queue](/posting-queue), and each finished post takes the next free slot. If you use the AI to tidy a draft, the brand kit keeps notes on your voice and a list of words to avoid, which is handy if you'd never say "transformation" out loud. The Creator plan is $29 a month for 15 channels.
 
 ::capy week | Schedule a week of posts between coaching sessions | Write on a quiet morning, add each post to your Capybaroar queue, and you'll see your whole week at a glance between sessions. | /posting-queue | See how the queue works
 

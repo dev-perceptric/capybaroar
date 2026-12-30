@@ -76,22 +76,22 @@ Buffer lets you add and remove channels as you go, which suits freelancers whose
 
 ## Buffer vs Capybaroar Pricing
 
-For scheduling on its own, Buffer Essentials costs less than Capybaroar at every size in this table. Buffer charges per channel, and we charge a flat price that covers several people. Here's how the two compare, using the yearly rate for both:
+For scheduling on its own, Buffer Essentials costs less than Capybaroar for up to four channels, and Capybaroar costs less from five. Buffer charges per channel, and we charge a flat price that covers several people. Here's how the two compare, using the yearly rate for both:
 
 | Channels | Buffer Essentials, 1 person | Capybaroar |
 |---|---|---|
-| 1 | $5 a month | $23 a month, up to 3 people |
-| 3 | $15 a month | $23 a month, up to 3 people |
-| 5 | $25 a month | $39 a month, unlimited people |
-| 10 | $50 a month | $79 a month, unlimited people |
+| 1 | $5 a month | $23 a month, up to 5 people |
+| 3 | $15 a month | $23 a month, up to 5 people |
+| 5 | $25 a month | $23 a month, up to 5 people |
+| 10 | $50 a month | $23 a month, up to 5 people |
 
 Buffer's free plan beats both if you have up to three channels and ten scheduled posts are enough for you. We don't have a free plan, only a 14-day trial with no card.
 
-For teams that need approvals, it's closer. Three channels on Buffer's Team plan are $30 a month, and our Pro plan, which is where approvals start, is $39 a month on the yearly rate. At four channels the two are about even, and at five Pro costs less, because Team would be $50. From six channels you'd need our Agency plan at $79 for up to 30, and that costs less than Team from eight channels up.
+For teams that need approvals, it's closer. Three channels on Buffer's Team plan are $30 a month, and our Pro plan, which is where approvals start, is $39 a month on the yearly rate. At four channels the two are about even, and from five Pro costs less, because Team would be $50. Pro stays at $39 for up to 40 channels, so the gap gets wider as you add more.
 
 It helps to look past the price, too. Buffer posts to Substack and Google Business Profile, and Capybaroar doesn't. On our side, you get an AI agent that plans a week of posts from one message, and up to 500 posts in one [bulk upload](/bulk-scheduling), where Buffer's paid plans take [up to 100 for each channel](https://support.buffer.com/articles/how-to-upload-posts-in-bulk-to-buffer-cTIhl4mv6H).
 
-::capy calendar | One flat price for up to 3 people | Creator covers 3 channels and 3 people for one flat price, with an inbox, analytics and a link in bio page. | /pricing | Compare the plans
+::capy calendar | One flat price for up to 5 people | Creator covers 15 channels and 5 people for one flat price, with an inbox, analytics and a link in bio page. | /pricing | Compare the plans
 
 ::product arrowsterr | If you're saving money on your scheduler, a good place to put some of it is the articles that bring people to your site from Google and ChatGPT.
 

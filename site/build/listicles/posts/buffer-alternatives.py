@@ -51,9 +51,9 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is one of the most relevant Buffer alternatives for teams that want more than a posting queue. Instead of only queuing posts, it plans and writes a week of drafts with an AI agent on every plan. Pro costs $49 a month for 5 channels and unlimited seats, and Creator covers 3 channels for $29 with an inbox and analytics. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is one of the most relevant Buffer alternatives for teams that want more than a posting queue. Instead of only queuing posts, it plans and writes a week of drafts with an AI agent on every plan. Pro costs $49 a month for 40 channels and unlimited seats, and Creator covers 15 channels for $29 with an inbox and analytics. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/posting-queue">Posting queues</a> and <a href="/bulk-scheduling">bulk upload</a>',
-                  '<a href="/social-media-calendar">One calendar</a> for up to 5 channels on Pro',
+                  '<a href="/social-media-calendar">One calendar</a> for up to 40 channels on Pro',
                   '<a href="/ai-social-media-agent">AI agent</a> that plans and writes drafts',
                   '<a href="/social-media-inbox">Inbox</a> and <a href="/social-media-analytics">analytics</a> on every plan',
                   '<a href="/pricing">Plans from $29</a> with <a href="/mcp">MCP and REST API</a>'],
@@ -111,6 +111,6 @@ POST = {
         ('How do Buffer alternatives schedule posts?', 'Buffer alternatives schedule posts through each network\'s official API. You connect your accounts, write a post in a web or phone app, and add it to a queue or pick a time. The tool publishes it for you, and several let you bulk upload a month of posts at once.'),
         ('Why use a Buffer alternative for many channels?', 'A Buffer alternative can cost less once you run many channels. Buffer charges $5 a month per channel on Essentials and $10 on Team, billed yearly, so 10 channels cost $50 to $100 a month. Tools that price per plan or per brand can cover the same channels, plus team members, for one flat fee.'),
         ('What features should modern Buffer alternatives include?', 'Modern Buffer alternatives should include a queue and calendar for every network, bulk upload, an inbox for comments and analytics on each post. Team tools like approvals matter once a second person joins. The newest tools also add an AI agent that plans and writes a week of posts for you to review.'),
-        ('Which tool is recommended for teams that need more than a posting queue?', 'For teams that need more than a posting queue, we recommend Capybaroar. It puts every social channel in one calendar, with an AI agent, one inbox and analytics, and Pro covers 5 channels for $49 a month. Agencies that want many accounts may prefer SocialPilot, and analytics-minded managers may prefer Metricool.'),
+        ('Which tool is recommended for teams that need more than a posting queue?', 'For teams that need more than a posting queue, we recommend Capybaroar. It puts every social channel in one calendar, with an AI agent, one inbox and analytics, and Pro covers 40 channels for $49 a month. Agencies that want many accounts may prefer SocialPilot, and analytics-minded managers may prefer Metricool.'),
     ],
 }

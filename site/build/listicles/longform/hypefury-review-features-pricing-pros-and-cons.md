@@ -87,7 +87,7 @@ Hypefury is the better choice if automatic DMs are central to how you sell, beca
 
 ::facts hypefury, capybaroar
 
-Capybaroar covers X, YouTube, Pinterest, Mastodon and more, the $29 plan has room for three people and 3 channels, the $49 plan has 5 channels, and comments from several networks arrive in one [inbox](/social-media-inbox). Our AI agent writes drafts too, so on that point the two are closer than you might expect.
+Capybaroar covers X, YouTube, Pinterest, Mastodon and more, the $29 plan has room for five people and 15 channels, the $49 plan has 40 channels, and comments from several networks arrive in one [inbox](/social-media-inbox). Our AI agent writes drafts too, so on that point the two are closer than you might expect.
 
 ::capy composer | One post, a different version for each network | Write it once, then give LinkedIn, X or Pinterest its own text in the same window. Limits are checked before anything is scheduled. | /social-media-scheduler | See the scheduler
 

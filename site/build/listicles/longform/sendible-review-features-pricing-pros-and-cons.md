@@ -79,11 +79,11 @@ Sendible's biggest pros are free seats and a full white label, and its biggest c
 
 ## Sendible vs Capybaroar
 
-Sendible does more for agencies that want their own brand on everything, and Capybaroar can cost less if your clients have only a few accounts.
+Sendible does more for agencies that want their own brand on everything, and Capybaroar costs less if you mostly plan posts and get them approved.
 
 ::facts sendible, capybaroar
 
-On price, three clients with a handful of accounts each would cost $99 a month on Sendible Plus, and the same on our Agency plan. If they have 5 accounts or fewer between them, our [Pro plan](/pricing) covers them for $49. Both prices include your whole team. We also post to Pinterest and Mastodon, and you can plan from Claude or ChatGPT on every plan.
+On price, three clients with a handful of accounts each would cost $99 a month on Sendible Plus, and $49 on our [Pro plan](/pricing), which covers up to 40 accounts. Both prices include your whole team. We also post to Pinterest and Mastodon, and you can plan from Claude or ChatGPT on every plan.
 
 Sendible is the better pick if you sell the software as part of your service, since we don't offer white label beyond your logo and color on reports. It covers Google Business Profile too, which we can't post to at the moment. And neither of us will answer Instagram DMs for you today.
 

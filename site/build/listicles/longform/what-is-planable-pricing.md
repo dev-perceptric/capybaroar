@@ -92,9 +92,9 @@ They're best spent on a real approval, with the people who'd normally be involve
 
 ## Planable vs Capybaroar Pricing
 
-Planable costs less for one brand with optional approval, and Capybaroar costs less once you have several brands. Our price depends on connected accounts, and approvals start on Pro at $49 a month, or $39 on yearly billing. That covers up to 5 brands, 5 accounts and unlimited people. For up to 30 accounts and any number of brands, Agency is $99, or $79 on yearly billing. Here's what that means on yearly billing:
+Planable costs less for one brand with optional approval, and Capybaroar costs less once you have several brands. Our price depends on connected accounts, and approvals start on Pro at $49 a month, or $39 on yearly billing. That covers up to 15 brands, 40 accounts and unlimited people. For up to 200 accounts and any number of brands, Agency is $99, or $79 on yearly billing. Here's what that means on yearly billing:
 
-| Your situation | Planable | Capybaroar, up to 5 accounts | Capybaroar, up to 30 accounts |
+| Your situation | Planable | Capybaroar, up to 40 accounts | Capybaroar, up to 200 accounts |
 |---|---|---|---|
 | 1 brand with optional approval | 33 | 39 | 79 |
 | 1 brand, approval required | 49 | 39 | 79 |
@@ -105,7 +105,7 @@ Planable costs less for one brand with optional approval, and Capybaroar costs l
 
 For that money, Planable goes much deeper on feedback, with suggested edits, notes on the exact words, and approvals in several steps on Enterprise. It also publishes to Google Business Profile, and its inbox handles direct messages. We have [one approval step](/post-approval), and a review link for clients. If your team depends on detailed feedback, Planable may well be worth the difference.
 
-::capy approvals | Approvals for up to 5 brands at one price | Turn approval on for the brands that need it, send clients a link, and keep unlimited posts and people on Pro. | /pricing | Compare our plans
+::capy approvals | Approvals for up to 15 brands at one price | Turn approval on for the brands that need it, send clients a link, and keep unlimited posts and people on Pro. | /pricing | Compare our plans
 
 ::product claritia | The same people who approve your posts probably approve your emails as well, so it may help to have newsletters and campaigns in one place too.
 

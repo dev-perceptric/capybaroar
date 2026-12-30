@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which makes it one of the most relevant tools for event promotion. Tell its AI agent what is coming up, like a launch or an event, and it writes the posts with pictures and saves them as drafts for you to approve. The posting queue and bulk upload help you fill a long countdown, and trackable links show which links people tapped. Creator costs $29 a month for 3 channels, with the agent and every AI tool on a pay-as-you-go basis. That makes it a strong fit for event teams that want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, which makes it one of the most relevant tools for event promotion. Tell its AI agent what is coming up, like a launch or an event, and it writes the posts with pictures and saves them as drafts for you to approve. The posting queue and bulk upload help you fill a long countdown, and trackable links show which links people tapped. Creator costs $29 a month for 15 channels, with the agent and every AI tool on a pay-as-you-go basis. That makes it a strong fit for event teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> plans a week of event posts',
                   '<a href="/social-media-scheduler">Schedules to 14 networks</a> from one calendar',
                   '<a href="/posting-queue">Posting queue</a> and <a href="/bulk-scheduling">bulk upload</a> for countdowns',

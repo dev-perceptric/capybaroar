@@ -86,7 +86,7 @@ The first time might take longer than an hour, and it can feel slow. By the thir
 
 A scheduling tool is worth it when posting by hand starts to interrupt your dinners. A spreadsheet tells you what to do, but you still have to be there to press the button, and a scheduler does that part for you.
 
-[Capybaroar](/social-media-scheduler) is ours, and it works well for one person with several channels. You see your posts by day, week or month, book them on Instagram, TikTok, YouTube and the others from one screen, and keep half-done posts as drafts on the day they belong to. The Creator plan is $29 a month for 3 channels, and there's a 14-day trial that doesn't ask for a card.
+[Capybaroar](/social-media-scheduler) is ours, and it works well for one person with several channels. You see your posts by day, week or month, book them on Instagram, TikTok, YouTube and the others from one screen, and keep half-done posts as drafts on the day they belong to. The Creator plan is $29 a month for 15 channels, and there's a 14-day trial that doesn't ask for a card.
 
 If you're stuck on the ideas themselves, you can also ask Capybaroar's AI agent for a week of drafts and then rewrite them in your own words. Your followers came for you, so that rewriting step is worth the ten minutes.
 

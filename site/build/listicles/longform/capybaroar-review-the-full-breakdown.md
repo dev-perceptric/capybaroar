@@ -65,9 +65,11 @@ Prices are flat, so adding a channel doesn't change the bill until you reach the
 
 Here's how we'd choose:
 
-- **Creator, $29:** up to 3 accounts and 3 people, for one brand.
-- **Pro, $49:** you have 4 or 5 accounts, or you need approvals, client reports or more than one brand. It covers 5 brands and any number of teammates.
-- **Agency, $99:** you have more than 5 accounts or 5 clients, or you want your own logo on reports. It covers 30 accounts.
+- **Creator, $29:** up to 15 accounts, 5 people and 5 brands.
+- **Pro, $49:** you have 16 to 40 accounts, or you need approvals or client reports. It covers 15 brands and any number of teammates.
+- **Agency, $99:** you have more than 40 accounts or 15 clients, or you want your own logo on reports. It covers 200 accounts.
+
+Posts are unlimited on every plan, and X is the only network with a monthly limit. Creator has one X account and 100 X posts a month, Pro has three and 300, and Agency has ten and 1,000.
 
 AI credits cost $10 for 1,000, you can start with $1, and unused ones roll over each month for up to 12 months. A week of posts planned by the agent uses about 120. If they run out, posting and the Inbox carry on as normal. There's more detail in [Capybaroar pricing explained](/blog/capybaroar-pricing-explained).
 
@@ -77,7 +79,7 @@ Buffer and Metricool are both good tools, and both cost less than Capybaroar in 
 
 ::facts capybaroar, buffer, metricool
 
-Buffer is cheaper than us if you mostly schedule posts by yourself, and its free plan might be all you need. Metricool goes further on analytics and includes competitor analysis. We can come out cheaper when several people work on the posts and someone has to approve them, because that's part of our Pro plan at $49 a month for the whole team, with 5 channels.
+Buffer is cheaper than us if you mostly schedule posts by yourself to a few channels, and its free plan might be all you need. Metricool goes further on analytics and includes competitor analysis. We can come out cheaper when several people work on the posts and someone has to approve them, because that's part of our Pro plan at $49 a month for the whole team, with 40 channels.
 
 ## Who Should Choose a Capybaroar Alternative?
 

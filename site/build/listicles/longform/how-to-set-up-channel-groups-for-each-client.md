@@ -34,9 +34,9 @@ The group is saved even if you close the post. From now on, the **Group** menu s
 
 You need a full channel group for every client if all their channels sit in one list, which depends on your plan.
 
-**If each client has a brand of their own** (Pro and Agency), you can already tick everything they have with **Select all**. A group called "All channels" adds nothing. What helps is groups for *part* of the list, like the three channels that take video.
+**If each client has a brand of their own**, you can already tick everything they have with **Select all**. A group called "All channels" adds nothing. What helps is groups for *part* of the list, like the three channels that take video.
 
-**If you're on Creator**, you have one brand, and your clients' channels all sit in the same list. Here, a full group for each client is the best tidy-up you can do. Pick the group first and you won't have to read through everyone's accounts each time. A group is a shortcut, though, and it doesn't stop anyone from ticking an extra channel, so have a glance at the preview before you schedule.
+**If several clients share a brand**, their channels all sit in the same list. That can happen when you have more clients than your plan has brands, which is 5 on Creator and 15 on Pro. Here, a full group for each client is the best tidy-up you can do. Pick the group first and you won't have to read through everyone's accounts each time. A group is a shortcut, though, and it doesn't stop anyone from ticking an extra channel, so have a glance at the preview before you schedule.
 
 ## 5 Social Media Channel Group Examples
 

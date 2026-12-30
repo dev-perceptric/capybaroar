@@ -100,7 +100,7 @@ Metricool, SocialPilot, Postiz and Capybaroar are four alternatives to Buffer MC
 
 **[Postiz](/blog/postiz-mcp)** is a good home for technical people who like open source.
 
-**Capybaroar** is ours. We'd suggest it if you want your AI app to help with comments too, or if a few people work on the posts together, because [the price is flat](/pricing): $29 a month covers 3 channels and 3 people. There's no free plan after the 14-day trial, and if you only need to schedule posts, Buffer costs less.
+**Capybaroar** is ours. We'd suggest it if you want your AI app to help with comments too, or if a few people work on the posts together, because [the price is flat](/pricing): $29 a month covers 15 channels and 5 people. There's no free plan after the 14-day trial, and if you only need to schedule posts to a few channels, Buffer costs less.
 
 ::capy inbox | Let your AI app help with comments too | Capybaroar's MCP server can list new comments, suggest an answer and send it once you've said yes. | /mcp | See what it can do
 

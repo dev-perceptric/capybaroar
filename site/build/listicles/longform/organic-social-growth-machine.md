@@ -124,7 +124,7 @@ Organic social growth is easier to keep up when it's a weekly loop of planning, 
 ## FAQ
 
 ### Can I run this organic growth system on Capybaroar's Creator plan?
-Yes. The agent, queue, Inbox, Analytics and Evergreen are on every plan. Creator has 3 channels and 3 people for $29 a month, and the agent's work is pay as you go.
+Yes. The agent, queue, Inbox, Analytics and Evergreen are on every plan. Creator has 15 channels and 5 people for $29 a month, and the agent's work is pay as you go.
 
 ### Can I grow organically without posting video?
 You can. Text and picture posts still do well on networks such as LinkedIn and Threads. The **What works** view will tell you if video would be worth the extra effort for your audience.

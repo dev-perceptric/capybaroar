@@ -75,7 +75,7 @@ Canva's job is mostly finished when the post is published, so it won't help much
 
 ## How to Use Canva with Capybaroar
 
-You can design in Canva and schedule in Capybaroar, and Canva's free plan may be enough for that. Canva Pro is $18 a month. Canva Free with Capybaroar's Creator plan is $29 a month, and it gives you scheduling for 3 channels, an inbox for comments, and results.
+You can design in Canva and schedule in Capybaroar, and Canva's free plan may be enough for that. Canva Pro is $18 a month. Canva Free with Capybaroar's Creator plan is $29 a month, and it gives you scheduling for 15 channels, an inbox for comments, and results.
 
 You'd be giving up Canva's premium photos, the extra Brand Kits and the paid AI tools, so Pro is still the better buy if design is what you care about most. If you'd rather have both, that's a fine setup too: design in Canva, save the file, and upload it to your [media library](/media-library). We walk through it in [how to connect Canva to your social media calendar](/blog/connect-canva-to-social-media-calendar).
 

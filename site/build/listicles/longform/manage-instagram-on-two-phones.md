@@ -89,7 +89,7 @@ Capybaroar opens in a browser, so there's nothing to install on either phone. Ea
 
 Capybaroar's inbox helps with double replies as well. When someone answers a comment there it's marked as done, so the next person sees it's been handled. It covers comments and replies on your recent Instagram posts. Direct messages still need the Instagram app.
 
-[The Creator plan](/pricing) has room for 3 people at $29 a month, so you, a helper and one more person can each have your own login.
+[The Creator plan](/pricing) has room for 5 people at $29 a month, so you, a helper and three more people can each have your own login.
 
 ::product magpiereply | If the second phone is mostly there for customer questions, it may be kinder to your evenings to have the everyday ones answered automatically and only step in when a person is needed.
 

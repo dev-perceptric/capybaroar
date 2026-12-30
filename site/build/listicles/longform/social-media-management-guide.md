@@ -100,7 +100,7 @@ These six social media management tools start anywhere from free to $99 a month 
 |---|---|---|---|
 | Buffer | Free for 3 channels, then $5 a month per channel, billed yearly | Per channel | Solo creators and small teams |
 | Metricool | Free for 1 brand, then from $20 a month, billed yearly | Per brand | People who love numbers |
-| Capybaroar | $29 a month for 3 channels | Flat plans | Teams that want an AI agent to do the drafting |
+| Capybaroar | $29 a month for 15 channels | Flat plans | Teams that want an AI agent to do the drafting |
 | SocialPilot | $25.50 a month, billed yearly, for 7 accounts | Flat plans, extra accounts $4 each | Agencies on a budget |
 | Sprout Social | $79 per seat a month, billed yearly | Per person | Larger teams with a bigger budget |
 | Hootsuite | $99 per user a month, billed yearly | Per person | Brand teams that also track mentions |

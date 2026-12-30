@@ -13,7 +13,7 @@ Managing multiple brands on social media gets calmer when the calendar and a few
 ::answer
 To manage 50 or more brands from one calendar, give each brand its own space, sort brands by how much attention they need, and split them among small groups of people. Fill the calendar in batches once a month, give approvals a closing date, and each morning look only at what failed or is stuck.
 
-Before anything else, count your channels. Fifty brands with two channels each is 100 channels, and many agency plans stop well before that. Ours, Capybaroar's Agency plan, stops at 30.
+Before anything else, count your channels. Fifty brands with two channels each is 100 channels, and many agency plans stop well before that. Ours, Capybaroar's Agency plan, stops at 200.
 ::end
 
 ## What It Takes to Manage 50 Brands: Time, Channels and Cost
@@ -26,11 +26,11 @@ To manage 50 brands, you need enough working hours for the posts and a tool that
 
 | Tool and plan | What you get | Price, billed monthly |
 |---|---|---|
-| Capybaroar Agency | Unlimited brands, up to 30 channels | $99 a month, enough for about 15 brands with two channels each |
+| Capybaroar Agency | Unlimited brands, up to 200 channels, 10 of them on X | $99 a month, enough for 50 brands with four channels each |
 | [Metricool](https://metricool.com/pricing/) Advanced | 50 brands, with approvals | $210 a month |
 | [Sendible](https://www.sendible.com/pricing) Enterprise | 50 workspaces, up to 300 profiles | $750 a month |
 
-Capybaroar is ours, and it can carry you part of the way to 50 brands, up to 30 channels in all. With all 50 on board you'd go past that, and one of the other two will suit you better. It's much nicer to find that out now than halfway through moving, and everything else in this guide works in whichever tool you pick.
+Capybaroar is ours, and it has room for 50 brands as long as you stay under 200 channels in all. The part to check is X, because Agency covers 10 X accounts and 1,000 X posts a month. If most of your brands post there, one of the other two may suit you better. It's much nicer to find that out now than halfway through moving, and everything else in this guide works in whichever tool you pick.
 
 ## How to Prioritize Multiple Brands with Service Levels
 

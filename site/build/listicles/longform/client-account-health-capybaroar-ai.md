@@ -35,7 +35,7 @@ The connection row has no amber, because there's no in-between. When a channel s
 
 ## How to Set Up Client Accounts in Capybaroar
 
-Give each client their own brand in Capybaroar, so that their channels, calendar, Inbox and results stay together and away from everyone else's. The check only stays quick if every client's work is kept apart like this. Pro covers 5 brands at $49 a month, and Agency has no brand limit at $99.
+Give each client their own brand in Capybaroar, so that their channels, calendar, Inbox and results stay together and away from everyone else's. The check only stays quick if every client's work is kept apart like this. Pro covers 15 brands at $49 a month, and Agency has no brand limit at $99.
 
 Three settings do a lot of the watching for you:
 

@@ -53,7 +53,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'composer', 'best': 'One voice on every network',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, including LinkedIn, X, TikTok, Instagram and YouTube. For a personal brand, it keeps one voice everywhere: a brand kit holds how you write, the words you never use and the hashtags you always add, and every rewrite and agent post follows it. The posting queue keeps you showing up each week, and AI Studio turns one idea into a thread, a LinkedIn carousel or a TikTok slideshow. A link-in-bio page with click counts ties your profiles together. Creator costs $29 a month for 3 channels after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, including LinkedIn, X, TikTok, Instagram and YouTube. For a personal brand, it keeps one voice everywhere: a brand kit holds how you write, the words you never use and the hashtags you always add, and every rewrite and agent post follows it. The posting queue keeps you showing up each week, and AI Studio turns one idea into a thread, a LinkedIn carousel or a TikTok slideshow. A link-in-bio page with click counts ties your profiles together. Creator costs $29 a month for 15 channels after a 14-day free trial.</p>',
          'pros': ['<a href="/ai-studio">Brand kit</a> keeps your voice in every post',
                   '<a href="/posting-queue">Posting queue</a> keeps you consistent',
                   '<a href="/link-in-bio">Link in bio</a> with 17 themes and click counts',

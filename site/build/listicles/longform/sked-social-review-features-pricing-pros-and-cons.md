@@ -78,7 +78,7 @@ Sked Social has the deeper approval system, and Capybaroar is simpler and costs 
 
 Both tools let a client say yes from a link. Sked is the fuller package beyond that, with direct messages, listening, competitor tracking and a deeper approval system where you name the statuses.
 
-In Capybaroar, approvals start on Pro at $49 a month, with 5 channels and unlimited teammates, and there's one approval step per post. Agency has 30 channels for $99. An AI agent can draft the week for you, and those drafts can then [go to the client](/post-approval) for a yes. If you only need one person to say yes, that may be plenty. If legal, the brand team and the client all have to sign in order, Sked's Custom plan is made for you and ours isn't.
+In Capybaroar, approvals start on Pro at $49 a month, with 40 channels and unlimited teammates, and there's one approval step per post. Agency has 200 channels for $99. An AI agent can draft the week for you, and those drafts can then [go to the client](/post-approval) for a yes. If you only need one person to say yes, that may be plenty. If legal, the brand team and the client all have to sign in order, Sked's Custom plan is made for you and ours isn't.
 
 ::capy approvals | A yes, or a clear note | Posts wait in review until someone approves them. If the client wants a change, they say what it is and the writer gets an email. | /post-approval | See how it works
 

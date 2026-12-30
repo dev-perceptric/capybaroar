@@ -17,14 +17,14 @@ This is our own product, and you should know that while you read. We've included
 Capybaroar has three plans: Creator is $29 a month, Pro is $49 and Agency is $99. Paying for a year takes 20% off, which brings them to $23, $39 and $79 a month. AI made in the app is pay as you go. There's a 14-day trial with no card, and no free plan after it.
 
 - Prices are flat, so a new account costs nothing extra until you reach your plan's limit.
-- Every plan has the AI agent, the Inbox, analytics and unlimited scheduled posts.
+- Every plan has the AI agent, the Inbox, analytics and unlimited posts. Only X has a monthly limit.
 - Approvals and client reports begin with Pro.
 - AI credits start at $1 for 100, and writing from your own ChatGPT or Claude uses none.
 ::end
 
 ## Capybaroar Pricing Plans Compared
 
-Capybaroar has three plans at flat prices, from $29 a month for 3 channels and 3 people to $99 a month for an agency with 30 channels.
+Capybaroar has three plans at flat prices, from $29 a month for 15 channels and 5 people to $99 a month for an agency with up to 200 channels.
 
 ::pricing capybaroar
 
@@ -32,25 +32,30 @@ Capybaroar has three plans at flat prices, from $29 a month for 3 channels and 3
 |---|---|---|---|
 | Price a month | $29 | $49 | $99 |
 | Price for a year | $276 | $468 | $948 |
-| Channels | 3 | 5 | 30 |
-| People | 3 | Unlimited | Unlimited |
-| Brands | 1 | 5 | Unlimited |
+| Channels | 15 | 40 | 200 |
+| People | 5 | Unlimited | Unlimited |
+| Brands | 5 | 15 | Unlimited |
+| Posts | Unlimited | Unlimited | Unlimited |
+| X accounts | 1 | 3 | 10 |
+| Posts to X a month | 100 | 300 | 1,000 |
 | Approvals and reports | No | Yes | Yes, with your logo |
 | AI made in the app | Pay as you go | Pay as you go | Pay as you go |
 
 A channel is one connected account. Your Instagram and your Facebook Page make two, and so do a LinkedIn profile and a LinkedIn Page. A brand is a separate space for one business or client, with its own channels, calendar and Inbox. People are owners, admins and editors, and an invite that hasn't been accepted yet counts as well.
 
+X is the one network with a monthly limit, because X charges us for every post we send there. Each post in a thread counts as one, and a post with a link in it also uses 20 AI credits.
+
 Prices are in US dollars, and tax may be added depending on where you live.
 
 ## Which Capybaroar Plan Should You Choose?
 
-Choose Creator for up to 3 accounts, Pro for up to 5 accounts or if you need approvals, and Agency if you have more than 5 accounts or more than 5 brands.
+Choose Creator for up to 15 accounts, Pro for up to 40 accounts or if you need approvals, and Agency if you have more than 40 accounts or more than 15 brands.
 
-**Creator** suits one business with a few accounts. If you run a café and post to Instagram, Facebook and TikTok, those three fit exactly, and two other people can log in and help. It covers one brand, so it won't stretch to a second business.
+**Creator** suits one business, or a few small ones. If you run a café and post to Instagram, Facebook and TikTok, those three fit with plenty of room to spare, and four other people can log in and help. It covers five brands, so a second business can have its own calendar too.
 
-**Pro** is for teams. Posts can wait for approval, clients can say yes from a link, and results go out as a link, a PDF or a regular email. You'll also need it once a fourth person joins or a fourth account comes along. It has room for five brands, but they share the same 5 channels, so think of it as up to five small clients with one account each.
+**Pro** is for teams. Posts can wait for approval, clients can say yes from a link, and results go out as a link, a PDF or a regular email. You'll also need it once a sixth person joins or you go past 15 accounts. It has room for 15 brands, and they share the same 40 channels, so think of it as about 13 clients with three accounts each.
 
-**Agency** makes sense from the sixth account. It has 30 channels and as many brands as you like, puts your own logo and color on reports, sets a credit limit for each client and shows how much AI each one used. Ten clients with three accounts each would fill it.
+**Agency** makes sense from the 41st account or the 16th client. It has 200 channels and as many brands as you like, puts your own logo and color on reports, sets a credit limit for each client and shows how much AI each one used. Forty clients with five accounts each would fill it. If you want your own logo on reports, this is the plan for that too, however many clients you have.
 
 ## What Every Capybaroar Plan Includes
 
@@ -105,16 +110,16 @@ Automatic top-up buys a pack for you when you drop below 200 credits. It's for p
 
 ## Capybaroar vs Buffer, Metricool and Later on Price
 
-Buffer, Metricool and Later can each cost less than Capybaroar if posting is all you need. Our flat price is good value when several people work on the posts and you'd use the Inbox, approvals or reports. For these cases, another tool is cheaper:
+Buffer, Metricool and Later can each cost less than Capybaroar if you have a few accounts and posting is all you need. Our flat price is good value when you have five or more accounts, or when several people work on the posts and you'd use the Inbox, approvals or reports. For these cases, another tool is cheaper:
 
 | Your situation | What to look at |
 |---|---|
 | Up to 3 accounts and a few posts | [Buffer](https://buffer.com/pricing) has a free plan with 3 channels and 10 scheduled posts for each |
 | 3 accounts, working alone | Buffer's Essentials is $5 a month per channel billed yearly, so $15, and our Creator is $23 |
 | One brand and up to 20 posts a month | [Metricool](https://metricool.com/pricing/) has a free plan |
-| One profile on each of 8 networks, posting now and then | [Later](https://later.com/pricing/) starts at $18.75 a month billed yearly, and our plan for 8 channels is Agency at $79 |
+| One profile on each of 8 networks, posting now and then | [Later](https://later.com/pricing/) starts at $18.75 a month billed yearly, and our Creator plan covers all 8 for $23 |
 
-It goes the other way as your team grows. Buffer keeps approvals for its Team plan at $10 a channel, so five channels come to $50 a month, and Pro covers five with approvals for $39. A team of three on Hootsuite's Standard plan pays $99 for each person, and Pro is $39 for everyone. All of those are yearly rates. We go through Buffer's numbers in [what Buffer costs](/blog/what-is-buffer-pricing), in case you'd like to compare more closely.
+It goes the other way as your team grows. Buffer keeps approvals for its Team plan at $10 a channel, so five channels come to $50 a month, and Pro covers up to 40 with approvals for $39. A team of three on Hootsuite's Standard plan pays $99 for each person, and Pro is $39 for everyone. All of those are yearly rates. We go through Buffer's numbers in [what Buffer costs](/blog/what-is-buffer-pricing), in case you'd like to compare more closely.
 
 ## Capybaroar Monthly vs Yearly Pricing
 
@@ -126,7 +131,7 @@ You can move up a plan at any time in **Settings**, **Billing**, and credits you
 
 ## How to Pick a Plan with the Capybaroar Free Trial
 
-The Capybaroar free trial can show you which plan you need, because you'll see how many channels and credits you use. Start the 14 days, connect up to 5 of the accounts you'd really use, and plan one normal week. You'll have Pro's features and 50 free credits to try the AI, with no card needed. A week written by the agent takes about 120 credits, so add $1 if you want to test that too, or write from your own ChatGPT or Claude.
+The Capybaroar free trial can show you which plan you need, because you'll see how many channels and credits you use. Start the 14 days, connect the accounts you'd really use, and plan one normal week. You'll have Pro's features and 50 free credits to try the AI, with no card needed. A week written by the agent takes about 120 credits, so add $1 if you want to test that too, or write from your own ChatGPT or Claude.
 
 On the last day, look at two numbers in **Billing**: how many channels you connected and how many credits you used. Those will point to your plan better than any table can, and if the answer is a different tool, we'll be glad the two weeks helped you find out.
 

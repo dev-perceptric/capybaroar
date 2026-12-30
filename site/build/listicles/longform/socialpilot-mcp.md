@@ -105,14 +105,14 @@ Capybaroar, Buffer, Metricool and Agorapulse all have an official MCP server, an
 
 | Tool | What its MCP is good at | What to know |
 |---|---|---|
-| [Capybaroar](/mcp) | Posts, queue, media, results and comments in one connection | Ours. From $29 a month for 3 channels. No free plan |
+| [Capybaroar](/mcp) | Posts, queue, media, results and comments in one connection | Ours. From $29 a month for 15 channels. No free plan |
 | [Buffer](https://buffer.com/mcp) | Posts, ideas and post results | Works on the free plan, which covers 3 channels |
 | [Metricool](https://help.metricool.com/en/article/mcp-limits-and-plan-requirements-h72jg/) | Asking questions about your results, ads included | Works on the free plan. It can't answer comments or messages |
 | [Agorapulse](https://www.agorapulse.com/blog/agorapulse-news/agorapulse-mcp-announcement/) | Inbox replies that wait for your OK | You need a paid AI plan, and there was no "publish now" at launch |
 
 If you're a solo creator, Buffer is an easy one to begin with, because you can try it without paying. For a team that works mostly with reports, Metricool makes sense. Agorapulse suits teams with a busy inbox and a budget to match, since it's priced per user.
 
-Capybaroar is the closest match for an agency that wants posting and comments in one chat. Agency is $99 a month for 30 channels and any number of brands, Pro is $49 for 5 channels and 5 brands, and [approvals](/post-approval) are part of both. SocialPilot still has the edge if you need Google Business, which we don't support right now.
+Capybaroar is the closest match for an agency that wants posting and comments in one chat. Agency is $99 a month for 200 channels and any number of brands, Pro is $49 for 40 channels and 15 brands, and [approvals](/post-approval) are part of both. SocialPilot still has the edge if you need Google Business, which we don't support right now.
 
 ::product arrowsterr | Once your clients' posts run from a chat, the next thing they tend to ask is whether ChatGPT recommends them, and that's a different kind of tracking.
 

@@ -87,7 +87,7 @@ And four to think over:
 
 ## Vista Social vs Capybaroar
 
-Capybaroar covers planning, approvals and reports, while Vista Social also handles messages, reviews and ads. If your days are about planning posts, getting a yes from a client and showing results, our Pro plan does that for $49 a month with 5 channels, 5 brands and as many teammates as you want. Agency does it for $99 with 30 channels. [Client reports](/client-reports) and review links are included, and so is an AI agent that drafts a week of posts from one message.
+Capybaroar covers planning, approvals and reports, while Vista Social also handles messages, reviews and ads. If your days are about planning posts, getting a yes from a client and showing results, our Pro plan does that for $49 a month with 40 channels, 15 brands and as many teammates as you want. Agency does it for $99 with 200 channels. [Client reports](/client-reports) and review links are included, and so is an AI agent that drafts a week of posts from one message.
 
 Capybaroar won't be enough if you answer clients' Instagram messages, reply to Google reviews, manage ads or want an app on your phone. We don't do those, and Vista Social does.
 

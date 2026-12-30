@@ -101,11 +101,11 @@ Capybaroar costs a lot less than Sprout Social if your team mostly plans posts, 
 | Team | Sprout Social Standard | Capybaroar |
 |---|---|---|
 | 1 person, 3 profiles | $199 a month | Creator, $23 a month |
-| 3 people, 5 profiles | 597 dollars a month | Pro, $39 a month |
+| 3 people, 5 profiles | 597 dollars a month | Creator, $23 a month, or Pro, $39, with approvals |
 
 Both columns use yearly billing. The difference is big because these are different kinds of tools. Sprout has an inbox with direct messages, review management and a customer care side that Capybaroar doesn't try to match. If your company handles hundreds of messages a day, that's what you'd be paying for, and it can be worth every dollar.
 
-::capy calendar | Unlimited teammates for one price | Pro covers 5 channels and unlimited teammates for $49 a month, with approvals and client reports included. | /pricing | Compare our plans
+::capy calendar | Unlimited teammates for one price | Pro covers 40 channels and unlimited teammates for $49 a month, with approvals and client reports included. | /pricing | Compare our plans
 
 ::product arrowsterr | A budget review is a good time to ask where new customers come from, and this shows how often Google and ChatGPT send them to you or to someone else.
 

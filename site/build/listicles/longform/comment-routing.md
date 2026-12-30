@@ -92,7 +92,7 @@ Capybaroar doesn't assign comments to people or run automatic rules, so if that'
 - Each person can filter by channel or by kind (comments, replies, mentions), so Leo might take YouTube while Ana takes Instagram.
 - When someone marks a comment **Done**, it leaves the open list for everybody, so two people don't answer it.
 - If you run several [brands](/brands-and-teams) on Pro or Agency, each has its own inbox, and an editor sees only the brands you've given them.
-- Capybaroar's Creator plan has three seats, and Pro has no limit on teammates.
+- Capybaroar's Creator plan has five seats, and Pro has no limit on teammates.
 
 ::capy inbox | One comment inbox for the whole team | Filter by channel, answer in the thread, and mark it done. Whatever's left in Capybaroar still needs somebody. | /social-media-inbox | See the inbox
 
