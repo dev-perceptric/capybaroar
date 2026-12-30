@@ -23,7 +23,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '11'  # bump when sell.css or sell.js change
+V = '12'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -122,11 +122,109 @@ def ask():
     return f'<p class="sp-ask"><span>{logos}</span>Post from ChatGPT and Claude</p>'
 
 
+def more_rows():
+    """What /pricing adds to the cards. The homepage keeps the short ones and links to the full list."""
+    return {
+        'creator': [
+            ('i-upload', 'Bulk upload, a posting queue and repeating posts', 'Bring in up to 500 posts from one CSV file, or a stack of pictures and videos. A good post can come back every 1 to 26 weeks.'),
+            ('i-text', 'First comments and threads', 'First comments on Instagram, Facebook and LinkedIn. Threads on X, Threads, Bluesky and Mastodon.'),
+            ('i-rss', 'Blog articles turned into posts', 'Connect your blog&rsquo;s RSS feed, and each new article becomes a post.'),
+            ('i-clock', 'Your best times to post', 'Worked out from how your own posts did in the last 90 days.'),
+            ('i-link', 'Link in bio pages', 'With views and clicks for each link, and no Capybaroar badge.'),
+            ('i-pen', 'A brand kit for each brand', 'Your voice, words to avoid and hashtags, so AI drafts sound like you.'),
+            ('i-layers', 'MCP, API and webhooks', 'Connect Claude, ChatGPT, Cursor, n8n and your own tools.'),
+        ],
+        'pro': [
+            ('i-link', 'Review links, no login needed', 'Send one link. Clients can approve a post, or tell you what to change.'),
+            ('i-user', 'Clients don&rsquo;t take a seat', 'People who only approve posts are free, and so is every teammate you add.'),
+            ('i-mail', 'Reports that send themselves', 'Pick weekly or monthly, and who gets the email.'),
+        ],
+        'agency': [
+            ('i-chart', 'Credits used by each brand', 'See what each client used, so it&rsquo;s easy to add to an invoice.'),
+            ('i-layers', 'A separate space for every client', 'Each one has its own channels, calendar, inbox, brand kit and reports.'),
+        ],
+    }
+
+
+def compare():
+    """Every feature, plan by plan. Numbers come from sell.json, which tests/site.test.ts checks against plans.ts."""
+    num = lambda k: ['Unlimited' if p[k] is None else f'{p[k]:,}' for p in PLANS]  # noqa: E731
+    every, pro, top = [True] * 3, [False, True, True], [False, False, True]
+    groups = [
+        ('Accounts and people', [
+            ('Connected accounts', 'Each profile or page you post to is one', num('accounts')),
+            ('Brands', 'A separate space for each business or client', num('brands')),
+            ('People', 'Clients who only approve posts don&rsquo;t count', num('people')),
+            ('Roles, and access by brand', 'Choose who can edit, who can approve and which brands they see', every),
+        ]),
+        ('Posting', [
+            ('Posts', 'On every network except X', ['Unlimited'] * 3),
+            ('X accounts', '', num('xAccounts')),
+            ('X posts a month', 'Each post in a thread counts as one', num('xPosts')),
+            ('Calendar and posting queue', 'See your day, week or month, and drag posts to a new time', every),
+            ('Bulk upload', 'Up to 500 posts from one CSV file, or a stack of pictures and videos', every),
+            ('Repeating posts', 'A good post comes back every 1 to 26 weeks', every),
+            ('First comments', 'On Instagram, Facebook and LinkedIn', every),
+            ('Threads', 'On X, Threads, Bluesky and Mastodon', every),
+            ('Posts from your blog', 'New articles in your RSS feed become posts', every),
+            ('Campaigns', 'Group posts and see how they did together', every),
+            ('Media library', 'Pictures, videos up to 250 MB and PDFs, with cropping and trimming', every),
+        ]),
+        ('AI', [
+            ('Post from ChatGPT, Claude and other AI apps', 'Writing there uses none of our credits', every),
+            ('AI agent', 'Plans and writes your week as drafts, using credits', every),
+            (f'<a href="/creative-engines">{COUNT} creative engines</a>', 'Pictures, videos, voices and music, using credits', every),
+            ('Brand kit', 'Your voice, words to avoid and hashtags', every),
+            ('Free AI credits in your trial', '', [str(FREE)] * 3),
+            ('AI credits after that', 'Unused ones roll over for up to 12 months', [f'From ${PACKS[0]["price"]}'] * 3),
+            ('Credits used by each brand', '', top),
+            ('A credit limit for each brand', '', top),
+        ]),
+        ('Inbox', [
+            ('One inbox for comments and DMs', '<a href="#faq">See which networks it covers</a>', every),
+            ('Suggested replies', 'You read and send each one. They use credits', every),
+        ]),
+        ('Approvals', [
+            ('Client approvals', 'Posts wait for a yes before they go out', pro),
+            ('Review links', 'Clients approve or ask for changes without an account', pro),
+        ]),
+        ('Results', [
+            ('Analytics', 'Reach, engagement, followers and top posts for 7, 30 or 90 days', every),
+            ('Best times to post', 'From your own results', every),
+            ('Client reports', 'Share them as a link or a PDF', pro),
+            ('Reports by email', 'Every week or every month', pro),
+            ('Your logo and color on reports', '', top),
+        ]),
+        ('Everything else', [
+            ('Link in bio pages', 'With view and click counts, and no Capybaroar badge', every),
+            ('MCP, API and webhooks', 'For AI apps, n8n and your own tools', every),
+            ('Two-step sign-in', 'You can ask for it from your whole team', every),
+            ('Activity log', 'See who changed what', every),
+        ]),
+    ]
+    yes = f'<span class="pt-y">{ico("i-check")}<span class="sr">Yes</span></span>'
+    no = '<span class="pt-n"><span aria-hidden="true">&ndash;</span><span class="sr">No</span></span>'
+    cell = lambda v: f'<td>{yes if v is True else no if v is False else v}</td>'  # noqa: E731
+    line = lambda t, sub, vals: f'<tr><th scope="row">{t}{f"<small>{sub}</small>" if sub else ""}</th>{"".join(map(cell, vals))}</tr>'  # noqa: E731
+    body = ''.join(f'<tbody><tr class="pt-g"><th scope="rowgroup" colspan="4">{g}</th></tr>{"".join(line(*x) for x in rs)}</tbody>' for g, rs in groups)
+    names = ''.join(f'<th scope="col">{p["name"]}</th>' for p in PLANS)
+    tries = ''.join(f'<td><a class="btn{"" if p["id"] == "pro" else " ghost"}" href="{SIGNUP}?plan={p["id"]}" aria-label="Try {p["name"]} free">Try free</a></td>' for p in PLANS)
+    return f'''<section id="compare" aria-label="Compare plans">
+<div class="wrap">
+<header class="head">{head('Compare every feature', '', 'Everything you get on each plan, so you can pick the one that fits.')}</header>
+<table class="pt"><caption class="sr">What each Capybaroar plan includes</caption>
+<thead><tr><td></td>{names}</tr></thead>
+{body}
+<tfoot><tr><td></td>{tries}</tr></tfoot></table>
+</div>
+</section>'''
+
+
 CUBES = {'creator': 1, 'pro': 3, 'agency': 10}  # the heap of blocks over each plan
 
 
-def plan_cards():
-    out, below, has = '', None, rows()
+def plan_cards(full=False):
+    out, below, has, extra = '', None, rows(), more_rows() if full else {}
     for p in PLANS:
         hot = p['id'] == 'pro'
         out += f'''<article class="sp{' sp-hot' if hot else ''}" data-plan="{p['id']}" data-month="{p['price']}" data-year="{p['yearly']}">
@@ -140,7 +238,7 @@ def plan_cards():
 <div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Pay as you go from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
-<ul class="sp-list">{x_row(p)}{''.join(row(*x) for x in has[p['id']])}</ul>
+<ul class="sp-list">{x_row(p)}{''.join(row(*x) for x in has[p['id']] + extra.get(p['id'], []))}</ul>
 {ask()}
 </article>'''
         below = p['name']
@@ -161,6 +259,7 @@ def plans_section(title=('Simple pricing', '')):
 <header class="head">{head(*title)}</header>
 {plan_cards()}
 {PLAN_NOTE}
+<p class="sp-all-l"><a class="btn ghost" href="/pricing#compare">Compare every feature{ico('i-arrow')}</a></p>
 </div>
 </section>'''
 
@@ -302,10 +401,10 @@ def pricing_main():
 <p class="lead">{NOTE} Cancel anytime.</p>
 </div>
 <div class="wrap">
-{plan_cards()}
+{plan_cards(full=True)}
 {PLAN_NOTE}
 </div>
-</section>''', engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
+</section>''', compare(), engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------

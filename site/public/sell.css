@@ -120,6 +120,27 @@
 .sp-note{max-width:620px;margin:28px 0 0;font-size:15px;line-height:1.55;color:var(--gray);text-wrap:balance}
 .price-hero .sp-all{margin-top:36px}
 
+.sp-all-l{margin-top:20px}
+
+/* ---------- /pricing: every feature, plan by plan ---------- */
+.pt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;font-size:16px;color:var(--ink)}
+.pt :is(th,td){padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
+.pt :is(thead,tfoot) td:first-child,.pt th[scope=row]{width:46%;padding-left:0}
+.pt thead th{position:sticky;top:var(--pt-top,72px);z-index:2;background:var(--paper);font-family:var(--serif);font-size:23px;font-weight:350;letter-spacing:-.02em}
+.pt thead td{position:sticky;top:var(--pt-top,72px);z-index:2;background:var(--paper)}
+.pt :is(thead th,tbody td,tfoot td):not(:first-child){text-align:center}
+.pt tbody td{font-variant-numeric:tabular-nums}
+.pt th[scope=row]{font-weight:500}
+.pt small{display:block;margin-top:2px;font-size:14px;line-height:1.45;font-weight:400;color:var(--gray)}
+.pt thead :is(th,td){background:var(--paper)}
+.pt th a,.pt small a{color:inherit;text-underline-offset:3px}
+.pt-g th{padding:36px 0 12px;font-size:14px;font-weight:600;color:var(--y-ink)}
+.pt thead tr>:nth-child(3),.pt tbody tr:not(.pt-g)>:nth-child(3),.pt tfoot td:nth-child(3){background:var(--y-1)}
+.pt-y .ico{display:block;width:18px;height:18px;margin-inline:auto}
+.pt-n{color:var(--gray)}
+.pt tfoot td{padding-top:20px;padding-bottom:20px;border:0}
+.pt tfoot .btn{width:100%;max-width:150px}
+
 /* ---------- Creative engines, in short ---------- */
 .se-go{width:min(100% - 32px,1200px);margin:28px auto 0;padding-inline:var(--gutter)}
 
@@ -170,6 +191,16 @@
   .em li,.ep li{padding:18px}
   .em b,.ep b{font-size:36px}
   .ep em{top:12px;right:12px}
+}
+@media (max-width:640px){
+  .pt{--pt-top:64px;font-size:15px}
+  .pt :is(th,td){padding:12px 4px}
+  .pt :is(thead,tfoot) td:first-child,.pt th[scope=row]{width:37%;padding-right:8px}
+  .pt .pt-g th{padding:32px 0 12px}
+  .pt thead th{font-size:18px}
+  .pt tbody td{font-size:13.5px}
+  .pt small{font-size:13px}
+  .pt tfoot .btn{padding-inline:4px;font-size:13px}
 }
 .nb{white-space:nowrap}
 
