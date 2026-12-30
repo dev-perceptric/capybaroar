@@ -5,7 +5,7 @@ import { must, soft } from "./must";
 import { analytics, type Analytics } from "./analytics";
 import { appUrl, listChannels, type Channel } from "./channels";
 import { mailReady, sendEmail } from "./alerts";
-import { PLANS, assertCanUseReports, effectivePlan, limitsOf, type Billing } from "./billing";
+import { assertCanUseReports, limitsOf, planOf, type PlanWs } from "./billing";
 import { mayUseBrand } from "./brands";
 import { hashToken, newToken, open, seal } from "./crypto";
 import { mediaThumbs } from "./media";
@@ -144,7 +144,7 @@ export async function deleteReport(ctx: Pick<Ctx, "workspaceId" | "brandIds">, i
 
 // The report page and its email
 
-type Ws = Pick<Billing, "plan" | "trial_ends_at"> & { name: string; timezone: string };
+type Ws = PlanWs & { name: string; timezone: string };
 
 export type ReportView = {
   name: string;
@@ -167,7 +167,7 @@ async function rowById(id: string) {
 }
 
 async function workspaceOf(id: string): Promise<Ws | null> {
-  const { data } = must(await adminClient().from("workspaces").select("name, timezone, plan, trial_ends_at").eq("id", id).maybeSingle());
+  const { data } = must(await adminClient().from("workspaces").select("name, timezone, plan, trial_ends_at, old_plans_at, appsumo_tier").eq("id", id).maybeSingle());
   return (data as Ws | null) ?? null;
 }
 
@@ -187,7 +187,7 @@ async function build(r: Row, ws: Ws, now = new Date()): Promise<ReportView> {
       ? fmtParts(last, { month: "long", year: "numeric", timeZone: tz })
       : `${fmtParts(span.from, { month: "short", day: "numeric", timeZone: tz })} – ${fmtParts(last, { month: "short", day: "numeric", year: "numeric", timeZone: tz })}`;
   let white: ReportView["white"] = null;
-  if (PLANS[effectivePlan(ws)].whiteLabel && (r.logo_media_id || r.accent)) {
+  if (planOf(ws).whiteLabel && (r.logo_media_id || r.accent)) {
     const logo = r.logo_media_id ? ((await mediaThumbs(r.workspace_id, [r.logo_media_id]))[0]?.thumb ?? null) : null;
     white = { logo, accent: r.accent };
   }
@@ -212,7 +212,7 @@ export async function reportForToken(token: string, now = new Date()): Promise<R
   if (!data) return null;
   const r = data as Row;
   const ws = await workspaceOf(r.workspace_id);
-  if (!ws || !PLANS[effectivePlan(ws)].reports) return null;
+  if (!ws || !planOf(ws).reports) return null;
   return build(r, ws, now);
 }
 
@@ -266,11 +266,11 @@ const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? nu
 
 export const reportStore: ReportStore = {
   async scheduled() {
-    const { data, error } = await adminClient().from("reports").select("id, schedule, send_to, queued_period, workspaces(name, timezone, plan, trial_ends_at)").neq("schedule", "none");
+    const { data, error } = await adminClient().from("reports").select("id, schedule, send_to, queued_period, workspaces(name, timezone, plan, trial_ends_at, old_plans_at, appsumo_tier)").neq("schedule", "none");
     if (error) throw new Error(error.message);
     return ((data ?? []) as unknown as ScheduledRow[]).flatMap((r) => {
       const ws = one(r.workspaces);
-      return ws && r.send_to.length && PLANS[effectivePlan(ws)].reports ? [{ id: r.id, schedule: r.schedule, timeZone: ws.timezone, queued: r.queued_period }] : [];
+      return ws && r.send_to.length && planOf(ws).reports ? [{ id: r.id, schedule: r.schedule, timeZone: ws.timezone, queued: r.queued_period }] : [];
     });
   },
   async queue(id, seen, period, at) {
@@ -282,7 +282,7 @@ export const reportStore: ReportStore = {
     const r = await rowById(id);
     if (!r) return null;
     const ws = await workspaceOf(r.workspace_id);
-    return { schedule: r.schedule, sendTo: r.send_to, lastSentAt: r.last_sent_at ? new Date(r.last_sent_at) : null, allowed: !!ws && PLANS[effectivePlan(ws)].reports };
+    return { schedule: r.schedule, sendTo: r.send_to, lastSentAt: r.last_sent_at ? new Date(r.last_sent_at) : null, allowed: !!ws && planOf(ws).reports };
   },
   mailReady,
   async send(id) {

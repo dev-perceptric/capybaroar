@@ -4,8 +4,8 @@ import Stripe from "stripe";
 import { adminClient } from "./supabase/server";
 import { must } from "./must";
 import { NO_AI } from "./creditRules";
-import { plansAhead, type PlanAhead } from "./perks";
-import { PLANS, movesToNewPlans, planTable, plansOffered, type Plan, type PlanId } from "./plans";
+import { plansAhead, tiersAhead, type PlanAhead } from "./perks";
+import { PLANS, better, lifetimeOf, movesToNewPlans, planTable, plansOffered, type Plan, type PlanId } from "./plans";
 
 export type Interval = "month" | "year";
 
@@ -16,11 +16,11 @@ export const isPlan = (v: unknown): v is PlanId => typeof v === "string" && v in
 
 export const TRIAL_DAYS = 14;
 
-export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; old_plans_at: string | null; created_at: string };
+export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; old_plans_at: string | null; appsumo_tier: number | null; created_at: string };
 
 // The columns from before 061, so the app works whether or not it has run.
 const OLD_COLUMNS = "plan, plan_status, stripe_customer_id, stripe_subscription_id, trial_ends_at, current_period_end, billing_interval, credit_anchor, created_at";
-const COLUMNS = `${OLD_COLUMNS}, old_plans_at`;
+const COLUMNS = `${OLD_COLUMNS}, old_plans_at, appsumo_tier`;
 
 export async function getBilling(workspaceId: string): Promise<Billing> {
   const db = adminClient();
@@ -29,18 +29,29 @@ export async function getBilling(workspaceId: string): Promise<Billing> {
   if (error.code !== "42703") throw new Error(error.message);
   const old = await db.from("workspaces").select(OLD_COLUMNS).eq("id", workspaceId).single();
   if (old.error) throw new Error(old.error.message);
-  // Without 061 nobody is kept on the old plans.
-  return { ...(old.data as unknown as Billing), old_plans_at: null };
+  // Without 061 nobody is kept on the old plans, and without 065 nobody has a lifetime one.
+  return { ...(old.data as unknown as Billing), old_plans_at: null, appsumo_tier: null };
 }
 
-export const onTrial = (ws: Pick<Billing, "plan" | "trial_ends_at">) => ws.plan === "free" && !!ws.trial_ends_at && new Date(ws.trial_ends_at).getTime() > Date.now();
+/** A lifetime plan ends the trial. */
+export const onTrial = (ws: Pick<Billing, "plan" | "trial_ends_at" | "appsumo_tier">) => ws.plan === "free" && !ws.appsumo_tier && !!ws.trial_ends_at && new Date(ws.trial_ends_at).getTime() > Date.now();
 
-export const trialDaysLeft = (ws: Pick<Billing, "plan" | "trial_ends_at">) => (onTrial(ws) ? Math.ceil((new Date(ws.trial_ends_at!).getTime() - Date.now()) / 86400000) : 0);
+export const trialDaysLeft = (ws: Pick<Billing, "plan" | "trial_ends_at" | "appsumo_tier">) => (onTrial(ws) ? Math.ceil((new Date(ws.trial_ends_at!).getTime() - Date.now()) / 86400000) : 0);
 
-/** The plan whose limits apply: a running trial counts as Pro. */
-export function effectivePlan(ws: Pick<Billing, "plan" | "trial_ends_at">): PlanId {
+/** The plan they have with us: a running trial counts as Pro. What it allows is planOf, which also knows lifetime plans. */
+export function effectivePlan(ws: Pick<Billing, "plan" | "trial_ends_at" | "appsumo_tier">): PlanId {
   if (ws.plan !== "free") return ws.plan;
   return onTrial(ws) ? "pro" : "free";
+}
+
+export type PlanWs = Pick<Billing, "plan" | "trial_ends_at" | "old_plans_at" | "appsumo_tier">;
+
+/** What a workspace may do, from everything it has: its plan or trial, its lifetime plan, or the better of both. Ask
+ *  this for every limit and feature. */
+export function planOf(ws: PlanWs): Plan {
+  const own = planTable(ws)[effectivePlan(ws)];
+  const life = lifetimeOf(ws);
+  return !life ? own : ws.plan === "free" ? life : better(own, life);
 }
 
 /** Whether they ever had a subscription. One whose first payment never went through doesn't count. */
@@ -65,13 +76,13 @@ export type PlanView = { name: string; none: boolean; trial: boolean; ahead: Pla
 export const planView = cache(async (workspaceId: string): Promise<PlanView> => {
   const ws = await getBilling(workspaceId);
   const id = effectivePlan(ws);
-  return { name: planTable(ws)[id].name, none: id === "free" && !ws.old_plans_at, trial: onTrial(ws), ahead: plansAhead(plansOffered(ws), id) };
+  const own = planOf(ws);
+  // Someone with only a lifetime plan moves up on AppSumo.
+  const ahead = ws.appsumo_tier && id === "free" ? tiersAhead(ws.appsumo_tier) : plansAhead(plansOffered(ws), id, own);
+  return { name: own.name, none: id === "free" && !ws.old_plans_at && !ws.appsumo_tier, trial: onTrial(ws), ahead };
 });
 
-export const limitsOf = async (workspaceId: string) => {
-  const ws = await getBilling(workspaceId);
-  return planTable(ws)[effectivePlan(ws)];
-};
+export const limitsOf = async (workspaceId: string) => planOf(await getBilling(workspaceId));
 
 /** Throws when connecting these accounts would pass the plan's channel limit. `adding` counts only new accounts. */
 export async function assertCanAddChannel(workspaceId: string, adding: number, network?: string) {
@@ -82,6 +93,7 @@ export async function assertCanAddChannel(workspaceId: string, adding: number, n
   if (!limits.channels) throw new Error("Your trial has ended. Pick a plan to connect accounts.");
   if ((count ?? 0) + adding > limits.channels) throw new Error(`Your plan allows ${limits.channels} channels. Upgrade to add more.`);
   if (network !== "x") return;
+  if (!limits.xAccounts) throw new Error("Your plan doesn't include X. Upgrade to connect it.");
   // X bills us for every post, so plans hold fewer X accounts than others.
   const { count: have, error: e2 } = await adminClient().from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("network", "x");
   if (e2) throw new Error(e2.message);
@@ -158,7 +170,7 @@ export async function assertCanUseAi(workspaceId: string) {
 }
 
 export async function assertCanUseApprovals(workspaceId: string) {
-  if (!(await limitsOf(workspaceId)).approvals) throw new Error("Approvals come with Pro and Agency. Upgrade to use them.");
+  if (!(await limitsOf(workspaceId)).approvals) throw new Error("Your plan doesn't include approvals. Upgrade to use them.");
 }
 
 export async function assertCanUseReports(workspaceId: string) {
@@ -189,7 +201,7 @@ export async function stripeCustomer(s: Stripe, ws: Pick<Billing, "stripe_custom
 }
 
 /** Who can buy credits: anyone who can use them now, on a plan with AI or on a trial. */
-export const canBuyCredits = (ws: Pick<Billing, "plan" | "trial_ends_at" | "old_plans_at">) => planTable(ws)[effectivePlan(ws)].ai;
+export const canBuyCredits = (ws: PlanWs) => planOf(ws).ai;
 
 export const billingReady = () => !!process.env.STRIPE_SECRET_KEY;
 

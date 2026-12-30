@@ -1,6 +1,7 @@
 import "server-only";
 import { adminClient } from "./supabase/server";
 import { must } from "./must";
+import { assertStorage } from "./storage";
 import { PostError, type MediaFile } from "./providers/types";
 import { HEAD_BYTES, checkClaim, isUploadPath, isUuid, judgeUpload, mediaFilter, type MediaScope } from "./uploadRules";
 import { THUMB_MIME, keepThumb, renderThumb, storedPaths, thumbPathOf, thumbable, tilePath } from "./thumbRules";
@@ -83,6 +84,7 @@ export async function listMedia(workspaceId: string, scope?: MediaScope | null):
 /** Step 1 of an upload: check the file and hand back a one-time link the browser uploads to directly. */
 export async function prepareUpload(workspaceId: string, file: { name: string; type: string; size: number }) {
   checkClaim(file);
+  await assertStorage(workspaceId, file.size);
   const safe = String(file.name ?? "").replace(/[^\w.-]+/g, "-").slice(-80) || "file";
   const path = `${workspaceId}/${crypto.randomUUID()}-${safe}`;
   const { data, error } = await adminClient().storage.from(BUCKET).createSignedUploadUrl(path);
@@ -137,6 +139,8 @@ export async function finishUpload(workspaceId: string, userId: string, file: { 
   let real: { mime: string; size: number };
   try {
     real = judgeUpload(file.type, head, stored);
+    // The browser's size was only a claim.
+    await assertStorage(workspaceId, real.size);
   } catch (e) {
     await db.storage.from(BUCKET).remove([file.path]);
     throw e;
@@ -243,6 +247,7 @@ export async function mediaThumbs(workspaceId: string, ids: string[]): Promise<{
 
 /** Saves a file the server made (a carousel PDF, slideshow pictures) to the media library. Returns its id. */
 export async function saveMadeFile(workspaceId: string, userId: string, bytes: Buffer, name: string, mime: string): Promise<string> {
+  await assertStorage(workspaceId, bytes.length);
   const safe = name.replace(/[^\w.-]+/g, "-").slice(-80);
   const path = `${workspaceId}/${crypto.randomUUID()}-${safe}`;
   const db = adminClient();

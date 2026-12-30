@@ -490,7 +490,8 @@ test("a query that forgets whose data it wants finds, changes and deletes only t
 test("every table with a customer's data is guarded, or is on this list for a reason", async () => {
   const sql = readFileSync(new URL("../../supabase/migrations/062_reliable.sql", import.meta.url), "utf8");
   // Read across workspaces on purpose, or only ever through queries that name their workspace.
-  const known = new Set("oauth_states alerts invites credit_entries oauth_grants oauth_codes audit_events data_exports nurture_log channel_lost partner_connects members".split(" "));
+  // appsumo_licenses: a buyer brings its key before we know the workspace.
+  const known = new Set("appsumo_licenses oauth_states alerts invites credit_entries oauth_grants oauth_codes audit_events data_exports nurture_log channel_lost partner_connects members".split(" "));
   const tables = await real(REST + "/", { headers: { authorization: `Bearer ${token("service_role")}` } }).then((r) => r.json() as Promise<{ definitions: Record<string, { properties?: Record<string, unknown> }> }>);
   const loose = Object.entries(tables.definitions).filter(([name, d]) => d.properties?.workspace_id && !m.guard.OWNED.has(name) && !known.has(name)).map(([name]) => name);
   assert.deepEqual(loose, [], "new tables: add them to OWNED in src/lib/supabase/guard.ts");

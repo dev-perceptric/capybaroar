@@ -2,7 +2,7 @@
 // Which plan a perk comes with is read from the plan table (plans.ts), never written here, so a price or limit change
 // moves the locks too. Pure, covered by tests/perks.test.ts. The server still checks every limit itself (billing.ts):
 // a lock only tells people about it.
-import type { Plan, PlanId } from "./plans";
+import { LIFETIME, TIERS, type Plan, type PlanId } from "./plans";
 
 export type PerkKey = "ai" | "posts" | "badge" | "channels" | "team" | "credits" | "reports" | "approvals" | "brands" | "whiteLabel" | "brandLimits" | "allBrands";
 
@@ -36,23 +36,27 @@ const PERKS: Perk[] = [
 
 const ORDER: PlanId[] = ["free", "solo", "creator", "pro", "agency"];
 
-/** One locked thing, ready to show: plain data, so the server can hand it to the browser. */
-export type LockedPerk = { key: PerkKey; short: string; title: string; lead: string; plan: PlanId; planName: string; price: number };
+/** `price` is a month's, or null for a lifetime plan: AppSumo shows that one. One locked thing, ready to show: plain data, so the server can hand it to the browser. */
+export type LockedPerk = { key: PerkKey; short: string; title: string; lead: string; plan: string; planName: string; price: number | null };
 
 /** A plan above this one, with only what it adds. `line` sums up its numbers. */
-export type PlanAhead = { id: PlanId; name: string; price: number; line: string; perks: LockedPerk[] };
+export type PlanAhead = { id: string; name: string; price: number | null; line: string; perks: LockedPerk[] };
 
 /** Everything this plan doesn't have yet, grouped by the first plan that has it, cheapest plan first. Plans that add
- *  nothing are left out. Empty on the top plan. */
-export function plansAhead(plans: Record<PlanId, Plan>, current: PlanId): PlanAhead[] {
+ *  nothing are left out. Empty on the top plan. `own`: what they really have, when a lifetime plan adds to it. */
+export function plansAhead(plans: Record<PlanId, Plan>, current: PlanId, own: Plan = plans[current]): PlanAhead[] {
   const above = ORDER.slice(ORDER.indexOf(current) + 1).filter((id) => plans[id].sold);
-  return above.flatMap((id) => {
-    const p = plans[id];
-    // A plan nobody can pick only counts when it is the one they have.
-    const below = ORDER.slice(0, ORDER.indexOf(id)).filter((x) => plans[x].sold || x === current || x === "free").map((x) => plans[x]);
-    const perks = PERKS.filter((k) => k.has(p) && !below.some(k.has)).map((k): LockedPerk => ({ key: k.key, short: k.short, title: k.title(p), lead: k.lead(p), plan: id, planName: p.name, price: p.price }));
-    return perks.length ? [{ id, name: p.name, price: p.price, line: planLine(p), perks }] : [];
-  });
+  // A plan nobody can pick only counts when it is the one they have.
+  return above.flatMap((id) => adds(id, plans[id], plans[id].price, [own, ...ORDER.slice(0, ORDER.indexOf(id)).filter((x) => plans[x].sold || x === current || x === "free").map((x) => plans[x])]));
+}
+
+/** The same for someone on a lifetime plan: the tiers above theirs. */
+export const tiersAhead = (tier: number): PlanAhead[] => TIERS.filter((t) => t > tier).flatMap((t) => adds(`tier${t}`, LIFETIME[t], null, TIERS.filter((x) => x < t).map((x) => LIFETIME[x])));
+
+/** What a plan has that none of those below it do. */
+function adds(id: string, p: Plan, price: number | null, below: Plan[]): PlanAhead[] {
+  const perks = PERKS.filter((k) => k.has(p) && !below.some(k.has)).map((k): LockedPerk => ({ key: k.key, short: k.short, title: k.title(p), lead: k.lead(p), plan: id, planName: p.name, price }));
+  return perks.length ? [{ id, name: p.name, price, line: planLine(p), perks }] : [];
 }
 
 /** "5 channels, unlimited team", with the monthly AI credits on the plans that have them. */

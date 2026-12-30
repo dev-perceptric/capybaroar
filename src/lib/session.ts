@@ -3,7 +3,7 @@ import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminClient, userClient } from "./supabase/server";
-import { soft } from "./must";
+import { must, soft } from "./must";
 import { hasAuthenticator } from "./mfa";
 import { mfaGate, mfaNext } from "./mfaRules";
 import { safeNext } from "../proxy";
@@ -94,6 +94,12 @@ export const getCtx = cache(async (): Promise<Ctx> => {
   soft("first brand", await db.from("brands").insert({ workspace_id: ws.id, name: String(ws.name).slice(0, 60) }));
   return { userId: user.id, email: user.email!, name, workspaceId: ws.id as string, workspaceName: ws.name as string, timezone: ws.timezone as string, role: "owner", brandIds: null, workspaces: [{ id: ws.id as string, name: ws.name as string }] };
 });
+
+/** The workspaces this person owns or is an admin of. */
+export async function managedWorkspaces(userId: string): Promise<{ id: string; name: string }[]> {
+  const { data } = must(await adminClient().from("members").select("workspace_id, workspaces(name)").eq("user_id", userId).in("role", ["owner", "admin"]).order("created_at"));
+  return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name }));
+}
 
 /** getCtx for screens clients don't have: they go to the calendar. */
 export async function teamCtx() {

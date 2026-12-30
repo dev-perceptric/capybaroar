@@ -3,7 +3,7 @@ import { BioEditor, type BioTab } from "@/components/BioEditor";
 import { getBrandCtx, homeBrand } from "@/lib/brands";
 import { bioUrl, getBioPage, latestPosts, socialDefaults } from "@/lib/bio";
 import { listMedia, mediaThumbs } from "@/lib/media";
-import { PLANS, effectivePlan, getBilling } from "@/lib/billing";
+import { getBilling, planOf } from "@/lib/billing";
 import { canManage } from "@/lib/session";
 
 const TABS: BioTab[] = ["blocks", "appearance", "analytics", "settings"];
@@ -33,8 +33,8 @@ export default async function BioEditorPage({ searchParams }: { searchParams: Pr
       images={media.filter((m) => m.mime.startsWith("image/")).map((m) => ({ id: m.id, name: m.name, thumb: m.tile }))}
       posts={posts.map((p) => ({ id: p.id, text: p.text, url: p.url, thumb: thumbs.find((t) => t.id === p.mediaId)?.tile ?? null }))}
       social={social}
-      badgeOff={PLANS[effectivePlan(billing)].bioBadgeOff}
-      agent={PLANS[effectivePlan(billing)].ai}
+      badgeOff={planOf(billing).bioBadgeOff}
+      agent={planOf(billing).ai}
       canUpgrade={canManage(b.role)}
       tab={TABS.find((t) => t === q.tab) ?? "blocks"}
     />

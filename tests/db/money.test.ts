@@ -199,7 +199,7 @@ test("B1: a brand's limit holds on Agency, and stops holding on a plan that can'
   const b = ok<{ id: string }>(await db().from("brands").insert({ workspace_id: ws, name: "B", credit_limit: 10 }).select("id").single());
   await assert.rejects(m.hold(who(ws, b.id), "gen:b1", 20, { tool: "image" }), /this brand has 10 left/);
   await change(ws, { plan: "pro" });
-  await assert.rejects(m.setBrandLimit(ws, b.id, 50), /Agency/);
+  await assert.rejects(m.setBrandLimit(ws, b.id, 50), /brand limits/);
   assert.equal(await m.hold(who(ws, b.id), "gen:b1b", 20, { tool: "image" }), 20);
   assert.equal(await m.settle(ws, "gen:b1b", 20), 20);
   // Back on Agency the limit is there again.

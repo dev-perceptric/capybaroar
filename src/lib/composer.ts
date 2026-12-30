@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { adminClient } from "./supabase/server";
 import { must } from "./must";
+import { assertStorage } from "./storage";
 import { appUrl } from "./channels";
 import { withCredits, type Spender } from "./credits";
 import { FORMAT_CREDITS, WRITE_CREDITS } from "./creditRules";
@@ -269,6 +270,7 @@ export async function trimVideo(workspaceId: string, userId: string, id: string,
       { timeout: 300000 },
     );
     const { size } = await stat(out);
+    await assertStorage(workspaceId, size);
     const name = `${String(m.name).replace(/\.[^.]+$/, "")}-trim.mp4`;
     const path = `${workspaceId}/${crypto.randomUUID()}-${name.replace(/[^\w.-]+/g, "-").slice(-80)}`;
     const up = await db.storage.from("media").upload(path, createReadStream(out), { contentType: "video/mp4", duplex: "half" });

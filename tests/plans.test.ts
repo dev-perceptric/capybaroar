@@ -3,7 +3,7 @@
 // moves to the new plans, and both tables have the same features (code that only asks about those reads one of them).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OLD_PLANS, PLANS, movesToNewPlans, planTable, plansOffered, type PlanId } from "../src/lib/plans";
+import { LIFETIME, OLD_PLANS, PLANS, TIERS, better, movesToNewPlans, planTable, plansOffered, type PlanId } from "../src/lib/plans";
 
 const AT = "2027-01-05T10:00:00Z";
 const IDS = Object.keys(PLANS) as PlanId[];
@@ -43,6 +43,24 @@ test("both tables have the same features", () => {
   for (const id of IDS) for (const k of ["ai", "approvals", "brandLimits", "reports", "whiteLabel", "bioBadgeOff"] as const) assert.equal(OLD_PLANS[id][k], PLANS[id][k], `${id} ${k}`);
 });
 
-test("only Agency has brand limits: the ledger names it (063_credit_settle.sql)", () => {
+test("only Agency and Tier 4 have brand limits: the ledger names them (065_appsumo.sql)", () => {
   assert.deepEqual(IDS.filter((id) => PLANS[id].brandLimits), ["agency"]);
+  assert.deepEqual(TIERS.filter((t) => LIFETIME[t].brandLimits), [4]);
+});
+
+test("the lifetime tiers are what AppSumo buyers were promised", () => {
+  assert.deepEqual(TIERS.map((t) => LIFETIME[t]).map((p) => [p.price, p.channels, p.brands, p.members, p.xAccounts, p.xPosts, p.storageGb, p.approvals, p.reports, p.whiteLabel]), [
+    [59, 15, 3, 1, 0, 0, 5, false, false, false],
+    [149, 40, 10, 5, 1, 30, 15, true, true, false],
+    [299, 100, 30, 15, 2, 50, 50, true, true, true],
+    [599, 200, null, null, 5, 100, 100, true, true, true],
+  ]);
+  for (const t of TIERS) assert.deepEqual([LIFETIME[t].sold, LIFETIME[t].ai, LIFETIME[t].aiCredits, LIFETIME[t].postsPerMonth], [false, true, 0, null]);
+  for (const id of IDS) assert.equal(PLANS[id].storageGb, null, "our own plans have no storage limit");
+});
+
+test("someone with a plan and a lifetime one gets the better of the two", () => {
+  const p = better(PLANS.creator, LIFETIME[3]);
+  assert.deepEqual([p.channels, p.xPosts, p.xAccounts, p.members, p.brands, p.whiteLabel, p.storageGb], [100, 100, 2, 15, 30, true, null]);
+  assert.equal(better(PLANS.agency, LIFETIME[1]).brands, null);
 });

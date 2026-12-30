@@ -15,16 +15,19 @@ import { AUTO_PACKS, FIRST_PACK, PACKS, TRIAL_CREDITS } from "@/lib/creditRules"
 import { readPick } from "@/lib/planPick";
 import type { NetworkId } from "@/lib/networks";
 import { fmtDate, fmtNum } from "@/lib/format";
+import { sizeText } from "@/lib/storageRules";
 import { saveAutoTopUp } from "@/app/(app)/settings/actions";
 
 type PlanId = "free" | "solo" | "creator" | "pro" | "agency";
 
-export type PlanCard = { id: PlanId; name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; xAccounts: number; xPosts: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; bioBadgeOff: boolean };
+export type PlanCard = { id: PlanId; name: string; sold: boolean; price: number; yearly: number; members: number | null; brands: number | null; channels: number; xAccounts: number; xPosts: number; postsPerMonth: number | null; ai: boolean; aiCredits: number; approvals: boolean; brandLimits: boolean; reports: boolean; whiteLabel: boolean; storageGb: number | null; bioBadgeOff: boolean };
 
 export type BillingInfo = {
   plan: PlanId;
   /** The plan whose limits apply now (a trial is Pro). */
   own: PlanCard;
+  /** The lifetime plan from AppSumo, and how much of what they have is used. */
+  lifetime: { name: string; used: { channels: number; x: number; brands: number; people: number; bytes: number } } | null;
   status: string | null;
   interval: "month" | "year" | null;
   trialDays: number;
@@ -65,6 +68,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
   const cur = info.own;
   // The trial is over and no plan was picked.
   const ended = cur.id === "free" && !cur.channels;
+  const life = info.lifetime;
   const run = async (key: string, path: string, body?: object) => {
     setBusy(key);
     try {
@@ -75,14 +79,16 @@ export function BillingSection({ info }: { info: BillingInfo }) {
       setBusy(null);
     }
   };
-  const paid = cur.id !== "free" && info.plan !== "free";
+  const paid = info.plan !== "free" || !!life;
   const credits = info.credits && (cur.ai || ended || info.credits.waiting) ? <Credits info={info} paid={paid} busy={busy} run={run} /> : null;
   // Someone who pays comes here for credits; everyone else for a plan.
   return (
     <div className="flex flex-col gap-10">
       <Hero info={info} ended={ended} busy={busy} manage={() => run("portal", "/api/stripe/portal")} />
+      {life ? <Lifetime plan={cur} used={life.used} /> : null}
       {paid ? credits : null}
-      <section aria-labelledby="plans-title" id="plans" className="flex scroll-mt-6 flex-col gap-5">
+      {/* A lifetime plan moves up on AppSumo. Our own plans are for people without one, or who pay for one too. */}
+      {life && !info.paying ? null : <section aria-labelledby="plans-title" id="plans" className="flex scroll-mt-6 flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 id="plans-title" className="text-[27px] leading-tight">
             {paid ? "Plans" : "Pick your plan"}
@@ -106,7 +112,7 @@ export function BillingSection({ info }: { info: BillingInfo }) {
             <PlanBox key={p.id} info={info} p={p} below={info.plans[i - 1]} star={!info.paying && p.id === picked} interval={interval} extra={extra} setExtra={setExtra} busy={busy} run={run} />
           ))}
         </div>
-      </section>
+      </section>}
       {paid ? null : credits}
       {info.history.length ? <History rows={info.history} /> : null}
     </div>
@@ -136,6 +142,7 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
             {info.interval === "year" ? "Yearly" : "Monthly"}, {info.status === "trialing" ? "free until" : "renews"} {fmtDate(info.periodEnd, { year: true })}
           </p>
         ) : null}
+        {info.lifetime && !info.paying ? <p className="mt-2.5 text-[14px] text-muted">Yours for life</p> : null}
         {info.ready && info.canManage && info.paying ? (
           <Button variant="ghost" className="mt-5" disabled={!!busy} onClick={manage}>
             {busy === "portal" ? <Loader /> : <CreditCard />}
@@ -145,6 +152,37 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
       </div>
       <Hairline name={FIGURE[info.own.id]} walk="once" className="max-w-[170px] shrink-0 sm:max-w-[220px]" />
     </header>
+  );
+}
+
+/** What a lifetime plan allows and how much is used, with the way to change it: on AppSumo, where it was bought. */
+function Lifetime({ plan, used }: { plan: PlanCard; used: NonNullable<BillingInfo["lifetime"]>["used"] }) {
+  const of = (n: number, max: number | null) => (max == null ? `${fmtNum(n)}, no limit` : `${fmtNum(n)} of ${fmtNum(max)}`);
+  const rows = [
+    { icon: <Send />, name: "Channels", value: of(used.channels, plan.channels) },
+    ...(plan.xAccounts ? [{ icon: <NetworkLogo id="x" size={14} />, name: "X accounts", value: of(used.x, plan.xAccounts) }, { icon: <CalendarDays />, name: "X posts a month", value: fmtNum(plan.xPosts) }] : []),
+    { icon: <Layers />, name: "Brands", value: of(used.brands, plan.brands) },
+    { icon: <Users />, name: "People", value: of(used.people, plan.members) },
+    { icon: <Picture />, name: "Storage", value: plan.storageGb == null ? sizeText(used.bytes) : `${sizeText(used.bytes)} of ${plan.storageGb} GB` },
+  ];
+  return (
+    <section aria-labelledby="life-title" className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 id="life-title" className="text-[27px] leading-tight">
+          Your plan
+        </h3>
+        <LinkButton href="https://appsumo.com/account/products/" variant="ghost">
+          Change on AppSumo
+        </LinkButton>
+      </div>
+      <Panel className="overflow-hidden">
+        {rows.map((r) => (
+          <Row key={r.name} className="border-b border-line px-5 py-3 last:border-b-0" lead={<RowIcon>{r.icon}</RowIcon>} title={r.name}>
+            <span className="font-mono text-[13px] text-body tabular-nums">{r.value}</span>
+          </Row>
+        ))}
+      </Panel>
+    </section>
   );
 }
 

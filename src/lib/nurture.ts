@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { sendBuiltMail, mailReady } from "./alerts";
-import { effectivePlan, getBilling, hadPlan, onTrial, PAID, PLANS, trialDaysLeft, type Billing, type PlanId } from "./billing";
+import { effectivePlan, getBilling, hadPlan, onTrial, PAID, PLANS, planOf, trialDaysLeft, type Billing, type PlanId } from "./billing";
 import { appUrl } from "./channels";
 import { creditsOf } from "./credits";
 import { aiMail, awayMail, bioMail, channelMail, endingMail, firstPostMail, helpMail, liveMail, overMail, welcomeMail, type Foot, type Mail, type Sign } from "./nurtureMail";
@@ -86,7 +86,7 @@ const line = (text: string | null) => {
   return t ? (t.length > 60 ? `${t.slice(0, 57).trimEnd()}...` : t) : "A post";
 };
 
-type Ws = { id: string; name: string; timezone: string | null; created_at: string; queue: unknown; plan: PlanId; plan_status: string | null; trial_ends_at: string | null } & Pick<Billing, "old_plans_at">;
+type Ws = { id: string; name: string; timezone: string | null; created_at: string; queue: unknown; plan: PlanId; plan_status: string | null; trial_ends_at: string | null } & Pick<Billing, "old_plans_at" | "appsumo_tier">;
 type Owner = { user_id: string; tips?: boolean; created_at: string };
 type Db = ReturnType<typeof adminClient>;
 
@@ -122,7 +122,7 @@ async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
   const lastSeen = seen ? Date.parse(seen) : null;
   const plan = effectivePlan(w);
   const trial = onTrial(w);
-  const paid = PAID.includes(w.plan) && ["active", "trialing", "past_due"].includes(w.plan_status ?? "");
+  const paid = !!w.appsumo_tier || PAID.includes(w.plan) && ["active", "trialing", "past_due"].includes(w.plan_status ?? "");
   const trialEnd = w.trial_ends_at ? Date.parse(w.trial_ends_at) : NaN;
   const local = localNow(w.timezone);
 
@@ -135,7 +135,7 @@ async function nurtureOne(db: Db, w: Ws): Promise<boolean> {
     trial: trial && !picked,
     paid,
     daysLeft: trialDaysLeft(w),
-    trialEndedHours: w.plan === "free" && !picked && Number.isFinite(trialEnd) && trialEnd < now ? (now - trialEnd) / HOUR : null,
+    trialEndedHours: w.plan === "free" && !w.appsumo_tier && !picked && Number.isFinite(trialEnd) && trialEnd < now ? (now - trialEnd) / HOUR : null,
     channels,
     scheduled,
     published,
@@ -198,7 +198,7 @@ async function builder(db: Db, step: NurtureStep, w: Ws, c: Ctx): Promise<((f: F
       return (f) => channelMail({ url: `${app}/channels` }, f);
     case "first": {
       const slot = nextSlots(w.queue, c.local.day, c.local.minutes, 1)[0] ?? null;
-      return (f) => firstPostMail({ slot, ai: PLANS[c.plan].ai, url: `${app}/calendar` }, f);
+      return (f) => firstPostMail({ slot, ai: planOf(w).ai, url: `${app}/calendar` }, f);
     }
     case "live": {
       const { data } = must(await db.from("posts").select("text, publish_at").eq("workspace_id", w.id).in("status", ["scheduled", "review"]).gte("publish_at", new Date().toISOString()).order("publish_at").limit(3));
@@ -260,7 +260,7 @@ export async function sendNurture(): Promise<number> {
   const db = adminClient();
   const read = (cols: string) => db.from("workspaces").select(cols).gte("created_at", start()).is("deleting_at", null).order("created_at");
   const cols = "id, name, timezone, created_at, queue, plan, plan_status, trial_ends_at";
-  let { data: list, error } = await read(`${cols}, old_plans_at`);
+  let { data: list, error } = await read(`${cols}, old_plans_at, appsumo_tier`);
   // Without 061 nobody is kept on the old plans.
   if (error?.code === "42703") ({ data: list, error } = await read(cols));
   if (error) {

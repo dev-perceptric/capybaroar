@@ -3,14 +3,14 @@ import { LockedTool } from "@/components/Perks";
 import { ReportsView } from "@/components/ReportsView";
 import { canManage, teamCtx } from "@/lib/session";
 import { getBrandCtx } from "@/lib/brands";
-import { PLANS, effectivePlan, getBilling, planView } from "@/lib/billing";
+import { getBilling, planOf, planView } from "@/lib/billing";
 import { listReports } from "@/lib/reports";
 import { listMedia } from "@/lib/media";
 
 export default async function ReportsPage() {
   await teamCtx();
   const ctx = await getBrandCtx();
-  const plan = PLANS[effectivePlan(await getBilling(ctx.workspaceId))];
+  const plan = planOf(await getBilling(ctx.workspaceId));
   if (!plan.reports) {
     const perk = (await planView(ctx.workspaceId)).ahead.flatMap((p) => p.perks).find((p) => p.key === "reports")!;
     return (

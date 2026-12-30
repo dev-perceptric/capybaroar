@@ -6,8 +6,9 @@ import type { ApiInfo } from "@/components/ApiSettings";
 import { canManage, getCtx, type Ctx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { must } from "@/lib/must";
-import { PLANS, billingReady, effectivePlan, firstChargeAt, getBilling, trialDaysLeft, type PlanId } from "@/lib/billing";
-import { planTable, plansOffered } from "@/lib/plans";
+import { billingReady, effectivePlan, planOf, firstChargeAt, getBilling, seatsUsed, trialDaysLeft, type PlanId } from "@/lib/billing";
+import { lifetimeOf, plansOffered } from "@/lib/plans";
+import { storageUsed } from "@/lib/storage";
 import { brandUse, creditsOf, usageOf } from "@/lib/credits";
 import { MODELS, modelOf } from "@/lib/genRules";
 import { emailsOf, mailReady } from "@/lib/alerts";
@@ -78,7 +79,7 @@ async function brandsTab(ctx: Ctx): Promise<BrandsInfo> {
     listSignatures(ctx.workspaceId, ctx.brandIds).catch(() => null),
   ]);
   const [used, limits] =
-    PLANS[effectivePlan(ws)].brandLimits && credits
+    planOf(ws).brandLimits && credits
       ? await Promise.all([brandUse(ctx.workspaceId).catch(() => ({}) as Record<string, number>), db.from("brands").select("id, credit_limit").eq("workspace_id", ctx.workspaceId)])
       : [null, null];
   const perBrand = new Map<string, number>();
@@ -123,9 +124,23 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
   const names = Object.fromEntries(await Promise.all(people.map(async (id) => [id, (await emailsOf([id]).catch(() => []))[0] ?? null] as const)));
   const offered = plansOffered(ws);
   const id = effectivePlan(ws);
+  const life = lifetimeOf(ws);
+  const count = { count: "exact", head: true } as const;
+  const none = { count: 0 };
+  // What a lifetime plan's limits are measured against.
+  const [channels, x, brands, seats, bytes] = life
+    ? await Promise.all([
+        db.from("channels").select("id", count).eq("workspace_id", ctx.workspaceId).then(must),
+        db.from("channels").select("id", count).eq("workspace_id", ctx.workspaceId).eq("network", "x").then(must),
+        db.from("brands").select("id", count).eq("workspace_id", ctx.workspaceId).then(must),
+        seatsUsed(ctx.workspaceId),
+        storageUsed(ctx.workspaceId),
+      ])
+    : [none, none, none, 0, 0];
   return {
     plan: ws.plan,
-    own: { id, ...planTable(ws)[id] },
+    own: { id, ...planOf(ws) },
+    lifetime: life ? { name: life.name, used: { channels: channels.count ?? 0, x: x.count ?? 0, brands: brands.count ?? 0, people: seats, bytes } } : null,
     status: ws.plan_status,
     interval: ws.billing_interval,
     trialDays: trialDaysLeft(ws),

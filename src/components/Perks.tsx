@@ -92,7 +92,7 @@ export function LockedRow({ perk, label, className = "" }: { perk: PerkKey; labe
   );
 }
 
-const priced = (p: { planName: string; price: number }) => `Comes with ${p.planName}, $${p.price} a month`;
+const priced = (p: { planName: string; price: number | null }) => (p.price == null ? `Comes with ${p.planName}` : `Comes with ${p.planName}, $${p.price} a month`);
 
 function Peek({ perk, canUpgrade, onClose }: { perk: LockedPerk; canUpgrade: boolean; onClose: () => void }) {
   const router = useRouter();
@@ -196,7 +196,7 @@ export function MoreView() {
               <div className="min-w-0 flex-1">
                 <h2 id={`${p.id}-name`} className="flex items-baseline gap-2 text-[27px] leading-tight">
                   {p.name}
-                  <span className="font-sans text-[14px] font-normal tracking-normal text-muted tabular-nums">${p.price} a month</span>
+                  {p.price == null ? null : <span className="font-sans text-[14px] font-normal tracking-normal text-muted tabular-nums">${p.price} a month</span>}
                 </h2>
                 <p className="mt-1 text-[14px] text-muted">{p.line}</p>
               </div>

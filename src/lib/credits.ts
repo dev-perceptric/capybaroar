@@ -3,8 +3,7 @@ import { randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import { adminClient } from "./supabase/server";
 import { must, soft } from "./must";
-import { NO_AI, PLANS, effectivePlan, getBilling, monthStart, onTrial, stripe, stripeCustomer, type Billing, type PlanId } from "./billing";
-import { planTable } from "./plans";
+import { NO_AI, effectivePlan, getBilling, monthStart, onTrial, planOf, stripe, stripeCustomer, type Billing, type PlanId } from "./billing";
 import { ApiError } from "./api/input";
 import { emailsOf, sendEmail } from "./alerts";
 import { appUrl } from "./channels";
@@ -20,7 +19,8 @@ export type Spender = { workspaceId: string; userId: string | null; brandId: str
 /** What an action is: tool is the kind (image, video, audio, agent, rewrite, caption, reply, bio). */
 export type Spend = { tool: string; model?: string | null; postId?: string | null; note?: string | null };
 
-export type Credits = { plan: PlanId; ai: boolean; period: string; planTotal: number; planLeft: number; bought: number; left: number; /** Bought credits that wait for a plan with AI. */ waiting: number; refillAt: string | null };
+/** `plan`: the plan's id, or appsumo_1 to appsumo_4 for someone with only a lifetime one. */
+export type Credits = { plan: string; ai: boolean; period: string; planTotal: number; planLeft: number; bought: number; left: number; /** Bought credits that wait for a plan with AI. */ waiting: number; refillAt: string | null };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,7 +49,7 @@ const now = () => new Date();
 /** The period a workspace's plan credits are in, from its billing row. */
 export function periodOfBilling(ws: Billing, at = now()): PeriodInfo & { plan: PlanId } {
   const plan = effectivePlan(ws);
-  const { ai, aiCredits } = planTable(ws)[plan];
+  const { ai, aiCredits } = planOf(ws);
   const info = periodFor({ ai, credits: aiCredits, trial: onTrial(ws), anchor: ws.credit_anchor ?? ws.current_period_end ?? ws.created_at }, at);
   return { ...info, plan };
 }
@@ -65,7 +65,7 @@ async function ensurePlanCredits(workspaceId: string, ws: Billing) {
     const { data, error } = await adminClient().from("credit_entries").select("amount").eq("workspace_id", workspaceId).eq("bucket", "plan").eq("kind", "grant").eq("period", info.period);
     if (error) throw new Error(`Credits: ${error.message}`);
     const owed = grantOwed(info.total, (data ?? []).reduce((s, r) => s + Number(r.amount), 0));
-    if (owed > 0) await ledger("credit_grant", { ws: workspaceId, p_key: grantKey(info.period, info.total), p_bucket: "plan", p_period: info.period, p_amount: owed, p_expires: null, p_note: `${PLANS[info.plan].name} credits` });
+    if (owed > 0) await ledger("credit_grant", { ws: workspaceId, p_key: grantKey(info.period, info.total), p_bucket: "plan", p_period: info.period, p_amount: owed, p_expires: null, p_note: `${planOf(ws).name} credits` });
     granted.add(memo);
   }
   return info;
@@ -77,11 +77,11 @@ export async function creditsOf(workspaceId: string): Promise<Credits> {
   const info = await ensurePlanCredits(workspaceId, ws);
   const rows = await ledger<{ plan: number; bought: number }[]>("credit_left", { ws: workspaceId, p_period: info.period });
   const planLeft = Number(rows?.[0]?.plan ?? 0);
-  const ai = PLANS[info.plan].ai;
+  const ai = planOf(ws).ai;
   // Bought credits wait, unused, while the plan has no AI (they still end on their date).
   const all = Number(rows?.[0]?.bought ?? 0);
   const bought = ai ? all : 0;
-  return { plan: info.plan, ai, period: info.period, planTotal: info.total, planLeft, bought, left: planLeft + bought, waiting: all - bought, refillAt: info.refillAt };
+  return { plan: ws.plan === "free" && ws.appsumo_tier ? `appsumo_${ws.appsumo_tier}` : info.plan, ai, period: info.period, planTotal: info.total, planLeft, bought, left: planLeft + bought, waiting: all - bought, refillAt: info.refillAt };
 }
 
 /** Holds credits for an action that's starting. Without `partial` it holds all of `amount` or throws ApiError 402
@@ -89,7 +89,7 @@ export async function creditsOf(workspaceId: string): Promise<Credits> {
  *  the credits held. Holding again with the same key and seq returns the first hold. */
 export async function hold(sp: Spender, key: string, amount: number, spend: Spend, opts: { partial?: boolean; seq?: number } = {}): Promise<number> {
   const ws = await getBilling(sp.workspaceId);
-  if (!PLANS[effectivePlan(ws)].ai) throw new ApiError(402, "upgrade_required", NO_AI);
+  if (!planOf(ws).ai) throw new ApiError(402, "upgrade_required", NO_AI);
   const info = await ensurePlanCredits(sp.workspaceId, ws);
   const got = await ledger<number>(
     "credit_take",
@@ -245,9 +245,9 @@ export async function runAutoTopUps() {
 const refused = (e: unknown) => ["StripeCardError", "StripeInvalidRequestError"].includes((e as { type?: string } | null)?.type ?? "");
 
 async function autoTopUp(s: Stripe, workspaceId: string) {
-  const { data: ws } = must(await adminClient().from("workspaces").select("plan, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max, deleting_at").eq("id", workspaceId).single());
+  const { data: ws } = must(await adminClient().from("workspaces").select("plan, appsumo_tier, stripe_customer_id, stripe_subscription_id, auto_topup_pack, auto_topup_max, deleting_at").eq("id", workspaceId).single());
   const pack = packOf(ws?.auto_topup_pack);
-  if (!ws || !pack || ws.plan === "free" || !ws.stripe_customer_id || ws.deleting_at) return;
+  if (!ws || !pack || (ws.plan === "free" && !ws.appsumo_tier) || !ws.stripe_customer_id || ws.deleting_at) return;
   const [c, bought] = await Promise.all([creditsOf(workspaceId), autoThisMonth(workspaceId)]);
   if (!topUpDue({ pack: pack.credits, max: ws.auto_topup_max as number, left: c.left, boughtThisMonth: bought })) return;
   // One that was charged but never added (the answer was lost, or the ledger was down) comes first: no second charge.
@@ -345,7 +345,7 @@ export async function brandUse(workspaceId: string): Promise<Record<string, numb
 }
 
 export async function setBrandLimit(workspaceId: string, brandId: string, limit: number | null) {
-  if (!PLANS[effectivePlan(await getBilling(workspaceId))].brandLimits) throw new Error("Brand limits come with Agency");
+  if (!planOf(await getBilling(workspaceId)).brandLimits) throw new Error("Your plan doesn't include brand limits. Upgrade to use them.");
   if (limit != null && (!Number.isInteger(limit) || limit < 0 || limit > 10_000_000)) throw new Error("Enter a whole number of credits");
   const { error } = await adminClient().from("brands").update({ credit_limit: limit }).eq("id", brandId).eq("workspace_id", workspaceId);
   if (error) throw new Error(error.message);
@@ -354,7 +354,8 @@ export async function setBrandLimit(workspaceId: string, brandId: string, limit:
 export async function setAutoTopUp(workspaceId: string, pack: number | null, max: number) {
   if (pack != null && !AUTO_PACKS.some((p) => p.credits === pack)) throw new Error("Pick a pack");
   if (!Number.isInteger(max) || max < 1 || max > 10) throw new Error("Pick 1 to 10 a month");
-  if (pack != null && (await getBilling(workspaceId)).plan === "free") throw new Error("Automatic top-ups come with paid plans");
+  const ws = pack == null ? null : await getBilling(workspaceId);
+  if (ws?.plan === "free" && !ws.appsumo_tier) throw new Error("Automatic top-ups come with paid plans");
   const { error } = await adminClient().from("workspaces").update({ auto_topup_pack: pack, auto_topup_max: max }).eq("id", workspaceId);
   if (error) throw new Error(error.message);
 }

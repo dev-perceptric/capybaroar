@@ -7,6 +7,7 @@ import { adminClient } from "../supabase/server";
 import { must } from "../must";
 import { ALLOWED, MAX_BYTES, MAX_PDF, UPLOADS, makeThumb } from "../media";
 import { thumbable } from "../thumbRules";
+import { StorageFull, assertStorage } from "../storage";
 import { ApiError } from "./input";
 import { BlockedAddress, safeGet } from "./fetchSafe";
 import { nameFromUrl, sniffMime } from "./net";
@@ -87,6 +88,11 @@ export async function linkToMedia(workspaceId: string, userId: string | null, ur
     // Links people send take pictures and videos; files Capy made may also be audio.
     if (!mime || !(opts.place ? ALLOWED : UPLOADS).test(mime)) throw bad("The link isn't a JPG, PNG, GIF, WebP, MP4, MOV or PDF file");
     if (mime === "application/pdf" && size > MAX_PDF) throw new ApiError(413, "too_large", "PDFs are up to 100 MB");
+    // Files Capy made are paid for already, so they always fit: starting one checks for room (generations.ts).
+    if (!opts.place)
+      await assertStorage(workspaceId, size).catch((e) => {
+        throw e instanceof StorageFull ? new ApiError(402, "upgrade_required", e.message) : e;
+      });
     const fixed = opts.place?.(mime);
     const name = fixed?.name ?? nameFromUrl(res.url, mime);
     const path = fixed ? `${workspaceId}/${fixed.path}` : `${workspaceId}/${crypto.randomUUID()}-${name}`;

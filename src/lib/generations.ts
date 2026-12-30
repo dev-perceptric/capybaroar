@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { hostname } from "node:os";
 import { adminClient } from "./supabase/server";
 import { must } from "./must";
+import { StorageFull, assertStorage } from "./storage";
 import { linkToMedia } from "./api/upload";
 import { makeThumb } from "./media";
 import { ApiError } from "./api/input";
@@ -200,6 +201,10 @@ export async function startGeneration(sp: Spender, r: GenRequest): Promise<Start
   if (capy ? !process.env.ANTHROPIC_API_KEY : !aiReady()) throw new ApiError(503, "unavailable", "AI media isn't set up on this server");
   const workspaceId = sp.workspaceId;
   checkLimits(r, await usageOf(workspaceId));
+  // Checked before it costs credits. Its own size isn't known yet, so there only has to be some room.
+  await assertStorage(workspaceId, 1).catch((e) => {
+    throw e instanceof StorageFull ? new ApiError(402, "upgrade_required", e.message) : e;
+  });
   const db = adminClient();
   let imageUrl: string | null = null;
   if (r.sourceMediaId && !capy) {

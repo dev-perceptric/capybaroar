@@ -5,7 +5,7 @@ import { ANY_WORKSPACE } from "./supabase/guard";
 import { must } from "./must";
 import { appUrl, listChannels } from "./channels";
 import { linkCode } from "./composer";
-import { PLANS, effectivePlan, limitsOf, type Billing } from "./billing";
+import { limitsOf, planOf, type PlanWs } from "./billing";
 import { safeGet } from "./api/fetchSafe";
 import {
   BLOCK_NAMES,
@@ -266,7 +266,7 @@ export async function latestPosts(workspaceId: string, brandId: string, n = 12):
   return out;
 }
 
-type Ws = Pick<Billing, "plan" | "trial_ends_at">;
+type Ws = PlanWs;
 const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
 
 /**
@@ -276,7 +276,7 @@ const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ?
  */
 export const publicBio = cache(async (slug: string): Promise<{ page: BioPage; view: BioView; workspaceId: string; shareImage: string | null } | null> => {
   if (!SLUG.test(slug)) return null;
-  const { data, error } = await adminClient().from("bio_pages").select(`${COLS}, workspaces(plan, trial_ends_at)`).eq("slug", slug).setHeader(ANY_WORKSPACE, "1").maybeSingle();
+  const { data, error } = await adminClient().from("bio_pages").select(`${COLS}, workspaces(plan, trial_ends_at, old_plans_at, appsumo_tier)`).eq("slug", slug).setHeader(ANY_WORKSPACE, "1").maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) return null;
   const row = data as unknown as Row & { workspaces: Ws | Ws[] | null };
@@ -295,7 +295,7 @@ export const publicBio = cache(async (slug: string): Promise<{ page: BioPage; vi
       bio: page.bio,
       avatar: page.avatar_media_id ? media(page.avatar_media_id) : null,
       appearance: page.appearance,
-      badge: ws && PLANS[effectivePlan(ws)].bioBadgeOff ? page.badge : true,
+      badge: ws && planOf(ws).bioBadgeOff ? page.badge : true,
       blocks: page.blocks,
     },
     now,

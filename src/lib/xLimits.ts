@@ -13,15 +13,17 @@ import { X_LINK_CREDITS, sameMonth, xCost, xCredits } from "./xRules";
 // X's limits, the server side (xRules.ts says why). Scheduling checks there's room, so people hear about it while they
 // write. Sending checks again, one at a time in the database (x_take in 064), so nothing gets past it.
 
-const NO_PLAN = "Your trial has ended. Pick a plan to keep posting.";
+/** Why there are no X posts at all: no plan, or one without X (AppSumo Tier 1). */
+const none = (plan: { channels: number }) => (plan.channels ? "Your plan doesn't include X. Upgrade to post there." : "Your trial has ended. Pick a plan to keep posting.");
 const full = (max: number) => `Your plan has ${max.toLocaleString("en-US")} X posts a month, and they're all taken.`;
 
 /** Throws when these X posts wouldn't fit in the month they go out, or their links need more credits than there are.
  *  Posts already waiting count too. `except`: the post being saved again. */
 export async function assertXRoom(workspaceId: string, targets: { text: string; thread: ThreadPart[]; settings: Record<string, string> }[], at: Date, except?: string) {
   if (!targets.length) return;
-  const max = (await limitsOf(workspaceId)).xPosts;
-  if (!max) throw new Error(NO_PLAN);
+  const plan = await limitsOf(workspaceId);
+  const max = plan.xPosts;
+  if (!max) throw new Error(none(plan));
   const db = adminClient();
   const need = targets.map((t) => xCost(t.text, t.thread, t.settings)).reduce((a, b) => ({ posts: a.posts + b.posts, credits: a.credits + b.credits }));
   const month = monthStart(at).toISOString().slice(0, 10);
@@ -65,8 +67,9 @@ const keyOf = (t: TargetCtx, part: number) => `xlink:${t.id}:${part}`;
 /** Right before a post goes to X: takes its place in the month and holds a link's credits. Throws when there's no room. */
 export async function holdX(t: TargetCtx, part: number, text: string, settings: Record<string, string>) {
   if (t.network !== "x") return;
-  const max = (await limitsOf(t.workspaceId)).xPosts;
-  if (!max) throw new PostError(NO_PLAN);
+  const plan = await limitsOf(t.workspaceId);
+  const max = plan.xPosts;
+  if (!max) throw new PostError(none(plan));
   const { data: room } = must(await adminClient().rpc("x_take", { ws: t.workspaceId, tid: t.id, p_part: part, p_max: max }));
   if (!room) throw new PostError(full(max));
   const credits = xCredits(text, settings);
