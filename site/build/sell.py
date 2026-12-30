@@ -23,7 +23,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '10'  # bump when sell.css or sell.js change
+V = '11'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -117,6 +117,12 @@ def x_row(p):
     return row(net('x'), f"{many(p['xAccounts'], 'X account', 'X accounts')}, {p['xPosts']:,} X posts a month", 'Each post in a thread counts as one. A link in an X post takes 20 credits, because X charges more for those.', 'X accounts and posts')
 
 
+def ask():
+    """The foot of every plan card: every plan works from the person's own ChatGPT or Claude (api/mcp.ts)."""
+    logos = ''.join(f'<img src="/img/agents/logos/{x}.svg" alt="" width="22" height="22" loading="lazy">' for x in ('openai', 'claude'))
+    return f'<p class="sp-ask"><span>{logos}</span>Post from ChatGPT and Claude</p>'
+
+
 CUBES = {'creator': 1, 'pro': 3, 'agency': 10}  # the heap of blocks over each plan
 
 
@@ -135,6 +141,7 @@ def plan_cards():
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
 <ul class="sp-list">{x_row(p)}{''.join(row(*x) for x in has[p['id']])}</ul>
+{ask()}
 </article>'''
         below = p['name']
     packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))

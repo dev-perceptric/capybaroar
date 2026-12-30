@@ -100,6 +100,10 @@
 .sp-list>li>.ico{width:18px;height:18px;margin-top:2px;color:var(--gray)}
 .sp-list>li>.nl{margin:3px 0 0 1px}
 .sp-list>li>.ico:last-child{width:16px;height:16px;margin-top:3px;color:var(--ink)}
+.sp-list+.sp-ask{margin-top:auto}
+.sp-ask{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:var(--panel);box-shadow:var(--sh-chip);font-size:15px;font-weight:600;line-height:1.35}
+.sp-ask span{display:flex;flex:none;gap:8px}
+.sp-list:has(+.sp-ask){margin-bottom:28px}
 .sp-nets{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;list-style:none}
 .sp-nets .nl{width:17px;height:17px}
 .sp-i{width:18px;height:18px;margin-top:2px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px var(--faint);color:var(--gray);cursor:help}
