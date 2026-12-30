@@ -136,12 +136,10 @@ def more_rows():
         ],
         'pro': [
             ('i-link', 'Review links, no login needed', 'Send one link. Clients can approve a post, or tell you what to change.'),
-            ('i-user', 'Clients don&rsquo;t take a seat', 'People who only approve posts are free, and so is every teammate you add.'),
             ('i-mail', 'Reports that send themselves', 'Pick weekly or monthly, and who gets the email.'),
         ],
         'agency': [
             ('i-chart', 'Credits used by each brand', 'See what each client used, so it&rsquo;s easy to add to an invoice.'),
-            ('i-layers', 'A separate space for every client', 'Each one has its own channels, calendar, inbox, brand kit and reports.'),
         ],
     }
 
@@ -154,7 +152,7 @@ def compare():
         ('Accounts and people', [
             ('Connected accounts', 'Each profile or page you post to is one', num('accounts')),
             ('Brands', 'A separate space for each business or client', num('brands')),
-            ('People', 'Clients who only approve posts don&rsquo;t count', num('people')),
+            ('People', 'Everyone who signs in to work with you', num('people')),
             ('Roles, and access by brand', 'Choose who can edit, who can approve and which brands they see', every),
         ]),
         ('Posting', [
