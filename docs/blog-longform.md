@@ -95,7 +95,7 @@ button names, `*italic*`, `` `code` ``, `[links](/pricing)`. No HTML, no images,
 - We haven't tested other companies' tools by hand for these posts. Reviews say they're based on each tool's own site and pricing page. Never write "we tested", "in our tests", "our clients saw" or a made-up quote, customer or result.
 - An example can be invented when it's clearly an example: "Say you run a bakery".
 - Prices of other tools go in through `::pricing` or `::facts`. In the text you can repeat a price that's in `pricing.json`, with "a month" or "a year" and the billing.
-- Capybaroar has no free plan. It has a 14-day free trial with no card. Plans: Creator $29 (3 accounts), Pro $49 (5), Agency $99 (30) a month. AI made in Capybaroar is pay as you go, with no monthly credits. Numbers: `src/lib/plans.ts`.
+- Capybaroar has no free plan. It has a 14-day free trial with no card. Plans: Creator $29 (15 accounts), Pro $49 (40), Agency $99 (200) a month. AI made in Capybaroar is pay as you go, with no monthly credits. Numbers: `src/lib/plans.ts`.
 
 ## Our own products
 

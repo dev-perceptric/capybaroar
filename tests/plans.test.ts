@@ -1,4 +1,4 @@
-// The plans sold now, and the old ones customers keep. They prove: $29, $49 and $99 come with 3, 5 and 30 accounts and
+// The plans sold now, and the old ones customers keep. They prove: $29, $49 and $99 come with 15, 40 and 200 accounts and
 // no monthly credits, a workspace from before the change keeps every number it had, only a subscription started after it
 // moves to the new plans, and both tables have the same features (code that only asks about those reads one of them).
 import { test } from "node:test";
@@ -9,7 +9,7 @@ const AT = "2027-01-05T10:00:00Z";
 const IDS = Object.keys(PLANS) as PlanId[];
 
 test("three plans are sold, and there is no free one", () => {
-  assert.deepEqual(IDS.filter((id) => PLANS[id].sold).map((id) => [id, PLANS[id].price, PLANS[id].channels, PLANS[id].aiCredits]), [["creator", 29, 3, 0], ["pro", 49, 5, 0], ["agency", 99, 30, 0]]);
+  assert.deepEqual(IDS.filter((id) => PLANS[id].sold).map((id) => [id, PLANS[id].price, PLANS[id].channels, PLANS[id].aiCredits]), [["creator", 29, 15, 0], ["pro", 49, 40, 0], ["agency", 99, 200, 0]]);
   assert.equal(PLANS.free.channels, 0);
   assert.equal(PLANS.free.postsPerMonth, 0);
 });

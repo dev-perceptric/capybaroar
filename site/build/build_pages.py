@@ -899,7 +899,7 @@ ROLES = [['Owner', YES, YES, YES], ['Admin', YES, YES, YES], ['Editor', YES, NO,
 feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'every client and teammate',
         'Give each client their own space, and each person the right role.', 'sc-sched', [
     zrow('i-layers', 'Brands', 'A brand per client.', 'Nothing gets mixed up.', 'Each brand has its own channels, calendar, inbox and reports.',
-         ['Own channels, calendar and results', 'Saved channel groups, like All socials', 'Switch brands in one click', 'Pro has 5 brands, Agency has no limit'], rows_mock('Brands', 'i-layers', [
+         ['Own channels, calendar and results', 'Saved channel groups, like All socials', 'Switch brands in one click', 'Pro has 15 brands, Agency has no limit'], rows_mock('Brands', 'i-layers', [
              ('Leaf &amp; Loaf', ['instagram', 'facebook', 'tiktok'], '12 posts this week'), ('Northside Gym', ['instagram', 'youtube'], '8 posts this week'), ('Bloom Florist', ['pinterest', 'instagram'], '5 posts, 2 in review'), ('Lakeview Dental', ['facebook', 'linkedin'], '3 posts this week')])),
     zrow('i-users', 'Team', 'The right access', 'for each person.', 'Owners and admins run the workspace, and editors write posts.',
          ['Owners, admins, editors and clients', 'Editors limited to their brands on Agency', 'Clients approve without taking a seat', 'Unlimited seats on Pro and Agency'], rows_mock('Team', 'i-users', [
@@ -908,7 +908,7 @@ feature('/brands-and-teams', 'teams', 'Brands and teams', 'One workspace,', 'eve
            table(['Role', 'Write and schedule', 'Approve posts', 'Connect channels and invite'], ROLES, 'What each role can do'), gray=True),
    ('Every client,', 'one workspace.'), [
     ('What is a brand?', 'A client or business in your workspace, with its own channels, calendar, inbox and reports.'),
-    ('How many brands and seats do I get?', 'Creator has 1 brand and 3 seats. Pro has 5 brands and unlimited seats. Agency has no brand limit and unlimited seats.'),
+    ('How many brands and seats do I get?', 'Creator has 5 brands and 5 seats. Pro has 15 brands and unlimited seats. Agency has no brand limit and unlimited seats.'),
     ('Do clients take a seat?', 'Clients who only approve posts don\'t need a seat. They can also approve from a review link without an account.'),
     ('Can I limit an editor to some brands?', 'Yes, on Agency.'),
 ], 'Social media management for teams and agencies | Capybaroar',

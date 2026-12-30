@@ -259,7 +259,7 @@ Q_PAYG = ('What does pay as you go mean?', 'Writing with your own AI costs nothi
 Q_FREE = ('Is there a free plan?', f'No. You get 14 days free without a card. After that, plans start at ${PLANS[0]["price"]} a month.')
 Q_CANCEL = ('Can I cancel anytime?', 'Yes, from Settings, Billing. Your plan stays active to the end of the period you paid for.')
 Q_ACCOUNT = ('What counts as a connected account?', 'One profile or page you post to: an Instagram account, a Facebook Page, a LinkedIn profile and so on.')
-Q_MORE = ('What else is different between plans?', 'People, brands and approvals. Creator has 1 brand and 3 people. Pro has 5 brands, unlimited people, client approvals and reports. Agency has unlimited brands, and reports with your own logo.')
+Q_MORE = ('What else is different between plans?', 'People, brands and approvals. Creator has 5 brands and 5 people. Pro has 15 brands, unlimited people, client approvals and reports. Agency has unlimited brands, and reports with your own logo.')
 Q_STATS = ('Which networks have analytics?', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon. TikTok, Discord, Telegram and WordPress don&rsquo;t send us post numbers.')
 
 HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_PAYG, Q_CANCEL]

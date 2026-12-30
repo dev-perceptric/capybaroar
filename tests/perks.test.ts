@@ -59,7 +59,7 @@ test("the sidebar's line names two and counts the rest", () => {
 });
 
 test("the plans sold now: Solo never shows, and no monthly credits are promised", () => {
-  assert.deepEqual(shown("free", NOW), { creator: ["ai", "posts", "badge", "team"], pro: PRO, agency: ["channels", ...AGENCY] });
-  assert.deepEqual(plansAhead(NOW, "creator").map((p) => p.line), ["5 channels, unlimited team", "30 channels, unlimited team"]);
+  assert.deepEqual(shown("free", NOW), { creator: ["ai", "posts", "badge", "team", "channels", "brands"], pro: ["reports", "approvals"], agency: AGENCY });
+  assert.deepEqual(plansAhead(NOW, "creator").map((p) => p.line), ["40 channels, unlimited team", "200 channels, unlimited team"]);
   assert.deepEqual(plansAhead(NOW, "agency"), []);
 });

@@ -107,7 +107,8 @@ test("without a Free plan to fall back to, the trial emails say to pick a plan",
   const ending = endingMail({ days: 3, ends: new Date("2026-12-02T12:00:00Z"), channels: 5, free: false, url }, foot);
   const over = overMail({ cols: ["Creator", "Pro", "Agency"], rows: [], pick: 1, price: 49, url, stayUrl: null }, foot);
   assert.match(ending.text, /Pick a plan to keep posting\. Plans start at \$29 a month\./);
-  assert.match(ending.html, /More than 3 channels \(you have 5\)/);
+  assert.match(ending.html, /More than 15 channels/);
+  assert.doesNotMatch(ending.html, /you have 5/);
   assert.match(over.text, /Pick a plan to keep posting\. Nothing was deleted\./);
   for (const m of [ending, over]) assert.doesNotMatch(m.html + m.text, /on Free|Free doesn/);
   assert.match(all.over.html, /Stay on Free/);

@@ -19,9 +19,9 @@ export const PLANS: Record<PlanId, Plan> = {
   free: { name: "No plan", sold: false, price: 0, yearly: 0, members: 1, brands: 1, channels: 0, postsPerMonth: 0, ai: false, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: false },
   // Not sold. Here so a subscription moved to it in Stripe never gets more than Creator.
   solo: { name: "Solo", sold: false, price: 15, yearly: 144, members: 1, brands: 1, channels: 3, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  creator: { name: "Creator", sold: true, price: 29, yearly: 276, members: 3, brands: 1, channels: 3, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
-  pro: { name: "Pro", sold: true, price: 49, yearly: 468, members: null, brands: 5, channels: 5, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
-  agency: { name: "Agency", sold: true, price: 99, yearly: 948, members: null, brands: null, channels: 30, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
+  creator: { name: "Creator", sold: true, price: 29, yearly: 276, members: 5, brands: 5, channels: 15, postsPerMonth: null, ai: true, aiCredits: 0, approvals: false, brandLimits: false, reports: false, whiteLabel: false, bioBadgeOff: true },
+  pro: { name: "Pro", sold: true, price: 49, yearly: 468, members: null, brands: 15, channels: 40, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: false, reports: true, whiteLabel: false, bioBadgeOff: true },
+  agency: { name: "Agency", sold: true, price: 99, yearly: 948, members: null, brands: null, channels: 200, postsPerMonth: null, ai: true, aiCredits: 0, approvals: true, brandLimits: true, reports: true, whiteLabel: true, bioBadgeOff: true },
 };
 
 /** The plans from before 061_new_plans.sql. Workspaces from that time keep them, and customers who pay can still move
@@ -30,8 +30,8 @@ export const PLANS: Record<PlanId, Plan> = {
 export const OLD_PLANS: Record<PlanId, Plan> = {
   free: { ...PLANS.free, name: "Free", channels: 3, postsPerMonth: 30 },
   solo: { ...PLANS.solo, sold: true, channels: 5, aiCredits: 300 },
-  creator: { ...PLANS.creator, channels: 10, aiCredits: 1000 },
-  pro: { ...PLANS.pro, channels: 30, aiCredits: 2500 },
+  creator: { ...PLANS.creator, members: 3, brands: 1, channels: 10, aiCredits: 1000 },
+  pro: { ...PLANS.pro, brands: 5, channels: 30, aiCredits: 2500 },
   agency: { ...PLANS.agency, channels: 100, aiCredits: 8000 },
 };
 
