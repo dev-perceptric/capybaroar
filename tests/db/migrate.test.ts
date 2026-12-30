@@ -25,11 +25,13 @@ const run = () => {
 before(() => {
   dir = mkdtempSync(join(tmpdir(), "migrations-"));
   cpSync(join(root, "supabase/migrations"), dir, { recursive: true });
-  // The test database as it is, in a copy of its own: at 62 by schema_version, like the live one.
+  // The test database in a copy of its own, set back to 62, where the live one was when this was turned on.
   q(`create database ${DB}`, "postgres");
   const copy = spawnSync("bash", ["-c", `set -o pipefail; pg_dump -h 127.0.0.1 -p ${PORT} -U postgres -s postgres | ${psql(DB)} -X -q`], { encoding: "utf8" });
   assert.equal(copy.status, 0, copy.stderr);
   q("drop function public.credit_settle(uuid, text, int, text, uuid)");
+  q("drop function public.x_take(uuid, uuid, int, int); drop table public.x_posts");
+  q("create or replace function public.schema_version() returns int language sql immutable as 'select 62'");
 });
 after(() => {
   q(`drop database if exists ${DB} with (force)`, "postgres");
@@ -39,9 +41,11 @@ after(() => {
 test("the first run notes what was run by hand and runs only what's newer", () => {
   const r = run();
   assert.equal(r.code, 0, r.out);
-  assert.equal(q("select string_agg(file, ',') from deploys.migrations where not by_hand and file < '064'"), "063_credit_settle");
+  assert.equal(q("select string_agg(file, ',' order by file) from deploys.migrations where not by_hand and file < '065'"), "063_credit_settle,064_x_posts");
   assert.equal(q("select count(*) from pg_proc where proname = 'credit_settle'"), "1");
-  assert.ok(Number(q("select public.newest_migration()")) >= 63);
+  assert.ok(Number(q("select public.newest_migration()")) >= 64);
+  assert.ok(Number(q("select public.schema_version()")) >= 64);
+  assert.equal(q("select to_regclass('public.x_posts') is not null and has_function_privilege('service_role', 'public.x_take(uuid, uuid, int, int)', 'execute') and not has_function_privilege('anon', 'public.x_take(uuid, uuid, int, int)', 'execute')"), "t");
   assert.equal(q("select has_function_privilege('anon', 'public.newest_migration()', 'execute') and not has_schema_privilege('anon', 'deploys', 'usage')"), "t");
 });
 

@@ -31,4 +31,7 @@ end $$;
 revoke all on function public.x_take(uuid, uuid, int, int) from public, anon, authenticated;
 grant execute on function public.x_take(uuid, uuid, int, int) to service_role;
 
+-- The app can't send to X without this file, so a release waits until it's in (ops/check-db.sh).
+create or replace function public.schema_version() returns int language sql immutable as $$ select 64 $$;
+
 notify pgrst, 'reload schema';
