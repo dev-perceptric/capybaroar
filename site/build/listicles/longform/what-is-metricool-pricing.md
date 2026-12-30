@@ -81,19 +81,19 @@ If you want to ask Claude or ChatGPT about your numbers, you can do that on any 
 
 ## Metricool vs Capybaroar Pricing
 
-Metricool costs less in most of these cases, and most clearly when you have several small brands. Capybaroar charges a flat price for a number of channels, where a channel is one connected account, and it can come out lower for one business with 3 accounts that posts to X. Here are both at the yearly rate, a month:
+Metricool costs a little less if you skip X and approvals, and Capybaroar costs less if you need either of them. Capybaroar charges a flat price for a number of channels, where a channel is one connected account. Here are both at the yearly rate, a month:
 
 | Your situation | Metricool | Capybaroar |
 |---|---|---|
 | 1 business, 3 accounts, LinkedIn included | $20 | $23 (Creator) |
 | The same, with one of them on X | $30 | $23 (Creator) |
-| 1 business, 5 accounts, with one on X | $30 | $39 (Pro) |
-| 5 small brands, 3 accounts each | $20 | $79 (Agency) |
-| 12 brands with approvals | $53 | $79 (Agency) |
+| 1 business, 5 accounts, with one on X | $30 | $23 (Creator) |
+| 5 small brands, 3 accounts each | $20 | $23 (Creator) |
+| 12 brands with approvals | $53 | $39 (Pro, up to 40 accounts) |
 
-Metricool also has a free plan and we don't, only a 14-day trial that needs no card. Our prices are all on the [pricing page](/pricing).
+X has a limit with us, too: Creator covers one X account and 100 X posts a month, and Pro covers three and 300. Metricool also has a free plan and we don't, only a 14-day trial that needs no card. Our prices are all on the [pricing page](/pricing).
 
-::capy analytics | LinkedIn and X without an add-on | Connect up to three accounts on Creator, X and LinkedIn included, and see which posts did best on the networks that share their numbers. | /social-media-analytics | See the analytics
+::capy analytics | LinkedIn and X without an add-on | Connect up to 15 accounts on Creator, LinkedIn and one X account included, and see which posts did best on the networks that share their numbers. | /social-media-analytics | See the analytics
 
 ::product claritia | If your social posts mostly point people to a newsletter or a sign-up form, it may be easier to plan the emails and the forms in one place too.
 

@@ -64,7 +64,7 @@ Scheduling tools publish your posts on time, and file libraries keep the photos 
 
 A scheduler publishes your posts at times you set, on several networks, from one calendar. You can write everything on Monday and get on with your week. It's also where many teams check each other's work before it goes live.
 
-[Buffer](https://buffer.com) is free for 3 channels, with 10 scheduled posts on each. Capybaroar, which we make, starts at $29 a month for 3 channels and has a 14-day trial with no card. If you only post on one network, its own free scheduler may be enough. We compare the two ways of working in [one calendar or five native schedulers](/blog/why-one-content-calendar-beats-five-native-schedulers).
+[Buffer](https://buffer.com) is free for 3 channels, with 10 scheduled posts on each. Capybaroar, which we make, starts at $29 a month for 15 channels and has a 14-day trial with no card. If you only post on one network, its own free scheduler may be enough. We compare the two ways of working in [one calendar or five native schedulers](/blog/why-one-content-calendar-beats-five-native-schedulers).
 
 ### 5. File libraries for photos and videos
 

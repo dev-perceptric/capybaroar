@@ -72,17 +72,17 @@ A good rule is to pay monthly until you've been through one full month with real
 
 ## Pallyy vs Capybaroar Pricing
 
-Pallyy costs less for most freelancers who work alone, and Capybaroar tends to cost less once you have a team. Both have flat prices, but we count connected accounts (channels) where Pallyy counts clients. On monthly billing:
+Pallyy costs a little less for most freelancers who work alone, and Capybaroar tends to cost less once you have a team. Both have flat prices, but we count connected accounts (channels) where Pallyy counts clients. On monthly billing:
 
 | Your situation | Pallyy | Capybaroar |
 |---|---|---|
-| 1 brand, 4 accounts, just you | $25 | $49 |
+| 1 brand, 4 accounts, just you | $25 | $29 |
 | 3 clients with 5 accounts in all, approvals, just you | $45 | $49 |
 | 5 clients with one account each, 2 people, approvals and reports | $99 | $49 |
-| 5 clients with 15 accounts in all, 2 people, approvals and reports | $99 | $99 |
-| 10 clients with up to 30 accounts in all, 5 people | $119 | $99 |
+| 5 clients with 15 accounts in all, 2 people, approvals and reports | $99 | $49 |
+| 10 clients with up to 30 accounts in all, 5 people | $119 | $49 |
 
-Pallyy also covers Google Business Profile and answers Instagram and Facebook messages, and Capybaroar does neither today. The price gap for teams comes from our Pro and Agency plans having unlimited members. It helps to check your own total, since our Pro plan stops at 5 accounts and 5 brands, and Agency stops at 30 accounts. The full list is on our [pricing page](/pricing).
+Pallyy also covers Google Business Profile and answers Instagram and Facebook messages, and Capybaroar does neither today. The price gap for teams comes from our Pro and Agency plans having unlimited members. It helps to check your own total, since our Pro plan stops at 40 accounts and 15 brands, and Agency stops at 200 accounts. The full list is on our [pricing page](/pricing).
 
 ::capy approvals | Unlimited team members for one price | From Pro up, members are unlimited, and clients approve posts from a link without taking a seat. | /post-approval | See how approvals work
 

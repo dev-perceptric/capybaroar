@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'inbox', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a small business, its inbox puts comments, replies, mentions and messages from your channels in one list, so you answer from one screen. Ask for a suggested reply and you get a draft that reads the whole thread, which you edit, send and mark done. A count in the sidebar shows when something new comes in, and you can like good comments or hide spam where the network allows it. The inbox comes with every plan, and Creator costs $29 a month for 3 channels.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a small business, its inbox puts comments, replies, mentions and messages from your channels in one list, so you answer from one screen. Ask for a suggested reply and you get a draft that reads the whole thread, which you edit, send and mark done. A count in the sidebar shows when something new comes in, and you can like good comments or hide spam where the network allows it. The inbox comes with every plan, and Creator costs $29 a month for 15 channels.</p>',
          'pros': ['<a href="/social-media-inbox">One inbox</a> for comments, mentions and messages',
                   'Suggested replies that read the whole thread',
                   'A count in the sidebar for anything new',

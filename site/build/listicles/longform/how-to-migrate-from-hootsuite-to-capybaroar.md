@@ -40,7 +40,7 @@ If your team spends its day in direct messages or listening (watching what peopl
 
 ### Hootsuite and Capybaroar pricing compared
 
-The price is often what starts this conversation. Hootsuite charges per person, from $99 a month each on the Standard plan with yearly billing, and team approvals come with Advanced at $399. Capybaroar's Pro plan is $49 a month, or $39 if you pay yearly, with unlimited members and 5 channels, and Agency has 30 channels for $99. You can see more in [what Hootsuite costs](/blog/what-is-hootsuite-pricing).
+The price is often what starts this conversation. Hootsuite charges per person, from $99 a month each on the Standard plan with yearly billing, and team approvals come with Advanced at $399. Capybaroar's Pro plan is $49 a month, or $39 if you pay yearly, with unlimited members and 40 channels, and Agency has 200 channels for $99. You can see more in [what Hootsuite costs](/blog/what-is-hootsuite-pricing).
 
 ## Week 1: How to Set Up Capybaroar Before You Leave Hootsuite
 
@@ -105,7 +105,7 @@ Look in your planner for an export option first. At the time of writing, we coul
 No, and we'd keep it running until your last channel has moved. Most networks let you connect the same account to more than one tool.
 
 ### Does every team member need a paid seat in Capybaroar?
-On Pro and Agency, no. Members are unlimited there, and clients who only approve never count. Creator has room for 3 members.
+On Pro and Agency, no. Members are unlimited there, and clients who only approve never count. Creator has room for 5 members.
 
 ### What happens to the content library I built in Hootsuite?
 Download the files you want to keep and upload them to **Media** in Capybaroar, several at a time. Clear file names help, because that's how you'll search for them later.

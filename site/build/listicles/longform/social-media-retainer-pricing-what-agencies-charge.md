@@ -77,7 +77,7 @@ It's easy to forget the changes, the report and the call. In this example they a
 
 ### Add the cost of your social media tools
 
-Software is a small cost, and it's easy to leave out. Your scheduler, design app and storage are shared between clients, so divide the total by the number of clients you have. Capybaroar's own Agency plan, for example, is $99 a month with unlimited brands and up to 30 connected channels. With ten clients that's under $10 each. You can see what each plan holds on our [pricing page](/pricing).
+Software is a small cost, and it's easy to leave out. Your scheduler, design app and storage are shared between clients, so divide the total by the number of clients you have. Capybaroar's own Agency plan, for example, is $99 a month with unlimited brands and up to 200 connected channels. With ten clients that's under $10 each. You can see what each plan holds on our [pricing page](/pricing).
 
 ## Retainer Pricing Models: Packages vs Custom Quotes
 

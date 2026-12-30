@@ -91,7 +91,7 @@ SocialBee's biggest pro is that good posts keep working for you, and its biggest
 
 Both tools can repeat your posts, and SocialBee's version goes further because it has categories and different versions of a post. In Capybaroar you press **Evergreen** on a post that's already out, and choose how often it returns, from every week to every 26 weeks. It comes back as an exact copy in the next free slot of your [queue](/posting-queue).
 
-If most of your posts are made to be repeated, SocialBee is the better tool. If you repeat a handful and write the rest fresh with other people, ours may suit you more: $29 a month covers 3 channels and 3 people, and $49 covers 5 channels and as many people as you like. For one person with 5 accounts, SocialBee costs less. Capybaroar has no phone app at all, so if you need a good one, you may want to look at a third tool.
+If most of your posts are made to be repeated, SocialBee is the better tool. If you repeat a handful and write the rest fresh with other people, ours may suit you more: $29 a month covers 15 channels and 5 people, and $49 covers 40 channels and as many people as you like. For one person with 5 accounts, the two start at the same price. Capybaroar has no phone app at all, so if you need a good one, you may want to look at a third tool.
 
 ::capy agent | Fresh posts for the weeks in between | Tell the AI agent what's happening at your business this week, and it drafts posts for your calendar that you can read and change. | /ai-social-media-agent | Meet the agent
 

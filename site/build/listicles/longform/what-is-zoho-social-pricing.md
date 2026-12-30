@@ -87,7 +87,7 @@ Plans are counted in brands and channels, and the page doesn't say whether one b
 
 ## Zoho Social vs Capybaroar Pricing
 
-Zoho Social costs less for one person with one brand, and Capybaroar can cost less once you have several small brands.
+Zoho Social costs less for one person with one brand, and Capybaroar costs less once you have several brands.
 
 ::facts zoho, capybaroar
 
@@ -98,11 +98,11 @@ Using yearly rates for both, this is how the cost compares:
 | 1 person, 1 brand, up to 3 channels | $10 a month | $23 a month |
 | 3 people, 1 brand, up to 5 channels, approvals | $40 a month | $39 a month |
 | 3 people, 3 brands, up to 5 channels in all, approvals | $79 a month | $39 a month |
-| 3 people, 3 brands, up to 30 channels in all, approvals | $79 a month | $79 a month |
+| 3 people, 3 brands, up to 30 channels in all, approvals | $79 a month | $39 a month |
 
-With one brand, Zoho has the edge if you use its CRM, need WhatsApp or Google Business Profile, or want a phone app. With several [brands](/brands-and-teams), a flat plan can cost a good deal less if each one has only a channel or two, because Capybaroar's Pro covers 5 brands and any number of people. Every plan of ours also has an AI agent that drafts your week, and you pay for that as you go.
+With one brand, Zoho has the edge if you use its CRM, need WhatsApp or Google Business Profile, or want a phone app. With several [brands](/brands-and-teams), a flat plan can cost a good deal less, because Capybaroar's Pro covers 15 brands, 40 channels and any number of people. Every plan of ours also has an AI agent that drafts your week, and you pay for that as you go.
 
-::capy calendar | Five brands on one plan | Pro gives each brand its own channels, calendar and approval link, at one price for the whole team. | /pricing | See what Pro includes
+::capy calendar | 15 brands on one plan | Pro gives each brand its own channels, calendar and approval link, at one price for the whole team. | /pricing | See what Pro includes
 
 ::product claritia | If you're comparing prices for social posts and a newsletter at the same time, it's worth seeing both jobs in one place.
 

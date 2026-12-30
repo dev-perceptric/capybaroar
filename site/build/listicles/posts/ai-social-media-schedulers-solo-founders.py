@@ -51,7 +51,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'agent', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo founder, one message can become a week of LinkedIn and X posts, each written to fit that network. AI Studio turns your text into a LinkedIn carousel PDF, an X poll or a thread, and a brand kit keeps every post in your voice. Creator costs $29 a month for 3 channels with the queue and MCP, and the agent is pay as you go. That makes it a strong fit for founders who want every social channel in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo founder, one message can become a week of LinkedIn and X posts, each written to fit that network. AI Studio turns your text into a LinkedIn carousel PDF, an X poll or a thread, and a brand kit keeps every post in your voice. Creator costs $29 a month for 15 channels with the queue and MCP, and the agent is pay as you go. That makes it a strong fit for founders who want every social channel in one calendar.</p>',
          'pros': ['<a href="/ai-social-media-agent">AI agent</a> writes a week of posts',
                   '<a href="/linkedin-post-scheduler">LinkedIn</a> and <a href="/x-post-scheduler">X</a> posts fit to each network',
                   '<a href="/ai-studio">Carousels, threads and polls</a> from your text',

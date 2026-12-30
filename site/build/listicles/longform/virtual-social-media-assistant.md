@@ -89,7 +89,7 @@ When something is unclear: [ask me by message / leave a note and carry on]
 I'll look at everything before it goes out until: [date]
 ::end
 
-The date in the last line helps both sides, since your assistant can see that the checking is temporary. On Capybaroar's Pro plan ($49 a month) you can turn on [post approval](/post-approval) for those weeks, so an editor's posts wait for your yes. If you don't need that, Creator at $29 a month has 3 seats, which gives your assistant a login of their own.
+The date in the last line helps both sides, since your assistant can see that the checking is temporary. On Capybaroar's Pro plan ($49 a month) you can turn on [post approval](/post-approval) for those weeks, so an editor's posts wait for your yes. If you don't need that, Creator at $29 a month has 5 seats, which gives your assistant a login of their own.
 
 ## How to Give an Assistant Safe Access to Your Accounts
 

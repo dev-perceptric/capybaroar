@@ -101,7 +101,7 @@ A B2B team usually needs a shared social media tool when two people edit the sam
 
 Capybaroar is our own tool, and it covers the middle of this framework: one [calendar](/social-media-calendar) for everyone, a queue for your repeating formats, and an inbox for comments on your company Page and other channels. There are limits to know about. The inbox doesn't include comments on personal LinkedIn profiles, and approvals have a single step, so Capybaroar won't suit a company where legal and then compliance have to sign off in turn.
 
-The Creator plan at $29 a month has three seats. Pro at $49 has unlimited seats and adds [approvals](/post-approval), which is usually what a growing team is after.
+The Creator plan at $29 a month has five seats. Pro at $49 has unlimited seats and adds [approvals](/post-approval), which is usually what a growing team is after.
 
 ::capy approvals | Approvals for posts by your team | On Capybaroar's Pro plan, posts from your editors wait for a yes. You or a client can approve, or say what to change, and approved posts go out at the time you planned. | /post-approval | See approvals
 

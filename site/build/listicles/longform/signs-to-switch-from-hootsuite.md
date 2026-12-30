@@ -80,7 +80,7 @@ If you switch from Hootsuite to Capybaroar, you gain a lower price for teams and
 
 ::facts hootsuite, capybaroar
 
-Capybaroar's plans cover everyone together: three people and 3 channels are $29 a month in total, approvals with unlimited people and 5 channels come with Pro at $49, and Agency has 30 channels for $99. Its Inbox is simpler than Hootsuite's. It handles comments on seven networks, though private messages only work for Mastodon so far, and you can't assign a message to a colleague.
+Capybaroar's plans cover everyone together: five people and 15 channels are $29 a month in total, approvals with unlimited people and 40 channels come with Pro at $49, and Agency has 200 channels for $99. Its Inbox is simpler than Hootsuite's. It handles comments on seven networks, though private messages only work for Mastodon so far, and you can't assign a message to a colleague.
 
 If you have three channels or fewer and want to spend nothing, Buffer's free plan may suit you better than either of us. Our list of [Hootsuite alternatives](/blog/hootsuite-alternatives) covers more options with prices.
 

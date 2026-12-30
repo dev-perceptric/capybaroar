@@ -92,7 +92,7 @@ A few details are worth knowing before you cancel anything:
 - In a shared planner, you can move or delete a post [only if you own the design](https://www.canva.com/help/reschedule-delete-edit-scheduled-posts/). That gets awkward on a day when your designer is ill.
 - We found no comment inbox and no detailed social results on Canva's pricing page.
 
-So if part of your work is answering comments, comparing results or getting a client's yes on the caption as well as the picture, you'll probably want a scheduler next to it. Capybaroar is our own, so keep that in mind as you compare. Our [plans](/pricing) include Creator, at $29 a month for 3 people and 3 channels, and Pro, at $49 with approvals and unlimited seats.
+So if part of your work is answering comments, comparing results or getting a client's yes on the caption as well as the picture, you'll probably want a scheduler next to it. Capybaroar is our own, so keep that in mind as you compare. Our [plans](/pricing) include Creator, at $29 a month for 5 people and 15 channels, and Pro, at $49 with approvals and unlimited seats.
 
 Say two of your three paid Canva seats exist only so that people can schedule and look at the calendar. You could keep one Canva Pro seat and give everybody a place in Capybaroar, which comes to $18 plus $29 a month, compared with $75. If all three of them design, Canva Business is the better buy, and you might not need us at all.
 

@@ -143,4 +143,4 @@ We haven't found a rule against sharing your own work in several places. The ori
 Yes. Open the post from the calendar any time before it goes out, pick the channel in **Text for** and edit it. After it's published, some networks allow text changes and others, such as Instagram and X, don't.
 
 ### Which Capybaroar plan do I need to schedule to every channel?
-Any of them. Per-channel text, settings and previews come with [every plan](/pricing), starting with Creator at $29 a month for 3 channels.
+Any of them. Per-channel text, settings and previews come with [every plan](/pricing), starting with Creator at $29 a month for 15 channels.

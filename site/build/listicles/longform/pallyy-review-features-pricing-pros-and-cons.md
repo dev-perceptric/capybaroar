@@ -91,7 +91,7 @@ Pallyy has the better inbox for client work today, and Capybaroar is stronger wh
 
 Our inbox handles comments and mentions, but messages only from Mastodon, and it doesn't touch reviews. If answering Instagram messages for clients is part of what you sell, Pallyy is the better choice.
 
-Capybaroar makes more sense when writing the posts takes most of your week, or when several people work on them. Its agent drafts a week from one message, and members are unlimited from Pro at $49 a month. It also reaches places Pallyy doesn't list, such as Mastodon, Discord, Telegram and WordPress. If you go this way, check that your clients fit within [5 channels and 5 brands](/pricing), which is where Pro ends, or 30 channels on Agency at $99.
+Capybaroar makes more sense when writing the posts takes most of your week, or when several people work on them. Its agent drafts a week from one message, and members are unlimited from Pro at $49 a month. It also reaches places Pallyy doesn't list, such as Mastodon, Discord, Telegram and WordPress. If you go this way, check that your clients fit within [40 channels and 15 brands](/pricing), which is where Pro ends, or 200 channels on Agency at $99.
 
 ::capy agent | Drafts that sound like each client | Save a voice and a list of words to avoid for each brand, then ask the agent for a week of drafts you can edit and send for approval. | /brands-and-teams | See brands and teams
 

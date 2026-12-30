@@ -88,12 +88,12 @@ Hootsuite has the highest starting price of these five tools, partly because it 
 | Hootsuite | $99, billed yearly | Each user |
 | Sprout Social | $79, billed yearly | Each seat |
 | Agorapulse | $79 | Each user |
-| Capybaroar | $29 | The whole plan, with 3 channels and 3 people |
+| Capybaroar | $29 | The whole plan, with 15 channels and 5 people |
 | Buffer | $5, billed yearly | Each channel |
 
 Each tool counts people and accounts differently, so treat this as a first look. Buffer, for example, comes to $50 a month for 10 channels. Our list of [Hootsuite alternatives](/blog/hootsuite-alternatives) goes through them one by one.
 
-With Capybaroar, the clearest difference is for teams. Three people and 3 channels cost $29 a month in total. Our [Pro plan](/pricing) is $49 with unlimited people, 5 channels, and approvals included, and Agency is $99 for up to 30 channels. In exchange, you give up quite a lot on the listening side: we don't track competitors or brand mentions across the web, and our inbox handles comments far better than private messages.
+With Capybaroar, the clearest difference is for teams. Five people and 15 channels cost $29 a month in total. Our [Pro plan](/pricing) is $49 with unlimited people, 40 channels, and approvals included, and Agency is $99 for up to 200 channels. In exchange, you give up quite a lot on the listening side: we don't track competitors or brand mentions across the web, and our inbox handles comments far better than private messages.
 
 ::capy approvals | Approvals without a price per person | Your team or a client can approve a post from a link, and everyone on the team is covered by the same $49 a month. | /post-approval | See how approvals work
 

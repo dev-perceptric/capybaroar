@@ -104,7 +104,7 @@ You can design a week of posts in Adobe Express, save the files, and book them i
 
 ::tool instagram-post-size | Instagram post size guide | See each shape before you design, and crop a picture to fit.
 
-Capybaroar handles that last step. You can connect 3 accounts on the $29 plan, 5 on the $49 plan and 30 on the $99 plan, and several of them can be Instagram profiles if that's what your clients have. Capybaroar can also draw brand graphics from your own words and colors on [every plan](/pricing), and you pay for those as you go. It won't replace a full design app, so keep Express or Canva for anything detailed.
+Capybaroar handles that last step. You can connect 15 accounts on the $29 plan, 40 on the $49 plan and 200 on the $99 plan, and several of them can be Instagram profiles if that's what your clients have. Capybaroar can also draw brand graphics from your own words and colors on [every plan](/pricing), and you pay for those as you go. It won't replace a full design app, so keep Express or Canva for anything detailed.
 
 ::capy composer | Schedule your Adobe Express designs | Drop your design in once, change the wording for each network, and see how it will look on a phone before it goes out. | /social-media-scheduler | See how scheduling works
 

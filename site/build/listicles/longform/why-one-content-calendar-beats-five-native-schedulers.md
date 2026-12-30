@@ -86,7 +86,7 @@ A good content calendar tool posts to all your networks and warns you about prob
 - The price still works if you add two more channels
 ::end
 
-[Capybaroar](/social-media-scheduler), which is our own tool, is built around that list. You write a post once, pick your channels, and use **Text for** to give one of them its own words. The checks run before you can press **Schedule**, and failed posts turn red on the calendar and send an email to your owners and admins. Capybaroar costs $29 a month for 3 channels, so you can weigh that against the time you spend going from app to app. There's no free plan, but the 14-day trial doesn't need a card.
+[Capybaroar](/social-media-scheduler), which is our own tool, is built around that list. You write a post once, pick your channels, and use **Text for** to give one of them its own words. The checks run before you can press **Schedule**, and failed posts turn red on the calendar and send an email to your owners and admins. Capybaroar costs $29 a month for 15 channels, so you can weigh that against the time you spend going from app to app. There's no free plan, but the 14-day trial doesn't need a card.
 
 It has limits as well. You can post to TikTok and Discord, for example, but Capybaroar can't show you their results yet, so you'd still look those up in the app.
 

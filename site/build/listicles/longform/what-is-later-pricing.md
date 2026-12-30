@@ -86,19 +86,19 @@ At six sets the price is identical, and Scale gives you two more people, unlimit
 
 ## Later vs Buffer and Capybaroar Pricing
 
-For one brand with eight accounts, each on a different network, Later Starter costs less than Buffer or Capybaroar:
+For one brand with eight accounts, each on a different network, Later Starter costs a little less than Capybaroar and about half as much as Buffer:
 
 | Tool | Monthly price | What to know |
 |---|---|---|
 | Later Starter | $18.75, billed yearly | 30 posts per profile, 1 person, no inbox |
 | Buffer Essentials | $40, billed yearly | $5 for each of 8 channels |
-| Capybaroar Agency | $79, billed yearly | Up to 30 channels, unlimited posts and people, comment inbox |
+| Capybaroar Creator | $23, billed yearly | Up to 15 channels, 5 people, comment inbox, unlimited posts (100 a month on X) |
 
 For a brand that posts about once a day, that's a fair deal. Later is also the one to pick if Snapchat is on your list, since neither Buffer nor Capybaroar lists it.
 
-The answer changes when you post more or add a teammate. Someone who posts three times a day, or shares the work with a partner, would need Later Growth at $37.50. If you only need three of those accounts, Capybaroar's Creator plan at $29 covers three people and unlimited posts, plus networks such as X and Bluesky. For all eight, Later still costs less. You can compare each plan on our [pricing page](/pricing).
+The answer changes when you post more or add a teammate. Someone who posts three times a day, or shares the work with a partner, would need Later Growth at $37.50. Capybaroar's Creator plan costs less there, since it stays at $23 for up to five people and all eight accounts, and it includes networks such as X and Bluesky. You can compare each plan on our [pricing page](/pricing).
 
-::capy calendar | Unlimited posts on every plan | Fill the month as much as you like. The number of posts never changes your price, and everyone on your plan sees the same calendar. | /social-media-calendar | See the calendar
+::capy calendar | Unlimited posts on every plan | Only X has a monthly limit, so fill the rest of the month as much as you like. The number of posts never changes your price, and everyone on your plan sees the same calendar. | /social-media-calendar | See the calendar
 
 ::product claritia | Later's link in bio page can collect email addresses, and this is a place to turn those addresses into a newsletter people look forward to.
 

@@ -86,7 +86,7 @@ Later is the better choice for planning an Instagram grid, and Capybaroar fits b
 
 We don't have a grid preview, and we don't post to Snapchat, so keep that in mind if the look of your grid drives your sales.
 
-In Capybaroar, posts are unlimited from the [$29 plan](/pricing), X and Bluesky are included, and comments from several networks land in one list. You can also ask our AI agent, or Claude or ChatGPT, to draft and schedule posts for you. We looked for an [official Later MCP](/blog/later-mcp-how-it-works-and-alternatives), the kind of connection that lets an AI app use a tool for you, and didn't find one.
+In Capybaroar, posts are unlimited from the [$29 plan](/pricing) (only X has a monthly limit), X and Bluesky are included, and comments from several networks land in one list. You can also ask our AI agent, or Claude or ChatGPT, to draft and schedule posts for you. We looked for an [official Later MCP](/blog/later-mcp-how-it-works-and-alternatives), the kind of connection that lets an AI app use a tool for you, and didn't find one.
 
 ::capy inbox | Answer comments from every plan | Comments from Instagram, Facebook, YouTube and more arrive in one list, with a suggested reply you can edit before it's sent. | /social-media-inbox | See the inbox
 

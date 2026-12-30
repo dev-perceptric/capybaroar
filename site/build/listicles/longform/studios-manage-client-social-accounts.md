@@ -15,8 +15,8 @@ It's written for studios where social came along later. The client loved the reb
 ::answer
 Keep all your clients in one calendar, and give each one a separate space inside it with its own channels, files, tone of voice and approval link. Plan posts from work you're already making, and let the client approve the whole month in one go.
 
-- Up to 5 clients with 5 channels between them fit Capybaroar's Pro plan, at $49 a month.
-- For more clients or more channels you'd need the Agency plan, at $99 a month for up to 30 channels.
+- Up to 15 clients with 40 channels between them fit Capybaroar's Pro plan, at $49 a month.
+- For more clients or more channels you'd need the Agency plan, at $99 a month for up to 200 channels.
 ::end
 
 ## Design Studio vs Social Media Agency: What's Different?
@@ -109,7 +109,7 @@ When social media has its own hours, it's less likely to spill into every design
 
 ## How Much Does a Social Media Tool Cost per Client?
 
-With nine clients on Capybaroar's Agency plan, the tool costs $11 per client a month. Three channels each comes to 27 channels, which fits inside the 30 that Agency allows. The plan is $99 a month, and that includes reports with your studio's own logo.
+With nine clients on Capybaroar's Pro plan, the tool costs about $5.50 per client a month. Three channels each comes to 27 channels, which fits inside the 40 that Pro allows for $49 a month. If you'd like your studio's own logo on the reports, that comes with Agency at $99, which is $11 per client.
 
 With one or two clients, a tool that charges per channel may cost you less. Our [pricing page](/pricing) has every limit, and the 14-day trial doesn't ask for a card.
 

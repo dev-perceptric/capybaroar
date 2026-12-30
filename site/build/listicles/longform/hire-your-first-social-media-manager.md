@@ -146,7 +146,7 @@ In the first month, a new social media manager should listen and learn first, th
 
 Getting access right on day one saves a lot of trouble later. Give people their own login with a role that fits, so nobody passes a password around, and a departure doesn't lock you out. In Capybaroar, you'd invite them as an **Editor**. They can plan, post and answer comments, while billing and settings stay with you.
 
-On the Pro plan, $49 a month, you can also turn on approvals, so their posts wait for your yes. Many owners use that for the first few weeks and switch it off once they trust each other. On the Creator plan, $29 a month, there's room for three people without approvals.
+On the Pro plan, $49 a month, you can also turn on approvals, so their posts wait for your yes. Many owners use that for the first few weeks and switch it off once they trust each other. On the Creator plan, $29 a month, there's room for five people without approvals.
 
 ::capy approvals | Approve a new hire's posts before they go out | Your new hire's posts wait in Capybaroar until you approve them, or send them back with a note on what to change. | /brands-and-teams | See roles for teams
 

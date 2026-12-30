@@ -52,7 +52,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'analytics', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, X included. For growth on X, it covers the steady part: queue times keep you posting daily, the composer handles threads and polls, and Post again sends a winning post out again every 1 to 26 weeks. Analytics show reach, engagement, new followers and your best times to post for every X post. It does not do auto retweets, auto plugs, auto DMs or account search, so people who want those may pair it with an X-only tool. Creator costs $29 a month for 3 channels after a 14-day free trial.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform that schedules posts to 14 networks from one calendar, X included. For growth on X, it covers the steady part: queue times keep you posting daily, the composer handles threads and polls, and Post again sends a winning post out again every 1 to 26 weeks. Analytics show reach, engagement, new followers and your best times to post for every X post. It does not do auto retweets, auto plugs, auto DMs or account search, so people who want those may pair it with an X-only tool. Creator costs $29 a month for 15 channels after a 14-day free trial.</p>',
          'pros': ['<a href="/x-post-scheduler">X threads and polls</a> on one calendar',
                   '<a href="/posting-queue">Posting queue</a> keeps X active every day',
                   '<a href="/social-media-automation">Post again</a> for evergreen posts',

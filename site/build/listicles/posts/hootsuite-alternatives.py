@@ -54,7 +54,7 @@ POST = {
          'overview': '<p>Capybaroar is one of the most relevant Hootsuite alternatives for teams that want to plan, approve and publish without paying per seat. Instead of only scheduling posts, it gives unlimited members approvals, one inbox and an AI agent on the $49 Pro plan. Clients who only approve posts take no seat, and every plan has analytics and an MCP server. That makes it a strong fit for teams that want every social channel in one calendar.</p>',
          'pros': ['<a href="/social-media-scheduler">One calendar for 14 networks</a>',
                   '<a href="/post-approval">Approvals</a> and <a href="/client-reports">client reports</a> on Pro',
-                  '<a href="/brands-and-teams">Unlimited seats and 5 brands</a> on Pro',
+                  '<a href="/brands-and-teams">Unlimited seats and 15 brands</a> on Pro',
                   '<a href="/ai-social-media-agent">AI agent</a> that drafts the week for review',
                   '<a href="/pricing">Plans from $29</a> with <a href="/social-media-inbox">inbox</a> and <a href="/mcp">MCP</a>'],
          'cons': ['Not a full brand monitoring suite']},

@@ -55,7 +55,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'approvals', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For agencies, each client is a brand with its own channels, calendar, inbox, review link and link-in-bio page. Clients approve posts from a link with no account, and clients who only approve never take a paid seat. Agency costs $99 a month for unlimited client brands and 30 channels, and you can cap the AI credits each client uses and see what each one used for your invoices. That makes it a strong fit for agencies that want every client in one calendar.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For agencies, each client is a brand with its own channels, calendar, inbox, review link and link-in-bio page. Clients approve posts from a link with no account, and clients who only approve never take a paid seat. Agency costs $99 a month for unlimited client brands and 200 channels, and you can cap the AI credits each client uses and see what each one used for your invoices. That makes it a strong fit for agencies that want every client in one calendar.</p>',
          'pros': ['<a href="/brands-and-teams">A brand per client</a> with its own calendar and inbox',
                   '<a href="/post-approval">Client approvals by link</a>, no seat needed',
                   '<a href="/client-reports">Reports with your logo</a> on Agency',

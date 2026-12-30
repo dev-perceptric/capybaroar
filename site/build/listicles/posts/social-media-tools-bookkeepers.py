@@ -53,7 +53,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'week', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo bookkeeper, the posting queue does most of the work: you pick your posting times once, and each new tip takes the next free time. Evergreen posts send a good reminder out again every 1 to 26 weeks, and the agent can write a week of tips as drafts for you to check. A link in bio page with click counts gives local owners one place to find your site or book a call. Creator costs $29 a month for 3 channels, after a 14-day Pro trial with no card.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. For a solo bookkeeper, the posting queue does most of the work: you pick your posting times once, and each new tip takes the next free time. Evergreen posts send a good reminder out again every 1 to 26 weeks, and the agent can write a week of tips as drafts for you to check. A link in bio page with click counts gives local owners one place to find your site or book a call. Creator costs $29 a month for 15 channels, after a 14-day Pro trial with no card.</p>',
          'pros': ['<a href="/posting-queue">Posting queue</a> fills your week on its own',
                   '<a href="/social-media-automation">Evergreen posts</a> bring tips back every 1 to 26 weeks',
                   '<a href="/link-in-bio">Link in bio</a> page with click counts',

@@ -47,7 +47,7 @@ A social media stack can cost nothing for one person, and the two paid examples 
 
 ### Small business stack with an inbox and analytics
 
-- Capybaroar Creator, which is our own tool: $29 a month for 3 channels and 3 people, with the queue, the comment inbox, analytics and a link in bio page (AI writing is pay as you go)
+- Capybaroar Creator, which is our own tool: $29 a month for 15 channels and 5 people, with the queue, the comment inbox, analytics and a link in bio page (AI writing is pay as you go)
 - Canva Pro: $18 a month on monthly billing
 - CapCut Free for video
 
@@ -55,7 +55,7 @@ A social media stack can cost nothing for one person, and the two paid examples 
 
 ### Stack for a team of three with social listening
 
-- Capybaroar Pro: $49 a month for 5 channels, approvals and reports, with no charge per person
+- Capybaroar Pro: $49 a month for 40 channels, approvals and reports, with no charge per person
 - Canva Business: $25 a month per person, so $75 for three
 - [Awario](https://awario.com) Starter for listening: $49 a month on monthly billing
 

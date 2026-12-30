@@ -83,11 +83,11 @@ CoSchedule adds $5 a month for each extra profile, while Capybaroar has a set nu
 
 ::facts coschedule, capybaroar
 
-So the agency above, with 3 people and 10 profiles, would pay $99 a month with us, or $79 on yearly billing, with client approvals and reports included. With 5 profiles or fewer, they'd pay $49, or $39 on yearly billing.
+So the agency above, with 3 people and 10 profiles, would pay $49 a month with us, or $39 on yearly billing, with client approvals and reports included. That price stays the same up to 40 profiles.
 
 CoSchedule gives you things we don't have, though. It plans blog posts, emails and other projects next to your social posts. It posts to Google Business Profile, and its Professional inbox covers more. If your social posts are one piece of a bigger marketing plan, that single calendar can be worth paying more for. If social is the whole job, a [social media calendar](/social-media-calendar) at a flat price may suit you better.
 
-::capy calendar | 5 channels at one flat price | Pro has room for 5 channels and as many people as you like at $49 a month, with an AI agent that can draft the week for you. | /pricing | See what each plan includes
+::capy calendar | 40 channels at one flat price | Pro has room for 40 channels and as many people as you like at $49 a month, with an AI agent that can draft the week for you. | /pricing | See what each plan includes
 
 ::product arrowsterr | If your CoSchedule calendar has blog posts on it too, this can help you pick topics that people already search for.
 

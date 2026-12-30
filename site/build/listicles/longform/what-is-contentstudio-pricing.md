@@ -73,13 +73,13 @@ If a subscription runs out, your data stays for up to 90 days and is then delete
 
 ## ContentStudio vs Capybaroar Pricing
 
-ContentStudio and Capybaroar both start at $29 month to month. Theirs covers one person with 5 accounts, and ours covers three people with 3 accounts. The inbox is already included in ours.
+ContentStudio and Capybaroar both start at $29 month to month. Theirs covers one person with 5 accounts, and ours covers five people with 15 accounts. The inbox is already included in ours.
 
 ::facts contentstudio, capybaroar
 
-The number of accounts decides the rest. Three people who need approvals would take ContentStudio Advanced plus one extra person, which is $79 month to month for 10 accounts. With 5 accounts or fewer, our [Pro plan](/pricing) does that for $49, with unlimited people. With 6 to 10 accounts, ContentStudio costs less, because you'd need our Agency plan at $99.
+Approvals make the difference bigger. Three people who need approvals would take ContentStudio Advanced plus one extra person, which is $79 month to month for 10 accounts. Our [Pro plan](/pricing) does that for $49, with up to 40 accounts and unlimited people.
 
-ContentStudio is also the one to pick if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
+ContentStudio is the one to pick if you need private messages in the inbox, competitor analytics or a phone app, since those are things we don't offer. It can also put your own domain on the whole platform, while we only add your logo and color to client reports.
 
 ::capy analytics | Post results on every Capybaroar plan | See reach, engagement, followers and your best times to post on every plan, from Creator at $29 a month. | /social-media-analytics | See what you can measure
 

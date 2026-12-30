@@ -79,7 +79,7 @@ Hootsuite, Agorapulse, Buffer and Capybaroar all have official MCP servers with 
 | [Hootsuite](https://www.hootsuite.com/integrations/mcp) | ChatGPT, Claude, Copilot and Gemini | $99 per user a month, billed yearly | Companies that want listening, inbox and publishing |
 | [Agorapulse](https://www.agorapulse.com/blog/agorapulse-news/agorapulse-mcp-announcement/) | Claude, ChatGPT and Copilot Studio | $79 per user a month | Teams with a busy inbox |
 | [Buffer](https://buffer.com/mcp) | Claude, ChatGPT, Cursor and more | Free for 3 channels | Small teams that mostly post |
-| [Capybaroar](/mcp) | Claude, ChatGPT, Cursor and more | $29 a month for 3 channels | Small teams that want posts, results and comments in one chat |
+| [Capybaroar](/mcp) | Claude, ChatGPT, Cursor and more | $29 a month for 15 channels | Small teams that want posts, results and comments in one chat |
 
 Hootsuite is the closest match to Sprout in size. It runs a separate server for each part of its product, so you can connect only the part a person needs. If you'd miss Sprout's depth in reporting and listening, it's a good place to begin, and you can read our [Hootsuite MCP guide](/blog/hootsuite-mcp-setup-features-and-alternatives) for the details.
 

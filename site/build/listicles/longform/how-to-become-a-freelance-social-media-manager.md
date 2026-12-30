@@ -112,9 +112,9 @@ To start, a freelance social media manager needs a phone, a laptop, a design app
 
 A paid scheduler starts to earn its price at around two or three clients, when you'd otherwise be logging in and out all day. Capybaroar is our own scheduler, and here's how its plans fit freelancers:
 
-- **Creator, $29 a month:** 3 channels and one brand. A brand is a separate space for one client, so this suits you if you have a single client.
-- **Pro, $49 a month:** 5 channels and 5 brands, plus client reports and approvals. It fits two or three clients with a channel or two each, and each has its own calendar and results.
-- **Agency, $99 a month:** 30 channels and as many brands as you like. With five clients on several channels each, that's just under $20 a client.
+- **Creator, $29 a month:** 15 channels and 5 brands. A brand is a separate space for one client, so this suits you while you have up to five clients.
+- **Pro, $49 a month:** 40 channels and 15 brands, plus client reports and approvals. It fits ten clients with four channels each, and that's just under $5 a client.
+- **Agency, $99 a month:** 200 channels and as many brands as you like, with your own logo on reports. You'd usually want this once you have a small team and a long client list.
 
 ::capy calendar | A separate calendar for each client | Switch between clients from one menu in Capybaroar, plan their week, and send each of them a report with your notes. | /pricing | See plans and prices
 

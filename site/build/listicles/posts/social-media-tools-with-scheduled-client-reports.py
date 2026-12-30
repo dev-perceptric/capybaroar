@@ -51,7 +51,7 @@ POST = {
     ],
     'items': [
         {'id': 'capybaroar', 'shot': 'analytics', 'best': 'Every social channel, one calendar',
-         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It fits this list because Pro and Agency can email each report at 9 AM every week or every month, and clients open it from a link without an account. You pick the period and the sections, from the summary and followers to top posts and best times, and add your own notes. On Agency, at $99 a month, reports carry your logo and color, and report emails go out under your agency\'s name. Pro costs $49 a month with 5 brands and unlimited seats.</p>',
+         'overview': '<p>Capybaroar is an agentic social media platform: an AI agent plans and writes your posts, and you schedule them to 14 networks from one calendar. It fits this list because Pro and Agency can email each report at 9 AM every week or every month, and clients open it from a link without an account. You pick the period and the sections, from the summary and followers to top posts and best times, and add your own notes. On Agency, at $99 a month, reports carry your logo and color, and report emails go out under your agency\'s name. Pro costs $49 a month with 15 brands and unlimited seats.</p>',
          'pros': ['<a href="/client-reports">Weekly or monthly report emails</a> on Pro',
                   '<a href="/pricing">Agency plan</a> with your logo and color',
                   'Clients open reports without an account',

@@ -90,19 +90,19 @@ Publer's biggest pro is its low price for a few accounts, and its biggest con is
 
 ## Publer vs Capybaroar
 
-Publer Professional is cheaper if you only need to post, and Capybaroar costs about the same as Publer Business, with everyone on your team included.
+Publer Professional is cheaper if you only need to post to a few accounts, and Capybaroar costs less than Publer Business from a handful of accounts up, with your team included.
 
 | | Publer Professional | Publer Business | Capybaroar |
 |---|---|---|---|
-| 5 accounts, one person | $25 a month | $50 a month | $49 a month, unlimited people |
-| 10 accounts, one person | $45 a month | $90 a month | $99 a month, unlimited people |
+| 5 accounts, one person | $25 a month | $50 a month | $29 a month, up to 5 people |
+| 10 accounts, one person | $45 a month | $90 a month | $29 a month, up to 5 people |
 | Free plan | Yes | Yes | No, a 14-day trial |
 | Analytics | No | Yes | Yes |
 | Works from Claude or ChatGPT | No | Yes | Yes |
 | Google Business Profile | Yes | Yes | No |
 | Phone app | Yes | Yes | No |
 
-Those are the month-to-month prices. Our [flat price](/pricing) makes most sense when a few people work together or you need analytics, because Publer charges for each teammate and keeps analytics on Business. If you work alone and only post, Professional is the better deal.
+Those are the month-to-month prices. Our [flat price](/pricing) makes most sense when a few people work together or you need analytics, because Publer charges for each teammate and keeps analytics on Business. If you work alone and only post to up to five accounts, Professional is the better deal.
 
 Publer is still the better choice for a local shop that depends on its Google profile, or for anyone who plans posts from a phone. Capybaroar doesn't do either of those today.
 

@@ -98,9 +98,9 @@ This message is hard to send, and it's much easier for a client to hear it from 
 
 ## Which Capybaroar Plan Do You Need for Multiple Brands?
 
-To manage multiple brands in Capybaroar, you need the [Pro plan](/pricing) at $49 a month for up to 5 brands, or Agency at $99 for no limit. Creator comes with one brand, so the protection described above isn't there.
+You can manage multiple brands on every Capybaroar plan. [Creator](/pricing) has 5 brands for $29 a month, Pro has 15 for $49, and Agency has no limit for $99.
 
-You can still keep things tidy by saving each business's channels as a group and always picking the group, which we explain in [setting up channel groups](/blog/how-to-set-up-channel-groups-for-each-client). It takes more care, because a group is a shortcut and won't stop you from ticking something else.
+If you have more businesses than your plan has brands, you can still keep things tidy by saving each business's channels as a group and always picking the group, which we explain in [setting up channel groups](/blog/how-to-set-up-channel-groups-for-each-client). It takes more care, because a group is a shortcut and won't stop you from ticking something else.
 
 If your client list is growing quickly, [the agency playbook for 50+ brands](/blog/the-agency-playbook-for-managing-50-brands-from-one-calendar) covers staffing and routines as well.
 

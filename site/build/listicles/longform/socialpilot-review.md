@@ -98,7 +98,7 @@ SocialPilot covers more jobs, such as direct messages and competitor reports, an
 
 SocialPilot is ahead if you answer direct messages, post to Google Business Profile, work from a phone, or show clients how they compare with competitors. Capybaroar doesn't cover those, except for direct messages on Mastodon.
 
-Our Agency plan is $99 a month and includes 30 channels, and Pro is $49 for 5. Both have unlimited teammates, client approvals and [client reports by link or PDF](/client-reports), and bulk uploads are on every plan. We've also built an AI agent that plans a week with you, which goes a step past a caption writer.
+Our Agency plan is $99 a month and includes 200 channels, and Pro is $49 for 40. Both have unlimited teammates, client approvals and [client reports by link or PDF](/client-reports), and bulk uploads are on every plan. We've also built an AI agent that plans a week with you, which goes a step past a caption writer.
 
 ::capy composer | Say it once, then adjust | Write the post, change the wording for each network, and check the phone preview before it goes out. | /social-media-scheduler | See how scheduling works
 

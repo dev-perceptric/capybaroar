@@ -119,7 +119,7 @@ The one thing we'd point to in ours is the inbox. Capybaroar's MCP can list comm
 
 The Metricool MCP is a good choice if you already use Metricool, if ads reporting matters to you, or if you want to try this for free with one brand. It also suits you if you mostly want to ask questions about your analytics.
 
-Buffer is a friendly place to begin when you have one to three channels. Capybaroar makes more sense if you want to plan, post and answer comments from the chat, or if you'd like flat plans that start at $29 a month for three channels. We don't have a free plan, but the 14-day trial needs no card.
+Buffer is a friendly place to begin when you have one to three channels. Capybaroar makes more sense if you want to plan, post and answer comments from the chat, or if you'd like flat plans that start at $29 a month for 15 channels. We don't have a free plan, but the 14-day trial needs no card.
 
 ::product arrowsterr | Once your assistant can read your social results, the next thing to ask is whether ChatGPT and Claude mention your brand when people ask for advice.
 

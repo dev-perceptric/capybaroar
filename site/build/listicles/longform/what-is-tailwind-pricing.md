@@ -77,7 +77,7 @@ What you'd be paying Tailwind for is the work around the posting: finding keywor
 
 ## Tailwind vs Capybaroar: Price and Networks
 
-Tailwind is made for Pinterest and nothing else, while Capybaroar covers Pinterest along with 13 other networks. Our smallest plan is $29 a month, or $23 if you pay for the year, for up to 3 channels.
+Tailwind is made for Pinterest and nothing else, while Capybaroar covers Pinterest along with 13 other networks. Our smallest plan is $29 a month, or $23 if you pay for the year, for up to 15 channels.
 
 If Pinterest is where most of your visitors come from, Tailwind earns its price. We don't have Pinterest keyword research, and a Pin from Capybaroar holds one picture or one video. If Pinterest is one stop among Instagram, Facebook and TikTok, a [Pinterest scheduler](/pinterest-pin-scheduler) that includes the rest saves you from running two separate tools.
 

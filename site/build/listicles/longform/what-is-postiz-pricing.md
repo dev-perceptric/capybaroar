@@ -11,7 +11,7 @@ publish: 2027-01-22T20:29:00Z
 ---
 Postiz pricing starts at $29 a month, and that gives you five channels and as many posts as you care to write. The next three plans add channels, people and AI, and this page will help you see which step is worth taking.
 
-Our numbers come from [Postiz's pricing page](https://postiz.com/pricing), read in November 2026. Capybaroar, the scheduler we make, starts at the same price as Postiz and covers fewer channels for the money, so the comparison near the end is about what else you'd get.
+Our numbers come from [Postiz's pricing page](https://postiz.com/pricing), read in November 2026. Capybaroar, the scheduler we make, starts at the same price as Postiz and costs about the same as you grow, so the comparison near the end is about what else you'd get.
 
 ::answer
 Postiz has four plans: Standard at $29 a month, Team at $39, Pro at $49 and Ultimate at $99. They cover 5, 10, 30 and 100 channels, and every plan has unlimited posts. New accounts start with a 7-day free trial.
@@ -67,17 +67,19 @@ If you're happy in a terminal, self-hosting can be a satisfying project. If you'
 
 ## Postiz vs Capybaroar Pricing
 
-Postiz costs less than Capybaroar from 4 channels up. Both start at $29 a month, and ours covers fewer channels and more people at that price.
+Postiz and Capybaroar cost about the same. Both start at $29 a month, and ours covers more channels and more people at that price.
 
 | Channels | Postiz | Capybaroar |
 |---|---|---|
-| 3 | $29, 1 person | $29, 3 people |
-| 5 | $29, 1 person | $49, unlimited people |
-| 10 | $39, unlimited people | $99, unlimited people |
-| 30 | $49, unlimited people | $99, unlimited people |
-| 100 | $99, unlimited people | More than our 30-channel limit |
+| 3 | $29, 1 person | $29, 5 people |
+| 5 | $29, 1 person | $29, 5 people |
+| 10 | $39, unlimited people | $29, 5 people |
+| 30 | $49, unlimited people | $49, unlimited people |
+| 100 | $99, unlimited people | $99, unlimited people |
 
-If channels for the money is what you're after, Postiz is the better buy. These are the other differences to weigh:
+With prices this close, what each tool does matters more. These are the differences to weigh:
+
+- **Posts to X.** Capybaroar has a monthly limit on X, from 100 posts on Creator to 1,000 on Agency. Posts to the other networks are unlimited.
 
 - **Networks.** Postiz lists more than 30, including Reddit, Google Business and Slack. Capybaroar posts to 14.
 - **AI video.** Postiz Pro includes 30 AI videos a month. Ours are pay as you go, and a $50 pack of credits covers around 29 short videos if you spend it on nothing else. For a lot of AI video, Postiz gives you more.
