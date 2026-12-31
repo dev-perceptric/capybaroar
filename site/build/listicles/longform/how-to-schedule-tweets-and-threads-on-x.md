@@ -4,7 +4,7 @@ desc: How to schedule tweets on X with its own calendar button, line up a whole 
 keyword: schedule tweets
 tags: x, twitter, scheduling, threads
 kind: guide
-product: perceptric
+product: xcalibruh
 cover: {"type": "thread", "network": "x"}
 publish: 2027-03-27T14:52:00Z
 ---
@@ -122,7 +122,7 @@ They disagree about the hour, so it's a good thing to test yourself. You could b
 
 The point about the news matters more on X than in most places, because people go there to follow it. When something big happens, take a look through your scheduled tweets and move anything that would feel out of place.
 
-::product perceptric | If you'd like steady posts and threads on X and don't have the hours to write them, you could have a team do that part with you.
+::product xcalibruh | If X is the only place you post, you may prefer a calendar where every button is about posts, polls and threads on X.
 
 ## Conclusion
 

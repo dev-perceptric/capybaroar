@@ -4,7 +4,7 @@ desc: An API answers when you ask, and a webhook tells you when something happen
 keyword: webhooks vs api
 tags: api, webhooks, definition
 kind: definition
-product: libertino
+product: xcalibruh
 cover: {"type": "flow", "from": ["zapier.com"], "to": ["slack.com", "n8n.io", "notion.com"]}
 publish: 2027-03-31T14:38:00Z
 ---
@@ -81,7 +81,7 @@ A webhook has the opposite problem. Your address is open to the internet, so any
 
 It also helps to expect the same message twice. Meta keeps retrying failed deliveries for 36 hours, so a slow server can receive a repeat. Remember the id of each event you've handled, and skip any you've already seen.
 
-::product libertino | If you run an agency and the alert you want most is "the client said yes", a portal where clients can follow the work may save you from building one.
+::product xcalibruh | If X is the network you want to automate, this one comes with an API, webhooks and an MCP server, so you won't need your own X developer account.
 
 ## Conclusion
 

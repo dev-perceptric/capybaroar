@@ -4,7 +4,7 @@ desc: How to find viral posts on X in your field with its free search: ten searc
 keyword: find viral posts on x
 tags: x, search, content ideas
 kind: tutorial
-product: arrowsterr
+product: xcalibruh
 cover: {"type": "search", "network": "x"}
 publish: 2027-03-03T10:27:00Z
 ---
@@ -113,7 +113,7 @@ Once a draft feels right, don't let it get lost in a note. Save it straight to a
 
 A paid tool can save you some of the searching, though you can do everything above for free. If you want ready-made collections, Tweet Hunter says its library holds more than 12 million viral posts, and its plans start at $29 a month with a 7-day trial. X's own Premium+ tier includes something called Radar Search, listed on [its Premium page](https://help.x.com/en/using-x/x-premium). We cover more in our list of [X growth tools](/blog/x-twitter-growth-tools).
 
-::product arrowsterr | A topic that keeps taking off on X is often one people also search for, so it may deserve a full article that Google and ChatGPT can point to.
+::product xcalibruh | Once you've seen what takes off on X, the next step is writing your own version and giving it a good hour to go out.
 
 ## Conclusion
 

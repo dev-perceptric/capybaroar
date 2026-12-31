@@ -4,7 +4,7 @@ desc: How to export X followers, likes and posts: download your X archive step b
 keyword: export x followers
 tags: x, export, analytics, data
 kind: tutorial
-product: claritia
+product: xcalibruh
 cover: {"type": "analytics", "networks": ["x", "linkedin", "instagram", "youtube"], "mix": true}
 publish: 2027-01-02T17:19:00Z
 ---
@@ -94,7 +94,7 @@ Capybaroar is our own tool, and it reads your X results too: impressions, likes,
 
 ::capy analytics | Your X results without the file work | Capybaroar gathers the numbers for your recent X posts and shows your best ones beside your other channels, so there's no archive to unpack. | /social-media-analytics | See analytics
 
-::product claritia | Your X followers haven't given you their email addresses, so a sign-up form linked from your profile is the kindest way to build a contact list that's really yours.
+::product xcalibruh | Your archive is full of old posts that did well, and the best ones can come back every few weeks for the followers who missed them.
 
 ## Conclusion
 

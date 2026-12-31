@@ -152,7 +152,7 @@ The easiest way to check a large batch is to look for one thing at a time, becau
 
 If your clients approve posts themselves, show them the master post and two versions, and agree that the rest follow the same rules. It's a kinder request than forty separate approvals.
 
-::product libertino | Collecting local details from four managers is a small project of its own, and it goes better when each request has an owner, a date and one place for the answers.
+::product libertino | A local version often needs its own picture as well as its own words, and making forty of those by hand is where the time goes.
 
 ## Conclusion
 

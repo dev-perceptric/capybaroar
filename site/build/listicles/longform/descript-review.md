@@ -5,7 +5,7 @@ keyword: descript review
 tags: descript, video editing, podcasts
 kind: review
 tool: descript
-product: arrowsterr
+product: libertino
 cover: {"type": "review", "tool": "descript.com", "bg": "yolk"}
 publish: 2027-02-27T06:33:00Z
 ---
@@ -98,7 +98,7 @@ Your transcript has one more use. It's most of a written post already, and we sh
 
 ::capy week | Two weeks of posts from one recording | Upload your clips, give each network its own caption, and see how both weeks look before anything goes out. | /youtube-video-scheduler | See video scheduling
 
-::product arrowsterr | A transcript can also grow into a full article, and this helps you choose the question it should answer so people find it in search.
+::product libertino | Descript works from a recording, and for the shots you never filmed, you can make a short clip to lay over your voice.
 
 ## Conclusion
 

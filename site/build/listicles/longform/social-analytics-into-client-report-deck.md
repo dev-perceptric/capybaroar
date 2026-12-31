@@ -4,7 +4,7 @@ desc: How to make a client report deck from your social media analytics: a six-s
 keyword: client report deck
 tags: agency, reporting, clients, analytics, presentations
 kind: tutorial
-product: libertino
+product: arrowsterr
 cover: {"type": "analytics", "networks": ["linkedin", "x", "facebook", "instagram"], "mix": true, "bg": "yolk"}
 publish: 2027-03-15T07:30:00Z
 ---
@@ -108,7 +108,7 @@ Check every figure in the deck against your table, then send it to the client th
 
 Sending it a day early gives your contact time to prepare their questions, and if one figure looks odd to them, you'll hear about it before the whole room does.
 
-::product libertino | Slide 6 is a list of promises, so it helps to turn each one into a task with a name and a date where your client can follow along.
+::product arrowsterr | If your client also cares about being found in search, one extra slide on Google and ChatGPT can round off the story.
 
 ## Conclusion
 

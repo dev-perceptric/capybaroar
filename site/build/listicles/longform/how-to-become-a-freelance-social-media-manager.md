@@ -4,7 +4,7 @@ desc: How to become a freelance social media manager: choose a service, set a pr
 keyword: how to become a freelance social media manager
 tags: freelance, careers, clients, pricing
 kind: guide
-product: libertino
+product: ocelot
 cover: {"type": "channel", "network": "instagram", "photo": "coffee", "face": "sam", "mix": true}
 publish: 2027-01-20T10:24:00Z
 ---
@@ -133,7 +133,7 @@ When you have more than two or three clients, the way you organize them starts t
 
 It also helps to raise your price with each new client while you keep your promises to the old ones. After six months to a year, it's fair to bring earlier clients up as well, with a month or two of notice and a short summary of what you've done together.
 
-::product libertino | From the second client on, it's easy to lose a photo or a promise in your messages, so a shared place for tasks and files will make you look as organized as a much bigger team.
+::product ocelot | While you're building up your client list, part-time and contract roles can help pay the bills, and you can search for those free of charge.
 
 ## Conclusion
 

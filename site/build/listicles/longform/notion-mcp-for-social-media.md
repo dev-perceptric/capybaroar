@@ -4,7 +4,7 @@ desc: How to use Notion MCP for social media with Claude or ChatGPT: setup steps
 keyword: notion mcp for social media
 tags: mcp, notion, content calendar
 kind: guide
-product: libertino
+product: xcalibruh
 cover: {"type": "flow", "from": ["notion.com"], "to": ["instagram", "linkedin", "tiktok"]}
 publish: 2027-01-13T21:00:00Z
 ---
@@ -145,7 +145,7 @@ The main alternatives are a scheduler with its own MCP, or a planning tool such 
 
 If your team already opens Notion every day, that's a good reason to stay, because a plan only helps when people look at it.
 
-::product libertino | If you plan posts for clients, they'll want to follow the work without learning your Notion, and a simple client portal takes care of that.
+::product xcalibruh | If you like planning by talking to Claude and X is your main channel, you can skip the Notion step and have the post go straight onto a calendar.
 
 ## Conclusion
 

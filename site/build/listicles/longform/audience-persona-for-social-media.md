@@ -4,7 +4,7 @@ desc: How to build an audience persona for social media from real comments and s
 keyword: audience persona for social media
 tags: audience, persona, engagement, strategy
 kind: guide
-product: arrowsterr
+product: punchymango
 cover: {"type": "search", "network": "linkedin"}
 publish: 2027-02-13T14:04:00Z
 ---
@@ -144,7 +144,7 @@ When the 30 days are up, open [Capybaroar's analytics](/social-media-analytics),
 
 A few slips are easy to make along the way. One is writing down the customer you wish you had. Another is leaning on a stereotype, such as "Gen Z has no patience", when your notes don't say so. And making four personas in one go usually means none of them gets used.
 
-::product arrowsterr | Your persona types questions into Google and ChatGPT too, and knowing which ones gives you topics they were already looking for.
+::product punchymango | A clear persona is useful for ads as well, because it tells you who to show them to and what to say first.
 
 ## Conclusion
 

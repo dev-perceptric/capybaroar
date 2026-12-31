@@ -4,7 +4,7 @@ desc: How to make talking head videos with your phone: four recording methods, a
 keyword: talking head videos
 tags: video, talking head, recording, short-form video
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "channel", "network": "youtube", "mix": true}
 publish: 2027-02-28T15:40:00Z
 ---
@@ -113,7 +113,7 @@ When you've filmed several in one sitting, Capybaroar's [bulk screen](/bulk-sche
 - Any music is low enough to talk over
 ::end
 
-::product arrowsterr | The questions you answer on camera are often the same ones people type into Google or ask ChatGPT, so each video can also become a page on your website.
+::product libertino | A talking head video holds attention better when it cuts to something else now and then, and you can make those extra clips without filming again.
 
 ## Conclusion
 

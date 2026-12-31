@@ -115,7 +115,7 @@ With one or two clients, a tool that charges per channel may cost you less. Our 
 
 A scheduler doesn't cover the work around the posts, such as the brief, the shoot dates, the retouching and the invoice.
 
-::product libertino | The posts are only one piece of what you make for a client, so it helps to have the shoot, the edits and the deadlines somewhere they can follow along too.
+::product libertino | Between shoots, a client's feed still needs something new, and one good photo from the last shoot can become a few fresh scenes or a short video.
 
 ## Conclusion
 

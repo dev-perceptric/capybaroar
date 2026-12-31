@@ -4,7 +4,7 @@ desc: A product launch social media plan to follow: a timeline that counts back 
 keyword: product launch social media plan
 tags: product launch, campaigns, content planning, templates
 kind: guide
-product: claritia
+product: punchymango
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
 publish: 2027-03-20T06:37:00Z
 ---
@@ -61,7 +61,7 @@ A simple launch strategy is to give each network one job, because each place is 
 
 Two of these done well will beat six done in a hurry. Our roaster would choose Instagram and Facebook, plus email, since most customers live nearby. If LinkedIn is your main place, there's a separate [LinkedIn launch plan](/blog/linkedin-launch-strategy) with posts written for it.
 
-::product claritia | Your waiting list deserves an email on launch morning, and it's easier when the form that collects the names and the email that goes out live in the same place.
+::product punchymango | Launch week is a natural time to put a small budget behind your best post, and this can build that campaign while you answer the comments.
 
 ## Product Launch Social Media Post Examples
 

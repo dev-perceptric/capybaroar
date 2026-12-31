@@ -98,7 +98,7 @@ If several people plan and approve posts, our [Pro plan](/pricing) does the job 
 
 ::capy approvals | Client approval by link | Send a link, and your client can approve a post or ask for a change without creating an account. | /post-approval | See client approvals
 
-::product libertino | Once posts are being approved on time, the rest of the client's project needs a home too, from tasks to files, and that's the part this one looks after.
+::product libertino | Any scheduler needs something to schedule, and when you're short on pictures or video, this is where you'd make them.
 
 ## How to Test ContentStudio in the 7-Day Trial
 

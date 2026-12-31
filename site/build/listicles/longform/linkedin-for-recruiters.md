@@ -4,7 +4,7 @@ desc: LinkedIn for recruiters: six content strategies that help you fill roles, 
 keyword: linkedin for recruiters
 tags: linkedin, recruiting, hiring, employer brand
 kind: guide
-product: claritia
+product: ocelot
 cover: {"type": "steps", "network": "linkedin"}
 publish: 2027-02-06T17:54:00Z
 ---
@@ -148,7 +148,7 @@ To measure your LinkedIn recruiting results, look at who sees your posts, who pa
 - **Saves and sends.** Someone sending your post to a friend is a referral in the making.
 - **Applicants who mention a post.** Ask "How did you hear about us?" on every call, and write down the answer.
 
-::product claritia | Many of the best people you meet will be ready to move next year, and a short form with a monthly email is a gentle way to stay in touch until then.
+::product ocelot | Your posts will reach the people who follow you, and a job board can show the same role to people who are searching for one today.
 
 ## Conclusion
 

@@ -5,7 +5,7 @@ keyword: iconosquare review
 tags: iconosquare, review, analytics, reports
 kind: review
 tool: iconosquare
-product: libertino
+product: arrowsterr
 cover: {"type": "review", "tool": "iconosquare.com", "bg": "yolk"}
 publish: 2027-01-17T16:59:00Z
 ---
@@ -97,7 +97,7 @@ Some people would do well with both. You could plan and publish in Capybaroar, t
 
 ::capy analytics | Clear numbers, a simpler screen | Top posts, best times and a comparison with the period before, for each channel you connect. On Pro, you can send the same numbers to a client as a link or a PDF. | /client-reports | See client reports
 
-::product libertino | If you prepare these reports for clients, a shared place where each client can see the work and what's coming next will answer half their questions before the monthly call.
+::product arrowsterr | Iconosquare tells you how your social posts are doing, and if you like numbers, you may also want to know how often AI answers mention your brand.
 
 ## Who Should Use Iconosquare?
 

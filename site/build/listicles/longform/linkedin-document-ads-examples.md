@@ -4,7 +4,7 @@ desc: Five LinkedIn Document Ads examples with the text, headline and page plan 
 keyword: linkedin document ads examples
 tags: linkedin, document ads, linkedin ads, advertising
 kind: guide
-product: perceptric
+product: punchymango
 cover: {"type": "template", "network": "linkedin", "bg": "yolk"}
 publish: 2027-03-24T06:14:00Z
 ---
@@ -154,7 +154,7 @@ One detail to plan around: if you want to promote an existing Page post, [Linked
 
 Our guide to [scheduling LinkedIn carousels](/blog/how-to-schedule-linkedin-carousels-pdf-posts) covers the unpaid version in more depth, and [your LinkedIn advertising strategy](/blog/linkedin-advertising-strategy) covers the plan around the ad.
 
-::product perceptric | If you have the document but nobody on your team has run LinkedIn ads before, it can be kinder to your budget to have someone experienced set up the first campaign.
+::product punchymango | If you have the document but nobody on your team has run LinkedIn ads before, it helps to have the campaign set up for you and left paused until you've checked it.
 
 ## Conclusion
 

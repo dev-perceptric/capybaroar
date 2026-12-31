@@ -4,7 +4,7 @@ desc: How to do account-based marketing on social media: choose 20 companies, fi
 keyword: account-based marketing on social media
 tags: account-based marketing, abm, b2b, linkedin
 kind: guide
-product: omniscient
+product: ocelot
 cover: {"type": "funnel", "bg": "yolk"}
 publish: 2027-04-07T18:56:00Z
 ---
@@ -105,7 +105,7 @@ To measure account-based marketing, give each company a stage and count how many
 
 Then count how many companies moved up since last time. If a company hasn't moved in three months, it's fine to give its place to another one.
 
-::product omniscient | Twenty companies with three people each soon means sixty conversations to remember, and a CRM can hold who said what and remind you when it's time to write back.
+::product ocelot | To choose your twenty companies, look at who they're hiring, because a job post often tells you what they're working on and which tools they use.
 
 ## Weekly ABM Schedule for Social Media
 

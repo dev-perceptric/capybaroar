@@ -92,7 +92,7 @@ Name the people as well. "You'll talk to Ines, who writes your posts" is a comfo
 
 If your tool lets clients approve from a link without making an account, mention it here, because it's one less thing for them to learn. Capybaroar's [approvals](/post-approval) work that way on the Pro and Agency plans.
 
-::product libertino | A client who can open one page and see what's being made this week will ask you for fewer updates, and that's a nice promise to put on page four.
+::product libertino | A proposal is easier to say yes to when it shows two or three sample posts, and you can make those pictures before the client has sent you a single file.
 
 ## Page 5: Social Media Proposal Pricing
 

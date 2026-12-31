@@ -4,7 +4,7 @@ desc: Short-form vs long-form video: short ones help people find you, long ones 
 keyword: short-form vs long-form video
 tags: video, short-form video, youtube, content strategy
 kind: guide
-product: claritia
+product: libertino
 cover: {"type": "repurpose"}
 publish: 2027-03-18T18:32:00Z
 ---
@@ -94,7 +94,7 @@ Once the clips are ready, the job is spreading them out. In Capybaroar, our sche
 
 ::capy calendar | Plan a long video and its clips together | Put the long video on its day in Capybaroar, then place the clips around it and see the whole month at a glance. | /social-media-calendar | See the calendar
 
-::product claritia | A long video deserves more than one feed post, and the people on your email list are the ones most likely to sit down and watch all of it.
+::product libertino | If you'd like to try short video before you buy a camera or learn to edit, you can make your first few clips from a photo and a sentence.
 
 ## How to Measure Short-Form and Long-Form Video Results
 

@@ -4,7 +4,7 @@ desc: Outsourcing social media management: what to hand over, what freelancers a
 keyword: outsourcing social media management
 tags: outsourcing, agencies, freelancers, budget
 kind: guide
-product: libertino
+product: perceptric
 cover: {"type": "team"}
 publish: 2027-02-22T20:45:00Z
 ---
@@ -132,7 +132,7 @@ Then agree on one place where you both see what's coming. If your helper works i
 
 Approvals come with [Capybaroar's Pro plan](/pricing) at $49 a month, which has no limit on team members. An agency will usually have its own tool, so ask how you'll approve posts there before you buy anything.
 
-::product libertino | If your agency or freelancer handles more than social media, a shared project board shows you what's in progress without asking for updates.
+::product perceptric | If you've decided to hand over LinkedIn or X, this is our own agency, so please compare it with the others on your list.
 
 ## How to Start Outsourcing Social Media Management
 

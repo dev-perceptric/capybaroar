@@ -5,7 +5,7 @@ keyword: hypefury review
 tags: hypefury, review, creators, instagram dms
 kind: review
 tool: hypefury
-product: arrowsterr
+product: xcalibruh
 cover: {"type": "review", "tool": "hypefury.com"}
 publish: 2027-03-13T19:02:00Z
 ---
@@ -91,7 +91,7 @@ Capybaroar covers X, YouTube, Pinterest, Mastodon and more, the $29 plan has roo
 
 ::capy composer | One post, a different version for each network | Write it once, then give LinkedIn, X or Pinterest its own text in the same window. Limits are checked before anything is scheduled. | /social-media-scheduler | See the scheduler
 
-::product arrowsterr | Auto DMs catch the people who already follow you, and a few well-chosen articles can bring in the ones who are searching Google or asking ChatGPT for exactly what you teach.
+::product xcalibruh | Hypefury doesn't post to X, so if that's where your readers are, we also make a tool for that one network.
 
 ## Who Is Hypefury Best For?
 

@@ -4,7 +4,7 @@ desc: How to make a social media report for clients that opens with the answer, 
 keyword: social media report for clients
 tags: agency, reporting, clients, analytics
 kind: guide
-product: libertino
+product: arrowsterr
 cover: {"type": "analytics", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
 publish: 2027-02-07T06:59:00Z
 ---
@@ -149,7 +149,7 @@ The full page is here and takes about two minutes: [link]
 One thing I need from you: [question or decision], by [day] if you can.
 ::end
 
-::product libertino | A report tells clients how last month went, and a shared project page shows them what you're working on right now, so together they save you a good number of "any update?" emails.
+::product arrowsterr | Some clients will ask how they show up on Google and in ChatGPT too, and this gives you a clear answer for the next report.
 
 ## Conclusion
 

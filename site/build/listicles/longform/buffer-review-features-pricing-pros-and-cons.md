@@ -74,7 +74,7 @@ The biggest difference between Buffer and Capybaroar is how you pay: Buffer char
 
 ::facts buffer, capybaroar
 
-With us, $29 a month covers 3 channels and 3 people, and $49 covers 5 channels and as many people as you like. If you only need to schedule posts, Buffer is cheaper, and with three channels or fewer you may not need to pay at all.
+With us, $29 a month covers 15 channels and 5 people, and $49 covers 40 channels and as many people as you like. If you only need to schedule posts, Buffer is cheaper, and with three channels or fewer you may not need to pay at all.
 
 Capybaroar doesn't have a free plan. It does have a 14-day trial with no card, and approvals and client reports start on the Pro plan at $49 a month.
 

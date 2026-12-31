@@ -4,7 +4,7 @@ desc: Export all your post data from Meta Business Suite, clean the spreadsheet,
 keyword: export post data from meta business suite
 tags: facebook, instagram, analytics, meta business suite
 kind: tutorial
-product: libertino
+product: punchymango
 cover: {"type": "analytics", "networks": ["facebook", "linkedin", "instagram", "youtube"], "mix": true, "bg": "yolk"}
 publish: 2027-03-10T08:57:00Z
 ---
@@ -111,7 +111,7 @@ Capybaroar, our own scheduler, keeps the results next to the posts you send with
 
 ::capy analytics | See your top posts and best formats without an export | In Capybaroar you see how each channel did over the last week, month or quarter, and which posts deserve a follow-up. | /social-media-analytics | See analytics
 
-::product libertino | If you export these numbers every month to show a client, a shared portal gives that report a home next to the rest of the work you do for them.
+::product punchymango | If you're exporting Meta numbers to see how your ads did, you could ask your AI app instead and get the answer in plain words.
 
 ## Conclusion
 

@@ -100,7 +100,7 @@ A channel group only decides which channels a post goes to, while a campaign fol
 - To keep clients from seeing each other, or to limit what an editor can open, you need [separate brands](/blog/how-to-manage-multiple-brands-without-mixing-up-accounts).
 - To send different text to each channel in the group, use **Text for** in the post. We walk through that in [one post for every channel](/blog/how-to-schedule-one-post-to-every-channel-with-per-network-edits).
 
-::product libertino | A group keeps a client's accounts together, and the files, tasks and questions around those accounts deserve a tidy place as well.
+::product libertino | Once every client has a group, the next thing you'll need is enough fresh pictures and clips to fill each one.
 
 ## Conclusion
 

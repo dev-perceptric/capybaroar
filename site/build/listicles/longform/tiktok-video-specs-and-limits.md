@@ -4,7 +4,7 @@ desc: TikTok video specs for 2027: the size, format and caption limits we could 
 keyword: tiktok video specs
 tags: tiktok, video specs, video size, limits
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "settings", "network": "tiktok"}
 publish: 2027-01-12T15:58:00Z
 ---
@@ -103,7 +103,7 @@ The editor also asks **Who can watch**, which has no default, and shows only the
 
 ::tool character-counter | Free character counter | Shows your caption against the limits of TikTok and your other networks at the same time.
 
-::product arrowsterr | Specs get your video onto TikTok, and if you'd also like people to find your business when they search Google or ask an AI assistant, that takes a different kind of checklist.
+::product libertino | Once you know the shape and length TikTok wants, you can ask for a video that fits from the start.
 
 ## Conclusion
 

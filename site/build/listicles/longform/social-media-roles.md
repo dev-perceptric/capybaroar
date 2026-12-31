@@ -4,7 +4,7 @@ desc: The nine common social media roles and their responsibilities: what each p
 keyword: social media roles
 tags: teams, hiring, careers
 kind: guide
-product: arrowsterr
+product: ocelot
 cover: {"type": "team"}
 publish: 2027-01-09T12:55:00Z
 ---
@@ -116,9 +116,9 @@ That last one is the easiest to fix without hiring. In Capybaroar, our own tool,
 
 ::capy calendar | One calendar for every social media role | Your writer, your coordinator and your manager all look at one Capybaroar calendar, so nobody has to ask what's going out on Thursday. | /brands-and-teams | See teams and brands
 
-The number of seats depends on [your Capybaroar plan](/pricing), from three on Creator to no limit on Pro. The client role and approvals come with Pro and Agency.
+The number of seats depends on [your Capybaroar plan](/pricing), from five on Creator to no limit on Pro. The client role and approvals come with Pro and Agency.
 
-::product arrowsterr | Someone on the team may also be asked to look after articles and search, and this helps them see what people are asking Google and ChatGPT about your field.
+::product ocelot | Before you write the job description, it helps to see how other companies split these roles and what they call them.
 
 ## Conclusion
 

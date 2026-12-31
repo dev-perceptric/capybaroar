@@ -123,7 +123,7 @@ That second message works because you agreed on the rule at the start, so nobody
 
 Once a month, look back over your list for five minutes. If most changes are about tone, the client's voice needs a better description. If most delays come from one person, ask whether someone else could approve the everyday posts.
 
-::product libertino | Posts are only part of what clients sign off on, so if you also collect a yes for designs, videos or whole campaigns, it's nice to keep all of it in one client portal.
+::product libertino | Some posts come back because of the picture, and a quick new version can turn that "almost" into a yes.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: Social media tracking for teams: what to log each week, a filled-in weekly
 keyword: social media tracking
 tags: teams, workflow, reporting, inbox
 kind: guide
-product: libertino
+product: magpiereply
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin", "x"], "mix": true}
 publish: 2027-04-06T11:52:00Z
 ---
@@ -108,7 +108,7 @@ Capybaroar leaves a few things to you. It doesn't track hours, there's no report
 
 If drafts keep piling up in front of one person, our guide to [setting up an approval workflow](/blog/social-media-approval-workflow-how-to-set-one-up) covers backups and deadlines in more detail.
 
-::product libertino | When the log also has to show clients what you did for them, a shared project page can save you from writing the same update every Friday.
+::product magpiereply | If your log shows that most of the week goes to the same few questions, an assistant can answer those and leave you the ones that need a person.
 
 ## Conclusion
 

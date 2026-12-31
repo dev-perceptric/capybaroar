@@ -5,7 +5,7 @@ keyword: capcut review
 tags: capcut, video editing, short videos
 kind: review
 tool: capcut
-product: claritia
+product: libertino
 cover: {"type": "review", "tool": "capcut.com"}
 publish: 2027-03-08T15:08:00Z
 ---
@@ -100,7 +100,7 @@ Posting it three times by hand takes a while, and this is where Capybaroar can h
 
 ::capy week | Schedule one video to TikTok, Instagram and YouTube | Book the same clip as a TikTok, a Reel and a YouTube video, each with its own caption, and see them all on one calendar. | /tiktok-scheduler | See TikTok scheduling
 
-::product claritia | A short video also gives people a reason to open your newsletter, and this is where you'd build and send one.
+::product libertino | CapCut edits the footage you already have, so if a scene, a voice or a piece of music is missing, this is a way to make it.
 
 ## Conclusion
 

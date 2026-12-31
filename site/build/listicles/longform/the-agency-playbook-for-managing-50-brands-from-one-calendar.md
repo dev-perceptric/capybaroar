@@ -4,7 +4,7 @@ desc: Managing multiple brands on social media as an agency: the time and channe
 keyword: managing multiple brands on social media
 tags: agencies, multiple brands, calendar, bulk scheduling
 kind: guide
-product: libertino
+product: punchymango
 cover: {"type": "calendar", "networks": ["instagram", "facebook", "tiktok", "x"], "bg": "yolk", "mix": true}
 publish: 2027-03-04T18:16:00Z
 ---
@@ -138,7 +138,7 @@ Keep one written list for clients who join and one for clients who leave, so it 
 
 When a client joins, you'd set up the brand, connect the channels, fill in the voice notes, agree on approvals and plan the first batch. Our [7-day onboarding plan](/blog/how-to-onboard-a-new-social-media-client-in-7-days) is a good base for that. When one leaves, send the last report and the finished files, disconnect the channels, and ask them to remove your access to their Pages.
 
-::product libertino | With fifty clients, the requests and deadlines around the posts need one shared place too, and it helps if clients can see it.
+::product punchymango | With fifty brands, some of them will be running ads as well, and those accounts need someone to watch the spend every day.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: How to manage social media accounts for multiple clients: work out your li
 keyword: manage social media accounts for multiple clients
 tags: agency, freelance, clients, workflow, batching
 kind: guide
-product: libertino
+product: punchymango
 cover: {"type": "calendar", "networks": ["facebook", "instagram", "linkedin", "youtube"], "bg": "yolk", "mix": true}
 publish: 2027-03-16T17:45:00Z
 ---
@@ -137,7 +137,7 @@ The cost of a tool for multiple clients often depends on how many channels you c
 
 Capybaroar has flat plans. Pro is $49 a month for 40 channels and 15 brands, with approvals and client reports, so those five clients would come to just under $10 each. Agency is $99 for 200 channels and as many brands as you need, with your logo on the reports. If you have one or two clients with a few channels, a free plan elsewhere may be all you need for now. We compare more options in [social media management tools for agencies](/blog/social-media-management-tools-agencies).
 
-::product libertino | Posts are one part of client work, and the files, tasks and questions around them need a home too, ideally one that each client can look into without asking you.
+::product punchymango | Sooner or later one of your clients will ask whether you can run their ads too, and this lets you say yes without learning every ad manager.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: How to add a TikTok voiceover in the app, with a script to copy, two other
 keyword: tiktok voiceover
 tags: tiktok, voiceover, video, how to
 kind: tutorial
-product: claritia
+product: libertino
 cover: {"type": "settings", "network": "tiktok"}
 publish: 2027-01-03T21:59:00Z
 ---
@@ -99,7 +99,7 @@ One thing to plan around: the Voice tool lives in the TikTok app, so a video you
 
 ::capy composer | Schedule your TikTok voiceover video | Add the finished file, write the caption, choose who can watch and pick a day. | /tiktok-scheduler | See TikTok scheduling
 
-::product claritia | If a how-to video brings people who want the full recipe or checklist, a small form can send it to them and keep the conversation going by email.
+::product libertino | If you'd like the video to have a voice and you're shy about your own, an AI voice can read your script for you.
 
 ## Conclusion
 

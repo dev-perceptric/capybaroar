@@ -4,7 +4,7 @@ desc: Organic vs paid social compared: what each is good at, what it costs, samp
 keyword: organic vs paid social
 tags: budget, ads, organic social, strategy
 kind: guide
-product: arrowsterr
+product: punchymango
 cover: {"type": "analytics", "networks": ["facebook", "instagram", "linkedin"], "mix": true}
 publish: 2027-04-02T15:23:00Z
 ---
@@ -100,7 +100,7 @@ The right split between organic and paid social changes over time, and your own 
 
 **Move it back to organic** when your ad costs keep creeping up, when visitors leave your profile without following, or when questions under your posts go unanswered. In Buffer's 2026 report, [posts got more engagement when the account replied](https://buffer.com/resources/state-of-social-media-engagement-2026/) to comments, from about 5% more on Bluesky to 42% on Threads. Buffer is careful to say that this doesn't prove the replies caused it.
 
-::product arrowsterr | There's a third place for part of this budget, because a page that ranks on Google can keep bringing in visitors without paying for each click.
+::product punchymango | If you decide to put some money into paid, the setup is often what holds a small team back, so you may like some help with that part.
 
 ## Conclusion
 

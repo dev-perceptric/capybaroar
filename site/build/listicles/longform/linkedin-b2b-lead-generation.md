@@ -4,7 +4,7 @@ desc: LinkedIn B2B lead generation in 11 strategies, from a better profile to Do
 keyword: linkedin b2b lead generation
 tags: linkedin, lead generation, b2b, sales
 kind: guide
-product: omniscient
+product: ocelot
 cover: {"type": "funnel", "network": "linkedin", "bg": "yolk"}
 publish: 2027-01-11T06:52:00Z
 ---
@@ -129,7 +129,7 @@ Capybaroar is our scheduler, and this is where it fits. You can plan posts for y
 
 ::capy week | Schedule your LinkedIn posts before the sales calls start | Turn this month's sales questions into posts, drop them on the week in Capybaroar, and keep your name in front of buyers while you're in meetings. | /linkedin-post-scheduler | See LinkedIn scheduling
 
-::product omniscient | Once ten or more people are in play, it's hard to remember who asked for what, so a place that holds each contact and your next step will save you some awkward silences.
+::product ocelot | A company that has just posted a job in your field may be about to spend money on it, so new job posts are a good reason to get in touch.
 
 ## How to Measure LinkedIn Lead Generation
 

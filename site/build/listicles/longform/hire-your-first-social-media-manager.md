@@ -4,7 +4,7 @@ desc: How to hire a social media manager: define the job, set a fair salary, cop
 keyword: hire a social media manager
 tags: hiring, team, roles, small business
 kind: guide
-product: perceptric
+product: ocelot
 cover: {"type": "search", "network": "linkedin", "bg": "yolk"}
 publish: 2027-03-30T07:09:00Z
 ---
@@ -150,7 +150,7 @@ On the Pro plan, $49 a month, you can also turn on approvals, so their posts wai
 
 ::capy approvals | Approve a new hire's posts before they go out | Your new hire's posts wait in Capybaroar until you approve them, or send them back with a note on what to change. | /brands-and-teams | See roles for teams
 
-::product perceptric | If you've read this far and feel that hiring is one step too early, an outside team can run your LinkedIn or X while you find out what the role should be.
+::product ocelot | Once you know what the role should be, you'll need a place where people who want that job can find it.
 
 ## Conclusion
 

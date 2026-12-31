@@ -7,6 +7,7 @@ Bottom-of-funnel posts at `/blog/<slug>`, each a ranked list of tools with real 
 ## Files
 
 - `site/build/listicles/tools.json`: each tool's name, domain, homepage and pricing page.
+- `site/build/listicles/list_products.json`: the sister product a list introduces, shown as a card under the comparison table. Add one only where it fits the list.
 - `site/build/listicles/text/`: the plain text of every homepage and pricing page, captured with the screenshots. This is the source for every price and feature claim.
 - `site/build/listicles/facts.json`: prices, plans, free plan, trial, AI, MCP, pros and cons per tool, each with a quote from the text files, plus the short lines the pages show (`priceShort`, `priceLine`, `freeShort`, `freeLine`, `trialShort`, `bestFor`).
 - `site/build/listicles/posts/<slug>.py`: one post each (`POST = {...}`). `sprout-social-alternatives.py` is the model.

@@ -4,7 +4,7 @@ desc: Set up social media retargeting step by step: add the Meta Pixel or Linked
 keyword: social media retargeting
 tags: retargeting, ads, lead generation
 kind: guide
-product: omniscient
+product: punchymango
 cover: {"type": "funnel", "bg": "yolk", "network": "tiktok"}
 publish: 2027-01-03T18:50:00Z
 ---
@@ -128,7 +128,7 @@ Capybaroar, our own scheduler, can help with those posts. It doesn't run ads or 
 
 ::capy calendar | Schedule posts while your retargeting ads run | Plan the posts that sit behind your ads on Capybaroar's calendar, so anyone who checks you out finds something recent and useful. | /social-media-calendar | See the calendar
 
-::product omniscient | For a bigger sale, the person who comes back will often want to talk first, so give your team one place to see who they are and what happens next.
+::product punchymango | Retargeting ads wear out quickly because the same people see them again and again, so it helps when something spots a tired ad and gets a new one ready.
 
 ## Conclusion
 

@@ -101,7 +101,7 @@ If you have a developer around, Capybaroar's webhooks (automatic messages to ano
 
 ::capy approvals | See which posts are waiting for approval | Posts in review have their own color on the Capybaroar calendar, so you can spot the one that's been there since Tuesday and give someone a friendly nudge. | /post-approval | See approvals
 
-::product libertino | If clients often write to ask how their content is coming along, a project board they can look at themselves saves both of you a message.
+::product libertino | Waiting for a picture is one of the slowest parts of many posts, so it helps to have a way to make one on the day you need it.
 
 ## Conclusion
 

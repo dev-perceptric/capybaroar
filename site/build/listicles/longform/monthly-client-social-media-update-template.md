@@ -4,7 +4,7 @@ desc: Copy a monthly client social media update template for a normal, slow, gre
 keyword: monthly client social media update template
 tags: agencies, reporting, clients, templates
 kind: template
-product: libertino
+product: punchymango
 cover: {"type": "template", "bg": "paper"}
 publish: 2027-03-27T09:59:00Z
 ---
@@ -206,7 +206,7 @@ In Capybaroar, our own scheduler, the [analytics screen](/social-media-analytics
 
 ::capy analytics | Compare this month with last month for each client | Open a client's brand in Capybaroar and read off reach, engagement rate and top posts for your update. TikTok results aren't included yet, so you'd add those by hand. | /social-media-analytics | See analytics
 
-::product libertino | When clients can look up what you're working on at any time, the monthly email no longer has to list every task, and it can be about results.
+::product punchymango | If your update also covers paid ads, it helps to have what changed, what it cost and what comes next already written in plain words.
 
 ## When to Send a Monthly Client Social Media Update
 

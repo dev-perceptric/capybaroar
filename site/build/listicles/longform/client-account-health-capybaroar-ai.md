@@ -4,7 +4,7 @@ desc: A five-part client account health check for agencies, with where to look i
 keyword: client account health
 tags: capybaroar, agency, client management, reporting
 kind: guide
-product: libertino
+product: arrowsterr
 cover: {"type": "analytics", "networks": ["linkedin", "instagram", "youtube", "threads"], "mix": true, "bg": "yolk"}
 publish: 2027-02-11T14:44:00Z
 ---
@@ -121,7 +121,7 @@ A health check only covers the social media part of a client relationship. Capyb
 
 A good way to fill the gap is to ask one question every month: "Is social doing what you hoped it would?" An account can be green on all five signs while the client still wonders why they're paying for it.
 
-::product libertino | A lot of account health comes down to work outside the calendar, such as late files and unanswered questions, so it helps to keep each client's project where both sides can see it.
+::product arrowsterr | "Do people find us when they ask ChatGPT?" is a question more clients bring up now, so it's worth adding to your monthly check.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: Social media prospecting step by step for B2B: define your buyer, find peo
 keyword: social media prospecting
 tags: b2b, prospecting, linkedin, sales
 kind: guide
-product: omniscient
+product: ocelot
 cover: {"type": "funnel", "network": "linkedin"}
 publish: 2027-01-04T18:16:00Z
 ---
@@ -127,7 +127,7 @@ Once a week, count four things. Your numbers might look like this in week one:
 
 The row is made up, so please don't measure yourself against it. It's there to show you where to look. If few people fit, change your searches. If they fit and don't answer, the reason or the first line needs another look.
 
-::product omniscient | When your sheet passes fifty names, it gets hard to see who's waiting on you, and that's the moment a proper sales tool starts to pay for itself.
+::product ocelot | A job post is one of the clearest signs of what a company needs next, and it gives you something real to mention in your first message.
 
 ## LinkedIn and X Rules for Social Media Prospecting
 

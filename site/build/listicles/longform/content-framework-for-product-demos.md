@@ -4,7 +4,7 @@ desc: A content framework for product demo videos in five beats: result, problem
 keyword: content framework for product demo videos
 tags: video, product demo, short video, scripts
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "steps"}
 publish: 2027-01-31T17:43:00Z
 ---
@@ -126,7 +126,7 @@ In Capybaroar, [our scheduler](/social-media-scheduler), you upload the file onc
 
 After two or three weeks, look at where people stop watching. For Shorts, YouTube Studio shows what share of people [stayed and what share swiped away](https://support.google.com/youtube/answer/12220281). If most leave in the first seconds, change the result shot. If they leave during the steps, cut a step.
 
-::product arrowsterr | People also type "how does it work" into Google and ChatGPT, so each demo makes a strong start for a help page that brings in visitors for longer than a feed will.
+::product libertino | Your demo needs a strong first picture of the result, and if you haven't filmed that yet, one product photo can be enough to make it.
 
 ## Conclusion
 

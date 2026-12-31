@@ -103,7 +103,7 @@ Monday afternoon is a good time to schedule TikTok videos, because it comes up i
 
 Try to be free for a quarter of an hour after a video goes out. Early comments are easier to answer while they're fresh, and people notice when a reply comes quickly.
 
-::product libertino | If you schedule TikToks for clients, the videos are only one part of the job, and it helps when they can see where the rest of the project stands without emailing you.
+::product libertino | An empty Thursday on your TikTok calendar is often a missing video, so it helps to have a way to make a short clip from one product photo.
 
 ## Conclusion
 

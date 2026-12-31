@@ -4,7 +4,7 @@ desc: How to share a social media calendar with clients from Google Sheets, Noti
 keyword: share social media calendar with clients
 tags: agencies, clients, calendar, approvals
 kind: tutorial
-product: libertino
+product: claritia
 cover: {"type": "team", "network": "linkedin"}
 publish: 2027-01-05T10:44:00Z
 ---
@@ -109,7 +109,7 @@ The line about posts without a yes is worth keeping. It tells your client that n
 - They've been told the day you need an answer by
 ::end
 
-::product libertino | A calendar shows a client which posts are coming, and the rest of the project, such as the photo shoot or the new logo, can have its own page for them to follow.
+::product claritia | Many clients want their newsletter dates next to their posts, so it helps to plan the emails with the same care as the calendar.
 
 ## How to Keep a Shared Calendar Up to Date
 

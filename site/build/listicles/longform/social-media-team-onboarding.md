@@ -4,7 +4,7 @@ desc: Social media team onboarding in 30 days: what to prepare for a new hire, a
 keyword: social media team onboarding
 tags: teams, onboarding, brand voice
 kind: guide
-product: libertino
+product: ocelot
 cover: {"type": "settings", "network": "linkedin"}
 publish: 2027-03-02T18:24:00Z
 ---
@@ -119,7 +119,7 @@ To onboard several people at once, spread out their start dates, record your tra
 
 **Have more than one person who can approve.** If every new writer waits for you, you've become the slow part. Our guide to [scaling a social media team](/blog/scale-a-social-media-team) covers that in more depth.
 
-::product libertino | If your new teammates will work on client projects, it helps them to see each client's tasks and dates in one place from their first week.
+::product ocelot | If you're still filling a seat on the team, it helps to read how other companies describe the same job before you write your own post.
 
 ## Welcome Message for a New Social Media Team Member
 

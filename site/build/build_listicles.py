@@ -413,6 +413,15 @@ def toc_people(p):
     return f'<aside class="lx-toc"><details open><summary>Jump to</summary><nav aria-label="Jump links"><ol>{li}</ol></nav></details></aside>'
 
 
+LIST_PRODUCTS = json.load(open(os.path.join(HERE, 'listicles/list_products.json')))
+
+
+def family_card(p):
+    """The sister product a list introduces, if it has one: listicles/list_products.json, {slug: [product, sentence]}."""
+    x = LIST_PRODUCTS.get(p['slug'])
+    return lf_leaf('product', f'{x[0]} | {x[1]}', p) if x else ''
+
+
 def wordcount(html):
     return len(re.sub(r'<[^>]+>', ' ', html).split())
 
@@ -497,6 +506,7 @@ for p in POSTS:
 {quiz(p)}
 {items_html}
 {recap(p)}
+{family_card(p)}
 <h2 id="conclusion">Conclusion</h2>
 {conclusion}
 {faq(p)}
@@ -539,7 +549,7 @@ for p in POSTS:
     html = html.replace('</head>', ld + '</head>', 1)
     html = MO.add_assets(html.replace('/home.css?v=13', '/home.css?v=13'))
     html = html.replace('<body>', '<body class="lx-page">', 1).replace('</body>', TOC_JS + (LF_JS if p.get('longform') else QUIZ_JS) + '\n</body>', 1)
-    if p.get('longform'):
+    if (p.get('longform') or p['slug'] in LIST_PRODUCTS):
         html = html.replace('</head>', '<link rel="stylesheet" href="/guide.css?v=1">\n</head>', 1)
     os.makedirs(P + sec(p), exist_ok=True)
     open(P + sec(p) + '/' + p['slug'] + '.html', 'w').write(html)

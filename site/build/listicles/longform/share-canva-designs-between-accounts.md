@@ -112,7 +112,7 @@ In Capybaroar, which is our own scheduling tool, you add the downloaded design t
 
 If the next step is getting your designs onto a schedule, [connecting Canva to your social media calendar](/blog/connect-canva-to-social-media-calendar) covers three ways to do it.
 
-::product libertino | If you're passing designs back and forth with clients every week, a shared portal keeps the links, the feedback and the deadlines out of your email.
+::product libertino | If the shared design is still missing a good photo or a short clip, you can make one first and drop it into Canva.
 
 ## Conclusion
 

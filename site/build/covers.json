@@ -688,5 +688,19 @@
   {"slug": "how-to-manage-social-media-for-multiple-clients", "type": "calendar", "networks": ["facebook", "instagram", "linkedin", "youtube"], "bg": "yolk", "mix": true},
   {"slug": "share-social-media-calendar-with-clients", "type": "team", "network": "linkedin"},
   {"slug": "social-media-metrics-founders-agency-owners", "type": "analytics", "networks": ["instagram", "youtube", "threads", "facebook"], "mix": true},
-  {"slug": "the-agency-playbook-for-managing-50-brands-from-one-calendar", "type": "calendar", "networks": ["instagram", "facebook", "tiktok", "x"], "bg": "yolk", "mix": true}
+  {"slug": "the-agency-playbook-for-managing-50-brands-from-one-calendar", "type": "calendar", "networks": ["instagram", "facebook", "tiktok", "x"], "bg": "yolk", "mix": true},
+  {"slug": "capybaroar-vs-agorapulse", "type": "versus", "vs": "agorapulse.com"},
+  {"slug": "capybaroar-vs-buffer", "type": "versus", "vs": "buffer.com"},
+  {"slug": "capybaroar-vs-later", "type": "versus", "vs": "later.com"},
+  {"slug": "capybaroar-vs-metricool", "type": "versus", "vs": "metricool.com"},
+  {"slug": "capybaroar-vs-postiz", "type": "versus", "vs": "postiz.com"},
+  {"slug": "capybaroar-vs-publer", "type": "versus", "vs": "publer.com"},
+  {"slug": "capybaroar-vs-socialbee", "type": "versus", "vs": "socialbee.com"},
+  {"slug": "capybaroar-vs-socialpilot", "type": "versus", "vs": "socialpilot.co"},
+  {"slug": "capybaroar-vs-sprout-social", "type": "versus", "vs": "sproutsocial.com"},
+  {"slug": "hootsuite-vs-sprout-social", "type": "versus", "subject": "hootsuite.com", "vs": "sproutsocial.com"},
+  {"slug": "later-vs-buffer", "type": "versus", "subject": "later.com", "vs": "buffer.com"},
+  {"slug": "later-alternatives", "type": "alternatives", "subject": "later.com", "others": ["buffer.com", "metricool.com", "skedsocial.com"]},
+  {"slug": "loomly-alternatives", "type": "alternatives", "subject": "loomly.com", "others": ["planable.io", "socialpilot.co", "sendible.com"]},
+  {"slug": "hypefury-alternatives", "type": "alternatives", "subject": "hypefury.com", "others": ["typefully.com", "taplio.com", "buffer.com"]}
 ]

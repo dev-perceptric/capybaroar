@@ -122,7 +122,7 @@ You can send approval updates to a project board with webhooks, which are small 
 
 When a post is sent back, the message includes the client's comment, so it can turn up as a task for the writer.
 
-::product libertino | Approvals are one of many things a client waits for or has to answer, and they're easier to follow when the rest of the project is in one place too.
+::product libertino | When a client sends a post back because of the picture, it's nice to have a new version ready the same afternoon.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: How to get high-ticket social media clients: what larger companies expect,
 keyword: high-ticket social media clients
 tags: agency, pricing, clients, retainers
 kind: guide
-product: libertino
+product: omniscient
 cover: {"type": "funnel", "network": "linkedin"}
 publish: 2027-04-09T06:28:00Z
 ---
@@ -149,7 +149,7 @@ You keep a high-ticket client by giving your contact an answer they can repeat w
 
 Send a one-page [client report](/client-reports) each month that begins with their goal. Every quarter, hold a longer talk about what's changing in their business, and suggest at least one thing to stop doing, which shows that you're watching their budget as well as their channels. When something slips, it's kinder to call before they notice.
 
-::product libertino | A larger client has more people asking "where are we with this?", and a portal where they can look it up saves your account lead from answering it five times a week.
+::product omniscient | Larger clients take longer to say yes and bring more people to each call, so it helps to keep every contact and next step in one place.
 
 ## Conclusion
 

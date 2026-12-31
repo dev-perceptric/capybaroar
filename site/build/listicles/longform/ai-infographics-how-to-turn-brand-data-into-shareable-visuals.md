@@ -4,7 +4,7 @@ desc: How to make AI infographics from your own business data: two prompts to co
 keyword: ai infographics
 tags: infographics, ai, visual content
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "repurpose", "from": "text", "bg": "yolk"}
 publish: 2027-03-14T19:10:00Z
 ---
@@ -126,7 +126,7 @@ After that, you can reuse it. A chart can become a Pin, a Story with a poll ("Wo
 For charts, usually no. Instagram's rule from [December 2026](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/) covers realistic AI images that could pass for a real photo, and it leaves out cartoons and clearly stylized art. If you add a lifelike AI photo behind your numbers, label it.
 ::end
 
-::product arrowsterr | Numbers nobody else has make a strong article too, so once your infographic does well, it's worth giving the same finding its own page that people can find through Google and ChatGPT.
+::product libertino | Your chart carries the numbers, and an illustration or a short moving version can help people stop long enough to read them.
 
 ## Conclusion
 

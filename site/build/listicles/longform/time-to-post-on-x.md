@@ -4,7 +4,7 @@ desc: The best times to post on X from two 2026 studies, how to choose between m
 keyword: best time to post on x
 tags: x, best time to post, scheduling
 kind: guide
-product: arrowsterr
+product: xcalibruh
 cover: {"type": "time", "network": "x"}
 publish: 2027-02-08T15:51:00Z
 ---
@@ -93,7 +93,7 @@ For a full week, a calendar saves time. In Capybaroar, which is ours, you set yo
 
 ::capy analytics | Find your own best hour on X | Capybaroar reads how your posts did and suggests the hours that worked for your followers, next to the date when you're writing. | /social-media-analytics | See analytics
 
-::product arrowsterr | A post on X has its best hours on the day it goes out, while an article that answers a common question can be found on Google at any time.
+::product xcalibruh | If X is your main channel, it's handy when your calendar works out your own best hours and offers you the next free one.
 
 ## Conclusion
 

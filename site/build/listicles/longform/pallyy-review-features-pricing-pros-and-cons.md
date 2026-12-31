@@ -101,7 +101,7 @@ Pallyy is close to a perfect fit if you're a freelancer with two to eight client
 
 You may want to keep looking if you have five or six teammates, since each one past the third adds $10 a month, or if TikTok results need to be in your monthly report. Our list of [client approval tools for agencies](/blog/client-approval-tool-for-digital-marketing-agencies) has more to compare.
 
-::product libertino | Posts are only one part of a client project, and this gives the rest of it (tasks, files, updates) a page your client can open whenever they like.
+::product libertino | A visual planner looks its best when it's full of good pictures, and this is a way to make some when your camera roll runs dry.
 
 ## Conclusion
 

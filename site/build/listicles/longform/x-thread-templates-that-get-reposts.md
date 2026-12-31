@@ -4,7 +4,7 @@ desc: Copy 20 fill-in X thread templates for lessons, stories, lists and launche
 keyword: x thread templates
 tags: x, threads, templates, writing
 kind: template
-product: arrowsterr
+product: xcalibruh
 cover: {"type": "thread", "network": "x"}
 publish: 2027-01-10T16:18:00Z
 ---
@@ -350,7 +350,7 @@ Tapping out five posts one by one at the right moment is fiddly, so it's nice to
 
 ::capy composer | Schedule a whole X thread at once | Paste each post into Capybaroar, see how the thread looks on a phone, and let it go out in order at the time you pick. | /x-post-scheduler | See X scheduling
 
-::product arrowsterr | A thread that people save is halfway to being an article, and an article can keep bringing readers from Google and ChatGPT long after the thread has scrolled away.
+::product xcalibruh | If threads are a big part of your week, you may like a tool that counts each part as you write and carries on by itself if X goes down halfway.
 
 ## Conclusion
 

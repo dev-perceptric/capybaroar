@@ -4,7 +4,7 @@ desc: How to schedule YouTube Shorts in YouTube Studio, on your phone or in bulk
 keyword: how to schedule youtube shorts
 tags: youtube shorts, youtube, scheduling, how to schedule
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "channel", "network": "youtube", "mix": true, "bg": "yolk"}
 publish: 2027-03-28T09:57:00Z
 ---
@@ -105,7 +105,7 @@ After a Short is live, you can still change its title, tags and description from
 - You'll be free for the first comments
 ::end
 
-::product arrowsterr | People also find Shorts by searching, and the same questions make strong articles for your website, so it's handy to know what your audience asks Google and AI assistants.
+::product libertino | Batching Shorts is easier when you have enough clips to batch, so here's a way to make a few more from pictures you already own.
 
 ## Conclusion
 

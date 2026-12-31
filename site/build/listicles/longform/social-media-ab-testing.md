@@ -4,7 +4,7 @@ desc: How to do social media A/B testing fairly: what to change first, how many 
 keyword: social media a/b testing
 tags: testing, analytics, engagement, content planning
 kind: guide
-product: arrowsterr
+product: punchymango
 cover: {"type": "analytics", "networks": ["instagram", "youtube", "x", "threads"], "mix": true}
 publish: 2027-03-22T15:46:00Z
 ---
@@ -126,7 +126,7 @@ Capybaroar's **Rewrite** menu also has a **Stronger first line** option, which i
 
 ::tool engagement-rate-calculator | Free engagement rate calculator | Turn each post's reactions and reach into one percentage, so both sides are measured the same way.
 
-::product arrowsterr | Once a test shows you which question people respond to, that question often makes a good article title too, and you can check whether anyone searches for it.
+::product punchymango | A post that wins your free test is a good first ad, and you can test the next two versions on people who don't follow you yet.
 
 ## Conclusion
 

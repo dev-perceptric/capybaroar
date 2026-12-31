@@ -5,7 +5,7 @@ keyword: canva review
 tags: canva, design tools, scheduling
 kind: review
 tool: canva
-product: arrowsterr
+product: libertino
 cover: {"type": "review", "tool": "canva.com"}
 publish: 2027-04-05T14:27:00Z
 ---
@@ -85,7 +85,7 @@ You'd be giving up Canva's premium photos, the extra Brand Kits and the paid AI 
 
 ::capy composer | Schedule your Canva designs | Upload it once, write a caption for each network, and add alt text and a first comment before you schedule. | /social-media-scheduler | See how it works
 
-::product arrowsterr | A design you're proud of can do a second job at the top of an article, and planning articles people search for is what this one is for.
+::product libertino | Canva is a lovely place to lay out a design, and when the photo or clip inside it doesn't exist yet, you can make it here first.
 
 ## Conclusion
 

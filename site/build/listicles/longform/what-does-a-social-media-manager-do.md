@@ -4,7 +4,7 @@ desc: What does a social media manager do? See the day-to-day tasks, how the job
 keyword: what does a social media manager do
 tags: social media manager, careers, hiring
 kind: guide
-product: claritia
+product: ocelot
 cover: {"type": "calendar", "networks": ["instagram", "tiktok", "linkedin"], "bg": "yolk", "mix": true}
 publish: 2027-04-03T09:41:00Z
 ---
@@ -99,7 +99,7 @@ Capybaroar is our own calendar tool. It publishes to 14 networks and brings the 
 
 In small companies the newsletter often lands on the same desk, since the person who writes the posts knows what people respond to.
 
-::product claritia | If your social media manager also looks after the newsletter and the sign-up form, it's easier when all of that lives beside the campaigns.
+::product ocelot | Tasks and pay differ a lot from company to company, so if you're thinking about this job, try comparing a few open roles near you.
 
 ## Social Media Manager Job Description Template
 

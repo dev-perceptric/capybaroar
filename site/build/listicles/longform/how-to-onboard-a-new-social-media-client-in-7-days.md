@@ -4,7 +4,7 @@ desc: How to onboard a new social media client in 7 days: the welcome email, acc
 keyword: onboard a new social media client
 tags: agencies, clients, onboarding
 kind: guide
-product: libertino
+product: claritia
 cover: {"type": "steps"}
 publish: 2027-01-24T07:16:00Z
 ---
@@ -145,7 +145,7 @@ That final question can feel a little scary to send, but it helps you hear about
 - They know the date of their first report
 ::end
 
-::product libertino | Seven days of small tasks for you and the client are easier to follow on one shared board than in an email thread.
+::product claritia | The questions you ask on day one are the same for every client, so a short form can collect the answers before you've had your first call.
 
 ## Conclusion
 

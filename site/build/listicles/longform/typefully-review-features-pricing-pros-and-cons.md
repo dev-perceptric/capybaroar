@@ -5,7 +5,7 @@ keyword: typefully review
 tags: typefully, review, x, linkedin
 kind: review
 tool: typefully
-product: claritia
+product: xcalibruh
 cover: {"type": "review", "tool": "typefully.com", "bg": "yolk"}
 publish: 2027-04-08T18:26:00Z
 ---
@@ -100,7 +100,7 @@ We'd send a novelist, a developer or a newsletter writer to Typefully without a 
 
 ::capy composer | Write one idea for every network | Give X a thread, LinkedIn a carousel and Instagram its own caption, all from the same screen. | /x-post-scheduler | See scheduling for X
 
-::product claritia | Followers on X can disappear with one change to the feed, so many writers invite their best readers onto an email list they own.
+::product xcalibruh | If you like Typefully because it keeps you focused on X, we also make a tool that does only that, and you can use it from Claude or ChatGPT.
 
 ## Conclusion
 

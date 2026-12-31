@@ -4,7 +4,7 @@ desc: Moving from community manager to social media manager: what changes in the
 keyword: community manager to social media manager
 tags: careers, community management, roles, social media manager
 kind: guide
-product: magpiereply
+product: ocelot
 cover: {"type": "team", "bg": "yolk"}
 publish: 2027-03-22T21:33:00Z
 ---
@@ -120,7 +120,7 @@ We couldn't find an equally solid figure for community managers, so we can't pro
 
 It's worth trying the planning side before you decide, because some people do and find they miss the conversations. In a small team you may be able to keep both, and in a larger one, leading a community team is a real career of its own. If the messages have been wearing you out, it's also worth asking whether you need a different job or a lighter load in this one.
 
-::product magpiereply | If repeat questions take up the hours you'd like to spend on planning, an assistant that answers them from your help pages could give you some of that time back.
+::product ocelot | When you feel ready to move, live job posts will show you which skills companies ask for, so you know what to practice first.
 
 ## Conclusion
 

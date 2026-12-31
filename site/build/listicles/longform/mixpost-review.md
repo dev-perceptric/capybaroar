@@ -5,7 +5,7 @@ keyword: mixpost review
 tags: mixpost, review, open source, scheduling tools
 kind: review
 tool: mixpost
-product: libertino
+product: xcalibruh
 cover: {"type": "review", "tool": "mixpost.app"}
 publish: 2027-02-27T16:11:00Z
 ---
@@ -104,7 +104,7 @@ Approvals start on [our Pro plan](/pricing) at $49, with 40 channels and unlimit
 
 Postiz is another scheduler with an open-source version, and our [Postiz review](/blog/postiz-review-features-pricing-pros-and-cons) makes a good second read if owning your tools matters to you.
 
-::product libertino | If you like open source for your scheduler, you may want the same for your projects, and this one gives agency clients a page where they can follow the work.
+::product xcalibruh | If X turns out to be the only network you post to, a tool made for that one job may be easier to live with than a full suite on your own server.
 
 ## How to Try Mixpost for Free
 

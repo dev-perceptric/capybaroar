@@ -5,7 +5,7 @@ keyword: opus clip review
 tags: opusclip, review, short video, ai video
 kind: review
 tool: opusclip
-product: claritia
+product: libertino
 cover: {"type": "review", "tool": "opus.pro", "bg": "yolk"}
 publish: 2027-01-30T12:30:00Z
 ---
@@ -112,7 +112,7 @@ The best alternative depends on what you start with, such as a short clip, a rec
 
 If your videos start out short, OpusClip isn't the natural choice, because its main talent is finding highlights. And if you're still deciding which length to make, our guide to [short and long video](/blog/short-form-vs-long-form-video) can help with that.
 
-::product claritia | A clip that does well is a good reason to write to your subscribers, and this is where you'd send that email and watch who opens it.
+::product libertino | Opus Clip needs a long video to start from, and if you don't have one, you can make a short clip from a photo or a few words.
 
 ## Is Opus Clip Worth It?
 

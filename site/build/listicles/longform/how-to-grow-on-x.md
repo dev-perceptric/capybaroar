@@ -4,7 +4,7 @@ desc: How to grow on X with a small account: a clear topic, better first lines, 
 keyword: how to grow on x
 tags: x, growth, strategy
 kind: guide
-product: perceptric
+product: xcalibruh
 cover: {"type": "growth", "network": "x"}
 publish: 2027-02-22T15:11:00Z
 ---
@@ -102,7 +102,7 @@ The best weekly signs of growth on X are profile visits, replies from new people
 
 Pick your two best posts of the week and ask what they share. Then write another in that style. It sounds plain, and it's a good way to find your voice.
 
-::product perceptric | If your company should be on X and nobody has 30 minutes a day for it, a team can plan and write it with you.
+::product xcalibruh | Growing on X takes steady posting for months, and that's easier when a week of posts is planned in one sitting.
 
 ## How to Schedule X Posts and Threads
 

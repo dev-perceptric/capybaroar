@@ -4,7 +4,7 @@ desc: 35 discovery questions to ask a new social media client, what each answer 
 keyword: client discovery questions
 tags: agencies, clients, onboarding, templates
 kind: template
-product: libertino
+product: omniscient
 cover: {"type": "template", "bg": "yolk", "network": "linkedin"}
 publish: 2027-01-27T14:20:00Z
 ---
@@ -177,7 +177,7 @@ Then list the questions that are still open, starting with the one that would ch
 Don't fill gaps with guesses. Write "not discussed" instead.
 ::end
 
-::product libertino | Once the client says yes, the answers need a home that the whole team can open, next to the tasks and dates that came out of the call.
+::product omniscient | Those notes are worth keeping next to the deal, so when the client writes back in three weeks, you'll remember what they asked for.
 
 ## How to Use the Client's Answers in Your Posts
 

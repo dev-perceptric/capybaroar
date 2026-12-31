@@ -4,7 +4,7 @@ desc: One chart with the social media image sizes for Instagram, Facebook, Linke
 keyword: social media image sizes
 tags: image sizes, design, instagram, linkedin, youtube, pinterest
 kind: guide
-product: claritia
+product: libertino
 cover: {"type": "size", "network": "facebook"}
 publish: 2027-03-14T10:45:00Z
 ---
@@ -130,7 +130,7 @@ In Capybaroar, our own scheduler, you can do the cropping while you write the po
 - The picture has alt text, a short description for people who can't see it
 ::end
 
-::product claritia | The picture you've just resized often ends up in a newsletter too, and it's easier to keep emails and social posts matching when they're planned in one place.
+::product libertino | When a wide photo won't fit a tall space, you can ask for the same scene in the right shape and keep your product looking the same.
 
 ## Conclusion
 

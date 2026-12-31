@@ -4,7 +4,7 @@ desc: Social media retainer pricing in 2027: what agencies charge a month, what'
 keyword: social media retainer pricing
 tags: agencies, pricing, retainers
 kind: guide
-product: libertino
+product: omniscient
 cover: {"type": "price", "tool": "capybaroar", "bg": "yolk"}
 publish: 2027-04-06T16:58:00Z
 ---
@@ -119,7 +119,7 @@ If you use Capybaroar, a [client report](/client-reports) can go out by email on
 
 ::capy analytics | Monthly reports for retainer clients | Capybaroar puts followers, top posts and best times into a report your client opens from a link. Send it monthly, with your own notes on top. | /client-reports | See client reports
 
-::product libertino | When a client can follow the work in their own portal, it's much easier for them to see where the monthly fee goes.
+::product omniscient | Once you have a few retainers and a few open quotes, it helps to see in one place who's due to renew and who still owes you an answer.
 
 ## How to Raise Your Social Media Retainer Price
 

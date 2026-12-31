@@ -5,7 +5,7 @@ keyword: sendible review
 tags: sendible, review, agencies
 kind: review
 tool: sendible
-product: libertino
+product: claritia
 cover: {"type": "review", "tool": "sendible.com"}
 publish: 2027-03-16T10:29:00Z
 ---
@@ -89,7 +89,7 @@ Sendible is the better pick if you sell the software as part of your service, si
 
 ::capy approvals | Sign-off without another login | Send a client one link, and they can read each post and say yes, or write down what they'd like changed. There's no account to set up. | /post-approval | See how sign-off works
 
-::product libertino | Social posts are often one line on a longer project plan, so it helps to have a place where clients can see how the rest is coming along.
+::product claritia | If your clients also ask you for a newsletter, it helps when their emails, forms and campaigns live together.
 
 ## How to Test Sendible in the Free Trial
 

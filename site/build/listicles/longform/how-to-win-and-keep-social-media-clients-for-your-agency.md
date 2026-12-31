@@ -4,7 +4,7 @@ desc: How to win and keep social media clients: choose a niche, pitch with a one
 keyword: win and keep social media clients
 tags: agencies, clients, retention
 kind: guide
-product: libertino
+product: arrowsterr
 cover: {"type": "team"}
 publish: 2027-02-16T18:19:00Z
 ---
@@ -109,7 +109,7 @@ Do you have 15 minutes on [day] or [day]?
 
 It can be uncomfortable to send this. The answer may only be "we've just been busy", and then you've lost nothing by asking.
 
-::product libertino | Clients worry less when they can look up what's happening, so it helps to give them a page where the work and the dates are always visible.
+::product arrowsterr | A client who gets a second good thing from you has one more reason to stay, and help with showing up in Google and ChatGPT is a natural next offer.
 
 ## What to Do When a Social Media Client Leaves
 

@@ -4,7 +4,7 @@ desc: A social media coordinator keeps posts on schedule and comments answered. 
 keyword: social media coordinator
 tags: careers, teams, social media roles
 kind: definition
-product: arrowsterr
+product: ocelot
 cover: {"type": "steps", "bg": "yolk"}
 publish: 2027-01-01T21:43:00Z
 ---
@@ -77,7 +77,7 @@ In Capybaroar, our own scheduler, a coordinator would usually have the editor ro
 
 ::capy inbox | Comments from your networks in one inbox | In Capybaroar, comments from Instagram, Facebook, LinkedIn Pages, YouTube and more land in one list. Answer them, mark them done, and move on with your day. | /social-media-inbox | See the inbox
 
-::product arrowsterr | In smaller teams the coordinator often looks after the blog too, and it helps to see which topics people are asking Google and ChatGPT about.
+::product ocelot | If you'd like to become a coordinator, or you're about to hire one, reading a handful of live job posts shows you what companies ask for this month.
 
 ## Social Media Coordinator Job Description Template
 

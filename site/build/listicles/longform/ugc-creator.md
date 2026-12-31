@@ -4,7 +4,7 @@ desc: A UGC creator makes photos and videos that a brand posts on its own channe
 keyword: ugc creator
 tags: instagram, ugc, creators, influencer marketing
 kind: definition
-product: claritia
+product: libertino
 cover: {"type": "define", "subject": "instagram"}
 publish: 2027-01-13T17:12:00Z
 ---
@@ -113,7 +113,7 @@ Brands can spread one delivery from a UGC creator over several weeks of posts, s
 
 In Capybaroar, our own scheduler, everyone on the team can search the same library, and you can crop or trim a clip without asking the creator for a new version. When a post does well, [Capybaroar's analytics](/social-media-analytics) show you which one it was, so your next brief can ask for more of that.
 
-::product claritia | If creators keep asking how to work with you, a short application form gives them one clear place to apply and gives you a tidy list to choose from.
+::product libertino | Real customers are best for honest reviews, and for the plain product shots around them, you can make your own pictures and clips.
 
 ## Conclusion
 

@@ -213,7 +213,7 @@ Use only numbers you got from Capybaroar. If there's no data for a channel, say 
 
 You can paste those notes into the **Notes** section of a [client report](/client-reports). Please check the numbers against the screen before you send them, because a confident sentence with a wrong figure in it is the kind of thing clients remember.
 
-::product libertino | Claude can write the handover and the brief, and they'll do more good in the place where the client's tasks and deadlines already are.
+::product libertino | Claude can write the brief for a client's next campaign, and you can stay in the same chat to make the pictures and clips that go with it.
 
 ## Conclusion
 

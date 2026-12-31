@@ -4,7 +4,7 @@ desc: Lead generation for social media agencies: who to contact, how many leads 
 keyword: lead generation for social media agency
 tags: agency, lead generation, clients, outreach
 kind: guide
-product: omniscient
+product: ocelot
 cover: {"type": "funnel", "network": "youtube"}
 publish: 2027-01-25T14:57:00Z
 ---
@@ -147,7 +147,7 @@ This lead generation plan takes about five hours a week, and it fits in outreach
 
 Keep a list with a name, a date and the next step for each person. A sheet is fine for the first 50 or so. During a busy week it's easy to forget someone who was interested, and the list remembers them for you.
 
-::product omniscient | Once you have more conversations than you can hold in your head, a CRM keeps every lead, message and next step in one place, so nobody interested slips past you.
+::product ocelot | A company that's advertising for a social media manager has already decided it needs help, which makes it a good one to write to.
 
 ## Conclusion
 

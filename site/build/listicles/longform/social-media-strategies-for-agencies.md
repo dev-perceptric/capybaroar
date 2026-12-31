@@ -111,7 +111,7 @@ All five strategies fit into a four-week month, and you don't have to start them
 
 Comments run through all four weeks. In Capybaroar each client is a separate brand, so their channels, posts and comments don't mix, and [the Agency plan](/pricing) covers as many brands as you need, with up to 200 channels, for $99 a month.
 
-::product libertino | Visit days, answer sheets and monthly lessons all produce small tasks, and a shared board per client helps you keep track of them.
+::product libertino | A visit day gives you plenty of photos, and turning the best ones into short videos can help them last the whole month.
 
 ## Conclusion
 

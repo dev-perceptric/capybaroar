@@ -5,7 +5,7 @@ keyword: vista social review
 tags: vista social, review, agencies
 kind: review
 tool: vistasocial
-product: libertino
+product: magpiereply
 cover: {"type": "review", "tool": "vistasocial.com"}
 publish: 2027-02-04T17:41:00Z
 ---
@@ -93,7 +93,7 @@ Capybaroar won't be enough if you answer clients' Instagram messages, reply to G
 
 ::capy agent | AI agent that drafts a week of posts | Tell the agent what's coming up for a client, and it saves posts for each network as drafts. Nothing goes out until you say so. | /ai-social-media-agent | See what it can do
 
-::product libertino | Posts are only part of client work, so it helps to give each client one place to follow the project, ask questions and see what's done.
+::product magpiereply | If the inbox is what drew you to Vista Social, think about where your questions come from, because a helpdesk also covers your website chat and email.
 
 ## Who Should Use Vista Social?
 

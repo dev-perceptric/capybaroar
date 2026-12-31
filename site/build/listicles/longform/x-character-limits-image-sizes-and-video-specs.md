@@ -4,7 +4,7 @@ desc: The X (Twitter) character limit is 280, and a link counts as 23. See how X
 keyword: x character limit
 tags: x, twitter, character limit, image size, video specs
 kind: guide
-product: perceptric
+product: xcalibruh
 cover: {"type": "size", "network": "x"}
 publish: 2027-02-07T17:35:00Z
 ---
@@ -109,7 +109,7 @@ When your idea won't fit in 280 characters, Capybaroar can turn it into a thread
 
 ::capy composer | A counter for every network while you write | Write once, give X its own shorter text, and see what's too long before it goes out. | /x-post-scheduler | See X scheduling
 
-::product perceptric | If you know what you'd like to be known for on X but don't have the hours to write every day, a team can take that on with you.
+::product xcalibruh | If you write mostly for X, it helps when the length, pictures and polls are checked for you before anything goes out.
 
 ## Conclusion
 

@@ -4,7 +4,7 @@ desc: Every Instagram image size for 2027 on one page: feed posts, carousels, St
 keyword: instagram image size
 tags: instagram, image sizes, design
 kind: guide
-product: arrowsterr
+product: libertino
 cover: {"type": "size", "network": "instagram"}
 publish: 2027-01-03T12:47:00Z
 ---
@@ -112,7 +112,7 @@ To fix a blurry or cropped Instagram photo, go back to the original and export i
 - The file is a JPEG for pictures or an MP4 for video
 ::end
 
-::product arrowsterr | Good pictures help people stop on Instagram, and clear articles help the same people find you when they search, so it's nice to plan the two side by side.
+::product libertino | Some photos can't be cropped to 4:5 or 9:16 without losing the good part, so it can be easier to make a new version in the shape you need.
 
 ## Conclusion
 

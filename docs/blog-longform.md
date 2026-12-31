@@ -1,8 +1,8 @@
 # Long-form blog posts
 
-Guides, tutorials, definitions, templates, reviews and pricing pages. One Markdown file per post in
-`site/build/listicles/longform/<slug>.md`, built by `site/build/build_longform.py` into `/blog/<slug>`. Lists,
-alternatives and versus posts keep their own format (`docs/blog-listicles.md`).
+Guides, tutorials, definitions, templates, reviews, pricing pages and two-tool comparisons ("Capybaroar vs Buffer", kind `guide`). One Markdown file per post in
+`site/build/listicles/longform/<slug>.md`, built by `site/build/build_longform.py` into `/blog/<slug>`. Lists
+and alternatives posts keep their own format (`docs/blog-listicles.md`).
 
 ```bash
 CAPY_NOW=2027-12-31T00:00:00Z python3 site/build/build_tools.py   # build with every post out, to look at them
@@ -110,7 +110,10 @@ Be fair. Say what the other tool does well, and who should pick it over ours. A 
 | `omniscient` | track leads and deals, do outreach, run a sales team |
 | `magpiereply` | answer customers in chat, email, WhatsApp, Instagram or Messenger |
 | `riselocale` | stop missing phone calls at a local business |
-| `libertino` | run client projects at an agency |
+| `libertino` | make pictures, videos, voices or songs with AI |
+| `xcalibruh` | plan and schedule posts and threads for X only |
+| `punchymango` | run paid ads, or pay to show a good post to more people |
+| `ocelot` | hire someone, find a job, or see which companies are hiring |
 | `perceptric` | have a team do LinkedIn, X, AI search or ads for them |
 
 ## Voice
