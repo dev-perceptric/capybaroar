@@ -39,7 +39,7 @@ Five replies cover 37 of those 50, and the rest are one-offs like the last row. 
 
 A good saved reply greets the person, answers in the first sentence, adds one useful detail and ends with an open question.
 
-1. **Greet them by name.** Leave a blank for it. If it's hard to tell someone's name from their handle, a plain "Hi!" is better than "Hi dancer_4417".
+1. **Greet them by name.** Leave a blank for it. If it's hard to tell someone's name from their handle, a plain "Hi" is better than "Hi dancer_4417".
 2. **Answer in the first sentence.** If they asked the price, begin with the price, so they don't have to look for it.
 3. **Add one thing they'll need next.** That could be where to book, what to bring or how long it takes, and it often saves a second question.
 4. **End with something open.** A small question invites them to keep talking, and it's the part that sounds least canned.
@@ -53,7 +53,7 @@ It helps to keep comments shorter than messages. A comment sits under your post 
 These ten saved replies cover common questions about prices, opening hours, orders and bookings. The first five are written for comments, and the rest are for private messages.
 
 ::copy 1. Price question
-Hi [name]! It's [price] for [what they get], and [what's included]. You can [book / order] here: [link]. Have you been to [us / one of these] before?
+Hi [name]. It's [price] for [what they get], and [what's included]. You can [book / order] here: [link]. Have you been to [us / one of these] before?
 ::end
 
 ::copy 2. Is it right for beginners?
@@ -65,15 +65,15 @@ We're at [address], open [days and hours]. [Parking or transport tip]. Are you t
 ::end
 
 ::copy 4. Out of stock
-It's gone for now, [name], sorry! More arrives around [date]. Want me to reply here when it does?
+It's gone for now, [name], sorry. More arrives around [date]. Want me to reply here when it does?
 ::end
 
 ::copy 5. Thank you for a kind comment
-You've made our [day], [name]! I'll pass that on to [person], who [made / taught / packed] it.
+You've made our [day], [name]. I'll pass that on to [person], who [made / taught / packed] it.
 ::end
 
 ::copy 6. First reply when you need more time
-Hi [name], thanks for writing! I've read your message and I'll get you an answer by [time]. If it's urgent, call us on [phone].
+Hi [name], thanks for writing. I've read your message and I'll get you an answer by [time]. If it's urgent, call us on [phone].
 ::end
 
 ::copy 7. Where is my order?
@@ -89,7 +89,7 @@ Hi [name], that's something we don't offer, and I'd hate to waste your time. [Ot
 ::end
 
 ::copy 10. Asking for a review
-I'm so glad it worked out, [name]! If you have a minute, a few words here would help other people find us: [link]. And if anything could've been better, tell me instead. I'd like to know.
+I'm so glad it worked out, [name]. If you have a minute, a few words here would help other people find us: [link]. And if anything could've been better, tell me instead. I'd like to know.
 ::end
 
 Number 9 may feel like sending business away, but it's a kindness people tend to remember. For more variety, see our [comment reply templates](/blog/comment-reply-templates) and [DM reply templates](/blog/dm-reply-templates).
@@ -122,7 +122,7 @@ To personalize a saved reply, change two things in it before you press send. The
 
 Here's a comment under a class video: "This looks fun but I have two left feet, how much is it?"
 
-The saved reply says: "Hi! It's $18 for a drop-in class, and shoes are included." With two changes, it becomes: "Hi Marta! Two left feet are very welcome on Tuesdays. It's $18 for a drop-in class, and shoes are included. Want to try this week's?" It takes ten seconds more, and Marta can tell that somebody read what she wrote.
+The saved reply says: "Hi. It's $18 for a drop-in class, and shoes are included." With two changes, it becomes: "Hi Marta. Two left feet are very welcome on Tuesdays. It's $18 for a drop-in class, and shoes are included. Want to try this week's?" It takes ten seconds more, and Marta can tell that somebody read what she wrote.
 
 It also helps to keep two or three versions of your most used replies. When the same sentence sits under a post nine times, everyone scrolling past can see it.
 

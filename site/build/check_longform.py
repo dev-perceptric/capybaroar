@@ -163,7 +163,8 @@ def check(slug):
     for r in CONTRAST:
         for x in re.finditer(r, prose, re.I): (W if r.startswith(',') else E).append(f'"not X, Y" pattern: "{x.group(0).strip()[:110]}"')
     for x in re.finditer(TEST, b, re.I): E.append(f'claims we cannot make: "{x.group(0)}"')
-    if '!!' in b or len(re.findall(r'!(?=\s|$)', noprompt)) > 3: W.append('many exclamation points')
+    # none at all; code and spreadsheet formulas (Sheet!A:B, !=, !ok) don't match
+    if re.search(r'''!(?=[\s"”')*]|$)''', b): E.append('exclamation point: ' + re.search(r'''.{0,30}!(?=[\s"”')*]|$)''', b)[0])
     caps = [x for x in re.findall(r'\b[A-Z]{5,}\b', prose) if x not in ('TIKTOK', 'LINKEDIN', 'HTTPS', 'MRR', 'JSON', 'OAUTH', 'ISPOR', 'CORS', 'BLUF', 'SMART')]
     if caps: W.append('all caps: ' + ', '.join(sorted(set(caps))))
     opens = [p.split()[0] for p in re.findall(r'^(?![#:\-|>\d\s*])(.+)$', prose, re.M) if p.split()]

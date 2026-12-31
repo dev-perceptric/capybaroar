@@ -99,7 +99,7 @@ Thank you,
 ::end
 
 ::copy Instagram DM to a local business
-Hi [name]! I come in for your [product] most [day of the week], and I post about [topic] for people in [city].
+Hi [name]. I come in for your [product] most [day of the week], and I post about [topic] for people in [city].
 
 I'd love to make a short video about [specific thing, such as how you make it]. Could I send you the idea and a price? No worries at all if it isn't the right time.
 ::end

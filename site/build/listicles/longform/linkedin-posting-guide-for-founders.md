@@ -122,7 +122,7 @@ One caution about AI drafts: they tend to round off your odd opinions. If a draf
 
 ## How to Reply to LinkedIn Comments and Follow Up
 
-Try to answer the first few comments within the hour, and add something each time, such as a detail you left out or a question about their situation. Those replies are where a post starts to pay you back. "Thanks!" is polite, but it ends the conversation.
+Try to answer the first few comments within the hour, and add something each time, such as a detail you left out or a question about their situation. Those replies are where a post starts to pay you back. "Thanks" is polite, but it ends the conversation.
 
 When someone clearly has the problem you solve, help them in public first. If there's more to say, a short message such as "I have a longer answer to this, can I send it over?" feels natural. It's tempting to follow up with a pitch, and it usually goes better if you wait until they ask what you do.
 

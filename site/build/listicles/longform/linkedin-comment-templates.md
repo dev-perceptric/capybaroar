@@ -10,7 +10,7 @@ publish: 2027-02-19T21:09:00Z
 ---
 A thoughtful comment takes about two minutes once you know what shape it should have, and it's one of the friendliest ways to get noticed on LinkedIn. These eight LinkedIn comment templates cover the moments that come up most, from a post you agree with to a critical reply under your own.
 
-They're for the times you've read something good, you'd like to join in, and the only words that come are "Great post!" It happens to nearly everyone. With the structure already there, you only have to think about what you want to say.
+They're for the times you've read something good, you'd like to join in, and the only words that come are "Great post." It happens to nearly everyone. With the structure already there, you only have to think about what you want to say.
 
 ::answer
 A good LinkedIn comment names the exact point you're answering, adds one thing the post didn't have, and leaves the author something easy to reply to. Two to four sentences is usually plenty.
@@ -91,10 +91,10 @@ A good LinkedIn congratulations comment includes one true detail about the perso
 
 ### 5. A congratulations comment with a detail
 
-A new job gets a stack of "Congrats!" replies. One true, specific memory will stand out, and it takes you no longer to write.
+A new job gets a stack of "Congrats" replies. One true, specific memory will stand out, and it takes you no longer to write.
 
 ::copy Congratulations on a new job
-Congratulations, [name]! I still remember [something they did or said when you worked together or met], so [new company] is lucky to have you.
+Congratulations, [name]. I still remember [something they did or said when you worked together or met], so [new company] is lucky to have you.
 
 I hope the first weeks are kind to you. What are you starting with?
 ::end
@@ -117,7 +117,7 @@ To reply to a comment on your own LinkedIn post, pick up one thing the person sa
 
 ### 7. A reply to a kind comment
 
-"Thanks!" is polite, and it also ends the chat. Try handing the point they added back with a question.
+"Thanks" is polite, and it also ends the chat. Try handing the point they added back with a question.
 
 ::copy Reply to a kind comment
 Thank you, [name]. I hadn't thought about [the point they added], and it makes sense for [their situation].

@@ -78,7 +78,7 @@ Could you tell me, in a few words:
 2. What did you look at before you decided?
 3. What nearly stopped you?
 
-Even one line per question is plenty. Thank you!
+Even one line per question is plenty. Thank you.
 ::end
 
 The third question is the most useful of the three. The things that nearly stopped five people are probably stopping others who never wrote to you at all.

@@ -113,7 +113,7 @@ It also helps to say what you'd like in place of what you don't want. "Start wit
 
 Even with a good voice sheet, plan on a short edit of the opening, the details, the wording and the ending. For example, take that dental clinic and a post about Saturday openings.
 
-The first draft: "Exciting news! We're thrilled to announce that we're now open on Saturdays, making it easier than ever to prioritize your oral health. Book your appointment today!"
+The first draft: "Exciting news. We're thrilled to announce that we're now open on Saturdays, making it easier than ever to prioritize your oral health. Book your appointment today."
 
 After editing: "We're opening on Saturdays from next month. Sam at the front desk asked for it, because he's tired of telling parents our only free slot is during math class. Call us and he'll find you a spot."
 

@@ -86,7 +86,7 @@ Our Instagram account @[username] has been hacked, and we're working with Meta t
 And this one when you're back:
 
 ::copy Instagram post for when you're back in | instagram
-We're back! Someone took over this account on [date], and we now have it under control again. If you got a strange message from us between [date] and [date], please delete it. If you clicked a link or paid anything, write to us at [email] and contact your bank. Thank you to everyone who warned us.
+We're back. Someone took over this account on [date], and we now have it under control again. If you got a strange message from us between [date] and [date], please delete it. If you clicked a link or paid anything, write to us at [email] and contact your bank. Thank you to everyone who warned us.
 ::end
 
 If you use a scheduling tool, it's a good idea to pause what's coming up too. A cheerful offer at noon looks odd while people are being warned about you. In Capybaroar you can drag those posts to a later day on the calendar, so nothing is lost.

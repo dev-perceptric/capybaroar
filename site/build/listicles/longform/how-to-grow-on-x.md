@@ -45,7 +45,7 @@ An X post gets more attention when its most interesting part comes first, becaus
 |---|---|
 | "I've been thinking a lot about pricing lately." | "I raised my price by a third and lost one customer." |
 | "Some thoughts on hiring your first employee." | "My first hire was a mistake, and it was my fault." |
-| "Coffee tip of the day!" | "Your grinder is probably set too fine." |
+| "Coffee tip of the day" | "Your grinder is probably set too fine." |
 
 Those are invented examples, and yours should be true. A handy habit is to write the whole post, then try deleting the first sentence. Quite often the second one is your real opening. For more patterns to borrow, see our [guide to social media hooks](/blog/social-media-hooks).
 

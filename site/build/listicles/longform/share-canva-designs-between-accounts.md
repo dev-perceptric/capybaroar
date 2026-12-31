@@ -96,7 +96,7 @@ It's easiest on a computer. If you open it on your phone, Canva will ask you to 
 
 When you're happy with it, reply "done" and I'll turn off editing and [schedule it / send the final file].
 
-Thanks!
+Thanks.
 [Your name]
 ::end
 

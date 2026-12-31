@@ -51,7 +51,7 @@ Buffer is careful to call this a link between the two and no proof that replies 
 Here are three replies that keep a conversation going.
 
 ::copy Reply template: someone agrees with you
-Thanks, [Name]! I'm curious, how do you handle [part of the topic] at [their company or in their work]?
+Thanks, [Name]. I'm curious, how do you handle [part of the topic] at [their company or in their work]?
 ::end
 
 ::copy Reply template: someone describes a problem
@@ -91,7 +91,7 @@ I've got a [short guide, template or example] on it that I'm happy to send over.
 ::copy Message template: one follow-up, a week later
 Hi [Name], I came across [article, tip or example] and it made me think of what you said about [problem]. Sharing it in case it's useful: [link]
 
-No need to reply. I'll see you in the comments!
+No need to reply. I'll see you in the comments.
 ::end
 
 Instagram and LinkedIn both limit how you can message people, so it helps to know the rules first. On Instagram, tools that send messages for you get [one private reply per comment, within 7 days](https://developers.facebook.com/docs/messenger-platform/instagram/features/private-replies), and can only write more once the person answers. On LinkedIn, free accounts can add a personal note to only [a small number of connection requests](https://www.linkedin.com/help/linkedin/answer/a563153) each month, so save those for people you really want to meet. We have [message templates](/blog/linkedin-connection-request-message-templates) for that moment too.

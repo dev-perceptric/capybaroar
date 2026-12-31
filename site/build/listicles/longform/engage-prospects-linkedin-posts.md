@@ -58,7 +58,7 @@ I agree with most of this. The one place I've seen it go differently is [situati
 On your point about [topic], [name of report or person] wrote something useful about it: [the main finding in one sentence]. It might help with [their goal].
 ::end
 
-Compare those with "Great post, thanks for sharing!" It's a friendly thing to say, but there's nothing in it to answer. If you only have time for one line, a short question will do more than praise.
+Compare those with "Great post, thanks for sharing." It's a friendly thing to say, but there's nothing in it to answer. If you only have time for one line, a short question will do more than praise.
 
 Some comments can work against you even when they're well meant. Mentioning your product is the big one, since readers can tell why you're there. Commenting within a minute on every post can feel a little intense, and so can praising a family photo when you've never met.
 

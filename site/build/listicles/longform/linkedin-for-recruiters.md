@@ -21,7 +21,7 @@ The LinkedIn content that works best for recruiters answers the questions candid
 
 ## How to Attract Passive Candidates on LinkedIn
 
-To attract passive candidates on LinkedIn (people who have a job and aren't searching), write about their work before you write about your opening. Most people scrolling past your post already have a job. They won't stop for "We're hiring!", because that line is only for people who've decided to leave.
+To attract passive candidates on LinkedIn (people who have a job and aren't searching), write about their work before you write about your opening. Most people scrolling past your post already have a job. They won't stop for "We're hiring", because that line is only for people who've decided to leave.
 
 They will stop for something about their own work. A nurse will read about how one ward fixed its shift schedule, and an accountant will read about a month end that finishes on time. When that same person has a bad week in March, you're the recruiter they remember.
 

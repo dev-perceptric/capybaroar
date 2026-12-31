@@ -53,7 +53,7 @@ Answer questions and complaints first, because somebody is waiting for those, an
 | "Do you deliver on Sundays?" | Answer in public, since others wonder too | Today |
 | "My order never came" | Say sorry in public, ask for the order number in a message | Within a few hours |
 | "This isn't for me, too sweet" | Thank them, stay friendly, leave it up | Today |
-| "Love this!" | A short, warm reply or a like | When you have a minute |
+| "Love this" | A short, warm reply or a like | When you have a minute |
 | The same link on five posts | Hide it, and block the account if it keeps going | When you see it |
 | Insults aimed at another commenter | Hide it and protect the person | Right away |
 
@@ -64,7 +64,7 @@ Answer questions and complaints first, because somebody is waiting for those, an
 These reply templates cover price questions, complaints and kind comments, and it helps to change at least one detail each time. When people see the same sentence under six comments, it stops feeling like a person wrote it.
 
 ::copy Reply to a price question
-Hi [name]! It's [price] for [size or version], and that includes [detail]. If you tell me [one useful fact, such as your room size], I can say which one would suit you.
+Hi [name]. It's [price] for [size or version], and that includes [detail]. If you tell me [one useful fact, such as your room size], I can say which one would suit you.
 ::end
 
 ::copy Reply to an unhappy customer
@@ -72,11 +72,11 @@ Hi [name], I'm sorry. That's not how it should have gone. Could you send us your
 ::end
 
 ::copy Reply to a question the caption already answers
-Thanks for asking, [name]! It's [answer]. I'll make that easier to spot next time.
+Thanks for asking, [name]. It's [answer]. I'll make that easier to spot next time.
 ::end
 
 ::copy Reply to a kind comment from a regular
-[Name], you've been with us since [event or product]! Thank you. We're making [new thing] next, and I think you'll like it.
+[Name], you've been with us since [event or product]. Thank you. We're making [new thing] next, and I think you'll like it.
 ::end
 
 ::copy Reply to a complaint that isn't accurate

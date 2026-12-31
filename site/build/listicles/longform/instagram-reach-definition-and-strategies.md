@@ -72,7 +72,7 @@ Buffer itself suggests 3 to 5 as the sweet spot, since the step from there takes
 
 ### 3. Make each post clear to non-followers
 
-A post that starts with "as promised, part two!" only makes sense to people who follow you already. Say what it's about in the first line or the first second, so a new person can join in without any history.
+A post that starts with "as promised, part two" only makes sense to people who follow you already. Say what it's about in the first line or the first second, so a new person can join in without any history.
 
 ### 4. Make Reels that Instagram can recommend
 

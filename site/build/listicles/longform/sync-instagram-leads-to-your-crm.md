@@ -88,7 +88,7 @@ They all have to follow Meta's messaging rules. The main one is that a tool can 
 
 ## How to Add Instagram Comment Leads to Your CRM
 
-Leads from Instagram comments are best added to your CRM by hand, because sending every comment would fill it with heart emojis. A person can tell in a second that "gorgeous!" is kind and "do you ship to Leeds?" is a lead, so keep a human in this step and make it quick.
+Leads from Instagram comments are best added to your CRM by hand, because sending every comment would fill it with heart emojis. A person can tell in a second that "gorgeous" is kind and "do you ship to Leeds?" is a lead, so keep a human in this step and make it quick.
 
 The [inbox](/social-media-inbox) in Capybaroar, our own tool, lists comments and replies from your 15 newest Instagram posts next to your other channels. Instagram's direct messages aren't in it yet. If you use Claude or ChatGPT, you can [connect Capybaroar](/mcp) and ask it to sort the list for you:
 

@@ -39,7 +39,7 @@ The best response depends on the kind of negative comment. A real complaint need
 | Kind | It sounds like | What to do |
 |---|---|---|
 | A real complaint | "My order came broken and nobody answers" | Reply today, apologize, give one next step |
-| A misunderstanding | "They charge extra for returns!" (you don't) | Correct it kindly, with the fact and a link |
+| A misunderstanding | "They charge extra for returns" (you don't) | Correct it kindly, with the fact and a link |
 | Honest criticism | "The new menu is worse than the old one" | Thank them, ask one question, change nothing on the spot |
 | A joke at your cost | "RIP my wallet" | Laugh along if you can, or leave it |
 | Trolling | "Only idiots buy this" from someone who's never been a customer | Leave it, or hide it if it insults others |

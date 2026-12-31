@@ -54,7 +54,7 @@ To turn a happy customer into a brand advocate, thank them first, ask before you
 Reply in public, use a detail from their post, and leave out any request. A thank you with a favor attached feels like a sales message.
 
 ::copy Public thank-you to a brand advocate
-[Name], four years! You've made our week. Thank you for telling people, and give [dog's name] a scratch from all of us.
+[Name], four years. You've made our week. Thank you for telling people, and give [dog's name] a scratch from all of us.
 ::end
 
 ### Ask permission to share a customer's post

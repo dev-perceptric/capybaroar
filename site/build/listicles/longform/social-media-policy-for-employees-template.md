@@ -140,7 +140,7 @@ These social media policy examples show employees what's okay in everyday situat
 
 | Situation | Is it okay? |
 |---|---|
-| "So proud of our team for finishing the new shop today!" | Yes, once the shop is public |
+| "So proud of our team for finishing the new shop today" | Yes, once the shop is public |
 | A selfie at your desk with a customer's order on the screen | Take it again with the screen out of view |
 | "I work at Fernway, and their rye is my favorite bread" | Yes, and thank you for saying you work there |
 | A five-star review of your own company without saying who you are | Please don't. Readers would want to know |

@@ -26,7 +26,7 @@ A post is easier to act on when it asks readers for one thing. To check yours, t
 
 | | Example from an imaginary bike shop |
 |---|---|
-| Before | "Spring is here! Come see our new helmets, book a service, and don't forget we're hiring." |
+| Before | "Spring is here. Come see our new helmets, book a service, and don't forget we're hiring." |
 | After | "Your brakes had a long winter. We have service slots free on Tuesday and Wednesday mornings. Book here: [link]" |
 
 The helmets and the job each get their own day, so you've gained two more posts for the week.
@@ -48,7 +48,7 @@ Check every price, name, date and link in the post yourself. This is the dull st
 
 | | Example |
 |---|---|
-| Before | "Join us Thursday 12 March with Jon Smith. Half price for everyone!" |
+| Before | "Join us Thursday 12 March with Jon Smith. Half price for everyone" |
 | After | "Join us Thursday, March 11, with John Smyth. Tickets are $12 until Sunday, then $24." |
 
 If AI helped with the draft, give this step a few more minutes. These tools can write a confident number that nobody gave them, so ask where each fact came from and cut the ones without an answer.
@@ -94,7 +94,7 @@ If the post is paid for, or someone got a product for free, it needs a clear lab
 
 | | Example |
 |---|---|
-| Before | "Loving these new lights! #partner" |
+| Before | "Loving these new lights. #partner" |
 | After | "Ad: Brightway sent us these lights to try. Here's what we think after two dark weeks." |
 
 Then someone says yes. For a small team that can be you, on a different day from the one you wrote it.

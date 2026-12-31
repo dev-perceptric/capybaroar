@@ -63,7 +63,7 @@ Pricing is one of the biggest challenges for small businesses today.
 
 It's important to know your value and charge accordingly. Customers will respect you for it.
 
-Never be afraid to raise your prices!
+Never be afraid to raise your prices.
 
 Do you agree?
 ::end

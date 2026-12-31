@@ -44,7 +44,7 @@ A useful post gets saved or sent when it answers a question at the moment someon
 
 It helps to write for a narrow group of people. Here's our vet clinic, before and after:
 
-- **Before:** "Keep your pets safe this holiday season!"
+- **Before:** "Keep your pets safe this holiday season."
 - **After:** "Five things on a holiday table that are dangerous for dogs, and what to do if yours eats one."
 
 The second one has a reader in mind: someone with a dog and guests arriving on Saturday. That person will also think of a friend with a dog, and that's how a post travels.

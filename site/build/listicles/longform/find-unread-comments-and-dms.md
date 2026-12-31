@@ -92,7 +92,7 @@ If you've already sorted it out, I'm glad. If not, tell me and I'll help you tod
 ::end
 
 ::copy Late reply to a public comment
-Sorry I missed this, [name]! [Short answer]. If it's still useful, [one next step].
+Sorry I missed this, [name]. [Short answer]. If it's still useful, [one next step].
 ::end
 
 Private messages from Facebook and Instagram also have a time limit. Meta gives businesses a [24-hour window](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy) for most replies through connected tools, and some tools let a person answer [within 7 days](https://developers.facebook.com/documentation/development/features-reference/human-agent). If your tool says the window has closed, try replying in the app, or answer under their comment if they left one.

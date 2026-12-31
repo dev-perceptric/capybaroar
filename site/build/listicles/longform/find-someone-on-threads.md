@@ -89,7 +89,7 @@ If you do think you've been blocked, the kind thing is to leave it there. They'v
 
 Once you've found someone on Threads, a thoughtful reply to one of their posts is a friendly way to start talking. This helps most if you're there for work, perhaps to reach a customer or a creator.
 
-[Meta's guide to Threads](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/) says replies count as posts of their own and can be shown to people who don't follow you. It also says replies that add detail, experience or a different view are valued, so "I had this problem last spring, and here's what fixed it" will do more for you than "So true!"
+[Meta's guide to Threads](https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/) says replies count as posts of their own and can be shown to people who don't follow you. It also says replies that add detail, experience or a different view are valued, so "I had this problem last spring, and here's what fixed it" will do more for you than "So true."
 
 It also helps if your own profile has recent posts when they click back to it. Capybaroar can't search for people, but it can keep your side active. You write a few posts at once and book them for the week, then answer the replies to your recent posts from [one inbox](/social-media-inbox).
 

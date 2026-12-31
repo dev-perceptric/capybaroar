@@ -55,7 +55,7 @@ It's easy to slip into the first one without meaning to, because asking for a co
 
 | Reads like bait | A real question |
 |---|---|
-| Comment YES if you agree! | Has anyone tried this with a team of more than 20? |
+| Comment YES if you agree. | Has anyone tried this with a team of more than 20? |
 | Like if you've had a bad boss | What did your best manager do in your first week? |
 | Tag someone who needs to see this | Who in your company owns this, sales or finance? |
 

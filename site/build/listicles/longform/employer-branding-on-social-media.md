@@ -92,7 +92,7 @@ A job post does more for your employer branding when it describes the actual wor
 
 | | The post |
 |---|---|
-| Before | "We're hiring! Join our fast-growing team as a Customer Support Specialist. Apply now." |
+| Before | "We're hiring. Join our fast-growing team as a Customer Support Specialist. Apply now." |
 | After | "Our support inbox gets about 40 emails a day, and Priya has been answering them alone since June. We'd like to give her a teammate. You'd work 8 to 4, from home or from our office in Leeds, and most questions are about deliveries." |
 
 Both are invented examples, but the second one holds the size of the job, the reason it exists, the hours and a name. That's enough for someone to decide in about ten seconds whether it's for them.

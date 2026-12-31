@@ -76,7 +76,7 @@ If all of that looks fine, timing is the easiest thing to test next. Our guides 
 
 When a post has good reach and low engagement, the first line is usually the place to look. Read only that line, as if a stranger wrote it. Would you stop?
 
-Say you run a plant shop and the post opened with "We're excited to share some news from our team!" A customer can't tell what's in it for them. "Your monstera is dropping leaves because of the radiator" gives the same person a reason to stay. The rest of the post can be identical.
+Say you run a plant shop and the post opened with "We're excited to share some news from our team." A customer can't tell what's in it for them. "Your monstera is dropping leaves because of the radiator" gives the same person a reason to stay. The rest of the post can be identical.
 
 If the opening is fine, look at the topic. Posts about your company often do worse than posts about your customer's problem, so check how many of your weak ones begin with "we". For videos, open the watch-time numbers and see where people leave. Instagram has a skip rate for Reels, and [YouTube Studio](https://support.google.com/youtube/answer/12220281) shows how many people watched a Short and how many swiped away.
 

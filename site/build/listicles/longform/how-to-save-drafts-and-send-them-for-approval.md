@@ -91,7 +91,7 @@ A post you've sent for approval waits in review until someone approves it or ask
 
 **They don't answer.** The post waits. It won't be published without a yes, even when its time has passed.
 
-Be a little careful here, though, because a late approval sends it out at once. "Good morning, it's Monday!" can end up going out on Monday night. If a post has missed its moment, move it to a new day on the calendar before anyone approves it.
+Be a little careful here, though, because a late approval sends it out at once. "Good morning, it's Monday" can end up going out on Monday night. If a post has missed its moment, move it to a new day on the calendar before anyone approves it.
 
 ::capy approvals | From draft to approved, on one calendar | Writers save and send, reviewers say yes or ask for a change, and the color of each post tells you where it is. | /post-approval | See approvals
 

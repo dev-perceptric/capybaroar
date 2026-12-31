@@ -88,7 +88,7 @@ Send that last one by hand to people who'd be happy to hear from you. Thirty per
 ### Posts for Product Hunt launch day
 
 ::copy X post for when your page goes live | x
-We're live on Product Hunt today!
+We're live on Product Hunt today.
 
 [Product] helps [who it's for] [do the one thing].
 

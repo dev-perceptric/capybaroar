@@ -36,7 +36,7 @@ You don't need all four every time. A post that shares an opinion may only need 
 
 An enriched draft keeps your idea and adds the details people need, with a first line that makes them want to read on. Say you run a bakery that teaches classes, and this is what you typed on your phone between customers:
 
-*New sourdough class coming up. Sign up now!*
+*New sourdough class coming up. Sign up now.*
 
 You add your facts underneath: Saturday, April 10, 10 a.m. to 1 p.m., eight people, $45 with flour and aprons included, everyone takes dough home to bake on Sunday, and your own first loaf was as hard as a brick. After a rewrite and a bit of your own editing, it could look like this:
 

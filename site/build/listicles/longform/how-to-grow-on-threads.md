@@ -30,7 +30,7 @@ For you, that means being useful to one group of people, often enough that Threa
 
 ## How to Get Followers on Threads with Replies
 
-Good replies can bring you followers on Threads, because Threads can recommend a reply by itself to people who don't follow you yet. Meta says it values the ones that add detail, experience or a different view, so a "so true!" doesn't give it much to work with.
+Good replies can bring you followers on Threads, because Threads can recommend a reply by itself to people who don't follow you yet. Meta says it values the ones that add detail, experience or a different view, so a "so true" doesn't give it much to work with.
 
 Here's a reply routine that takes about 15 minutes a day:
 

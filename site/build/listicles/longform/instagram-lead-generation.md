@@ -93,7 +93,7 @@ When someone writes, it's easy to answer with a price list and never hear back. 
 
 ::copy Instagram DM script for new leads, in three steps
 1) First reply, the same day:
-Hi [name], thanks for asking about [topic]! The short answer is [one useful sentence].
+Hi [name], thanks for asking about [topic]. The short answer is [one useful sentence].
 Is this for a project you're planning now, or are you looking ahead?
 
 2) If they're planning now:

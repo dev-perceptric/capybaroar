@@ -84,7 +84,7 @@ Our guide to [writing posts that get comments](/blog/how-to-write-a-linkedin-pos
 
 Commenting can help you grow on LinkedIn when your account is small, because a comment can be seen by more people than your own posts are. Under a busy post, everyone who reads the discussion can see your name, your headline and how you think.
 
-Choose about ten people your future readers already follow. Most days, leave one or two comments that add a detail or a fair question. "So true!" is kind, though it gives nobody a reason to look at who wrote it.
+Choose about ten people your future readers already follow. Most days, leave one or two comments that add a detail or a fair question. "So true" is kind, though it gives nobody a reason to look at who wrote it.
 
 Then answer the people who comment on your own posts. In [Buffer's study of nearly 2 million posts](https://buffer.com/resources/state-of-social-media-engagement-2026/), LinkedIn posts where the author replied had about 30% more engagement. It's a link and no guarantee, but thanking people is a nice habit either way.
 

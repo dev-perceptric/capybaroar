@@ -73,7 +73,7 @@ You can check a LinkedIn creator in about five minutes by reading their last ten
 |---|---|---|
 | Topic | At least six of the ten posts are about your subject | They cover everything from leadership to their lunch |
 | Rhythm | Several posts in the last month | The last post is from spring |
-| Comments | People in your field ask questions and share stories | Mostly "Great post!" from the same few names |
+| Comments | People in your field ask questions and share stories | Mostly "Great post" from the same few names |
 | Replies | They answer, and they're kind about it | Questions sit there without a reply |
 | Point of view | You learned something you'd repeat to a colleague | You've read it all before |
 

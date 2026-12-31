@@ -82,7 +82,7 @@ To get coaching clients from social media, make each step between reading a post
 
 - **Your profile says who you help.** Use your "I help" sentence from the niche section, word for word.
 - **There's one link.** Send it to your booking page, or to a small [link in bio page](/link-in-bio) with the call at the top.
-- **You answer comments with a question.** "What usually happens right before that?" shows more of your coaching than "Thanks!" does. Capybaroar's [Inbox](/social-media-inbox) can gather comments from Instagram and YouTube in one list. LinkedIn profiles aren't in it, so you'd answer those on LinkedIn.
+- **You answer comments with a question.** "What usually happens right before that?" shows more of your coaching than "Thanks" does. Capybaroar's [Inbox](/social-media-inbox) can gather comments from Instagram and YouTube in one list. LinkedIn profiles aren't in it, so you'd answer those on LinkedIn.
 - **You wait for a sign before you offer a call.** A longer reply or a direct question is a good one.
 
 There's some evidence that replying helps your posts, too. Buffer's [2026 engagement report](https://buffer.com/resources/state-of-social-media-engagement-2026/) links replying to comments with about 30% more engagement on LinkedIn and 21% more on Instagram. Buffer is careful to call that a link and no proof of cause, and we'd treat it the same way.

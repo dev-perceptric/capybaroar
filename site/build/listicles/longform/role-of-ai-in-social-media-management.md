@@ -53,7 +53,7 @@ The "making" row has one limit to keep in mind. AI can produce a month of posts 
 
 AI search tools can use your public social posts when they answer questions about businesses like yours. People now ask ChatGPT, Claude or Google's AI things like "which dentist near me is good with nervous kids?" These tools build an answer from pages across the web, and public social posts can be part of what they find. In December 2026, Google also [extended its reports on AI answers](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) to social profiles in Search Console.
 
-You don't need a special plan for it. Posts that say clearly what you do, for whom and where will help people and machines alike. "Another busy Saturday!" is pleasant, and "We see nervous kids on quiet Saturday mornings in our Leeds practice" is something an AI can use.
+You don't need a special plan for it. Posts that say clearly what you do, for whom and where will help people and machines alike. "Another busy Saturday" is pleasant, and "We see nervous kids on quiet Saturday mornings in our Leeds practice" is something an AI can use.
 
 ::product arrowsterr | If you're curious what those answers say about you today, you can track it over time and see which pages are missing.
 

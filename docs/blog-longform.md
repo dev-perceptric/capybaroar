@@ -135,7 +135,7 @@ Leave out:
 - Long dashes (— or –). Use a comma, a period or brackets.
 - quietly, delve, unlock, leverage, seamless, robust, game-changer, supercharge, elevate, boost (as hype), master, ultimate, landscape, crucial, vital, key takeaway, harness, streamline, empower, foster, effortless.
 - "Great question", "Let's dive in", "I hope this helps", "Here's the thing", "The truth is", "In today's", "In conclusion", "Ultimately", "At the end of the day", "it's worth noting", "when it comes to", "whether you're a... or a...".
-- "obviously", "simply", "just" when it makes a task sound easy, sarcasm, scolding, ALL CAPS, exclamation points in pairs.
+- "obviously", "simply", "just" when it makes a task sound easy, sarcasm, scolding, ALL CAPS, any exclamation point (also in templates and headings).
 - One-line closers that repeat the paragraph, and rows of short commands.
 - Headings that tease or show off. See "Headings for search".
 

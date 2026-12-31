@@ -99,7 +99,7 @@ Bluesky | 5
 
 Buffer is careful to say that this is a link between the two, which falls short of proof that replying caused the lift. Still, it's a kind thing to do, and it costs nothing.
 
-"Thanks!" is polite, but it ends the conversation. A reply that adds a little keeps it going:
+"Thanks" is polite, but it ends the conversation. A reply that adds a little keeps it going:
 
 - **They agree with you:** share the detail you left out. "Yes, and the part I didn't mention is that it took us three tries."
 - **They disagree:** thank them and ask what they've seen. "That's fair. Was that with a bigger team?"

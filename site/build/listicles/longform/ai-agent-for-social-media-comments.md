@@ -21,7 +21,7 @@ An AI agent for social media comments is software that reads new comments, decid
 
 ## AI Comment Agent vs Auto-Reply: What's the Difference?
 
-An AI comment agent reads the whole comment, looks at the post it's under, and picks from the actions you've allowed, while an auto-reply only follows a keyword. With an auto-reply, someone writes "price" and gets the price list, even if the comment was "great price, thank you!".
+An AI comment agent reads the whole comment, looks at the post it's under, and picks from the actions you've allowed, while an auto-reply only follows a keyword. With an auto-reply, someone writes "price" and gets the price list, even if the comment was "great price, thank you".
 
 Imagine a hair salon that posts a photo of a new haircut, and these four comments arrive:
 

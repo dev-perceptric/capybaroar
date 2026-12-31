@@ -10,7 +10,7 @@ publish: 2027-02-21T11:48:00Z
 ---
 A thoughtful reply can turn a stranger's comment into a real conversation, and in B2B (selling to other companies), where trust takes time to build, that's worth more than another hundred likes. This guide shows you how to reply to comments on LinkedIn, with wording to adapt for the ones business posts usually get, including the awkward ones.
 
-Staring at "Great post!" and wondering what on earth to write back is a feeling most of us know. A few good habits and somewhere to start will take you a long way, so you won't need a clever answer every time.
+Staring at "Great post" and wondering what on earth to write back is a feeling most of us know. A few good habits and somewhere to start will take you a long way, so you won't need a clever answer every time.
 
 ::answer
 To reply to a LinkedIn comment well, answer within a day, respond to something specific the person said, and add one new thing: a detail, an example or a question. Keep it to a sentence or three.
@@ -47,10 +47,10 @@ A good reply to a LinkedIn comment picks up something specific the person said a
 
 ### How to reply to praise and congratulations
 
-A short thank you is fine for a comment such as "Great post!" or "Congrats!" If the person is someone you'd like to know better, give them an easy way to say more.
+A short thank you is fine for a comment such as "Great post" or "Congrats." If the person is someone you'd like to know better, give them an easy way to say more.
 
 ::copy Reply to short praise
-Thank you, [First name]! How do you handle [topic of the post] at [their company or in their job]?
+Thank you, [First name]. How do you handle [topic of the post] at [their company or in their job]?
 ::end
 
 ### How to reply to a thoughtful comment

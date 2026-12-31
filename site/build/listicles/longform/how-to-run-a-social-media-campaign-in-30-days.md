@@ -114,7 +114,7 @@ Today's the last day to join [offer]. We start on [date] with [number] people, a
 If this isn't the right month for you, that's completely fine. Tell us in the comments and we'll let you know about the next one.
 ::end
 
-Please only count down places if the number is real. People can tell when "2 left!" has been there for a week, and they'll remember it next time.
+Please only count down places if the number is real. People can tell when "2 left" has been there for a week, and they'll remember it next time.
 
 ## Days 13 and 14: How to Schedule and Check Campaign Posts
 

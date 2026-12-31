@@ -129,7 +129,7 @@ Read the chats behind that last number. They're usually about one missing fact, 
 
 ## Conclusion
 
-AI DM replies are a good fit for easy questions with one true answer, and the delicate messages are better left to a person. To begin, look through your last 30 messages and find the one question that keeps coming back. Write the best answer you can, and let AI handle that single question for a week. When you wake up to a "thanks, see you Saturday!" that you never had to type, you'll know which question to give it next.
+AI DM replies are a good fit for easy questions with one true answer, and the delicate messages are better left to a person. To begin, look through your last 30 messages and find the one question that keeps coming back. Write the best answer you can, and let AI handle that single question for a week. When you wake up to a "thanks, see you Saturday" that you never had to type, you'll know which question to give it next.
 
 ## FAQ
 

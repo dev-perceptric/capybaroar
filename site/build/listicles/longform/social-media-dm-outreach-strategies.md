@@ -53,7 +53,7 @@ A story reply is a gentle way into DM outreach, because the other person has alr
 Try to write the first line as a real answer to what they said. It's easy to jump to your offer here, and people notice when their words were skipped.
 
 ::copy 2. After a story reply
-Ha, [short reaction to what they wrote]!
+Ha, [short reaction to what they wrote].
 
 Are you dealing with it at the moment, or have you found something that works? I'm collecting answers for a post next week, so I'd love to hear either way.
 ::end

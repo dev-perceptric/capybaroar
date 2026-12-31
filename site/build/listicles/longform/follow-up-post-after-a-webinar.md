@@ -50,7 +50,7 @@ If your energy runs out after the first two, that's fine. Those are the ones tha
 
 ## How to Write a Follow-Up Post After a Webinar
 
-A follow-up post after a webinar works best when it opens with the most useful idea from the session and says thank you further down. Say you ran a session called "Hiring your first employee" for owners of small shops. A natural first draft would be "Thank you to everyone who joined our webinar yesterday! What a great turnout." It's warm, and it gives a reader who wasn't there nothing to hold on to.
+A follow-up post after a webinar works best when it opens with the most useful idea from the session and says thank you further down. Say you ran a session called "Hiring your first employee" for owners of small shops. A natural first draft would be "Thank you to everyone who joined our webinar yesterday. What a great turnout." It's warm, and it gives a reader who wasn't there nothing to hold on to.
 
 Try this order instead:
 

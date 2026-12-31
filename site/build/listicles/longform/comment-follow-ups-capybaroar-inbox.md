@@ -29,7 +29,7 @@ When you reply to a comment, Capybaroar moves the conversation to **Done**, and 
 3. They reply, and it's back under **Open** with the whole thread in view.
 4. They don't reply, and it stays in **Done**.
 
-"We'll check and let you know!" counts as an answer too, so a promise can slip off your list at the very moment you make it. The next section takes care of that.
+"We'll check and let you know" counts as an answer too, so a promise can slip off your list at the very moment you make it. The next section takes care of that.
 
 ## How to Keep a Comment Open for a Follow-Up
 

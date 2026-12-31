@@ -473,7 +473,7 @@ for p in POSTS:
     crumb = SECTIONS[sec(p)]
     p.setdefault('items', [])
     n = len(people_of(p)) if p.get('people') else len(p['items'])
-    p.setdefault('listH2', p['title'] + '!')
+    p.setdefault('listH2', p['title'])
     p.setdefault('recapH2', p['title'] + ': Recap Table')
     p.setdefault('quizH3', p['keyword'].title() + ': Quick Match')
     here = slug

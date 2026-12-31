@@ -72,7 +72,7 @@ When you're short of time, answer the newest members first. A person whose first
 Replies are easy to miss when comments are spread over several apps. Capybaroar brings comments from seven networks into [one inbox](/social-media-inbox), and marks what's still open. It doesn't include TikTok or private messages from Instagram and Facebook, so those still need a visit.
 
 ::copy First reply to a new community member
-Hi [name], and welcome! [One specific thing about what they wrote]. How long have you been [growing plants / running / working in this field]?
+Hi [name], and welcome. [One specific thing about what they wrote]. How long have you been [growing plants / running / working in this field]?
 ::end
 
 ::copy Message asking one member to help another

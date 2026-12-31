@@ -42,7 +42,7 @@ A first reply should tell people that you've seen their message and what to send
 Some people wait for permission before they ask. Give it to them, and offer a hint about what you can help with.
 
 ::copy A warm first reply
-Hi [name], thanks for writing! Of course, ask away. If it's about [orders, bookings or sizes], send me the [order number, date or product] too and I can look it up right away.
+Hi [name], thanks for writing. Of course, ask away. If it's about [orders, bookings or sizes], send me the [order number, date or product] too and I can look it up right away.
 ::end
 
 ### 2. Away message for nights and weekends
@@ -50,7 +50,7 @@ Hi [name], thanks for writing! Of course, ask away. If it's about [orders, booki
 Set this up for the hours when nobody's answering. The most useful part is the time you'll be back, and the second most useful is the answer to the thing people ask most.
 
 ::copy Away message
-Hi, and thanks for your message! We're away until [day and time], and we'll answer everyone then.
+Hi, and thanks for your message. We're away until [day and time], and we'll answer everyone then.
 
 If you're looking for [opening hours, prices or the menu], it's all here: [link]. For something urgent, please call [number].
 ::end
@@ -72,7 +72,7 @@ When someone's close to buying or booking, answer their question first and then 
 Give the number in the first line. If it depends, give a range and ask the one question that narrows it down.
 
 ::copy Reply with your price
-Hi [name]! The [product or service] is [price], with [what's included]. Most people in your situation go for [option], because [reason].
+Hi [name]. The [product or service] is [price], with [what's included]. Most people in your situation go for [option], because [reason].
 
 Shall I [hold one, send the link, book you in]?
 ::end
@@ -92,7 +92,7 @@ What are you hoping to use it for? Then I can tell you which one I'd pick.
 Offering two times gets an answer faster than asking "when suits you?", because choosing is easier than planning.
 
 ::copy Two times to choose from
-Lovely, [name]! I have [day] at [time] or [day] at [time]. Which works better for you?
+Lovely, [name]. I have [day] at [time] or [day] at [time]. Which works better for you?
 
 It takes about [length], and all you need to bring is [thing]. If neither fits, tell me a day and I'll find something.
 ::end
@@ -150,7 +150,7 @@ Messages from creators, sellers and job seekers can usually wait for one sitting
 Even a "not now" is worth writing well, because creators remember who was kind to them.
 
 ::copy A creator would like to work with you
-Hi [name], thank you for thinking of us! I had a look at your [specific post], and [one thing you liked].
+Hi [name], thank you for thinking of us. I had a look at your [specific post], and [one thing you liked].
 
 Could you send me [your usual rates, your audience's country, two examples of past work]? We plan these for [month], and I'll get back to you by [date] either way.
 ::end
@@ -166,7 +166,7 @@ Thanks for the message, [name]. This isn't something we need right now, so I'll 
 ### 13. Reply to "Are you hiring?"
 
 ::copy A job question
-Thanks for asking, [name]! [We're looking for a baker at the moment / We don't have anything open right now]. The best way in is [link or email], because [person] reads those and DMs can get lost.
+Thanks for asking, [name]. [We're looking for a baker at the moment / We don't have anything open right now]. The best way in is [link or email], because [person] reads those and DMs can get lost.
 
 What kind of work are you looking for?
 ::end
@@ -180,7 +180,7 @@ End a DM conversation by repeating what you agreed, because that catches mix-ups
 It takes one line, and it tells the person that they can always write to you again.
 
 ::copy Closing message
-Great, that's all set, [name]: [what you agreed, such as Saturday at 10 for two people]. If anything comes up, write to me here. Enjoy the [product, class or evening]!
+Great, that's all set, [name]: [what you agreed, such as Saturday at 10 for two people]. If anything comes up, write to me here. Enjoy the [product, class or evening].
 ::end
 
 ## Best Practices for Replying to DMs

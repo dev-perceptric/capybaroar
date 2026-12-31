@@ -31,7 +31,7 @@ Buying signals in comments can be strong, medium or early, and sorting them this
 | Medium | "Would this work for a team of three?" | I'm checking that it suits my case |
 | Medium | "@Sam look at this" | Someone else has a say in it |
 | Early | "I've been struggling with this for months" | I have the problem and no plan yet |
-| Early | "One day!" "Saving this" | I like it, and the timing isn't right |
+| Early | "One day", "Saving this" | I like it, and the timing isn't right |
 
 A small detail often gives it away. Numbers, dates, sizes and place names mean the person has started fitting your product into their life.
 
@@ -51,7 +51,7 @@ The buying signals that are easiest to miss don't mention buying at all, or they
 
 Some comments use buying words and mean something else, such as compliments and sales pitches. Knowing them saves your energy for the real buyers.
 
-- **"Great price!"** Usually a compliment from someone who already bought, or a friend being nice.
+- **"Great price"** Usually a compliment from someone who already bought, or a friend being nice.
 - **"DM me about your page"** Almost always a sales pitch or a scam aimed at you.
 - **"How did you make this?"** Often a fellow maker. They're lovely to chat with, and they're not in the market for it.
 - **"Price?" on fifty posts in one evening.** It could be a competitor or a bot. Give the normal answer once and move on.
@@ -63,7 +63,7 @@ When you can't tell, answer as if they're a buyer. A polite reply to the wrong p
 Reply to a buying signal in public first, because many people want their answer where they asked. In a late 2025 survey by Sprout Social, [51% of consumers who reach out publicly](https://sproutsocial.com/insights/social-media-customer-service-statistics/) expected a public reply before a private one. So start under the post, even if you finish somewhere else.
 
 ::copy Reply to a comment that asks the price
-It's [price], and that includes [what's in it]. If you'd like [common extra], add [amount]. You can [order / book] here: [link]. Happy to answer anything else!
+It's [price], and that includes [what's in it]. If you'd like [common extra], add [amount]. You can [order / book] here: [link]. Happy to answer anything else.
 ::end
 
 ::copy Reply to a comment about a date or stock
@@ -95,7 +95,7 @@ You can score buying signals by giving each comment points for what it says, and
 | Has already commented this month | 2 |
 | Tags a friend | 1 |
 
-Say you sell standing desks. "Would the oak one fit a 47-inch nook? Moving on the 3rd" gets 3 points for the size and deadline. If the same person asked about delivery last week, that's 2 more. A comment like "Gorgeous!" gets none, so it can wait until the evening. Anything with 5 or more gets an answer before lunch.
+Say you sell standing desks. "Would the oak one fit a 47-inch nook? Moving on the 3rd" gets 3 points for the size and deadline. If the same person asked about delivery last week, that's 2 more. A comment like "Gorgeous" gets none, so it can wait until the evening. Anything with 5 or more gets an answer before lunch.
 
 ## How to Check Your Comments for Buying Signals Every Day
 
@@ -135,7 +135,7 @@ Then watch which questions keep coming up. If five people ask whether you ship t
 
 Buying signals in comments are often small, practical questions about price, dates, sizes or delivery, and it's best to answer them the same day.
 
-If you'd like to see how many you already have, set a timer for 20 minutes and go back through the comments on your last ten posts. Count the strong signals, and answer any that never got a reply, even if they're weeks old. "Sorry I missed this! Are you still looking?" is a perfectly good way to restart, and you may be surprised how often the answer is yes.
+If you'd like to see how many you already have, set a timer for 20 minutes and go back through the comments on your last ten posts. Count the strong signals, and answer any that never got a reply, even if they're weeks old. "Sorry I missed this. Are you still looking?" is a perfectly good way to restart, and you may be surprised how often the answer is yes.
 
 ## FAQ
 

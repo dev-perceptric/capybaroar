@@ -56,7 +56,7 @@ Helpful comments on your buyers' posts are where most of your 20 minutes goes. A
 
 Say a clinic owner posts that no-shows are up this winter. Here are two replies:
 
-- "Great post, so true!"
+- "Great post, so true."
 - "We hear this from a lot of clinics in January. One of them started texting people at 7 a.m. the same day, which seemed to catch the ones who'd forgotten. Have you tried a same-day reminder?"
 
 The second adds something the owner can use and ends with a question they can answer in a line. It also doesn't mention a product, and that's on purpose. A pitch in someone else's comments tends to undo the goodwill you came for. Only share examples that really happened, since people do ask about them.

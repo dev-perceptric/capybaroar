@@ -31,7 +31,7 @@ In Capybaroar, a client approval request starts when an editor schedules a post,
 | "Changes needed" | The client presses **Reject** and writes what to change. The writer gets an email |
 | "Approved" | The client presses **Approve**. The post is booked for its time |
 
-Because your client's click does the moving, you won't have to read "looks good!" in an email and then go and change a label.
+Because your client's click does the moving, you won't have to read "looks good" in an email and then go and change a label.
 
 ## How to Set Up Approval Requests for a Client
 

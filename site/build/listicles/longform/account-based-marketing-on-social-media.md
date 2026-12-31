@@ -75,7 +75,7 @@ Two posts a week is a comfortable pace, and it helps if they appear on both your
 
 Leave helpful comments on posts from the people on your list, because that's how they learn your name. Comments are often the first thing to slip in a busy week, so try to spend 15 minutes, two or three days a week, reading what your people post and adding a comment when you've got something to add.
 
-A useful comment shares a small experience, answers something they asked or asks a real question back. "Great post!" is kind, and nobody will remember it. If you'd like more examples, there's a full guide to [engaging with a prospect's LinkedIn posts](/blog/engage-prospects-linkedin-posts).
+A useful comment shares a small experience, answers something they asked or asks a real question back. "Great post" is kind, and nobody will remember it. If you'd like more examples, there's a full guide to [engaging with a prospect's LinkedIn posts](/blog/engage-prospects-linkedin-posts).
 
 After two or three friendly exchanges, a connection request feels natural. LinkedIn gives free members [200 characters](https://www.linkedin.com/help/linkedin/answer/a563153) for a note and only a few notes a month, so save them for people you've already spoken with.
 

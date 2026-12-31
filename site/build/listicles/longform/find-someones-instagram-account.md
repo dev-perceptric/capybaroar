@@ -83,7 +83,7 @@ A short message that says who you are and why you're asking is often the easiest
 Hi [name], it's [your name] from [where you know each other]. I'd like to follow you on Instagram, but I found a few people with your name. Which one is you? I'm @[your username], so you'll know it's me.
 ::end
 
-And if you're a business looking for a customer who tagged you or left a review, you can ask in public too: "Thank you for this! What's your Instagram? We'd love to say hello there." It's open, and the person can say no without any fuss.
+And if you're a business looking for a customer who tagged you or left a review, you can ask in public too: "Thank you for this. What's your Instagram? We'd love to say hello there." It's open, and the person can say no without any fuss.
 
 ## Why Can't I Find Someone on Instagram?
 

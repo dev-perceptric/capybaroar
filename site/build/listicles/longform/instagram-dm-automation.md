@@ -45,7 +45,7 @@ These five flows run from the easiest to the one that needs the most care, so th
 Someone comments "guide" under your post and gets the link by message. It's popular because it saves a trip to your bio, and it works on old posts too. Send the thing straight away. If you make people answer three questions first, many will leave.
 
 ::copy First message in a comment-to-DM flow
-Hi [name]! Here's the [guide or price list] you asked for: [link]
+Hi [name]. Here's the [guide or price list] you asked for: [link]
 
 This is an automatic message, so you get it right away. If you have a question, write it here and [your name] will answer by [time or day].
 ::end
@@ -63,7 +63,7 @@ People who answer a Story already know you, so keep it light. A thank you and on
 If you sell more than one thing, a single question can send people the right way.
 
 ::copy Welcome message with a way to reach a person
-Thanks for writing to [brand]! I'm an automatic assistant. What can I help with?
+Thanks for writing to [brand]. I'm an automatic assistant. What can I help with?
 
 1. [Book a table]
 2. [Order for pickup]

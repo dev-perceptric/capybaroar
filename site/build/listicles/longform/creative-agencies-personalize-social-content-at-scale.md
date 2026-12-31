@@ -20,7 +20,7 @@ Personalize the parts people notice: the first line, the picture and the local d
 
 ## 3 Ways to Personalize Social Media Content
 
-You can personalize social content by client voice, by network, or by audience and place. What the three have in common is a detail that fits one group of readers. A city name on its own doesn't do that, because "Hello Denver!" could be followed by anything. A line about the hill everyone in that neighborhood hates cycling up could only be for them.
+You can personalize social content by client voice, by network, or by audience and place. What the three have in common is a detail that fits one group of readers. A city name on its own doesn't do that, because "Hello Denver" could be followed by anything. A line about the hill everyone in that neighborhood hates cycling up could only be for them.
 
 Before you make versions, decide which of these differences your campaign needs. Most campaigns use one or two.
 

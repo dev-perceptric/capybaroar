@@ -66,7 +66,7 @@ To manage leads in Facebook Messenger, answer the person's question, mark the ch
 These Messenger templates cover a lead from the first price question to a polite no. Try changing the words until they sound like you, because people can often tell when a reply was pasted.
 
 ::copy First reply to a price question
-Hi [name], thanks for asking! [Product or service] is [price or range]. That includes [what's included]. What date were you thinking of?
+Hi [name], thanks for asking. [Product or service] is [price or range]. That includes [what's included]. What date were you thinking of?
 ::end
 
 ::copy Question to qualify a lead
@@ -86,7 +86,7 @@ Hi [name], you asked about [topic] under our post. The short answer is [answer].
 ::end
 
 ::copy Reply when the lead isn't a match
-Thanks for telling me more, [name]. I don't think we're the right fit for [need], but [other business or idea] might be. I hope it goes well!
+Thanks for telling me more, [name]. I don't think we're the right fit for [need], but [other business or idea] might be. I hope it goes well.
 ::end
 
 The last one can feel like wasted effort, but people often remember the business that pointed them somewhere better.

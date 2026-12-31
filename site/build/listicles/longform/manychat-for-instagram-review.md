@@ -72,7 +72,7 @@ Comment [KEYWORD] and I'll send you [what they get]. It takes about [number] min
 ::end
 
 ::copy First automatic message, sent after the comment
-Hi! This is an automatic message from [your name or shop], since you asked for [what they get]. Want me to send the link? Tap yes or write back and it's yours.
+Hi. This is an automatic message from [your name or shop], since you asked for [what they get]. Want me to send the link? Tap yes or write back and it's yours.
 ::end
 
 ::copy Second automatic message, with the link

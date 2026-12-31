@@ -123,7 +123,7 @@ You could write all eight in one afternoon and schedule them in Capybaroar or in
 An inbound strategy is working when people save your posts, ask specific questions and mention your posts when they get in touch. Likes are pleasant, and they won't tell you whether the phone will ring. These four signs tell you more, and the first ones tend to come sooner:
 
 1. **Saves and shares go up.** People keep answers that they plan to use.
-2. **Questions get more specific.** "Nice!" turns into "would this work with small hands?"
+2. **Questions get more specific.** "Nice" turns into "would this work with small hands?"
 3. **People mention your posts.** New customers say "I saw your video about keyboards".
 4. **More inquiries come from people who have already decided.** The first call is shorter, because they've read your answers.
 

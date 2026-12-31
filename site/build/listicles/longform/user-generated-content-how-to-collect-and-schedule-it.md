@@ -47,7 +47,7 @@ Ask for permission in writing before you use a customer's photo, video or review
 These rules differ by country, and we aren't lawyers. For a big campaign or a photo with children in it, it's a good idea to get proper advice.
 
 ::copy Comment asking to share a customer's post | instagram
-This made our whole team smile, [name]! We'd love to share it on our page and credit you. Would that be okay? If yes, reply "yes, you can share it" and we'll send you a quick message with the details.
+This made our whole team smile, [name]. We'd love to share it on our page and credit you. Would that be okay? If yes, reply "yes, you can share it" and we'll send you a quick message with the details.
 ::end
 
 ::copy Private message asking for permission

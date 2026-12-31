@@ -123,7 +123,7 @@ How was the first month for you? Is there anything you'd like us to do different
 A client update for chat fits in four or five lines, with one link and one request. It's for the clients who never open email but answer a chat message in four minutes.
 
 ::copy Client update as a chat message
-Hi [name]! Quick look at [month]:
+Hi [name]. Quick look at [month]:
 
 - [Number] people reached, [up / down] from [number]
 - Favorite post: [link]

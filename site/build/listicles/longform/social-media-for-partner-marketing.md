@@ -55,7 +55,7 @@ Ask for the logo and the exact spelling before you write. A misspelled partner i
 
 ## 2. Comment on Your Partners' Social Media Posts
 
-Set aside ten minutes, twice a week, to comment on your partners' newest posts. Add something they can answer, such as a question about the project in the photo. "Great work!" is pleasant, but it doesn't start anything.
+Set aside ten minutes, twice a week, to comment on your partners' newest posts. Add something they can answer, such as a question about the project in the photo. "Great work" is pleasant, but it doesn't start anything.
 
 It works best from both your company account and a person who knows them. On LinkedIn, a comment from the account manager they talk to every week can mean more than one from a logo. Keep your partners in a [list on X](/blog/x-lists) or a simple sheet with links, so you don't depend on the feed to show them to you.
 

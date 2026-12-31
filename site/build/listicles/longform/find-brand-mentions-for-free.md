@@ -97,7 +97,7 @@ Then decide what each one needs:
 A short, personal reply suits most brand mentions, because people can be surprised to hear from a brand they didn't tag. A friendly tone keeps that surprise pleasant.
 
 ::copy Reply to someone who praised your brand without a tag
-Hi [name], we came across this and it made our morning. Thank you! So glad the [product] worked out. Would you mind if we shared your post? Happy to credit you.
+Hi [name], we came across this and it made our morning. Thank you. So glad the [product] worked out. Would you mind if we shared your post? Happy to credit you.
 ::end
 
 ::copy Reply to an unhappy customer

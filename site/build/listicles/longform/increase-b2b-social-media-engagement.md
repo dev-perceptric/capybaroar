@@ -62,7 +62,7 @@ B2B posts usually reach more people when a Page sticks to one subject, posts two
 
 **Try the formats at the top of the chart.** If you've been sharing links, turn the main points of the page into a five-page PDF or a set of pictures. Readers get the idea without leaving, and you can still mention where the full version lives.
 
-**Ask colleagues for real comments.** One thoughtful line from the engineer who did the work adds something. Ten people writing "Great post!" doesn't, and LinkedIn says it [may limit posts](https://www.linkedin.com/help/linkedin/answer/a528176) that show signs of inauthentic activity.
+**Ask colleagues for real comments.** One thoughtful line from the engineer who did the work adds something. Ten people writing "Great post" doesn't, and LinkedIn says it [may limit posts](https://www.linkedin.com/help/linkedin/answer/a528176) that show signs of inauthentic activity.
 
 ## How to Get More Comments on B2B Posts
 
@@ -72,7 +72,7 @@ People comment when a post gives them something specific to answer. Many B2B pos
 |---|---|
 | "We're excited to announce our new QX-200." | "The part our customers replace most often costs $9. We redesigned a whole machine around it." |
 | "Efficiency is key in modern packaging." | "One of our customers lost 40 minutes a day to a roll of tape." |
-| "Join us at the trade fair, booth 12!" | "Bring us your worst box to booth 12. We'll try to pack it." |
+| "Join us at the trade fair, booth 12" | "Bring us your worst box to booth 12. We'll try to pack it." |
 | "What are your thoughts?" | "Do you check boxes at the start of the line or at the end?" |
 
 The versions on the right have a detail you can picture, and the last one can be answered in five words. That matters because most people read on a phone between two other things. If a question takes a paragraph to answer, they'll save it for later and forget.
@@ -89,7 +89,7 @@ It feels risky, since you're leaving out everyone else. In most cases the night 
 
 Accounts that reply to comments tend to get more engagement. When Buffer studied nearly 2 million posts, accounts that replied to comments [saw more engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/) on all six networks it reported: about 42% more on Threads, 30% more on LinkedIn and 8% more on X. Buffer is careful to say this doesn't prove that replies cause it. It's still the cheapest thing on this page to try.
 
-A good reply gives the other person a reason to write again. "Thanks!" ends the chat. "Thanks, was that on the old line or the new one?" keeps it going, and other readers learn something from the answer. You'll find more examples in [how to reply to comments on LinkedIn](/blog/reply-to-comments-on-linkedin).
+A good reply gives the other person a reason to write again. "Thanks" ends the chat. "Thanks, was that on the old line or the new one?" keeps it going, and other readers learn something from the answer. You'll find more examples in [how to reply to comments on LinkedIn](/blog/reply-to-comments-on-linkedin).
 
 The usual reason comments go unanswered is that nobody saw them. Capybaroar, which is our own tool, puts comments from your LinkedIn company Page and your other channels into [one inbox](/social-media-inbox), suggests a reply you can edit, and lets you mark each one done. Comments on personal profiles aren't part of the Capybaroar inbox, so keep an eye on those in the LinkedIn app.
 

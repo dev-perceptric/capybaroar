@@ -38,7 +38,7 @@ If you score a teammate's draft, it helps to share the lowest row and one idea f
 
 In this example, a Facebook draft goes from 4 points to 9 after the owner adds a few real details. It helps to score a few by hand like this before you ask AI, so you know what a fair score looks like. Say you run a small gym, and this is the draft:
 
-*We are excited to announce our new morning classes! Check out our website for more info.*
+*We are excited to announce our new morning classes. Check out our website for more info.*
 
 And here's the second version:
 

@@ -73,7 +73,7 @@ Once it's live, tell me and I'll check that it shows as Active in Campaign Manag
 
 [Paste the code]
 
-Thank you!
+Thank you.
 ::end
 
 ## How to Check If the LinkedIn Insight Tag Is Working

@@ -19,7 +19,7 @@ Say nothing in public about the round, the amount or the terms until your lawyer
 ::end
 
 ::note Ask your lawyer before you post about a raise
-In many countries, there are rules about advertising an investment to the public. A cheerful "we're raising, DM me!" can cause real trouble, depending on where you are and how your round is set up. Ask your lawyer before you post anything that mentions the raise, and follow their answer over anything you read here.
+In many countries, there are rules about advertising an investment to the public. A cheerful "we're raising, DM me" can cause real trouble, depending on where you are and how your round is set up. Ask your lawyer before you post anything that mentions the raise, and follow their answer over anything you read here.
 ::end
 
 ## Does Social Media Help Startups Raise Money?

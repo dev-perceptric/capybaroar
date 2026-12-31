@@ -102,7 +102,7 @@ For automation 3, open the same settings page, press **Add webhook**, paste the 
 
 ## What Not to Automate on Social Media with Make
 
-It's best to keep replies to customers, the final check of a post and contact with strangers out of your automations. Make has a template that replies to new Instagram comments automatically. It can be handy for something narrow, such as sending a link to people who ask for it. For everything else, it's safer to reply yourself. A cheerful automatic "Thanks!" under a complaint is worse than an answer that takes an hour.
+It's best to keep replies to customers, the final check of a post and contact with strangers out of your automations. Make has a template that replies to new Instagram comments automatically. It can be handy for something narrow, such as sending a link to people who ask for it. For everything else, it's safer to reply yourself. A cheerful automatic "Thanks" under a complaint is worse than an answer that takes an hour.
 
 It's also wise to keep a person between AI-written text and the publish button. AI steps in Make may use more than one credit, and they can state things that aren't true with great confidence. A draft that waits for you costs nothing and catches both.
 

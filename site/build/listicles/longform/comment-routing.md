@@ -24,7 +24,7 @@ Here's how comment routing could work in a bike shop with three people. Mia mana
 |---|---|---|---|
 | "Do you have the blue one in medium?" | Mia | She knows the stock | Today |
 | "My brakes squeal since the service" | Leo | It's about a repair, and safety | Within two hours |
-| "Love this photo!" | Ana | A friendly thank-you | Tomorrow |
+| "Love this photo" | Ana | A friendly thank-you | Tomorrow |
 | "You charged me twice" | Mia | It's about money | Within two hours |
 | "Earn $900 from home, click here" | Nobody | Spam, so Ana hides it | When she sees it |
 

@@ -26,7 +26,7 @@ The right template depends on what the person wants from you, so look for the co
 
 | The comment | Template |
 |---|---|
-| "Love this!" | 1 |
+| "Love this" | 1 |
 | A customer shows your product | 2 |
 | "How much is it?" | 3 |
 | "Are you open on Sunday?" | 4 |
@@ -45,20 +45,20 @@ Reply to a positive comment by thanking the person for one specific thing they s
 
 ### 1. Reply to praise
 
-"Thanks!" is polite and gone in a second. Pointing at one detail shows a person read it, and it takes about five more words.
+"Thanks" is polite and gone in a second. Pointing at one detail shows a person read it, and it takes about five more words.
 
 ::copy Thank you for the kind words
-Thank you, [name]! We're so happy you like the [exact thing they mentioned]. [One small fact about it, such as who made it or what it's made from.]
+Thank you, [name]. We're so happy you like the [exact thing they mentioned]. [One small fact about it, such as who made it or what it's made from.]
 ::end
 
-For a bakery, that could be: "Thank you, Maya! We're so happy you like the rye. Tom starts that dough at 2 a.m., so I'll tell him it was worth it."
+For a bakery, that could be: "Thank you, Maya. We're so happy you like the rye. Tom starts that dough at 2 a.m., so I'll tell him it was worth it."
 
 ### 2. Reply to a customer's photo of your product
 
 They've made a photo for you, so thank them properly. If you'd love to share it, ask in the same reply. A clear yes in the comments is good to have.
 
 ::copy Asking to share their photo
-[Name], this is lovely. The [detail in their photo] really suits it! Would you mind if we shared this on our page? We'd credit you as [@handle].
+[Name], this is lovely. The [detail in their photo] really suits it. Would you mind if we shared this on our page? We'd credit you as [@handle].
 ::end
 
 ## How to Reply to Questions in the Comments
@@ -70,7 +70,7 @@ Answer a question right there in the comments, because other people are often wo
 Answering "DM us for the price" hides the thing everyone wants to know, and many people won't send that message. If your prices are public anyway, say the number.
 
 ::copy Reply with your price
-Hi [name]! The [product] is [price], and that includes [what's included]. You'll find [sizes, dates or colors] here: [link]. Would you like help picking one?
+Hi [name]. The [product] is [price], and that includes [what's included]. You'll find [sizes, dates or colors] here: [link]. Would you like help picking one?
 ::end
 
 If the price depends on the job, give a range and say what changes it: "Most kitchens come to between [low] and [high], and the size of the room makes the biggest difference."
@@ -80,7 +80,7 @@ If the price depends on the job, give a range and say what changes it: "Most kit
 This answer goes out of date, so add the day. That way, someone who reads it next month will know it was about this week.
 
 ::copy Reply with opening hours and stock
-Yes, [name]! We're open [day] from [time] to [time] this week. If you're coming for the [product], we usually have it until about [time], and we're happy to keep one for you if you send us a message.
+Yes, [name]. We're open [day] from [time] to [time] this week. If you're coming for the [product], we usually have it until about [time], and we're happy to keep one for you if you send us a message.
 ::end
 
 ### 5. Reply to a question your post already answers
@@ -88,7 +88,7 @@ Yes, [name]! We're open [day] from [time] to [time] this week. If you're coming 
 It's tempting to write "see above". The person may have seen only the picture, and answering again costs you ten seconds.
 
 ::copy A question the post answers
-Good question, [name]! It's [the answer in one short sentence]. There's a bit more about it in the [caption or link], in case it's useful.
+Good question, [name]. It's [the answer in one short sentence]. There's a bit more about it in the [caption or link], in case it's useful.
 ::end
 
 ### 6. Reply to a suggestion

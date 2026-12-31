@@ -63,7 +63,7 @@ An index is a Google Sheet that lists what's in your library, so people can sear
 
 Two small features make the sheet easier to use:
 
-1. **Add dropdowns, so everyone picks the same words.** Select the Status column, open **Data**, then **Data validation**, and click **Add rule**. Type your choices, such as Ready, Posted and Needs a caption. [Google Sheets turns away anything else](https://support.google.com/docs/answer/186103?hl=en&co=GENIE.Platform%3DDesktop) by default, which saves you from "ready", "Ready!" and "done" in the same column.
+1. **Add dropdowns, so everyone picks the same words.** Select the Status column, open **Data**, then **Data validation**, and click **Add rule**. Type your choices, such as Ready, Posted and Needs a caption. [Google Sheets turns away anything else](https://support.google.com/docs/answer/186103?hl=en&co=GENIE.Platform%3DDesktop) by default, which saves you from "ready", "Ready" and "done" in the same column.
 2. **Save filter views, so people don't disturb each other.** Open **Data**, then **Create filter view**, filter to what you need, and save it. [A filter view changes only your own screen](https://support.google.com/docs/answer/3540681?hl=en&co=GENIE.Platform%3DDesktop), while a normal filter changes the sheet for everybody.
 
 A saved view called "Ready for Instagram" is a lovely thing to open on a Monday morning.

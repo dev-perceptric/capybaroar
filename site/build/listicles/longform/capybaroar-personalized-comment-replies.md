@@ -8,7 +8,7 @@ product: magpiereply
 cover: {"type": "inbox", "networks": ["instagram", "facebook", "linkedin", "youtube"], "mix": true, "bg": "yolk"}
 publish: 2027-03-21T07:56:00Z
 ---
-"Thanks for your comment!" is polite, but it doesn't tell the person whether you read what they wrote. Personalized comment replies do, because each one picks up on something they said. With a small amount of setup, Capybaroar can draft them for you, and you can finish each one in about the time it takes to type a thank-you.
+"Thanks for your comment" is polite, but it doesn't tell the person whether you read what they wrote. Personalized comment replies do, because each one picks up on something they said. With a small amount of setup, Capybaroar can draft them for you, and you can finish each one in about the time it takes to type a thank-you.
 
 You stay in charge of every reply. Capybaroar doesn't answer people automatically, so nothing appears under your posts until you've read it and pressed **Send**.
 
@@ -26,8 +26,8 @@ A comment reply feels personal when it shows that you noticed the specific thing
 
 | Their comment | A generic reply | A personalized reply |
 |---|---|---|
-| "Made this with my daughter, she ate half the dough" | "Thank you for sharing!" | "Half the dough is the correct amount. Did any make it to the oven, Priya?" |
-| "Do you do gluten free?" | "Please check our website." | "We do! The almond cake is gluten free every day, but we bake in one kitchen, so there can be traces of flour." |
+| "Made this with my daughter, she ate half the dough" | "Thank you for sharing" | "Half the dough is the correct amount. Did any make it to the oven, Priya?" |
+| "Do you do gluten free?" | "Please check our website." | "We do. The almond cake is gluten free every day, but we bake in one kitchen, so there can be traces of flour." |
 | "Waited 20 minutes, not great" | "We're sorry for any inconvenience." | "Twenty minutes is too long for a coffee, Sam. We were one person short this morning, and that's on us." |
 
 The replies on the right take a few more seconds to write. Each has one true detail in it, and that detail is the part a tool can't make up for you.
@@ -83,7 +83,7 @@ Reply to questions and complaints first, then to your regulars and to people who
 - **People who come back often.** A regular who gets a real answer tends to stay a regular.
 - **Long comments.** Someone gave you their time, and a full sentence is a fair trade.
 
-For a lone heart or a "so good!", a like is plenty, on the networks where the Inbox lets you give one. Then press **Mark done**, so it leaves your list.
+For a lone heart or a "so good", a like is plenty, on the networks where the Inbox lets you give one. Then press **Mark done**, so it leaves your list.
 
 ## How to Draft Comment Replies in Bulk with Claude
 
