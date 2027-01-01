@@ -1,0 +1,119 @@
+# Builds the iPhone app (apps/mobile) on GitHub's Macs, and sends it to TestFlight when asked.
+# - A change to the app on claude/ios-app-server is built, to see that it still builds. Nothing is sent.
+# - Actions, iPhone app, Run workflow: built and sent to Apple. TestFlight shows it a few minutes after Apple is done.
+# The Apple key is only in "send", which runs Apple's own tools and none of the packages the app is made of. It needs
+# (Settings, Environments, app-store, Environment secrets): APPLE_KEY_ID, APPLE_ISSUER_ID and APPLE_KEY (the whole .p8
+# file), from a team key with Admin access in App Store Connect: Apple signs the app itself, and only lets Admins do so.
+# These logs are public, so what Apple's tools say is shown without names.
+# Costs $0: the repository is public, so Mac minutes are free too.
+# Actions are pinned to full commit SHAs (the tag each one was at is in the comment).
+name: iPhone app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/ios-app-server]
+    paths: [apps/mobile/**, .github/workflows/iphone.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_NO_TELEMETRY: "1"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - name: Make the Xcode project
+        run: |
+          npx expo prebuild --platform ios --no-install
+          # Builds 1 to 5 came from Expo. Trying a run again needs a number of its own too.
+          n=$(( GITHUB_RUN_NUMBER + 5 )); [ "$GITHUB_RUN_ATTEMPT" = 1 ] || n="$n.$GITHUB_RUN_ATTEMPT"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $n" ios/Capybaroar/Info.plist
+          echo "build number $n"
+          cd ios && pod install
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild archive -workspace ios/Capybaroar.xcworkspace -scheme Capybaroar -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/Capybaroar.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > "$RUNNER_TEMP/build.log" 2>&1 ||
+            { grep -E "error:|fatal|FAILED" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+      - name: Write down what the app may use
+        # Built unsigned. Apple's tools read alerts and app links from this signature, and replace it with the real one.
+        run: |
+          app="$RUNNER_TEMP/Capybaroar.xcarchive/Products/Applications/Capybaroar.app"
+          ent="$RUNNER_TEMP/entitlements.plist"
+          cp ios/Capybaroar/Capybaroar.entitlements "$ent"
+          /usr/libexec/PlistBuddy -c "Set :aps-environment production" "$ent"
+          test -s "$app/main.jsbundle"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = com.capybaroar.app
+          find "$app/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -print0 2>/dev/null | xargs -0 -n1 codesign -f -s -
+          codesign -f -s - --entitlements "$ent" "$app"
+          codesign -d --entitlements - "$app"
+          cd "$RUNNER_TEMP" && tar czf Capybaroar.tgz Capybaroar.xcarchive && ls -lh Capybaroar.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive
+          path: ${{ runner.temp }}/Capybaroar.tgz
+          retention-days: 1
+          compression-level: 0
+
+  send:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 40
+    environment: app-store
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archive
+          path: ${{ runner.temp }}
+      - name: Sign and send to Apple
+        env:
+          KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          KEY: ${{ secrets.APPLE_KEY }}
+        run: |
+          cd "$RUNNER_TEMP"
+          [ -n "$KEY_ID" ] && [ -n "$ISSUER_ID" ] && [ -n "$KEY" ] || { echo "::error::The Apple key isn't in Settings, Environments, app-store yet"; exit 1; }
+          tar xzf Capybaroar.tgz
+          trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > key.p8)
+          cat > options.plist <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>M6RAW57Q8T</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          P
+          code=0
+          xcodebuild -exportArchive -archivePath Capybaroar.xcarchive -exportOptionsPlist options.plist -exportPath out \
+            -allowProvisioningUpdates -authenticationKeyPath "$PWD/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > export.log 2>&1 || code=$?
+          grep -iE "error|succeeded|failed|uploaded" export.log | sed -E 's/(Apple )?(Distribution|Development): [^("]*/\2: (name hidden) /g; s/[[:alnum:]._%+-]+@[[:alnum:].-]+/(email hidden)/g' | sort -u | head -30
+          exit $code
