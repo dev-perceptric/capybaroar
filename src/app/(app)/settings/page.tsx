@@ -131,7 +131,8 @@ async function billingTab(ctx: Ctx): Promise<BillingInfo> {
     trialDays: trialDaysLeft(ws),
     firstCharge: firstChargeAt(ws)?.toISOString() ?? null,
     periodEnd: ws.current_period_end,
-    paying: ws.plan !== "free" && !!ws.stripe_subscription_id,
+    paying: ws.plan !== "free" && !!(ws.stripe_subscription_id || ws.apple_subscription_id),
+    apple: !!ws.apple_subscription_id,
     ready: billingReady(),
     canManage: true,
     // The plan they have is always there, even when it isn't sold any more.

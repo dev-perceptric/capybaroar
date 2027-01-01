@@ -3,7 +3,7 @@ import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshControl, ScrollView, useWindowDimensions, View } from "react-native";
-import { queries, say, useApprovals, useChannels, useInbox, useMe, usePosts } from "@/lib/api";
+import { queries, say, useApprovals, useChannels, useInbox, useMe, usePlan, usePosts } from "@/lib/api";
 import { useDecided } from "@/lib/decisions";
 import { setPrefs, usePrefs } from "@/lib/prefs";
 import { alertState, turnOnAlerts } from "@/lib/push";
@@ -30,6 +30,7 @@ export default function Today() {
   const posts = usePosts(`${addDays(day, -7)}T00:00:00Z`, `${addDays(day, 14)}T00:00:00Z`);
   const channels = useChannels(team);
   const inbox = useInbox(team);
+  const ended = !!usePlan(team).data?.plan.ended;
   const decided = useDecided();
   const t = useMemo(
     () => today({ approvals: (approvals.data ?? []).filter((p) => !decided.has(p.id)), posts: posts.data ?? [], channels: channels.data ?? [], inbox: inbox.data ?? null, canApprove: !!me.data?.can_approve, team, brand, now: new Date() }),
@@ -62,6 +63,11 @@ export default function Today() {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md }}>
                   {t.approve.slice(0, 8).map((p) => <Preview key={p.id} post={p} tz={tz} wide={t.approve.length === 1} onPress={() => router.push({ pathname: "/review", params: { first: p.id } })} />)}
                 </ScrollView>
+              </Rise>
+            ) : null}
+            {ended ? (
+              <Rise n={1} style={{ marginTop: space.lg }}>
+                <Group><Row hot icon={<Square><Icon name="card" /></Square>} title="Your trial has ended" onPress={() => router.push("/plans")} right={<T kind="label">See plans</T>} /></Group>
               </Rise>
             ) : null}
             {t.failed.length || t.reconnect.length || t.messages ? (

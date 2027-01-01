@@ -11,6 +11,7 @@ import { put, sizeOf } from "@/lib/upload";
 import { useBrand } from "@/ui/BrandHead";
 import { Icon, Logo, type IconName } from "@/ui/icons";
 import { Pixels } from "@/ui/pixels";
+import { Problem } from "@/ui/Problem";
 import { radius, space, TOUCH, useColors } from "@/ui/theme";
 import { TimePicker } from "@/ui/TimePicker";
 import { Bar, Button, Empty, Group, inputType, Oops, Press, Row, Screen, Segmented, Square, T, Waiting } from "@/ui/ui";
@@ -139,7 +140,7 @@ function Compose({ post, tz, day }: { post?: Post; tz: string; day?: string }) {
         <Bar title={post ? "Edit post" : "New post"} left={<Press onPress={leave} style={{ minHeight: TOUCH, justifyContent: "center", paddingHorizontal: space.md }}><T kind="medium">Cancel</T></Press>} right={<Button primary busy={busy === "send"} disabled={!!busy || (!!post && !dirty)} onPress={() => void save(false)} style={{ minHeight: TOUCH, paddingVertical: 0, paddingHorizontal: space.lg, marginRight: space.sm }}>{post ? "Save" : queue ? "Add" : "Schedule"}</Button>} />
       </View>
       <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ paddingBottom: space.huge }}>
-        {error ? <View style={{ marginHorizontal: space.lg, marginTop: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: c.card, flexDirection: "row", gap: space.sm }}><Icon name="warn" size={20} color={c.red} /><T kind="small" accessibilityRole="alert" style={{ flex: 1 }}>{error}</T></View> : null}
+        {error ? <Problem text={error} /> : null}
         <Group split={false} style={{ marginTop: space.sm, marginBottom: space.lg }}>
         {post ? null : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: space.lg, paddingBottom: space.sm, gap: space.sm }}>

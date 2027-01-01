@@ -16,6 +16,7 @@ import { queries, useMe } from "@/lib/api";
 import { loadPrefs } from "@/lib/prefs";
 import { onAlertTap, syncAlerts } from "@/lib/push";
 import { alertRoute } from "@/lib/rules";
+import { watchStore } from "@/lib/store";
 import { loadSession, useSignedIn } from "@/lib/session";
 import { TAB_BAR, useColors } from "@/ui/theme";
 import { ToastView } from "@/ui/ToastView";
@@ -55,6 +56,7 @@ function Screens() {
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <StatusBar style="auto" />
       {signedIn ? <Alerts /> : null}
+      {signedIn ? <Store /> : null}
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="(tabs)" />
@@ -64,6 +66,7 @@ function Screens() {
           <Stack.Screen name="alerts" />
           <Stack.Screen name="accounts" />
           <Stack.Screen name="connect" options={{ presentation: "modal" }} />
+          <Stack.Screen name="plans" options={{ presentation: "modal" }} />
           <Stack.Screen name="new" options={{ presentation: "modal" }} />
           <Stack.Screen name="brands" options={{ presentation: "formSheet", sheetAllowedDetents: [0.5, 1], sheetGrabberVisible: true }} />
           <Stack.Screen name="changes" options={{ presentation: "formSheet", sheetAllowedDetents: [0.6, 1], sheetGrabberVisible: true }} />
@@ -76,6 +79,14 @@ function Screens() {
       {at === "review" || at === "changes" ? null : <ToastView bottom={inset.bottom + (at === "(tabs)" ? TAB_BAR : at === "post" ? 88 : at === "thread" ? 150 : 24)} />}
     </View>
   );
+}
+
+/** Takes purchases that finish while no screen waits for them. Clients never see plans. */
+function Store() {
+  const role = useMe().data?.role;
+  const team = !!role && role !== "client";
+  useEffect(() => (team ? watchStore() : undefined), [team]);
+  return null;
 }
 
 /** Keeps this phone on the alert list, and opens the right screen when an alert is tapped. */

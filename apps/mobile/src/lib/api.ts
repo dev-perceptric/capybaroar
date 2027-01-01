@@ -1,7 +1,7 @@
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import { APP_URL } from "./config";
 import { accessToken, onSignOut, signOut } from "./session";
-import type { Channel, Inbox, Me, Network, Post, ThreadDetail } from "./types";
+import type { Channel, Inbox, Me, Network, PlanInfo, Post, ThreadDetail } from "./types";
 
 /** An error in words people can read: the server's own, or ours when it couldn't be reached. */
 export class ApiProblem extends Error {
@@ -59,6 +59,7 @@ export const usePosts = (from: string, to: string) =>
 export const usePost = (id: string | undefined) => useQuery({ queryKey: ["post", id], queryFn: async () => (await api<{ post: Post }>(`/mobile/posts/${id}`)).post, enabled: !!id });
 export const useChannels = (on: boolean) => useQuery({ queryKey: ["channels"], queryFn: async () => (await api<{ channels: Channel[] }>("/v1/channels")).channels, enabled: on, staleTime: 5 * minute });
 export const useNetworks = () => useQuery({ queryKey: ["networks"], queryFn: async () => (await api<{ networks: Network[] }>("/mobile/connect")).networks, staleTime: 60 * minute });
+export const usePlan = (on = true) => useQuery({ queryKey: ["plan"], queryFn: () => api<PlanInfo>("/mobile/plan"), enabled: on, staleTime: 5 * minute });
 export const useInbox = (on: boolean, status: "open" | "done" = "open") => useQuery({ queryKey: ["inbox", status], queryFn: () => api<Inbox>(`/v1/inbox?status=${status}`), enabled: on, refetchInterval: 2 * minute });
 export const useThread = (channel: string, thread: string) =>
   useQuery({ queryKey: ["thread", channel, thread], queryFn: () => api<ThreadDetail>(`/v1/inbox/thread?${new URLSearchParams({ channel_id: channel, thread_id: thread })}`) });

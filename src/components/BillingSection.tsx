@@ -32,6 +32,8 @@ export type BillingInfo = {
   firstCharge: string | null;
   periodEnd: string | null;
   paying: boolean;
+  /** Bought in the iPhone app: Apple takes the payments, and only Apple can change or end them. */
+  apple: boolean;
   ready: boolean;
   canManage: boolean;
   plans: PlanCard[];
@@ -136,7 +138,8 @@ function Hero({ info, ended, busy, manage }: { info: BillingInfo; ended: boolean
             {info.interval === "year" ? "Yearly" : "Monthly"}, {info.status === "trialing" ? "free until" : "renews"} {fmtDate(info.periodEnd, { year: true })}
           </p>
         ) : null}
-        {info.ready && info.canManage && info.paying ? (
+        {info.apple ? <p className="mt-2 text-[14px] text-muted">Paid through Apple. Change or cancel it on your iPhone, in Settings, under Subscriptions.</p> : null}
+        {info.ready && info.canManage && info.paying && !info.apple ? (
           <Button variant="ghost" className="mt-5" disabled={!!busy} onClick={manage}>
             {busy === "portal" ? <Loader /> : <CreditCard />}
             Card and invoices
@@ -170,7 +173,7 @@ function has(p: PlanCard) {
 function PlanBox({ info, p, below, star, interval, extra, setExtra, busy, run }: { info: BillingInfo; p: PlanCard; below?: PlanCard; star: boolean; interval: "month" | "year"; extra: number; setExtra: (credits: number) => void; busy: string | null; run: (key: string, path: string, body?: object) => Promise<void> }) {
   const current = p.id === info.plan && info.paying;
   const higher = ORDER.indexOf(p.id) > ORDER.indexOf(info.plan);
-  const get = info.ready && info.canManage && !current && higher;
+  const get = info.ready && info.canManage && !info.apple && !current && higher;
   const before = new Set(below ? has(below).map((x) => x.key) : []);
   const at = PACKS.findIndex((x) => x.credits === extra);
   const pack = PACKS[at];

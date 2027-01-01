@@ -33,6 +33,7 @@ before(() => {
   q("drop function public.credit_settle(uuid, text, int, text, uuid)");
   q("drop function public.x_take(uuid, uuid, int, int); drop table public.x_posts");
   q("drop function public.claim_push_alerts(int); drop table public.push_alerts, public.push_devices");
+  q("drop table public.apple_subscriptions; drop function public.save_apple_subscription; alter table public.workspaces drop column apple_subscription_id");
   q("create or replace function public.schema_version() returns int language sql immutable as 'select 62'");
   // As on the live server: what Studio made belongs to a role that isn't a superuser, and older things, like
   // prune_limits(), to another one. A new file can't replace those.
@@ -53,6 +54,9 @@ test("the first run notes what was run by hand and runs only what's newer", () =
   assert.ok(Number(q("select public.newest_migration()")) >= 64);
   assert.ok(Number(q("select public.schema_version()")) >= 64);
   assert.equal(q("select to_regclass('public.x_posts') is not null and has_function_privilege('service_role', 'public.x_take(uuid, uuid, int, int)', 'execute') and not has_function_privilege('anon', 'public.x_take(uuid, uuid, int, int)', 'execute')"), "t");
+  // workspaces belongs to another role here, and 067 still adds its column.
+  assert.equal(q("select count(*) from information_schema.columns where table_name = 'workspaces' and column_name = 'apple_subscription_id'"), "1");
+  assert.equal(q("select tableowner from pg_tables where tablename = 'apple_subscriptions'"), STUDIO);
   assert.equal(q("select has_function_privilege('anon', 'public.newest_migration()', 'execute') and not has_schema_privilege('anon', 'deploys', 'usage')"), "t");
 });
 

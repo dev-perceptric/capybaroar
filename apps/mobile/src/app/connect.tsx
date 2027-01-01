@@ -8,6 +8,7 @@ import type { Network } from "@/lib/types";
 import { useBrand } from "@/ui/BrandHead";
 import { Icon, Logo } from "@/ui/icons";
 import { Loader, Pixels } from "@/ui/pixels";
+import { Problem } from "@/ui/Problem";
 import { radius, space, TOUCH, useColors } from "@/ui/theme";
 import { Bar, Button, Group, IconButton, inputType, Oops, Press, Row, Screen, Square, T, Waiting } from "@/ui/ui";
 
@@ -45,7 +46,7 @@ export default function Connect() {
     if (form) setForm(null);
     else router.back();
   };
-  const problem = error ? <View style={{ marginHorizontal: space.lg, marginBottom: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: c.card, flexDirection: "row", gap: space.sm }}><Icon name="warn" size={20} color={c.red} /><T kind="small" accessibilityRole="alert" style={{ flex: 1 }}>{error}</T></View> : null;
+  const problem = error ? <Problem text={error} /> : null;
   const ready = form?.fields.every((f) => f.optional || values[f.key]?.trim());
 
   return (

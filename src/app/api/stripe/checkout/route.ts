@@ -24,6 +24,7 @@ export async function POST(request: NextRequest) {
   if (!plan || !price) return NextResponse.json({ error: "Unknown plan" }, { status: 400 });
   try {
     const ws = await getBilling(ctx.workspaceId);
+    if (ws.apple_subscription_id) return NextResponse.json({ error: "You already have a plan, paid through Apple. Change it on your iPhone, in Settings, under Subscriptions." }, { status: 409 });
     // A trial can have more accounts than the plan they pick: say so before they pay.
     const { count, error: counting } = await db.from("channels").select("id", { count: "exact", head: true }).eq("workspace_id", ctx.workspaceId);
     if (counting) throw new Error(counting.message);

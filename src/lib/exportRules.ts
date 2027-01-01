@@ -123,6 +123,7 @@ export const LEFT_OUT: Record<string, string> = {
   agent_messages: "Private to each person: in their own Download my data.",
   jobs: "The background queue.",
   x_posts: "Which posts count toward the month's X posts: the posts themselves are in posts and post_targets.",
+  apple_subscriptions: "Apple's side of a plan bought in the iPhone app. The plan itself is in workspaces, and receipts are with Apple.",
   push_devices: "Which phones get alerts: each holds a token from Expo that can reach the phone.",
   push_alerts: "Alerts waiting to go to phones, deleted after 2 days.",
   data_exports: "The exports themselves.",
@@ -131,7 +132,7 @@ export const LEFT_OUT: Record<string, string> = {
 
 /** Columns kept out of tables that are in the export, and why (for the report and the README). */
 export const COLUMNS_LEFT_OUT: Record<string, string> = {
-  "workspaces.stripe_customer_id, stripe_subscription_id, topup_wanted_at": "Billing references and a queue flag; invoices are in Stripe's billing portal.",
+  "workspaces.stripe_customer_id, stripe_subscription_id, apple_subscription_id, topup_wanted_at": "Billing references and a queue flag; invoices are in Stripe's billing portal, or with Apple.",
   "invites.token, token_hash; review_links.token, token_hash; reports.token, token_hash": "Link credentials.",
   "webhooks.secret": "The signing secret.",
   "api_keys.prefix, hash": "Part of the key, and its hash.",

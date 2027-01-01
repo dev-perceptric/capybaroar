@@ -39,7 +39,8 @@ Check the code with `npm run typecheck` here, and `npm run lint` and `npm test` 
 - An approval waits 5 seconds on the phone before it's sent, so Undo never has to take back a scheduled post.
 - Posts that also go to YouTube are changed and approved on the web.
 - Accounts are connected in the app: the network's sign-in returns to our server, which hands the app a sealed code, and only the person who started it can finish (`src/lib/mobile/connect.ts`). YouTube is connected on the web, because its sign-in comes back without our state.
+- Plans are bought through the App Store (`src/lib/store.ts`). Our server checks Apple's signature and turns the plan on (`src/lib/apple.ts`), and Apple's own messages to `/api/apple/notifications` keep it right. Prices come from App Store Connect, never from here. A workspace pays through Apple or Stripe, one at a time.
 - When a workspace requires two-factor sign-in, a phone signed in without a code is signed out.
 - A suggested reply uses AI credits, so the app only asks for one when someone taps the button.
 
-**Running cost:** Apple's membership is $99 a year, about $8 a month, with 50 teams or 500. Expo's free plan should cover 50 teams, and 500 teams may need the paid plan at about $19 a month. Check current prices before you build.
+**Running cost:** Apple keeps 15% of plans sold in the app with the Small Business Program, and 30% without it. Apple's membership is $99 a year, about $8 a month, with 50 teams or 500. Expo's free plan should cover 50 teams, and 500 teams may need the paid plan at about $19 a month. Check current prices before you build.

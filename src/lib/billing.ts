@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import Stripe from "stripe";
 import { adminClient } from "./supabase/server";
+import { settleApple } from "./apple";
 import { must } from "./must";
 import { NO_AI } from "./creditRules";
 import { plansAhead, type PlanAhead } from "./perks";
@@ -16,21 +17,21 @@ export const isPlan = (v: unknown): v is PlanId => typeof v === "string" && v in
 
 export const TRIAL_DAYS = 14;
 
-export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; old_plans_at: string | null; created_at: string };
+export type Billing = { plan: PlanId; plan_status: string | null; stripe_customer_id: string | null; stripe_subscription_id: string | null; apple_subscription_id: string | null; trial_ends_at: string | null; current_period_end: string | null; billing_interval: Interval | null; credit_anchor: string | null; old_plans_at: string | null; created_at: string };
 
-// The columns from before 061, so the app works whether or not it has run.
+// The columns from before 061 and 067, so the app works whether or not they have run.
 const OLD_COLUMNS = "plan, plan_status, stripe_customer_id, stripe_subscription_id, trial_ends_at, current_period_end, billing_interval, credit_anchor, created_at";
-const COLUMNS = `${OLD_COLUMNS}, old_plans_at`;
+const COLUMNS = [`${OLD_COLUMNS}, old_plans_at, apple_subscription_id`, `${OLD_COLUMNS}, old_plans_at`, OLD_COLUMNS];
 
 export async function getBilling(workspaceId: string): Promise<Billing> {
   const db = adminClient();
-  const { data, error } = await db.from("workspaces").select(COLUMNS).eq("id", workspaceId).single();
-  if (!error) return data as unknown as Billing;
-  if (error.code !== "42703") throw new Error(error.message);
-  const old = await db.from("workspaces").select(OLD_COLUMNS).eq("id", workspaceId).single();
-  if (old.error) throw new Error(old.error.message);
-  // Without 061 nobody is kept on the old plans.
-  return { ...(old.data as unknown as Billing), old_plans_at: null };
+  for (const columns of COLUMNS) {
+    const { data, error } = await db.from("workspaces").select(columns).eq("id", workspaceId).single();
+    // Without 061 nobody is kept on the old plans, and without 067 nobody pays through Apple.
+    if (!error) return { old_plans_at: null, apple_subscription_id: null, ...(data as unknown as Partial<Billing>) } as Billing;
+    if (error.code !== "42703") throw new Error(error.message);
+  }
+  throw new Error("The workspaces table is missing columns");
 }
 
 export const onTrial = (ws: Pick<Billing, "plan" | "trial_ends_at">) => ws.plan === "free" && !!ws.trial_ends_at && new Date(ws.trial_ends_at).getTime() > Date.now();
@@ -283,9 +284,12 @@ export async function syncPlan(s: Stripe, workspaceId: string, customer: string)
         ...planFields(sub, plan),
         stripe_customer_id: customer,
         ...(moves ? { old_plans_at: null } : {}),
+        ...(plan ? { apple_subscription_id: null } : {}),
       })
       .eq("id", workspaceId),
   );
+  // Without a plan here, one bought in the iPhone app counts.
+  if (!plan) await settleApple(workspaceId);
 }
 
 /** How many of these accounts aren't connected yet (reconnecting doesn't count against the limit). */

@@ -40,6 +40,15 @@ export type Channel = {
 /** A network to connect, and what it asks for (src/lib/mobile/connect.ts). */
 export type Network = { id: string; name: string; kind: "sign_in" | "form" | "web"; fields: { key: string; label: string; placeholder: string | null; secret: boolean; optional: boolean }[]; steps: string[]; open: { label: string; href: string } | null };
 
+/** The workspace's plan, and the plans the app sells (src/lib/mobile/plan.ts). The App Store has the prices. */
+export type PlanInfo = {
+  plan: { id: string; name: string; billed_by: "apple" | "stripe" | null; trial_days: number; ended: boolean; past_due: boolean; period_end: string | null; renews: boolean; facts: string[] };
+  can_buy: boolean;
+  can_manage: boolean;
+  account_token: string;
+  plans: { id: string; name: string; product_id: string; facts: string[]; problem: string | null }[];
+};
+
 export type InboxItem = { id: string; channel_id: string; thread_id: string; kind: "comment" | "reply" | "mention" | "dm"; author_name: string; text: string; url: string | null; created_at: string; from_us: boolean; liked: boolean; hidden: boolean; status: "open" | "done" };
 export type InboxThread = { channel_id: string; thread_id: string; last: InboxItem; count: number; open_count: number };
 export type Inbox = { threads: InboxThread[]; open_count: number };

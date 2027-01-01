@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { Linking, ScrollView, View } from "react-native";
-import { useMe } from "@/lib/api";
+import { useMe, usePlan } from "@/lib/api";
 import { APP_URL } from "@/lib/config";
 import { signIn, signOut } from "@/lib/session";
 import { toast } from "@/lib/toast";
@@ -17,6 +17,7 @@ export default function More() {
   const router = useRouter();
   const c = useColors();
   const me = useMe().data;
+  const plan = usePlan(!!me && me.role !== "client").data?.plan;
   const [busy, setBusy] = useState<"" | "switch" | "out">("");
   const another = async () => {
     setBusy("switch");
@@ -41,6 +42,7 @@ export default function More() {
         <Section>Settings</Section>
         <Group>
           {me && me.role !== "client" ? <Row icon={tile("plug")} title="Connected accounts" onPress={() => router.push("/accounts")} /> : null}
+          {me && me.role !== "client" ? <Row icon={tile("card")} title="Plan" onPress={() => router.push("/plans")} right={<View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>{plan ? <T kind="small" color="gray">{plan.ended ? "None" : plan.trial_days ? `${plan.name} trial` : plan.name}</T> : null}<Icon name="next" size={18} color={c.gray} /></View>} /> : null}
           <Row icon={tile("bell")} title="Alerts" onPress={() => router.push("/alerts")} />
           <Row icon={tile("user")} title="Your profile" onPress={() => open(`${APP_URL}/settings?tab=account`)} right={away} />
         </Group>

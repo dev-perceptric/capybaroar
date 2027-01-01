@@ -78,6 +78,10 @@ before(async () => {
     callback: await import("../../src/app/integrations/social/[network]/route"),
     providers: await import("../../src/lib/providers"),
     mfa: await import("../../src/lib/mfa"),
+    apple: await import("../../src/lib/apple"),
+    billing: await import("../../src/lib/billing"),
+    plan: await import("../../src/app/api/mobile/plan/route"),
+    notices: await import("../../src/app/api/apple/notifications/route"),
   };
   console.error = () => {};
 });
@@ -343,4 +347,91 @@ test("connecting an account on the phone: only the person who started it can fin
   } finally {
     m.providers.PROVIDERS.linkedin.oauth = real;
   }
+});
+
+test("a plan bought through Apple: on, renewed, moved, paid back and over", async () => {
+  const real = m.apple.signed.read;
+  // Stands in for Apple's signature, which tests/apple.test.ts covers: what's signed is plain JSON here.
+  const plain = async (j: string) => JSON.parse(j);
+  m.apple.signed.read = (what: (v: object) => Promise<unknown>) => what({ verifyAndDecodeTransaction: plain, verifyAndDecodeNotification: plain, verifyAndDecodeRenewalInfo: plain });
+  const DAY = 86400000, t0 = Date.now();
+  const tx = (o: object = {}) => ({ originalTransactionId: "100", transactionId: "100", productId: "com.capybaroar.app.pro.monthly", appAccountToken: ws, purchaseDate: t0, originalPurchaseDate: t0, expiresDate: t0 + 30 * DAY, signedDate: t0, environment: "Production", ...o });
+  const token = async (who: string) => (await signIn(who)).token;
+  const send = async (who: string, o: object = {}) => {
+    const res = (await m.plan.POST(new Request("http://app.local/x", { method: "POST", headers: { authorization: `Bearer ${await token(who)}` }, body: JSON.stringify({ transaction: JSON.stringify(tx(o)) }) }), { params: Promise.resolve({}) })) as Response;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- whatever the route answered
+    return { status: res.status, body: (await res.json()) as any };
+  };
+  const notice = async (type: string, o: object = {}, renewal: object | null = null) =>
+    ((await m.notices.POST(new Request("http://app.local/x", { method: "POST", body: JSON.stringify({ signedPayload: JSON.stringify({ notificationType: type, data: { signedTransactionInfo: JSON.stringify(tx(o)), ...(renewal ? { signedRenewalInfo: JSON.stringify(renewal) } : {}) } }) }) }))) as Response).status;
+  const now = async (id = ws) => ok<{ plan: string; plan_status: string; apple_subscription_id: string | null; old_plans_at: string | null }>(await db().from("workspaces").select("plan, plan_status, apple_subscription_id, old_plans_at").eq("id", id).single());
+  const info = async (who = OWNER) => (await call(m.plan.GET, await token(who))).body;
+  try {
+    ok(await db().from("workspaces").update({ plan: "free", trial_ends_at: new Date(t0 + 3 * DAY).toISOString(), old_plans_at: new Date(t0).toISOString() }).eq("id", ws).select("id"));
+    let i = await info();
+    assert.deepEqual([i.can_buy, i.plan.trial_days, i.plan.name, i.account_token, i.plans.length], [true, 3, "Pro", ws, 3]);
+    assert.equal((await info(EDITOR)).can_buy, false);
+    assert.equal((await call(m.plan.GET, await token(CLIENT))).status, 403);
+
+    assert.deepEqual((await send(OWNER)).body, { here: true });
+    assert.deepEqual(await now(), { plan: "pro", plan_status: "active", apple_subscription_id: "100", old_plans_at: null });
+    i = await info();
+    assert.deepEqual([i.can_buy, i.plan.billed_by, i.plan.renews], [false, "apple", true]);
+    await send(OWNER);
+    assert.equal(ok<object[]>(await db().from("apple_subscriptions").select("id")).length, 1, "the same one again");
+
+    // They turn off renewal: still on until it ends, and the phone bringing the purchase again doesn't undo that.
+    assert.equal(await notice("DID_CHANGE_RENEWAL_STATUS", { signedDate: t0 + 1000 }, { autoRenewStatus: 0, signedDate: t0 + 1000 }), 200);
+    await send(OWNER, { signedDate: t0 + 2000 });
+    assert.equal((await info()).plan.renews, false);
+    assert.equal((await now()).plan, "pro");
+
+    // A bigger plan. The old purchase, marked as swapped, and older messages that arrive late change nothing.
+    assert.equal(await notice("DID_CHANGE_RENEWAL_PREF", { transactionId: "101", productId: "com.capybaroar.app.agency.monthly", purchaseDate: t0 + 5000, signedDate: t0 + 5000 }, { autoRenewStatus: 1, signedDate: t0 + 5000 }), 200);
+    assert.equal((await now()).plan, "agency");
+    await send(OWNER, { isUpgraded: true, signedDate: t0 + 9000 });
+    await notice("REFUND", { revocationDate: t0 + 6000, signedDate: t0 + 9000 });
+    assert.equal((await now()).plan, "agency", "a refund of the earlier purchase");
+
+    // The same Apple Account buys for another workspace: it moves, whoever's phone brings it.
+    const ws2 = await one("workspaces", { name: "Other", plan: "free", timezone: "UTC", trial_ends_at: null });
+    const moved = { transactionId: "102", purchaseDate: t0 + 10000, signedDate: t0 + 10000 };
+    assert.deepEqual((await send(OWNER, { ...moved, appAccountToken: ws2 })).body, { here: false });
+    assert.equal((await now(ws2)).plan, "pro");
+    assert.deepEqual([(await now()).plan, (await now()).apple_subscription_id], ["free", null]);
+    // Without a workspace in it, it stays where it was.
+    assert.equal(await notice("DID_RENEW", { ...moved, transactionId: "103", purchaseDate: t0 + 11000, signedDate: t0 + 11000, appAccountToken: undefined }, { autoRenewStatus: 1, signedDate: t0 + 11000 }), 200);
+    assert.equal((await now(ws2)).plan, "pro");
+
+    // Paid back.
+    const last = { ...moved, transactionId: "103", purchaseDate: t0 + 11000, appAccountToken: ws2 };
+    assert.equal(await notice("REFUND", { ...last, revocationDate: t0 + 12000, signedDate: t0 + 12000 }), 200);
+    assert.deepEqual([(await now(ws2)).plan, (await now(ws2)).plan_status], ["free", "canceled"]);
+
+    // Over, without a word from Apple: the hourly check sees it.
+    await send(OWNER, { originalTransactionId: "200", transactionId: "200" });
+    assert.equal((await now()).plan, "pro");
+    ok(await db().from("apple_subscriptions").update({ expires_at: new Date(t0 - 2 * DAY).toISOString() }).eq("id", "200").select("id"));
+    await m.apple.reconcileApple();
+    assert.equal((await now()).plan, "free");
+
+    // A Stripe plan that's running stays, and Apple's takes over once it ends.
+    ok(await db().from("workspaces").update({ plan: "creator", plan_status: "active", stripe_subscription_id: "sub_1", stripe_customer_id: "cus_1" }).eq("id", ws).select("id"));
+    assert.equal((await info()).can_buy, false);
+    await send(OWNER, { originalTransactionId: "300", transactionId: "300" });
+    assert.equal((await now()).plan, "creator");
+    const gone = { id: "sub_1", status: "canceled", created: 1, customer: "cus_1", items: { data: [{ price: { id: "p" } }] }, metadata: {} };
+    await m.billing.syncPlan({ subscriptions: { list: async function* () { yield gone; } } }, ws, "cus_1");
+    assert.deepEqual([(await now()).plan, (await now()).apple_subscription_id], ["pro", "300"]);
+
+    // A deleted workspace, a wrong product and rubbish.
+    assert.equal(await notice("DID_RENEW", { originalTransactionId: "400", appAccountToken: randomUUID() }), 200);
+    assert.deepEqual((await send(OWNER, { originalTransactionId: "500", productId: "other" })).body, { here: false });
+    assert.equal(((await m.notices.POST(new Request("http://app.local/x", { method: "POST", body: "{}" }))) as Response).status, 400);
+  } finally {
+    m.apple.signed.read = real;
+  }
+  // With the real check back on, made-up purchases get nowhere.
+  assert.equal((await send(OWNER, { originalTransactionId: "600", productId: "com.capybaroar.app.agency.monthly" })).status, 400);
+  assert.equal(await notice("SUBSCRIBED", { originalTransactionId: "600" }), 400);
 });

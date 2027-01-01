@@ -145,3 +145,17 @@ test("connecting only takes the answer to its own question", () => {
   assert.deepEqual(u("state=phone-1&error=Sign-in+was+cancelled"), { error: "Sign-in was cancelled" });
   assert.equal(CONNECTED, PHONE_CONNECTED);
 });
+
+test("messages about our plans lead to the plans, and a network's own don't", () => {
+  for (const t of ["Your plan allows 15 channels. Upgrade to add more.", "Your trial has ended. Pick a plan to keep posting.", "Your trial has ended. Pick a plan to connect accounts."]) assert.ok(r.aboutPlan(t), t);
+  for (const t of ["Hashnode's API needs a Pro plan on this publication (Billing, Upgrade to Pro in your blog dashboard)", "Pick a time in the future"]) assert.ok(!r.aboutPlan(t), t);
+});
+
+test("where a workspace stands with its plan", () => {
+  const p = { name: "Pro", trial_days: 0, ended: false, past_due: false, period_end: "2027-02-03T12:00:00Z", renews: true };
+  assert.deepEqual(r.planLine(p, "UTC"), { title: "You\u2019re on Pro", line: "Renews February 3" });
+  assert.equal(r.planLine({ ...p, renews: false }, "UTC").line, "Ends February 3");
+  assert.match(r.planLine({ ...p, past_due: true }, "UTC").line!, /payment/);
+  assert.equal(r.planLine({ ...p, period_end: null, trial_days: 1 }, "UTC").title, "1 day left on your Pro trial");
+  assert.equal(r.planLine({ ...p, ended: true }, "UTC").title, "Pick a plan to keep posting");
+});

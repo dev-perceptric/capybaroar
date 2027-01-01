@@ -12,6 +12,7 @@ import { threadOf, type StoredPart } from "./thread";
 import { STATS_AFTER_MIN, X_STATS_AFTER_MIN, runInbox, runJob, type Sending, type Job, type Store, type TargetCtx } from "./publisher";
 import { fillPool, newPool } from "./api/hookPool";
 import { rescuePosts } from "./rescue";
+import { reconcileApple } from "./apple";
 import { reconcilePlans } from "./reconcile";
 import { enqueue } from "./jobs";
 import { sendAlert } from "./alerts";
@@ -451,6 +452,10 @@ export function startRunner() {
       await reconcilePlans().catch((e) => {
         console.error("plans:", e instanceof Error ? e.message : e);
         void trackError(e, "runner: plans");
+      });
+      await reconcileApple().catch((e) => {
+        console.error("apple plans:", e instanceof Error ? e.message : e);
+        void trackError(e, "runner: apple plans");
       });
       // What's past its keep time (retention.ts).
       await pruneOld().catch((e) => {

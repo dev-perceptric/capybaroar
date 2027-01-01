@@ -228,3 +228,15 @@ export function codeFrom(url: string, redirect: string, state: string): { code: 
   if (code) return { code };
   return { error: u.searchParams.get("error") === "access_denied" ? "" : "Sign-in didn’t finish. Please try again." };
 }
+
+/** Whether a message is about the plan, so a button to the plans goes with it. Networks write about their own plans
+ *  too, so only a sentence of ours that starts this way counts. */
+export const aboutPlan = (text: string) => /(^|[.!] )(Upgrade to|Pick a plan)\b/.test(text);
+
+/** Where the workspace stands with its plan, in a few words. */
+export function planLine(p: { name: string; trial_days: number; ended: boolean; past_due: boolean; period_end: string | null; renews: boolean }, tz: string): { title: string; line: string | null } {
+  if (p.ended) return { title: "Pick a plan to keep posting", line: null };
+  if (p.trial_days) return { title: `${count(p.trial_days, "day")} left on your ${p.name} trial`, line: null };
+  const on = p.period_end ? new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: tz }).format(new Date(p.period_end)) : null;
+  return { title: `You’re on ${p.name}`, line: p.past_due ? "Your last payment didn’t go through" : on ? `${p.renews ? "Renews" : "Ends"} ${on}` : null };
+}

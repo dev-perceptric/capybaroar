@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
+    "@apple/app-store-server-library": "^4.0.0",
     "@lucasmarkes/hairline": "0.5.1",
     "@noble/curves": "2.5.1",
     "@noble/hashes": "2.5.1",

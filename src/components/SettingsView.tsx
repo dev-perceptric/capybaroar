@@ -187,7 +187,7 @@ function General({ name, tz, setTz, owner, exports }: { name: string; tz: string
           <Danger
             title="Delete workspace"
             ask={`Delete ${name}?`}
-            body="Its posts, channels, files and subscription end for everyone. This can't be undone."
+            body="Its posts, channels, files and subscription end for everyone. This can't be undone. A plan bought in the iPhone app keeps charging until you cancel it in your iPhone's Settings, under Subscriptions."
             typeWhat={name}
             run={deleteWorkspace}
           />
@@ -217,7 +217,7 @@ function Account({ email, exports }: { email: string; exports: Exports }) {
         <Danger
           title="Delete my account"
           ask="Delete your account?"
-          body="You leave every workspace, and workspaces where you're the only member are deleted. This can't be undone."
+          body="You leave every workspace, and workspaces where you're the only member are deleted. This can't be undone. A plan bought in the iPhone app keeps charging until you cancel it in your iPhone's Settings, under Subscriptions."
           typeWhat={email}
           run={deleteMyAccount}
         />
