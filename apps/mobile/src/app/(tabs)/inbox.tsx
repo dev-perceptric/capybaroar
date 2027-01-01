@@ -1,12 +1,11 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList, RefreshControl, View } from "react-native";
+import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 import { say, useChannels, useInbox } from "@/lib/api";
-import { ago, count } from "@/lib/rules";
-import { BrandHead, useBrand } from "@/ui/BrandHead";
-import { Logo } from "@/ui/icons";
-import { space, useColors } from "@/ui/theme";
-import { Oops, Row, Screen, Segmented, T, Waiting } from "@/ui/ui";
+import { ago, shortAgo } from "@/lib/rules";
+import { Head, useBrand } from "@/ui/BrandHead";
+import { radius, space, TAB_BAR, useColors } from "@/ui/theme";
+import { Face, Group, Oops, Press, Screen, Segmented, T, Waiting } from "@/ui/ui";
 
 export default function InboxTab() {
   const router = useRouter();
@@ -25,33 +24,41 @@ export default function InboxTab() {
   };
   return (
     <Screen>
-      <BrandHead />
       <FlatList
         data={list}
         keyExtractor={(t) => `${t.channel_id}:${t.thread_id}`}
-        contentContainerStyle={{ paddingBottom: space.huge }}
+        contentContainerStyle={{ paddingBottom: TAB_BAR + space.huge }}
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={c.gray} />}
         ListHeaderComponent={
-          <View style={{ paddingHorizontal: space.xl, gap: space.lg, marginTop: space.xs, marginBottom: space.sm }}>
-            <T kind="title">Inbox</T>
-            <Segmented value={status} onChange={setStatus} options={[{ value: "open", label: "Open" }, { value: "done", label: "Done" }]} />
-          </View>
+          <>
+            <Head title="Inbox" />
+            <View style={{ paddingHorizontal: space.lg, marginBottom: space.lg }}>
+              <Segmented value={status} onChange={setStatus} options={[{ value: "open", label: "Open" }, { value: "done", label: "Done" }]} />
+            </View>
+          </>
         }
-        ListEmptyComponent={q.isPending ? <Waiting /> : q.isError ? <Oops text={say(q.error)} retry={pull} /> : <T color="gray" style={{ padding: space.xl }}>{status === "open" ? "No new messages. You’ve answered them all." : "Nothing here yet."}</T>}
-        renderItem={({ item: t }) => {
+        ListEmptyComponent={q.isPending ? <Waiting /> : q.isError ? <Oops text={say(q.error)} retry={pull} /> : <Group><T color="gray" style={{ padding: space.lg }}>{status === "open" ? "No new messages. You’ve answered them all." : "Nothing here yet."}</T></Group>}
+        renderItem={({ item: t, index: i }) => {
           const ch = of.get(t.channel_id);
+          const end = i === list.length - 1;
           return (
-            <Row
-              title={t.last.author_name}
-              icon={<View style={{ width: 32, alignItems: "center" }}><Logo network={ch?.network ?? ""} size={22} /></View>}
-              sub={
-                <>
-                  <T kind="small" numberOfLines={2}>{t.last.text || "Sent a photo or video"}</T>
-                  <T kind="small" color="gray" numberOfLines={1}>{[ago(t.last.created_at), ch?.name, t.open_count > 1 ? count(t.open_count, "message") : ""].filter(Boolean).join(", ")}</T>
-                </>
-              }
-              onPress={() => router.push({ pathname: "/thread", params: { channel: t.channel_id, thread: t.thread_id } })}
-            />
+            <View style={{ marginHorizontal: space.lg, backgroundColor: c.card, overflow: "hidden", borderTopLeftRadius: i ? 0 : radius.lg, borderTopRightRadius: i ? 0 : radius.lg, borderBottomLeftRadius: end ? radius.lg : 0, borderBottomRightRadius: end ? radius.lg : 0 }}>
+              {i ? <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.line, marginLeft: 76, marginRight: space.lg }} /> : null}
+              <Press onPress={() => router.push({ pathname: "/thread", params: { channel: t.channel_id, thread: t.thread_id } })} label={`${t.last.author_name}: ${t.last.text || "Sent a photo or video"}. ${ago(t.last.created_at)}, ${ch?.name ?? ""}`} style={{ flexDirection: "row", gap: space.lg, padding: space.lg }}>
+                <Face name={t.last.author_name} network={ch?.network} round />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
+                    <T kind="strong" numberOfLines={1} style={{ flex: 1 }}>{t.last.author_name}</T>
+                    <T kind="small" color="gray">{shortAgo(t.last.created_at)}</T>
+                  </View>
+                  <T kind="body" numberOfLines={2} style={{ fontSize: 16, lineHeight: 22 }}>{t.last.text || "Sent a photo or video"}</T>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: 2 }}>
+                    <T kind="small" color="gray" numberOfLines={1} style={{ flex: 1 }}>{ch?.name ?? ""}</T>
+                    {t.open_count > 1 ? <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: c.signal }}><T kind="mono" color="onSignal" maxFontSizeMultiplier={1.2}>{t.open_count}</T></View> : null}
+                  </View>
+                </View>
+              </Press>
+            </View>
           );
         }}
       />

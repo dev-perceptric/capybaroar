@@ -2,10 +2,11 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { say, useMe, usePosts } from "@/lib/api";
-import { addDays, clock, count, dayKey, inBrand, monthName, weekday, weekOf, when } from "@/lib/rules";
-import { BrandHead, useBrand } from "@/ui/BrandHead";
-import { radius, space, useColors } from "@/ui/theme";
-import { Button, IconButton, Oops, PostRow, Press, Screen, Section, T, Waiting } from "@/ui/ui";
+import { addDays, clock, count, dayKey, dayTitle, inBrand, monthName, shortDay, weekday, weekOf, when } from "@/lib/rules";
+import type { Post } from "@/lib/types";
+import { Head, useBrand } from "@/ui/BrandHead";
+import { radius, space, TAB_BAR, useColors } from "@/ui/theme";
+import { Button, Group, IconButton, Oops, PostRow, Press, Screen, Section, T, Waiting } from "@/ui/ui";
 
 export default function Calendar() {
   const router = useRouter();
@@ -36,30 +37,31 @@ export default function Calendar() {
   const list = failed ? inBrand(q.data ?? [], brand).filter((p) => p.status === "failed" || p.status === "partial") : (days.get(day) ?? []);
   const move = (n: number) => setPicked(addDays(day, n * 7));
 
+  const row = (p: Post) => <PostRow key={p.id} post={p} tz={tz} state={p.publish_at ? (failed ? when(p.publish_at, tz) : clock(p.publish_at, tz)) : ""} onPress={() => router.push(`/post/${p.id}`)} />;
+  // The picked day, then the rest of its week.
+  const later = week.filter((d) => d > day && days.get(d)?.length);
+
   return (
     <Screen>
-      <BrandHead />
-      <ScrollView contentContainerStyle={{ paddingBottom: space.huge }} refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={c.gray} />}>
+      <ScrollView contentContainerStyle={{ paddingBottom: TAB_BAR + space.huge }} refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={c.gray} />}>
+        <Head title={failed ? "Didn’t go out" : monthName(day, now)} />
         {failed ? (
-          <View style={{ paddingHorizontal: space.xl, gap: space.md, alignItems: "flex-start", marginBottom: space.md }}>
-            <T kind="title">Didn’t go out</T>
-            <Button onPress={() => router.setParams({ failed: undefined })}>Show the calendar</Button>
-          </View>
+          <Button style={{ alignSelf: "flex-start", marginLeft: space.lg, marginBottom: space.lg }} onPress={() => router.setParams({ failed: undefined })}>Show the calendar</Button>
         ) : (
-          <>
-            <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: space.xl, paddingRight: space.md, marginTop: space.xs, marginBottom: space.sm }}>
-              <T kind="title" style={{ flex: 1 }}>{monthName(day, now)}</T>
-              {week.includes(now) ? null : <Press onPress={() => setPicked(null)} label="Go to today" style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: space.sm }}><T kind="label">Today</T></Press>}
+          <Group split={false} style={{ paddingBottom: space.md }}>
+            <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: space.lg, paddingRight: space.xs }}>
+              <T kind="label" color="gray" style={{ flex: 1 }}>{week.includes(now) ? "This week" : `Week of ${shortDay(week[0]!)}`}</T>
+              {week.includes(now) && day === now ? null : <Press onPress={() => setPicked(null)} label="Go to today" style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: space.sm }}><T kind="label">Today</T></Press>}
               <IconButton name="back" label="Week before" onPress={() => move(-1)} />
               <IconButton name="next" label="Week after" onPress={() => move(1)} />
             </View>
-            <View style={{ flexDirection: "row", paddingHorizontal: space.md, paddingBottom: space.md, borderBottomWidth: 1, borderColor: c.line }}>
+            <View style={{ flexDirection: "row", paddingHorizontal: space.sm }}>
               {week.map((d) => {
                 const n = days.get(d)?.length ?? 0;
                 const on = d === day;
                 const waits = days.get(d)?.some((p) => p.status === "review");
                 return (
-                  <Press key={d} selected={on} onPress={() => setPicked(d)} label={`${weekday(d)} ${Number(d.slice(8))}, ${count(n, "post")}${d === now ? ", today" : ""}`} style={{ flex: 1, alignItems: "center", paddingVertical: space.sm, borderRadius: radius.sm + 2, backgroundColor: on ? c.signal : undefined, minHeight: 72 }}>
+                  <Press key={d} selected={on} onPress={() => setPicked(d)} label={`${weekday(d)} ${Number(d.slice(8))}, ${count(n, "post")}${d === now ? ", today" : ""}`} style={{ flex: 1, alignItems: "center", paddingVertical: space.sm, borderRadius: radius.md, backgroundColor: on ? c.signal : undefined, minHeight: 72 }}>
                     <T kind="small" maxFontSizeMultiplier={1.3} color={on ? "onSignal" : "gray"}>{weekday(d, "narrow")}</T>
                     <T kind={d === now ? "strong" : "medium"} maxFontSizeMultiplier={1.3} color={on ? "onSignal" : "ink"} style={{ fontSize: 18, lineHeight: 24 }}>{Number(d.slice(8))}</T>
                     <View style={{ width: 6, height: 6, marginTop: 4, backgroundColor: !n ? "transparent" : on ? c.onSignal : waits ? c.mark : c.idle }} />
@@ -67,10 +69,19 @@ export default function Calendar() {
                 );
               })}
             </View>
-            <Section>{`${weekday(day)}, ${count(list.length, "post")}`}</Section>
+          </Group>
+        )}
+        {q.isPending ? (
+          <Waiting />
+        ) : q.isError && !q.data ? (
+          <Oops text={say(q.error)} retry={pull} />
+        ) : (
+          <>
+            {failed ? null : <Section>{dayTitle(day, now)}</Section>}
+            <Group>{list.length ? list.map(row) : <T color="gray" style={{ padding: space.lg }}>{failed ? "Everything went out." : "Nothing planned for this day."}</T>}</Group>
+            {failed ? null : later.map((d) => <View key={d}><Section>{dayTitle(d, now)}</Section><Group>{days.get(d)!.map(row)}</Group></View>)}
           </>
         )}
-        {q.isPending ? <Waiting /> : q.isError && !q.data ? <Oops text={say(q.error)} retry={pull} /> : list.length ? list.map((p) => <PostRow key={p.id} post={p} tz={tz} state={p.publish_at ? (failed ? when(p.publish_at, tz) : clock(p.publish_at, tz)) : ""} onPress={() => router.push(`/post/${p.id}`)} />) : <T color="gray" style={{ paddingHorizontal: space.xl, paddingVertical: space.sm }}>{failed ? "Everything went out." : "Nothing planned for this day."}</T>}
       </ScrollView>
     </Screen>
   );

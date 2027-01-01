@@ -17,7 +17,7 @@ import { loadPrefs } from "@/lib/prefs";
 import { onAlertTap, syncAlerts } from "@/lib/push";
 import { alertRoute } from "@/lib/rules";
 import { loadSession, useSignedIn } from "@/lib/session";
-import { useColors } from "@/ui/theme";
+import { TAB_BAR, useColors } from "@/ui/theme";
 import { ToastView } from "@/ui/ToastView";
 
 void SplashScreen.preventAutoHideAsync();
@@ -71,7 +71,7 @@ function Screens() {
         </Stack.Protected>
       </Stack>
       {/* Above the tab bar, a post's buttons and the reply box. Approve shows it in its own place, over nothing. */}
-      {at === "review" ? null : <ToastView bottom={inset.bottom + (at === "(tabs)" ? 66 : at === "post" ? 88 : at === "thread" ? 150 : 24)} />}
+      {at === "review" || at === "changes" ? null : <ToastView bottom={inset.bottom + (at === "(tabs)" ? TAB_BAR : at === "post" ? 88 : at === "thread" ? 150 : 24)} />}
     </View>
   );
 }

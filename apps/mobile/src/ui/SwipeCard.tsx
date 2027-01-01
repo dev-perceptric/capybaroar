@@ -48,4 +48,4 @@ export function SwipeCard({ children, onRight, onLeft, off }: { children: ReactN
     </GestureDetector>
   );
 }
-const st = StyleSheet.create({ card: { flex: 1, borderWidth: 1, borderRadius: radius.lg, overflow: "hidden" } });
+const st = StyleSheet.create({ card: { flexShrink: 1, borderWidth: 1, borderRadius: radius.lg, overflow: "hidden" } });

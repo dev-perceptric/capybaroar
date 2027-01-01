@@ -8,7 +8,7 @@ import { ago } from "@/lib/rules";
 import { toast } from "@/lib/toast";
 import { Icon, Logo } from "@/ui/icons";
 import { radius, space, TOUCH, useColors } from "@/ui/theme";
-import { Bar, Button, inputType, Oops, Press, Row, Screen, T, Waiting } from "@/ui/ui";
+import { Bar, Button, Group, inputType, Oops, Press, Row, Screen, Square, T, Waiting } from "@/ui/ui";
 
 export default function Thread() {
   const router = useRouter();
@@ -51,13 +51,13 @@ export default function Thread() {
         <Oops text={say(q.error)} retry={() => void q.refetch()} />
       ) : (
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.select({ ios: "padding", default: undefined })} keyboardVerticalOffset={48}>
-          <View style={{ borderTopWidth: 1, borderColor: c.line }}>
-            <Row icon={<Logo network={ch?.network ?? ""} size={24} />} title={q.data?.post.text?.split("\n")[0] || ch?.name || ""} sub={last?.kind === "dm" ? "Message" : last?.kind === "mention" ? "Mention" : "Comment on your post"} onPress={q.data?.post.url ? () => void WebBrowser.openBrowserAsync(q.data.post.url!) : undefined} />
-          </View>
+          <Group>
+            <Row icon={<Square><Logo network={ch?.network ?? ""} size={22} /></Square>} title={q.data?.post.text?.split("\n")[0] || ch?.name || ""} sub={last?.kind === "dm" ? "Message" : last?.kind === "mention" ? "Mention" : "Comment on your post"} onPress={q.data?.post.url ? () => void WebBrowser.openBrowserAsync(q.data.post.url!) : undefined} />
+          </Group>
           <ScrollView ref={scroll} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })} contentContainerStyle={{ flexGrow: 1, justifyContent: "flex-end", padding: space.xl, gap: space.sm }}>
             {items.map((i) => (
               <View key={i.id} style={{ alignSelf: i.from_us ? "flex-end" : "flex-start", maxWidth: "84%", gap: 4 }}>
-                <View style={{ backgroundColor: i.from_us ? c.ink : c.well, borderRadius: 18, borderBottomLeftRadius: i.from_us ? 18 : 5, borderBottomRightRadius: i.from_us ? 5 : 18, paddingHorizontal: 15, paddingVertical: 11 }}>
+                <View style={{ backgroundColor: i.from_us ? c.ink : c.card, borderRadius: 18, borderBottomLeftRadius: i.from_us ? 18 : 5, borderBottomRightRadius: i.from_us ? 5 : 18, paddingHorizontal: 15, paddingVertical: 11 }}>
                   <T color={i.from_us ? "onInk" : "ink"} selectable>{i.text || "Sent a photo or video"}</T>
                 </View>
                 <T kind="small" color="gray" style={{ marginHorizontal: 4, textAlign: i.from_us ? "right" : "left" }}>{i.from_us ? "You" : i.author_name}, {ago(i.created_at).toLowerCase()}</T>

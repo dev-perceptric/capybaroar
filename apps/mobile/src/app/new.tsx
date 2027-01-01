@@ -9,10 +9,10 @@ import { toast } from "@/lib/toast";
 import type { Channel, Post } from "@/lib/types";
 import { put, sizeOf } from "@/lib/upload";
 import { useBrand } from "@/ui/BrandHead";
-import { Icon, Logo } from "@/ui/icons";
+import { Icon, Logo, type IconName } from "@/ui/icons";
 import { radius, space, TOUCH, useColors } from "@/ui/theme";
 import { TimePicker } from "@/ui/TimePicker";
-import { Bar, Button, inputType, Oops, Press, Row, Screen, Segmented, T, Waiting } from "@/ui/ui";
+import { Bar, Button, Group, inputType, Oops, Press, Row, Screen, Segmented, Square, T, Waiting } from "@/ui/ui";
 
 /** A new post, or ?id= to change one's words and time. */
 export default function New() {
@@ -128,6 +128,7 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
     if (error) setError(null);
   }
   const toggle = (k: typeof open) => setOpen(open === k ? "" : k);
+  const tile = (name: IconName) => <Square small><Icon name={name} size={19} /></Square>;
   const field = [inputType, { color: c.ink, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, borderRadius: radius.md, padding: space.md, minHeight: TOUCH }];
 
   return (
@@ -136,9 +137,10 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
         <Bar title={post ? "Edit post" : "New post"} left={<Press onPress={leave} style={{ minHeight: TOUCH, justifyContent: "center", paddingHorizontal: space.md }}><T kind="medium">Cancel</T></Press>} right={<Button primary busy={busy === "send"} disabled={!!busy || (!!post && !dirty)} onPress={() => void save(false)} style={{ minHeight: TOUCH, paddingVertical: 0, paddingHorizontal: space.lg, marginRight: space.sm }}>{post ? "Save" : queue ? "Add" : "Schedule"}</Button>} />
       </View>
       <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ paddingBottom: space.huge }}>
-        {error ? <View style={{ marginHorizontal: space.xl, marginTop: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: c.well, flexDirection: "row", gap: space.sm }}><Icon name="warn" size={20} color={c.red} /><T kind="small" accessibilityRole="alert" style={{ flex: 1 }}>{error}</T></View> : null}
+        {error ? <View style={{ marginHorizontal: space.lg, marginTop: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: c.card, flexDirection: "row", gap: space.sm }}><Icon name="warn" size={20} color={c.red} /><T kind="small" accessibilityRole="alert" style={{ flex: 1 }}>{error}</T></View> : null}
+        <Group split={false} style={{ marginTop: space.sm, marginBottom: space.lg }}>
         {post ? null : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: space.xl, paddingBottom: space.sm, gap: space.sm }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: space.lg, paddingBottom: space.sm, gap: space.sm }}>
             {files.map((f) => (
               <View key={f.key} style={{ width: 120, height: 120, borderRadius: radius.md, overflow: "hidden", backgroundColor: c.well }}>
                 {f.video ? <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}><T kind="label">Video</T></View> : <Image source={f.uri} style={{ flex: 1 }} contentFit="cover" accessibilityLabel="Your photo" />}
@@ -158,23 +160,24 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
             )) : null}
           </ScrollView>
         )}
-        <TextInput multiline autoFocus={!!post} value={text} onChangeText={setText} placeholder="What do you want to say?" placeholderTextColor={c.gray} accessibilityLabel="The post’s words" selectionColor={c.mark} style={[inputType, { color: c.ink, minHeight: 150, textAlignVertical: "top", paddingHorizontal: space.xl, paddingVertical: space.md }]} />
-        {limit && text.length > limit * 0.8 ? <T kind="mono" color={text.length > limit ? "red" : "gray"} style={{ textAlign: "right", paddingHorizontal: space.xl, paddingBottom: space.sm }}>{limit - text.length}</T> : null}
-        <View style={{ borderTopWidth: 1, borderColor: c.line }}>
+        <TextInput multiline autoFocus={!!post} value={text} onChangeText={setText} placeholder="What do you want to say?" placeholderTextColor={c.gray} accessibilityLabel="The post’s words" selectionColor={c.mark} style={[inputType, { color: c.ink, minHeight: 150, textAlignVertical: "top", paddingHorizontal: space.lg, paddingVertical: space.md }]} />
+        {limit && text.length > limit * 0.8 ? <T kind="mono" color={text.length > limit ? "red" : "gray"} style={{ textAlign: "right", paddingHorizontal: space.lg, paddingBottom: space.sm }}>{limit - text.length}</T> : null}
+        </Group>
+        <Group>
           {post ? null : (
             <>
-              <Row title="Accounts" onPress={() => toggle("accounts")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}>{chosen.length ? [...new Set(chosen.map((x) => x.network))].slice(0, 4).map((n) => <Logo key={n} network={n} />) : <T kind="small" color="gray">Pick where it goes</T>}<Icon name={open === "accounts" ? "down" : "next"} size={18} color={c.gray} /></View>} />
+              <Row icon={tile("user")} title="Accounts" onPress={() => toggle("accounts")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}>{chosen.length ? [...new Set(chosen.map((x) => x.network))].slice(0, 4).map((n) => <Logo key={n} network={n} />) : <T kind="small" color="gray">Pick where it goes</T>}<Icon name={open === "accounts" ? "down" : "next"} size={18} color={c.gray} /></View>} />
               {open === "accounts" ? (
                 <View style={{ backgroundColor: c.card, paddingBottom: space.sm }}>
                   {channelsQ.isPending ? <Waiting /> : channelsQ.isError && !channelsQ.data ? <Oops text={say(channelsQ.error)} retry={() => void channelsQ.refetch()} /> : all.length ? null : <T color="gray" style={{ padding: space.xl }}>Connect an account on the web first, then it shows up here.</T>}
                   {groups.map((g) => (
                     <View key={g || "none"}>
-                      {all.some((x) => groupOf(x) !== g) ? <T kind="label" color="gray" style={{ paddingHorizontal: space.xl, paddingTop: space.md }}>{brandNames.get(g) ?? "No brand"}</T> : null}
+                      {all.some((x) => groupOf(x) !== g) ? <T kind="label" color="gray" style={{ paddingHorizontal: space.lg, paddingTop: space.md }}>{brandNames.get(g) ?? "No brand"}</T> : null}
                       {all.filter((x) => groupOf(x) === g).map((x) => {
                         const on = picked.includes(x.id);
                         return (
                           <View key={x.id}>
-                            <Press role="checkbox" selected={on} label={`${x.name}, ${x.network_name}`} onPress={() => setPicked((l) => (on ? l.filter((i) => i !== x.id) : [...l, x.id]))} style={{ flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 52, paddingHorizontal: space.xl }}>
+                            <Press role="checkbox" selected={on} label={`${x.name}, ${x.network_name}`} onPress={() => setPicked((l) => (on ? l.filter((i) => i !== x.id) : [...l, x.id]))} style={{ flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 52, paddingHorizontal: space.lg }}>
                               <Logo network={x.network} size={22} />
                               <T kind="medium" numberOfLines={1} style={{ flex: 1 }}>{x.name}</T>
                               <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: on ? 0 : 1.5, borderColor: c.idle, backgroundColor: on ? c.signal : undefined, alignItems: "center", justifyContent: "center" }}>{on ? <Icon name="check" size={17} color={c.onSignal} /> : null}</View>
@@ -183,7 +186,7 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
                               const value = settings[x.id]?.[s.key] ?? "";
                               const change = (v: string) => setSettings((o) => ({ ...o, [x.id]: { ...o[x.id], [s.key]: v } }));
                               return (
-                                <View key={s.key} style={{ paddingHorizontal: space.xl, paddingBottom: space.md, gap: space.xs }}>
+                                <View key={s.key} style={{ paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.xs }}>
                                   <T kind="small" color="gray">{s.label}</T>
                                   {s.options ? s.options.map((o) => <Press key={o} role="radio" selected={value === o} label={o} onPress={() => change(o)} style={{ flexDirection: "row", alignItems: "center", minHeight: TOUCH, gap: space.sm }}><View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: value === o ? 6 : 1.5, borderColor: value === o ? c.ink : c.idle }} /><T kind="medium" style={{ flex: 1 }}>{o}</T></Press>) : <TextInput value={value} onChangeText={change} accessibilityLabel={`${s.label} for ${x.name}`} multiline={s.kind === "textarea"} style={field} />}
                                 </View>
@@ -198,17 +201,17 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
               ) : null}
             </>
           )}
-          <Row title="When" onPress={() => toggle("when")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center", flexShrink: 1 }}><T kind="small" color="gray">{queue ? "Next free slot" : when(at, tz)}</T><Icon name={open === "when" ? "down" : "next"} size={18} color={c.gray} /></View>} />
+          <Row icon={tile("clock")} title="When" onPress={() => toggle("when")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center", flexShrink: 1 }}><T kind="small" color="gray">{queue ? "Next free slot" : when(at, tz)}</T><Icon name={open === "when" ? "down" : "next"} size={18} color={c.gray} /></View>} />
           {open === "when" ? (
-            <View style={{ backgroundColor: c.card, padding: space.xl, gap: space.md }}>
+            <View style={{ backgroundColor: c.card, padding: space.lg, gap: space.md }}>
               {post ? null : <Segmented value={queue ? "queue" : "time"} onChange={(v) => setQueue(v === "queue")} options={[{ value: "time", label: "Pick a time" }, { value: "queue", label: "Next free slot" }]} />}
               {queue ? <T kind="small" color="gray">It goes out at the next open time in your posting queue.</T> : <><TimePicker value={at} tz={tz} onChange={setAt} /><T kind="small" color="gray">Times are in your workspace’s time zone, {tz.replace(/_/g, " ")}.</T></>}
             </View>
           ) : null}
-          {chosen.length > 1 ? <Row title="Change it per account" onPress={() => toggle("custom")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}><T kind="small" color="gray">{chosen.some((x) => custom[x.id]?.trim()) ? count(chosen.filter((x) => custom[x.id]?.trim()).length, "account") : "No"}</T><Icon name={open === "custom" ? "down" : "next"} size={18} color={c.gray} /></View>} /> : null}
-          {open === "custom" && chosen.length > 1 ? <View style={{ backgroundColor: c.card, padding: space.xl, gap: space.lg }}>{chosen.map((x) => <View key={x.id} style={{ gap: space.sm }}><View style={{ flexDirection: "row", gap: space.sm, alignItems: "center" }}><Logo network={x.network} size={18} /><T kind="label" style={{ flex: 1 }}>{x.name}</T></View><TextInput multiline value={custom[x.id] ?? ""} onChangeText={(v) => setCustom((o) => ({ ...o, [x.id]: v }))} placeholder={text || "Same as above"} placeholderTextColor={c.gray} accessibilityLabel={`Words for ${x.name}`} style={[...field, { minHeight: 80, textAlignVertical: "top" }]} /></View>)}</View> : null}
-        </View>
-        {post ? null : <Press disabled={!!busy} onPress={() => void save(true)} style={{ alignSelf: "center", minHeight: 52, justifyContent: "center", paddingHorizontal: space.xl, marginTop: space.md }}><T kind="medium">{busy === "draft" ? "Saving" : "Save as draft"}</T></Press>}
+          {chosen.length > 1 ? <Row icon={tile("edit")} title="Change it per account" onPress={() => toggle("custom")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}><T kind="small" color="gray">{chosen.some((x) => custom[x.id]?.trim()) ? count(chosen.filter((x) => custom[x.id]?.trim()).length, "account") : "No"}</T><Icon name={open === "custom" ? "down" : "next"} size={18} color={c.gray} /></View>} /> : null}
+          {open === "custom" && chosen.length > 1 ? <View style={{ backgroundColor: c.card, padding: space.lg, gap: space.lg }}>{chosen.map((x) => <View key={x.id} style={{ gap: space.sm }}><View style={{ flexDirection: "row", gap: space.sm, alignItems: "center" }}><Logo network={x.network} size={18} /><T kind="label" style={{ flex: 1 }}>{x.name}</T></View><TextInput multiline value={custom[x.id] ?? ""} onChangeText={(v) => setCustom((o) => ({ ...o, [x.id]: v }))} placeholder={text || "Same as above"} placeholderTextColor={c.gray} accessibilityLabel={`Words for ${x.name}`} style={[...field, { minHeight: 80, textAlignVertical: "top" }]} /></View>)}</View> : null}
+        </Group>
+        {post ? null : <Press disabled={!!busy} onPress={() => void save(true)} style={{ alignSelf: "center", minHeight: 52, justifyContent: "center", paddingHorizontal: space.lg, marginTop: space.md }}><T kind="medium">{busy === "draft" ? "Saving" : "Save as draft"}</T></Press>}
       </ScrollView>
     </Screen>
   );

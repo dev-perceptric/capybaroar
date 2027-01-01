@@ -1,16 +1,17 @@
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import type { ReactNode } from "react";
+import { Children, Fragment, type ReactNode } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type AccessibilityRole, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { count, picture, STATUS, titleOf, when } from "@/lib/rules";
 import type { Post } from "@/lib/types";
 import { Icon, Logo, type IconName } from "./icons";
-import { font, radius, space, TOUCH, useColors, type Colors } from "./theme";
+import { font, lift, radius, space, TOUCH, useColors, type Colors } from "./theme";
 
 const TYPE = {
   title: { fontFamily: font.title, fontSize: 34, lineHeight: 38, letterSpacing: -0.8 },
   head: { fontFamily: font.strong, fontSize: 20, lineHeight: 26, letterSpacing: -0.2 },
+  section: { fontFamily: font.strong, fontSize: 18, lineHeight: 24, letterSpacing: -0.2 },
   strong: { fontFamily: font.strong, fontSize: 16, lineHeight: 21 },
   medium: { fontFamily: font.medium, fontSize: 16, lineHeight: 21 },
   body: { fontFamily: font.body, fontSize: 17, lineHeight: 25 },
@@ -82,8 +83,32 @@ export function Screen({ children, bottom, top = true }: { children: ReactNode; 
   return <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: top ? i.top : 0, paddingBottom: bottom ? i.bottom : 0 }}>{children}</View>;
 }
 
-/** A row that opens something, or only shows it. */
-export function Row({ icon, title, sub, onPress, right, line = true, hot, lines = 1 }: { icon?: ReactNode; title: string; sub?: ReactNode; onPress?: () => void; right?: ReactNode; line?: boolean; hot?: boolean; lines?: number }) {
+/** Things that belong together, on one card with a hairline between them. */
+export function Group({ children, style, split = true }: { children: ReactNode; style?: StyleProp<ViewStyle>; split?: boolean }) {
+  const c = useColors();
+  const all = Children.toArray(children);
+  return (
+    <View style={[{ marginHorizontal: space.lg, borderRadius: radius.lg, backgroundColor: c.card, overflow: "hidden" }, lift, style]}>
+      {split ? all.map((x, i) => <Fragment key={i}>{i ? <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.line, marginHorizontal: space.lg }} /> : null}{x}</Fragment>) : children}
+    </View>
+  );
+}
+
+/** A name's first letter on a tile, with the network in its corner. */
+export function Face({ name, network, size = 44, round }: { name: string; network?: string; size?: number; round?: boolean }) {
+  const c = useColors();
+  return (
+    <View style={{ width: size, height: size }}>
+      <View style={[s.center, { width: size, height: size, borderRadius: round ? size / 2 : radius.sm + 2, backgroundColor: c.well }]}>
+        <T kind="strong" maxFontSizeMultiplier={1.2}>{(name.trim()[0] ?? "?").toUpperCase()}</T>
+      </View>
+      {network ? <View style={[s.center, { position: "absolute", right: -5, bottom: -5, width: 24, height: 24, borderRadius: 7, backgroundColor: c.card }]}><Logo network={network} size={16} /></View> : null}
+    </View>
+  );
+}
+
+/** A row that opens something, or only shows it. It lives in a Group. */
+export function Row({ icon, title, sub, onPress, right, hot, lines = 1 }: { icon?: ReactNode; title: string; sub?: ReactNode; onPress?: () => void; right?: ReactNode; hot?: boolean; lines?: number }) {
   const c = useColors();
   const inside = (
     <>
@@ -95,14 +120,14 @@ export function Row({ icon, title, sub, onPress, right, line = true, hot, lines 
       {right ?? (onPress ? <Icon name="next" size={18} color={c.gray} /> : null)}
     </>
   );
-  const style = [s.row, line && { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line }, hot && { backgroundColor: c.soft }];
+  const style = [s.row, hot && { backgroundColor: c.soft }];
   return onPress ? <Press onPress={onPress} style={style}>{inside}</Press> : <View style={style}>{inside}</View>;
 }
 
 /** The square a row's icon sits in. */
-export const Square = ({ children }: { children: ReactNode }) => {
+export const Square = ({ children, small }: { children: ReactNode; small?: boolean }) => {
   const c = useColors();
-  return <View style={[s.thumb, s.center, { backgroundColor: c.well }]}>{children}</View>;
+  return <View style={[s.thumb, s.center, small && { width: 36, height: 36 }, { backgroundColor: c.well }]}>{children}</View>;
 };
 
 export function Thumb({ post, size = 44 }: { post: Pick<Post, "media">; size?: number }) {
@@ -143,7 +168,7 @@ export function State({ status, after }: { status: Post["status"]; after?: strin
 }
 
 export function PostRow({ post, tz, onPress, state }: { post: Post; tz: string; onPress: () => void; state?: string }) {
-  return <Row icon={<Thumb post={post} size={state === undefined ? 44 : 50} />} title={titleOf(post)} sub={state === undefined ? (post.publish_at ? when(post.publish_at, tz) : "No time yet") : <State status={post.status} after={state} />} onPress={onPress} right={<Logos post={post} />} hot={post.status === "review"} line={state !== undefined} />;
+  return <Row icon={<Thumb post={post} size={52} />} title={titleOf(post)} sub={state === undefined ? (post.publish_at ? when(post.publish_at, tz) : "No time yet") : <State status={post.status} after={state} />} onPress={onPress} right={<Logos post={post} />} hot={post.status === "review"} />;
 }
 
 /** While reading, when it failed (with a way to try again), or nothing there. */
@@ -158,7 +183,14 @@ export function Oops({ text, retry }: { text: string; retry: () => void }) {
     </View>
   );
 }
-export const Section = ({ children }: { children: string }) => <T kind="label" accessibilityRole="header" style={{ marginTop: space.xxl, marginBottom: space.xs, paddingHorizontal: space.xl }}>{children}</T>;
+export function Section({ children, action, onAction }: { children: string; action?: string; onAction?: () => void }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: TOUCH, marginTop: space.md, paddingHorizontal: space.xl }}>
+      <T kind="section" accessibilityRole="header" style={{ flexShrink: 1 }}>{children}</T>
+      {action && onAction ? <Press onPress={onAction} style={{ minHeight: TOUCH, justifyContent: "center", paddingLeft: space.md }}><T kind="label" color="gray">{action}</T></Press> : null}
+    </View>
+  );
+}
 
 /** Two or three choices side by side. */
 export function Segmented<V extends string>({ options, value, onChange }: { options: { value: V; label: string }[]; value: V; onChange: (v: V) => void }) {
@@ -180,7 +212,7 @@ export const s = StyleSheet.create({
   iconButton: { width: TOUCH, height: TOUCH, borderRadius: TOUCH / 2, alignItems: "center", justifyContent: "center" },
   bar: { flexDirection: "row", alignItems: "center", minHeight: 48, paddingHorizontal: space.sm, gap: space.sm },
   barSide: { flex: 1, flexBasis: 0, minWidth: TOUCH, alignItems: "flex-start" },
-  row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 62, paddingVertical: 10, paddingHorizontal: space.xl },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 62, paddingVertical: space.md, paddingHorizontal: space.lg },
   thumb: { width: TOUCH, height: TOUCH, borderRadius: radius.sm },
   segment: { flex: 1, minHeight: 38, alignItems: "center", justifyContent: "center", borderRadius: 9 },
 });

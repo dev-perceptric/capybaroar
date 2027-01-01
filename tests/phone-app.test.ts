@@ -110,3 +110,9 @@ test("a new post says what's missing, and sends what the API takes", () => {
   for (const mode of ["schedule", "queue", "draft"] as const) assert.doesNotThrow(() => postFields(r.toBody({ ...f, mode }), false), mode);
   assert.equal(r.nextHour(new Date("2027-01-07T12:40:00Z")).toISOString(), "2027-01-07T14:00:00.000Z");
 });
+
+test("short times and day titles", () => {
+  const now = Date.parse("2027-01-08T12:00:00Z");
+  assert.deepEqual(["2027-01-08T12:00:00Z", "2027-01-08T11:48:00Z", "2027-01-08T09:10:00Z", "2027-01-05T12:00:00Z"].map((t) => r.shortAgo(t, now)), ["now", "12 min", "2 h", "3 d"]);
+  assert.deepEqual(["2027-01-08", "2027-01-09", "2027-01-10"].map((d) => r.dayTitle(d, "2027-01-08")), ["Today", "Tomorrow", "Sunday, January 10"]);
+});

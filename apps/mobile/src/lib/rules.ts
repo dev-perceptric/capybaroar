@@ -41,6 +41,20 @@ export function ago(at: string, now = Date.now()): string {
 /** The first line of a post, for a row. */
 export const titleOf = (p: Pick<Post, "text" | "media">) => p.text.trim().split("\n")[0]?.trim() || (p.media[0]?.mime.startsWith("video/") ? "Video" : p.media.length ? "Photo" : "Empty post");
 
+/** Friday, January 1 */
+export const longDay = (day: string) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).format(new Date(`${day}T12:00:00Z`));
+
+/** Jan 4 */
+export const shortDay = (day: string) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(new Date(`${day}T12:00:00Z`));
+/** Today, Tomorrow, or Sunday, January 3. */
+export const dayTitle = (day: string, now: string) => (day === now ? "Today" : day === addDays(now, 1) ? "Tomorrow" : longDay(day));
+
+/** 12 min, 2 h, 3 d: short enough for the corner of a row. */
+export const shortAgo = (iso: string, now = Date.now()) => {
+  const m = Math.max(0, Math.floor((now - Date.parse(iso)) / 60000));
+  return m < 1 ? "now" : m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 1440)} d`;
+};
+
 /** "today, 5:00 PM", for the middle of a sentence. */
 export const midSentence = (s: string) => s.replace(/^(Today|Tomorrow)/, (w) => w.toLowerCase());
 

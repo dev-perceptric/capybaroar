@@ -6,7 +6,7 @@ import { setPrefs } from "@/lib/prefs";
 import { useBrand } from "@/ui/BrandHead";
 import { Icon } from "@/ui/icons";
 import { space } from "@/ui/theme";
-import { Row, Screen, T } from "@/ui/ui";
+import { Face, Group, Row, Screen, Square, T } from "@/ui/ui";
 
 export default function Brands() {
   const router = useRouter();
@@ -20,8 +20,8 @@ export default function Brands() {
   return (
     <Screen top={false}>
       <ScrollView contentContainerStyle={{ paddingTop: space.xxl, paddingBottom: space.huge }}>
-        <T kind="head" accessibilityRole="header" style={{ paddingHorizontal: space.xl, paddingBottom: space.sm }}>Show</T>
-        {[{ id: null, name: "All brands" }, ...list].map((b) => <Row key={b.id ?? "all"} title={b.name} onPress={() => pick(b.id)} right={on === b.id ? <Icon name="check" /> : <></>} />)}
+        <T kind="head" accessibilityRole="header" style={{ paddingHorizontal: space.xl, paddingBottom: space.lg }}>Which brand?</T>
+        <Group>{[{ id: null, name: "All brands" }, ...list].map((b) => <Row key={b.id ?? "all"} icon={b.id ? <Face name={b.name} size={36} /> : <Square small><Icon name="grid" size={19} /></Square>} title={b.name} onPress={() => pick(b.id)} right={on === b.id ? <Icon name="check" /> : <></>} />)}</Group>
       </ScrollView>
     </Screen>
   );
