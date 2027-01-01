@@ -130,6 +130,8 @@
 .wrap[data-credits] .em b{font-family:var(--serif);font-weight:350;font-size:52px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .cr-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;list-style:none}
 .cr-facts b{font-size:16px;font-weight:600}
+.em li>img{width:28px;height:28px}
+.cr-facts b img{display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-4px}
 .cr-facts p{margin-top:4px;font-size:15px;line-height:1.5;color:var(--gray);text-wrap:pretty}
 @media (max-width:640px){
   .cr-bar .sp-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-radius:12px}

@@ -38,10 +38,11 @@ AI_NETS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('facebook', 'Faceb
 
 # What credits make: the everyday engine of each kind (the one Capy picks by itself, genRules.ts), and a rewrite or reply.
 COST = {e['id']: e['credits'] for e in ENGINES}
-MAKES = [('i-image', COST['flux-2-pro'], 'pictures', 'Product shots, quotes and covers'),
-         ('i-chart', COST['capy-infographic'], 'brand graphics', 'Charts and lists in your colors'),
-         ('i-video', COST['kling-3-pro'], '5-second videos', 'With sound, from words or a picture'),
-         ('i-pen', DATA['write'], 'rewrites or replies', 'Captions and Inbox answers in your voice')]
+# Each shows the logo and name of the engine its number is for.
+MAKES = [('flux-2-pro', COST['flux-2-pro'], 'pictures', 'with FLUX.2 Pro'),
+         ('capy-infographic', COST['capy-infographic'], 'brand graphics', 'with CapyInfographic Fast'),
+         ('kling-3-pro', COST['kling-3-pro'], '5-second videos', 'with Kling 3 Pro'),
+         ('claude', DATA['write'], 'rewrites or replies', 'with Claude')]
 
 
 def makes(credits, cost):
@@ -129,6 +130,10 @@ def many(n, one, more):
 def x_row(p):
     """X charges us for every post, so each plan says how many it has."""
     return row(net('x'), f"{many(p['xAccounts'], 'X account', 'X accounts')}, {p['xPosts']:,} X posts a month", 'Each post in a thread counts as one. A link in an X post takes 20 credits, because X charges more for those.', 'X accounts and posts')
+
+
+def app_logo(name):
+    return f'<img src="/img/agents/logos/{name}.svg" alt="" width="24" height="24" loading="lazy">'
 
 
 def ask():
@@ -358,8 +363,8 @@ def credits_section():
     pick = PACKS[1]
     packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
     tabs = ''.join(f'<button type="button" data-pack="{i}" aria-pressed="{"true" if p is pick else "false"}">${p["price"]}</button>' for i, p in enumerate(PACKS))
-    tiles = ''.join(f'<li data-cost="{c}">{ico(i)}<b data-n>{makes(pick["credits"], c):,}</b><span>{t}</span><small>{line}</small></li>' for i, c, t, line in MAKES)
-    facts = [('Free with your own AI', 'Writing posts from ChatGPT or Claude uses none of our credits.'),
+    tiles = ''.join(f'<li data-cost="{c}">{app_logo(i) if i == 'claude' else logo_for(i)}<b data-n>{makes(pick["credits"], c):,}</b><span>{t}</span><small>{line}</small></li>' for i, c, t, line in MAKES)
+    facts = [(f'{app_logo("openai")}{app_logo("claude")}Free with your own AI', 'Writing posts from ChatGPT or Claude uses none of our credits.'),
              ('They roll over', 'Credits you buy last up to 12 months, on every plan.'),
              ('No surprises', 'Pictures and videos show their cost before you make them, and if one fails you get the credits back.')]
     return f'''<section id="credits" aria-label="AI credits">
