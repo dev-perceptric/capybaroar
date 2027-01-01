@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: [...common, { key: "Content-Security-Policy", value: [...base, formAction].join("; ") }] },
+      // The iPhone app's code (ops/phone-update.mjs): each file is named after what's in it.
+      { source: "/phone-update/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Approving an app sends the browser on to that app's own address (any https site, localhost or an app's
       // scheme), so this one page has no form-action. The last match wins.
       { source: "/oauth/authorize", headers: [{ key: "Content-Security-Policy", value: base.join("; ") }] },

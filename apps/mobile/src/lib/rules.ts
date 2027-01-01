@@ -240,3 +240,8 @@ export function planLine(p: { name: string; trial_days: number; ended: boolean; 
   const on = p.period_end ? new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: tz }).format(new Date(p.period_end)) : null;
   return { title: `You’re on ${p.name}`, line: p.past_due ? "Your last payment didn’t go through" : on ? `${p.renews ? "Renews" : "Ends"} ${on}` : null };
 }
+
+/** How long someone is away before the app looks for new screens, or starts over with them. */
+export const AWAY = 30 * 60000;
+/** Starting over is only for the main screens: anything else may hold words someone hasn't sent yet. */
+export const startOver = (away: number, pending: boolean, at: string | undefined) => pending && away >= AWAY && at === "(tabs)";

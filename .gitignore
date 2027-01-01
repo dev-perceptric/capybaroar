@@ -20,6 +20,9 @@ next-env.d.ts
 leads-*.csv
 .leads-cache.json
 
+# The iPhone app's packed code (ops/phone-update.mjs)
+/public/phone-update/
+
 # Python caches from skill scripts
 __pycache__/
 !.env.example

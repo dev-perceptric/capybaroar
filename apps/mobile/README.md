@@ -39,6 +39,7 @@ Check the code with `npm run typecheck` here, and `npm run lint` and `npm test` 
 - An approval waits 5 seconds on the phone before it's sent, so Undo never has to take back a scheduled post.
 - Posts that also go to YouTube are changed and approved on the web.
 - Accounts are connected in the app: the network's sign-in returns to our server, which hands the app a sealed code, and only the person who started it can finish (`src/lib/mobile/connect.ts`). YouTube is connected on the web, because its sign-in comes back without our state.
+- New screens reach phones without a build: every deploy packs the app's code (`ops/phone-update.mjs`), and phones fetch it from `/api/mobile/updates` as they open, for the next start. A change to what's built in (a package with iPhone code, `app.json`, an icon) needs a new build: raise `runtimeVersion` in `app.json` and the hash in `tests/phone-updates.test.ts`, which fails until you do. To see an update arrive on a simulated iPhone: Actions, iPhone app, Try an update.
 - Plans are bought through the App Store (`src/lib/store.ts`). Our server checks Apple's signature and turns the plan on (`src/lib/apple.ts`), and Apple's own messages to `/api/apple/notifications` keep it right. Prices come from App Store Connect, never from here. A workspace pays through Apple or Stripe, one at a time.
 - When a workspace requires two-factor sign-in, a phone signed in without a code is signed out.
 - A suggested reply uses AI credits, so the app only asks for one when someone taps the button.

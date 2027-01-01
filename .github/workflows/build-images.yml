@@ -66,8 +66,34 @@ jobs:
         env:
           WAIT_MINUTES: 5
 
+  # The iPhone app's newest screens (ops/phone-update.mjs), which the app image hands to phones.
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The whole history, without old files: the code is dated by the last change to the app.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: node ops/phone-update.mjs phone-update
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phone-update
+          path: phone-update
+          if-no-files-found: error
+          retention-days: 1
+
   web:
-    needs: [checks, database]
+    needs: [checks, database, phone]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -76,6 +102,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: phone-update
+          path: public/phone-update
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:

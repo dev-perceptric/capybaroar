@@ -18,6 +18,7 @@ import { onAlertTap, syncAlerts } from "@/lib/push";
 import { alertRoute } from "@/lib/rules";
 import { watchStore } from "@/lib/store";
 import { loadSession, useSignedIn } from "@/lib/session";
+import { useUpdates } from "@/lib/updates";
 import { TAB_BAR, useColors } from "@/ui/theme";
 import { ToastView } from "@/ui/ToastView";
 
@@ -52,6 +53,7 @@ function Screens() {
   const signedIn = !!useSignedIn();
   const inset = useSafeAreaInsets();
   const at = useSegments()[0] as string | undefined;
+  useUpdates(at);
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <StatusBar style="auto" />
