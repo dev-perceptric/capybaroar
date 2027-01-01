@@ -48,9 +48,10 @@ def app(title, right, body, cls=''):
 WEEK = [('Mon', 'tease', 'instagram facebook'), ('Tue', 'how', 'tiktok'), ('Wed', 'why', 'linkedin'), ('Thu', 'eve', 'x threads'), ('Fri', 'now', 'instagram pinterest')]
 
 
-def week(who='claude', ask='', say='Your week is ready. Nothing goes out until you approve it.', steps=('Checked your best times', 'Wrote 5 posts in your voice', 'Put them on your calendar')):
+def week(who='claude', ask='', say='Your week is scheduled, at your best times.', steps=('Checked your best times', 'Wrote 5 posts in your voice', 'Scheduled them for you'), approve=False):
+    """approve: only /post-approval shows someone approving the posts."""
     days = ''.join(f'<li><small>{d}</small><span class="ac-post" data-at="{3500 + k * 260}">{pic(post(p)[0])}<b>{post(p)[1]}</b><span>{ns(n)}</span></span></li>' for k, (d, p, n) in enumerate(WEEK))
-    foot = f'<p class="ac-foot"><span class="ac-fill" data-at="4900"><span>{swap("5 posts ready for you", "5 posts scheduled", 7100)}</span><b class="btn sm" data-do="7000">{swap("Approve all", "Approved", 7100)}</b></span>{CURSOR.format(at=6300)}</p>'
+    foot = '<p class="ac-foot"><span class="ac-fill" data-at="4900"><span>5 posts scheduled</span></span></p>' if not approve else f'<p class="ac-foot"><span class="ac-fill" data-at="4900"><span>{swap("5 posts ready for you", "5 posts scheduled", 7100)}</span><b class="btn sm" data-do="7000">{swap("Approve all", "Approved", 7100)}</b></span>{CURSOR.format(at=6300)}</p>'
     return chat(who, ask or biz()['ask'], steps, say, 5400) + app('Your calendar', 'This week', f'<ul class="ac-days">{days}</ul>{foot}')
 
 
@@ -82,7 +83,7 @@ def one_post(name, art, who='chatgpt', thing='photo'):
         f'{name} post', swap('Draft', 'Scheduled', 4500), f'<div class="ac-one" data-at="3300">{art}</div>')
 
 
-SCENES = {'week': ('Plan a week', week), 'picture': ('Make a picture', picture), 'reply': ('Answer people', reply), 'results': ('Check results', results)}
+SCENES = {'week': ('Plan a week', week), 'picture': ('Make a picture', picture), 'reply': ('Reply to comments', reply), 'results': ('See your results', results)}
 
 
 def stage(*scenes, cls=''):
@@ -102,7 +103,7 @@ def everything(who=None, dev=False, key='stride', one=False):
     """All four scenes, each with another business. key: the page (cast.PAGES) or the business to start with. who: the same AI app in
     each scene, as (name, logo). one: stay with that business in every scene (the industry pages)."""
     kw = {'who': who} if who else {}
-    first = dict(kw, ask='Read CHANGELOG.md and plan our launch week.', say='Your launch week is ready. Nothing goes out until you approve it.', steps=('Read your changelog', 'Wrote 5 posts', 'Put them on your calendar')) if dev else kw
+    first = dict(kw, ask='Read CHANGELOG.md, then plan and schedule our launch week.', say='Your launch week is scheduled.', steps=('Read your changelog', 'Wrote 5 posts', 'Scheduled them for you')) if dev else kw
     out = []
     for b, (k, (t, f)) in zip([key] * 4 if one else cast.four(key), SCENES.items()):
         cast.use(b)
@@ -113,11 +114,11 @@ def everything(who=None, dev=False, key='stride', one=False):
 # The page and the scene it opens with
 HEROES = {
     '/social-media-scheduler': lambda: week(),
-    '/social-media-calendar': lambda: week('chatgpt', 'Fill next week. Mix the menu and behind the scenes.', 'Next week is full. Nothing goes out until you approve it.'),
-    '/posting-queue': lambda: week('claude', 'Fill my queue for next week.', 'Your queue is full. Nothing goes out until you approve it.', ('Found your open times', 'Wrote 5 posts in your voice', 'Filled every slot')),
-    '/bulk-scheduling': lambda: week('chatgpt', 'Turn our newsletter into a week of posts.', 'That&rsquo;s five posts from one newsletter. Approve them when you&rsquo;re ready.', ('Read your newsletter', 'Wrote 5 posts', 'Added them all at once')),
-    '/social-media-automation': lambda: week('claude', 'Run our five best posts again next week.', 'Your best five go out again next week, once you approve them.', ('Found your best posts', 'Freshened up the words', 'Picked new times')),
-    '/post-approval': lambda: week('claude', 'Get next week ready for me to approve.', 'Five posts are waiting for your yes.'),
+    '/social-media-calendar': lambda: week('chatgpt', 'Fill and schedule next week. Mix the menu and behind the scenes.', 'Next week is full, and every post is scheduled.'),
+    '/posting-queue': lambda: week('claude', 'Fill my queue for next week.', 'Your queue is full for next week.', ('Found your open times', 'Wrote 5 posts in your voice', 'Filled every slot')),
+    '/bulk-scheduling': lambda: week('chatgpt', 'Turn our newsletter into a week of posts and schedule them.', 'That&rsquo;s five posts from one newsletter, all scheduled.', ('Read your newsletter', 'Wrote 5 posts', 'Added them all at once')),
+    '/social-media-automation': lambda: week('claude', 'Run our five best posts again next week.', 'Your best five go out again next week.', ('Found your best posts', 'Freshened up the words', 'Picked new times')),
+    '/post-approval': lambda: week('claude', 'Get next week ready for me to approve.', 'Five posts are waiting for your yes.', ('Checked your best times', 'Wrote 5 posts in your voice', 'Put them on your calendar'), True),
     '/social-media-inbox': lambda: reply(),
     '/social-media-analytics': lambda: results(),
     '/client-reports': lambda: results('claude'),
@@ -170,11 +171,11 @@ def cards():
     links = ''.join(f'<li data-at="{500 + k * 250}">{t}</li>' for k, t in enumerate(band['links']))
     p, title, _ = biz('fern')['post']['promo']
     items = [
-        (4, '/social-media-scheduler', 'Looks at home on every network', 'Say it once. Each network gets its own version.', f'<p class="ac-me" data-at="200">Tell everyone the spicy miso is back.</p><ul class="ac-three">{posts}</ul>'),
-        (2, '/creative-engines', 'Makes pictures and videos', 'With Nano Banana, FLUX, Kling, Veo and more.', f'<span class="hj-logos">{float_}</span>'),
-        (2, '/posting-queue', 'Picks the best time', 'It knows when your people are online.', f'<div class="ac-heat"><p>{"".join(f"<small>{d}</small>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri"))}</p><div data-do="600">{cells}</div><b data-at="1300">{ico("i-clock")}Tue, 12 PM</b></div>'),
-        (2, '/post-approval', 'Waits for your yes', 'Nothing goes out until you approve it.', f'<div class="ac-ok" >{pic(p)}<b>{title}</b><small>{ns("instagram tiktok")}Sat, 8:30 AM</small><p><b class="btn sm" data-do="1500">{swap("Approve", "Approved", 1600)}</b>{CURSOR.format(at=800)}</p></div>'),
-        (2, '/link-in-bio', 'One link for your bio', 'Your shop, your videos and your latest posts.', f'<div class="ac-bio">{pic(band["me"])}<b>{band["name"]}</b><ul>{links}</ul></div>'),
+        (4, '/social-media-scheduler', 'Posts that fit each network', 'Share one idea, and you&rsquo;ll get a version written for each place you post.', f'<p class="ac-me" data-at="200">Tell everyone the spicy miso is back.</p><ul class="ac-three">{posts}</ul>'),
+        (2, '/creative-engines', 'Pictures and videos for your posts', 'Describe what you&rsquo;d like, and AI tools such as Nano Banana, FLUX, Kling and Veo can make it.', f'<span class="hj-logos">{float_}</span>'),
+        (2, '/posting-queue', 'Good times to post', 'Capybaroar suggests times based on how your past posts did.', f'<div class="ac-heat"><p>{"".join(f"<small>{d}</small>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri"))}</p><div data-do="600">{cells}</div><b data-at="1300">{ico("i-clock")}Tue, 12 PM</b></div>'),
+        (2, '/social-media-scheduler', 'Posts that go out on time', 'Once a post is scheduled, Capybaroar publishes it for you, even when you&rsquo;re offline.', f'<div class="ac-ok" >{pic(p)}<b>{title}</b><small>{ns("instagram tiktok")}Sat, 8:30 AM</small><p><b class="btn sm" data-do="1500">{swap("Scheduled", "Posted", 1600)}</b></p></div>'),
+        (2, '/link-in-bio', 'One link for your bio', 'Your shop, videos and latest posts sit together on one page, so people can find them easily.', f'<div class="ac-bio">{pic(band["me"])}<b>{band["name"]}</b><ul>{links}</ul></div>'),
     ]
     return '<div class="bt ac-cards">' + ''.join(f'<a class="bt-{w}" href="{u}"><h3>{t}</h3><p>{d}</p>{box(b)}</a>' for w, u, t, d, b in items) + '</div>'
 
@@ -186,10 +187,10 @@ def how():
     link = (f'<div class="ac-link"><p>{"".join(f"<span data-at={200 + k * 160}>{APPS[a][1]}</span>" for k, a in enumerate(("chatgpt", "claude")))}<span data-at="520"><svg><use href="#a-cursor"/></svg></span></p>'
             f'<p class="ac-url" data-at="900"><span>app.capybaroar.com/api/mcp</span><b data-do="1700">{swap("Paste", "Added", 1700)}</b></p><p class="ac-in-ok" data-at="2200">{CAPY}{ico("i-check")}Capybaroar is connected</p></div>')
     say = (f'<div class="ac-say3"><p class="ac-me" data-at="200">Post the day bag launch everywhere on Friday.</p><p class="ac-row" data-at="900">{pic("bag")}<span><b>The day bag is here</b><small>{ns("instagram x linkedin")}Fri, 9:00 AM</small></span></p>'
-           f'<p class="ac-go" data-at="1300"><b class="btn sm" data-do="2100">{swap("Approve", "Scheduled", 2200)}</b>{CURSOR.format(at=1500)}</p></div>')
-    steps = [('Connect your accounts', 'Sign in to each network once.', f'<div class="ac-grid">{grid}</div>'),
-             ('Add Capybaroar to your AI', 'Paste one link into ChatGPT or Claude.', link),
-             ('Say what you want', 'Approve the posts, and they go out on time.', say)]
+           f'<p class="ac-go" data-at="1300"><b class="btn sm" data-do="2100">{swap("Scheduling", "Scheduled", 2200)}</b></p></div>')
+    steps = [('Connect your accounts', 'Sign in once to each network you use, so Capybaroar can post there for you.', f'<div class="ac-grid">{grid}</div>'),
+             ('Add Capybaroar to your AI app', 'Copy one link into ChatGPT or Claude. We&rsquo;ll show you where it goes.', link),
+             ('Ask for your first post', 'Tell your AI what to post and when. Capybaroar schedules it, and it goes out on time.', say)]
     return '<ol class="s3">' + ''.join(f'<li>{box(ui)}<h3><span>{k}</span>{t}</h3><p>{d}</p></li>' for k, (t, d, ui) in enumerate(steps, 1)) + '</ol>'
 
 

@@ -13,10 +13,10 @@ os.makedirs(P + 'for', exist_ok=True)
 
 
 def changelog():
-    """Startups: Claude Code reads the changelog, and the drafts land in Capybaroar."""
+    """Startups: Claude Code reads the changelog, and the posts land in Capybaroar."""
     k = [('tease', 'x threads', 'Mon, 8:30 AM'), ('why', 'linkedin', 'Wed, 8:30 AM'), ('now', 'x linkedin', 'Fri, 8:30 AM'), ('fun', 'bluesky mastodon', 'Sat, 10:00 AM')]
-    chat = AI.chat('claude-code', 'Read CHANGELOG.md and plan our launch week.', [('list_channels', '6 channels'), ('create_posts', '4 drafts saved')], 'Your launch week is ready. Nothing goes out until you approve it.')
-    return f'<span class="a-pair">{chat}{AI.board([(*cast.post(p), x, w, "Draft", "n") for p, x, w in k], "You approve every post")}</span>'
+    chat = AI.chat('claude-code', 'Read CHANGELOG.md, then plan and schedule our launch week.', [('list_channels', '6 channels'), ('create_posts', '4 posts scheduled')], 'Your launch week is scheduled.')
+    return f'<span class="a-pair">{chat}{AI.board([(*cast.post(p), x, w, "Scheduled", "y") for p, x, w in k], "One launch, on every network")}</span>'
 
 
 WIDE = {'plan', 'changelog', 'campaigns'}  # these need the whole width too, like views.SPLIT_OUT
@@ -66,7 +66,7 @@ def ind_body(it):
     return (top.replace('<span class="dim">@@</span>', run_by(it), 1)
             + f'<section class="band-gray" aria-labelledby="posts-title"><div class="wrap">{ind_head("posts-title", posts)}</div>\n{row}\n</section>'
             + cards(it)
-            + f'<section aria-labelledby="say-title"><div class="wrap">{ind_head("say-title", "Say it like this")}<ul class="g-prompts ind-say">{says}</ul></div></section>'
+            + f'<section aria-labelledby="say-title"><div class="wrap">{ind_head("say-title", "Things you can ask your AI")}<ul class="g-prompts ind-say">{says}</ul></div></section>'
             + sell.networks(__import__("build_recook").NETS)
             + f'<section aria-labelledby="more-title"><div class="wrap">{ind_head("more-title", "More industries")}{photo_cards(near)}<p class="se-go"><a class="btn ghost" href="/industries">See all industries</a></p></div></section>'
             + CLOSE.format(a='Your posts,', b='done for the week.'))

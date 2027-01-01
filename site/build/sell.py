@@ -29,7 +29,7 @@ CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
 CTA = 'Start free trial'
-NOTE = '14 days free. No card needed.'
+NOTE = 'Try it free for 14 days, with no card needed.'
 
 # The networks an AI app can post to (networks.ts), then YouTube, which only people can post to.
 AI_NETS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('facebook', 'Facebook'), ('linkedin', 'LinkedIn'), ('x', 'X'), ('threads', 'Threads'),
@@ -268,10 +268,10 @@ def plan_cards(full=False):
 </div>'''
 
 
-PLAN_NOTE = '<p class="sp-note">Write with your own ChatGPT or Claude, with nothing extra to pay us for it. AI credits are pay as you go, and what you don&rsquo;t use rolls over to next month.</p>'
+PLAN_NOTE = '<p class="sp-note">You can write posts with your own ChatGPT or Claude, and we don&rsquo;t charge extra for that. AI credits are pay as you go, and any you don&rsquo;t use roll over to next month.</p>'
 
 
-def plans_section(title=('Simple pricing', '')):
+def plans_section(title=('Plans and pricing', '', 'Every plan starts with a free 14-day trial, so you can see if it suits you before you pay.')):
     return f'''<section id="pricing" aria-label="Pricing">
 <div class="wrap">
 <header class="head">{head(*title)}</header>
@@ -290,8 +290,8 @@ def hero():
     return f'''<section class="hero sh" data-field>
 {FIELD.format('rise')}
 <div class="wrap hero-text">
-<h1>Let AI run your entire social&nbsp;media.</h1>
-<p class="lead">Tell {chip('chatgpt', 'ChatGPT')} or {chip('claude', 'Claude')} what you want.<br>Capybaroar gets it done.</p>
+<h1>AI agents that run your social&nbsp;media</h1>
+<p class="lead">Tell {chip('chatgpt', 'ChatGPT')} or {chip('claude', 'Claude')} what&rsquo;s coming up. Capybaroar turns it into posts for each network, and publishes them on time.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="#pricing">See pricing</a></div>
 <p class="note">{NOTE}</p>
 </div>
@@ -301,13 +301,13 @@ def hero():
 
 def scene():
     """The drawing under the headline: a person asks their AI, the capybara takes it, and it lands on the networks. pixels/hero.ts draws it."""
-    label = 'You ask ChatGPT, Claude or Grok. Capybaroar writes the posts, makes the pictures or answers people, and it goes out to your networks once you say yes.'
+    label = 'You ask ChatGPT, Claude or Grok. Capybaroar writes the posts, makes the pictures or answers people, and it goes out to your networks on schedule.'
     return f'''<div class="sc" data-hero><svg class="wires" role="img" aria-label="{label}"></svg>{fig('capybara')}<canvas aria-hidden="true"></canvas>{acts.pause('the drawing')}</div>'''
 
 
 def demo():
     return f'''<section id="demo" aria-label="See it work">
-<div class="wrap"><header class="head">{head('Say it, and it&rsquo;s done')}</header></div>
+<div class="wrap"><header class="head">{head('Scheduling is at your command', '', 'Tell ChatGPT or Claude what you want to post and when, and Capybaroar puts it on your calendar. You can ask for pictures, replies and results too, as these made-up examples show.')}</header></div>
 {acts.everything()}
 </section>'''
 
@@ -323,7 +323,7 @@ def networks(nets):
 
 def anyone():
     return f'''<section id="anyone" class="band-gray" aria-label="Any kind of business">
-<div class="wrap"><header class="head">{head('Posts for any kind of business')}</header></div>
+<div class="wrap"><header class="head">{head('Post ideas for your kind of business', '', 'Pick the example closest to yours, and you&rsquo;ll find post ideas and questions to ask your AI.')}</header></div>
 {acts.shots()}
 <p class="se-go"><a class="btn ghost" href="/industries">Find your industry</a></p>
 </section>'''
@@ -332,7 +332,7 @@ def anyone():
 def features():
     return f'''<section id="features" class="band-gray" aria-label="What it does">
 <div class="wrap">
-<header class="head">{head('Your social media, handled')}</header>
+<header class="head">{head('What Capybaroar helps you with', '', 'It takes care of the everyday jobs, so you have more time for the rest of your business.')}</header>
 {acts.cards()}
 </div>
 </section>'''
@@ -341,9 +341,9 @@ def features():
 def how():
     return f'''<section id="how" aria-label="How it works">
 <div class="wrap">
-<header class="head">{head('Set it up once, then just ask')}</header>
+<header class="head">{head('How to get started', '', 'You only need to set things up once. After that, you can ask for new posts whenever you need them.')}</header>
 {acts.how()}
-<p class="s3-go"><a class="btn" href="/mcp" data-connect>Connect your AI{ico('i-arrow')}</a></p>
+<p class="s3-go"><a class="btn" href="/mcp" data-connect>Connect your AI app{ico('i-arrow')}</a></p>
 </div>
 </section>'''
 
@@ -351,7 +351,7 @@ def how():
 def engines_band():
     return f'''<section id="engines" aria-label="Creative engines">
 <div class="wrap">
-<header class="head">{head(f'{COUNT} creative engines', '', 'Pictures, videos, voices and music. Pay as you go, and unused credits roll over to next month.')}</header>
+<header class="head">{head(f'{COUNT} creative engines', '', 'These are the AI tools that make your pictures, videos, voices and music. You pay as you go, and unused credits roll over to next month.')}</header>
 </div>
 {acts.wall([(model(k), n, None) for k, n in LOGOS.items()])}
 <p class="se-go"><a class="btn ghost" href="/creative-engines">See the engines</a></p>
@@ -366,7 +366,7 @@ def credits_section():
     tiles = ''.join(f'<li data-cost="{c}">{app_logo(i) if i == 'claude' else logo_for(i)}<b data-n>{makes(pick["credits"], c):,}</b><span>{t}</span><small>{line}</small></li>' for i, c, t, line in MAKES)
     facts = [(f'{app_logo("openai")}{app_logo("claude")}Free with your own AI', 'Writing posts from ChatGPT or Claude uses none of our credits.'),
              ('They roll over', 'Credits you buy last up to 12 months, on every plan.'),
-             ('No surprises', 'Pictures and videos show their cost before you make them, and if one fails you get the credits back.')]
+             ('You see the cost first', 'Pictures and videos show their cost before you make them, and if one fails you get the credits back.')]
     return f'''<section id="credits" aria-label="AI credits">
 <div class="wrap" data-credits data-packs="{packs}">
 <header class="head">{head('See what your credits make', '', f'Your trial comes with {FREE} free. After that, add more from ${PACKS[0]["price"]} when you need it.')}</header>
@@ -384,7 +384,7 @@ def faq(items):
 <div class="wrap faq-wrap">
 <header class="head">
 <h2 id="faq-title">Frequently asked questions</h2>
-<p>Something else? Write to <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>.</p>
+<p>Have another question? We&rsquo;re happy to help at <a href="mailto:hello@capybaroar.com">hello@capybaroar.com</a>.</p>
 </header>
 <div class="faq">
 {rows}</div>
@@ -400,24 +400,23 @@ def closing(a, b):
 </section>'''
 
 
-Q_ASK = ('Will AI post without asking me?', 'No. Posts are saved as drafts for you to approve, unless you tell your AI to schedule them.')
 Q_PLAN = ('Which ChatGPT or Claude plan do I need?', 'Claude works on every plan, Free included. OpenAI lists custom connections for ChatGPT Business, Enterprise and Edu, so you may not see the option on other plans. If you don&rsquo;t use either, Capybaroar has its own agent, which runs on pay-as-you-go credits.')
 Q_NETS = ('Where can it post?', 'Instagram, TikTok, Facebook, LinkedIn profiles and Pages, X, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, LINE and Nostr. It also posts to blogs and stores on WordPress, Ghost, Shopify, Webflow, beehiiv and DEV. <a href="/integrations">See them all</a>. You can post to YouTube too, from the calendar. AI apps can&rsquo;t use your YouTube channel, so a person on your team sends those.')
 Q_DMS = ('Which DMs and comments can it answer?', 'DMs on Instagram, Facebook and Mastodon. Comments and replies on Instagram, Facebook, Threads, X, LinkedIn Pages, Bluesky and Mastodon.')
 Q_PAYG = ('What does pay as you go mean?', 'Writing with your own AI costs nothing extra. When you want a picture, a video or a voiceover, you use credits. A link in an X post takes 20 credits too, because X charges more for those. You see what it takes first, and you get credits back if something fails. Credits you don&rsquo;t use roll over to next month, for up to 12 months. <a href="/creative-engines">See the engines</a>.')
-Q_FREE = ('Is there a free plan?', f'No. You get 14 days free without a card. After that, plans start at ${PLANS[0]["price"]} a month.')
+Q_FREE = ('Is there a free plan?', f'There isn&rsquo;t a free plan, but you can try any plan free for 14 days without a card. After that, plans start at ${PLANS[0]["price"]} a month.')
 Q_CANCEL = ('Can I cancel anytime?', 'Yes, from Settings, Billing. Your plan stays active to the end of the period you paid for.')
 Q_ACCOUNT = ('What counts as a connected account?', 'One profile or page you post to: an Instagram account, a Facebook Page, a LinkedIn profile and so on.')
 Q_MORE = ('What else is different between plans?', 'People, brands and approvals. Creator has 5 brands and 5 people. Pro has 15 brands, unlimited people, client approvals and reports. Agency has unlimited brands, and reports with your own logo.')
 Q_X = ('How many posts can I send to X?', 'Creator has 1 X account and 100 X posts a month. Pro has 3 accounts and 300 posts, and Agency has 10 accounts and 1,000 posts. Each post in a thread counts as one. X charges us for every post, so this is the one network with a monthly limit. A link costs more on X, so a post with one, or with a quoted post, takes 20 credits.')
 Q_STATS = ('Which networks have analytics?', 'Instagram, Facebook, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky and Mastodon. TikTok, Discord, Telegram and WordPress don&rsquo;t send us post numbers.')
 
-HOME_FAQ = [Q_ASK, Q_PLAN, Q_NETS, Q_PAYG, Q_CANCEL]
+HOME_FAQ = [Q_PLAN, Q_NETS, Q_PAYG, Q_CANCEL]
 PRICING_FAQ = [Q_FREE, Q_PLAN, Q_PAYG, Q_ACCOUNT, Q_MORE, Q_X, Q_STATS, Q_DMS, Q_CANCEL]
 ENGINES_FAQ = [
     ('What is a credit?', 'It&rsquo;s how you pay for anything the engines make, and for links in X posts. You see how many credits something takes before you press the button.'),
     ('Do unused credits roll over?', 'Yes. Credits you buy roll over from month to month, for up to 12 months. Add $1 or more when you need to. On a paid plan, you can also turn on automatic top-ups with a monthly limit.'),
-    ('What if something fails?', 'You get the credits back.'),
+    ('What if something fails?', 'You get the credits back, so you only pay for what you can use.'),
     ('Which engine should I pick?', 'You don&rsquo;t have to. Describe what you want, and Capybaroar picks the engine that fits. You can change it before you press the button.'),
     ('Can I use the engines from ChatGPT or Claude?', 'From ChatGPT, yes: ask for a picture or a video, and it lands in your post. Signing in from Claude covers posts, comments and results. To make pictures there too, connect Claude with a private MCP link, or make them in Capybaroar.'),
     ('Can I try them first?', f'Yes. The 14-day trial comes with {FREE} free credits. You can buy more during the trial, and you&rsquo;ll need a plan to keep using them after it.'),
@@ -425,7 +424,7 @@ ENGINES_FAQ = [
 
 
 def home_main(nets):
-    return '\n\n'.join([hero(), networks(nets), demo(), features(), how(), anyone(), plans_section(), faq(HOME_FAQ), closing('Your next month of posts,', 'planned today')])
+    return '\n\n'.join([hero(), networks(nets), demo(), features(), how(), anyone(), plans_section(), faq(HOME_FAQ), closing('Ready to plan', 'your next posts?')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -435,14 +434,14 @@ def pricing_main():
     return '\n\n'.join([f'''<section class="hero price-hero sh-in">
 <div class="hero-bg v-bg" aria-hidden="true"></div>
 <div class="wrap hero-text">
-<h1>Your whole social media, from $29 a month.</h1>
-<p class="lead">{NOTE} Cancel anytime.</p>
+<h1>Plans for your social media, from $29 a month</h1>
+<p class="lead">{NOTE} If it isn&rsquo;t right for you, you can cancel anytime.</p>
 </div>
 <div class="wrap">
 {plan_cards(full=True)}
 {PLAN_NOTE}
 </div>
-</section>''', credits_section(), compare(), engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
+</section>''', credits_section(), compare(), engines_band(), faq(PRICING_FAQ), closing('Ready to plan', 'your next posts?')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -457,10 +456,10 @@ def engines_main():
     return '\n\n'.join([f'''<section class="hero price-hero sh-in">
 <div class="hero-bg v-bg" aria-hidden="true"></div>
 <div class="wrap hero-text">
-<h1>{COUNT} creative engines. Pay only for what you make.</h1>
-<p class="lead">Pictures, videos, voices and music for your posts, on one bill. No subscription for each tool.</p>
+<h1>Make pictures, videos and sound for your posts</h1>
+<p class="lead">Choose from {COUNT} creative engines, which are AI tools for pictures, videos, voices and music. They&rsquo;re all on one bill, and you pay only for what you make.</p>
 <div class="cta"><a class="btn" href="{SIGNUP}">{CTA}</a><a class="btn ghost" href="/pricing">See pricing</a></div>
-<p class="note">Your trial comes with {FREE} free credits. No card needed.</p>
+<p class="note">Your trial comes with {FREE} free credits, and you don&rsquo;t need a card to start.</p>
 </div>
 {acts.engines()}
 </section>''', f'''<section id="engines" class="eg-sec" aria-label="Every engine">
@@ -470,4 +469,4 @@ def engines_main():
 <header class="head">{head('Add credits when you need them', '', 'Pay as you go, on every plan. What you don&rsquo;t use this month is there next month, for up to 12 months.')}</header>
 <ul class="ep">{packs}</ul>
 </div>
-</section>''', faq(ENGINES_FAQ), closing('Make something', 'worth stopping for')])
+</section>''', faq(ENGINES_FAQ), closing('Ready to make', 'your first picture?')])

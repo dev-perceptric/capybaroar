@@ -15,7 +15,7 @@ BASE = open(os.path.join(HERE, 'home-base.html'), encoding='utf-8').read()
 
 SHEETS = '<link rel="stylesheet" href="/style.css?v=6">\n<link rel="stylesheet" href="/home.css?v=13">\n<link rel="stylesheet" href="/home-v3.css?v=' + build_recook.VER + '">\n' + sell.CSS + sell.acts.CSS + '\n'
 APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Capybaroar", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
-       "url": "https://capybaroar.com/", "description": "Social media run by your AI: ask ChatGPT, Claude or our own agent, and posts are written and scheduled to 14 networks for your approval.",
+       "url": "https://capybaroar.com/", "description": "Social media run by your AI: ask ChatGPT, Claude or our own agent, and posts are written and scheduled to 14 networks.",
        "publisher": {"@type": "Organization", "name": "Perceptric", "email": "hello@capybaroar.com"},
        "offers": [{"@type": "Offer", "name": p['name'], "price": str(p['price']), "priceCurrency": "USD"} for p in sell.PLANS]}
 
@@ -44,8 +44,8 @@ def build(name, title, desc, main, ld):
 
 
 low = sell.PLANS[0]['price']
-build('index', 'Capybaroar: let AI run your entire social media',
-      f'Works with your ChatGPT or Claude. Say what you want, and your posts are written, scheduled to 14 networks and ready for your approval. 14 days free, then from ${low} a month.',
+build('index', 'Capybaroar: AI agents that run your social media',
+      f'Works with your ChatGPT or Claude. Ask for the posts you need, and they’re written and scheduled to 14 networks. 14 days free, then from ${low} a month.',
       sell.home_main(build_recook.NETS), [APP, faq_ld(sell.HOME_FAQ)])
 build('pricing', f'Pricing: your whole social media from ${low} a month | Capybaroar',
       'Three plans: ' + ', '.join(f'{p["name"]} ${p["price"]} for {p["accounts"]} accounts' for p in sell.PLANS) + '. Works with your ChatGPT or Claude. 14 days free, no card needed.',

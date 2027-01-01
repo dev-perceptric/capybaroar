@@ -1,4 +1,4 @@
-// The homepage's opening scene. Someone asks their AI, the capybara takes it, it goes one of three ways, a person says yes
+// The homepage's opening scene. Someone asks their AI, the capybara takes it, it goes one of three ways, it's put on the schedule
 // and it lands on the networks, over and over. One SVG with a wide and a tall layout; the figure and the globe sit on it.
 import type * as Pixels from "../../../src/lib/pixels";
 import type { Made } from "./entry";
@@ -46,7 +46,7 @@ function layout(wide: boolean): { size: [number, number]; lines: [string, string
         const s = y > cy ? 10 : -10;
         return [bend(y, 96, 122, 230), y === cy ? `M430 ${cy}H500` : `M430 ${cy}H450L460 ${cy + s}V${y - s}L470 ${y}H500`, bend(y, 788, 806, 984)];
       }),
-      nodes: Y.map((y, i) => ai(32, y - 32, i)).join("") + status(206, 340, 196) + Y.map((y, i) => card(500, y - 40, i)).join("") + pill(842, cy - 20, 112, "You say yes") + [[984, 74], [1062, 46], [1140, 74], [984, 318], [1062, 346], [1140, 318]].map(([x, y], i) => net(x! - 12, y!, i)).join(""),
+      nodes: Y.map((y, i) => ai(32, y - 32, i)).join("") + status(206, 340, 196) + Y.map((y, i) => card(500, y - 40, i)).join("") + pill(842, cy - 20, 112, "On schedule") + [[984, 74], [1062, 46], [1140, 74], [984, 318], [1062, 346], [1140, 318]].map(([x, y], i) => net(x! - 12, y!, i)).join(""),
       capy: [112, 56, 384],
       world: [980, 126, 180],
     };
@@ -56,7 +56,7 @@ function layout(wide: boolean): { size: [number, number]; lines: [string, string
   return {
     size: [360, 1016],
     lines: Y.map((y, i) => [i === 1 ? "M180 74V180" : `M${X[i]} 74V92L${X[i]! + (i ? -10 : 10)} 102H${i ? 190 : 170}L180 112V180`, `M88 382H30L22 390V${y + 4}L30 ${y + 12}H36`, "M180 698V800"]),
-    nodes: X.map((x, i) => ai(x - 32, 10, i)).join("") + status(88, 356, 184) + Y.map((y, i) => card(36, y - 28, i)).join("") + pill(124, 716, 112, "You say yes") + [[28, 806], [16, 872], [28, 938], [292, 806], [304, 872], [292, 938]].map(([x, y], i) => net(x!, y!, i)).join(""),
+    nodes: X.map((x, i) => ai(x - 32, 10, i)).join("") + status(88, 356, 184) + Y.map((y, i) => card(36, y - 28, i)).join("") + pill(124, 716, 112, "On schedule") + [[28, 806], [16, 872], [28, 938], [292, 806], [304, 872], [292, 938]].map(([x, y], i) => net(x!, y!, i)).join(""),
     capy: [30, 108, 300],
     world: [96, 808, 168],
   };

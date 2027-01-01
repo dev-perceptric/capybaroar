@@ -9,7 +9,7 @@ import os, re
 import integrations
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, '..', 'public', 'index.html')
-VER = '13'  # bump when home-v3.css, views.css, pixel.css or pixels/ change, so browsers fetch the new files
+VER = '14'  # bump when home-v3.css, views.css, pixel.css or pixels/ change, so browsers fetch the new files
 ASSETS = f'<link rel="stylesheet" href="/views.css?v={VER}">\n'
 PIXELS = f'<link rel="stylesheet" href="/pixel.css?v={VER}">\n<script type="module" src="/pixels/pixels.js?v={VER}"></script>\n'
 
