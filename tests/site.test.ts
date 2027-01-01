@@ -4,11 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { MODELS } from "../src/lib/genRules";
-import { PACKS, TRIAL_CREDITS } from "../src/lib/creditRules";
+import { PACKS, TRIAL_CREDITS, WRITE_CREDITS } from "../src/lib/creditRules";
 import { PLANS } from "../src/lib/plans";
 
 type Engine = { id: string; name: string; credits: number; seconds?: number; chars?: number };
-const site = JSON.parse(readFileSync("site/build/sell.json", "utf8")) as { plans: { id: string; name: string; price: number; yearly: number; accounts: number; xAccounts: number; xPosts: number; people: number | null; brands: number | null }[]; free: number; packs: unknown[]; groups: { engines: Engine[] }[] };
+const site = JSON.parse(readFileSync("site/build/sell.json", "utf8")) as { plans: { id: string; name: string; price: number; yearly: number; accounts: number; xAccounts: number; xPosts: number; people: number | null; brands: number | null }[]; free: number; write: number; packs: unknown[]; groups: { engines: Engine[] }[] };
 const engines = site.groups.flatMap((g) => g.engines);
 
 test("the site lists every creative engine in the app, once, by its real name", () => {
@@ -26,6 +26,7 @@ test("each engine costs what the site says", () => {
 test("the credit packs match checkout", () => {
   assert.deepEqual(site.packs, PACKS.map((p) => ({ credits: p.credits, price: p.price })));
   assert.equal(site.free, TRIAL_CREDITS);
+  assert.equal(site.write, WRITE_CREDITS);
 });
 
 test("the plans match the ones the app sells", () => {

@@ -3,7 +3,8 @@
 - Plans, packs and engines live in sell.json. tests/site.test.ts checks the engines and packs against the app
   (src/lib/genRules.ts, src/lib/creditRules.ts), so a price here is always the price people pay.
 - home_main(), pricing_main() and engines_main() return each page's <main>. build_home_v2.py puts them in the shared shell.
-- What a picture or video costs in credits stays off the site on purpose. The app shows it before you press the button.
+- What one picture or video costs in credits stays off the site on purpose. The app shows it before you press the button.
+  What a whole pack makes is on the site (makes() and credits_section()), rounded down and always with "about".
 
 Every claim comes from the app. Before adding one, check networks.ts, billing.ts and api/mcp.ts. Two limits to keep in mind:
 YouTube can't be used by AI apps, and DMs work on Instagram, Facebook and Mastodon only.
@@ -23,7 +24,7 @@ PLANS, PACKS, GROUPS, FREE = DATA['plans'], DATA['packs'], DATA['groups'], DATA[
 APPS = json.load(open(os.path.join(HERE, 'agents', 'agents.json'), encoding='utf-8'))['agents']
 ENGINES = [e for g in GROUPS for e in g['engines']]
 COUNT = len(ENGINES)
-V = '12'  # bump when sell.css or sell.js change
+V = '13'  # bump when sell.css or sell.js change
 CSS = f'<link rel="stylesheet" href="/sell.css?v={V}">\n'
 JS = acts.JS + f'\n<script src="/sell.js?v={V}" defer></script>\n'
 SIGNUP = 'https://app.capybaroar.com/signup'
@@ -33,6 +34,20 @@ NOTE = '14 days free. No card needed.'
 # The networks an AI app can post to (networks.ts), then YouTube, which only people can post to.
 AI_NETS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('facebook', 'Facebook'), ('linkedin', 'LinkedIn'), ('x', 'X'), ('threads', 'Threads'),
            ('pinterest', 'Pinterest'), ('bluesky', 'Bluesky'), ('mastodon', 'Mastodon'), ('discord', 'Discord'), ('telegram', 'Telegram'), ('wordpress', 'WordPress')]
+
+
+# What credits make: the everyday engine of each kind (the one Capy picks by itself, genRules.ts), and a rewrite or reply.
+COST = {e['id']: e['credits'] for e in ENGINES}
+MAKES = [('i-image', COST['flux-2-pro'], 'pictures', 'Product shots, quotes and covers'),
+         ('i-chart', COST['capy-infographic'], 'brand graphics', 'Charts and lists in your colors'),
+         ('i-video', COST['kling-3-pro'], '5-second videos', 'With sound, from words or a picture'),
+         ('i-pen', DATA['write'], 'rewrites or replies', 'Captions and Inbox answers in your voice')]
+
+
+def makes(credits, cost):
+    """How many a pack makes, rounded down (to tens from 100 up) so it never promises too much. sell.js does the same."""
+    n = credits // cost
+    return n // 10 * 10 if n >= 100 else n
 
 
 def ico(name):
@@ -233,7 +248,7 @@ def plan_cards(full=False):
 <a class="btn{'' if hot else ' ghost'}" href="{SIGNUP}?plan={p['id']}">Try 14 days free{ico('i-arrow')}</a>
 <p class="sp-big">{p['accounts']} connected accounts</p>
 <p class="sp-un"><b>Unlimited posts</b><small>Only X has a monthly limit</small></p>
-<div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>Pay as you go from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
+<div class="sp-cr"><p><b data-cr>{FREE} free AI credits</b><small data-cr-sub>About {makes(FREE, MAKES[0][1])} pictures, then from ${PACKS[0]['price']}</small></p><span class="sp-step" hidden><button type="button" data-step="-1" aria-label="Fewer credits"></button><button type="button" data-step="1" aria-label="More credits"></button></span></div>
 <p class="sp-who"><span>{ico('i-users')}{many(p['people'], 'person', 'people')}</span><span>{ico('i-layers')}{many(p['brands'], 'brand', 'brands')}</span></p>
 {f'<p class="sp-plus">Everything in {below}, plus:</p>' if below else ''}
 <ul class="sp-list">{x_row(p)}{''.join(row(*x) for x in has[p['id']] + extra.get(p['id'], []))}</ul>
@@ -241,7 +256,7 @@ def plan_cards(full=False):
 </article>'''
         below = p['name']
     packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
-    return f'''<div class="sp-all" data-plans data-free="{FREE}" data-packs="{packs}">
+    return f'''<div class="sp-all" data-plans data-free="{FREE}" data-pic="{MAKES[0][1]}" data-packs="{packs}">
 <div class="sp-sw" role="group" aria-label="Billing" hidden><button type="button" data-bill-by="month" aria-pressed="true">Monthly</button><button type="button" data-bill-by="year" aria-pressed="false">Yearly<em>Save 20%</em></button></div>
 <div class="sp-grid">{out}</div>
 <aside class="sp-more"><div><b>More than {PLANS[-1]['accounts']} accounts?</b><p>Tell us how many, and we&rsquo;ll work out a plan with you.</p></div><a class="btn" href="mailto:hello@capybaroar.com?subject=More%20accounts">Talk to us{ico('i-arrow')}</a></aside>
@@ -338,6 +353,26 @@ def engines_band():
 </section>'''
 
 
+def credits_section():
+    """What an amount of credits makes: pick a pack and the four numbers change. Without JavaScript it shows the $10 one."""
+    pick = PACKS[1]
+    packs = json.dumps([[p['credits'], p['price']] for p in PACKS], separators=(',', ':'))
+    tabs = ''.join(f'<button type="button" data-pack="{i}" aria-pressed="{"true" if p is pick else "false"}">${p["price"]}</button>' for i, p in enumerate(PACKS))
+    tiles = ''.join(f'<li data-cost="{c}">{ico(i)}<b data-n>{makes(pick["credits"], c):,}</b><span>{t}</span><small>{line}</small></li>' for i, c, t, line in MAKES)
+    facts = [('Free with your own AI', 'Writing posts from ChatGPT or Claude uses none of our credits.'),
+             ('They roll over', 'Credits you buy last up to 12 months, on every plan.'),
+             ('No surprises', 'Pictures and videos show their cost before you make them, and if one fails you get the credits back.')]
+    return f'''<section id="credits" aria-label="AI credits">
+<div class="wrap" data-credits data-packs="{packs}">
+<header class="head">{head('See what your credits make', '', f'Your trial comes with {FREE} free. After that, add more from ${PACKS[0]["price"]} when you need it.')}</header>
+<div class="cr-bar"><div class="sp-sw" role="group" aria-label="Amount to add" hidden>{tabs}</div>
+<p class="cr-sum" aria-live="polite"><b data-sum>{pick['credits']:,} credits for ${pick['price']}</b> <span>make about this many of one kind, or a mix:</span></p></div>
+<ul class="em">{tiles}</ul>
+<ul class="cr-facts">{''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in facts)}</ul>
+</div>
+</section>'''
+
+
 def faq(items):
     rows = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in items)
     return f'''<section id="faq" aria-labelledby="faq-title">
@@ -402,7 +437,7 @@ def pricing_main():
 {plan_cards(full=True)}
 {PLAN_NOTE}
 </div>
-</section>''', compare(), engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
+</section>''', credits_section(), compare(), engines_band(), faq(PRICING_FAQ), closing('Your next month of posts,', 'planned today')])
 
 
 # ---------------------------------------------------------------------------------------------------------------
