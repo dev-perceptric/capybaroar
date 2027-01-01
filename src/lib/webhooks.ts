@@ -9,6 +9,7 @@ import { BlockedAddress, safeRequest } from "./api/fetchSafe";
 import { fillPool, newPool } from "./api/hookPool";
 import { record } from "./auditActor";
 import { isAppOnly } from "./appOnly";
+import { queueAlert } from "./mobile/alerts";
 
 // Webhooks: tell a workspace's own URLs what happened. emit() only writes deliveries and never throws, so nothing
 // that emits can fail because of a webhook. deliverDue() runs on its own loop, ten at a time side by side, each
@@ -76,9 +77,11 @@ export async function testWebhook(workspaceId: string, id: string) {
   if (error) throw new Error(error.message);
 }
 
-/** Queue this event for every webhook of the workspace that wants it, unless it's about a YouTube channel (appOnly.ts). Never throws. */
+/** Queue this event for every webhook and phone of the workspace that wants it, unless it's about a YouTube channel
+ *  (appOnly.ts). Never throws. */
 export async function emit(workspaceId: string, type: HookEvent, data: Record<string, unknown>) {
   if (isAppOnly(data.network)) return;
+  await queueAlert(workspaceId, type, data);
   try {
     const db = adminClient();
     const { data: hooks, error } = await db.from("webhooks").select("id, events").eq("workspace_id", workspaceId).eq("kind", "workspace").eq("enabled", true);

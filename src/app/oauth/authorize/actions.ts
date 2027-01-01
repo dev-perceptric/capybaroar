@@ -19,7 +19,7 @@ export async function decide(form: FormData) {
   if (form.get("decision") !== "allow") redirect(backTo(ask.redirectUri, { error: "access_denied", error_description: "You cancelled", state: ask.state }));
   const ctx = await getCtx();
   const workspaceId = String(form.get("workspace") ?? "");
-  const allowed = await connectableWorkspaces(ctx.userId);
+  const allowed = await connectableWorkspaces(ctx.userId, ask.clientId);
   if (!allowed.some((w) => w.id === workspaceId)) throw new Error("Pick a workspace you can use");
   const code = await createCode({ clientId: ask.clientId, workspaceId, userId: ctx.userId, redirectUri: ask.redirectUri, challenge: ask.challenge, resource: ask.resource });
   redirect(backTo(ask.redirectUri, { code, state: ask.state }));

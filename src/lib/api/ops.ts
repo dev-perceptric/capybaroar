@@ -111,9 +111,9 @@ function checkSettings(channels: Map<string, Channel>, settings: Record<string, 
 }
 
 /** Who the audit log credits an API request to: the key's person through a key ("api") or a connected app ("app").
- *  The agent (keyId "agent") is the signed-in person themselves. */
+ *  The agent (keyId "agent") and our iPhone app are the signed-in person themselves. */
 export function apiActor(ctx: Pick<ApiCtx, "keyId" | "userId" | "via">): Actor {
-  return { id: ctx.userId, kind: ctx.keyId === "agent" ? "user" : ctx.via === "oauth" ? "app" : "api", label: null };
+  return { id: ctx.userId, kind: ctx.keyId === "agent" || ctx.via === "phone" ? "user" : ctx.via === "oauth" ? "app" : "api", label: null };
 }
 
 /** Throws when a post also goes to YouTube: only people in the app change those (the agent's attach_when_done). */

@@ -17,7 +17,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ token: 
   const brand = await brandForReview(token);
   if (!brand) return <InviteCard title="This review link was turned off" line="Ask for a new one." />;
   const [posts, channels, { data: ws }] = await Promise.all([
-    postsInReview(brand.workspaceId, brand.id),
+    postsInReview(brand.workspaceId, [brand.id]),
     listChannels(brand.workspaceId, [brand.id]),
     adminClient().from("workspaces").select("timezone").eq("id", brand.workspaceId).single(),
   ]);

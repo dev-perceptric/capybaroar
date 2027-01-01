@@ -35,7 +35,9 @@ export async function GET(request: NextRequest) {
       if (gate) return NextResponse.redirect(publicUrl(gate, request.headers));
       const amr = Array.isArray(c?.amr) ? (c.amr as ({ method?: string } | string)[]) : [];
       const method = amr.map((a) => (typeof a === "string" ? a : a.method)).find(Boolean) ?? "link";
-      await audit({ workspaceId: await firstWorkspaceId(data.user.id), actorId: data.user.id, actorLabel: data.user.email ?? null, action: "auth.sign_in", meta: { method: method === "oauth" ? "google" : method }, ip: trustedIp(request.headers) });
+      // Google or Apple: the one this person used last.
+      const used = [...(data.user.identities ?? [])].filter((i) => i.provider !== "email").sort((a, b) => (b.last_sign_in_at ?? "").localeCompare(a.last_sign_in_at ?? ""))[0]?.provider ?? "google";
+      await audit({ workspaceId: await firstWorkspaceId(data.user.id), actorId: data.user.id, actorLabel: data.user.email ?? null, action: "auth.sign_in", meta: { method: method === "oauth" ? used : method }, ip: trustedIp(request.headers) });
       // A password reset link isn't a new sign-in to warn about: the reset itself sends its own email.
       if (!next.startsWith("/reset")) await noteSignIn({ userId: data.user.id, email: data.user.email ?? null, ip: trustedIp(request.headers) });
     }

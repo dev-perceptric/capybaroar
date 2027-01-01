@@ -7,7 +7,8 @@ import { hashToken } from "../crypto";
 import { ApiError } from "../api/input";
 import type { ApiCtx } from "../api/types";
 import { record } from "../auditActor";
-import { ACCESS_SECONDS, CODE_MINUTES, REFRESH_DAYS, isAccessToken, newAccessToken, newClientId, newCode, newRefreshToken, pkceOk, redirectMatches } from "./rules";
+import type { Role } from "../session";
+import { ACCESS_SECONDS, CODE_MINUTES, REFRESH_DAYS, isAccessToken, isPhoneClient, scopeOf, newAccessToken, newClientId, newCode, newRefreshToken, pkceOk, redirectMatches } from "./rules";
 
 // OAuth for the MCP server, the stored half (026_oauth.sql). Every code and token is kept only as a hash.
 
@@ -33,9 +34,11 @@ export async function getClient(id: string): Promise<{ id: string; name: string;
   return data ? { id: data.id as string, name: data.name as string, redirectUris: data.redirect_uris as string[] } : null;
 }
 
-/** The workspaces this person may connect an app to: every one they're in, except as a client. */
-export async function connectableWorkspaces(userId: string): Promise<{ id: string; name: string }[]> {
-  const { data } = must(await adminClient().from("members").select("workspace_id, role, workspaces(name)").eq("user_id", userId).neq("role", "client").order("created_at"));
+/** The workspaces this person may connect an app to: every one they're in. As a client, only to our iPhone app. */
+export async function connectableWorkspaces(userId: string, clientId: string): Promise<{ id: string; name: string }[]> {
+  let q = adminClient().from("members").select("workspace_id, role, workspaces(name)").eq("user_id", userId);
+  if (!isPhoneClient(clientId)) q = q.neq("role", "client");
+  const { data } = must(await q.order("created_at"));
   return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name }));
 }
 
@@ -50,7 +53,7 @@ export async function createCode(a: { clientId: string; workspaceId: string; use
 
 type Pair = { access_token: string; token_type: "Bearer"; expires_in: number; refresh_token: string; scope: string };
 
-async function issue(grantId: string): Promise<Pair> {
+async function issue(grantId: string, clientId: string): Promise<Pair> {
   const access = newAccessToken();
   const refresh = newRefreshToken();
   const now = Date.now();
@@ -58,7 +61,7 @@ async function issue(grantId: string): Promise<Pair> {
     .from("oauth_tokens")
     .insert({ grant_id: grantId, access_hash: hashToken(access), refresh_hash: hashToken(refresh), access_expires_at: new Date(now + ACCESS_SECONDS * 1000).toISOString(), refresh_expires_at: new Date(now + REFRESH_DAYS * 86400000).toISOString() });
   if (error) throw busy();
-  return { access_token: access, token_type: "Bearer", expires_in: ACCESS_SECONDS, refresh_token: refresh, scope: "mcp" };
+  return { access_token: access, token_type: "Bearer", expires_in: ACCESS_SECONDS, refresh_token: refresh, scope: scopeOf(clientId) };
 }
 
 /** authorization_code: one use, unexpired, same app, same redirect address, and the PKCE verifier matches. */
@@ -89,7 +92,7 @@ export async function exchangeCode(f: Record<string, string>): Promise<Pair> {
   // A second use of the code got here first and wrote the grant as revoked.
   if (e2?.code === "23505") throw new OAuthError("invalid_grant", "The code is wrong, used or expired");
   if (e2) throw busy();
-  const pair = await issue(grantId);
+  const pair = await issue(grantId, c.client_id as string);
   // The token request comes from the app's server, so there's no browser IP to keep.
   await record(
     { workspaceId: c.workspace_id as string, action: "app.connected", target: { type: "app", id: grantId, label: (await getClient(c.client_id as string).catch(() => null))?.name ?? null } },
@@ -129,7 +132,7 @@ export async function refreshTokens(f: Record<string, string>): Promise<Pair> {
   const { data: g } = must(await db.from("oauth_grants").select("id, client_id, revoked_at").eq("id", t.grant_id).maybeSingle());
   if (!g || g.revoked_at) throw new OAuthError("invalid_grant", "This connection was removed. Connect again.");
   if (f.client_id && f.client_id !== g.client_id) throw new OAuthError("invalid_grant", "The refresh token was issued to another app");
-  return issue(g.id as string);
+  return issue(g.id as string, g.client_id as string);
 }
 
 /** RFC 7009: revoking an access or refresh token ends its grant. Unknown tokens are fine (always 200). */
@@ -150,20 +153,22 @@ export async function revokeToken(token: string) {
 
 const unauthorized = (message: string) => new ApiError(401, "unauthorized", message);
 
+/** Who an access token belongs to. role can be "client"; phone: signed in with our iPhone app. */
+export type TokenCtx = Omit<ApiCtx, "role" | "via"> & { role: Role; grantId: string; phone: boolean };
+
 /** The workspace and person behind an access token, checked like an API key: still a member, current role and brands. */
-export async function oauthCtx(token: string): Promise<ApiCtx> {
+export async function tokenCtx(token: string): Promise<TokenCtx> {
   if (!isAccessToken(token)) throw unauthorized("Connect again");
   const db = adminClient();
-  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(workspace_id, user_id, revoked_at, last_used_at)").eq("access_hash", hashToken(token)).maybeSingle();
+  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(client_id, workspace_id, user_id, revoked_at, last_used_at)").eq("access_hash", hashToken(token)).maybeSingle();
   if (error) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
-  const g = t?.oauth_grants as unknown as { workspace_id: string; user_id: string; revoked_at: string | null; last_used_at: string | null } | null;
+  const g = t?.oauth_grants as unknown as { client_id: string; workspace_id: string; user_id: string; revoked_at: string | null; last_used_at: string | null } | null;
   if (!t || !g || g.revoked_at) throw unauthorized("This connection was removed. Connect again.");
   if (new Date(t.access_expires_at as string).getTime() < Date.now()) throw unauthorized("The access token expired");
   const { data: m, error: e2 } = await db.from("members").select("role, brand_ids, workspaces(name, timezone)").eq("workspace_id", g.workspace_id).eq("user_id", g.user_id).maybeSingle();
   if (e2) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
   if (!m) throw unauthorized("You're no longer in this workspace");
-  const role = m.role as ApiCtx["role"] | "client";
-  if (role === "client") throw new ApiError(403, "forbidden", "Clients can't use the MCP server");
+  const role = m.role as Role;
   if (!g.last_used_at || Date.now() - new Date(g.last_used_at).getTime() > 60000) {
     void db.from("oauth_grants").update({ last_used_at: new Date().toISOString() }).eq("id", t.grant_id).then(() => undefined, () => undefined);
   }
@@ -177,8 +182,16 @@ export async function oauthCtx(token: string): Promise<ApiCtx> {
     userId: g.user_id,
     role,
     brandIds: role === "owner" || role === "admin" ? null : ((m.brand_ids as string[] | null) ?? null),
-    via: "oauth",
+    grantId: t.grant_id as string,
+    phone: isPhoneClient(g.client_id),
   };
+}
+
+/** The same for the API and the MCP server, which clients can't use. */
+export async function oauthCtx(token: string): Promise<ApiCtx> {
+  const t = await tokenCtx(token);
+  if (t.role === "client") throw new ApiError(403, "forbidden", "Clients can't use the API or the MCP server");
+  return { ...t, role: t.role, via: t.phone ? "phone" : "oauth" };
 }
 
 export type ConnectedApp = { id: string; name: string; created_at: string; last_used_at: string | null; user_id: string };

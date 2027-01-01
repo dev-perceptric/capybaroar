@@ -353,9 +353,12 @@ export async function listComments(workspaceId: string, postId: string): Promise
   return (data ?? []) as Comment[];
 }
 
-/** A brand's posts waiting for approval, soonest first. */
-export async function postsInReview(workspaceId: string, brandId: string): Promise<PostRow[]> {
-  const { data, error } = await adminClient().from("posts").select(COLS).eq("workspace_id", workspaceId).eq("brand_id", brandId).eq("status", "review").order("publish_at");
+/** Posts waiting for approval in these brands (null: every brand), soonest first. */
+export async function postsInReview(workspaceId: string, scope: string[] | null): Promise<PostRow[]> {
+  if (scope && !scope.length) return [];
+  let q = adminClient().from("posts").select(COLS).eq("workspace_id", workspaceId).eq("status", "review");
+  if (scope) q = q.in("brand_id", scope);
+  const { data, error } = await q.order("publish_at");
   if (error) throw new Error(error.message);
   return (data ?? []) as PostRow[];
 }

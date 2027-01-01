@@ -3,7 +3,7 @@ import { PublicCard } from "@/components/PublicCard";
 import { Button } from "@/components/ui";
 import { getCtx } from "@/lib/session";
 import { appUrl } from "@/lib/channels";
-import { backTo, cleanAuthorize, mcpUrlOf } from "@/lib/oauth/rules";
+import { backTo, cleanAuthorize, isPhoneClient, mcpUrlOf } from "@/lib/oauth/rules";
 import { connectableWorkspaces, getClient } from "@/lib/oauth/store";
 import { decide } from "./actions";
 
@@ -22,11 +22,12 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
     return <PublicCard title="Can’t connect this app" line={c.description} />;
   }
   const ctx = await getCtx();
-  const workspaces = await connectableWorkspaces(ctx.userId);
+  const workspaces = await connectableWorkspaces(ctx.userId, c.ask.clientId);
   const host = new URL(c.ask.redirectUri).host;
+  const phone = isPhoneClient(c.ask.clientId);
   const picked = workspaces.find((w) => w.id === ctx.workspaceId)?.id ?? workspaces[0]?.id;
   return (
-    <PublicCard wide title={`${client!.name} wants to use Capybaroar`} line={`Signed in as ${ctx.email}. It will send you back to ${host}.`}>
+    <PublicCard wide title={phone ? "Sign in on your iPhone" : `${client!.name} wants to use Capybaroar`} line={phone ? `Signed in as ${ctx.email}.` : `Signed in as ${ctx.email}. It will send you back to ${host}.`}>
       <form action={decide} className="mt-6 flex flex-col gap-4">
         {FIELDS.map((k) => (q[k] ? <input key={k} type="hidden" name={k} value={q[k]} /> : null))}
         {workspaces.length ? (
@@ -45,14 +46,16 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
           </p>
         )}
         <div className="rounded-md bg-shell-deep px-3.5 py-3 text-[13px] text-body">
-          It can see your channels, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP.
+          {phone
+            ? "You can do in the app what your role and brands let you do here. To sign this iPhone out, use More in the app."
+            : "It can see your channels, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP."}
         </div>
         <div className="flex gap-2">
           <Button type="submit" name="decision" value="cancel" variant="ghost" className="flex-1 max-sm:h-11">
             Cancel
           </Button>
           <Button type="submit" name="decision" value="allow" disabled={!workspaces.length} className="flex-1 max-sm:h-11">
-            Allow
+            {phone ? "Sign in" : "Allow"}
           </Button>
         </div>
       </form>

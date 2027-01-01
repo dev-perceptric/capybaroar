@@ -163,8 +163,9 @@ export type ApiCtx = {
   brandIds: string[] | null;
   /** The key's kind: a person's own key, or a brand key made through the partner API (one brand, as an editor). */
   keyKind?: "member" | "brand";
-  /** How the request signed in: an API key from Settings, or an app connected with OAuth (Claude's directory). */
-  via?: "key" | "oauth";
+  /** How the request signed in: an API key from Settings, an app connected with OAuth (Claude's directory), or our own
+   *  iPhone app. */
+  via?: "key" | "oauth" | "phone";
   /** The brand AI credits count against (the app's picked brand). Without it, the one brand in brandIds, if any. */
   spendBrand?: string | null;
 };

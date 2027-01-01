@@ -10,6 +10,7 @@ export async function mcpPost(req: Request, pathKey?: string) {
   let auth;
   try {
     auth = await authorize(req, pathKey);
+    if (auth.ctx.via === "phone") throw new ApiError(403, "forbidden", "The iPhone app's sign-in doesn't work here");
   } catch (e) {
     const res = errorResponse(e);
     const wait = (e as { wait?: number }).wait;

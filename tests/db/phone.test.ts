@@ -1,0 +1,250 @@
+// The iPhone app against a real Postgres: who its sign-in lets in, approving, and the alerts people get (up.sh).
+import { after, before, beforeEach, test } from "node:test";
+import assert from "node:assert/strict";
+import { createHash, createHmac, randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
+
+const REST = `http://127.0.0.1:${process.env.TEST_REST_PORT ?? 3998}`;
+const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
+const jwt = (role: string) => {
+  const h = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ role, exp: Math.floor(Date.now() / 1000) + 86400 })}`;
+  return `${h}.${createHmac("sha256", "test-only-secret-test-only-secret-32").update(h).digest("base64url")}`;
+};
+Object.assign(process.env, { NEXT_PUBLIC_SUPABASE_URL: "http://db.local", NEXT_PUBLIC_SUPABASE_ANON_KEY: jwt("anon"), SUPABASE_SERVICE_ROLE_KEY: jwt("service_role"), TOKEN_KEY: Buffer.alloc(32).toString("base64") });
+const need = createRequire(import.meta.url);
+const only = need.resolve("server-only");
+need.cache[only] = { id: only, filename: only, loaded: true, exports: {} } as NodeJS.Module;
+
+/** What Expo was sent, and what it answers. */
+type Message = { to: string; title: string; body: string; data: Record<string, unknown> };
+const expo = { sent: [] as Message[], status: 200, answer: (m: Message[]): object[] => m.map(() => ({ status: "ok" })) };
+const real = globalThis.fetch;
+const reply = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
+  const url = new URL(String(u instanceof Request ? u.url : u));
+  if (url.host === "exp.host") {
+    if (expo.status !== 200) return reply({}, expo.status);
+    const m = JSON.parse(String(i?.body)) as Message[];
+    expo.sent.push(...m);
+    return reply({ data: expo.answer(m) });
+  }
+  if (url.host !== "db.local") throw new Error(`No network in tests: ${url.host}`);
+  if (url.pathname.startsWith("/rest/v1/")) return real(REST + url.pathname.slice(8) + url.search, i);
+  if (url.pathname.includes("/upload/sign/")) return reply({ url: `${url.pathname.replace("/storage/v1", "")}?token=up.load` });
+  if (url.pathname.startsWith("/auth/v1/admin/users/")) return reply({ id: url.pathname.split("/").pop(), email: "maya@example.com", user_metadata: { name: "Maya" } });
+  return reply({});
+}) as typeof fetch;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- one bag for the modules, loaded after the env is set
+let m: any;
+const db = () => m.server.adminClient();
+const ok = <T>(r: { data: T; error: { message: string } | null }): NonNullable<T> => {
+  if (r.error) throw new Error(r.error.message);
+  return r.data as NonNullable<T>;
+};
+const OWNER = "11111111-1111-1111-1111-111111111111";
+const EDITOR = "22222222-2222-4222-8222-222222222222";
+const CLIENT = "33333333-3333-4333-8333-333333333333";
+const PHONE = "cbc_capybaroar_iphone";
+const hash = (v: string) => createHash("sha256").update(v).digest("hex");
+const log = console.error;
+let ws = "", birch = "", oak = "", ch = "", chOak = "", yt = "";
+
+before(async () => {
+  m = {
+    ...(await import("../../src/lib/posts")),
+    server: await import("../../src/lib/supabase/server"),
+    hooks: await import("../../src/lib/webhooks"),
+    alerts: await import("../../src/lib/mobile/alerts"),
+    oauth: await import("../../src/lib/oauth/store"),
+    rules: await import("../../src/lib/oauth/rules"),
+    crypto: await import("../../src/lib/crypto"),
+    mcp: await import("../../src/lib/api/mcpRoute"),
+    v1: await import("../../src/app/api/v1/posts/route"),
+    me: await import("../../src/app/api/mobile/me/route"),
+    approvals: await import("../../src/app/api/mobile/approvals/route"),
+    one: await import("../../src/app/api/mobile/posts/[id]/route"),
+    approve: await import("../../src/app/api/mobile/posts/[id]/approve/route"),
+    reject: await import("../../src/app/api/mobile/posts/[id]/reject/route"),
+    uploads: await import("../../src/app/api/mobile/uploads/route"),
+    devices: await import("../../src/app/api/mobile/devices/route"),
+  };
+  console.error = () => {};
+});
+after(() => void (console.error = log));
+
+const one = async (table: string, row: object) => ok<{ id: string }>(await db().from(table).insert(row).select("id").single()).id;
+beforeEach(async () => {
+  Object.assign(expo, { sent: [], status: 200, answer: (x: Message[]) => x.map(() => ({ status: "ok" })) });
+  ok(await db().from("workspaces").delete().neq("name", "").select("id"));
+  ws = await one("workspaces", { name: "Studio", plan: "agency", timezone: "UTC" });
+  birch = await one("brands", { workspace_id: ws, name: "Birch Coffee", color: "green", needs_approval: true });
+  oak = await one("brands", { workspace_id: ws, name: "Oak", color: "sky", needs_approval: true });
+  const channel = (network: string, brand_id: string) => one("channels", { workspace_id: ws, brand_id, network, account_id: randomUUID(), name: `${network} page` });
+  [ch, chOak, yt] = [await channel("linkedin", birch), await channel("linkedin", oak), await channel("youtube", birch)];
+  const member = (user_id: string, role: string, brand_ids: string[] | null) => ({ workspace_id: ws, user_id, role, brand_ids });
+  ok(await db().from("members").insert([member(OWNER, "owner", null), member(EDITOR, "editor", null), member(CLIENT, "client", [birch])]).select("user_id"));
+});
+
+/** Sign in, as the code exchange leaves it. */
+const signIn = async (user: string, client = PHONE): Promise<{ token: string; grant: string }> => {
+  if (client !== PHONE) ok(await db().from("oauth_clients").upsert({ id: client, name: "Claude", redirect_uris: ["https://claude.ai/x"] }).select("id"));
+  const grant = await one("oauth_grants", { client_id: client, workspace_id: ws, user_id: user });
+  const token = m.rules.newAccessToken();
+  const later = new Date(Date.now() + 3600000).toISOString();
+  ok(await db().from("oauth_tokens").insert({ grant_id: grant, access_hash: m.crypto.hashToken(token), refresh_hash: hash(token), access_expires_at: later, refresh_expires_at: later }).select("id"));
+  return { token, grant };
+};
+type Route = (r: Request, c: { params: Promise<object> }) => Promise<Response>;
+const call = async (fn: Route, token: string, body?: object, id?: string) => {
+  const res = await fn(new Request("http://app.local/x", { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${token}` }, ...(body ? { body: JSON.stringify(body) } : {}) }), { params: Promise.resolve({ id }) });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- whatever the route answered
+  return { status: res.status, body: (await res.json()) as any };
+};
+const tomorrow = () => new Date(Date.now() + 86400000).toISOString();
+/** An editor sends a post for approval, as on the web. */
+const submit = async (text: string, channels = [ch]): Promise<string> =>
+  (await m.savePost(ws, EDITOR, { text, mediaIds: [], targets: channels.map((channelId) => ({ channelId, text: null, settings: {} })), publishAt: tomorrow(), mode: "schedule" }, { role: "editor", brandIds: null, brandId: null })).id;
+const statusOf = async (id: string) => ok<{ status: string }>(await db().from("posts").select("status").eq("id", id).single()).status;
+const phone = async (user: string, name: string, events?: string[]) => {
+  const s = await signIn(user);
+  const r = await call(m.devices.PUT, s.token, { token: `ExponentPushToken[${name.padEnd(12, "0")}]`, ...(events ? { events } : {}) });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  return s;
+};
+const due = async () => {
+  ok(await db().from("push_alerts").update({ run_after: new Date(Date.now() - 1000).toISOString() }).is("done_at", null).select("id"));
+  return m.alerts.sendDueAlerts() as Promise<number>;
+};
+
+test("the client's phone gets in to /api/mobile only, and nothing else gets in there", async () => {
+  const client = (await signIn(CLIENT)).token;
+  const me = await call(m.me.GET, client);
+  assert.equal(me.status, 200);
+  assert.deepEqual([me.body.role, me.body.can_approve, me.body.brands.map((b: { name: string }) => b.name)], ["client", true, ["Birch Coffee"]]);
+  assert.equal((await call(m.v1.GET, client)).status, 403);
+  const owner = (await signIn(OWNER)).token;
+  assert.equal((await call(m.v1.GET, owner)).status, 200, "everyone else may use the API from the phone");
+  assert.equal((await call(((r: Request) => m.mcp.mcpPost(r)) as Route, owner, { jsonrpc: "2.0", id: 1, method: "tools/list" })).status, 403);
+
+  const id = await submit("hello");
+  const claude = (await signIn(OWNER, "cbc_claude0000000")).token;
+  assert.equal((await call(m.v1.GET, claude)).status, 200);
+  for (const t of [claude, `cbr_${"a".repeat(43)}`]) assert.equal((await call(m.approve.POST, t, {}, id)).status, 403);
+  assert.equal(await statusOf(id), "review");
+});
+
+test("a client sees and approves their own brand's posts, and never another's", async () => {
+  const { token } = await signIn(CLIENT);
+  const [mine, other] = [await submit("New beans"), await submit("Oak news", [chOak])];
+  const list = (await call(m.approvals.GET, token)).body.posts;
+  assert.deepEqual(list.map((p: { text: string; brand_name: string; channels: { name: string }[] }) => [p.text, p.brand_name, p.channels[0].name]), [["New beans", "Birch Coffee", "linkedin page"]]);
+  for (const r of [await call(m.one.GET, token, undefined, other), await call(m.approve.POST, token, {}, other)]) assert.equal(r.status, 404);
+  const done = await call(m.approve.POST, token, {}, mine);
+  assert.deepEqual([done.status, done.body.post?.status], [200, "scheduled"], JSON.stringify(done.body));
+  const note = ok<{ kind: string; author: string; author_name: string }>(await db().from("post_comments").select("kind, author, author_name").eq("post_id", mine).single());
+  assert.deepEqual(note, { kind: "approved", author: CLIENT, author_name: "Maya" });
+  const again = await call(m.approve.POST, token, {}, mine);
+  assert.deepEqual([again.status, again.body.error.code], [409, "conflict"]);
+});
+
+test("asking for changes needs a note, and editors can't decide", async () => {
+  const id = await submit("New beans");
+  assert.equal((await call(m.approve.POST, (await signIn(EDITOR)).token, {}, id)).status, 403);
+  const { token } = await signIn(CLIENT);
+  const empty = await call(m.reject.POST, token, { comment: "  " }, id);
+  assert.deepEqual([empty.status, empty.body.error.message], [400, "Write what should change"]);
+  assert.equal(await statusOf(id), "review");
+  assert.equal((await call(m.reject.POST, token, { comment: "Say where" }, id)).body.post.status, "draft");
+});
+
+test("a post that also goes to YouTube is approved on the web, and its channel isn't named", async () => {
+  const id = await one("posts", { workspace_id: ws, brand_id: birch, text: "Watch this", status: "review", publish_at: tomorrow(), created_by: EDITOR });
+  ok(await db().from("post_targets").insert([ch, yt].map((channel_id) => ({ workspace_id: ws, post_id: id, channel_id, status: "pending", settings: {} }))).select("id"));
+  const { token } = await signIn(OWNER);
+  const [p] = (await call(m.approvals.GET, token)).body.posts;
+  assert.equal(p.web_only, true);
+  assert.deepEqual(p.channels.map((c: { network: string }) => c.network), ["linkedin"]);
+  assert.equal((await call(m.approve.POST, token, {}, id)).body.error.code, "web_only");
+  assert.equal(await statusOf(id), "review");
+});
+
+test("uploads: an address to send the file to, and never for a client", async () => {
+  const file = { name: "my photo.jpg", type: "image/jpeg", size: 1000 };
+  const r = await call(m.uploads.POST, (await signIn(EDITOR)).token, file);
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  assert.ok(r.body.path.startsWith(`${ws}/`));
+  assert.equal(r.body.url, `http://db.local/storage/v1/object/upload/sign/media/${r.body.path}?token=up.load`);
+  assert.equal((await call(m.uploads.POST, (await signIn(EDITOR)).token, { ...file, type: "text/html" })).status, 400);
+  assert.equal((await call(m.uploads.POST, (await signIn(CLIENT)).token, file)).status, 403);
+});
+
+test("three posts to approve at once are one alert, to the people who can approve, without the post's words", async () => {
+  await Promise.all([phone(OWNER, "owner"), phone(EDITOR, "editor"), phone(CLIENT, "client")]);
+  await Promise.all(["secret one", "secret two", "secret three"].map((t) => submit(t)));
+  assert.equal(await m.alerts.sendDueAlerts(), 0, "it waits for the burst to end");
+  assert.equal(await due(), 1);
+  assert.deepEqual(expo.sent.map((x) => x.to).sort(), ["ExponentPushToken[client000000]", "ExponentPushToken[owner0000000]"]);
+  assert.deepEqual([expo.sent[0].title, expo.sent[0].body], ["Birch Coffee", "3 posts are ready for you to approve"]);
+  assert.ok(!JSON.stringify(expo.sent).includes("secret"));
+  assert.equal(await due(), 0, "once");
+});
+
+test("nobody gets an alert after signing out, losing the brand or turning it off, or once it's approved", async () => {
+  const out = await phone(OWNER, "owner");
+  await phone(CLIENT, "client");
+  await phone(EDITOR, "editor", ["post.failed"]);
+  await submit("New beans");
+  await m.oauth.revokeToken(out.token);
+  ok(await db().from("members").update({ brand_ids: [oak] }).eq("user_id", CLIENT).eq("workspace_id", ws).select("user_id"));
+  await due();
+  assert.deepEqual(expo.sent, []);
+
+  const { token } = await phone(OWNER, "owner2");
+  const id = await submit("Oak news", [chOak]);
+  await call(m.reject.POST, token, { comment: "Say where" }, id);
+  await due();
+  assert.deepEqual(expo.sent, [], "it isn't waiting anymore, and its writer turned that alert off");
+});
+
+test("a failure is told once an hour, and a phone that's gone is forgotten", async () => {
+  await Promise.all([phone(OWNER, "owner"), phone(CLIENT, "client")]);
+  const fail = async (error: string) => {
+    const id = await one("posts", { workspace_id: ws, brand_id: birch, text: "x", status: "failed", publish_at: tomorrow() });
+    ok(await db().from("post_targets").insert({ workspace_id: ws, post_id: id, channel_id: ch, status: "failed", error, failed_at: new Date().toISOString(), settings: {} }).select("id"));
+    await m.hooks.emit(ws, "post.failed", { post_id: id, brand_id: birch, channel_id: ch, channel_name: "x", network: "linkedin", error });
+  };
+  await fail("Post 1234567 was refused");
+  await fail("Post 7654321 was refused");
+  await due();
+  assert.deepEqual(expo.sent.map((x) => [x.to, x.body]), [["ExponentPushToken[owner0000000]", "2 posts to linkedin page didn't go out"]]);
+  await fail("Post 9999999 was refused");
+  await due();
+  assert.equal(expo.sent.length, 1);
+  expo.answer = (x) => x.map(() => ({ status: "error", details: { error: "DeviceNotRegistered" } }));
+  await fail("The picture is too big");
+  await due();
+  assert.equal(expo.sent.length, 2);
+  assert.equal(ok<unknown[]>(await db().from("push_devices").select("id").eq("user_id", OWNER)).length, 0);
+});
+
+test("when Expo is down, the alert is sent later", async () => {
+  await phone(OWNER, "owner");
+  await submit("New beans");
+  expo.status = 503;
+  assert.equal(await due(), 1);
+  expo.status = 200;
+  assert.equal(await due(), 0, "not again at once");
+  ok(await db().from("push_alerts").update({ claimed_at: new Date(Date.now() - 180000).toISOString() }).eq("workspace_id", ws).select("id"));
+  assert.equal(await due(), 1);
+  assert.equal(expo.sent.length, 1);
+});
+
+test("the hourly cleanup keeps the app's own sign-in", async () => {
+  const old = new Date(Date.now() - 30 * 86400000).toISOString();
+  ok(await db().from("oauth_clients").update({ created_at: old }).eq("id", PHONE).select("id"));
+  ok(await db().from("oauth_clients").upsert({ id: "cbc_unused000000", name: "x", redirect_uris: ["https://x.example.com"], created_at: old }).select("id"));
+  ok(await db().from("oauth_grants").delete().eq("client_id", PHONE).select("id"));
+  ok(await db().rpc("prune_limits").select());
+  assert.deepEqual(ok<{ id: string }[]>(await db().from("oauth_clients").select("id").in("id", [PHONE, "cbc_unused000000"])), [{ id: PHONE }]);
+});

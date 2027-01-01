@@ -123,6 +123,8 @@ export const LEFT_OUT: Record<string, string> = {
   agent_messages: "Private to each person: in their own Download my data.",
   jobs: "The background queue.",
   x_posts: "Which posts count toward the month's X posts: the posts themselves are in posts and post_targets.",
+  push_devices: "Which phones get alerts: each holds a token from Expo that can reach the phone.",
+  push_alerts: "Alerts waiting to go to phones, deleted after 2 days.",
   data_exports: "The exports themselves.",
   nurture_log: "Which getting-started emails went out, so none sends twice: internal.",
 };

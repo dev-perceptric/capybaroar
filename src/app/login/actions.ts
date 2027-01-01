@@ -224,13 +224,22 @@ export async function setPassword(_: AuthState, form: FormData): Promise<AuthSta
   redirect("/calendar");
 }
 
-export async function signInWithGoogle(form?: FormData) {
+async function signInWith(provider: "google" | "apple", form?: FormData) {
   const sb = await userClient();
   const next = safeNext(String(form?.get("next") ?? ""));
   // Google's account picker every time, so someone with two Google accounts picks the right one.
-  const { data, error } = await sb.auth.signInWithOAuth({ provider: "google", options: { queryParams: { prompt: "select_account" }, redirectTo: `${await origin()}/auth/callback${next === "/calendar" ? "" : `?next=${encodeURIComponent(next)}`}` } });
+  const queryParams = provider === "google" ? { queryParams: { prompt: "select_account" } } : {};
+  const { data, error } = await sb.auth.signInWithOAuth({ provider, options: { ...queryParams, redirectTo: `${await origin()}/auth/callback${next === "/calendar" ? "" : `?next=${encodeURIComponent(next)}`}` } });
   if (error) throw new Error(error.message);
   redirect(data.url);
+}
+
+export async function signInWithGoogle(form?: FormData) {
+  await signInWith("google", form);
+}
+
+export async function signInWithApple(form?: FormData) {
+  await signInWith("apple", form);
 }
 
 export async function signOut() {

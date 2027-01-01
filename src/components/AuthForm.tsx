@@ -7,7 +7,8 @@ import { Badge, Button, Checkbox, Field, Input, LinkButton, Meter } from "./ui";
 import { Loader } from "./Loader";
 import { CardNote, PublicCard, TOUCH, TOUCH_LINK } from "./PublicCard";
 import { keepPick } from "@/lib/planPick";
-import { requestReset, resendSignup, sendLink, setPassword, signIn, signInWithGoogle, signOut, signUp, verifyLink, type AuthState } from "@/app/login/actions";
+import { siApple } from "simple-icons";
+import { requestReset, resendSignup, sendLink, setPassword, signIn, signInWithApple, signInWithGoogle, signOut, signUp, verifyLink, type AuthState } from "@/app/login/actions";
 import { verifyMfa } from "@/app/mfa/actions";
 import { policiesPublished } from "@/lib/policyRules";
 import { suggestEmail } from "@/lib/emailTypos";
@@ -44,11 +45,11 @@ const TITLES: Record<Exclude<Mode, "mfa">, [string, string]> = {
 
 // The way someone signed in last on this computer, tagged "Last used" on /login.
 const LAST_KEY = "capybaroar:last-signin";
-type Method = "google" | "email";
+type Method = "google" | "apple" | "email";
 const readLast = (): Method | null => {
   try {
     const v = localStorage.getItem(LAST_KEY);
-    return v === "google" || v === "email" ? v : null;
+    return v === "google" || v === "apple" || v === "email" ? v : null;
   } catch {
     return null;
   }
@@ -66,6 +67,14 @@ function GoogleLogo() {
       <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
       <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
       <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    </svg>
+  );
+}
+
+function AppleLogo() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d={siApple.path} />
     </svg>
   );
 }
@@ -280,8 +289,8 @@ function LinkSent({ email, next, siteKey }: { email: string; next?: string; site
   );
 }
 
-/** `google` and `siteKey` come from the page (src/lib/signinOptions.ts), read when it is asked for. */
-export function AuthForm({ mode, next, email, notice, google: googleOn = false, siteKey: key = "" }: { mode: Mode; next?: string; email?: string; notice?: string; google?: boolean; siteKey?: string }) {
+/** `google`, `apple` and `siteKey` come from the page (src/lib/signinOptions.ts), read when it is asked for. */
+export function AuthForm({ mode, next, email, notice, google: googleOn = false, apple: appleOn = false, siteKey: key = "" }: { mode: Mode; next?: string; email?: string; notice?: string; google?: boolean; apple?: boolean; siteKey?: string }) {
   const keep = next ? `?${new URLSearchParams({ next, ...(email ? { email } : {}) })}` : "";
   const [state, action, busy] = useActionState<AuthState, FormData>(ACTIONS[mode], {});
   const [agree, setAgree] = useState(false);
@@ -305,6 +314,7 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
       </span>
     ) : null;
   const google = googleOn && (mode === "login" || mode === "signup");
+  const apple = appleOn && (mode === "login" || mode === "signup");
   // The bot check on the forms that reach Supabase Auth with an email. A token works once, so each answer gets a new one.
   const siteKey = mode === "login" || mode === "signup" || mode === "link" || mode === "forgot" ? key : "";
   const [round, setRound] = useState(0);
@@ -327,16 +337,28 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
         </CardNote>
       ) : (
         <>
-          {google ? (
+          {google || apple ? (
             <>
-              <form action={signInWithGoogle} onSubmit={() => saveLast("google")} className="mt-6">
-                {next ? <input type="hidden" name="next" value={next} /> : null}
-                <Button type="submit" variant="ghost" className={`relative w-full justify-center gap-2.5 ${TOUCH}`}>
-                  <GoogleLogo />
-                  Continue with Google
-                  {lastTag("google")}
-                </Button>
-              </form>
+              {google ? (
+                <form action={signInWithGoogle} onSubmit={() => saveLast("google")} className="mt-6">
+                  {next ? <input type="hidden" name="next" value={next} /> : null}
+                  <Button type="submit" variant="ghost" className={`relative w-full justify-center gap-2.5 ${TOUCH}`}>
+                    <GoogleLogo />
+                    Continue with Google
+                    {lastTag("google")}
+                  </Button>
+                </form>
+              ) : null}
+              {apple ? (
+                <form action={signInWithApple} onSubmit={() => saveLast("apple")} className={google ? "mt-3" : "mt-6"}>
+                  {next ? <input type="hidden" name="next" value={next} /> : null}
+                  <Button type="submit" variant="ghost" className={`relative w-full justify-center gap-2.5 ${TOUCH}`}>
+                    <AppleLogo />
+                    Continue with Apple
+                    {lastTag("apple")}
+                  </Button>
+                </form>
+              ) : null}
               <div className="my-3 flex items-center gap-2 text-[13px] text-muted">
                 <span className="h-px flex-1 bg-line" />
                 or

@@ -16,6 +16,7 @@ import { reconcilePlans } from "./reconcile";
 import { enqueue } from "./jobs";
 import { sendAlert } from "./alerts";
 import { deliverDue, emit, pruneDeliveries } from "./webhooks";
+import { pruneAlerts, sendDueAlerts } from "./mobile/alerts";
 import { partnerChannelEvent } from "./partnerHooks";
 import { queueReports, runReport } from "./reports";
 import { HeldJobs, keepHeld, onePerPeriod } from "./ops";
@@ -367,6 +368,22 @@ export function startRunner() {
     }
   };
   setInterval(hooks, 10000);
+  // Alerts on people's phones: their own loop too.
+  let alerting = false;
+  const alerts = async () => {
+    if (alerting) return;
+    alerting = true;
+    try {
+      const until = Date.now() + 30000;
+      while ((await sendDueAlerts(20)) === 20 && Date.now() < until);
+    } catch (e) {
+      console.error("alerts:", e instanceof Error ? e.message : e);
+      void trackError(e, "runner: alerts");
+    } finally {
+      alerting = false;
+    }
+  };
+  setInterval(alerts, 10000);
   // AI pictures and videos: their own loop, so a video that takes minutes never holds up publishing.
   let making = false;
   const make = async () => {
@@ -425,6 +442,7 @@ export function startRunner() {
       await upkeep();
       await cleanupOps();
       await pruneDeliveries();
+      await pruneAlerts();
       // Holds a stopped server left behind are settled or given back.
       await sweepHolds().catch((e) => {
         console.error("credits sweep:", e instanceof Error ? e.message : e);

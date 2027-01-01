@@ -25,7 +25,7 @@ export function errorResponse(e: unknown) {
   return json({ error: { code: "invalid_request", message } }, 400);
 }
 
-const bearer = (req: Request) => {
+export const bearer = (req: Request) => {
   const h = req.headers.get("authorization") ?? "";
   const m = /^Bearer\s+(\S+)$/i.exec(h.trim());
   return m ? m[1] : null;

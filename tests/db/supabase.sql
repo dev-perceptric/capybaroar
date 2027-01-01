@@ -10,7 +10,8 @@ create table storage.buckets(id text primary key, name text, public boolean, all
 create table storage.objects(id uuid, bucket_id text, name text, owner uuid);
 grant usage on schema public, auth, storage to anon, authenticated, service_role;
 -- The person the tests act as.
-insert into auth.users(id, email) values ('11111111-1111-1111-1111-111111111111', 'maya@example.test');
+insert into auth.users(id, email) values ('11111111-1111-1111-1111-111111111111', 'maya@example.test'),
+  ('22222222-2222-4222-8222-222222222222', 'ed@example.test'), ('33333333-3333-4333-8333-333333333333', 'cleo@example.test');
 -- Supabase lets its three roles at everything new in public; the migrations have to take back what they shouldn't have.
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
