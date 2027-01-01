@@ -15,8 +15,8 @@ To point it at another server, set `EXPO_PUBLIC_APP_URL` first. In a browser (`n
 
 ## Before the first real build
 
-1. Join the Apple Developer Program as the company, then set `APPLE_TEAM_ID` on the server. Sign-in comes back to the app through `https://app.capybaroar.com/app/signed-in`, and Apple checks that address against the team.
-2. Make an Expo account and run `npx eas init` here. Alerts need the project id it adds to `app.json`.
+1. The app is under our current Apple team. If it moves to another one, set `APPLE_TEAM_ID` on the server. Sign-in comes back to the app through `https://app.capybaroar.com/app/signed-in`, and Apple checks that address against the team.
+2. The Expo project is `sayhallelujah/capybaroar`. For the first build, run `npx eas-cli build --platform ios --profile production --auto-submit` here and sign in to Apple when it asks. Later builds can run without that.
 3. Put the server part live first. The app can't sign in without it.
 
 ## Where things are

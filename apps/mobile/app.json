@@ -2,6 +2,7 @@
   "expo": {
     "name": "Capybaroar",
     "slug": "capybaroar",
+    "owner": "sayhallelujah",
     "version": "1.0.0",
     "scheme": "capybaroar",
     "orientation": "portrait",
@@ -26,6 +27,7 @@
       ["expo-build-properties", { "ios": { "deploymentTarget": "17.4" } }],
       ["expo-image-picker", { "photosPermission": "Capybaroar adds the photos and videos you pick to your posts.", "cameraPermission": "Capybaroar uses the camera when you take a photo or video for a post.", "microphonePermission": "Capybaroar records sound when you take a video for a post." }],
       "expo-notifications"
-    ]
+    ],
+    "extra": { "eas": { "projectId": "08d5098e-7905-446f-90cf-63467741e68d" } }
   }
 }
