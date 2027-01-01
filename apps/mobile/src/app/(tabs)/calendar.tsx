@@ -5,8 +5,9 @@ import { say, useMe, usePosts } from "@/lib/api";
 import { addDays, clock, count, dayKey, dayTitle, inBrand, monthName, shortDay, weekday, weekOf, when } from "@/lib/rules";
 import type { Post } from "@/lib/types";
 import { Head, useBrand } from "@/ui/BrandHead";
+import { Pixels } from "@/ui/pixels";
 import { radius, space, TAB_BAR, useColors } from "@/ui/theme";
-import { Button, Group, IconButton, Oops, PostRow, Press, Screen, Section, T, Waiting } from "@/ui/ui";
+import { Button, Group, IconButton, Oops, PostRow, Press, Screen, Section, T, Waiting , Empty } from "@/ui/ui";
 
 export default function Calendar() {
   const router = useRouter();
@@ -61,7 +62,8 @@ export default function Calendar() {
                 const on = d === day;
                 const waits = days.get(d)?.some((p) => p.status === "review");
                 return (
-                  <Press key={d} selected={on} onPress={() => setPicked(d)} label={`${weekday(d)} ${Number(d.slice(8))}, ${count(n, "post")}${d === now ? ", today" : ""}`} style={{ flex: 1, alignItems: "center", paddingVertical: space.sm, borderRadius: radius.md, backgroundColor: on ? c.signal : undefined, minHeight: 72 }}>
+                  <Press key={d} selected={on} onPress={() => setPicked(d)} label={`${weekday(d)} ${Number(d.slice(8))}, ${count(n, "post")}${d === now ? ", today" : ""}`} style={{ flex: 1, alignItems: "center", paddingVertical: space.sm, borderRadius: radius.md, overflow: "hidden", minHeight: 72 }}>
+                    {on ? <Pixels /> : null}
                     <T kind="small" maxFontSizeMultiplier={1.3} color={on ? "onSignal" : "gray"}>{weekday(d, "narrow")}</T>
                     <T kind={d === now ? "strong" : "medium"} maxFontSizeMultiplier={1.3} color={on ? "onSignal" : "ink"} style={{ fontSize: 18, lineHeight: 24 }}>{Number(d.slice(8))}</T>
                     <View style={{ width: 6, height: 6, marginTop: 4, backgroundColor: !n ? "transparent" : on ? c.onSignal : waits ? c.mark : c.idle }} />
@@ -78,7 +80,7 @@ export default function Calendar() {
         ) : (
           <>
             {failed ? null : <Section>{dayTitle(day, now)}</Section>}
-            <Group>{list.length ? list.map(row) : <T color="gray" style={{ padding: space.lg }}>{failed ? "Everything went out." : "Nothing planned for this day."}</T>}</Group>
+            <Group>{list.length ? list.map(row) : <Empty small figure={failed ? "relay" : "rail"} title={failed ? "Everything went out" : "Nothing planned"} />}</Group>
             {failed ? null : later.map((d) => <View key={d}><Section>{dayTitle(d, now)}</Section><Group>{days.get(d)!.map(row)}</Group></View>)}
           </>
         )}

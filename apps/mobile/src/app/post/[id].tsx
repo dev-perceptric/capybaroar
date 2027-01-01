@@ -57,14 +57,13 @@ export default function PostScreen() {
             <Group split={false} style={{ marginTop: space.sm, padding: space.lg, gap: space.md }}>
               <State status={p.status} after={p.publish_at ? when(p.publish_at, me?.workspace.timezone ?? "UTC") : undefined} />
               {[p.text, ...p.thread.map((t) => t.text)].filter((t) => t.trim()).map((t, i) => <T key={i} selectable>{t}</T>)}
-              {p.web_only ? <T kind="small" color="gray">This post also goes to YouTube, so it’s changed on the web.</T> : null}
             </Group>
             {p.channels.length ? <Section>Accounts</Section> : null}
-            <Group>{p.channels.map((ch) => <Row key={ch.channel_id} icon={<Logo network={ch.network} size={24} />} title={ch.name} sub={ch.error ? <T kind="small" color="red">{ch.error}</T> : ch.url ? "See it on the network" : undefined} onPress={ch.url ? () => void WebBrowser.openBrowserAsync(ch.url!) : undefined} />)}</Group>
+            <Group>{p.channels.map((ch) => <Row key={ch.channel_id} icon={<Logo network={ch.network} size={24} />} title={ch.name} sub={ch.error ? <T kind="small" color="red">{ch.error}</T> : undefined} onPress={ch.url ? () => void WebBrowser.openBrowserAsync(ch.url!) : undefined} />)}</Group>
           </ScrollView>
           {(team && (open || bad)) || (p.status === "review" && me?.can_approve) ? (
             <View style={{ flexDirection: "row", gap: space.md, paddingHorizontal: space.xl, paddingVertical: space.md, borderTopWidth: 1, borderColor: c.line, backgroundColor: c.card }}>
-              {team ? p.web_only || bad ? <Button style={{ flex: 1 }} onPress={web}>{bad ? "Fix on the web" : "Open on the web"}</Button> : <Button style={{ flex: 1 }} onPress={() => router.push({ pathname: "/new", params: { id } })}>Edit</Button> : null}
+              {team ? p.web_only || bad ? <Button style={{ flex: 1 }} onPress={web}>{bad ? "Fix on the web" : "Edit on the web"}</Button> : <Button style={{ flex: 1 }} onPress={() => router.push({ pathname: "/new", params: { id } })}>Edit</Button> : null}
               {p.status === "review" && me?.can_approve && !p.web_only ? <Button primary style={{ flex: 1 }} onPress={() => router.push({ pathname: "/review", params: { first: id } })}>Review</Button> : null}
               {bad && !p.web_only ? <Button primary busy={busy} style={{ flex: 1 }} onPress={retry}>Try again</Button> : null}
             </View>

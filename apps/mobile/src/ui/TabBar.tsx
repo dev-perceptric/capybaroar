@@ -3,7 +3,9 @@ import { useRouter, type Tabs } from "expo-router";
 import type { ComponentProps } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Animated, { ReduceMotion, ZoomIn } from "react-native-reanimated";
 import { Icon, type IconName } from "./icons";
+import { Pixels } from "./pixels";
 import { lift, radius, space, useColors } from "./theme";
 import { Press, T } from "./ui";
 
@@ -26,8 +28,9 @@ export function TabBar({ state, emitter, navigateToTab, team, open }: Props & { 
     };
     return (
       <Press key={r.key} role="tab" selected={on} label={n ? `${label}, ${n} new` : label} onPress={go} style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 2, minHeight: 60 }}>
-        <View style={{ width: 50, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: on ? c.signal : undefined }}>
-          <Icon name={icon} size={22} color={on ? c.onSignal : c.gray} />
+        <View style={{ width: 50, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center" }}>
+          {on ? <Animated.View entering={ZoomIn.duration(150).reduceMotion(ReduceMotion.System)} style={{ position: "absolute", width: 50, height: 30, borderRadius: 15, overflow: "hidden" }}><Pixels /></Animated.View> : null}
+          <View><Icon name={icon} size={22} color={on ? c.onSignal : c.gray} /></View>
           {n ? <View style={{ position: "absolute", top: -4, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5, alignItems: "center", justifyContent: "center", backgroundColor: c.ink }}><T kind="mono" color="onInk" maxFontSizeMultiplier={1} style={{ fontSize: 11, lineHeight: 15 }}>{n > 99 ? "99+" : n}</T></View> : null}
         </View>
         <T kind="small" color={on ? "ink" : "gray"} maxFontSizeMultiplier={1.2} style={{ fontSize: 11, lineHeight: 15 }}>{label}</T>

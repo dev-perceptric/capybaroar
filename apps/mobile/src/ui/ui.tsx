@@ -1,11 +1,14 @@
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { Children, Fragment, type ReactNode } from "react";
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type AccessibilityRole, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import { Children, Fragment, useState, type ReactNode } from "react";
+import { Platform, Pressable, StyleSheet, Text, View, type AccessibilityRole, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import Animated, { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { count, picture, STATUS, titleOf, when } from "@/lib/rules";
 import type { Post } from "@/lib/types";
+import { Figure, type FigureName } from "./Figure";
 import { Icon, Logo, type IconName } from "./icons";
+import { Loader, Pixels, Rise } from "./pixels";
 import { font, lift, radius, space, TOUCH, useColors, type Colors } from "./theme";
 
 const TYPE = {
@@ -28,10 +31,16 @@ export function T({ kind = "body", color = "ink", style, ...p }: TextProps & { k
 /** The same type for a TextInput. */
 export const inputType = TYPE.body;
 
+const Springy = Animated.createAnimatedComponent(Pressable);
 /** Something to press: it shrinks a little on iPhone and ripples on Android. */
 export function Press({ onPress, label, children, style, disabled, role = "button", selected, hint }: { onPress?: () => void; label?: string; children: ReactNode; style?: StyleProp<ViewStyle>; disabled?: boolean; role?: AccessibilityRole; selected?: boolean; hint?: string }) {
+  const [down, setDown] = useState(false);
+  const still = useReducedMotion();
+  const small = down && !still && Platform.OS !== "android";
   return (
-    <Pressable
+    <Springy
+      onPressIn={() => setDown(true)}
+      onPressOut={() => setDown(false)}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole={role}
@@ -39,10 +48,10 @@ export function Press({ onPress, label, children, style, disabled, role = "butto
       accessibilityHint={hint}
       accessibilityState={{ disabled: !!disabled, ...(selected === undefined ? {} : { selected, checked: selected }) }}
       android_ripple={{ color: "rgba(128,128,128,0.2)" }}
-      style={({ pressed }) => [style, { opacity: disabled ? 0.45 : pressed && Platform.OS !== "android" ? 0.75 : 1 }]}
+      style={[style, { opacity: disabled ? 0.45 : 1, transform: [{ scale: small ? 0.96 : 1 }], transitionProperty: "transform", transitionDuration: 120 }]}
     >
       {children}
-    </Pressable>
+    </Springy>
   );
 }
 
@@ -50,7 +59,7 @@ export function Button({ children, onPress, primary, busy, disabled, style }: { 
   const c = useColors();
   return (
     <Press onPress={onPress} disabled={disabled || busy} label={children} style={[s.button, { backgroundColor: primary ? c.ink : c.card, borderColor: primary ? c.ink : c.line }, style]}>
-      {busy ? <ActivityIndicator color={primary ? c.onInk : c.ink} /> : <T kind="strong" color={primary ? "onInk" : "ink"} style={{ textAlign: "center" }}>{children}</T>}
+      {busy ? <Loader size={7} color={primary ? c.onInk : c.ink} /> : <T kind="strong" color={primary ? "onInk" : "ink"} style={{ textAlign: "center" }}>{children}</T>}
     </Press>
   );
 }
@@ -154,6 +163,11 @@ export function Logos({ post, max = 3 }: { post: Post; max?: number }) {
   );
 }
 
+export const NetworkLogos = ({ networks }: { networks: string[] }) => <View style={{ flexDirection: "row", gap: 6 }}>{[...new Set(networks)].slice(0, 3).map((n) => <Logo key={n} network={n} />)}</View>;
+
+/** A yellow count. */
+export const Count = ({ n }: { n: number }) => <View style={{ minWidth: 24, height: 24, paddingHorizontal: 6, borderRadius: 6, overflow: "hidden", alignItems: "center", justifyContent: "center" }}><Pixels /><T kind="mono" color="onSignal" maxFontSizeMultiplier={1.2}>{n}</T></View>;
+
 /** A square mark and a word. */
 export function State({ status, after }: { status: Post["status"]; after?: string }) {
   const c = useColors();
@@ -173,14 +187,23 @@ export function PostRow({ post, tz, onPress, state }: { post: Post; tz: string; 
 
 /** While reading, when it failed (with a way to try again), or nothing there. */
 export function Waiting() {
-  return <View style={[s.center, { paddingVertical: 48 }]}><ActivityIndicator accessibilityLabel="Loading" /></View>;
+  return <View style={[s.center, { paddingVertical: 48 }]}><Loader size={10} label="Loading" /></View>;
 }
 export function Oops({ text, retry }: { text: string; retry: () => void }) {
   return (
-    <View style={{ padding: space.xl, gap: space.md, alignItems: "flex-start" }}>
-      <T accessibilityRole="alert">{text}</T>
+    <Empty figure="query" title={text} alert>
       <Button onPress={retry}>Try again</Button>
-    </View>
+    </Empty>
+  );
+}
+/** Nothing here: a figure, a few words, and the way on when there is one. */
+export function Empty({ figure, title, children, small, alert }: { figure: FigureName; title: string; children?: ReactNode; small?: boolean; alert?: boolean }) {
+  return (
+    <Rise style={{ alignItems: "center", gap: space.lg, paddingHorizontal: space.xxl, paddingVertical: small ? space.lg : space.huge }}>
+      <Figure name={figure} width={small ? 180 : 260} />
+      <T kind={alert ? "strong" : small ? "strong" : "head"} accessibilityRole={alert ? "alert" : undefined} style={{ textAlign: "center" }}>{title}</T>
+      {children}
+    </Rise>
   );
 }
 export function Section({ children, action, onAction }: { children: string; action?: string; onAction?: () => void }) {

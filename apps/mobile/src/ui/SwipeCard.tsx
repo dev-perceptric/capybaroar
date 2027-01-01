@@ -4,6 +4,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { Icon } from "./icons";
+import { Pixels } from "./pixels";
 import { radius, space, useColors } from "./theme";
 import { T } from "./ui";
 
@@ -41,7 +42,7 @@ export function SwipeCard({ children, onRight, onLeft, off }: { children: ReactN
       <Animated.View style={[st.card, { backgroundColor: c.card, borderColor: c.line }, card]}>
         {children}
         <View pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Animated.View style={[stamp, { left: space.lg, backgroundColor: c.signal }, yes]}><Icon name="check" size={18} color={c.onSignal} /><T kind="strong" color="onSignal">Approve</T></Animated.View>
+          <Animated.View style={[stamp, { left: space.lg, overflow: "hidden" }, yes]}><Pixels /><View><Icon name="check" size={18} color={c.onSignal} /></View><T kind="strong" color="onSignal">Approve</T></Animated.View>
           <Animated.View style={[stamp, { right: space.lg, backgroundColor: c.ink }, no]}><T kind="strong" color="onInk">Ask for changes</T></Animated.View>
         </View>
       </Animated.View>

@@ -30,6 +30,10 @@ To point it at another server, set `EXPO_PUBLIC_APP_URL` first. In a browser (`n
 
 Check the code with `npm run typecheck` here, and `npm run lint` and `npm test` from the top folder.
 
+## Drawings
+
+`src/ui/Figure.tsx` shows the web app's line figures, the capybara included, in a small web view with no network. They're bundled into `src/ui/figureDoc.ts`. After changing `figures/entry.ts`, `src/vendor/hairline` or `src/lib/pixels.ts`, run `node figures/build.mjs`. A new web view or other native package needs a new build, not only an update.
+
 ## Good to know
 
 - An approval waits 5 seconds on the phone before it's sent, so Undo never has to take back a scheduled post.

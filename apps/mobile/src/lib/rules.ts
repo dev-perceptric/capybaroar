@@ -81,11 +81,8 @@ export function today(a: { approvals: Post[]; posts: Post[]; channels: Channel[]
     .sort((x, y) => x.publish_at!.localeCompare(y.publish_at!))
     .slice(0, 3);
   const needs = [approve.length, failed.length, reconnect.length, messages].filter(Boolean).length;
-  return { approve, failed, reconnect, messages, messageNetworks: [...new Set(threads.filter((t) => t.open_count).map((t) => a.channels.find((c) => c.id === t.channel_id)?.network_name ?? ""))].filter(Boolean), next, needs };
+  return { approve, failed, reconnect, messages, messageNetworks: [...new Set(threads.filter((t) => t.open_count).map((t) => a.channels.find((c) => c.id === t.channel_id)?.network ?? ""))].filter(Boolean), next, needs };
 }
-
-/** Instagram and Facebook, or Instagram, Facebook and 2 more. */
-export const names = (list: string[]) => (list.length <= 1 ? (list[0] ?? "") : list.length <= 3 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : `${list.slice(0, 2).join(", ")} and ${list.length - 2} more`);
 
 /** How long an approval waits on the phone, so a slip can be undone. */
 export const HOLD_MS = 5000;

@@ -11,7 +11,6 @@ import { Icon, type IconName } from "@/ui/icons";
 import { space, TAB_BAR, useColors } from "@/ui/theme";
 import { Button, Face, Group, Row, Screen, Section, Square, T } from "@/ui/ui";
 
-const ROLES = { owner: "Owner", admin: "Admin", editor: "Editor", client: "Client" } as const;
 const open = (url: string) => void WebBrowser.openBrowserAsync(url);
 
 export default function More() {
@@ -36,13 +35,13 @@ export default function More() {
       <ScrollView contentContainerStyle={{ paddingTop: space.lg, paddingBottom: TAB_BAR + space.xl }}>
         <T kind="title" style={{ paddingHorizontal: space.xl, paddingBottom: space.lg }}>More</T>
         <Group>
-          <Row icon={<Face name={me?.workspace.name ?? ""} size={52} />} title={me?.workspace.name ?? ""} sub={me ? ROLES[me.role] : ""} />
-          <Row icon={tile("swap")} title={busy === "switch" ? "Opening sign-in" : "Use another workspace"} sub="You’ll sign in again and pick it" onPress={busy ? undefined : another} />
+          <Row icon={<Face name={me?.workspace.name ?? ""} size={52} />} title={me?.workspace.name ?? ""} />
+          <Row icon={tile("swap")} title={busy === "switch" ? "Opening sign-in" : "Use another workspace"} onPress={busy ? undefined : another} />
         </Group>
         <Section>Settings</Section>
         <Group>
           <Row icon={tile("bell")} title="Alerts" onPress={() => router.push("/alerts")} />
-          <Row icon={tile("user")} title="Account" sub="Password, two-step sign-in, delete account" onPress={() => open(`${APP_URL}/settings?tab=account`)} right={away} />
+          <Row icon={tile("user")} title="Account" onPress={() => open(`${APP_URL}/settings?tab=account`)} right={away} />
         </Group>
         <Section>Help</Section>
         <Group>

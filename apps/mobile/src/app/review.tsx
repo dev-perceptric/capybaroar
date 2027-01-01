@@ -6,14 +6,15 @@ import { ScrollView, View } from "react-native";
 import { say, useApprovals, useMe } from "@/lib/api";
 import { APP_URL } from "@/lib/config";
 import { approve, sendHeld, useDecided } from "@/lib/decisions";
-import { count, inBrand, midSentence, picture, when } from "@/lib/rules";
+import { inBrand, midSentence, picture, when } from "@/lib/rules";
 import type { Post } from "@/lib/types";
 import { useBrand } from "@/ui/BrandHead";
 import { Icon, Logo } from "@/ui/icons";
+import { Burst, Pixels } from "@/ui/pixels";
 import { SwipeCard } from "@/ui/SwipeCard";
 import { radius, space, useColors } from "@/ui/theme";
 import { ToastView } from "@/ui/ToastView";
-import { Bar, Button, Face, Oops, Screen, T, Waiting } from "@/ui/ui";
+import { Bar, Button, Empty, Face, Oops, Screen, T, Waiting } from "@/ui/ui";
 
 export default function Review() {
   const router = useRouter();
@@ -37,7 +38,9 @@ export default function Review() {
   const p = left[0];
   const at = total - left.length + 1;
 
+  const [burst, setBurst] = useState(0);
   const yes = (post: Post) => {
+    setBurst((n) => n + 1);
     approve(post, post.publish_at && Date.parse(post.publish_at) > Date.now() ? `Approved for ${midSentence(when(post.publish_at, tz))}` : "Approved");
   };
   const no = (post: Post) => router.push({ pathname: "/changes", params: { id: post.id } });
@@ -45,7 +48,7 @@ export default function Review() {
   return (
     <Screen bottom>
       <Bar title={p ? `${at} of ${total}` : ""} />
-      {p && total > 1 && total <= 20 ? <View style={{ flexDirection: "row", gap: 4, paddingHorizontal: space.lg, paddingBottom: space.md }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{Array.from({ length: total }, (_, i) => <View key={i} style={{ flex: 1, height: 4, backgroundColor: i === at - 1 ? c.signal : i < at ? c.ink : c.line }} />)}</View> : null}
+      {p && total > 1 && total <= 20 ? <View style={{ flexDirection: "row", gap: 4, paddingHorizontal: space.lg, paddingBottom: space.md }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{Array.from({ length: total }, (_, i) => <View key={i} style={{ flex: 1, height: 6, overflow: "hidden", backgroundColor: i < at ? c.ink : c.line }}>{i === at - 1 ? <Pixels /> : null}</View>)}</View> : null}
       {p ? (
         <View style={{ flex: 1, paddingHorizontal: space.lg }}>
           <View style={{ flex: 1, paddingBottom: space.md }} onLayout={(e) => setRoom(e.nativeEvent.layout)}>
@@ -58,9 +61,8 @@ export default function Review() {
           </View>
           <ToastView />
           {p.web_only ? (
-            <View style={{ gap: space.sm, paddingBottom: space.md }}>
-              <T kind="small" color="gray" style={{ textAlign: "center" }}>This post also goes to YouTube, so it’s approved on the web.</T>
-              <Button primary onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/calendar?post=${p.id}`).then(() => q.refetch())}>Open on the web</Button>
+            <View style={{ paddingBottom: space.md }}>
+              <Button primary onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/calendar?post=${p.id}`).then(() => q.refetch())}>Approve on the web</Button>
             </View>
           ) : (
             <View style={{ flexDirection: "row", gap: space.md, paddingBottom: space.md }}>
@@ -74,13 +76,14 @@ export default function Review() {
       ) : q.isError && !q.data ? (
         <Oops text={say(q.error)} retry={() => void q.refetch()} />
       ) : (
-        <View style={{ flex: 1, padding: space.xl, gap: space.md }}>
+        <View style={{ flex: 1, paddingHorizontal: space.lg }}>
+          <View style={{ flex: 1, justifyContent: "center" }}>
+            <Empty figure="riffle" title="All done"><Button primary onPress={() => router.dismissTo("/")}>Back to Today</Button></Empty>
+          </View>
           <ToastView />
-          <T kind="title">All done</T>
-          <T color="gray">{total ? `You went through ${count(total, "post")}. Nothing else is waiting for you.` : "Nothing is waiting for you right now."}</T>
-          <Button style={{ alignSelf: "flex-start" }} onPress={() => router.dismissTo("/")}>Back to Today</Button>
         </View>
       )}
+      {burst ? <Burst key={burst} style={{ right: "27%", bottom: 76 }} /> : null}
     </Screen>
   );
 }

@@ -9,13 +9,15 @@ import { APP_URL } from "@/lib/config";
 import { useDecided } from "@/lib/decisions";
 import { setPrefs, usePrefs } from "@/lib/prefs";
 import { alertState, turnOnAlerts } from "@/lib/push";
-import { addDays, count, dayKey, longDay, names, picture, titleOf, today, when } from "@/lib/rules";
+import { addDays, count, dayKey, longDay, picture, titleOf, today, when } from "@/lib/rules";
 import { toast } from "@/lib/toast";
 import type { Post } from "@/lib/types";
 import { Head, useBrand } from "@/ui/BrandHead";
+import { Figure } from "@/ui/Figure";
 import { Icon } from "@/ui/icons";
+import { Pixels, Rise } from "@/ui/pixels";
 import { lift, radius, space, TAB_BAR, useColors } from "@/ui/theme";
-import { Button, Group, Logos, Oops, PostRow, Press, Row, Screen, Section, Square, T, Waiting } from "@/ui/ui";
+import { Button, Group, Logos, NetworkLogos, Oops, PostRow, Press, Row, Screen, Section, Square, T, Waiting } from "@/ui/ui";
 
 export default function Today() {
   const router = useRouter();
@@ -49,43 +51,57 @@ export default function Today() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: TAB_BAR + space.huge }} refreshControl={<RefreshControl refreshing={pulling} onRefresh={pull} tintColor={c.gray} />}>
-        <Head over={longDay(day)} title={ready ? (t.needs ? `${count(t.needs, "thing")} ${t.needs === 1 ? "needs" : "need"} you` : "You’re all caught up") : "Today"} />
+        <Head over={longDay(day)} title="Today" />
         {broken ? (
           <Oops text={say(broken.error)} retry={pull} />
         ) : !ready ? (
           <Waiting />
         ) : (
           <>
+            <Hero title={t.approve.length ? `${count(t.approve.length, "post")} to approve` : t.needs ? `${count(t.needs, "thing")} ${t.needs === 1 ? "needs" : "need"} you` : "You’re all caught up"} action={t.approve.length ? "Review" : undefined} onAction={() => router.push("/review")} />
             {t.approve.length ? (
-              <>
-                <Section>{`${count(t.approve.length, "post")} to approve`}</Section>
+              <Rise n={1} style={{ marginTop: space.lg }}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md }}>
                   {t.approve.slice(0, 8).map((p) => <Preview key={p.id} post={p} tz={tz} wide={t.approve.length === 1} onPress={() => router.push({ pathname: "/review", params: { first: p.id } })} />)}
                 </ScrollView>
-                <Button primary style={{ marginHorizontal: space.lg }} onPress={() => router.push("/review")}>{t.approve.length === 1 ? "Review post" : "Review all"}</Button>
-              </>
+              </Rise>
             ) : null}
             {t.failed.length || t.reconnect.length || t.messages ? (
-              <>
+              <Rise n={2}>
                 <Section>{t.approve.length ? "Also needs you" : "Needs you"}</Section>
                 <Group>
-                  {t.failed.length ? <Row icon={<Square><Icon name="warn" color={c.red} /></Square>} title={failedOne ? "1 post didn’t go out" : `${t.failed.length} posts didn’t go out`} sub={failedOne?.channels.find((x) => x.error)?.error ?? "Tap to see what happened"} onPress={() => (failedOne ? router.push(`/post/${failedOne.id}`) : router.push("/calendar?failed=1"))} /> : null}
-                  {t.reconnect.length ? <Row icon={<Square><Icon name="plug" color={c.red} /></Square>} title={`${count(t.reconnect.length, "account")} to reconnect`} sub={names(t.reconnect.map((x) => x.name))} onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/channels`).then(() => queries.invalidateQueries({ queryKey: ["channels"] }))} /> : null}
-                  {t.messages ? <Row icon={<Square><Icon name="inbox" /></Square>} title={count(t.messages, "new message")} sub={names(t.messageNetworks)} onPress={() => router.push("/inbox")} /> : null}
+                  {t.failed.length ? <Row icon={<Square><Icon name="warn" color={c.red} /></Square>} title={failedOne ? "1 post didn’t go out" : `${t.failed.length} posts didn’t go out`} right={<NetworkLogos networks={t.failed.flatMap((p) => p.channels.filter((x) => x.error).map((x) => x.network))} />} onPress={() => (failedOne ? router.push(`/post/${failedOne.id}`) : router.push("/calendar?failed=1"))} /> : null}
+                  {t.reconnect.length ? <Row icon={<Square><Icon name="plug" color={c.red} /></Square>} title={`${count(t.reconnect.length, "account")} to reconnect`} right={<NetworkLogos networks={t.reconnect.map((x) => x.network)} />} onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/channels`).then(() => queries.invalidateQueries({ queryKey: ["channels"] }))} /> : null}
+                  {t.messages ? <Row icon={<Square><Icon name="inbox" /></Square>} title={count(t.messages, "new message")} right={<NetworkLogos networks={t.messageNetworks} />} onPress={() => router.push("/inbox")} /> : null}
                 </Group>
-              </>
+              </Rise>
             ) : null}
             {t.next.length ? (
-              <>
+              <Rise n={3}>
                 <Section action="Calendar" onAction={() => router.push("/calendar")}>Next up</Section>
                 <Group>{t.next.map((p) => <PostRow key={p.id} post={p} tz={tz} onPress={() => router.push(`/post/${p.id}`)} />)}</Group>
-              </>
+              </Rise>
             ) : null}
             <AskAlerts />
           </>
         )}
       </ScrollView>
     </Screen>
+  );
+}
+
+/** What needs you first, on the yellow with the capybara. */
+function Hero({ title, action, onAction }: { title: string; action?: string; onAction: () => void }) {
+  const c = useColors();
+  return (
+    <Rise style={{ marginHorizontal: space.lg, borderRadius: radius.lg, overflow: "hidden", minHeight: 176, justifyContent: "center", backgroundColor: c.signal }}>
+      <Pixels />
+      <View style={{ position: "absolute", right: -18, bottom: -6 }}><Figure name="capybara" width={218} band /></View>
+      <View style={{ width: "56%", padding: space.xl, paddingRight: 0, gap: space.lg, alignItems: "flex-start" }}>
+        <T kind="title" color="onSignal" maxFontSizeMultiplier={1.3} style={{ fontSize: 32, lineHeight: 34 }}>{title}</T>
+        {action ? <Press onPress={onAction} label={action} style={{ minHeight: 46, justifyContent: "center", paddingHorizontal: space.xxl, borderRadius: radius.pill, backgroundColor: c.onSignal }}><T kind="strong" style={{ color: "#FFFFFF" }}>{action}</T></Press> : null}
+      </View>
+    </Rise>
   );
 }
 

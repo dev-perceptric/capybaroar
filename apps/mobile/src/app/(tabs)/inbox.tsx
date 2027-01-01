@@ -5,7 +5,7 @@ import { say, useChannels, useInbox } from "@/lib/api";
 import { ago, shortAgo } from "@/lib/rules";
 import { Head, useBrand } from "@/ui/BrandHead";
 import { radius, space, TAB_BAR, useColors } from "@/ui/theme";
-import { Face, Group, Oops, Press, Screen, Segmented, T, Waiting } from "@/ui/ui";
+import { Count, Empty, Face, Oops, Press, Screen, Segmented, T, Waiting } from "@/ui/ui";
 
 export default function InboxTab() {
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function InboxTab() {
             </View>
           </>
         }
-        ListEmptyComponent={q.isPending ? <Waiting /> : q.isError ? <Oops text={say(q.error)} retry={pull} /> : <Group><T color="gray" style={{ padding: space.lg }}>{status === "open" ? "No new messages. You’ve answered them all." : "Nothing here yet."}</T></Group>}
+        ListEmptyComponent={q.isPending ? <Waiting /> : q.isError ? <Oops text={say(q.error)} retry={pull} /> : <Empty key={status} figure={status === "open" ? "settle" : "basket"} title={status === "open" ? "All answered" : "Nothing here yet"} />}
         renderItem={({ item: t, index: i }) => {
           const ch = of.get(t.channel_id);
           const end = i === list.length - 1;
@@ -54,7 +54,7 @@ export default function InboxTab() {
                   <T kind="body" numberOfLines={2} style={{ fontSize: 16, lineHeight: 22 }}>{t.last.text || "Sent a photo or video"}</T>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: 2 }}>
                     <T kind="small" color="gray" numberOfLines={1} style={{ flex: 1 }}>{ch?.name ?? ""}</T>
-                    {t.open_count > 1 ? <View style={{ minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: c.signal }}><T kind="mono" color="onSignal" maxFontSizeMultiplier={1.2}>{t.open_count}</T></View> : null}
+                    {t.open_count > 1 ? <Count n={t.open_count} /> : null}
                   </View>
                 </View>
               </Press>

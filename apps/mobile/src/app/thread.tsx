@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, TextInput, View, type ScrollViewInstance } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View, type ScrollViewInstance } from "react-native";
 import { api, queries, say, useChannels, useThread } from "@/lib/api";
 import { setPrefs, usePrefs } from "@/lib/prefs";
 import { ago } from "@/lib/rules";
 import { toast } from "@/lib/toast";
 import { Icon, Logo } from "@/ui/icons";
+import { Loader } from "@/ui/pixels";
 import { radius, space, TOUCH, useColors } from "@/ui/theme";
 import { Bar, Button, Group, inputType, Oops, Press, Row, Screen, Square, T, Waiting } from "@/ui/ui";
 
@@ -52,7 +53,7 @@ export default function Thread() {
       ) : (
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.select({ ios: "padding", default: undefined })} keyboardVerticalOffset={48}>
           <Group>
-            <Row icon={<Square><Logo network={ch?.network ?? ""} size={22} /></Square>} title={q.data?.post.text?.split("\n")[0] || ch?.name || ""} sub={last?.kind === "dm" ? "Message" : last?.kind === "mention" ? "Mention" : "Comment on your post"} onPress={q.data?.post.url ? () => void WebBrowser.openBrowserAsync(q.data.post.url!) : undefined} />
+            <Row icon={<Square><Logo network={ch?.network ?? ""} size={22} /></Square>} title={q.data?.post.text?.split("\n")[0] || ch?.name || ""} onPress={q.data?.post.url ? () => void WebBrowser.openBrowserAsync(q.data.post.url!) : undefined} />
           </Group>
           <ScrollView ref={scroll} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })} contentContainerStyle={{ flexGrow: 1, justifyContent: "flex-end", padding: space.xl, gap: space.sm }}>
             {items.map((i) => (
@@ -115,8 +116,8 @@ function Reply({ itemId, onSent }: { itemId: string; onSent: () => Promise<unkno
   if (asking)
     return (
       <View style={{ margin: space.lg, marginTop: 0, padding: space.lg, gap: space.md, borderRadius: radius.lg, borderWidth: 1, borderColor: c.line, backgroundColor: c.card }}>
-        <T kind="strong">Suggested replies come from Claude</T>
-        <T kind="small" color="gray">This thread and your brand’s voice go to Claude, an AI made by Anthropic, to write a draft. Nothing is sent to anyone until you press send. Each suggestion uses AI credits.</T>
+        {/* People have to agree before their messages go to another company's AI, so this line stays. */}
+        <T kind="strong">Send this chat to Claude, Anthropic’s AI, to draft a reply? It uses AI credits.</T>
         <View style={{ flexDirection: "row", gap: space.sm }}>
           <Button style={{ flex: 1 }} onPress={() => setAsking(false)}>Not now</Button>
           <Button style={{ flex: 1 }} primary onPress={() => { setPrefs({ ai: true }); void suggest(); }}>OK, suggest</Button>
@@ -126,15 +127,15 @@ function Reply({ itemId, onSent }: { itemId: string; onSent: () => Promise<unkno
   const full = !!text.trim();
   return (
     <View style={{ margin: space.lg, marginTop: 0, padding: space.md, paddingLeft: space.lg, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.card }}>
-      {suggested ? <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingTop: 2 }}><View style={{ width: 9, height: 9, backgroundColor: c.signal, borderWidth: 1, borderColor: c.mark }} /><T kind="small" color="gray">Suggested reply. Change anything you like.</T></View> : null}
+      {suggested ? <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingTop: 2 }}><View style={{ width: 9, height: 9, backgroundColor: c.signal, borderWidth: 1, borderColor: c.mark }} /><T kind="small" color="gray">Suggested</T></View> : null}
       <TextInput multiline value={text} onChangeText={setText} editable={!busy} placeholder="Write a reply" placeholderTextColor={c.gray} accessibilityLabel="Your reply" selectionColor={c.mark} style={[inputType, { color: c.ink, minHeight: suggested ? 92 : 40, maxHeight: 170, paddingVertical: space.sm, paddingRight: space.xs, textAlignVertical: "top" }]} />
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <Press disabled={!!busy} onPress={() => (ai ? void suggest() : setAsking(true))} style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: TOUCH }}>
-          {busy === "suggest" ? <ActivityIndicator size="small" color={c.ink} /> : <Icon name="again" size={17} />}
+          {busy === "suggest" ? <Loader size={5} /> : <Icon name="again" size={17} />}
           <T kind="label">{busy === "suggest" ? "Writing" : suggested ? "Try another" : "Suggest a reply"}</T>
         </Press>
         <Press label="Send reply" disabled={!full || !!busy} onPress={send} style={{ width: TOUCH, height: TOUCH, borderRadius: 22, backgroundColor: c.ink, alignItems: "center", justifyContent: "center" }}>
-          {busy === "send" ? <ActivityIndicator color={c.onInk} /> : <Icon name="send" color={c.onInk} />}
+          {busy === "send" ? <Loader size={6} color={c.onInk} /> : <Icon name="send" color={c.onInk} />}
         </Press>
       </View>
     </View>
