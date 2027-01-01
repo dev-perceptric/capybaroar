@@ -1,7 +1,9 @@
 # Builds the iPhone app (apps/mobile) on GitHub's Macs, and sends it to TestFlight when asked.
 # - A change to the app on claude/ios-app-server is built, to see that it still builds. Nothing is sent.
-# - Actions, iPhone app, Run workflow: built and sent to Apple. TestFlight shows it a few minutes after Apple is done.
-# The Apple key is only in "send", which runs Apple's own tools and none of the packages the app is made of. It needs
+# - Actions, iPhone app, Run workflow, "Send to TestFlight": built and sent to Apple. TestFlight shows it a few minutes
+#   after Apple is done.
+# - The same with "Set up the plans": adds the plans sold in the app to App Store Connect (ops/apple-plans.mjs).
+# The Apple key is only in "send" and "plans", which run none of the packages the app is made of. They need
 # (Settings, Environments, app-store, Environment secrets): APPLE_KEY_ID, APPLE_ISSUER_ID and APPLE_KEY (the whole .p8
 # file), from a team key with Admin access in App Store Connect: Apple signs the app itself, and only lets Admins do so.
 # These logs are public, so what Apple's tools say is shown without names.
@@ -11,6 +13,11 @@ name: iPhone app
 
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: [Send to TestFlight, Set up the plans]
   push:
     branches: [claude/ios-app-server]
     paths: [apps/mobile/**, .github/workflows/iphone.yml]
@@ -19,11 +26,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: iphone-${{ github.ref }}-${{ github.event_name }}
+  group: iphone-${{ github.ref }}-${{ github.event_name }}-${{ inputs.what }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   build:
+    if: inputs.what != 'Set up the plans'
     runs-on: macos-26
     timeout-minutes: 90
     defaults:
@@ -78,7 +86,7 @@ jobs:
           compression-level: 0
 
   send:
-    if: github.event_name == 'workflow_dispatch'
+    if: inputs.what == 'Send to TestFlight'
     needs: build
     runs-on: macos-26
     timeout-minutes: 40
@@ -117,3 +125,21 @@ jobs:
             -allowProvisioningUpdates -authenticationKeyPath "$PWD/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > export.log 2>&1 || code=$?
           grep -iE "error|succeeded|failed|uploaded" export.log | sed -E 's/(Apple )?(Distribution|Development): [^("]*/\2: (name hidden) /g; s/[[:alnum:]._%+-]+@[[:alnum:].-]+/(email hidden)/g' | sort -u | head -30
           exit $code
+
+  plans:
+    if: inputs.what == 'Set up the plans'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: app-store
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - env:
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          APPLE_KEY: ${{ secrets.APPLE_KEY }}
+        run: node ops/apple-plans.mjs

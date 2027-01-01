@@ -16,7 +16,7 @@ To point it at another server, set `EXPO_PUBLIC_APP_URL` first. In a browser (`n
 ## Before the first real build
 
 1. The app is under our current Apple team. If it moves to another one, set `APPLE_TEAM_ID` on the server. Apple checks it against `/.well-known/apple-app-site-association`, which saved passwords and the first builds' sign-in use. Sign-in itself comes back on `capybaroar://signed-in` and needs no check.
-2. The Expo project is `sayhallelujah/capybaroar`. For the first build, run `npx eas-cli build --platform ios --profile production --auto-submit` here and sign in to Apple when it asks. Later builds can run without that.
+2. Builds are made on GitHub's Macs (`.github/workflows/iphone.yml`): Actions, iPhone app, Run workflow. The Expo project `sayhallelujah/capybaroar` is only used to deliver alerts.
 3. Put the server part live first. The app can't sign in without it.
 
 ## Where things are
