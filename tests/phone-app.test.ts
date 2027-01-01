@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import * as r from "../apps/mobile/src/lib/rules";
 import { CLIENT_ID, REDIRECT } from "../apps/mobile/src/lib/config";
 import type { Channel, Post } from "../apps/mobile/src/lib/types";
-import { PHONE_CLIENT, PHONE_REDIRECT } from "../src/lib/oauth/rules";
+import { PHONE_CLIENT, PHONE_OLD_REDIRECT, PHONE_REDIRECT } from "../src/lib/oauth/rules";
 import { ALERTS as SERVER_ALERTS } from "../src/lib/mobile/alertRules";
 import { ALERTS } from "../apps/mobile/src/lib/types";
 import { postFields } from "../src/lib/api/input";
@@ -18,7 +18,8 @@ test("the app and the server agree on who the app is", () => {
   assert.deepEqual([CLIENT_ID, REDIRECT, [...ALERTS]], [PHONE_CLIENT, PHONE_REDIRECT, [...SERVER_ALERTS]]);
   const app = JSON.parse(readFileSync(new URL("../apps/mobile/app.json", import.meta.url), "utf8")).expo;
   assert.equal(app.ios.bundleIdentifier, "com.capybaroar.app");
-  assert.ok(app.ios.associatedDomains.includes(`applinks:${new URL(PHONE_REDIRECT).host}`));
+  assert.ok(app.ios.associatedDomains.includes(`applinks:${new URL(PHONE_OLD_REDIRECT).host}`));
+  assert.ok(PHONE_REDIRECT.startsWith(`${app.scheme}://`), "the sign-in window hands this address to the app");
 });
 
 test("days and times follow the workspace's time zone", () => {
@@ -82,7 +83,7 @@ test("a tapped alert opens its screen, and never another workspace's post", () =
 test("sign-in only takes the answer to its own question", () => {
   const u = (q: string, base = REDIRECT) => r.codeFrom(`${base}?${q}`, REDIRECT, "s1");
   assert.deepEqual(u("code=c&state=s1"), { code: "c" });
-  assert.ok("error" in u("code=c&state=other") && "error" in u("code=c&state=s1", "https://evil.example/app/signed-in"));
+  assert.ok("error" in u("code=c&state=other") && "error" in u("code=c&state=s1", "https://evil.example/app/signed-in") && "error" in u("code=c&state=s1", `${REDIRECT}.evil`));
   assert.deepEqual(u("error=access_denied&state=s1"), { error: "" }, "cancelling isn't an error to show");
 });
 

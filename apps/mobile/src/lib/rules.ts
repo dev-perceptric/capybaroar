@@ -192,7 +192,7 @@ export const STATUS: Record<Post["status"], { word: string; tone: "gray" | "yell
 /** The code from the address sign-in ends on, when it's the answer to the question we asked. */
 export function codeFrom(url: string, redirect: string, state: string): { code: string } | { error: string } {
   const u = new URL(url);
-  if (`${u.origin}${u.pathname}` !== redirect || u.searchParams.get("state") !== state) return { error: "That sign-in didn’t match. Please try again." };
+  if (url.split("?")[0] !== redirect || u.searchParams.get("state") !== state) return { error: "That sign-in didn’t match. Please try again." };
   const code = u.searchParams.get("code");
   if (code) return { code };
   return { error: u.searchParams.get("error") === "access_denied" ? "" : "Sign-in didn’t finish. Please try again." };

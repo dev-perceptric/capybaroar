@@ -45,11 +45,11 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
             Connecting an app takes a member role in a workspace. Clients can&rsquo;t connect apps.
           </p>
         )}
-        <div className="rounded-md bg-shell-deep px-3.5 py-3 text-[13px] text-body">
-          {phone
-            ? "You can do in the app what your role and brands let you do here. To sign this iPhone out, use More in the app."
-            : "It can see your channels, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP."}
-        </div>
+        {phone ? null : (
+          <div className="rounded-md bg-shell-deep px-3.5 py-3 text-[13px] text-body">
+            It can see your channels, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP.
+          </div>
+        )}
         <div className="flex gap-2">
           <Button type="submit" name="decision" value="cancel" variant="ghost" className="flex-1 max-sm:h-11">
             Cancel

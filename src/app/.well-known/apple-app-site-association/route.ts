@@ -1,4 +1,4 @@
-import { PHONE_REDIRECT } from "@/lib/oauth/rules";
+import { PHONE_OLD_REDIRECT } from "@/lib/oauth/rules";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export function GET() {
   const team = process.env.APPLE_TEAM_ID?.trim() || TEAM;
   const appID = `${team}.com.capybaroar.app`;
   return Response.json({
-    applinks: { details: [{ appIDs: [appID], components: [{ "/": new URL(PHONE_REDIRECT).pathname }] }] },
+    applinks: { details: [{ appIDs: [appID], components: [{ "/": new URL(PHONE_OLD_REDIRECT).pathname }] }] },
     webcredentials: { apps: [appID] },
   });
 }

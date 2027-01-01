@@ -59,13 +59,15 @@ async function token(form: Record<string, string>): Promise<Session> {
 
 /** Opens our sign-in page. Returns what to show if it didn't work, or null. Signing in again picks another workspace. */
 export async function signIn(): Promise<string | null> {
-  const verifier = random();
-  const state = random();
-  const challenge = b64url(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }));
-  const q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: "code", code_challenge: challenge, code_challenge_method: "S256", state });
   try {
-    const r = await WebBrowser.openAuthSessionAsync(`${APP_URL}/oauth/authorize?${q}`, REDIRECT, { preferUniversalLinks: true });
-    if (r.type !== "success") return null;
+    const verifier = random();
+    const state = random();
+    const challenge = b64url(await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }));
+    const q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: "code", code_challenge: challenge, code_challenge_method: "S256", state });
+    const opened = Date.now();
+    const r = await WebBrowser.openAuthSessionAsync(`${APP_URL}/oauth/authorize?${q}`, REDIRECT);
+    // Nobody closes it this fast: the iPhone didn't open it, and says so only as "cancel".
+    if (r.type !== "success") return Date.now() - opened < 700 ? "The sign-in window didn’t open. Please try again." : null;
     const c = codeFrom(r.url, REDIRECT, state);
     if ("error" in c) return c.error || null;
     const next = await token({ grant_type: "authorization_code", code: c.code, code_verifier: verifier, redirect_uri: REDIRECT });

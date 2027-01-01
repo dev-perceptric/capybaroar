@@ -12,10 +12,12 @@ export const CODE_MINUTES = 10;
 export const MAX_REDIRECTS = 10;
 export const SCOPE = "mcp";
 
-/** Our own iPhone app (065_phone_app.sql). Its id is fixed, and registering makes random ones, so no other app can be
+/** Our own iPhone app (065_phone_app.sql, 066_phone_sign_in.sql). Its id is fixed, and registering makes random ones, so no other app can be
  *  it. Its sign-in also works for clients, and is the only one /api/mobile takes. */
 export const PHONE_CLIENT = "cbc_capybaroar_iphone";
-export const PHONE_REDIRECT = "https://app.capybaroar.com/app/signed-in";
+export const PHONE_REDIRECT = "capybaroar://signed-in";
+/** Where builds up to 1.0.0 (3) come back. */
+export const PHONE_OLD_REDIRECT = "https://app.capybaroar.com/app/signed-in";
 export const isPhoneClient = (clientId: string) => clientId === PHONE_CLIENT;
 export const scopeOf = (clientId: string): "app" | "mcp" => (isPhoneClient(clientId) ? "app" : SCOPE);
 

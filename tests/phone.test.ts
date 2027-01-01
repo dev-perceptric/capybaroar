@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PHONE_CLIENT, PHONE_REDIRECT, cleanRegistration, isPhoneClient, newClientId, redirectMatches, scopeOf } from "../src/lib/oauth/rules";
+import { PHONE_CLIENT, PHONE_OLD_REDIRECT, PHONE_REDIRECT, cleanRegistration, isPhoneClient, newClientId, redirectMatches, redirectProblem, scopeOf } from "../src/lib/oauth/rules";
 import { ALERTS, alertKey, alertPeople, alertWords, cleanEvents, goneTokens, isPushToken, type Member } from "../src/lib/mobile/alertRules";
 import { TOOLS } from "../src/lib/api/mcp";
 import { appleShown } from "../src/lib/signinOptions";
@@ -13,13 +13,14 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 
 test("only our own app is the phone, whatever another app calls itself", () => {
   assert.equal(scopeOf(PHONE_CLIENT), "app");
-  const fake = cleanRegistration({ client_name: "Capybaroar for iPhone", client_id: PHONE_CLIENT, redirect_uris: [PHONE_REDIRECT] });
+  const fake = cleanRegistration({ client_name: "Capybaroar for iPhone", client_id: PHONE_CLIENT, redirect_uris: [PHONE_OLD_REDIRECT] });
   assert.ok(fake.ok && !("id" in fake), "an app can't pick its id");
   for (let i = 0; i < 50; i++) assert.ok(!isPhoneClient(newClientId()));
   assert.equal(scopeOf(newClientId()), "mcp");
   assert.ok(!redirectMatches([PHONE_REDIRECT], `${PHONE_REDIRECT}/x`));
-  const sql = read("supabase/migrations/065_phone_app.sql");
-  assert.ok(sql.includes(`'${PHONE_CLIENT}'`) && sql.includes(`'${PHONE_REDIRECT}'`));
+  const sql = read("supabase/migrations/066_phone_sign_in.sql");
+  assert.ok(sql.includes(`'${PHONE_CLIENT}'`) && sql.includes(`'${PHONE_REDIRECT}'`) && sql.includes(`'${PHONE_OLD_REDIRECT}'`));
+  assert.ok(redirectProblem(PHONE_REDIRECT), "another app can't register it");
 });
 
 test("AI apps and keys can't approve posts", () => {
