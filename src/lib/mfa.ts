@@ -41,14 +41,18 @@ export const verifiedFactors = async (userId: string) => verifiedTotp(await totp
 // Whether someone has an authenticator app, for the check on every page (getCtx in src/lib/session.ts), remembered for
 // a minute in this server so each page doesn't ask Supabase Auth again. Every change here (set up, turned off, a backup
 // code used) forgets it at once; another server picks a change up within the minute.
-const known = new Map<string, { has: boolean; until: number }>();
-export async function hasAuthenticator(userId: string): Promise<boolean> {
+const known = new Map<string, { since: number | null; until: number }>();
+export const hasAuthenticator = async (userId: string): Promise<boolean> => (await authenticatorSince(userId)) !== null;
+
+/** When their oldest authenticator app was added, or null without one. Any sign-in after that passed a code (getCtx). */
+export async function authenticatorSince(userId: string): Promise<number | null> {
   const hit = known.get(userId);
-  if (hit && hit.until > Date.now()) return hit.has;
-  const has = (await verifiedFactors(userId)).length > 0;
+  if (hit && hit.until > Date.now()) return hit.since;
+  const all = await verifiedFactors(userId);
+  const since = all.length ? Math.min(...all.map((f) => Date.parse(f.created_at))) : null;
   if (known.size > 5000) known.clear();
-  known.set(userId, { has, until: Date.now() + 60_000 });
-  return has;
+  known.set(userId, { since, until: Date.now() + 60_000 });
+  return since;
 }
 export const forgetAuthenticator = (userId: string) => void known.delete(userId);
 

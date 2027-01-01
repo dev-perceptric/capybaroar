@@ -8,6 +8,15 @@ export const STATE_PATH = "/integrations/social";
 export const STATE_TTL_MS = 15 * 60 * 1000;
 
 /**
+ * A sign-in started in our iPhone app. Its callback saves nothing: it hands the code, sealed, to the app's own address,
+ * and only the app that started it, signed in as the same person, can finish. So a sign-in link passed to someone else
+ * brings nobody's account into the sender's workspace.
+ */
+export const PHONE_STATE = "phone-";
+export const PHONE_CONNECTED = "capybaroar://connected";
+export const isPhoneState = (state: string | null | undefined): state is string => !!state?.startsWith(PHONE_STATE);
+
+/**
  * Whether a connect request came from another site (a link or form elsewhere). Browsers send Sec-Fetch-Site; older ones
  * don't, so the Referer is checked then. A request with neither (typed or bookmarked) is allowed.
  */

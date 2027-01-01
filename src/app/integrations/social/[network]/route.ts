@@ -2,10 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { adminClient } from "@/lib/supabase/server";
 import { must } from "@/lib/must";
 import { providerOf } from "@/lib/providers";
-import { appUrl, redirectFor, saveAccounts } from "@/lib/channels";
+import { appUrl, saveAccounts } from "@/lib/channels";
+import { exchangeSignIn } from "@/lib/oauthStart";
 import { userClient } from "@/lib/supabase/server";
-import { STATE_COOKIE, STATE_PATH, callbackProblem, linkCallbackProblem, networkError } from "@/lib/oauthState";
-import { open } from "@/lib/crypto";
+import { PHONE_CONNECTED, STATE_COOKIE, STATE_PATH, callbackProblem, isPhoneState, linkCallbackProblem, networkError } from "@/lib/oauthState";
+import { seal } from "@/lib/crypto";
 import { linkSession } from "@/lib/partner";
 import { CONNECT_COOKIE, readConnectCookie } from "@/lib/partnerRules";
 import type { NetworkId } from "@/lib/networks";
@@ -42,6 +43,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const cookieState = request.cookies.get(STATE_COOKIE)?.value ?? null;
   const state = q.get("state") ?? (oauth?.stateless?.() ? cookieState : null);
   const failed = oauth?.problem?.(q) ?? (q.get("error") ? networkError(q.get("error")) : null);
+
+  // Started in our iPhone app, which finishes it itself (src/lib/mobile/connect.ts).
+  const phoneState = q.get("state");
+  if (isPhoneState(phoneState)) {
+    const answer: Record<string, string> = failed ? { error: failed } : code ? { code: seal(code, `phone:${phoneState}`) } : { error: "Sign-in didn't finish" };
+    return new NextResponse(null, { status: 302, headers: { location: `${PHONE_CONNECTED}?${new URLSearchParams({ state: phoneState, ...answer })}`, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+  }
   const db = adminClient();
 
   // A connect link in this browser that started this sign-in.
@@ -80,10 +88,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const p = providerOf(network);
     if (!p?.oauth) return done("This network isn't set up");
     try {
-      // Sealed by the connect route; rows from before sealing hold the values as they are.
-      const kept = (row.input ?? {}) as Record<string, string>;
-      const input = typeof kept.sealed === "string" ? (JSON.parse(open(kept.sealed, `oauth:${st}`)) as Record<string, string>) : kept;
-      const accounts = await p.oauth.exchange({ code: c, verifier: row.verifier ?? "", redirect: redirectFor(network), input });
+      const accounts = await exchangeSignIn({ oauth: p.oauth, network, state: st, code: c, row });
       if (fromLink && accounts.length) {
         // A connect link only adds to its own brand: an account already in another brand of the workspace stays there.
         const { data: taken } = must(await db.from("channels").select("brand_id").eq("workspace_id", row.workspace_id).eq("network", network).in("account_id", accounts.map((a) => a.accountId)));

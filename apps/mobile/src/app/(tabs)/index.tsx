@@ -1,11 +1,9 @@
 import { Image } from "expo-image";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshControl, ScrollView, useWindowDimensions, View } from "react-native";
 import { queries, say, useApprovals, useChannels, useInbox, useMe, usePosts } from "@/lib/api";
-import { APP_URL } from "@/lib/config";
 import { useDecided } from "@/lib/decisions";
 import { setPrefs, usePrefs } from "@/lib/prefs";
 import { alertState, turnOnAlerts } from "@/lib/push";
@@ -71,7 +69,7 @@ export default function Today() {
                 <Section>{t.approve.length ? "Also needs you" : "Needs you"}</Section>
                 <Group>
                   {t.failed.length ? <Row icon={<Square><Icon name="warn" color={c.red} /></Square>} title={failedOne ? "1 post didn’t go out" : `${t.failed.length} posts didn’t go out`} right={<NetworkLogos networks={t.failed.flatMap((p) => p.channels.filter((x) => x.error).map((x) => x.network))} />} onPress={() => (failedOne ? router.push(`/post/${failedOne.id}`) : router.push("/calendar?failed=1"))} /> : null}
-                  {t.reconnect.length ? <Row icon={<Square><Icon name="plug" color={c.red} /></Square>} title={`${count(t.reconnect.length, "account")} to reconnect`} right={<NetworkLogos networks={t.reconnect.map((x) => x.network)} />} onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/channels`).then(() => queries.invalidateQueries({ queryKey: ["channels"] }))} /> : null}
+                  {t.reconnect.length ? <Row icon={<Square><Icon name="plug" color={c.red} /></Square>} title={`${count(t.reconnect.length, "account")} to reconnect`} right={<NetworkLogos networks={t.reconnect.map((x) => x.network)} />} onPress={() => router.push("/accounts")} /> : null}
                   {t.messages ? <Row icon={<Square><Icon name="inbox" /></Square>} title={count(t.messages, "new message")} right={<NetworkLogos networks={t.messageNetworks} />} onPress={() => router.push("/inbox")} /> : null}
                 </Group>
               </Rise>

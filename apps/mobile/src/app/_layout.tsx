@@ -62,6 +62,8 @@ function Screens() {
           <Stack.Screen name="thread" />
           <Stack.Screen name="post/[id]" />
           <Stack.Screen name="alerts" />
+          <Stack.Screen name="accounts" />
+          <Stack.Screen name="connect" options={{ presentation: "modal" }} />
           <Stack.Screen name="new" options={{ presentation: "modal" }} />
           <Stack.Screen name="brands" options={{ presentation: "formSheet", sheetAllowedDetents: [0.5, 1], sheetGrabberVisible: true }} />
           <Stack.Screen name="changes" options={{ presentation: "formSheet", sheetAllowedDetents: [0.6, 1], sheetGrabberVisible: true }} />

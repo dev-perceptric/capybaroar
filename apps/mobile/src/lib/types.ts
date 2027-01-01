@@ -37,6 +37,9 @@ export type Channel = {
   settings: Setting[];
 };
 
+/** A network to connect, and what it asks for (src/lib/mobile/connect.ts). */
+export type Network = { id: string; name: string; kind: "sign_in" | "form" | "web"; fields: { key: string; label: string; placeholder: string | null; secret: boolean; optional: boolean }[]; steps: string[]; open: { label: string; href: string } | null };
+
 export type InboxItem = { id: string; channel_id: string; thread_id: string; kind: "comment" | "reply" | "mention" | "dm"; author_name: string; text: string; url: string | null; created_at: string; from_us: boolean; liked: boolean; hidden: boolean; status: "open" | "done" };
 export type InboxThread = { channel_id: string; thread_id: string; last: InboxItem; count: number; open_count: number };
 export type Inbox = { threads: InboxThread[]; open_count: number };

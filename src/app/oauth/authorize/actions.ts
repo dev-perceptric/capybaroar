@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { hasAuthenticator } from "@/lib/mfa";
 import { getCtx } from "@/lib/session";
 import { appUrl } from "@/lib/channels";
 import { backTo, cleanAuthorize, mcpUrlOf } from "@/lib/oauth/rules";
@@ -20,7 +21,14 @@ export async function decide(form: FormData) {
   const ctx = await getCtx();
   const workspaceId = String(form.get("workspace") ?? "");
   const allowed = await connectableWorkspaces(ctx.userId, ask.clientId);
-  if (!allowed.some((w) => w.id === workspaceId)) throw new Error("Pick a workspace you can use");
+  const chosen = allowed.find((w) => w.id === workspaceId);
+  if (!chosen) throw new Error("Pick a workspace you can use");
+  // getCtx checked the workspace that's open on the web. The one picked here may require two-factor sign-in when that
+  // one doesn't. Anyone with an authenticator app already gave a code (getCtx); without one, they set it up first.
+  if (chosen.requiresMfa && !(await hasAuthenticator(ctx.userId))) {
+    const back = new URLSearchParams(Object.entries({ ...q, pick: workspaceId }).filter((e): e is [string, string] => !!e[1]));
+    redirect(`/mfa/setup?next=${encodeURIComponent(`/oauth/authorize?${back}`)}`);
+  }
   const code = await createCode({ clientId: ask.clientId, workspaceId, userId: ctx.userId, redirectUri: ask.redirectUri, challenge: ask.challenge, resource: ask.resource });
   redirect(backTo(ask.redirectUri, { code, state: ask.state }));
 }

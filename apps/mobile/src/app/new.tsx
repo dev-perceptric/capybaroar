@@ -1,12 +1,10 @@
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { Alert, Platform, ScrollView, TextInput, View } from "react-native";
 import { api, postsChanged, say, useChannels, useMe, usePost } from "@/lib/api";
-import { APP_URL } from "@/lib/config";
-import { count, neededSettings, nextHour, past, problem, toBody, when, type PostForm } from "@/lib/rules";
+import { count, neededSettings, past, problem, startOn, toBody, when, type PostForm } from "@/lib/rules";
 import { toast } from "@/lib/toast";
 import type { Channel, Post } from "@/lib/types";
 import { put, sizeOf } from "@/lib/upload";
@@ -17,26 +15,26 @@ import { radius, space, TOUCH, useColors } from "@/ui/theme";
 import { TimePicker } from "@/ui/TimePicker";
 import { Bar, Button, Empty, Group, inputType, Oops, Press, Row, Screen, Segmented, Square, T, Waiting } from "@/ui/ui";
 
-/** A new post, or ?id= to change one's words and time. */
+/** A new post (on ?day= from the calendar), or ?id= to change one's words and time. */
 export default function New() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, day } = useLocalSearchParams<{ id?: string; day?: string }>();
   const q = usePost(id);
   const me = useMe().data;
   if (id && !q.data) return <Screen bottom top={Platform.OS !== "ios"}><Bar close title="Edit post" />{q.isError ? <Oops text={say(q.error)} retry={() => void q.refetch()} /> : <Waiting />}</Screen>;
-  return <Compose post={id ? q.data : undefined} tz={me?.workspace.timezone ?? "UTC"} />;
+  return <Compose post={id ? q.data : undefined} tz={me?.workspace.timezone ?? "UTC"} day={day} />;
 }
 
 const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 type File = { key: string; uri: string; video: boolean; id: string | null; progress: number; failed: string | null; asset: ImagePicker.ImagePickerAsset };
 
-function Compose({ post, tz }: { post?: Post; tz: string }) {
+function Compose({ post, tz, day }: { post?: Post; tz: string; day?: string }) {
   const router = useRouter();
   const c = useColors();
   const channelsQ = useChannels(true);
   const brandNames = new Map((useMe().data?.brands ?? []).map((b) => [b.id, b.name]));
   const shown = useBrand()?.id ?? null;
   const [text, setText] = useState(post?.text ?? "");
-  const [at, setAt] = useState(() => (post?.publish_at ? new Date(post.publish_at) : nextHour()));
+  const [at, setAt] = useState(() => (post?.publish_at ? new Date(post.publish_at) : startOn(day, tz)));
   const [first] = useState(at.getTime());
   const [queue, setQueue] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
@@ -173,7 +171,7 @@ function Compose({ post, tz }: { post?: Post; tz: string }) {
               <Row icon={tile("user")} title="Accounts" onPress={() => toggle("accounts")} right={<View style={{ flexDirection: "row", gap: 7, alignItems: "center" }}>{chosen.length ? [...new Set(chosen.map((x) => x.network))].slice(0, 4).map((n) => <Logo key={n} network={n} />) : null}<Icon name={open === "accounts" ? "down" : "next"} size={18} color={c.gray} /></View>} />
               {open === "accounts" ? (
                 <View style={{ backgroundColor: c.card, paddingBottom: space.sm }}>
-                  {channelsQ.isPending ? <Waiting /> : channelsQ.isError && !channelsQ.data ? <Oops text={say(channelsQ.error)} retry={() => void channelsQ.refetch()} /> : all.length ? null : <Empty small figure="plug" title="No accounts yet"><Button onPress={() => void WebBrowser.openBrowserAsync(`${APP_URL}/channels`).then(() => channelsQ.refetch())}>Connect on the web</Button></Empty>}
+                  {channelsQ.isPending ? <Waiting /> : channelsQ.isError && !channelsQ.data ? <Oops text={say(channelsQ.error)} retry={() => void channelsQ.refetch()} /> : all.length ? null : <Empty small figure="plug" title="No accounts yet"><Button primary onPress={() => router.push("/connect")}>Connect an account</Button></Empty>}
                   {groups.map((g) => (
                     <View key={g || "none"}>
                       {all.some((x) => groupOf(x) !== g) ? <T kind="label" color="gray" style={{ paddingHorizontal: space.lg, paddingTop: space.md }}>{brandNames.get(g) ?? "No brand"}</T> : null}

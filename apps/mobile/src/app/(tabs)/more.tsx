@@ -40,8 +40,9 @@ export default function More() {
         </Group>
         <Section>Settings</Section>
         <Group>
+          {me && me.role !== "client" ? <Row icon={tile("plug")} title="Connected accounts" onPress={() => router.push("/accounts")} /> : null}
           <Row icon={tile("bell")} title="Alerts" onPress={() => router.push("/alerts")} />
-          <Row icon={tile("user")} title="Account" onPress={() => open(`${APP_URL}/settings?tab=account`)} right={away} />
+          <Row icon={tile("user")} title="Your profile" onPress={() => open(`${APP_URL}/settings?tab=account`)} right={away} />
         </Group>
         <Section>Help</Section>
         <Group>

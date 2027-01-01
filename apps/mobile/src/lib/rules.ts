@@ -16,6 +16,21 @@ export const weekOf = (key: string) => {
   return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
 };
 
+/** The whole weeks, Monday to Sunday, that a day's month touches. */
+export const monthGrid = (key: string): string[][] => {
+  const first = `${key.slice(0, 7)}-01`;
+  const weeks: string[][] = [];
+  for (let d = weekOf(first)[0]!; d.slice(0, 7) <= key.slice(0, 7); d = addDays(d, 7)) weeks.push(weekOf(d));
+  return weeks;
+};
+
+/** The same day some months away, or that month's last day when it's shorter. */
+export const addMonths = (key: string, n: number) => {
+  const [y, m, d] = key.split("-").map(Number) as [number, number, number];
+  const last = new Date(Date.UTC(y, m + n, 0, 12));
+  return `${last.toISOString().slice(0, 8)}${String(Math.min(d, last.getUTCDate())).padStart(2, "0")}`;
+};
+
 const part = (key: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(new Date(`${key}T12:00:00Z`));
 export const monthName = (key: string, today: string) => part(key, key.slice(0, 4) === today.slice(0, 4) ? { month: "long" } : { month: "long", year: "numeric" });
 export const weekday = (key: string, width: "long" | "narrow" = "long") => part(key, { weekday: width });
@@ -60,6 +75,14 @@ export const midSentence = (s: string) => s.replace(/^(Today|Tomorrow)/, (w) => 
 
 /** A picture to show for a file: the small one for a row, the whole one to look at. A video has only its still. */
 export const picture = (m: Post["media"][number] | undefined, big = false) => (!m ? null : m.mime.startsWith("video/") ? (m.preview_url !== m.url ? m.preview_url : null) : m.mime.startsWith("image/") ? (big ? (m.url ?? m.preview_url) : (m.preview_url ?? m.url)) : m.preview_url !== m.url ? m.preview_url : null);
+
+/** What a network's sign-in brought back, when it's the answer to the one we started. */
+export function connectAnswer(url: string, redirect: string, state: string): { code: string } | { error: string } {
+  const q = new URL(url).searchParams;
+  if (url.split("?")[0] !== redirect || q.get("state") !== state) return { error: "That sign-in didn’t match. Please try again." };
+  const code = q.get("code");
+  return code ? { code } : { error: q.get("error") || "Sign-in didn’t finish. Please try again." };
+}
 
 export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -175,6 +198,14 @@ export const toBody = (f: PostForm) => {
 
 /** The next whole hour, at least 30 minutes ahead. */
 export const nextHour = (now = new Date()) => new Date(Math.ceil((now.getTime() + 1800000) / 3600000) * 3600000);
+
+/** When a new post starts: the next whole hour, moved to the day picked on the calendar. */
+export const startOn = (day: string | undefined, tz: string, now = new Date()) => {
+  const at = nextHour(now);
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return at;
+  const off = Math.round((Date.parse(`${day}T12:00:00Z`) - Date.parse(`${dayKey(at, tz)}T12:00:00Z`)) / DAY);
+  return off > 0 ? new Date(at.getTime() + off * DAY) : at;
+};
 
 export const past = (at: Date) => at.getTime() <= Date.now();
 

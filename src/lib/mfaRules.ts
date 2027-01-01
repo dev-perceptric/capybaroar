@@ -176,3 +176,7 @@ export function mfaGate({ aal, verified, required, next }: GateInput): string | 
   if (required && !verified) return `/mfa/setup${next === "/calendar" ? "" : back}`;
   return null;
 }
+
+/** Whether a phone's sign-in to a workspace that requires 2FA must be done again: the person has no authenticator app,
+ *  or signed in on the phone before they had one, so no code was asked. */
+export const phoneNeedsCode = (signedInAt: string, appSince: number | null): boolean => appSince === null || Date.parse(signedInAt) < appSince;

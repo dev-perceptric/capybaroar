@@ -25,7 +25,8 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
   const workspaces = await connectableWorkspaces(ctx.userId, c.ask.clientId);
   const host = new URL(c.ask.redirectUri).host;
   const phone = isPhoneClient(c.ask.clientId);
-  const picked = workspaces.find((w) => w.id === ctx.workspaceId)?.id ?? workspaces[0]?.id;
+  // `pick`: back from setting up two-factor sign-in for the workspace they chose.
+  const picked = (workspaces.find((w) => w.id === q.pick) ?? workspaces.find((w) => w.id === ctx.workspaceId))?.id ?? workspaces[0]?.id;
   return (
     <PublicCard wide title={phone ? "Sign in on your iPhone" : `${client!.name} wants to use Capybaroar`} line={phone ? `Signed in as ${ctx.email}.` : `Signed in as ${ctx.email}. It will send you back to ${host}.`}>
       <form action={decide} className="mt-6 flex flex-col gap-4">

@@ -83,7 +83,7 @@ export function time(v: unknown, what: string): string {
   return new Date(v).toISOString();
 }
 
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 function ids(v: unknown, what: string, max: number): string[] {
   if (!Array.isArray(v)) throw bad(`${what} must be a list of ids`);

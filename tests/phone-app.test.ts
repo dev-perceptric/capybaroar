@@ -3,9 +3,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as r from "../apps/mobile/src/lib/rules";
-import { CLIENT_ID, REDIRECT } from "../apps/mobile/src/lib/config";
+import { CLIENT_ID, CONNECTED, REDIRECT } from "../apps/mobile/src/lib/config";
 import type { Channel, Post } from "../apps/mobile/src/lib/types";
 import { PHONE_CLIENT, PHONE_OLD_REDIRECT, PHONE_REDIRECT } from "../src/lib/oauth/rules";
+import { PHONE_CONNECTED } from "../src/lib/oauthState";
 import { ALERTS as SERVER_ALERTS } from "../src/lib/mobile/alertRules";
 import { ALERTS } from "../apps/mobile/src/lib/types";
 import { postFields } from "../src/lib/api/input";
@@ -116,4 +117,31 @@ test("short times and day titles", () => {
   const now = Date.parse("2027-01-08T12:00:00Z");
   assert.deepEqual(["2027-01-08T12:00:00Z", "2027-01-08T11:48:00Z", "2027-01-08T09:10:00Z", "2027-01-05T12:00:00Z"].map((t) => r.shortAgo(t, now)), ["now", "12 min", "2 h", "3 d"]);
   assert.deepEqual(["2027-01-08", "2027-01-09", "2027-01-10"].map((d) => r.dayTitle(d, "2027-01-08")), ["Today", "Tomorrow", "Sunday, January 10"]);
+});
+
+test("the month on the calendar: whole weeks, and months that follow each other", () => {
+  const jan = r.monthGrid("2027-01-15");
+  assert.deepEqual([jan.length, jan[0]![0], jan.at(-1)![6]], [5, "2026-12-28", "2027-01-31"]);
+  assert.equal(r.monthGrid("2027-02-01").length, 4, "February 2027 is exactly four weeks");
+  assert.equal(r.monthGrid("2027-05-31").length, 6);
+  for (const w of jan) assert.equal(w.length, 7);
+  assert.equal(r.addMonths("2027-01-31", 1), "2027-02-28");
+  assert.equal(r.addMonths("2027-01-01", -1), "2026-12-01");
+  assert.equal(r.addMonths("2026-12-01", 1), "2027-01-01");
+});
+
+test("a post planned from the calendar starts on that day", () => {
+  const now = new Date("2027-01-07T12:10:00Z");
+  assert.equal(r.startOn(undefined, "UTC", now).toISOString(), "2027-01-07T13:00:00.000Z");
+  assert.equal(r.startOn("2027-01-20", "UTC", now).toISOString(), "2027-01-20T13:00:00.000Z");
+  assert.equal(r.startOn("2027-01-02", "UTC", now).toISOString(), "2027-01-07T13:00:00.000Z", "never a day that's gone");
+  assert.equal(r.startOn("nonsense", "UTC", now).toISOString(), "2027-01-07T13:00:00.000Z");
+});
+
+test("connecting only takes the answer to its own question", () => {
+  const u = (q: string, base = CONNECTED) => r.connectAnswer(`${base}?${q}`, CONNECTED, "phone-1");
+  assert.deepEqual(u("state=phone-1&code=c"), { code: "c" });
+  assert.ok("error" in u("state=phone-2&code=c") && "error" in u("state=phone-1&code=c", "capybaroar://other"));
+  assert.deepEqual(u("state=phone-1&error=Sign-in+was+cancelled"), { error: "Sign-in was cancelled" });
+  assert.equal(CONNECTED, PHONE_CONNECTED);
 });

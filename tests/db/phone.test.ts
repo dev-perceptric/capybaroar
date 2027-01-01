@@ -15,6 +15,8 @@ const need = createRequire(import.meta.url);
 const only = need.resolve("server-only");
 need.cache[only] = { id: only, filename: only, loaded: true, exports: {} } as NodeJS.Module;
 
+/** When each person's authenticator app was added, as Supabase Auth would say. */
+const apps = new Map<string, string>();
 /** What Expo was sent, and what it answers. */
 type Message = { to: string; title: string; body: string; data: Record<string, unknown> };
 const expo = { sent: [] as Message[], status: 200, answer: (m: Message[]): object[] => m.map(() => ({ status: "ok" })) };
@@ -31,6 +33,8 @@ globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
   if (url.host !== "db.local") throw new Error(`No network in tests: ${url.host}`);
   if (url.pathname.startsWith("/rest/v1/")) return real(REST + url.pathname.slice(8) + url.search, i);
   if (url.pathname.includes("/upload/sign/")) return reply({ url: `${url.pathname.replace("/storage/v1", "")}?token=up.load` });
+  const factors = /^\/auth\/v1\/admin\/users\/([^/]+)\/factors$/.exec(url.pathname);
+  if (factors) return reply(apps.has(factors[1]!) ? [{ id: "f", factor_type: "totp", status: "verified", created_at: apps.get(factors[1]!) }] : []);
   if (url.pathname.startsWith("/auth/v1/admin/users/")) return reply({ id: url.pathname.split("/").pop(), email: "maya@example.com", user_metadata: { name: "Maya" } });
   return reply({});
 }) as typeof fetch;
@@ -68,6 +72,12 @@ before(async () => {
     reject: await import("../../src/app/api/mobile/posts/[id]/reject/route"),
     uploads: await import("../../src/app/api/mobile/uploads/route"),
     devices: await import("../../src/app/api/mobile/devices/route"),
+    networks: await import("../../src/app/api/mobile/connect/route"),
+    start: await import("../../src/app/api/mobile/connect/[network]/route"),
+    finish: await import("../../src/app/api/mobile/connect/[network]/finish/route"),
+    callback: await import("../../src/app/integrations/social/[network]/route"),
+    providers: await import("../../src/lib/providers"),
+    mfa: await import("../../src/lib/mfa"),
   };
   console.error = () => {};
 });
@@ -246,4 +256,91 @@ test("the hourly cleanup keeps the app's own sign-in", async () => {
   ok(await db().from("oauth_grants").delete().eq("client_id", PHONE).select("id"));
   ok(await db().rpc("prune_limits").select());
   assert.deepEqual(ok<{ id: string }[]>(await db().from("oauth_clients").select("id").in("id", [PHONE, "cbc_unused000000"])), [{ id: PHONE }]);
+});
+
+test("a workspace that requires two-factor sign-in asks for it on the phone too", async () => {
+  const before = await signIn(OWNER);
+  assert.equal((await call(m.me.GET, before.token)).status, 200);
+  ok(await db().from("workspaces").update({ require_mfa: true }).eq("id", ws).select("id"));
+  m.mfa.forgetAuthenticator(OWNER);
+  const shut = await call(m.me.GET, before.token);
+  assert.equal(shut.status, 401, "no authenticator app");
+  assert.match(shut.body.error.message, /two-factor/);
+  // They add an app: the old sign-in never gave a code, a new one did.
+  apps.set(OWNER, new Date(Date.now() + 1000).toISOString());
+  m.mfa.forgetAuthenticator(OWNER);
+  assert.equal((await call(m.me.GET, before.token)).status, 401, "signed in before the app was added");
+  apps.set(OWNER, new Date(Date.now() - 60000).toISOString());
+  m.mfa.forgetAuthenticator(OWNER);
+  assert.equal((await call(m.me.GET, (await signIn(OWNER)).token)).status, 200);
+  apps.clear();
+  m.mfa.forgetAuthenticator(OWNER);
+  // The picker knows which workspaces ask for it.
+  assert.deepEqual((await m.oauth.connectableWorkspaces(OWNER, PHONE)).map((w: { requiresMfa: boolean }) => w.requiresMfa), [true]);
+});
+
+test("connecting an account on the phone: only the person who started it can finish, once", async () => {
+  const { NextRequest } = await import("next/server");
+  const real = m.providers.PROVIDERS.linkedin.oauth;
+  const seen: { code: string; input: Record<string, string> }[] = [];
+  m.providers.PROVIDERS.linkedin.oauth = {
+    configured: () => true,
+    authUrl: ({ state }: { state: string }) => ({ url: `https://network.test/sign-in?state=${state}`, keep: { kept: "yes" } }),
+    exchange: async (o: { code: string; input: Record<string, string> }) => (seen.push(o), [{ accountId: "acc-1", name: "Birch on LinkedIn", accessToken: "t" }]),
+  };
+  const at = async (fn: Route, token: string, network: string, body?: object) => {
+    const res = await fn(new Request("http://app.local/x", { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${token}` }, ...(body ? { body: JSON.stringify(body) } : {}) }), { params: Promise.resolve({ network }) });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- whatever the route answered
+    return { status: res.status, body: (await res.json()) as any };
+  };
+  const back = async (q: Record<string, string>) => new URL((await m.callback.GET(new NextRequest(`http://app.local/integrations/social/linkedin?${new URLSearchParams(q)}`), { params: Promise.resolve({ network: "linkedin" }) })).headers.get("location"));
+  try {
+    const owner = await signIn(OWNER);
+    const list = (await call(m.networks.GET, owner.token)).body.networks as { id: string; kind: string; fields: unknown[]; steps: string[] }[];
+    assert.equal(list.find((n) => n.id === "linkedin")?.kind, "sign_in");
+    assert.ok(list.some((n) => n.id === "bluesky" && n.kind === "form" && n.fields.length === 2 && n.steps.length));
+    assert.ok(list.every((n) => n.id !== "youtube" || n.kind === "web"));
+
+    const started = await at(m.start.POST, owner.token, "linkedin", { brand_id: oak });
+    assert.equal(started.status, 200);
+    const { state, url } = started.body as { state: string; url: string };
+    assert.ok(url.startsWith("https://network.test/") && state.startsWith("phone-"));
+
+    // The callback saves nothing: it hands the code to the app, unreadable.
+    const home = await back({ state, code: "secret-code" });
+    assert.equal(`${home.protocol}//${home.host}`, "capybaroar://connected");
+    assert.ok(!home.href.includes("secret-code"));
+    const code = home.searchParams.get("code")!;
+    assert.equal(seen.length, 0);
+    assert.equal((await back({ state, error: "access_denied" })).searchParams.get("error"), "Sign-in was cancelled");
+
+    // Another person, another state or a code of their own making gets nothing, and doesn't use it up.
+    const editor = await signIn(EDITOR);
+    assert.equal((await at(m.finish.POST, editor.token, "linkedin", { state, code })).status, 400);
+    assert.equal((await at(m.finish.POST, owner.token, "linkedin", { state, code: "secret-code" })).status, 400);
+    assert.equal((await at(m.finish.POST, owner.token, "linkedin", { state: "phone-other", code })).status, 400);
+    assert.equal(seen.length, 0);
+
+    const done = await at(m.finish.POST, owner.token, "linkedin", { state, code });
+    assert.deepEqual([done.status, done.body], [200, { connected: ["Birch on LinkedIn"] }]);
+    assert.equal(seen[0]!.code, "secret-code");
+    assert.deepEqual(seen[0]!.input, { kept: "yes" });
+    const saved = ok<{ brand_id: string; workspace_id: string }>(await db().from("channels").select("brand_id, workspace_id").eq("account_id", "acc-1").single());
+    assert.deepEqual(saved, { brand_id: oak, workspace_id: ws });
+    assert.equal((await at(m.finish.POST, owner.token, "linkedin", { state, code })).status, 400, "a second time");
+
+    // An old one, a client, YouTube and someone else's brand.
+    const late = (await at(m.start.POST, owner.token, "linkedin", {})).body.state as string;
+    ok(await db().from("oauth_states").update({ created_at: new Date(Date.now() - 16 * 60000).toISOString() }).eq("state", late).select("state"));
+    assert.match((await at(m.finish.POST, owner.token, "linkedin", { state: late, code: (await back({ state: late, code: "x" })).searchParams.get("code") })).body.error.message, /expired/);
+    const client = await signIn(CLIENT);
+    assert.equal((await call(m.networks.GET, client.token)).status, 403);
+    assert.equal((await at(m.start.POST, client.token, "linkedin", {})).status, 403);
+    assert.equal((await at(m.start.POST, owner.token, "youtube", {})).status, 404);
+    ok(await db().from("members").update({ brand_ids: [birch] }).eq("user_id", EDITOR).eq("workspace_id", ws).select("user_id"));
+    assert.equal((await at(m.start.POST, editor.token, "linkedin", { brand_id: oak })).status, 404);
+    assert.match((await at(m.start.POST, owner.token, "bluesky", { values: { handle: "birch" } })).body.error.message, /Enter app password/);
+  } finally {
+    m.providers.PROVIDERS.linkedin.oauth = real;
+  }
 });

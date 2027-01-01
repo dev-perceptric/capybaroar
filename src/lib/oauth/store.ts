@@ -7,6 +7,8 @@ import { hashToken } from "../crypto";
 import { ApiError } from "../api/input";
 import type { ApiCtx } from "../api/types";
 import { record } from "../auditActor";
+import { authenticatorSince } from "../mfa";
+import { phoneNeedsCode } from "../mfaRules";
 import type { Role } from "../session";
 import { ACCESS_SECONDS, CODE_MINUTES, REFRESH_DAYS, isAccessToken, isPhoneClient, scopeOf, newAccessToken, newClientId, newCode, newRefreshToken, pkceOk, redirectMatches } from "./rules";
 
@@ -35,11 +37,11 @@ export async function getClient(id: string): Promise<{ id: string; name: string;
 }
 
 /** The workspaces this person may connect an app to: every one they're in. As a client, only to our iPhone app. */
-export async function connectableWorkspaces(userId: string, clientId: string): Promise<{ id: string; name: string }[]> {
-  let q = adminClient().from("members").select("workspace_id, role, workspaces(name)").eq("user_id", userId);
+export async function connectableWorkspaces(userId: string, clientId: string): Promise<{ id: string; name: string; requiresMfa: boolean }[]> {
+  let q = adminClient().from("members").select("workspace_id, role, workspaces(name, require_mfa)").eq("user_id", userId);
   if (!isPhoneClient(clientId)) q = q.neq("role", "client");
   const { data } = must(await q.order("created_at"));
-  return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name }));
+  return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string; require_mfa: boolean | null } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name, requiresMfa: Boolean(r.workspaces.require_mfa) }));
 }
 
 export async function createCode(a: { clientId: string; workspaceId: string; userId: string; redirectUri: string; challenge: string; resource: string | null }): Promise<string> {
@@ -160,19 +162,26 @@ export type TokenCtx = Omit<ApiCtx, "role" | "via"> & { role: Role; grantId: str
 export async function tokenCtx(token: string): Promise<TokenCtx> {
   if (!isAccessToken(token)) throw unauthorized("Connect again");
   const db = adminClient();
-  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(client_id, workspace_id, user_id, revoked_at, last_used_at)").eq("access_hash", hashToken(token)).maybeSingle();
+  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(client_id, workspace_id, user_id, created_at, revoked_at, last_used_at)").eq("access_hash", hashToken(token)).maybeSingle();
   if (error) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
-  const g = t?.oauth_grants as unknown as { client_id: string; workspace_id: string; user_id: string; revoked_at: string | null; last_used_at: string | null } | null;
+  const g = t?.oauth_grants as unknown as { client_id: string; workspace_id: string; user_id: string; created_at: string; revoked_at: string | null; last_used_at: string | null } | null;
   if (!t || !g || g.revoked_at) throw unauthorized("This connection was removed. Connect again.");
   if (new Date(t.access_expires_at as string).getTime() < Date.now()) throw unauthorized("The access token expired");
-  const { data: m, error: e2 } = await db.from("members").select("role, brand_ids, workspaces(name, timezone)").eq("workspace_id", g.workspace_id).eq("user_id", g.user_id).maybeSingle();
+  const { data: m, error: e2 } = await db.from("members").select("role, brand_ids, workspaces(name, timezone, require_mfa)").eq("workspace_id", g.workspace_id).eq("user_id", g.user_id).maybeSingle();
   if (e2) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
   if (!m) throw unauthorized("You're no longer in this workspace");
   const role = m.role as Role;
+  const ws = m.workspaces as unknown as { name: string; timezone: string; require_mfa: boolean | null };
+  // The phone is a person's own session, so a workspace's two-factor rule holds there as it does on the web.
+  if (isPhoneClient(g.client_id) && ws.require_mfa) {
+    const since = await authenticatorSince(g.user_id).catch(() => {
+      throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
+    });
+    if (phoneNeedsCode(g.created_at, since)) throw unauthorized(`${ws.name} requires two-factor sign-in. Sign in again.`);
+  }
   if (!g.last_used_at || Date.now() - new Date(g.last_used_at).getTime() > 60000) {
     void db.from("oauth_grants").update({ last_used_at: new Date().toISOString() }).eq("id", t.grant_id).then(() => undefined, () => undefined);
   }
-  const ws = m.workspaces as unknown as { name: string; timezone: string };
   setTenant(g.workspace_id);
   return {
     keyId: `oauth:${t.grant_id}`,

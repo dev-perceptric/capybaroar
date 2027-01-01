@@ -2,26 +2,19 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import { isPaused } from "@/lib/networks";
 import { managerCtx, writerCtx } from "@/lib/session";
 import { adminClient } from "@/lib/supabase/server";
 import { must } from "@/lib/must";
-import { saveAccounts } from "@/lib/channels";
+import { connectForm } from "@/lib/connectForm";
 import { disconnectChannel } from "@/lib/workspaceDelete";
 import { getBrandCtx, homeBrand, mayUseBrand, moveChannel } from "@/lib/brands";
-import { providerOf } from "@/lib/providers";
-import type { NetworkId } from "@/lib/networks";
 
 /** Connect a network that uses a form (Bluesky, Telegram, Discord). */
 export async function connectWithForm(network: string, values: Record<string, string>): Promise<{ error?: string }> {
   const ctx = await getBrandCtx();
   if (ctx.role === "client") return { error: "Clients can't connect channels" };
-  const p = providerOf(network);
-  if (!p?.form?.configured() || isPaused(network)) return { error: "This network isn't set up" };
-  for (const f of p.form.fields) if (!f.optional && !values[f.key]?.trim()) return { error: `Enter ${f.label.toLowerCase()}` };
   try {
-    const accounts = await p.form.connect(Object.fromEntries(p.form.fields.map((f) => [f.key, (values[f.key] ?? "").trim()])));
-    await saveAccounts(ctx.workspaceId, network as NetworkId, accounts, homeBrand(ctx));
+    await connectForm({ workspaceId: ctx.workspaceId, network, brandId: homeBrand(ctx), values });
   } catch (e) {
     unstable_rethrow(e);
     return { error: e instanceof Error ? e.message : String(e) };
