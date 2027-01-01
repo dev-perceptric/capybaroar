@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 const PORT = process.env.TEST_PG_PORT ?? "55997";
 const psql = (db: string) => `psql -h 127.0.0.1 -p ${PORT} -U postgres -d ${db}`;
 const DB = `migrate_${process.pid}`;
+const STUDIO = `studio_${process.pid}`;
 let dir = "";
 const q = (sql: string, db = DB) => {
   const r = spawnSync("psql", [...psql(db).split(" ").slice(1), "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", sql], { encoding: "utf8" });
@@ -31,10 +32,16 @@ before(() => {
   assert.equal(copy.status, 0, copy.stderr);
   q("drop function public.credit_settle(uuid, text, int, text, uuid)");
   q("drop function public.x_take(uuid, uuid, int, int); drop table public.x_posts");
+  q("drop function public.claim_push_alerts(int); drop table public.push_alerts, public.push_devices");
   q("create or replace function public.schema_version() returns int language sql immutable as 'select 62'");
+  // As on the live server: what Studio made belongs to a role that isn't a superuser, and older things, like
+  // prune_limits(), to another one. A new file can't replace those.
+  q(`create role ${STUDIO} bypassrls; grant usage, create on schema public to ${STUDIO}; grant usage on schema auth to ${STUDIO}; grant all on all tables in schema public to ${STUDIO}; grant references on auth.users to ${STUDIO}; grant anon, authenticated, service_role to ${STUDIO}`);
+  q(`do $d$ declare f regprocedure; begin for f in select oid from pg_proc where pronamespace = 'public'::regnamespace and proname <> 'prune_limits' and prokind = 'f' loop execute format('alter function %s owner to ${STUDIO}', f); end loop; end $d$`);
 });
 after(() => {
   q(`drop database if exists ${DB} with (force)`, "postgres");
+  q(`drop role if exists ${STUDIO}`, "postgres");
   rmSync(dir, { recursive: true, force: true });
 });
 

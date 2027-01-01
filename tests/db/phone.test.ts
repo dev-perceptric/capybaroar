@@ -242,7 +242,6 @@ test("when Expo is down, the alert is sent later", async () => {
 
 test("the hourly cleanup keeps the app's own sign-in", async () => {
   const old = new Date(Date.now() - 30 * 86400000).toISOString();
-  ok(await db().from("oauth_clients").update({ created_at: old }).eq("id", PHONE).select("id"));
   ok(await db().from("oauth_clients").upsert({ id: "cbc_unused000000", name: "x", redirect_uris: ["https://x.example.com"], created_at: old }).select("id"));
   ok(await db().from("oauth_grants").delete().eq("client_id", PHONE).select("id"));
   ok(await db().rpc("prune_limits").select());

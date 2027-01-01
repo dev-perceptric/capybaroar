@@ -2,23 +2,10 @@
 -- Only the server reads these tables. Running it again changes nothing.
 
 -- Our own app, so it's here instead of registering itself. The id and address are in src/lib/oauth/rules.ts.
-insert into public.oauth_clients (id, name, redirect_uris)
-values ('cbc_capybaroar_iphone', 'Capybaroar for iPhone', array['https://app.capybaroar.com/app/signed-in'])
-on conflict (id) do update set name = excluded.name, redirect_uris = excluded.redirect_uris;
-
--- As in 032, but the iPhone app stays even while nobody is signed in to it.
-create or replace function public.prune_limits() returns void
-language sql security definer set search_path = public as $$
-  delete from public.rate_counts where window_start < now() - interval '2 days';
-  delete from public.oauth_clients c
-  where c.created_at < now() - interval '7 days'
-    and c.id <> 'cbc_capybaroar_iphone'
-    and not exists (select 1 from public.oauth_grants g where g.client_id = c.id)
-    and not exists (select 1 from public.oauth_codes k where k.client_id = c.id and k.expires_at > now());
-  delete from public.oauth_codes where expires_at < now() - interval '1 day';
-$$;
-revoke all on function public.prune_limits() from public, anon, authenticated;
-grant execute on function public.prune_limits() to service_role;
+-- prune_limits() (032) deletes apps nobody is signed in to once they're a week old. This date keeps ours.
+insert into public.oauth_clients (id, name, redirect_uris, created_at)
+values ('cbc_capybaroar_iphone', 'Capybaroar for iPhone', array['https://app.capybaroar.com/app/signed-in'], '9999-01-01')
+on conflict (id) do update set name = excluded.name, redirect_uris = excluded.redirect_uris, created_at = excluded.created_at;
 
 -- A phone signed in to a workspace. It belongs to its sign-in (oauth_grants), so signing out stops its alerts.
 -- events: the alerts this phone wants.
