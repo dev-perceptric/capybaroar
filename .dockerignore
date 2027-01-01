@@ -5,6 +5,7 @@ node_modules
 # The Claude plugin's skills are served at /.well-known/agent-skills.
 !claude-plugin/skills/**/SKILL.md
 .env*
+apps
 capy/previews
 motion-bundle
 .motion-public

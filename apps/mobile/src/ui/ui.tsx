@@ -1,0 +1,186 @@
+import { Image } from "expo-image";
+import { useRouter } from "expo-router";
+import type { ReactNode } from "react";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type AccessibilityRole, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { count, picture, STATUS, titleOf, when } from "@/lib/rules";
+import type { Post } from "@/lib/types";
+import { Icon, Logo, type IconName } from "./icons";
+import { font, radius, space, TOUCH, useColors, type Colors } from "./theme";
+
+const TYPE = {
+  title: { fontFamily: font.title, fontSize: 34, lineHeight: 38, letterSpacing: -0.8 },
+  head: { fontFamily: font.strong, fontSize: 20, lineHeight: 26, letterSpacing: -0.2 },
+  strong: { fontFamily: font.strong, fontSize: 16, lineHeight: 21 },
+  medium: { fontFamily: font.medium, fontSize: 16, lineHeight: 21 },
+  body: { fontFamily: font.body, fontSize: 17, lineHeight: 25 },
+  small: { fontFamily: font.body, fontSize: 14, lineHeight: 19 },
+  label: { fontFamily: font.strong, fontSize: 15, lineHeight: 20 },
+  mono: { fontFamily: font.mono, fontSize: 13, lineHeight: 18 },
+} satisfies Record<string, TextStyle>;
+
+/** Words. They grow with the phone's text size. */
+export function T({ kind = "body", color = "ink", style, ...p }: TextProps & { kind?: keyof typeof TYPE; color?: keyof Colors }) {
+  const c = useColors();
+  return <Text {...p} accessibilityRole={p.accessibilityRole ?? (kind === "title" ? "header" : undefined)} maxFontSizeMultiplier={kind === "title" ? 1.6 : 2.2} style={[TYPE[kind], { color: c[color] }, style]} />;
+}
+/** The same type for a TextInput. */
+export const inputType = TYPE.body;
+
+/** Something to press: it shrinks a little on iPhone and ripples on Android. */
+export function Press({ onPress, label, children, style, disabled, role = "button", selected, hint }: { onPress?: () => void; label?: string; children: ReactNode; style?: StyleProp<ViewStyle>; disabled?: boolean; role?: AccessibilityRole; selected?: boolean; hint?: string }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole={role}
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ disabled: !!disabled, ...(selected === undefined ? {} : { selected, checked: selected }) }}
+      android_ripple={{ color: "rgba(128,128,128,0.2)" }}
+      style={({ pressed }) => [style, { opacity: disabled ? 0.45 : pressed && Platform.OS !== "android" ? 0.75 : 1 }]}
+    >
+      {children}
+    </Pressable>
+  );
+}
+
+export function Button({ children, onPress, primary, busy, disabled, style }: { children: string; onPress: () => void; primary?: boolean; busy?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
+  const c = useColors();
+  return (
+    <Press onPress={onPress} disabled={disabled || busy} label={children} style={[s.button, { backgroundColor: primary ? c.ink : c.card, borderColor: primary ? c.ink : c.line }, style]}>
+      {busy ? <ActivityIndicator color={primary ? c.onInk : c.ink} /> : <T kind="strong" color={primary ? "onInk" : "ink"} style={{ textAlign: "center" }}>{children}</T>}
+    </Press>
+  );
+}
+
+export function IconButton({ name, label, onPress, filled, color, disabled }: { name: IconName; label: string; onPress: () => void; filled?: boolean; color?: string; disabled?: boolean }) {
+  const c = useColors();
+  return (
+    <Press onPress={onPress} label={label} disabled={disabled} style={[s.iconButton, filled && { backgroundColor: c.well }]}>
+      <Icon name={name} color={color} />
+    </Press>
+  );
+}
+
+/** The top of a screen you went into: back, a title, and one thing on the right. */
+export function Bar({ title, right, left, close }: { title?: string; right?: ReactNode; left?: ReactNode; close?: boolean }) {
+  const router = useRouter();
+  const go = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  return (
+    <View style={s.bar}>
+      <View style={s.barSide}>{left ?? <IconButton name={close ? "close" : "back"} label={close ? "Close" : "Back"} onPress={go} />}</View>
+      <T kind="strong" numberOfLines={1} accessibilityRole="header" style={{ flexShrink: 1, textAlign: "center" }}>{title}</T>
+      <View style={[s.barSide, { alignItems: "flex-end" }]}>{right}</View>
+    </View>
+  );
+}
+
+export function Screen({ children, bottom, top = true }: { children: ReactNode; bottom?: boolean; top?: boolean }) {
+  const c = useColors();
+  const i = useSafeAreaInsets();
+  return <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: top ? i.top : 0, paddingBottom: bottom ? i.bottom : 0 }}>{children}</View>;
+}
+
+/** A row that opens something, or only shows it. */
+export function Row({ icon, title, sub, onPress, right, line = true, hot, lines = 1 }: { icon?: ReactNode; title: string; sub?: ReactNode; onPress?: () => void; right?: ReactNode; line?: boolean; hot?: boolean; lines?: number }) {
+  const c = useColors();
+  const inside = (
+    <>
+      {icon}
+      <View style={{ flex: 1, gap: 1 }}>
+        <T kind="strong" numberOfLines={lines}>{title}</T>
+        {typeof sub === "string" ? <T kind="small" color="gray" numberOfLines={2}>{sub}</T> : sub}
+      </View>
+      {right ?? (onPress ? <Icon name="next" size={18} color={c.gray} /> : null)}
+    </>
+  );
+  const style = [s.row, line && { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line }, hot && { backgroundColor: c.soft }];
+  return onPress ? <Press onPress={onPress} style={style}>{inside}</Press> : <View style={style}>{inside}</View>;
+}
+
+/** The square a row's icon sits in. */
+export const Square = ({ children }: { children: ReactNode }) => {
+  const c = useColors();
+  return <View style={[s.thumb, s.center, { backgroundColor: c.well }]}>{children}</View>;
+};
+
+export function Thumb({ post, size = 44 }: { post: Pick<Post, "media">; size?: number }) {
+  const c = useColors();
+  const m = post.media[0];
+  const src = picture(m);
+  return src ? (
+    <Image source={src} style={{ width: size, height: size, borderRadius: radius.sm, backgroundColor: c.well }} contentFit="cover" accessibilityLabel={m?.alt ?? undefined} recyclingKey={m?.id} />
+  ) : (
+    <View style={[s.center, { width: size, height: size, borderRadius: radius.sm, backgroundColor: c.well }]}>
+      <Icon name={m ? "photo" : "more"} size={20} color={c.gray} />
+    </View>
+  );
+}
+
+const networksOf = (p: Post) => [...new Set(p.channels.map((ch) => ch.network))];
+export function Logos({ post, max = 3 }: { post: Post; max?: number }) {
+  const all = networksOf(post);
+  return (
+    <View style={{ flexDirection: "row", gap: 6, alignItems: "center" }} accessible accessibilityLabel={count(post.channels.length, "account")}>
+      {all.slice(0, max).map((n) => <Logo key={n} network={n} />)}
+      {all.length > max ? <T kind="mono" color="gray">+{all.length - max}</T> : null}
+    </View>
+  );
+}
+
+/** A square mark and a word. */
+export function State({ status, after }: { status: Post["status"]; after?: string }) {
+  const c = useColors();
+  const { word, tone } = STATUS[status];
+  const color = { gray: c.idle, yellow: c.signal, green: c.green, red: c.red }[tone];
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+      <View style={{ width: 8, height: 8, backgroundColor: color, borderWidth: tone === "yellow" ? StyleSheet.hairlineWidth : 0, borderColor: c.mark }} />
+      <T kind="small" color="gray" style={{ flexShrink: 1 }}>{after ? `${word}, ${after}` : word}</T>
+    </View>
+  );
+}
+
+export function PostRow({ post, tz, onPress, state }: { post: Post; tz: string; onPress: () => void; state?: string }) {
+  return <Row icon={<Thumb post={post} size={state === undefined ? 44 : 50} />} title={titleOf(post)} sub={state === undefined ? (post.publish_at ? when(post.publish_at, tz) : "No time yet") : <State status={post.status} after={state} />} onPress={onPress} right={<Logos post={post} />} hot={post.status === "review"} line={state !== undefined} />;
+}
+
+/** While reading, when it failed (with a way to try again), or nothing there. */
+export function Waiting() {
+  return <View style={[s.center, { paddingVertical: 48 }]}><ActivityIndicator accessibilityLabel="Loading" /></View>;
+}
+export function Oops({ text, retry }: { text: string; retry: () => void }) {
+  return (
+    <View style={{ padding: space.xl, gap: space.md, alignItems: "flex-start" }}>
+      <T accessibilityRole="alert">{text}</T>
+      <Button onPress={retry}>Try again</Button>
+    </View>
+  );
+}
+export const Section = ({ children }: { children: string }) => <T kind="label" accessibilityRole="header" style={{ marginTop: space.xxl, marginBottom: space.xs, paddingHorizontal: space.xl }}>{children}</T>;
+
+/** Two or three choices side by side. */
+export function Segmented<V extends string>({ options, value, onChange }: { options: { value: V; label: string }[]; value: V; onChange: (v: V) => void }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: "row", backgroundColor: c.well, borderRadius: radius.md, padding: 3 }} accessibilityRole="tablist">
+      {options.map((o) => (
+        <Press key={o.value} role="tab" selected={o.value === value} label={o.label} onPress={() => onChange(o.value)} style={[s.segment, o.value === value && { backgroundColor: c.card }]}>
+          <T kind="label" color={o.value === value ? "ink" : "gray"}>{o.label}</T>
+        </Press>
+      ))}
+    </View>
+  );
+}
+
+export const s = StyleSheet.create({
+  center: { alignItems: "center", justifyContent: "center" },
+  button: { minHeight: 50, paddingVertical: space.md, paddingHorizontal: space.xl, borderRadius: radius.pill, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  iconButton: { width: TOUCH, height: TOUCH, borderRadius: TOUCH / 2, alignItems: "center", justifyContent: "center" },
+  bar: { flexDirection: "row", alignItems: "center", minHeight: 48, paddingHorizontal: space.sm, gap: space.sm },
+  barSide: { flex: 1, flexBasis: 0, minWidth: TOUCH, alignItems: "flex-start" },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 62, paddingVertical: 10, paddingHorizontal: space.xl },
+  thumb: { width: TOUCH, height: TOUCH, borderRadius: radius.sm },
+  segment: { flex: 1, minHeight: 38, alignItems: "center", justifyContent: "center", borderRadius: 9 },
+});

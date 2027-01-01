@@ -1,6 +1,6 @@
 # Capybaroar for iPhone: plan
 
-Status: waiting for approval. Nothing is built yet.
+Status: approved. The server part and the app (`apps/mobile`) are built and not live. Still open: Apple and Expo accounts, a test on a real iPhone, paying in the app, and hiding or reporting a message in the Inbox.
 
 ## What it's for
 

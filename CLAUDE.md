@@ -32,6 +32,7 @@ Schedule posts to every social channel from one calendar. Our own code on the Om
 ## API and MCP
 - The REST API (`/api/v1`) and the MCP server (`/api/mcp`, and `/api/mcp/<key>` for apps that take only a link) run the same actions (`src/lib/api/ops.ts`). Add a feature to both or to neither.
 - The one exception is `/api/mobile`, for our own iPhone app and its sign-in only: approving posts, a client's calendar, uploads from the phone and alerts (`src/lib/mobile`). Approving stays out of the API and MCP on purpose, so an AI app can't approve a post a person was asked to check.
+- The iPhone app is `apps/mobile` (Expo, its own package.json; see its README). It uses `/api/v1` and `/api/mobile`, its rules are tested in `tests/phone-app.test.ts`, and the web build leaves the folder out.
 - Every write goes through `savePost`, so the API keeps the app's checks: limits, settings, media, plan, brands and approvals.
 - Keys (`009_api.sql`) are stored as a hash, shown once, and act as the person who made them, checked on every request. 120 requests a minute per key.
 - Input is checked in `src/lib/api/input.ts` and the protocol in `src/lib/api/mcp.ts`, both pure and covered by `tests/api.test.ts`.

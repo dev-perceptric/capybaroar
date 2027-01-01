@@ -1,0 +1,39 @@
+# Capybaroar for iPhone
+
+The phone app for approving posts, answering messages, checking the calendar and making a quick post. It's built with Expo and talks to the same server as the web app.
+
+## Run it
+
+You need a Mac with Xcode 26.4 or newer, or an Expo account to build in the cloud.
+
+```bash
+npm install
+npx expo run:ios
+```
+
+To point it at another server, set `EXPO_PUBLIC_APP_URL` first. In a browser (`npx expo start --web`) you can check how screens look. Alerts, the secure store and the iPhone's time picker only work on a phone.
+
+## Before the first real build
+
+1. Join the Apple Developer Program as the company, then set `APPLE_TEAM_ID` on the server. Sign-in comes back to the app through `https://app.capybaroar.com/app/signed-in`, and Apple checks that address against the team.
+2. Make an Expo account and run `npx eas init` here. Alerts need the project id it adds to `app.json`.
+3. Put the server part live first. The app can't sign in without it.
+
+## Where things are
+
+| Folder | What's in it |
+|---|---|
+| `src/app` | One file for each screen |
+| `src/ui` | Colors, type, icons and shared parts |
+| `src/lib/rules.ts` | The app's rules without the phone, tested in `tests/phone-app.test.ts` |
+| `src/lib` | Sign-in, calls to the server, uploads and alerts |
+
+Check the code with `npm run typecheck` here, and `npm run lint` and `npm test` from the top folder.
+
+## Good to know
+
+- An approval waits 5 seconds on the phone before it's sent, so Undo never has to take back a scheduled post.
+- Posts that also go to YouTube are changed and approved on the web.
+- A suggested reply uses AI credits, so the app only asks for one when someone taps the button.
+
+**Running cost:** Apple's membership is $99 a year, about $8 a month, with 50 teams or 500. Expo's free plan should cover 50 teams, and 500 teams may need the paid plan at about $19 a month. Check current prices before you build.
