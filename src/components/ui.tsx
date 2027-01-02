@@ -7,7 +7,7 @@ import { Hairline, type FigureName } from "./Hairline";
 import { HoverTip, Tip, useTip } from "./Floating";
 import { PixelField } from "./PixelField";
 
-import { fmtDate, fmtDateTime } from "@/lib/format";
+import { fmtDate } from "@/lib/format";
 
 // The app's shared parts, in the homepage's language: ruled pages with serif titles, white cards on a hairline ring,
 // ink pills that turn yellow, square state marks with mono words. Yellow (`signal`) is the one
@@ -44,12 +44,6 @@ export function useLoad<T>(fn: () => Promise<T>, key: string) {
   return { data, error, reload, set: setData };
 }
 
-/** Throw a Supabase error so useLoad shows it. */
-export function must<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
-
 export function timeAgo(iso: string | null) {
   if (!iso) return "—";
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -59,10 +53,6 @@ export function timeAgo(iso: string | null) {
     s < 60 ? "just now" : s < 3600 ? `${Math.round(s / 60)}m`: s < 86400 ? `${Math.round(s / 3600)}h`: s < 86400 * 30 ? `${Math.round(s / 86400)}d`: fmtDate(iso);
   if (text === "just now" || text.includes(" ")) return text;
   return future ? `in ${text}`: `${text} ago`;
-}
-
-export function when(iso: string) {
-  return fmtDateTime(iso);
 }
 
 /**
@@ -258,33 +248,10 @@ export function Empty({ title, children, figure = "loupe", action, compact = fal
   );
 }
 
-/** A small "i" with a tooltip that wraps, for a short recommendation next to a setting. */
-export function Hint({ text, align = "center" }: { text: string; align?: "center" | "end" }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const tip = useTip(0);
-  return (
-    <span ref={ref} {...tip.handlers} tabIndex={0} aria-label={text} className="relative inline-flex size-4 shrink-0 cursor-help items-center justify-center text-faint outline-none hover:text-ink focus-visible:text-ink">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v5M12 8h.01" />
-      </svg>
-      {tip.on ? <Tip anchor={ref} text={text} placement={align === "end" ? "top-end" : "top"} wrap /> : null}
-    </span>
-  );
-}
-
 /** A real error, in a soft red box with a red edge. */
 export function ErrorNote({ message, className = "" }: { message: string; className?: string }) {
   return message ? (
     <p role="alert" className={`rounded-md bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger shadow-[inset_3px_0_0_var(--red-9)] ${className}`}>
-      {message}
-    </p>
-  ) : null;
-}
-
-export function Notice({ message, className = "" }: { message: string; className?: string }) {
-  return message ? (
-    <p role="status" className={`rounded-md bg-success-soft px-3.5 py-2.5 text-[14px] text-success shadow-[inset_3px_0_0_var(--green-9)] ${className}`}>
       {message}
     </p>
   ) : null;
@@ -608,14 +575,6 @@ export function Th({ icon, children, className = "" }: { icon?: React.ReactNode;
   );
 }
 
-export function Td({ children, className = "", ...rest }: React.TdHTMLAttributes<HTMLTableCellElement> & { children: React.ReactNode; className?: string }) {
-  return (
-    <td {...rest} className={`border-b border-line-light px-3 py-2 text-[14px] ${className}`}>
-      {children}
-    </td>
-  );
-}
-
 export type StatCard = { label: string; icon?: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; tone?: "red" | "green" | "amber" };
 
 /** The key numbers on a screen: one ruled strip, each cell a label, a big serif number and an optional line under it. */
@@ -649,10 +608,6 @@ export function Meter({ value, tone, size = 6, label, className = "" }: { value:
       style={{ "--on": v, "--size": `${size}px`, ...(tone ? { "--tone": `var(--${tone === "amber" ? "orange" : tone}-9)` } : {}) } as React.CSSProperties}
     />
   );
-}
-
-export function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-panel px-1 py-0.5 font-mono text-[11px] leading-none text-muted shadow-chip">{children}</kbd>;
 }
 
 /** A square button that is only an icon. The label shows as a tooltip on hover and keyboard focus, and is read by screen readers. */

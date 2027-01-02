@@ -152,10 +152,6 @@ def render_chart(spec):
     return KINDS[spec['type']](spec)
 
 
-# Network text limits from the app (src/lib/networks.ts), the one set of platform numbers the glossary may chart as fact.
-LIMITS = [('Facebook', 63206), ('YouTube description', 5000), ('LinkedIn', 3000), ('Instagram', 2200), ('TikTok', 2200), ('Discord', 2000),
-          ('Google Business Profile', 1500), ('Threads', 500), ('Pinterest description', 500), ('Mastodon', 500), ('Bluesky', 300), ('X', 280)]
-
 CHART_JS = '''<script>(function(){var t=document.createElement('div');t.className='ch-tip';t.hidden=true;document.body.appendChild(t);
 function show(e){var m=e.target.closest('[data-tip]');if(!m){t.hidden=true;return}t.textContent=m.getAttribute('data-tip');t.hidden=false;
 var r=m.getBoundingClientRect();t.style.left=Math.min(innerWidth-t.offsetWidth-8,Math.max(8,r.left+r.width/2-t.offsetWidth/2))+'px';t.style.top=(r.top+scrollY-t.offsetHeight-8)+'px'}

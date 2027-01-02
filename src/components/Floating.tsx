@@ -236,19 +236,3 @@ export function HoverTip({ text, placement = "bottom", wrap, delay = 300, classN
     </>
   );
 }
-
-/** A popup that opens from the box it's written in (a `relative` wrapper around its trigger). */
-export function FloatingHere(props: Omit<Props, "anchor">) {
-  const { mark, anchor } = useParentAnchor();
-  return (
-    <>
-      <span ref={mark} hidden />
-      <Floating anchor={anchor} {...props} />
-    </>
-  );
-}
-
-/** Draws its children on <body>, above every box: for popups that place themselves with `position: fixed`. */
-export function OnTop({ children }: { children: React.ReactNode }) {
-  return typeof document === "undefined" ? null : createPortal(children, document.body);
-}

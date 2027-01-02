@@ -81,10 +81,6 @@ def heads(fm, b):
             if not toks(q) & (topic | kw): W.append(f'FAQ question does not name the topic: "{q}"')
     return E, W
 
-def body_plain(b):
-    b = re.sub(r'^::(?:code)\b.*?^::end$', '', b, flags=re.S | re.M)
-    return b
-
 def check(slug):
     E, W = [], []
     t = read(os.path.join(LF, slug + '.md'))
@@ -167,7 +163,6 @@ def check(slug):
     if re.search(r'''!(?=[\s"”')*]|$)''', b): E.append('exclamation point: ' + re.search(r'''.{0,30}!(?=[\s"”')*]|$)''', b)[0])
     caps = [x for x in re.findall(r'\b[A-Z]{5,}\b', prose) if x not in ('TIKTOK', 'LINKEDIN', 'HTTPS', 'MRR', 'JSON', 'OAUTH', 'ISPOR', 'CORS', 'BLUF', 'SMART')]
     if caps: W.append('all caps: ' + ', '.join(sorted(set(caps))))
-    opens = [p.split()[0] for p in re.findall(r'^(?![#:\-|>\d\s*])(.+)$', prose, re.M) if p.split()]
     # Links
     for lab, h in re.findall(r'\[([^\]]+)\]\(([^)\s]+)\)', b):
         if h.startswith('/'):
@@ -184,7 +179,7 @@ def check(slug):
     if len(re.findall(r'\]\(/(?!blog)', b)) < 1: W.append('link to at least one of our own pages')
     # Numbers
     if packs:
-        clean = re.sub(r'^::(?:code|prompt|copy|capy|product)\b.*?(?:^::end$|$)', '', re.sub(r'https?://\S+', '', b), flags=re.S | re.M) if False else re.sub(r'https?://\S+', '', noprompt)
+        clean = re.sub(r'https?://\S+', '', noprompt)
         for x in sorted(set(re.findall(r'\$\d[\d,]*(?:\.\d+)?', clean))):
             v = x.replace(',', '')
             if not re.search(re.escape(v) + r'(?!\d)', SRCN) and not re.search(r'(?<!\d)' + re.escape(v[1:]) + r'(?!\d)', SRCN): E.append(f'price not found in our facts: {x}')

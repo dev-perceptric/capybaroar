@@ -127,18 +127,6 @@ def approvals():
                   '<span class="u-foot"><span class="u-btn g">Reject</span><span class="u-btn u-tap">Approve</span></span>')
 
 
-# ---------- Analytics ----------
-def analytics():
-    stats = ''.join(f'<span><small>{a}</small><b>{b}</b><em>{ico("i-arrow")}{c}</em></span>' for a, b, c in (('Reach', '24.8k', '18%'), ('Engagements', '1,141', '25%'), ('Engagement rate', '4.6%', '0.3 pts')))
-    bars = ''.join(f'<i style="--i:{i};--h:{h}%"></i>' for i, h in enumerate((30, 42, 38, 55, 34, 24, 46, 52, 60, 48, 100, 58, 40, 36, 62, 70, 54, 78, 66, 44, 72)))
-    heat = ''
-    for d, row in zip(('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'), ('013421123210', '012322134310', '113432223321', '024542234421', '013432344431', '001234432210', '001123321100')):
-        heat += f'<small>{d}</small>' + ''.join(f'<i class="h{c}"></i>' for c in row)
-    return win(f'<b>Analytics</b><span class="u-sp"></span>{seg(["7 days", "30 days", "90 days"], "30 days")}',
-               f'<span class="u-stats">{stats}</span><span class="u-charts"><span><small>Engagements by day</small><span class="u-bars">{bars}</span></span>'
-               f'<span class="u-best"><small>Best: <b>Thu at 9 AM</b></small><span class="u-heat">{heat}</span></span></span>')
-
-
 # ---------- Link in bio ----------
 def bio():
     c, P = biz(), biz()['post']

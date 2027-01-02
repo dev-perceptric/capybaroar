@@ -226,13 +226,6 @@ export async function composerData() {
   return { best: best.status === "fulfilled" ? best.value : null, popular, kits, media: media.status === "fulfilled" ? media.value : null, campaigns: campaigns.status === "fulfilled" ? campaigns.value : [], signatures: signatures.status === "fulfilled" ? signatures.value : [], ai: aiReady() };
 }
 
-/** The workspace's 3 best slots, from its own results (empty until there's enough data). */
-export async function bestSlots() {
-  const ctx = await getCtx();
-  const { suggestedTimes } = await import("@/lib/analytics");
-  return suggestedTimes(ctx.workspaceId, ctx.timezone);
-}
-
 export async function aiRewrite(text: string, how: string, network: string | null, brandId?: string | null, instruction?: string): Promise<{ error?: string; text?: string }> {
   const { rewrite } = await import("@/lib/composer");
   try {

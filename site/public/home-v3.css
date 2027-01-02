@@ -14,39 +14,15 @@
 .hero h1 .l2{flex-wrap:nowrap;white-space:nowrap}
 .hero h1 .l2>*{flex:none}
 /* ---------- Works with your AI: three chats, lined up ---------- */
-@media (min-width:1061px){#ai .ai-grid.three{grid-template-rows:auto 1fr;row-gap:20px}#ai .ai-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px}#ai .ai-stage{margin:0;height:100%;align-self:stretch}#ai .ai-stage{align-items:stretch}#ai .ai-win{margin-top:0}}
+@media (min-width:1061px){#ai .ai-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px}#ai .ai-stage{margin:0;height:100%;align-self:stretch}#ai .ai-stage{align-items:stretch}#ai .ai-win{margin-top:0}}
 
 /* ---------- For builders ---------- */
-.bd2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
-.bd2-tx{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.bd2-tx h2{font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-.bd2-tx h2 span{color:var(--head-2)}
-.bd2-tx>p:not(.tag):not(.bd2-go){font-size:17px;color:var(--gray);text-wrap:pretty}
-.bd2 dl{width:100%}
-.bd2 dl>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.bd2 dt{font-weight:600}
-.bd2 dd{color:var(--gray)}
-.bd2-go{display:flex;flex-wrap:wrap;gap:10px}
-.bd2-code{overflow:hidden;border-radius:12px;background:var(--code);color:var(--code-ink)}
-.bd2-code>p:first-child{display:flex;justify-content:space-between;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
-.bd2-code>p:first-child b{font-weight:500}
-.bd2-code>p:first-child span{color:#a8a8a3}
-.bd2-code pre{padding:20px 22px;overflow-x:auto;font:13.5px/1.75 var(--mono)}
-.bd2-ok{display:flex;align-items:center;gap:8px;margin:0 14px 14px;padding:12px 14px;border-radius:6px;background:var(--y);color:var(--y-ink);font-size:14px;font-weight:500}
 
 /* ---------- Who it's for ---------- */
 #who{padding-top:0}
 /* ---------- Closing ---------- */
-.foot-ph{padding-bottom:28px;font-size:13px;color:var(--gray)}
-
-@media (max-width:1080px){
-  .bd2{grid-template-columns:minmax(0,1fr);gap:36px}
-}
 @media (max-width:760px){
   .hero{padding-top:12px!important}
   .hero h1{font-size:38px}
   .hero h1 .l2{flex-direction:column;gap:.12em}
-  .bd2-tx h2{font-size:32px}
-  .bd2 dl>div{grid-template-columns:104px 1fr}
-  .bd2-code pre{padding:16px;font-size:12.5px}
 }

@@ -317,33 +317,6 @@ export function dissolve(el: HTMLElement, { color = "#efefef", size = 16, time =
   };
 }
 
-/** A small burst of pixels from a point on the screen, for the moment a post goes live. */
-export function burst(x: number, y: number) {
-  if (still()) return;
-  const c = document.createElement("canvas");
-  c.setAttribute("aria-hidden", "true");
-  c.style.cssText = `position:fixed;left:${x - 160}px;top:${y - 160}px;width:320px;height:320px;pointer-events:none;z-index:120`;
-  document.body.append(c);
-  const { g, w, h } = fit(c);
-  const t0 = performance.now();
-  const bits = Array.from({ length: 46 }, () => {
-    const a = Math.random() * 6.28;
-    const s = 0.05 + Math.random() * 0.15;
-    return [Math.cos(a) * s, Math.sin(a) * s * 0.7 - 0.05, 3 + Math.floor(Math.random() * 3)] as const;
-  });
-  run((now) => {
-    const t = now - t0;
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = YELLOW;
-    g.globalAlpha = Math.max(0, 1 - t / 850);
-    for (const [a, b, s] of bits) g.fillRect(Math.round((160 + a * t) / 3) * 3, Math.round((160 + b * t + 0.00016 * t * t) / 3) * 3, s, s);
-    if (t > 850) {
-      c.remove();
-      return false;
-    }
-  });
-}
-
 /** Text that arrives as blocks, in a quarter of a second. For short mono labels. Returns the way to stop it. */
 export function decode(el: Element, text: string) {
   if (still()) {

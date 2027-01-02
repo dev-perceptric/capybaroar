@@ -182,8 +182,6 @@ export const BIO_TEMPLATES: BioTemplate[] = [
   },
 ];
 
-export const templateOf = (id: string | null | undefined) => BIO_TEMPLATES.find((t) => t.id === id) ?? null;
-
 const DAY = 86400000;
 
 /** One template block as a page block, with a new id. Links, videos and emails are placeholders. */

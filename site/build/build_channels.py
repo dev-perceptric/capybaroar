@@ -195,7 +195,6 @@ ch('discord', slug='/discord-message-scheduler', name='Discord', h1='Discord Mes
         ('Is the Discord scheduler free?', 'Every plan starts with a 14-day free trial, no card needed. After that, plans start at $29 a month, and every plan has unlimited posts.')])
 
 ORDER = ['instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'threads', 'pinterest', 'bluesky', 'mastodon', 'discord']
-LOGO = {'linkedin': 'linkedin'}
 
 
 # ---------- visuals ----------
@@ -255,7 +254,6 @@ def channel_demo(cid, c):
     return acts.stage(('', acts.one_post(c['name'], preview(c).replace(' rv pop', ''), who, thing)))
 
 
-FIGS = ['month', 'bubbles', 'domino', 'bricks', 'doors', 'bell', 'tokens']
 for cid in ORDER:
     c = C[cid]
     n = c['name']
@@ -303,7 +301,7 @@ for cid in ORDER:
           (lambda: views.net_inbox(cid, n, c['inbox'])) if c['inbox'] else (lambda: views.net_cross(cid, n)), (lambda: views.net_stats(cid, n)) if c['stats'] else (lambda: views.plan(cid, n))]
     vs[1].__name__ = 'month'
     body += tour(rows, vs, cid)
-    body += how_band(f'How to schedule {n} posts.', 'In four steps.', steps4(c), FIGS[ORDER.index(cid) % len(FIGS)])
+    body += how_band(f'How to schedule {n} posts.', steps4(c))
     body += CLOSE.format(a=f'Your next month of {n} posts,', b='planned today.')
     takes = (f'What can I post to {n}?', '. '.join(f'{a}: {b}' for a, b in c['specs']) + '.')
     html = page(c['slug'], cid, c['title'], c['desc'], body, [takes, (f'How do I connect {c["account"]}?', c['connect'])] + c['faq'])

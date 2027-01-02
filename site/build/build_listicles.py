@@ -91,10 +91,6 @@ def shot(tid, kind):
             f'<img src="{src}" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>')
 
 
-def cell(v):
-    return esc(v) if v else '<span class="no">&ndash;</span>'
-
-
 # ---------- links inside the copy ----------
 # Capybaroar's own pages, linked where Capybaroar is reviewed (its item, the intro and the bottom line).
 CAPY_LINKS = [
@@ -152,7 +148,6 @@ SIGNUP_URL = 'https://app.capybaroar.com/signup' + UTM
 VALUE = 'Every social channel, one calendar'
 UPDATED = '2026-11-23'
 UPDATED_TEXT = 'November 23, 2026'
-YEAR = '2027'
 G2 = json.load(open(os.path.join(LX, 'g2.json')))
 PRICING = json.load(open(os.path.join(LX, 'pricing.json')))
 

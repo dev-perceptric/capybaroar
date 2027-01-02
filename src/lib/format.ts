@@ -32,7 +32,3 @@ export const fmtParts = (v: When, o: Intl.DateTimeFormatOptions) => fmt(v, o);
 
 /** "12,480". */
 export const fmtNum = (n: number | null | undefined, digits?: number) => (n ?? 0).toLocaleString("en-US", digits == null ? undefined : { maximumFractionDigits: digits });
-
-/** "$12,480", whole dollars unless `cents`. */
-export const fmtMoney = (n: number | null | undefined, currency = "USD", cents = false) =>
-  (n ?? 0).toLocaleString("en-US", { style: "currency", currency, maximumFractionDigits: cents ? 2 : 0, minimumFractionDigits: cents ? 2 : 0 });

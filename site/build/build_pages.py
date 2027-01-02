@@ -191,7 +191,6 @@ footer = home[home.index('<footer class="foot">'):home.index('</footer>') + 9]
 closing = grab(home, 'closing-title')  # the h2; we rebuild the band below
 STAGE = {k: grab(home, k) for k in ['sc-sched', 'sc-inbox', 'sc-agent', 'sc-ana', 'sc-bio']}
 ZVIS = {k: grab(home, k) for k in ['z-prev', 'z-inbox', 'z-heat', 'z-bio']}
-guide_apps = grab(home, 'mcp-title')  # not used; keeps grab honest
 mcp_sec = grab(home, 'mcp')
 g_start = mcp_sec.index('<div class="g-apps"')
 g_end = mcp_sec.index('<p class="g-dev">')
@@ -202,10 +201,6 @@ for _day, _net, _t in (('Mon', 'instagram', 'A first look at 2.4'), ('Tue', 'tik
     assert _old in GUIDE
     GUIDE = GUIDE.replace(_old, f'<span class="lg"><svg><use href="#n-{_net}"/></svg></span><p>{_day}</p><b>{_t}</b>')
 _a = GUIDE.index('<li><p><small>Reuse an article'); GUIDE = GUIDE[:_a] + GUIDE[GUIDE.index('</ul>', _a):]
-
-ICON = {'sched': 'i-calendar', 'inbox': 'i-inbox', 'ana': 'i-chart', 'bio': 'i-link', 'mcp': 'i-bot', 'cal': 'i-grid', 'queue': 'i-clock', 'bulk': 'i-upload', 'media': 'i-image',
-        'auto': 'i-repeat', 'reports': 'i-file', 'teams': 'i-users', 'approve': 'i-check-circle', 'ai': 'i-pen', 'agent': 'i-spark'}
-
 
 def ico(i, cls='ico'):
     return f'<svg class="{cls}"><use href="#{i}"/></svg>'
@@ -220,7 +215,7 @@ def face(n, size=28):
 
 
 def food(n, cls=''):
-    return f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="/img/{"photos" if n in ("cake", "dog", "pineapples", "mic") else "shots"}/{n}.webp" alt="" loading="lazy" decoding="async">'
+    return f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="/img/{"photos" if n in ("dog", "pineapples", "mic") else "shots"}/{n}.webp" alt="" loading="lazy" decoding="async">'
 
 
 def checks(items):
@@ -382,10 +377,6 @@ def section(id_, h2a, h2b, para, inner, gray=False):
 {inner}
 </div>
 </section>'''
-
-
-def points(items):
-    return '<div class="wh-grid">' + ''.join(f'<div class="wh">{ico(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in items) + '</div>'
 
 
 exec(open(os.path.join(os.path.dirname(HOME_BASE), 'landing.py')).read())  # tour(), how(), pricing_band(), mcp_live(), landing()

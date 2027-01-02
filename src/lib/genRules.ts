@@ -11,8 +11,6 @@ import { INFO_MODELS, MOTION_MODEL } from "./capy/infoModels";
 
 export type GenKind = "infographic" | "motion" | "image" | "video" | "audio";
 export const KINDS: GenKind[] = ["infographic", "motion", "image", "video", "audio"];
-/** Made by Claude and rendered on our servers (src/lib/capy), never sent to fal. */
-export const CAPY_MADE: GenKind[] = ["infographic", "motion"];
 export const CAPY: Record<GenKind, { name: string; line: string }> = {
   infographic: { name: "CapyInfographic", line: "Graphics, charts and banners in your brand" },
   motion: { name: "CapyMotion", line: "Animated videos with your words and numbers" },
@@ -21,7 +19,7 @@ export const CAPY: Record<GenKind, { name: string; line: string }> = {
   audio: { name: "CapyAudio", line: "Voiceovers, music and sound effects" },
 };
 export type Aspect = "1:1" | "4:5" | "9:16" | "16:9";
-/** Shapes for AI models; CapyInfographic also takes 4:5 (INFO_ASPECTS). */
+/** Shapes for AI models; CapyInfographic also takes 4:5 (InfoAspect). */
 export const ASPECTS: Aspect[] = ["1:1", "9:16", "16:9"];
 export const ALL_ASPECTS: Aspect[] = ["1:1", "4:5", "9:16", "16:9"];
 export const SECONDS = [5, 10] as const;
@@ -112,7 +110,6 @@ const LISTED: (Omit<GenModel, "credits"> & { credits?: GenModel["credits"] })[] 
 export const MODELS: GenModel[] = LISTED.map((m) => ({ ...m, credits: (c: Cost) => Math.max(1, priceOf(m.cost(c))) }));
 
 export const modelOf = (id: string) => MODELS.find((m) => m.id === id) ?? null;
-export const defaultModel = (kind: GenKind) => MODELS.find((m) => m.kind === kind)!;
 export const modelsFor = (kind: GenKind) => MODELS.filter((m) => m.kind === kind);
 const model = (id: string) => modelOf(id)!;
 

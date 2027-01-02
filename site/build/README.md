@@ -25,7 +25,7 @@ The first runs `build_tools.py`, which runs the others in order. The second buil
 | `build_industries.py`, `industries.py` | The 12 industry pages (`/for/restaurants` and the rest) and `/industries`. The words are in `industries.py`, the menu reads its list from there too, and each page's made-up business is in `cast.py`. The menu's photos are 96px copies in `public/img/for/` |
 | `build_tools.py` | The free tools under `/tools/` and the `/tools` index |
 | `tools_text.py`, `tools_plan.py`, `tools_media.py`, `tools_more.py` | The content of each tool page: the tool, the guide and the FAQ |
-| `build_motion.py` | Runs last, from `build_home_v2.py`. Adds `/motion.css` to every landing page, the plain closing card and three AI chat cards on each network page |
+| `build_motion.py` | Runs last, from `build_home_v2.py`. Adds `/motion.css` and the plain closing card to every landing page |
 | `build_recook.py` | Runs after everything else, from `build_home_v2.py`. The line figures. The feature views are in `home_tiles.py`. Look in `public/home-v3.css` |
 | `build_recook.py`, `finish()` | A last pass over every other page: the pixel look (`public/pixel.css`, `public/pixels/pixels.js`), a line figure on the hubs, API and legal pages, the shared `views.css`, and any menu icon a hand-written page lacks. Safe to run again |
 | `pixels/` | The moving parts, in TypeScript: `entry.ts` (fields of plus marks, figures, the closing capybara), `hero.ts` (the homepage's opening scene) and `figures.ts` (every line figure). They share `src/lib/pixels.ts` and `src/vendor/hairline` with the app. After a change, run `npm run site:pixels`, then bump `VER` in `build_recook.py` |

@@ -26,11 +26,7 @@ def tour(rows, which, key=None):
 # ---------------------------------------------------------------------------------------------------------------
 
 
-HOW_FIG = {'sched': 'month', 'inbox': 'bubbles', 'ana': 'bricks', 'bio': 'doors', 'mcp': 'tokens', 'cal': 'month', 'queue': 'domino', 'bulk': 'bricks', 'media': 'doors',
-           'auto': 'domino', 'reports': 'bricks', 'teams': 'doors', 'approve': 'bell', 'ai': 'tokens', 'agent': 'capy'}
-
-
-def how_band(a, b, steps, figure):
+def how_band(a, steps):
     """How it works: the headline, and the steps in a row."""
     return f'''<section id="how" aria-labelledby="how-title">
 <div class="wrap">

@@ -4,9 +4,6 @@ const TILES: [id: string, paper: string | null, ink: string, strength?: number][
   ["dither", "#ffd202", "#d9a800"],
   ["dither-soft", "#ffffff", "#e6b800"],
   ["dither-shade", null, "#130f0c", 0.34],
-  ["dither-white", "#ffffff", "#e6b800"],
-  ["dither-white-soft", "#ffe680", "#ffffff"],
-  ["dither-white-shade", null, "#262209", 0.4],
 ];
 
 export function Dither() {

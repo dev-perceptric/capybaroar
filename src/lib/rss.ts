@@ -102,8 +102,6 @@ export function parseFeed(xml: string): Feed {
   return { title: textOf(inner(head, "title")), items: items.filter((i) => i.guid || i.title).map((i) => ({ ...i, guid: i.guid || i.title })) };
 }
 
-export const TOKENS = ["{title}", "{link}", "{summary}"] as const;
-
 const cut = (s: string, n: number) => {
   const chars = [...s];
   if (chars.length <= n) return s;

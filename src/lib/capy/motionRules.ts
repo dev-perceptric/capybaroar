@@ -6,7 +6,6 @@ import { priceOf } from "../creditRules";
 import { FONTS, accentText, type BrandStyle } from "./styleRules";
 
 export type MotionAspect = "9:16" | "1:1" | "4:5" | "16:9";
-export const MOTION_ASPECTS: MotionAspect[] = ["9:16", "1:1", "4:5", "16:9"];
 export const MOTION_CANVAS: Record<MotionAspect, { w: number; h: number }> = {
   "9:16": { w: 1080, h: 1920 },
   "1:1": { w: 1080, h: 1080 },

@@ -94,7 +94,7 @@ main>section{padding-block:clamp(60px,7.4vw,96px)}
 .sc .ac-pause{right:var(--gutter);top:-26px;bottom:auto;width:32px;height:32px}
 
 /* ---------- Grids ruled with hairlines, as wide as the frame ---------- */
-.rg,.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid{gap:1px!important;padding:0;border:solid var(--line);border-width:1px 0;background:var(--line)}
+.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid{gap:1px!important;padding:0;border:solid var(--line);border-width:1px 0;background:var(--line)}
 .wrap>:is(.ac-cards,.s3,.h4,.hli,.em,.ep,.ind,.eg-grid),.sp-all>.sp-grid{margin-inline:calc(var(--gutter) * -1)}
 :is(.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid)>*{border-radius:0!important;box-shadow:none!important;background:var(--paper)}
 .band-gray :is(.ac-cards,.s3,.sp-grid,.h4,.hli,.em,.ep,.ind,.eg-grid)>*{background:#fff}

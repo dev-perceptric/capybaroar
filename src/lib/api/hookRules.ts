@@ -1,7 +1,7 @@
 // Webhook rules, pure so tests cover them: the events, the signature, and what happens after each delivery try.
 import { createHmac, randomBytes } from "node:crypto";
 
-export { EVENTS, isEvent, type HookEvent } from "./events";
+export { EVENTS, type HookEvent } from "./events";
 
 export const MAX_HOOKS = 10;
 /** Minutes to wait after try 1, 2, 3... about a day in all, then the delivery stops. */

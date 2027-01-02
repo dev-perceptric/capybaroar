@@ -11,7 +11,6 @@ import { MAX_BRAND_KEYS, MAX_KEYS, PREFIXES, keyContext, partnerContext, shownPr
 
 // API keys: a prefix for their kind ("cbr_", "cb_partner_", "cbr_brand_", see keyRules.ts) and 32 random bytes. Only
 // the hash is stored, so a key is shown once, when it's made.
-export { KEY_PREFIX, MAX_KEYS, looksLikeKey } from "./keyRules";
 
 export type ApiKeyRow = { id: string; name: string; prefix: string; kind: "member" | "partner"; created_at: string; last_used_at: string | null };
 

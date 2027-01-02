@@ -8,7 +8,6 @@ import { HOST, styleCss, stylePrompt, type BrandStyle } from "./styleRules";
 import { CHECK_SKILL, DESIGN_SKILL } from "./skills";
 
 export type InfoAspect = "1:1" | "4:5" | "9:16" | "16:9";
-export const INFO_ASPECTS: InfoAspect[] = ["1:1", "4:5", "9:16", "16:9"];
 export const CANVAS: Record<InfoAspect, { w: number; h: number }> = {
   "1:1": { w: 1080, h: 1080 },
   "4:5": { w: 1080, h: 1350 },
@@ -17,7 +16,7 @@ export const CANVAS: Record<InfoAspect, { w: number; h: number }> = {
 };
 
 import { INFO_MODELS, type InfoModel } from "./infoModels";
-export { INFO_MODELS, isInfoModel, type InfoModel } from "./infoModels";
+export { INFO_MODELS, type InfoModel } from "./infoModels";
 
 export const infoCredits = (id: InfoModel) => priceOf(INFO_MODELS[id].cents);
 

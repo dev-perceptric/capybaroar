@@ -85,30 +85,9 @@ input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--sh-focu
 .dd-box.cols1{grid-template-columns:280px}
 .dd-box.cols2{grid-template-columns:repeat(2,260px)}
 .dd-box.cols3{grid-template-columns:repeat(3,210px)}
-.dd-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:6px;color:var(--ink);text-decoration:none;transition:background-color var(--fast)}
-.dd-item:hover,.dd-item:focus-visible{background:var(--shell)}
-.dd-ic{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;background:var(--shell);transition:background-color var(--fast)}
-.dd-item:hover .dd-ic{background:var(--panel);box-shadow:var(--sh-chip)}
-.dd-ic .ico{width:18px;height:18px;color:var(--ink-2)}
-.dd-ic.logo{background:var(--panel);box-shadow:var(--sh-chip)}
-.dd-ic .nl{width:20px;height:20px}
-.dd-tx{display:flex;flex-direction:column;min-width:0}
-.dd-tx b{font-size:14px;font-weight:500;line-height:1.3}
-.dd-tx small{font-size:12.5px;line-height:1.35;color:var(--gray)}
-.dd-all{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:10px;border-radius:6px;background:var(--canvas);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none}
-.dd-all:hover{background:var(--shell)}
-.dd-all .ico{width:14px;height:14px}
-.sh-g{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-bottom:1px solid var(--line)}
-.sh-g:last-child{border-bottom:0}
-.sh-t{padding:4px 10px;font-size:12px;font-weight:500;color:var(--gray)}
-.sh-l{display:grid;gap:2px}
-.sh-l.cols2{grid-template-columns:1fr 1fr}
 .nav-sheet a{gap:10px}
 .nav-sheet .ico,.nav-sheet .nl{width:16px;height:16px;flex:none}
 .nav-sheet .ico{color:var(--ink-2)}
-.sh-top{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 0 8px}
-.nav-sheet .sh-top a{justify-content:center;font-weight:500;border-radius:999px;box-shadow:var(--sh-pill)}
-.nav-sheet .sh-top a:hover{background:var(--canvas)}
 
 /* Footer: the same on every page */
 .foot{position:relative;overflow:hidden;font-size:14px}

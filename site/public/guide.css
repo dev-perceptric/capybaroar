@@ -89,7 +89,6 @@
 .lf-price{margin:18px 0 26px;padding:20px 22px;border-radius:8px;background:var(--panel);box-shadow:var(--sh-rest)}
 .lf .lf-price ul{margin:10px 0 0;padding:0;list-style:none}
 .lf-price li{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
-.lf .lf-src{font-size:14.5px;color:var(--gray)}
 
 @media (max-width:700px){
   .lf>p:first-child{font-size:17.5px}

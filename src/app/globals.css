@@ -38,30 +38,29 @@
   /* The yellow, and the deeper step it needs as a line or a dot on white */
   --pix: #ffd202; --pix-line: #e6b800;
   /* Primary: ink for the one main action, yellow under the pointer */
-  --accent-3: #efefef; --accent-5: #ffe680; --accent-9: #130f0c; --accent-10: #ffd202; --accent-11: #130f0c;
-  --accent-flash: #fff6c7;
+  --accent-9: #130f0c; --accent-10: #ffd202;
   /* Signal: the yellow. 9 is the fill, 10 its darker step, 11 words beside it, on-signal what sits on a yellow fill */
-  --signal-1: #fffced; --signal-3: #fff6c7; --signal-6: #ffe680; --signal-7: #f5cf2e; --signal-9: #ffd202;
+  --signal-1: #fffced; --signal-3: #fff6c7; --signal-9: #ffd202;
   --signal-10: #e6b800; --signal-11: #262209; --on-signal: #262209;
   /* Surfaces: white cards on warm paper, and a gray well */
   --bg-primary: #ffffff; --bg-secondary: #fdfcfc; --bg-tertiary: #f7f7f7; --bg-quaternary: #efefef; --bg-shell: #fdfcfc;
-  --bg-inverted: #130f0c; --bg-danger: #fbe9e7; --overlay: rgba(19, 16, 12, 0.4); --hover: rgba(19, 16, 12, 0.045);
+  --bg-inverted: #130f0c; --overlay: rgba(19, 16, 12, 0.4); --hover: rgba(19, 16, 12, 0.045);
   /* Text */
   --text-primary: #130f0c; --text-body: #2b2622; --text-secondary: #6b6560; --text-tertiary: #756f6a; --text-light: #b5b0ac;
-  --text-inverted: #ffffff; --text-danger: #c4281c;
+  --text-inverted: #ffffff;
   /* Hairlines */
-  --border-frame: #e9e7e6; --border-strong: #d8d5d3; --border-medium: #e9e7e6; --border-light: #f0eeed; --border-pix: #e6b800; --border-danger: #f0c4bf;
+  --border-frame: #e9e7e6; --border-strong: #d8d5d3; --border-medium: #e9e7e6; --border-light: #f0eeed;
   /* Tag palette: step 3 fill, step 9 solid, step 11 text */
   --red-3: #fbe9e7; --red-9: #c4281c; --red-11: #a92117;
-  --orange-3: #fbf1dd; --orange-9: #b07400; --orange-11: #875900;
-  --yellow-3: #faf3d6; --yellow-9: #d9a900; --yellow-11: #735a00;
+  --orange-9: #b07400; --orange-11: #875900;
+  --yellow-9: #d9a900; --yellow-11: #735a00;
   --green-3: #e4f3e7; --green-9: #1a7f37; --green-11: #156a2d;
-  --turquoise-3: #e0f4f2; --turquoise-9: #12857d; --turquoise-11: #0b6f69;
-  --sky-3: #e3f2fe; --sky-9: #1f8ee0; --sky-11: #0b5a9e;
-  --blue-3: #e8f0fe; --blue-9: #266df0; --blue-11: #1b57c8;
+  --turquoise-9: #12857d; --turquoise-11: #0b6f69;
+  --sky-9: #1f8ee0; --sky-11: #0b5a9e;
+  --blue-9: #266df0; --blue-11: #1b57c8;
   --purple-3: #eee9fd; --purple-9: #6d45e6; --purple-11: #5429d6;
-  --pink-3: #fce8f0; --pink-9: #d63a75; --pink-11: #a61e55;
-  --gray-3: #efefef; --gray-9: #8d8884; --gray-11: #3d3834;
+  --pink-9: #d63a75; --pink-11: #a61e55;
+  --gray-9: #8d8884;
   /* A ring and a breath of shadow. Raised things lean on the ring. */
   --sh-rest: 0 0 0 1px #13100c12, 0 1px 2px #13100c0d;
   --sh-hover: 0 0 0 1px #13100c1c, 0 6px 18px -8px #13100c2b;
@@ -79,18 +78,12 @@
   --sh-error: 0 0 0 1.5px #c4281c;
   /* Pixels: a 4px tile of yellow with deeper dots, and its negative */
   --px-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd202' d='M0 0h4v4H0z'/%3E%3Cpath fill='%23e0ae00' fill-opacity='.75' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E");
-  --px-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6b800' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E");
   --px-dash: repeating-linear-gradient(var(--pix-line) 0 4px, transparent 4px 6px);
 }
 
 :root {
-  --space-0_5: 2px; --space-1: 4px; --space-1_5: 6px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
-  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
-  --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px; --icon-xl: 24px;
-  --duration-instant: 120ms; --duration-fast: 150ms; --duration-normal: 280ms; --duration-slow: 560ms;
-  --duration-quick: 150ms; --duration-calm: 280ms;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-spring: cubic-bezier(0.23, 1, 0.32, 1); --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --sidebar-width: 240px; --side-panel-width: 500px; --header-height: 48px; --row-height: 32px;
+  --duration-instant: 120ms; --duration-fast: 150ms; --duration-normal: 280ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* `static`: campaign and brand dots name these colors at runtime, so all of them have to be in the stylesheet. */
@@ -167,12 +160,6 @@
   /* Ink for the one primary action; links read in ink */
   --color-brand: var(--accent-9);
   --color-brand-hover: var(--accent-10);
-  --color-brand-ink: var(--accent-11);
-  --color-brand-soft: var(--accent-3);
-  --color-brand-pale: var(--accent-3);
-  --color-brand-halo: var(--accent-5);
-  --color-brand-line: var(--border-pix);
-  --color-brand-flash: var(--accent-flash);
     /* The main series in a chart: a white-label report's accent when its page sets --chart, else yellow */
   --color-chart: var(--chart, var(--pix));
 
@@ -182,30 +169,21 @@
   --color-signal-pale: var(--signal-1);
   --color-signal-ink: var(--signal-11);
   --color-signal-soft: var(--signal-3);
-  --color-signal-line: var(--signal-6);
   --color-on-signal: var(--on-signal);
 
   /* Status: step 11 text on its step 3 fill */
   --color-success: var(--green-11);
   --color-success-soft: var(--green-3);
   --color-warning: var(--orange-11);
-  --color-warning-soft: var(--orange-3);
   --color-danger: var(--red-11);
   --color-danger-soft: var(--red-3);
-  --color-danger-line: var(--border-danger);
   --color-violet: var(--purple-11);
   --color-violet-soft: var(--purple-3);
   --color-turquoise: var(--turquoise-11);
-  --color-turquoise-soft: var(--turquoise-3);
   --color-sky: var(--sky-11);
-  --color-sky-soft: var(--sky-3);
   --color-pink: var(--pink-11);
-  --color-pink-soft: var(--pink-3);
   --color-yellow: var(--yellow-11);
-  --color-yellow-soft: var(--yellow-3);
-  --color-gray-soft: var(--gray-3);
   --color-blue: var(--blue-11);
-  --color-blue-soft: var(--blue-3);
 
   /* Corners: states and meters are square, inputs 8px, cards 12px, dialogs 16px, actions are pills (rounded-full). */
   --radius-xs: 2px;
@@ -234,7 +212,6 @@
   --shadow-focus: var(--sh-focus);
   --shadow-error: var(--sh-error);
   --shadow-primary: var(--sh-primary);
-  --shadow-pop: var(--sh-menu);
   --shadow-menu: var(--sh-menu);
   --shadow-modal: var(--sh-modal);
 }
@@ -316,9 +293,6 @@ button { -webkit-user-select: none; user-select: none; }
 .px-fill {
   background: var(--px-fill) var(--pix);
   color: var(--on-signal);
-}
-.px-soft {
-  background-image: var(--px-soft);
 }
 /* A dashed yellow edge: the picked tab, the row that's open */
 .dash-l,
@@ -425,27 +399,6 @@ table {
   font: 11px var(--font-mono);
   fill: var(--text-secondary);
 }
-/* On the yellow: ink lines on white blocks */
-.hl-white {
-  --hairline-plate: var(--pix);
-  --hairline-hi: #ffffff;
-  --hairline-edge: var(--on-signal);
-  --hairline-mid: #26220999;
-  --hairline-lo: #26220955;
-}
-.hl-white .sil.hi {
-  fill: url(#dither-white);
-}
-.hl-white .sil.md {
-  fill: url(#dither-white-soft);
-}
-.hl-white .sh {
-  fill: url(#dither-white-shade);
-}
-.hl-white .nf.hi {
-  stroke: var(--on-signal);
-}
-
 /* Thin scrollbars */
 * {
   scrollbar-width: thin;
