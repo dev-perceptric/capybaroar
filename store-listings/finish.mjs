@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { call, change, create, find, link, list } from './api.mjs';
 
-const NONE = Object.fromEntries(['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'violenceCartoonOrFantasy', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic', 'datingAndRelationships'].map((k) => [k, 'NONE']));
-const NO = Object.fromEntries(['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'sharedLocation', 'socialMedia', 'socialMediaAgeRestricted', 'unrestrictedWebAccess', 'userGeneratedContent'].map((k) => [k, false]));
+const NONE = Object.fromEntries(['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'violenceCartoonOrFantasy', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic'].map((k) => [k, 'NONE']));
+const NO = Object.fromEntries(['advertising', 'ageAssurance', 'datingAndRelationships', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'sharedLocation', 'socialMedia', 'socialMediaAgeRestricted', 'unrestrictedWebAccess', 'userGeneratedContent'].map((k) => [k, false]));
 const ADULT = { ageRatingOverrideV2: 'EIGHTEEN_PLUS' };
 const SOME = 'INFREQUENT';
 const AGE = {
@@ -81,8 +81,12 @@ async function one(a) {
     const text = notes[a.folder];
     if (Buffer.byteLength(text) > 4000) throw new Error('too long');
     const detail = await find(`/v1/appStoreVersions/${version.id}/appStoreReviewDetail`);
-    if (detail) await change('appStoreReviewDetails', detail.id, { notes: text });
-    else await create('appStoreReviewDetails', { notes: text }, { appStoreVersion: link('appStoreVersions', version.id) });
+    // REVIEW_CONTACT is First|Last|email|phone, from the same place as the key. It is never printed.
+    const [contactFirstName, contactLastName, contactEmail, contactPhone] = (process.env.REVIEW_CONTACT ?? '').split('|').map((x) => x.trim());
+    const who = contactPhone ? { contactFirstName, contactLastName, contactEmail, contactPhone } : {};
+    if (detail?.attributes.notes === text && !contactPhone) return `already there, contact ${detail.attributes.contactPhone ? 'set' : 'still missing'}`;
+    if (detail) await change('appStoreReviewDetails', detail.id, { notes: text, ...who });
+    else await create('appStoreReviewDetails', { notes: text, ...who }, { appStoreVersion: link('appStoreVersions', version.id) });
     return `${Buffer.byteLength(text)} of 4000`;
   });
   if (bad) throw new Error(`${bad} not finished`);
