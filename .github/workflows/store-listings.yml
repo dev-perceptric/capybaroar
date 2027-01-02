@@ -1,0 +1,25 @@
+# Puts the words and pictures from store-listings/ into App Store Connect. It never submits an app for review.
+# Runs only on this branch. MODE: look reads what's there, fill writes.
+name: App Store listings
+on:
+  push:
+    branches: [claude/store-listings]
+permissions:
+  contents: read
+concurrency:
+  group: store-listings
+jobs:
+  listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: app-store
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: node store-listings/fill.mjs
+        env:
+          MODE: look
+          KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          KEY: ${{ secrets.APPLE_KEY }}
