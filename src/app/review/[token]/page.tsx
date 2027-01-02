@@ -9,7 +9,7 @@ import { fmtParts } from "@/lib/format";
 import { ReviewBoard, type ReviewPost } from "@/components/ReviewBoard";
 import { InviteCard } from "@/components/InviteCard";
 
-export const metadata: Metadata = { title: "Review posts", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Review Posts", robots: { index: false, follow: false } };
 
 export default async function ReviewPage({ params }: { params: Promise<{ token: string }> }) {
   await connection(); // always fresh: posts move in and out of review

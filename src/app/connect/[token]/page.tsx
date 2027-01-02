@@ -6,7 +6,7 @@ import { LinkMessage, StartCard } from "@/components/ConnectCard";
 import { brandName, linkByToken, linkSession } from "@/lib/partner";
 import { CONNECT_COOKIE, LINK_MESSAGES, linkProblem, readConnectCookie } from "@/lib/partnerRules";
 
-export const metadata: Metadata = { title: "Connect your accounts", robots: { index: false, follow: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Connect Your Accounts", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
 // A partner's connect link, opened signed out. Opening it changes nothing (link previews open links too): pressing
 // Start claims it for this browser.

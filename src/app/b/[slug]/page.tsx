@@ -16,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = await publicBio(slug);
-  if (!data) return { title: "Not found", robots: { index: false } };
+  if (!data) return { title: "Not Found", robots: { index: false } };
   const { page, shareImage } = data;
   const title = page.seo_title || page.title || "Links";
   const description = (page.seo_description || page.bio).slice(0, 200) || undefined;

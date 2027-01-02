@@ -6,7 +6,7 @@ import { listChannels } from "@/lib/channels";
 import { brandName, linkNetworks, linkSession } from "@/lib/partner";
 import { CONNECT_COOKIE, LINK_MESSAGES, readConnectCookie } from "@/lib/partnerRules";
 
-export const metadata: Metadata = { title: "Connect your accounts", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Connect Your Accounts", robots: { index: false, follow: false } };
 
 // The claimed connect link in this browser: its brand's channels and the networks to sign in to. Nothing else of the
 // workspace is shown or reachable from here.

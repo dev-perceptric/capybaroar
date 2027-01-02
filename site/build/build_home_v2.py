@@ -1,6 +1,6 @@
 """Builds the pages that sell: site/public/index.html, pricing.html and creative-engines.html. Each is the shell of
 site/build/home-base.html (icons, header, footer) around a <main> from sell.py. The other builders read and refresh
-home-base.html, so run this one last. It then finishes the landing pages (build_motion.py) and finishes every page (build_recook.py)."""
+home-base.html, so run this one last. It then finishes the landing pages (build_motion.py) and finishes every page (build_recook.py), and puts the meta titles in Title Case (title_case.py)."""
 import html as H
 import json
 import os
@@ -8,6 +8,7 @@ import re
 import build_motion
 import build_recook
 import sell
+import title_case
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'public') + os.sep
@@ -57,3 +58,4 @@ print('built the homepage, pricing and creative engines')
 
 build_motion.run()
 build_recook.run()
+title_case.run()

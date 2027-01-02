@@ -3,8 +3,11 @@
 
   python3 site/build/title_case.py [slug ...]        rewrite the posts (all of them without a slug)
 
-Words that already have a capital inside (LinkedIn, TikTok, iPhone, API) stay as they are."""
-import glob, os, re, sys
+Words that already have a capital inside (LinkedIn, TikTok, iPhone, API) stay as they are.
+
+build_home_v2.py also calls run() at the end of a build, which does the same for the <title>, og:title and
+twitter:title of every page. Blog posts are left out: their titles are written in Title Case already."""
+import glob, html, os, re, sys
 LF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'listicles', 'longform')
 SMALL = set('a an the and but or nor for so yet as at by in of off on per to via vs with from into onto over than'.split())
 PHRASAL = re.compile(r'(?:log|sign|check|opt|fill|plug)(?:s|ing)?$', re.I)
@@ -28,6 +31,28 @@ def title_case(t):
             new = '-'.join(p if k and p.lower() in SMALL else p[:1].upper() + p[1:] for k, p in enumerate(core.split('-')))
             out.append(w.replace(core, new, 1))
     return ''.join(out)
+
+
+def page_title(t):
+    """Title Case for a page's meta title. It only adds capitals, so "A to Z" stays as it was written."""
+    parts = [re.sub(r'\b([A-Z]{2,}-)([a-z])', lambda m: m[1] + m[2].upper(), title_case(p)) for p in t.split(' | ')]  # AI-Generated
+    return ''.join(a if a.isupper() else b for a, b in zip(t, ' | '.join(parts)))
+
+
+def run():
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
+    fix = lambda m: m[1] + html.escape(page_title(html.unescape(m[2]))) + m[3]
+    n = 0
+    for f in sorted(glob.glob(root + '/**/*.html', recursive=True)):
+        if os.path.relpath(f, root).startswith('blog' + os.sep):
+            continue
+        s = open(f, encoding='utf-8').read()
+        t = re.sub(r'(<title>)([^<]*)(</title>)', fix, s, count=1)
+        t = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")([^"]*)(")', fix, t)
+        if t != s:
+            open(f, 'w', encoding='utf-8').write(t)
+            n += 1
+    print('meta titles set in Title Case:', n)
 
 
 if __name__ == '__main__':
