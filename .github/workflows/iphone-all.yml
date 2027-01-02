@@ -15,7 +15,7 @@ on:
       app:
         description: Which app
         type: choice
-        options: [All of them, Punchy Mango, MorningTelos, SayHallelujah]
+        options: [All of them, Punchy Mango, MorningTelos, SayHallelujah, Libertino]
   push:
     branches: [claude/iphone-all]
     paths: [.github/workflows/iphone-all.yml]
@@ -47,6 +47,8 @@ jobs:
               { "name": "MorningTelos", "id": "morning-telos", "folder": "mobile", "bundle": "com.morningtelos.app" },
               { "name": "SayHallelujah", "id": "sayhallelujah-app", "folder": ".", "bundle": "app.sayhallelujah",
                 "ref": "claude/launch-blockers", "revenuecat": "SAYHALLELUJAH_REVENUECAT_KEY" },
+              { "name": "Libertino", "id": "libertino-ai", "folder": "apps/mobile", "bundle": "chat.libertino.app",
+                "ref": "claude/ios-app" },
               { "name": "KickThat", "id": "kickthat-app", "folder": ".", "bundle": "app.kickthat",
                 "ref": "claude/v1-safety-cutback-widgets", "revenuecat": "KICKTHAT_REVENUECAT_KEY", "buildOnly": true }
             ]
@@ -82,12 +84,22 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - run: npm ci
+      - name: Install packages
+        run: |
+          root=$(git rev-parse --show-toplevel)
+          if [ -f "$root/pnpm-lock.yaml" ]; then
+            npm install -g "$(jq -r .packageManager "$root/package.json")"
+            pnpm install --frozen-lockfile --filter "$(jq -r .name package.json)..."
+          else
+            npm ci
+          fi
       - name: Make the Xcode project
         env:
           ID: ${{ matrix.app.id }}
           REVENUECAT: ${{ vars[matrix.app.revenuecat] }}
         run: |
+          # What the app's own Expo settings give a real build.
+          jq -r '.build.production.env // {} | to_entries[] | "\(.key)=\(.value)"' eas.json >> "$GITHUB_ENV"
           # Public values that every visitor of its website gets too. GitHub won't pass a key like this between jobs.
           [ "$ID" != morning-telos ] || cat >> "$GITHUB_ENV" <<'V'
           EXPO_PUBLIC_API_URL=https://chat.morningtelos.com
