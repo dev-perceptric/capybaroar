@@ -1,0 +1,191 @@
+# Builds our other iPhone apps on GitHub's Macs, all at once, and sends them to TestFlight when asked.
+# - Actions, All iPhone apps, Run workflow: pick one app or all of them. Each is built and sent to Apple. If one fails,
+#   the others carry on.
+# - A change to this file on claude/iphone-all only builds them, to see that they still build. Nothing is sent.
+# It uses the Apple key that iphone.yml uses (environment app-store), since one key covers the whole Apple team. As there,
+# the key is only in "send", which runs none of the packages the apps are made of.
+# Each app needs to be in App Store Connect once (Apps, +, New App) before Apple takes its first build.
+# These logs and builds are public, so only apps whose code is public belong here. Omniscient's isn't.
+# Costs $0: the repositories are public, so Mac minutes are free.
+name: All iPhone apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Which app
+        type: choice
+        options: [All of them, Punchy Mango, MorningTelos, SayHallelujah]
+  push:
+    branches: [claude/iphone-all]
+    paths: [.github/workflows/iphone-all.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-all-${{ github.ref }}-${{ github.event_name }}-${{ inputs.app }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - id: pick
+        env:
+          APP: ${{ inputs.app }}
+          # ref: the branch to build, or the repository's main one when it's empty.
+          # env: public values that ship inside the app. Never a secret.
+          # KickThat isn't here to send yet: TestFlight refuses it until Apple approves Family Controls (Distribution).
+          APPS: |
+            [
+              { "name": "Punchy Mango", "id": "punchy-mango", "folder": "app", "bundle": "com.punchymango.app" },
+              { "name": "MorningTelos", "id": "morning-telos", "folder": "mobile", "bundle": "com.morningtelos.app",
+                "env": "EXPO_PUBLIC_API_URL=https://chat.morningtelos.com\nEXPO_PUBLIC_SUPABASE_URL=https://db.morningtelos.com\nEXPO_PUBLIC_SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk0OTc1OTc0LCJleHAiOjIxMTAzMzU5NzR9.e0DBL0YhJ0C8qg-hqlPBb3s2P9cA0vxSiJHWwRJXZ6M" },
+              { "name": "SayHallelujah", "id": "sayhallelujah-app", "folder": ".", "bundle": "app.sayhallelujah",
+                "ref": "claude/launch-blockers", "revenuecat": "SAYHALLELUJAH_REVENUECAT_KEY" },
+              { "name": "KickThat", "id": "kickthat-app", "folder": ".", "bundle": "app.kickthat",
+                "ref": "claude/v1-safety-cutback-widgets", "revenuecat": "KICKTHAT_REVENUECAT_KEY", "buildOnly": true }
+            ]
+        run: |
+          case "$APP" in
+            "") apps=$(jq -c . <<< "$APPS") ;;
+            "All of them") apps=$(jq -c 'map(select(.buildOnly | not))' <<< "$APPS") ;;
+            *) apps=$(jq -c --arg app "$APP" 'map(select(.name == $app))' <<< "$APPS") ;;
+          esac
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.app.name }}
+    needs: pick
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.app.folder }}
+    env:
+      EXPO_NO_TELEMETRY: "1"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: dev-perceptric/${{ matrix.app.id }}
+          ref: ${{ matrix.app.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Make the Xcode project
+        env:
+          PUBLIC_ENV: ${{ matrix.app.env }}
+          REVENUECAT: ${{ vars[matrix.app.revenuecat] }}
+        run: |
+          [ -z "$PUBLIC_ENV" ] || printf '%s\n' "$PUBLIC_ENV" >> "$GITHUB_ENV"
+          [ -z "$REVENUECAT" ] || echo "EXPO_PUBLIC_REVENUECAT_IOS_KEY=$REVENUECAT" >> "$GITHUB_ENV"
+          npx expo prebuild --platform ios --no-install
+          cd ios && pod install
+      - name: Build
+        run: |
+          set -o pipefail
+          scheme=$(basename ios/*.xcworkspace .xcworkspace)
+          xcodebuild archive -workspace "ios/$scheme.xcworkspace" -scheme "$scheme" -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > "$RUNNER_TEMP/build.log" 2>&1 ||
+            { grep -E "error:|fatal|FAILED" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+      - name: Number it, and write down what the app may use
+        # Built unsigned. Apple's tools read what the app and its widgets may use from this signature, and replace it
+        # with the real one. Widgets need the app's own version and build number.
+        env:
+          BUNDLE: ${{ matrix.app.bundle }}
+        run: |
+          plist() { /usr/libexec/PlistBuddy -c "$1" "$2"; }
+          # Expo made the first few builds of some apps, so these start well above that.
+          n=$(( GITHUB_RUN_NUMBER + 100 )); [ "$GITHUB_RUN_ATTEMPT" = 1 ] || n="$n.$GITHUB_RUN_ATTEMPT"
+          archive="$RUNNER_TEMP/App.xcarchive"
+          app=$(echo "$archive"/Products/Applications/*.app)
+          test -s "$app/main.jsbundle"
+          test "$(plist 'Print :CFBundleIdentifier' "$app/Info.plist")" = "$BUNDLE"
+          version=$(plist 'Print :CFBundleShortVersionString' "$app/Info.plist")
+          plist "Set :ApplicationProperties:CFBundleVersion $n" "$archive/Info.plist"
+          xcodebuild -project ios/*.xcodeproj -alltargets -configuration Release -showBuildSettings -json > "$RUNNER_TEMP/settings.json" 2>/dev/null
+          find "$app" \( -name '*.framework' -o -name '*.dylib' \) -prune -print0 | xargs -0 -n1 codesign -f -s -
+          # The parts inside come first, since signing the app seals them.
+          find "$app" -depth -type d \( -name '*.appex' -o -name '*.app' \) | while read -r part; do
+            plist "Set :CFBundleVersion $n" "$part/Info.plist"
+            plist "Set :CFBundleShortVersionString $version" "$part/Info.plist"
+            file=$(jq -r --arg name "$(basename "$part")" '[.[].buildSettings | select(.WRAPPER_NAME == $name) | .CODE_SIGN_ENTITLEMENTS // empty | select(. != "")][0] // empty' "$RUNNER_TEMP/settings.json")
+            echo "== $(basename "$part") $version ($n) ${file:-asks for nothing}"
+            if [ -n "$file" ]; then
+              cp "ios/$file" "$RUNNER_TEMP/part.plist"
+              plist "Set :aps-environment production" "$RUNNER_TEMP/part.plist" 2>/dev/null || true
+              codesign -f -s - --entitlements "$RUNNER_TEMP/part.plist" "$part"
+              codesign -d --entitlements - "$part" 2>/dev/null
+            else
+              codesign -f -s - "$part"
+            fi
+          done
+          cd "$RUNNER_TEMP" && tar czf App.tgz App.xcarchive && ls -lh App.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-${{ matrix.app.id }}
+          path: ${{ runner.temp }}/App.tgz
+          retention-days: 1
+          compression-level: 0
+
+  send:
+    name: Send ${{ matrix.app.name }}
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && needs.pick.result == 'success' }}
+    needs: [pick, build]
+    runs-on: macos-26
+    timeout-minutes: 40
+    environment: app-store
+    permissions: {}
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archive-${{ matrix.app.id }}
+          path: ${{ runner.temp }}
+      - name: Sign and send to Apple
+        env:
+          KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          KEY: ${{ secrets.APPLE_KEY }}
+          NAME: ${{ matrix.app.name }}
+          BUNDLE: ${{ matrix.app.bundle }}
+        run: |
+          cd "$RUNNER_TEMP"
+          [ -n "$KEY_ID" ] && [ -n "$ISSUER_ID" ] && [ -n "$KEY" ] || { echo "::error::The Apple key isn't in Settings, Environments, app-store yet"; exit 1; }
+          tar xzf App.tgz
+          trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > key.p8)
+          cat > options.plist <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>M6RAW57Q8T</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          P
+          code=0
+          xcodebuild -exportArchive -archivePath App.xcarchive -exportOptionsPlist options.plist -exportPath out \
+            -allowProvisioningUpdates -authenticationKeyPath "$PWD/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" > export.log 2>&1 || code=$?
+          grep -iE "error|succeeded|failed|uploaded" export.log | sed -E 's/(Apple )?(Distribution|Development): [^("]*/\2: (name hidden) /g; s/[[:alnum:]._%+-]+@[[:alnum:].-]+/(email hidden)/g' | sort -u | head -30
+          [ "$code" = 0 ] || echo "::error::$NAME wasn't sent. If Apple can't find the app, add it in App Store Connect first: Apps, +, New App, bundle ID $BUNDLE"
+          exit $code
