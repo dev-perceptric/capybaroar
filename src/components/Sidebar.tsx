@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, use, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Check, ChevronsUpDown, FileText, Image as ImageIcon, Inbox, Link2, Lock, LogOut, MessageCircle, PanelLeftClose, PanelLeftOpen, Plug, Settings, Sparkles } from "lucide-react";
 import { Avatar, IconButton, Input } from "./ui";
 import { Floating, HoverTip } from "./Floating";
 import { tell } from "./Dialogs";
@@ -17,6 +17,7 @@ import type { PerkKey } from "@/lib/perks";
 import type { Role } from "@/lib/session";
 import type { BellGroup } from "@/lib/notificationGroups";
 import { onInboxCount } from "@/lib/inboxCount";
+import { openSupportChat, resumeSupportChat } from "@/lib/supportChat";
 
 /** `perk`: the plan perk a tool needs; its link carries a small lock without it, and still opens. */
 const ITEMS: { href: string; label: string; icon: React.ReactNode; client?: boolean; perk?: PerkKey }[] = [
@@ -126,8 +127,18 @@ const NO_BELL: BellFeed = Promise.resolve({ groups: [], unread: 0 });
 export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO_BELL }: { name: string; email: string; workspace: string; switcher: Switcher; inbox?: number | Promise<number>; bell?: BellFeed }) {
   const rail = useRail();
   const { plan, canUpgrade } = usePerks();
+  useEffect(() => resumeSupportChat({ email, name }), [email, name]);
   const locks = new Set(plan.ahead.flatMap((p) => p.perks.map((k) => k.key)));
   const more = canUpgrade && plan.ahead.length ? <NavLink href={MORE} label="More to try" icon={<Sparkles />} /> : null;
+  const help = (
+    <button type="button" onClick={() => void openSupportChat({ email, name })} className={`${item} ${itemOff}`}>
+      <span className={`${tile} ${tileOff}`}>
+        <MessageCircle />
+      </span>
+      <span className="rail:sr-only">Chat with us</span>
+      {rail ? <HoverTip text="Chat with us" placement="right-start" /> : null}
+    </button>
+  );
   return (
     <aside className="relative z-10 flex shrink-0 flex-col gap-2 border-b border-line bg-paper px-3 pt-2.5 pb-2 md:w-[244px] md:gap-3 md:border-r md:border-b-0 md:pt-0 md:pb-3 rail:w-[64px] rail:px-2">
       {/* The logo, then the brand. On a phone they share one row with the stacked mark; on a computer the wordmark
@@ -155,6 +166,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
         <span className="contents md:hidden">
           <NotificationBell initial={bell} brand={switcher.brand} className={`${item} ${itemOff}`} />
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
+          {help}
           {more}
         </span>
       </nav>
@@ -164,6 +176,7 @@ export function Sidebar({ name, email, workspace, switcher, inbox = 0, bell = NO
           {/* Collapsed, the card above becomes one more icon. */}
           <span className="hidden rail:contents">{more}</span>
           <NotificationBell initial={bell} brand={switcher.brand} rail={rail} className={`${item} ${itemOff}`} />
+          {help}
           <NavLink href="/settings" label="Settings" icon={<Settings />} />
         </div>
         <div className="flex items-center gap-2 -mx-3 border-t border-line px-4 pt-3 rail:mx-0 rail:flex-col rail:px-0">

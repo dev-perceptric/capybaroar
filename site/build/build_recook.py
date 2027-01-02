@@ -40,13 +40,14 @@ DITHER = '<svg id="dither-defs" width="0" height="0" style="position:absolute" a
 WORD = '<div class="foot-word"><canvas class="px-field" data-kind="word" aria-hidden="true"></canvas></div>'
 
 
-SITE = {'style.css': '12', 'home.css': '15', 'nav.js': '6', 'site.js': '4', 'guide.css': '2', 'blog.css': '3'}  # bump one when that file changes
+SITE = {'style.css': '12', 'home.css': '15', 'nav.js': '6', 'site.js': '4', 'chat.js': '1', 'guide.css': '2', 'blog.css': '3'}  # bump one when that file changes
 
 
 def shared(doc):
     """Every page asks for the same version of the shared files, and has no motion switch: nothing moves."""
     for f, v in SITE.items():
         doc = re.sub(r'/' + re.escape(f) + r'\?v=\d+', f'/{f}?v={v}', doc)
+    doc = re.sub(r'(<script src="/nav\.js[^>]*></script>)(?!\n<script src="/chat\.js)', r'\1\n<script src="/chat.js?v=1" defer></script>', doc)
     doc = re.sub(r'<aside class="promo".*?</aside>\n?|<script src="/promo\.js[^>]*></script>\n?', '', doc, flags=re.S)
     doc = re.sub(r'<button class="h-mo[^>]*>.*?</button>', '', doc, flags=re.S)
     return pixels(doc)
