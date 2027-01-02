@@ -1,5 +1,6 @@
 # Puts the words and pictures from store-listings/ into App Store Connect. It never submits an app for review.
-# Runs only on this branch. status.mjs only reads. To write, run fill.mjs with MODE: fill.
+# Runs only on this branch. finish and products write and keep what is there, status only reads, and fill (with MODE: fill)
+# puts the words and pictures in again.
 name: App Store listings
 on:
   push:
@@ -9,17 +10,21 @@ permissions:
 concurrency:
   group: store-listings
 jobs:
-  listings:
+  apple:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     environment: app-store
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [finish, products]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - run: node store-listings/status.mjs
+      - run: node "store-listings/$SCRIPT.mjs"
         env:
-          MODE: look
+          SCRIPT: ${{ matrix.script }}
           KEY_ID: ${{ secrets.APPLE_KEY_ID }}
           ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           KEY: ${{ secrets.APPLE_KEY }}
