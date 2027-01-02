@@ -39,13 +39,12 @@ jobs:
         env:
           APP: ${{ inputs.app }}
           # ref: the branch to build, or the repository's main one when it's empty.
-          # env: public values that ship inside the app. Never a secret.
+          # revenuecat: the variable (Settings, Variables) with the app's public RevenueCat key, which starts with appl_.
           # KickThat isn't here to send yet: TestFlight refuses it until Apple approves Family Controls (Distribution).
           APPS: |
             [
               { "name": "Punchy Mango", "id": "punchy-mango", "folder": "app", "bundle": "com.punchymango.app" },
-              { "name": "MorningTelos", "id": "morning-telos", "folder": "mobile", "bundle": "com.morningtelos.app",
-                "env": "EXPO_PUBLIC_API_URL=https://chat.morningtelos.com\nEXPO_PUBLIC_SUPABASE_URL=https://db.morningtelos.com\nEXPO_PUBLIC_SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk0OTc1OTc0LCJleHAiOjIxMTAzMzU5NzR9.e0DBL0YhJ0C8qg-hqlPBb3s2P9cA0vxSiJHWwRJXZ6M" },
+              { "name": "MorningTelos", "id": "morning-telos", "folder": "mobile", "bundle": "com.morningtelos.app" },
               { "name": "SayHallelujah", "id": "sayhallelujah-app", "folder": ".", "bundle": "app.sayhallelujah",
                 "ref": "claude/launch-blockers", "revenuecat": "SAYHALLELUJAH_REVENUECAT_KEY" },
               { "name": "KickThat", "id": "kickthat-app", "folder": ".", "bundle": "app.kickthat",
@@ -86,10 +85,15 @@ jobs:
       - run: npm ci
       - name: Make the Xcode project
         env:
-          PUBLIC_ENV: ${{ matrix.app.env }}
+          ID: ${{ matrix.app.id }}
           REVENUECAT: ${{ vars[matrix.app.revenuecat] }}
         run: |
-          [ -z "$PUBLIC_ENV" ] || printf '%s\n' "$PUBLIC_ENV" >> "$GITHUB_ENV"
+          # Public values that every visitor of its website gets too. GitHub won't pass a key like this between jobs.
+          [ "$ID" != morning-telos ] || cat >> "$GITHUB_ENV" <<'V'
+          EXPO_PUBLIC_API_URL=https://chat.morningtelos.com
+          EXPO_PUBLIC_SUPABASE_URL=https://db.morningtelos.com
+          EXPO_PUBLIC_SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk0OTc1OTc0LCJleHAiOjIxMTAzMzU5NzR9.e0DBL0YhJ0C8qg-hqlPBb3s2P9cA0vxSiJHWwRJXZ6M
+          V
           [ -z "$REVENUECAT" ] || echo "EXPO_PUBLIC_REVENUECAT_IOS_KEY=$REVENUECAT" >> "$GITHUB_ENV"
           npx expo prebuild --platform ios --no-install
           cd ios && pod install
