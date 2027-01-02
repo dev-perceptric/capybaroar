@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - run: node store-listings/fill.mjs
         env:
-          MODE: look
+          MODE: fill
           KEY_ID: ${{ secrets.APPLE_KEY_ID }}
           ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           KEY: ${{ secrets.APPLE_KEY }}

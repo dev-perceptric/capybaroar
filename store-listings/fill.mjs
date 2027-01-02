@@ -1,5 +1,6 @@
 // Puts the words and pictures in this folder into App Store Connect. MODE=look only reads, MODE=fill writes.
 // It never submits anything, and leaves age ratings, prices, countries, builds and review contacts alone.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -113,6 +114,12 @@ async function one(a) {
 if (!KEY_ID || !ISSUER_ID || !KEY) throw new Error('The Apple key is missing');
 const apps = JSON.parse(readFileSync(new URL('listings.json', import.meta.url)));
 let bad = 0;
-for (const a of apps) try { await one(a); } catch (e) { bad++; console.log(`  PROBLEM ${a.app}: ${e.message}`); }
+// All at once. Each app's lines are kept together.
+const lines = new AsyncLocalStorage(), print = console.log;
+console.log = (...m) => { const mine = lines.getStore(); mine ? mine.push(m.join(' ')) : print(...m); };
+await Promise.all(apps.map((a) => lines.run([], async () => {
+  try { await one(a); } catch (e) { bad++; console.log(`  PROBLEM ${a.app}: ${e.message}`); }
+  print(lines.getStore().join('\n'));
+})));
 console.log(`\n${MODE}: ${apps.length - bad} of ${apps.length} fine`);
 process.exit(bad ? 1 : 0);
