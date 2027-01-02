@@ -40,7 +40,6 @@ jobs:
           APP: ${{ inputs.app }}
           # ref: the branch to build, or the repository's main one when it's empty.
           # revenuecat: the variable (Settings, Variables) with the app's public RevenueCat key, which starts with appl_.
-          # KickThat isn't here to send yet: TestFlight refuses it until Apple approves Family Controls (Distribution).
           APPS: |
             [
               { "name": "Punchy Mango", "id": "punchy-mango", "folder": "app", "bundle": "com.punchymango.app" },
@@ -48,14 +47,11 @@ jobs:
               { "name": "SayHallelujah", "id": "sayhallelujah-app", "folder": ".", "bundle": "app.sayhallelujah",
                 "ref": "claude/launch-blockers", "revenuecat": "SAYHALLELUJAH_REVENUECAT_KEY" },
               { "name": "Libertino", "id": "libertino-ai", "folder": "apps/mobile", "bundle": "chat.libertino.app",
-                "ref": "claude/ios-app" },
-              { "name": "KickThat", "id": "kickthat-app", "folder": ".", "bundle": "app.kickthat",
-                "ref": "claude/v1-safety-cutback-widgets", "revenuecat": "KICKTHAT_REVENUECAT_KEY", "buildOnly": true }
+                "ref": "claude/ios-app" }
             ]
         run: |
           case "$APP" in
-            "") apps=$(jq -c . <<< "$APPS") ;;
-            "All of them") apps=$(jq -c 'map(select(.buildOnly | not))' <<< "$APPS") ;;
+            ""|"All of them") apps=$(jq -c . <<< "$APPS") ;;
             *) apps=$(jq -c --arg app "$APP" 'map(select(.name == $app))' <<< "$APPS") ;;
           esac
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
