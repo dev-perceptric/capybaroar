@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { call, change, create, find, link, list } from './api.mjs';
 
-const NONE = Object.fromEntries(['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'violenceCartoonOrFantasy', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic'].map((k) => [k, 'NONE']));
-const NO = Object.fromEntries(['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'socialMedia', 'unrestrictedWebAccess', 'userGeneratedContent'].map((k) => [k, false]));
+const NONE = Object.fromEntries(['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'violenceCartoonOrFantasy', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic', 'datingAndRelationships'].map((k) => [k, 'NONE']));
+const NO = Object.fromEntries(['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'sharedLocation', 'socialMedia', 'socialMediaAgeRestricted', 'unrestrictedWebAccess', 'userGeneratedContent'].map((k) => [k, false]));
 const ADULT = { ageRatingOverrideV2: 'EIGHTEEN_PLUS' };
 const SOME = 'INFREQUENT';
 const AGE = {
@@ -37,7 +37,8 @@ async function one(a) {
     const age = await find(`/v1/appInfos/${info.id}/ageRatingDeclaration`);
     await change('ageRatingDeclarations', age.id, AGE[a.folder]);
     const now = (await find(`/v1/appInfos/${info.id}/ageRatingDeclaration`)).attributes;
-    const wrong = Object.entries(AGE[a.folder]).filter(([k, v]) => now[k] !== v).map(([k]) => k);
+    // Apple reads an old and a new spelling for the same answer.
+    const wrong = Object.entries(AGE[a.folder]).filter(([k, v]) => String(now[k]).replace('_OR_MILD', '') !== String(v)).map(([k]) => `${k}=${now[k]}`);
     if (wrong.length) throw new Error(`not kept: ${wrong}`);
     return `${(await call('GET', `/v1/appInfos/${info.id}`)).data.attributes.appStoreAgeRating ?? 'rating not shown yet'}; empty: ${Object.keys(now).filter((k) => now[k] === null).join(', ') || 'none'}`;
   });
