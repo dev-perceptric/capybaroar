@@ -1,7 +1,7 @@
 import "server-only";
 import { brandStyleFlags, listBrands, mayUseBrand } from "../brands";
 import { listChannels, type Channel } from "../channels";
-import { networkOf } from "../networks";
+import { limitOf, networkOf } from "../networks";
 import { threadOf } from "../thread";
 import { campaignCounts, listCampaigns } from "../campaigns";
 import { nextBestTime } from "../queue";
@@ -48,7 +48,8 @@ export function toChannel(c: Channel): ApiChannel {
     username: c.username,
     status: c.status,
     brand_id: c.brand_id,
-    character_limit: n.limit,
+    // The account's own limit when it has one (X Premium), the same one saving checks.
+    character_limit: limitOf(c),
     needs_media: !!n.needsMedia,
     thread: !!n.thread,
     settings: (n.fields ?? []).map((f) => ({

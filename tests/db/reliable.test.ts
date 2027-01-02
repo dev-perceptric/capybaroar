@@ -529,3 +529,16 @@ test("the public key can't reach the new functions, only ask how new the databas
   assert.equal((await anon("schema_version", {})).status, 200);
   for (const [fn, body] of Object.entries({ save_post: { p: {} }, delete_post: { ws, pid: ws }, rescue_posts: {}, claim_publish_jobs: { worker: "x", n: 1, big: false }, answer_unsure: { ws, pid: ws, cid: ws, there: true }, x_take: { ws, tid: ws, p_part: 0, p_max: 1 }, save_channels: { ws, net: "x", accounts: [], brand: null, cap: null }, settle_post: { pid: ws } })) assert.ok([401, 403, 404].includes((await anon(fn, body)).status), fn);
 });
+
+test("X Premium: the API gives the account's own limit, the same one saving checks", async () => {
+  const { toChannel } = await import("../../src/lib/api/ops");
+  const { listChannels } = await import("../../src/lib/channels");
+  const x = await channel(ws, "x", `x-${ws}`);
+  const limit = async () => toChannel((await listChannels(ws)).find((c) => c.id === x)!).character_limit;
+  assert.equal(await limit(), 280);
+  ok(await db().from("channels").update({ text_limit: 25000 }).eq("id", x).select("id"));
+  assert.equal(await limit(), 25000);
+  const long = { targets: [to(x)], mode: "schedule", publishAt: tomorrow() };
+  assert.ok((await post("a".repeat(25000), long)).id);
+  await assert.rejects(post("a".repeat(25001), long), /up to 25,000 characters/);
+});
