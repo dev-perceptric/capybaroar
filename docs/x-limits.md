@@ -16,6 +16,15 @@ X charges us for every post, so it's the one network with a monthly limit.
 
 The numbers are in `src/lib/plans.ts` and `src/lib/xRules.ts`, and the checks in `src/lib/xLimits.ts`.
 
+## Our own workspace
+
+The workspace with our X account in it has `x_unmetered` on (`068_x_unmetered.sql`). It has no monthly number of X posts
+and its links take no credits, because we pay X for them directly. Its posts are still counted in `x_posts`, so we can see what they
+cost. It's off for everyone else, and nothing in the app can turn it on.
+
+What it adds to the bill is the same at Beta and Growth, because it's one workspace: at 10 posts a day with 5 links, about
+$32 a month (150 links at $0.20, 150 plain posts at $0.015), plus up to $3 for reading results.
+
 ## Running cost
 
 X's prices, read 2026-12-30 at docs.x.com/x-api/getting-started/pricing (check the developer console for what we pay): a post

@@ -59,7 +59,7 @@ type Initial = { from: string; to: string; posts: PostRow[] };
 // A tab reopened from the browser's cache brings the same first load again, which may be out of date: use each once.
 let usedSeed = "";
 
-export function CalendarView({ channels, initial, access }: { channels: Channel[]; initial?: Initial; access: Access }) {
+export function CalendarView({ channels, initial, access, xUnmetered }: { channels: Channel[]; initial?: Initial; access: Access; xUnmetered?: boolean }) {
   const params = useSearchParams();
   const startNew = params.has("new") && access.write;
   const linked = params.get("post");
@@ -342,6 +342,7 @@ export function CalendarView({ channels, initial, access }: { channels: Channel[
           post={compose.post}
           preset={channel === "all" ? undefined : channel}
           access={access}
+          xUnmetered={xUnmetered}
           nav={nav}
           still={compose.stepped}
           onClose={() => setCompose(null)}

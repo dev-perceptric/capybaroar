@@ -408,6 +408,33 @@ test("X links: with answers lost half the time, every post goes out once and is 
   assert.equal(await creditsLeft(), 1000 - 20 * out);
 });
 
+test("X for our own workspace: no monthly number and no credits for links, and nobody else gets that", async () => {
+  const x = await xWorkspace("creator");
+  await fillMonth(PLANS.creator.xPosts, 0);
+  const other = await workspace("two");
+  ok(await db().from("workspaces").update({ x_unmetered: true }).eq("id", ws).select("id"));
+  await post("see https://example.com/a", { targets: [to(x)], thread: [{ text: "and https://example.com/b", mediaIds: [] }] });
+  await due();
+  await run();
+  assert.equal(net.live.length, 2, "both parts of the thread");
+  assert.equal(told.length, 0);
+  assert.deepEqual(await charges(), []);
+  assert.equal(await creditsLeft(), 0);
+  assert.ok((await places()) > PLANS.creator.xPosts, "what X bills us for is still counted");
+  // Everyone else: off from the start, and both limits hold.
+  assert.equal(ok<{ x_unmetered: boolean }>(await db().from("workspaces").select("x_unmetered").eq("id", other).single()).x_unmetered, false);
+  ok(await db().from("workspaces").update({ x_unmetered: false }).eq("id", ws).select("id"));
+  await assert.rejects(post("plain", { targets: [to(x)] }), /all taken/);
+  ok(await db().from("x_posts").delete().eq("workspace_id", ws).select("part"));
+  await assert.rejects(post("see https://example.com/c", { targets: [to(x)] }), /needs 20 credits/);
+});
+
+test("X for our own workspace: signed-in people can't turn it on", async () => {
+  const res = await real(`${REST}/workspaces?id=eq.${ws}`, { method: "PATCH", body: JSON.stringify({ x_unmetered: true }), headers: { "content-type": "application/json", authorization: `Bearer ${token("authenticated")}` } });
+  assert.ok([401, 403].includes(res.status), String(res.status));
+  assert.equal(ok<{ x_unmetered: boolean }>(await db().from("workspaces").select("x_unmetered").eq("id", ws).single()).x_unmetered, false);
+});
+
 test("X accounts: a plan holds its own number of them, and other networks still fit", async () => {
   await xWorkspace("creator");
   await assert.rejects(m.saveAccounts(ws, "x", [{ accountId: "second", name: "second", accessToken: "x" }]), /1 X account\./);

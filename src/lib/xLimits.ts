@@ -14,12 +14,24 @@ import { X_LINK_CREDITS, sameMonth, xCost, xCredits } from "./xRules";
 // write. Sending checks again, one at a time in the database (x_take in 064), so nothing gets past it.
 
 const NO_PLAN = "Your trial has ended. Pick a plan to keep posting.";
+/** More than anyone sends in a month, for the place our own workspace still takes (so what X bills us for is counted). */
+const NO_MAX = 1_000_000_000;
+
+/** Our own workspace: no monthly number of X posts, and links take no credits (068_x_unmetered.sql). */
+export async function xUnmetered(workspaceId: string): Promise<boolean> {
+  const { data, error } = await adminClient().from("workspaces").select("x_unmetered").eq("id", workspaceId).maybeSingle();
+  // Without 068 nobody is.
+  if (error?.code === "42703") return false;
+  if (error) throw new Error(error.message);
+  return data?.x_unmetered === true;
+}
+
 const full = (max: number) => `Your plan has ${max.toLocaleString("en-US")} X posts a month, and they're all taken.`;
 
 /** Throws when these X posts wouldn't fit in the month they go out, or their links need more credits than there are.
  *  Posts already waiting count too. `except`: the post being saved again. */
 export async function assertXRoom(workspaceId: string, targets: { text: string; thread: ThreadPart[]; settings: Record<string, string> }[], at: Date, except?: string) {
-  if (!targets.length) return;
+  if (!targets.length || (await xUnmetered(workspaceId))) return;
   const max = (await limitsOf(workspaceId)).xPosts;
   if (!max) throw new Error(NO_PLAN);
   const db = adminClient();
@@ -65,11 +77,12 @@ const keyOf = (t: TargetCtx, part: number) => `xlink:${t.id}:${part}`;
 /** Right before a post goes to X: takes its place in the month and holds a link's credits. Throws when there's no room. */
 export async function holdX(t: TargetCtx, part: number, text: string, settings: Record<string, string>) {
   if (t.network !== "x") return;
-  const max = (await limitsOf(t.workspaceId)).xPosts;
+  const ours = await xUnmetered(t.workspaceId);
+  const max = ours ? NO_MAX : (await limitsOf(t.workspaceId)).xPosts;
   if (!max) throw new PostError(NO_PLAN);
   const { data: room } = must(await adminClient().rpc("x_take", { ws: t.workspaceId, tid: t.id, p_part: part, p_max: max }));
   if (!room) throw new PostError(full(max));
-  const credits = xCredits(text, settings);
+  const credits = ours ? 0 : xCredits(text, settings);
   if (!credits) return;
   const key = keyOf(t, part);
   try {
@@ -92,5 +105,6 @@ export async function settleX(t: TargetCtx, part: number, text: string, settings
   if (t.network !== "x") return;
   if (!sent) must(await placeOf(t, part));
   const credits = xCredits(text, settings);
-  if (credits) await settle(t.workspaceId, keyOf(t, part), sent ? credits : 0, t.postId);
+  if (!credits) return;
+  await settle(t.workspaceId, keyOf(t, part), sent && !(await xUnmetered(t.workspaceId)) ? credits : 0, t.postId);
 }

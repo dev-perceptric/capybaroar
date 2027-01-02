@@ -103,7 +103,7 @@ const nextAt = (day: number, hour: number) => {
 };
 
 /** Write a post once, change it per channel, see it on a phone and a desktop, pick when it goes out. Full screen. */
-export function Composer({ channels, at, post, preset, access = { write: true, approve: false }, nav, still = false, onClose, onSaved }: { channels: Channel[]; at?: Date; post?: PostRow; preset?: string; access?: Access; nav?: PostNav; still?: boolean; onClose: () => void; onSaved: () => void }) {
+export function Composer({ channels, at, post, preset, access = { write: true, approve: false }, xUnmetered = false, nav, still = false, onClose, onSaved }: { channels: Channel[]; at?: Date; post?: PostRow; preset?: string; access?: Access; /** Our own workspace: links on X take no credits. */ xUnmetered?: boolean; nav?: PostNav; still?: boolean; onClose: () => void; onSaved: () => void }) {
   const locked = !access.write || (post ? !["draft", "review", "scheduled", "failed"].includes(post.status) : false);
   const inReview = post?.status === "review";
   // A post that went out is deleted on its networks (or only here) from its own dialog.
@@ -362,7 +362,7 @@ export function Composer({ channels, at, post, preset, access = { write: true, a
   const kit = picked[0]?.brand_id ? kits[picked[0].brand_id] : undefined;
   const avoided = kit?.avoid.length ? avoidedIn([text, ...picked.map((c) => targets[c.id]?.text ?? ""), ...thread.map((p) => p.text)].join("\n"), kit.avoid) : [];
   // X charges for links, so the price shows before the post is scheduled.
-  const linkCredits = locked ? 0 : picked.filter((c) => c.network === "x").reduce((sum, c) => sum + xCost(textOf(c), thread, targets[c.id]?.settings).credits, 0);
+  const linkCredits = locked || xUnmetered ? 0 : picked.filter((c) => c.network === "x").reduce((sum, c) => sum + xCost(textOf(c), thread, targets[c.id]?.settings).credits, 0);
   const threadPreview = (c: Channel) =>
     takesThread(c.network) ? thread.map((p) => ({ text: p.text, media: p.mediaIds.map(fileOf).filter((m): m is Media => Boolean(m)) })) : [];
   const problems = useMemo(
